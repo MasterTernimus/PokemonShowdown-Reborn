@@ -46,7 +46,7 @@ export function captureEngineSnapshot(root: string, pinFile: string): EngineSnap
 		[id: string]: string,
 	} = {
 		// Reviewed November wording updates; imported mechanics remain in the engine manifest.
-		'dist/data/ability-descriptions.js': '30e3ce2114e7161f2d342bc6dac3e6cd323123bc839831ae2243c5564459e1bd',
+		'dist/data/ability-descriptions.js': '5c269d5da16b942d23416c61ea4199dc77173c67fa1b8cc25edec46821f36c91',
 		'dist/data/ability-prose-audit.js': 'faf134ba9f87f7386326ca4f845d8850b418ff9b03aa39684f9bb351816d3471',
 		'dist/data/short-description-audit.js': 'f1332256ab5ec6976c7feff7f60794f639750cf7dff41aad8ef3d4c34476ec54',
 	};

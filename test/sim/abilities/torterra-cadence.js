@@ -35,7 +35,7 @@ describe('Mega Torterra attack cadence', () => {
 		const before = p.hp;
 		attack(q, p, 3);
 		battle.fieldEvent('Residual');
-		assert.deepEqual([p.boosts.atk, p.boosts.spa, p.hp], [2, 2, before - 30 + 80]);
+		assert.deepEqual([p.boosts.atk, p.boosts.spa, p.hp], [2, 2, before - 30 + 100]);
 	});
 	it('Y heals once per attack, gains Defense once per turn and reduces attack damage with Solid Rock', () => {
 		const [p, q] = start('Torterra-Mega-Y', 'Terra Eternal');

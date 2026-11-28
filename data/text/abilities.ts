@@ -745,9 +745,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	unstableevo: {
 		name: 'Unstable Evo',
-		desc: "Eevee-Starter's IVs carry through form changes. Before using a Let's Go move, it changes into the matching evolution and uses that form's stats, typing, and Speed. It keeps Unstable Evo, Filter, and Self Sufficient, and gains both of the evolution's listed Ability effects. Switching out restores Eevee-Starter. It cannot use battle gimmicks or hold Eevium Z.",
+		desc: "Eevee-Starter's IVs carry through form changes. Before using a Let's Go move, it changes into the matching evolution and uses that form's stats, typing, and Speed. It keeps Unstable Evo, Filter, and Self Sufficient, and gains both of the evolution's listed Ability effects. Switching out restores Eevee-Starter. Its battle forms can use Eevium Z.",
 		shortDesc:
-			"Filter + Self Sufficient; Let's Go moves change form and grant two Ability effects; no gimmicks.",
+			"Filter + Self Sufficient; Let's Go moves change form and grant two Ability effects.",
 	},
 	hisuianpath: {
 		name: 'Hisuian Path',
@@ -3178,7 +3178,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	zprotean: {
 		name: 'Z Protean',
-		desc: "Before each attack other than Struggle, this Pokemon changes to the move's type and gains STAB. If it is Eevee-Starter, its battle sprite shifts to the matching Eeveelution until it leaves battle.",
+		desc: "Before each attack other than Struggle, this Pokemon changes to the move's type and gains STAB. Starter Eevee takes the matching evolution's appearance. After Terastallizing, its attacks still gain STAB and its Tera typing stays in effect.",
 		shortDesc: 'Before each attack, changes type and battle sprite to match its move.',
 	},
 	protosynthesis: {

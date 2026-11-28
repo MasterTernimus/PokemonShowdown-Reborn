@@ -17,8 +17,8 @@ export const CramorantGoodraKommoDescriptions = {
 	},
 	scalerhythm: {
 		name: 'Scale Rhythm',
-		shortDesc: '+1 Defense once after a damaging sound move deals opposing HP damage.',
-		desc: 'After a damaging sound move deals opposing HP damage, the living active user gains 1 Defense stage once after the entire move, including spread or multiple hits. This occurs after the ordinary Clanging Scales Defense drop. No boost for misses, protection, immunity or Substitute-only damage; normal stat-change rules apply.',
+		shortDesc: 'Sound attacks that damage a foe raise Defense by 1, up to twice per entry.',
+		desc: 'After a sound attack damages a foe’s HP, the user gains 1 Defense stage, up to twice per entry. Each move can grant one boost across all hits and targets. Clanging Scales lowers Defense before this boost.',
 	},
 };
 export function installCramorantGoodraKommo(abilities: AbilityDataTable) {
@@ -75,7 +75,10 @@ export function installCramorantGoodraKommo(abilities: AbilityDataTable) {
 				!(move as any).scaleRhythmUsers?.delete(source)
 			)
 				return;
-			this.boost({ def: 1 }, source, source, this.effect);
+			const used = source.m.scaleRhythmBoosts || 0;
+			if (used < 2 && this.boost({ def: 1 }, source, source, this.effect)) {
+				source.m.scaleRhythmBoosts = used + 1;
+			}
 		},
 	};
 }

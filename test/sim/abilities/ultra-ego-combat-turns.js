@@ -41,8 +41,29 @@ describe('Ultra Ego combat turns', () => {
 			stages(user, 1);
 			battle.makeChoices('move nightshade', 'move splash');
 			stages(user, 2);
+			for (const expected of [2, 3, 3]) {
+				battle.makeChoices('move nightshade', 'move splash');
+				stages(user, expected);
+			}
+			user.clearBoosts();
+			battle.makeChoices('move nightshade', 'move splash');
+			stages(user, 0);
+			battle.makeChoices('switch 2', 'move splash');
+			battle.makeChoices('switch 2', 'move splash');
+			battle.makeChoices('move nightshade', 'move splash');
+			stages(user, 1);
 		});
 	}
+
+	it('heals once after two foes hit and earns no recovery on an outgoing-only turn', () => {
+		const [user] = setup('Ultra Ego', true);
+		user.hp = 5000;
+		battle.makeChoices('move nightshade 1, move splash', 'move nightshade 1, move nightshade 1');
+		assert.equal(user.hp, 5000 - 200 + 625);
+		const hp = user.hp;
+		battle.makeChoices('move nightshade 1, move splash', 'move splash, move splash');
+		assert.equal(user.hp, hp);
+	});
 
 	for (const ability of ['No Ability', 'Ultra Ego']) {
 		it(`honors an Ultra Ego passive alongside ${ability} exactly once`, () => {

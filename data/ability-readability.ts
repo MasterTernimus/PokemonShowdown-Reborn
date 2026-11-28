@@ -35,7 +35,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	royaldecree: 'Resets/locks foe stats/screens; Safeguard guards stats; skips charges. Neutralization stops it.',
 	strikersmomentum: 'Stronger kicks; foe stat drops boost Attack; never misses; changes type; first KO boosts Speed.',
 	stormcircuit: 'Entry: Electric Terrain or Aura for 5 turns (8 with Amplifield Rock).',
-	ultraego: 'Ability bypass; healing from damage dealt/taken; attack boosts and field bonuses.',
+	ultraego: 'Bypasses abilities. Gains offensive boosts on combat turns 1, 3 and 5. Heals at turn end after taking a hit.',
 	territorial: 'Blocks Berries/forced switching; HP hits heal 1/16, +1 Defense once/turn; Intimidate: +1 Attack.',
 	ultrainstinct: UltraInstinctDescription.shortDesc,
 	empress: 'Queenly Majesty + Royal Decree; once-battle half-HP rally cures allies and sets Safeguard.',
@@ -96,8 +96,8 @@ export const PlainLanguageAbilityDescriptions: Record<string, { shortDesc: strin
 		desc: 'Once per turn, restores 1/16 max HP after its contact attack or an adjacent ally’s Steel attack damages a foe’s HP. Healing occurs after the whole move.',
 	},
 	scalerhythm: {
-		shortDesc: 'Damaging a foe with a sound attack raises Defense by 1 stage after the attack.',
-		desc: 'After a sound attack damages a foe directly, raises Defense by 1 stage if still active and alive. Activates once per attack, even with multiple hits or targets. For Clanging Scales, this happens after its Defense drop. Substitute-only damage does not count. Normal stat-change rules apply.',
+		shortDesc: 'Sound attacks that damage a foe raise Defense by 1, up to twice per entry.',
+		desc: 'After a sound attack damages a foe’s HP, the user gains 1 Defense stage, up to twice per entry. Each move can grant one boost across all hits and targets. Clanging Scales lowers Defense before this boost.',
 	},
 	meteorcore: {
 		shortDesc: 'Meteor Mash raises Attack after damaging a foe, unless its own boost already triggered.',

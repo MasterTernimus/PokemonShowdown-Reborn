@@ -2,10 +2,13 @@ export function isUltraSuppressedTerrain(battle: Battle) {
 	return battle.field.isTerrain(['bewitchedwoodsterrain', 'hauntedterrain', 'holyterrain']);
 }
 
-export function recordUltraEgoCombat(battle: Battle, holder: Pokemon) {
+export function recordUltraEgoCombat(battle: Battle, holder: Pokemon, tookDamage = false) {
 	if (!holder.volatiles.ultraegocombat) holder.addVolatile('ultraegocombat', holder, battle.effect);
 	const state = holder.volatiles.ultraegocombat;
-	if (state) state.combatTurn = battle.turn;
+	if (state) {
+		state.combatTurn = battle.turn;
+		if (tookDamage) state.hitTurn = battle.turn;
+	}
 }
 
 /** Rivalry is a direct opposing matchup, including effective composite components. */

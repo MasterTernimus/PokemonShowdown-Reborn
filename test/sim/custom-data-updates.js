@@ -177,7 +177,8 @@ describe('Custom battle data updates', () => {
 		assert.false(dex.conditions.get('splinter').exists);
 
 		const kinglerMoves = dex.species.getLearnsetData('kingler').learnset;
-		for (const move of ['bodypress', 'clamp', 'flipturn', 'quickguard', 'tripledive']) {
+		assert.false(kinglerMoves.tripledive);
+		for (const move of ['bodypress', 'clamp', 'flipturn', 'quickguard']) {
 			assert(kinglerMoves[move], `Kingler should learn ${move}`);
 		}
 		assert.false(dex.species.getLearnsetData('noivern').learnset.torchsong);
@@ -466,8 +467,8 @@ describe('Custom battle data updates', () => {
 		]]);
 		battle.makeChoices('team 1', 'team 1');
 		const eevee = battle.p1.active[0];
-		assert.false(eevee.canDynamax);
-		assert.equal(eevee.canTerastallize, null);
+		assert.equal(eevee.canDynamax, 'eeveegmax');
+		assert(eevee.canTerastallize);
 		assert.false(battle.actions.canZMove(eevee));
 		battle.makeChoices('move buzzybuzz', 'move thunderbolt');
 		const moves = battle.log.filter(line => line.startsWith('|move|'));
@@ -660,12 +661,12 @@ describe('Custom battle data updates', () => {
 		assert.species(grimmsnarl, 'Grimmsnarl-Gmax-Azzy');
 	});
 
-	it('should reject Eevium Z specifically when Eevee-Starter uses Unstable Evo', () => {
+	it('should allow Eevium Z with Unstable Evo', () => {
 		const baseSet = {
 			species: 'Eevee-Starter-Alt', ability: 'Unstable Evo', moves: ['Buzzy Buzz'],
 		};
 		assert.legalTeam([{ ...baseSet }], 'gen9nofieldsinglesgame');
-		assert.false.legalTeam([{ ...baseSet, item: 'Eevium Z' }], 'gen9nofieldsinglesgame');
+		assert.legalTeam([{ ...baseSet, item: 'Eevium Z' }], 'gen9nofieldsinglesgame');
 	});
 
 	it('should give Starter Eevee an Eviolite boost from Eevium Z before or during G-Max', () => {

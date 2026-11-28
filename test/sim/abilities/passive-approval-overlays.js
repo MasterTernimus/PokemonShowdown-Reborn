@@ -227,6 +227,7 @@ exports.stats = (id, fallback) =>
 		) :
 		fallback;
 exports.types = (id, fallback) =>
+	id === 'marshadow' ? ['Ghost', 'Fighting'] :
 	['typhlosion', 'typhlosionalt'].includes(id) ?
 		['Fire', 'Electric'] :
 		id === 'arbokmegay' ?

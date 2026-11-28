@@ -593,18 +593,6 @@ export class Pokemon {
 		this.canTerastallize = this.battle.actions.canTerastallize(this);
 		const originalSpecies = toID(this.set.species);
 		this.canDynamax = getGigantamaxForm(this.battle.dex, this.baseSpecies, originalSpecies);
-		if (
-			['eeveestarter', 'eeveestarteralt'].includes(originalSpecies) &&
-			this.ability === 'unstableevo'
-		) {
-			this.canMegaEvo = false;
-			this.canMegaEvoX = false;
-			this.canMegaEvoY = false;
-			this.canUltraBurst = null;
-			this.canGigantamax = null;
-			this.canDynamax = false;
-			this.canTerastallize = null;
-		}
 		// This is used in gen 1 only, here to avoid code repetition.
 		// Only declared if gen 1 to avoid declaring an object we aren't going to need.
 		if (this.battle.gen === 1) this.modifiedStats = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };

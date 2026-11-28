@@ -4997,12 +4997,6 @@ export class Battle {
 	}
 
 	useGimmick(pokemon: Pokemon, gimmick: Gimmick): boolean {
-		const originalSpecies = toID(pokemon.set.species);
-		if (
-			['eeveestarter', 'eeveestarteralt'].includes(originalSpecies) &&
-			pokemon.ability === 'unstableevo'
-		)
-			return false;
 		const maxGimmicks = this.gimmickLimit;
 		if (pokemon.side.gimmickCount >= maxGimmicks) {
 			return false;

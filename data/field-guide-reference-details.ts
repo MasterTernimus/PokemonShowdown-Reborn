@@ -213,10 +213,10 @@ CheckedFieldReferences.coldeclipseterrain = {
 			'Ashen Beach, New World, Starlight Arena and Cold Eclipse add flinch immunity and protection from externally lowered stat stages. Cold Eclipse entry also attempts -1 Speed against foes, blocked by Substitute. Bewitched Woods, Haunted and Holy disable these benefits along with its ordinary power, defensive, berry/seed and retaliation effects; Holy does not grant the listed defensive benefits.',
 		],
 		ultraego: [
-			'On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. A qualifying hit at half HP or less instead heals 1/4 base max HP once per activation; blocked healing does not spend that recovery. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct.',
+			'On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct.',
 		],
 		perfectego: [
-			'On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. A qualifying hit at half HP or less instead heals 1/4 base max HP once per activation; blocked healing does not spend that recovery. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.',
+			'On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.',
 		],
 		burningego: [
 			'Its Flame Body and Magma Armor components no longer grant Cold Eclipse entry defenses. Contact burns remain disabled and new frostbite is permitted. Its independent Ultra Ego mechanics remain.',

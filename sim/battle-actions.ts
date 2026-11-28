@@ -285,6 +285,7 @@ export class BattleActions {
 		recordRegiEntry(pokemon);
 		delete pokemon.m.slipstreamUsed;
 		delete pokemon.m.updraftUsed;
+		delete pokemon.m.scaleRhythmBoosts;
 		delete pokemon.m.frostSovereignSpent;
 		delete pokemon.m.frostSovereignMove;
 		delete pokemon.m.frostSovereignTargets;
@@ -2666,7 +2667,7 @@ export class BattleActions {
 			const maxGimmicks = this.battle.gimmickLimit;
 			if (pokemon.side.gimmickCount >= maxGimmicks) return;
 			if (!item.zMove) return;
-			if (!this.isValidItemUser(pokemon, item.itemUser)) return;
+			if (!this.isValidItemUser(pokemon, item)) return;
 			const moveData = pokemon.getMoveData(move);
 			// Draining the PP of the base move prevents the corresponding Z-move from being used.
 			if (!moveData?.pp) return;
@@ -2737,12 +2738,6 @@ export class BattleActions {
 	}
 
 	canZMove(pokemon: Pokemon) {
-		const originalSpecies = toID(pokemon.set.species);
-		if (
-			['eeveestarter', 'eeveestarteralt'].includes(originalSpecies) &&
-			pokemon.ability === 'unstableevo'
-		)
-			return;
 		const maxGimmicks = this.battle.gimmickLimit;
 		if (
 			pokemon.side.gimmickCount >= maxGimmicks ||
@@ -2754,7 +2749,7 @@ export class BattleActions {
 			return;
 		const item = pokemon.getItem();
 		if (!item.zMove) return;
-		if (!this.isValidItemUser(pokemon, item.itemUser)) return;
+		if (!this.isValidItemUser(pokemon, item)) return;
 		let atLeastOne = false;
 		let mustStruggle = true;
 		const zMoves: ZMoveOptions = [];
@@ -2784,9 +2779,13 @@ export class BattleActions {
 		if (atLeastOne && !mustStruggle) return zMoves;
 	}
 
-	private isValidItemUser(pokemon: Pokemon, itemUsers?: string[]) {
+	private isValidItemUser(pokemon: Pokemon, item: Item) {
+		const itemUsers = item.itemUser;
 		if (!itemUsers) return true;
 		if (itemUsers.includes(pokemon.species.name)) return true;
+		if (item.id === 'eeviumz' && pokemon.ability === 'unstableevo') {
+			return itemUsers.includes(pokemon.baseSpecies.name);
+		}
 		return !!pokemon.species.isCosmeticForme && itemUsers.includes(pokemon.species.baseSpecies);
 	}
 

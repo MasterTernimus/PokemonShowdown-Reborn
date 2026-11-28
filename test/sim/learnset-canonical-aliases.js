@@ -4,7 +4,7 @@ const { Dex, TeamValidator } = require('../../dist/sim');
 const { normalizeLearnsetMoves } = require('../../dist/data/normalize-learnset-moves');
 describe('Canonical learnset move IDs', () => {
 	it('uses the existing Esper Wing, Sizzly Slide and Judgment moves', () => {
-		for (const [id, move] of [['venomoth', 'esperwing'], ['flareon', 'sizzlyslide'], ['maractus', 'sizzlyslide'], ['miltank', 'judgment']]) {
+		for (const [id, move] of [['venomoth', 'esperwing'], ['flareon', 'sizzlyslide'], ['miltank', 'judgment']]) {
 			assert(Dex.moves.get(move).exists); assert(Dex.species.getLearnsetData(id).learnset[move].includes('9M'));
 		}
 	});

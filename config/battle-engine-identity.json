@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "5a357f15c65b476944900063c2363b1f0c0262baa546167426efa321bbcae356",
-  "packageManifestSHA256": "42212d94340597b05126399a81fb2bcd3d13a19930733e7ba3511d106172c10f",
-  "mechanicsSHA256": "970612925adb0b5aa3d88cdb6dcec99f6657599144513be8b2039c1a58ff28d5",
+  "packageEngineRevision": "06cabef81c108a63f4177fe4171e91055fc1a812275733d06a11da1cefbd01f6",
+  "packageManifestSHA256": "4d07142bc5fd8e8255e9401a04eaf9046275928983944cc530145c2fda44670a",
+  "mechanicsSHA256": "dd5773a6b0801bd65a15ce3a92b9c6b92d718f17002ecbf1db96b8a97999139c",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,7 +11,7 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "4578e28f3ef2ce8a579079a966b2a12d18022f2e214f331014deb8a16ef166c1"
+      "sha256": "7598d489bbabc6ea4c1aeb584ef0994901b7bbd7d1c86219012e99441ec4e2ca"
     },
     {
       "file": "dist/data/ability-components.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "8a3e629427443113a6a5798cf027a768f4733288cfda8d399e4348aa74c1a83c"
+      "sha256": "3a52d2f30dd3e58adea9dcd73ed1369012e029ed72e9ef321ddc1c84706a6c3e"
     },
     {
       "file": "dist/data/absorption.js",
@@ -123,7 +123,7 @@
     },
     {
       "file": "dist/data/authority-clause.js",
-      "sha256": "f6197810bd0758f6080a831faa2d29f6d8ff05e7d2fdd51a0d94357dcd6a456f"
+      "sha256": "f94f61dc12bcbd5477614b10f9352bf6c6f9e826a4d5e776a72a675e66392116"
     },
     {
       "file": "dist/data/awakening-dragons.js",
@@ -187,7 +187,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "7ef6d08379e7e633496763cf3b224508f790b66ad319abe27387f9ef5aaf968c"
+      "sha256": "26408b453a15898477e8059a2645066aa4e26023a30adda02849e9ce90688d1b"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -195,7 +195,7 @@
     },
     {
       "file": "dist/data/cramorant-goodra-kommo-approved.js",
-      "sha256": "5ca3833d30da11bd1ed5c873b09a6cdcfff0ffc9109baa606b40c5921285be34"
+      "sha256": "6ba9d7717b0a82e90143827436ed9799eac8d596b93cfbd36a9160f38fafca01"
     },
     {
       "file": "dist/data/current-ability-description-cleanup.js",
@@ -267,11 +267,11 @@
     },
     {
       "file": "dist/data/field-guide-reference-details.js",
-      "sha256": "381e552651f0bd2887d390bc6ae1521ea9cc90e2bd1587d12700730c9cb235c0"
+      "sha256": "3b935fd2215d62e426999aa38952cd2d65b52d0c14836bef1ce06e655c62cc84"
     },
     {
       "file": "dist/data/field-guide-reviewed-reference-data.js",
-      "sha256": "3d7e90bc25461ec67caefc7c9502974a8d7eb44a921ee5bb8b467b37dfa0e9d5"
+      "sha256": "2581fe9f10d03802c45450fc1ad95571229f9badd3a5e5a9f5ecfc3daa39171d"
     },
     {
       "file": "dist/data/field-guide.js",
@@ -427,7 +427,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "c564338d8b7cf06bffb6d7051b4b1843d3ecf760b1f39b2b1030f2ecf811aa0e"
+      "sha256": "7ab7b00d1e154078c41d33586da927ef1c387b38556ef57cd7b0dbe9f536b6be"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -723,11 +723,11 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "4e5a29693e27c317e580e45ed6081dc454437e30f574d2a6b26c66f52af34faf"
+      "sha256": "3fbcece99e3fb7201dd9580fdc77c61c33eef936646c2ecbcf0bcb76ef90718d"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
-      "sha256": "07253acf6d9d84849bb9d383410fbac830b6903fb7a26d8e2641a27bdb55a3b2"
+      "sha256": "4e9e78592ae5aa87595451ee3b3000031c6ccfb3b8ddb4f0e2ba6fc7725c8e68"
     },
     {
       "file": "dist/data/nov18-abilities.js",
@@ -771,7 +771,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "ff74a55be5ab1f4e3593a65405afdfc582d1906c17c5951bc18b5b3d081d680b"
+      "sha256": "9402b5f58b1320ada77933aabf729878e12f8a3d3177b1a84930302e086a8468"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1051,7 +1051,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "dc711fce043c493e4ec9fb87ce23bea2e22ff36504a98fb525ee5b194a691f14"
+      "sha256": "2b7d8e83eeff4473983b9deee54f99e9d69f06c590b84feab78b9887205449a7"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1219,7 +1219,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "5cc56e966a5a0d078bb7a39b255a6cfe8a6586d16d0518f50f4052fdd922f634"
+      "sha256": "74404d607aefb9845f1665e29308bb70cd28674a86b75bc54a82114b9e46d9c6"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1231,7 +1231,7 @@
     },
     {
       "file": "dist/sim/battle.js",
-      "sha256": "5c954362b56ae538180178148828d537662fd2302af0bece3afe8dc429d69f17"
+      "sha256": "7f63a450b97c9eab48bada1bc7a618ffa12f8ddb56ed9d295df89f387ba96093"
     },
     {
       "file": "dist/sim/beast-hunter.js",
@@ -1319,7 +1319,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "921c192038228592e801f37afde067d218ac2daed6ca64a47c2c7c936011d65d"
+      "sha256": "5ad311cfd361b55865b15317299a1393270954bc72a439a4641865b5afdd4824"
     },
     {
       "file": "dist/sim/predator.js",
@@ -1359,7 +1359,7 @@
     },
     {
       "file": "dist/sim/team-validator.js",
-      "sha256": "1aa6573589af7577635359dea3e6ade714d828d28e9183b55b519dcc27b8132e"
+      "sha256": "dbdf8d0e9f467e9ce127d366897261ab4d1252173c3a21a30ee6f627d0b9f503"
     },
     {
       "file": "dist/sim/teams.js",
@@ -1383,7 +1383,7 @@
     },
     {
       "file": "dist/sim/ultra-rivalry.js",
-      "sha256": "fe51ef50b65b09fe2994ccbb8cc39de19d383864963446778caf6ea58cce5d6e"
+      "sha256": "fd2b24b7befd47d8cc752fed414853e3a6bbede348336bba9b1e2b108f08bb6a"
     },
     {
       "file": "node_modules/sql-template-strings/index.js",
@@ -1418,7 +1418,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "30e3ce2114e7161f2d342bc6dac3e6cd323123bc839831ae2243c5564459e1bd",
+      "sha256": "5c269d5da16b942d23416c61ea4199dc77173c67fa1b8cc25edec46821f36c91",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

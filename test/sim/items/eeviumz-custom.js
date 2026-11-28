@@ -65,4 +65,49 @@ describe('Eevee balance and Eevium Z', () => {
 		assert.deepEqual(Dex.items.get('eeviumz').zMoveFrom, ['Last Resort', 'Veevee Volley']);
 		assert.equal(Dex.items.get('eeviumz').zMove, 'Extreme Evoboost');
 	});
+	for (const ability of ['Z Protean', 'Unstable Evo']) {
+		it(ability + ' can shift, keep both Eevium defenses, and spend a gimmick on Extreme Evoboost', () => {
+			battle = common.createBattle({ formatid: 'gen9dragonsden' }, [
+				[{ species: 'Eevee-Starter-Alt', ability, item: 'Eevium Z', moves: ['Buzzy Buzz', 'Last Resort'] }],
+				[{ species: 'Blissey', ability: 'Natural Cure', moves: ['Splash'] }],
+			]);
+			battle.makeChoices('team 1', 'team 1');
+			battle.makeChoices('move 1', 'move 1');
+			const p = battle.p1.active[0];
+			assert.equal(ability === 'Z Protean' ? p.zProteanVisualSpecies : p.species.name, 'Jolteon');
+			for (const stat of ['def', 'spd']) assert.equal(p.getStat(stat), Math.floor(p.getStat(stat, true, true) * 1.5));
+			assert.equal(p.side.gimmickCount, 0);
+			assert.equal(battle.actions.canZMove(p)[1].move, 'Extreme Evoboost');
+			battle.makeChoices('move 2 zmove', 'move 1');
+			assert.equal(p.side.gimmickCount, 1);
+			for (const stat of ['atk', 'def', 'spa', 'spd', 'spe']) assert.equal(p.boosts[stat], 2);
+		});
+		it(ability + ' can Gigantamax after shifting and retains Eevium defenses', () => {
+			battle = common.createBattle({ formatid: 'gen9dragonsden' }, [
+				[{ species: 'Eevee-Starter', ability, item: 'Eevium Z', moves: ['Buzzy Buzz', 'Tackle'] }],
+				[{ species: 'Blissey', moves: ['Splash'] }],
+			]);
+			battle.makeChoices('team 1', 'team 1');
+			battle.makeChoices('move 1', 'move 1');
+			battle.makeChoices('move 2 dynamax', 'move 1');
+			const p = battle.p1.active[0];
+			assert.equal(p.species.id, 'eeveegmax');
+			assert.equal(p.side.gimmickCount, 1);
+			assert.equal(p.getStat('def'), Math.floor(p.getStat('def', true, true) * 1.5));
+		});
+	}
+	it('keeps the Tera type while Z Protean grants matching attack STAB and appearance', () => {
+		battle = common.createBattle({ formatid: 'gen9dragonsden' }, [
+			[{ species: 'Eevee-Starter', ability: 'Z Protean', teraType: 'Stellar', moves: ['Splash', 'Buzzy Buzz'] }],
+			[{ species: 'Blissey', moves: ['Splash'] }],
+		]);
+		battle.makeChoices('team 1', 'team 1');
+		battle.makeChoices('move 1 terastallize', 'move 1');
+		battle.makeChoices('move 2', 'move 1');
+		const p = battle.p1.active[0];
+		assert.equal(p.terastallized, 'Stellar');
+		assert.deepEqual(p.getTypes(), ['Normal']);
+		assert.equal(p.zProteanVisualSpecies, 'Jolteon');
+		assert.equal(p.lastMove.forceSTAB, true);
+	});
 });

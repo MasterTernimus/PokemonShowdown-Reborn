@@ -18318,7 +18318,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 	marshadow: {
 		num: 802,
 		name: 'Marshadow',
-		types: ['Fighting', 'Steel'],
+		types: ['Ghost', 'Fighting'],
 		gender: 'N',
 		baseStats: { hp: 90, atk: 125, def: 80, spa: 90, spd: 90, spe: 125 },
 		abilities: { 0: 'Technician' },

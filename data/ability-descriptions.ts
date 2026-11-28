@@ -119,8 +119,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Summons rain on entry; Sound moves: Water (Ice on Icy Field), 1.2x power; Once/entry: resisted sound hit marks one foe; next sound attempt ignores its resistance.',
 	},
 	unstableevo: {
-		desc: "Eevee-Starter's IVs carry through form changes. Before using a Let's Go move, it changes into the matching evolution and uses that form's stats, typing, and Speed. It keeps Unstable Evo, Filter, and Self Sufficient, and gains both of the evolution's listed Ability effects. Switching out restores Eevee-Starter. It cannot use battle gimmicks or hold Eevium Z.",
-		shortDesc: "Let's Go moves change form and grant two Ability effects; no gimmicks.",
+		desc: "Eevee-Starter's IVs carry through form changes. Before using a Let's Go move, it changes into the matching evolution and uses that form's stats, typing, and Speed. It keeps Unstable Evo, Filter, and Self Sufficient, and gains both of the evolution's listed Ability effects. Switching out restores Eevee-Starter. Its battle forms can use Eevium Z.",
+		shortDesc: "Let's Go moves change form and grant two Ability effects.",
 	},
 	hisuianpath: {
 		desc: "Absorbs Grass moves for +1 Attack and Sp. Atk; allied Grass moves also grant both boosts. Heals 1/8 max HP each turn on Forest and 1/16 on Grassy Field. Prevents flinching and Intimidate's Attack drop. Takes half damage from contact attacks and double damage from Fire attacks; contact Fire attacks deal normal damage.",
@@ -1737,7 +1737,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Changes type to match each eligible move.',
 	},
 	zprotean: {
-		desc: "Before each attack other than Struggle, it changes to the move's type and gains STAB. If it is Eevee-Starter, its battle sprite shifts to the matching Eeveelution until it leaves battle.",
+		desc: "Before each attack other than Struggle, it changes to the move's type and gains STAB. Starter Eevee takes the matching evolution's appearance. After Terastallizing, its attacks still gain STAB and its Tera typing stays in effect.",
 		shortDesc: 'Before each attack, changes type and battle sprite to match its move.',
 	},
 	psychicsurge: {

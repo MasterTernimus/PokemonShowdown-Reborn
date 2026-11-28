@@ -25,7 +25,7 @@ export function authorityForms(dex: ModdedDex, set: PokemonSet): Species[] {
 		}
 	}
 	// Reborn offers Gmax from canGigantamax even without the legacy set flag.
-	if (species.canGigantamax && !(species.id.startsWith('eeveestarter') && dex.toID(set.ability) === 'unstableevo')) {
+	if (species.canGigantamax) {
 		add(getGigantamaxForm(dex, species, dex.toID(set.species)));
 	}
 	return [...forms.values()];

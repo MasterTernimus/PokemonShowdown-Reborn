@@ -677,13 +677,6 @@ export class TeamValidator {
 		set.item = item.name;
 		let ability = dex.abilities.get(Utils.getString(set.ability));
 		set.ability = ability.name;
-		if (
-			['eeveestarter', 'eeveestarteralt'].includes(species.id) &&
-			ability.id === 'unstableevo' &&
-			item.id === 'eeviumz'
-		) {
-			problems.push(`${species.name} cannot hold Eevium Z while using Unstable Evo.`);
-		}
 		let nature = dex.natures.get(Utils.getString(set.nature));
 		set.nature = nature.name;
 		if (!Array.isArray(set.moves)) set.moves = [];

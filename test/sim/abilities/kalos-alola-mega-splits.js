@@ -173,7 +173,7 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 		p.setAbility(ability);
 		battle.p2.active[1].setAbility('Royal Decree');
 		q.newlySwitched = true;
-		const move = Dex.getActiveMove('tackle');
+		const move = Dex.getActiveMove('swift');
 		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100);
 		const d = battle.runEvent('ModifyDamage', q, p, move, 100);
 		assert.equal(d, 100);
@@ -182,10 +182,11 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 		battle.runEvent('DamagingHit', p, q, move, 10);
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(p.boosts.spa, 0);
-		assert.equal(p.hp, 675);
+		assert.equal(p.hp, 600);
 		battle.runEvent('DamagingHit', p, q, move, 10);
-		assert.equal(p.hp, 675, 'duplicate DamagingHit dispatch for the same move must not heal again');
+		assert.equal(p.hp, 600);
 		battle.fieldEvent('Residual');
+		assert.equal(p.hp, 675);
 		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.boosts.spa, 1);
 	});

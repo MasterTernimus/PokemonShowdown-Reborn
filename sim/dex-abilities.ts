@@ -15,7 +15,6 @@ interface AbilityEventMethods {
 		immediate?: boolean,
 	) => void;
 	boostedField?: (this: Battle) => boolean;
-	healUltraEgo?: (this: Battle, pokemon: Pokemon, source: string) => void;
 	checkMode?: (this: Battle, pokemon: Pokemon) => void;
 	markRequiem?: (this: Battle, target: Pokemon, source: Pokemon) => void;
 	lowerOffense?: (this: Battle, target: Pokemon, source: Pokemon) => void;

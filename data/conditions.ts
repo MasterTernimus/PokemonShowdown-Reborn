@@ -31,8 +31,13 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 				return;
 			delete state.combatTurn;
 			state.combatTurns = (state.combatTurns || 0) + 1;
-			if (state.combatTurns % 2 === 1)
+			if (state.combatTurns <= 5 && state.combatTurns % 2 === 1)
 				this.boost({ atk: 1, spa: 1 }, holder, holder, this.dex.abilities.get('ultraego'));
+			if (state.hitTurn !== this.turn) return;
+			const pinch = !state.pinchUsed && holder.hp <= holder.maxhp / 2 &&
+				this.field.isTerrain(['ashenbeachterrain', 'fairytaleterrain']);
+			const healed = this.heal(holder.baseMaxhp / (pinch ? 8 : 16), holder, holder, this.dex.abilities.get('ultraego'));
+			if (pinch && healed) state.pinchUsed = true;
 		},
 	},
 	aimassistlock: {

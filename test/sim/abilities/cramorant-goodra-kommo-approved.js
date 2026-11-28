@@ -118,6 +118,23 @@ describe('Final Cramorant Goodra Kommo-o approved choices', () => {
 		hit(p, q, 'hypervoice', { multihit: 3 });
 		assert.equal(p.boosts.def, 1);
 	});
+	it('spends two boosts per entry across stat resets and ability changes', () => {
+		const [p, q] = setup('Kommo-o', 'Scale Rhythm');
+		for (const expected of [0, 0, -1]) {
+			hit(p, q, 'clangingscales', { damage: 1 });
+			assert.equal(p.boosts.def, expected);
+		}
+		p.clearBoosts();
+		p.setAbility('Soundproof');
+		p.setAbility('Scale Rhythm');
+		hit(p, q, 'hypervoice', { damage: 1 });
+		assert.equal(p.boosts.def, 0);
+		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+		assert.equal(battle.p1.active[0], p);
+		hit(p, q, 'hypervoice', { damage: 1 });
+		assert.equal(p.boosts.def, 1);
+	});
 	for (const mode of ['protect', 'substitute', 'miss', 'suppressed'])
 		it('Scale Rhythm excludes ' + mode, () => {
 			const [p, q] = setup('Kommo-o', 'Scale Rhythm');
