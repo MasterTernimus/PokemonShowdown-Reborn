@@ -63,6 +63,8 @@ describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', (
 			assert.deepEqual(s.abilities, require('./passive-approval-overlays').abilities(old.id, abilities), old.id);
 			for (const k of ['baseStats', 'types', 'weightkg']) assert.deepEqual(s[k], old[k], old.id + '/' + k);
 			const expectedLearnset = { ...old.learnset };
+			if (old.id === 'exploud') delete expectedLearnset.risingvoltage;
+			if (old.id === 'grapploct') delete expectedLearnset.surgingstrikes;
 			// The later Corrosive Strike grant includes Alolan Muk as well as ordinary Muk.
 			if (old.id === 'mukalola') {
 				expectedLearnset.corrosivestrike = ['9L1'];

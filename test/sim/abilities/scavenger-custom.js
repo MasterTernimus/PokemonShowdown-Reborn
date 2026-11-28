@@ -17,7 +17,8 @@ describe('Scavenger custom effects', () => {
 		assert.equal(Object.values(mandibuzz.baseStats).reduce((sum, stat) => sum + stat, 0), 540);
 		assert.deepEqual(mandibuzz.abilities, { 0: 'Scavenger', 1: 'Stamina', H: 'Carrion Watch' });
 		const learnset = Dex.species.getLearnsetData('mandibuzz').learnset;
-		for (const move of ['bulkup', 'spikes', 'taunt', 'thief', 'toxic', 'whirlwind', 'icywind']) {
+		assert(!learnset.spikes);
+		for (const move of ['bulkup', 'taunt', 'thief', 'toxic', 'whirlwind', 'icywind']) {
 			assert(learnset[move], `Mandibuzz should learn ${move}`);
 		}
 	});

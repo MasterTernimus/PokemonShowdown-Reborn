@@ -41,6 +41,7 @@ describe('Approved eleven dancer passives and Anchored Battery extension', () =>
 			let expectedLearnset = old.learnset && { ...old.learnset };
 			// Seed Flare is now exclusive to Shaymin, including these reviewed dancers.
 			if (expectedLearnset) delete expectedLearnset.seedflare;
+			if (expectedLearnset && old.id.startsWith('oricorio')) delete expectedLearnset.revivalblessing;
 			// The approved Invigorate-user grant adds a current-generation source.
 			if (old.id === 'lilliganthisui') expectedLearnset.safeguard = ['9M'];
 			if (expectedLearnset?.mudslap) {

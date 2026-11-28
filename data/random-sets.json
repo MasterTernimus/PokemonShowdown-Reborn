@@ -1689,7 +1689,7 @@
         "sets": [
             {
                 "role": "Setup Sweeper",
-                "movepool": ["Bug Buzz", "Hurricane", "Hydro Pump", "Quiver Dance"],
+                "movepool": ["Agility", "Bug Buzz", "Hurricane", "Hydro Pump"],
                 "teraTypes": ["Water"]
             },
             {
