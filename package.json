@@ -22,8 +22,7 @@
     "probe-image-size": "^7.2.3",
     "source-map-support": "^0.5.21",
     "sql-template-strings": "^2.2.2",
-    "sqlite": "^5.1.1",
-    "sqlite3": "^5.1.7"
+    "sqlite": "^5.1.1"
   },
   "secretDependencies": {
     "node-oom-heapdump": "^1.2.0"

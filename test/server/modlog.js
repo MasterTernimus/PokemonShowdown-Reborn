@@ -6,7 +6,7 @@
 'use strict';
 
 const ModlogConstructor = Config.usesqlite ? (require('../../dist/server/modlog')).Modlog : null;
-const modlog = ModlogConstructor ? new ModlogConstructor(':memory:', {}) : null;
+const modlog = ModlogConstructor ? new ModlogConstructor() : null;
 const assert = require('assert').strict;
 
 Config.usesqlitemodlog = true;
@@ -40,7 +40,9 @@ async function lastLine(database, roomid) {
 
 (Config.usesqlite ? describe : describe.skip)('Modlog', () => {
 	before(async () => {
-		if (modlog.readyPromise) await modlog.readyPromise;
+		modlog.setup();
+		await modlog.readyPromise;
+		assert.equal(modlog.databaseReady, true);
 	});
 
 	describe('Modlog#prepareSQLSearch', () => {
