@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "7382cab525794b37a81fd753d9374c56ec97d1e1aaa8b89cce5c07de85c6d4fb",
-  "packageManifestSHA256": "40a26137a8ce2a9b03d52d80c06f6d13aebded210af082d4ca202961fba69fa3",
-  "mechanicsSHA256": "795ada574d693b1e8320c312511a87784c6d8d15c229e088ba750c3d8d3f607c",
+  "packageEngineRevision": "5a357f15c65b476944900063c2363b1f0c0262baa546167426efa321bbcae356",
+  "packageManifestSHA256": "42212d94340597b05126399a81fb2bcd3d13a19930733e7ba3511d106172c10f",
+  "mechanicsSHA256": "970612925adb0b5aa3d88cdb6dcec99f6657599144513be8b2039c1a58ff28d5",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -183,7 +183,7 @@
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
-      "sha256": "4c1d1e74e8b9cca67cefb3be51326769c5449afccbc1c125462304bfdf39607c"
+      "sha256": "3e29a74045c5cdef99e3772f7bf9649761f5bfb54ac46b7e0f0471fdfb40b299"
     },
     {
       "file": "dist/data/conditions.js",
@@ -879,7 +879,7 @@
     },
     {
       "file": "dist/data/rival-support-descriptions.js",
-      "sha256": "16e43c37a1f464aa5fad8c778ad52f73dfa41f3d7dc0a29138a1b3ab14f44a08"
+      "sha256": "324086a32a28957fd48bfc83b61e52bd93d36441227c884ec04be2f279558e6d"
     },
     {
       "file": "dist/data/rks-system-memory.js",
@@ -895,7 +895,7 @@
     },
     {
       "file": "dist/data/room-setters.js",
-      "sha256": "52d4db8af23b9831d0f8a0ab7f9533a688e5bfa3d912e80adb998d710202fe62"
+      "sha256": "bdf0c5cdad05bbc05a1f975805787726dcf3533a0ff80e1198ab75422095a07a"
     },
     {
       "file": "dist/data/roster-expansion-text.js",
@@ -1418,7 +1418,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "c1cc4c2620a1f900f8810f9b067b37e903c4eb22ec6827b72c9dea3e6becce54",
+      "sha256": "30e3ce2114e7161f2d342bc6dac3e6cd323123bc839831ae2243c5564459e1bd",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

@@ -27,7 +27,7 @@ export function installRoomSetters(abilities: AbilityDataTable) {
 		this.boost({ def: -1 }, target, source, this.effect);
 	};
 	abilities.gravitywell.desc = `${abilities.gravitywell.desc} Once per entry, Solrock’s Solar Pledge lowers Defense by one stage after damaging a foe that Gravity grounds from Flying or Levitate.`;
-	abilities.gravitywell.shortDesc = `${abilities.gravitywell.shortDesc} Solrock’s Solar Pledge can lower Defense.`;
+	abilities.gravitywell.shortDesc = 'Starts Gravity on entry. Solrock’s Solar Pledge can lower Defense.';
 	abilities.lostepoch = {
 		name: 'Lost Epoch', num: 11992, rating: 5,
 		flags: { failroleplay: 1, failskillswap: 1, noentrain: 1, noreceiver: 1, notrace: 1, notransform: 1 },

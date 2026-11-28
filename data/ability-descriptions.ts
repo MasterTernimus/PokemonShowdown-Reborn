@@ -4428,7 +4428,7 @@ AbilityDescriptionOverrides.ruinedsky = {
 };
 AbilityDescriptionOverrides.apocalypticflame = {
 	shortDesc:
-		"Single-target hits mark foes. Their next attack deals 30% less damage. Steel deals 1.3x to Flying or Dragon foes.",
+		"Single-target hits weaken the foe’s next attack by 30%. Steel deals 1.3x to Flying or Dragon foes.",
 	desc: 'Steel moves deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).',
 };
 AbilityDescriptionOverrides.rupturedheaven = {

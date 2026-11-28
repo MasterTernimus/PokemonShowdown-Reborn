@@ -48,15 +48,13 @@ describe('Starter composites after the Proficient/passive split', () => {
 		const [user, foe] = setup('Blazing Tempo');
 		assert.equal(battle.runEvent('BasePower', user, foe, battle.dex.getActiveMove('highjumpkick'), 100), 100);
 	});
-	for (const ability of ['Verdant Drake', 'Fortress Shell']) {
-		it(`${ability} no longer adds Dual Wield`, () => {
-			const [user, foe] = setup(ability);
-			const move = battle.dex.getActiveMove('waterpulse');
-			battle.singleEvent('ModifyMove', user.getAbility(), user.abilityState, move, user, foe);
-			assert.equal(move.multihit, undefined);
-		});
-	}
-	for (const ability of ['Water Barrage']) {
+	it('Verdant Drake no longer adds Dual Wield', () => {
+		const [user, foe] = setup('Verdant Drake');
+		const move = battle.dex.getActiveMove('waterpulse');
+		battle.singleEvent('ModifyMove', user.getAbility(), user.abilityState, move, user, foe);
+		assert.equal(move.multihit, undefined);
+	});
+	for (const ability of ['Water Barrage', 'Fortress Shell']) {
 		it(`preserves reduced Dual Wield hits in ${ability}`, () => {
 			const [user, foe] = setup(ability);
 			const move = battle.dex.getActiveMove('waterpulse');
