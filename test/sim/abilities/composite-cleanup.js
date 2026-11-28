@@ -26,13 +26,14 @@ describe('Composite ability cleanup', () => {
 		assert(ability.onImmunity);
 	});
 
-	it('keeps Tidal Crown support without its removed Shell Armor damage hook', () => {
+	it('keeps Tidal Crown ally support alongside Tidal Monarch armor', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
 		const ability = battle.dex.abilities.get('fortressshell');
 		assert(ability.onModifyMove);
 		assert(ability.onResidual);
 		assert(ability.onAnyModifyDamage);
-		assert(!ability.onSourceModifyDamage);
+		assert(ability.onSourceModifyDamage);
+		assert.equal(ability.onCriticalHit, false);
 	});
 
 	it('should give Blazing Crown Unbound Blaze while retaining its hidden Filter hook', () => {

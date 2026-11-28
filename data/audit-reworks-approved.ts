@@ -1,5 +1,12 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { misalignedStarsEffect } from './nov16-balance-descriptions';
+export const relentlessHuntFields = [
+	'dragonsdenterrain', 'fairytaleterrain', 'rockyterrain', 'bigtopterrain',
+	'mountainterrain', 'snowymountainterrain', 'coldeclipseterrain', 'desertterrain',
+	'forestterrain', 'burningterrain', 'superheatedterrain', 'ashenbeachterrain',
+	'watersurfaceterrain', 'caveterrain', 'starlightarenaterrain', 'newworldterrain',
+];
+
 export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: string }> = {
 	cursedkeepsake: {
 		shortDesc: 'Once per entry: curses an attacker. Cursed foes deal 20% less; own Curse heals.',
@@ -19,11 +26,11 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 	bewitchingmajesty: {
 		shortDesc:
 			'Magic Bounce + Queenly Majesty; 5-turn Bewitched Aura. Smite can turn it into Bewitched Woods.',
-		desc: 'Reflects eligible status moves and protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists.',
+		desc: 'Reflects eligible status moves and protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists.',
 	},
 	relentlesshunt: {
-		shortDesc: 'Rough Skin; weak attacks gain priority; field power 1.3x–1.5x.',
-		desc: 'Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Attacks have 1.5x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain and Cold Eclipse; 1.3x on Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World. Each ability bonus applies once.',
+		shortDesc: 'Rough Skin; weak attacks gain priority; field power 1.3x.',
+		desc: 'Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Attacks have 1.3x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain, Cold Eclipse, Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World. Each ability bonus applies once.',
 	},
 };
 function entry(pokemon: Pokemon, id: string) {
@@ -55,6 +62,7 @@ function convert(battle: Battle, source: Pokemon, ability: string, aura: string,
 				'The claimed soul drew the battlefield into the beyond!' :
 				'The bewildered foe’s thoughts drew the woods into reality!',
 		);
+		return true;
 	}
 }
 export function installAuditReworks(a: AbilityDataTable) {
@@ -174,8 +182,10 @@ export function installAuditReworks(a: AbilityDataTable) {
 				(move as ActiveMove & { bewitchedReady?: boolean }).bewitchedReady = true;
 		},
 		onAfterMove(source, target, move) {
-			if ((move as ActiveMove & { bewitchedReady?: boolean }).bewitchedReady)
-				convert(this, source, 'bewitchingmajesty', 'bewitchedaura', 'bewitchedwoodsterrain');
+			if (!(move as ActiveMove & { bewitchedReady?: boolean }).bewitchedReady ||
+				!convert(this, source, 'bewitchingmajesty', 'bewitchedaura', 'bewitchedwoodsterrain')) return;
+			const recipient = source.adjacentAllies().find(p => p.hp && p.status) || source;
+			if (recipient.status) recipient.cureStatus();
 		},
 	};
 	a.relentlesshunt.onModifyPriority = function (priority, source, target, move) {
@@ -186,33 +196,7 @@ export function installAuditReworks(a: AbilityDataTable) {
 			return priority + 1;
 	};
 	a.relentlesshunt.onBasePower = function (bp, source, target, move) {
-		if (move.category === 'Status') return;
-		if (
-			this.field.isTerrain([
-				'dragonsdenterrain',
-				'fairytaleterrain',
-				'rockyterrain',
-				'bigtopterrain',
-				'mountainterrain',
-				'snowymountainterrain',
-				'coldeclipseterrain',
-			])
-		)
-			return this.chainModify(1.5);
-		if (
-			this.field.isTerrain([
-				'desertterrain',
-				'forestterrain',
-				'burningterrain',
-				'superheatedterrain',
-				'ashenbeachterrain',
-				'watersurfaceterrain',
-				'caveterrain',
-				'starlightarenaterrain',
-				'newworldterrain',
-			])
-		)
-			return this.chainModify(1.3);
+		if (move.category !== 'Status' && this.field.isTerrain(relentlessHuntFields)) return this.chainModify(1.3);
 	};
 	for (const [id, text] of Object.entries(AuditReworkDescriptions))
 		Object.assign(a[id as keyof AbilityDataTable], text);

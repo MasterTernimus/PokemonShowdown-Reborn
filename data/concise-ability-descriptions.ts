@@ -6,8 +6,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "First blocked opposing stat drop each entry raises Sp. Atk by 1.",
 	},
 	"springfur": {
-		"desc": "Fur Coat. Once per genuine entry, after an opposing damaging move breaks its Substitute and the whole attack finishes, the living user attempts +1 Attack. Consumed even if blocked or capped. Self-removal, Tidy Up and bypassing the Substitute do not qualify; ability restarts do not reset it.",
-		"shortDesc": "Fur Coat; once per entry, a foe breaking its Substitute grants +1 Attack after the move.",
+		"desc": "Fur Coat. Once per genuine entry, after an opposing damaging move breaks its Substitute and the whole attack finishes, the living user clears negative Speed stages and attempts +1 Attack. Consumed even if blocked or capped. Self-removal, Tidy Up and bypassing the Substitute do not qualify; ability restarts do not reset it.",
+		"shortDesc": "Fur Coat. First opposing Substitute break grants +1 Attack and clears Speed drops.",
 	},
 	"marshconduit": {
 		"desc": "Water Absorb: absorbs other Pokemon's Water moves to heal 1/4 max HP and has local field healing. Its first absorption each entry also lowers all active foes' Speed one stage and clears its own confusion and negative accuracy stages, preserving positive accuracy. Later absorptions retain normal healing only.",
@@ -244,8 +244,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "This Pokemon switches out when it reaches 1/2 or less of its max HP.",
 	},
 	"zenmode": {
-		"desc": "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
-		"shortDesc": "Darmanitan goes Zen at <=1/2 HP; fields force matching Zen formes.",
+		"desc": "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
+		"shortDesc": "Zen at half HP or on matching fields. Galar heals 1/8 on its first low-HP transformation.",
 	},
 	"zerotohero": {
 		"desc": "Gains Fighting-type STAB. Palafin changes to Hero Form after switching out or entering Water fields. In Doubles, Multi or Free-for-All, survives one KO at 1 HP. Hero Form has no additional healing or ally damage reduction.",
@@ -280,7 +280,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Liquid Voice + Soundproof; sound bypasses ordinary guards; 30% +1 SpA after foe HP damage.",
 	},
 	"dozinggiant": {
-		"desc": "Oblivious. While actually asleep, takes 25% less Special attack damage and opponents cannot force it to switch. Voluntary switching still works. Sleep Talk cannot select Rest.",
+		"desc": "Oblivious. While actually asleep, takes 25% less Special attack damage and opponents cannot force it to switch. Sleep Talk excludes Rest and restores 1/8 max HP if it calls Order Up and damages a foe.",
 		"shortDesc": "While asleep, takes 25% less special damage and cannot be forced out; Sleep Talk excludes Rest.",
 	},
 	"skywarden": {
@@ -288,8 +288,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Wind Rider; successful Defog sets Mist and first per entry heals 1/8 HP.",
 	},
 	"saltcrust": {
-		"desc": "Prevents opposing stat drops. While Defense is positively boosted, opponents cannot remove its held item. Does not prevent its boosts being reset, stolen or ignored.",
-		"shortDesc": "While Defense is boosted, its held item cannot be removed.",
+		"desc": "Prevents opposing stat drops. A positive Defense stage protects its item. Once per entry, Garganacl’s first Wide Guard block cures an adjacent ally’s major status.",
+		"shortDesc": "Clear Body. Protects its item with raised Defense. Wide Guard can cure its ally.",
 	},
 	"quarrycannon": {
 		"desc": "Mega Launcher: pulse and bullet moves gain 50% power. Damaging pulse and bullet moves become Physical, using Attack against Defense, except Z/Max moves. Accuracy, secondary effects, hit counts, and recharge rules are unchanged.",
@@ -332,8 +332,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "First Flying attack has 1.2x power; successful Roost restores the charge once per entry.",
 	},
 	"conquerorswill": {
-		"desc": "Unnerve prevents opposing Pokemon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables these active effects.",
-		"shortDesc": "Kowtow Cleave breaks opposing screens.",
+		"desc": "Unnerve prevents opposing Pokémon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute. The first screen removal each entry restores 1/8 max HP.",
+		"shortDesc": "Unnerve. Kowtow Cleave breaks screens and heals 1/8 HP once per entry.",
 	},
 	"fruitfulbough": {
 		"desc": "Harvest: at each turn end, has a 50% chance to restore its last consumed Berry or eligible field seed if it has no item; always restores in sun, Grassy Terrain or Flower Garden 2. Consuming its own Berry heals each active ally by 1/8 of that ally's max HP once per turn. The holder receives only the Berry's normal benefit. Removed, stolen or restored items and consumed seeds do not trigger ally healing.",
@@ -368,16 +368,16 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Psychic Noise damage lowers surviving foes' Attack once per target per move.",
 	},
 	"siegemagnet": {
-		"desc": "Magnet Pull. Once per entry, the first Electric attack to damage a foe also attempts Heal Block on that foe for this turn and the following turn. Normal volatile-status protection applies; Heal Block is not shortened. Misses, protection and Substitute-only hits preserve the charge.",
-		"shortDesc": "First Electric attack damage each entry applies two-turn Heal Block.",
+		"desc": "Magnet Pull. Once per entry, the first Electric attack to damage a foe also attempts Heal Block on that foe for this turn and the following turn. If Volt Switch applies this Heal Block and the user pivots out, its side loses Sticky Web before the replacement enters. An existing Heal Block is not shortened. Misses, protection and Substitute-only hits preserve the charge.",
+		"shortDesc": "First Electric hit applies two-turn Heal Block. A successful Volt Switch handoff clears Sticky Web.",
 	},
 	"patientmarksman": {
 		"desc": "Sniper: gains one accuracy stage on entry and has its critical-damage modifier. Successfully using Focus Energy also clears its confusion and negative accuracy stages, preserving positive accuracy and other stages. Failed Focus Energy grants no cleanse.",
 		"shortDesc": "Successful Focus Energy clears its confusion and negative accuracy.",
 	},
 	"cradleward": {
-		"desc": "Sweet Veil prevents sleep and Yawn for itself and allies, including Rest, without curing sleep. Successfully setting Trick Room also sets normal five-turn Safeguard on its own side. Turning Trick Room off does not count.",
-		"shortDesc": "Setting Trick Room also sets five-turn Safeguard on its side.",
+		"desc": "Sweet Veil prevents sleep and Yawn for itself and allies, including Rest, without curing sleep. Starting Trick Room sets five-turn Safeguard. Once per entry, starting Trick Room also cures one adjacent ally’s major status before Safeguard.",
+		"shortDesc": "Starting Trick Room sets Safeguard and can cure an ally’s status.",
 	},
 	"sunreserve": {
 		"desc": "Flash Fire, including its Fire power boost and field effects. Absorbing a Fire attack additionally heals 1/8 max HP at most once per turn, subject to healing restrictions. Cold Eclipse has Flash Fire's entry Defense/Sp. Def boosts and disables Fire absorption, so no absorption heal occurs there. Field-granted Flash Fire boosts do not trigger healing.",
@@ -404,8 +404,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "In effective sun, Electric attacks break opposing screens before damage.",
 	},
 	"frillflash": {
-		"desc": "Dazzling. When its Electrify actually converts an opposing move from another type to Electric, attempts to Disable that converted move after it finishes, through the end of the following turn. Normal Disable eligibility and protection apply. No bonus for failed Electrify, inability to act, an already-Electric move, or an allied move.",
-		"shortDesc": "Its Electrify conversion Disables the opposing move after execution through next turn.",
+		"desc": "Dazzling. When its Electrify actually converts an opposing move from another type to Electric, attempts to Disable that converted move after it finishes, through the end of the following turn. Once per entry, the holder heals 1/8 max HP if its own Ground typing stops that converted attack.",
+		"shortDesc": "Electrify Disables the converted move. Its Ground immunity can also restore 1/8 HP.",
 	},
 	"stokebelly": {
 		"desc": "Gluttony. Consuming a Berry clears its negative Attack stages, preserving positive Attack and other stages.",
@@ -580,8 +580,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Friend Guard + Healer; once/entry, rescues self or an adjacent ally crossing half HP with 1/4 healing.",
 	},
 	"apocalypticflame": {
-		"desc": "Steel moves deal 1.3x damage to Flying or Dragon targets. A single-target attack that damages a foe weakens its next single-target physical hit by 25%. Gigaton Hammer also lowers the higher of Attack and Sp. Atk by 1 stage (Attack on ties). The mark lasts through the following turn. Spread moves skip the mark.",
-		"shortDesc": "Single-target hits weaken the foe's next physical hit. Steel deals 1.3x to Flying or Dragon foes.",
+		"desc": "Steel moves deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).",
+		"shortDesc": "Single-target hits mark foes. Their next attack deals 30% less damage. Steel deals 1.3x to Flying or Dragon foes.",
 	},
 	"rupturedheaven": {
 		"desc": "Sharpness boosts slicing moves by 1.5, except on Cold Eclipse Terrain. Only slicing moves become non-contact. Other contact moves remain contact moves.",

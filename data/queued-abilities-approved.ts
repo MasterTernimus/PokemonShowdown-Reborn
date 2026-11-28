@@ -17,8 +17,8 @@ export const QueuedAbilityDescriptions = {
 	},
 	springfur: {
 		shortDesc:
-			'Fur Coat; once per entry, a foe breaking its Substitute grants +1 Attack after the move.',
-		desc: 'Full Fur Coat. Once per genuine entry, after an opposing damaging move breaks its Substitute and the whole attack finishes, the living user attempts +1 Attack. Consumed even if blocked or capped. Self-removal, Tidy Up and bypassing the Substitute do not qualify; ability restarts do not reset it.',
+			'Fur Coat; once per entry, a foe breaking its Substitute grants +1 Attack and clears Speed drops after the move.',
+		desc: 'Full Fur Coat. Once per genuine entry, after an opposing damaging move breaks its Substitute and the whole attack finishes, the living user clears its negative Speed stages and attempts +1 Attack. Consumed even if blocked or capped. Self-removal, Tidy Up and bypassing the Substitute do not qualify; ability restarts do not reset it.',
 	},
 	magneticcommand: {
 		shortDesc: 'Full local Frisk + Stalwart.',
@@ -223,6 +223,10 @@ export function installQueuedAbilities(abilities: AbilityDataTable) {
 			)
 				return;
 			holder.m.springFurSpent = true;
+			if (holder.boosts.spe < 0) {
+				holder.setBoost({ spe: 0 });
+				this.add('-setboost', holder, 'spe', 0, '[from] ability: Spring Fur');
+			}
 			this.boost({ atk: 1 }, holder, holder, this.effect);
 		},
 	};

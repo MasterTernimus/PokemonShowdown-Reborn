@@ -112,10 +112,15 @@ export function rewardWideGuard(battle: Battle, holder: Pokemon, attacker: Pokem
 		!holder?.isActive ||
 		!holder.hp ||
 		holder.isAlly(attacker) ||
-		move.category === 'Status' ||
-		!holder.hasAbilityOrPassive('bulwarkrelay')
+		move.category === 'Status'
 	)
 		return;
+	if (holder.species.baseSpecies === 'Garganacl' && holder.hasAbility('saltcrust') &&
+		firstThisEntry(holder, 'saltcrust')) {
+		const ally = holder.adjacentAllies().find(pokemon => pokemon.hp && pokemon.status);
+		ally?.cureStatus();
+	}
+	if (!holder.hasAbilityOrPassive('bulwarkrelay')) return;
 	const allies = holder.allies().filter(ally => ally.hp && ally.hp < ally.maxhp);
 	allies.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp);
 	if (allies.length && firstThisEntry(holder, 'bulwarkrelay'))

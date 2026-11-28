@@ -69,7 +69,14 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 	compose('streettyrant', ['intimidate', 'moldbreaker']);
 	compose('adaptivepower', ['magicguard', 'hugepower']);
 	compose('phantomfist', ['unseenfist', 'aftermath', 'selfsufficient']);
-	compose('toxicrenewal', ['adaptability', 'poisontouch']);
+	compose('toxicrenewal', ['adaptability']);
+	abilities.toxicrenewal.onSourceAfterDamageApplied = function (damage, target, source, move) {
+		if (move.effectType !== 'Move' || damage <= 0 || !target.hp || source.isAlly(target) || target.status ||
+			!this.movehasType(move, 'Poison') || move.category === 'Status' ||
+			!['normal', 'adjacentFoe', 'any', 'randomNormal'].includes(move.target) ||
+			source.m.toxicRenewalEntry === source.m.ultraRivalryEntryToken) return;
+		if (target.trySetStatus('psn', source, this.effect)) source.m.toxicRenewalEntry = source.m.ultraRivalryEntryToken;
+	};
 	compose('freezerburn', ['slushrush', 'levitate']);
 	compose('solarhydra', ['hydrabond', 'grassysurge']);
 	compose('royalsun', ['supremeoverlord', 'drought']);

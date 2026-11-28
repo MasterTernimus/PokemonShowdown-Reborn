@@ -150,7 +150,8 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		assert.equal(m.target, 'allAdjacentFoes');
 		assert.equal(ally.hp, 4000);
 		assert(foe.hp < 4000 && other.hp < 4000);
-		assert.equal(user.hp - 1000, Math.round((4000 - foe.hp) / 4) + Math.round((4000 - other.hp) / 4));
+		assert.deepEqual(m.drain, [2, 5]);
+		assert.equal(user.hp - 1000, Math.round((4000 - foe.hp) * 2 / 5) + Math.round((4000 - other.hp) * 2 / 5));
 		battle.field.setTerrain('electricterrain', user);
 		assert.deepEqual(use('paraboliccharge', user, foe).drain, [3, 4]);
 	});
@@ -159,6 +160,11 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		const { user, ally, foe, other } = start('luxraymega');
 		use('tackle', other, foe);
 		const m = use('wildcharge', user, foe);
+		assert.equal(m.basePower, 80);
+		assert(m.flags.bite && m.flags.contact);
+		assert(!Dex.moves.get('wildcharge').flags.bite);
+		user.setAbility('Night Hunt');
+		assert.equal(battle.runEvent('BasePower', user, foe, m, m.basePower), 120);
 		assert.deepEqual(m.recoil, [1, 4]);
 		assert(user.hp < 4000);
 		use('tackle', ally, foe);

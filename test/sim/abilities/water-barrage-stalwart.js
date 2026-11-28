@@ -11,10 +11,34 @@ function setup(species = 'Blastoise', ability = 'Water Barrage', doubles = false
 }
 describe('Tidal Monarch armor and separate Bombardment Stalwart', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
-	it('Tidal Crown retains Stalwart but excludes Dual Wield', () => {
+	it('Tidal Crown retains Stalwart and adds Tidal Monarch’s Dual Wield', () => {
 		const [p, q] = setup('Mew', 'Tidal Crown'); battle.field.terrain = 'newworldterrain'; p.boosts.spa = 0;
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.spa, 1);
-		const move = Dex.getActiveMove('waterpulse'); battle.runEvent('ModifyMove', p, q, move, move); assert.equal(move.multihit, undefined); assert(move.tracksTarget); assert(p.hasAbility('stalwart'));
+		const move = Dex.getActiveMove('waterpulse'); battle.runEvent('ModifyMove', p, q, move, move); assert.equal(move.multihit, 2); assert(move.tracksTarget); assert(p.hasAbility('stalwart'));
+	});
+	it('gains the full Monarch package once when Blastoise Gigantamaxes from Rain Dish', () => {
+		battle = common.createBattle({ formatid: 'gen9factoryfield' }, [[
+			{ species: 'Blastoise', gigantamax: true, ability: 'Rain Dish', moves: ['darkpulse', 'waterpulse', 'splash'] },
+		], [{ species: 'Blissey', ability: 'No Ability', moves: ['splash'] }]]);
+		battle.makeChoices('team 1', 'team 1');
+		const p = battle.p1.active[0], q = battle.p2.active[0];
+		battle.makeChoices('move darkpulse dynamax', 'move splash');
+		assert.equal(p.species.id, 'blastoisegmax');
+		assert.equal(p.ability, 'fortressshell');
+		for (const component of ['waterbarrage', 'dualwield', 'shellarmor', 'guardianpresence', 'stalwart']) {
+			assert(p.hasAbility(component), component);
+		}
+		assert(battle.log.some(line => line === '|-hitcount|p2a: Blissey|2'), battle.log.join('\n'));
+		const tackle = Dex.getActiveMove('tackle');
+		assert.equal(battle.runEvent('CriticalHit', p, q, tackle), false);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, tackle, 100), 80);
+		assert.equal(battle.runEvent('ModifyAccuracy', q, p, tackle, 80), 88);
+		battle.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
+		assert.equal(p.boosts.spd, 2);
+		battle.field.terrain = 'dragonsdenterrain';
+		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
+		assert.equal(p.boosts.def, 1);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, tackle, 100), 100);
 	});
 	for (const [species, ability] of [['Blastoise', 'Water Barrage'], ['Blastoise-Mega', 'Siege Launcher'], ['Mew', 'Water Barrage'], ['Mew', 'Siege Launcher']]) {
 		for (const field of ['newworldterrain', 'starlightarenaterrain', 'fairytaleterrain', 'chessboardterrain'])it(species + '/' + ability + ' has the approved Stalwart entry on ' + field, () => {

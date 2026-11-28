@@ -655,6 +655,12 @@ export function applyApprovedSignatures(base: AbilityDataTable) {
 				return;
 			source.switchFlag = false;
 			this.add('-activate', holder, 'ability: Transfixing Gaze');
+			if (holder.m.gazeDisableEntry === holder.m.ultraRivalryEntryToken) return;
+			holder.m.gazeDisableEntry = holder.m.ultraRivalryEntryToken;
+			if (source.lastMove?.id === move.id && !source.getVolatile('disable') &&
+				source.addVolatile('disable', holder, this.effect)) {
+				source.volatiles.disable.duration = 2;
+			}
 		},
 		name: 'Transfixing Gaze',
 		num: num++,

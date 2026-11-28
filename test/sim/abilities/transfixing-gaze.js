@@ -21,6 +21,8 @@ describe('Transfixing Gaze', () => {
 			const hp = holder.hp;
 			battle.actions.runMove(move, foe, move.target === 'self' ? 0 : foe.getLocOf(holder));
 			assert(!foe.switchFlag);
+			assert.equal(foe.volatiles.disable?.move, id);
+			assert.equal(foe.volatiles.disable.duration, 2);
 			if (move.category !== 'Status') assert(holder.hp < hp);
 			if (id === 'partingshot') assert.equal(holder.boosts.atk, -1);
 		});

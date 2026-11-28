@@ -83,12 +83,18 @@ describe('Mega signature battle effects from Parasect through Zygarde', () => {
 		hit(user, target, 'venoshock');
 		assert(user.volatiles.venomflash);
 		const hp = target.hp;
+		user.hp = 100;
 		hit(user, target, 'flamethrower');
+		assert.equal(user.hp, 350);
 		const boosted = hp - target.hp;
 		assert(boosted > plain && Math.abs(boosted / plain - 1.15) < 0.04);
 		assert(!user.volatiles.venomflash);
 		hit(user, target, 'venoshock');
 		assert(!user.volatiles.venomflash);
+		battle.turn++;
+		hit(user, target, 'venoshock');
+		hit(user, target, 'flamethrower');
+		assert.equal(user.hp, 350);
 	});
 	it('Pride Roar drops both damaged foes once in sun', () => {
 		const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
@@ -100,8 +106,13 @@ describe('Mega signature battle effects from Parasect through Zygarde', () => {
 		a.hp = a.maxhp = b.hp = b.maxhp = 2000;
 		user.formeChange('Pyroar-Mega', Dex.items.get('pyroarite'), true);
 		battle.field.setWeather('sunnyday', user);
+		const ally = battle.p1.active[1];
+		ally.setBoost({ spa: -2 });
 		hit(user, a, 'hypervoice');
+		assert.equal(ally.boosts.spa, 0);
+		ally.setBoost({ spa: -1 });
 		hit(user, a, 'hypervoice');
+		assert.equal(ally.boosts.spa, -1);
 		assert.deepEqual([a.boosts.spa, b.boosts.spa], [-1, -1]);
 	});
 	it('Sunwheel spends one grassy charge skip; subsequent uses still charge', () => {

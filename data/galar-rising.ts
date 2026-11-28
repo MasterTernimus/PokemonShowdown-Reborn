@@ -16,7 +16,7 @@ export const GalarRisingDescriptions: Record<string, { shortDesc: string, desc: 
 	},
 	grandstriker: {
 		shortDesc: 'Striker + Defiant + Rising Striker; G-Max Fireball also gains 1.4x power.',
-		desc: 'Striker boosts kicks and G-Max Fireball by 1.4x. Defiant grants +2 Attack when an opponent lowers its stats. Once per switch-in, damaging a foe with Fire grants +1 Speed; shared with Rising Striker.',
+		desc: 'Striker boosts kicks and G-Max Fireball by 1.4x. Defiant grants +2 Attack when an opponent lowers its stats. Once per switch-in, damaging a foe with Fire grants +1 Speed; shared with Rising Striker. The first G-Max Fireball each entry to damage a foe clears the user’s negative Attack stages after damage.',
 	},
 	grandrhythm: {
 		shortDesc: 'Forest Surge + Rising Rhythm.',
@@ -68,6 +68,19 @@ export function installGalarRising(a: AbilityDataTable) {
 	a.grandstriker.onBasePower = function (power, source, target, move) {
 		if (move.id === 'gmaxfireball') return this.chainModify(1.4);
 		return this.dex.abilities.get('striker').onBasePower?.call(this, power, source, target, move);
+	};
+	a.grandstriker.onSourceAfterDamageApplied = function (damage, target, user, move) {
+		if (damage > 0 && !user.isAlly(target) && move.id === 'gmaxfireball') {
+			(move as ActiveMove & { grandFireballHit?: boolean }).grandFireballHit = true;
+		}
+	};
+	a.grandstriker.onAfterMove = function (user, target, move) {
+		if (!(move as ActiveMove & { grandFireballHit?: boolean }).grandFireballHit || !user.hp ||
+			user.m.fireballEntry === user.m.ultraRivalryEntryToken) return;
+		user.m.fireballEntry = user.m.ultraRivalryEntryToken;
+		if (user.boosts.atk >= 0) return;
+		user.setBoost({ atk: 0 });
+		this.add('-setboost', user, 'atk', 0, '[from] ability: Grand Striker');
 	};
 	composeSelectedAbility(a, 'grandrhythm', ['risingrhythm']);
 	a.grandrhythm.onStart = a.forestsurge.onStart;

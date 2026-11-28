@@ -39,6 +39,8 @@ export function checkWarning(
 			}
 		}
 	} else {
+		const coldLogic = pokemon.hasAbility('coldlogic');
+		if (coldLogic) pokemon.volatiles.warnedmoves?.coldLogicReadings?.delete(target);
 		let power = 1;
 		let moves: Move[] = [];
 		for (const slot of target.moveSlots) {
@@ -56,6 +58,11 @@ export function checkWarning(
 		}
 		if (!moves.length) return;
 		const move = battle.sample(moves);
+		if (coldLogic) {
+			pokemon.addVolatile('warnedmoves', pokemon);
+			const memory = pokemon.volatiles.warnedmoves;
+			if (memory) (memory.coldLogicReadings ||= new Map()).set(target, move.category);
+		}
 		rememberWarning(pokemon, ability, move, omenReports ? target : undefined);
 		if (omenReports) reportOmen(battle, pokemon, target, move, omenReports);
 		else battle.add('-activate', pokemon, 'ability: Forewarn', move, `[of] ${target}`);

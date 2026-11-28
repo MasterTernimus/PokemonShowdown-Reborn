@@ -14,7 +14,7 @@ describe('Approved roster follow-up', () => {
 		battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [team, [
 			{ species: 'Blissey', ability: foeAbility, moves: ['splash', 'tackle', 'psychic'] },
 			{ species: 'Mew', ability: 'No Ability', moves: ['splash'] },
-			{ species: 'Mew', ability: 'No Ability', moves: ['splash'] },
+			{ species: 'Mew', ability: 'No Ability', item: 'Leftovers', moves: ['splash'] },
 		]]);
 		battle.makeChoices('team 1, 2, 3'.slice(0, reserve ? 12 : 9), 'team 1, 2, 3');
 		battle.p2.active[0].storedStats.def = 250;
@@ -174,6 +174,7 @@ describe('Approved roster follow-up', () => {
 		assert.equal(p.boosts.atk, 1); assert(p.abilityState.charged);
 		const reserve = battle.p2.pokemon[2];
 		battle.actions.switchIn(reserve, 0); battle.actions.runSwitch(reserve);
+		assert(battle.log.some(line => line.includes('|Leftovers|[from] ability: Dread Jaw')));
 		assert.equal(reserve.boosts.atk, -1); assert(!p.abilityState.charged);
 	});
 	it('Floe Hunter no longer grants automatic biting critical hits', () => {

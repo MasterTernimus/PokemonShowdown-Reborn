@@ -1,3 +1,4 @@
+import { removeSpikesLayer } from './dune-carver';
 import { UltraBeastSlots, installUltraBeasts } from './ultra-beast-lineups';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { composeSelectedAbility } from './selected-mega-simplifications';
@@ -64,8 +65,8 @@ export const NovemberRosterDescriptions: Record<string, { shortDesc: string, des
 		desc: 'After a sound move damages a foe, heals 1/16 maximum HP once per turn.',
 	},
 	galefan: {
-		shortDesc: 'First damaging wind hit each entry lowers the foe’s accuracy by 1.',
-		desc: 'The first wind move that damages a foe each entry lowers that foe’s accuracy by one stage.',
+		shortDesc: 'First damaging wind hit each entry clears allied Sticky Web and one Spikes layer.',
+		desc: 'The first wind move each entry that damages an opponent clears Sticky Web and one layer of Spikes from the user’s side.',
 	},
 	lightweightswarm: {
 		shortDesc: 'Light Metal + Swarm.',
@@ -128,14 +129,14 @@ export function installNovemberRoster(abilities: AbilityDataTable) {
 		onSourceDamagingHit(damage, target, source, move) {
 			if (
 				damage <= 0 ||
-				!target.hp ||
 				source.isAlly(target) ||
 				!move.flags.wind ||
 				source.m.galeFanSpent
 			)
 				return;
 			source.m.galeFanSpent = true;
-			this.boost({ accuracy: -1 }, target, source, this.effect);
+			if (source.side.removeSideCondition('stickyweb')) this.add('-sideend', source.side, 'Sticky Web');
+			removeSpikesLayer(this, source.side);
 		},
 	};
 	// Magic Bounce now belongs to Hatterene's passive, not its G-Max selectable ability.

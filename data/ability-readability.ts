@@ -84,16 +84,16 @@ export const PlainLanguageAbilityDescriptions: Record<string, { shortDesc: strin
 		desc: 'Has Infiltrator. Psychic attacks that damage a foe directly apply Torment if it survives, preventing it from using the same move twice in a row. Normal Torment protections apply. Can apply Torment again after it ends.',
 	},
 	deepresonance: {
-		shortDesc: 'Soundproof; Psychic Noise also lowers the foe\'s Attack by 1 stage.',
-		desc: 'Has Soundproof. After Psychic Noise damages a foe directly, lowers its Attack by 1 stage if it survives. Activates once per target per move. Normal stat-drop protection applies, and Psychic Noise keeps its usual effects.',
+		shortDesc: 'Soundproof; Psychic Noise lowers the foe\'s higher attacking stat.',
+		desc: 'Has Soundproof. After Psychic Noise damages a foe directly, lowers its higher attacking stat by 1 stage if it survives (Attack on a tie). Activates once per target per move. Normal stat-drop protection applies, and Psychic Noise keeps its usual effects.',
 	},
 	reinflate: {
 		shortDesc: 'Punk Rock; damaging a foe with a sound attack heals 1/4 HP, once per turn.',
 		desc: 'Sound attacks gain 30% power (50% on Big Top or Cave), and incoming sound damage is halved. Once per turn, heals 1/4 max HP after a sound attack damages a foe directly, if still active and alive. Heal Block applies. Switching or changing abilities does not reset the turn limit.',
 	},
 	battlespoils: {
-		shortDesc: 'Damaging a foe with a contact attack heals 1/16 HP, once per turn.',
-		desc: 'Once per turn, heals 1/16 max HP after a contact attack damages a foe directly, if still active and alive. Healing happens after the entire attack, even if it hits multiple times. Substitute-only damage does not count, and normal healing restrictions apply.',
+		shortDesc: 'Own contact hits or an adjacent ally’s Steel hits heal 1/16 HP once per turn.',
+		desc: 'Once per turn, restores 1/16 max HP after its contact attack or an adjacent ally’s Steel attack damages a foe’s HP. Healing occurs after the whole move.',
 	},
 	scalerhythm: {
 		shortDesc: 'Damaging a foe with a sound attack raises Defense by 1 stage after the attack.',
@@ -116,8 +116,8 @@ export const PlainLanguageAbilityDescriptions: Record<string, { shortDesc: strin
 		desc: 'Stores half the damage taken from opposing attacks as healing, up to 1/4 max HP. The next Fire attack that damages a foe directly uses all stored healing. This does not reduce incoming damage. Residual, recoil, ally and Substitute-only damage do not fill the reserve. Switching clears it.',
 	},
 	raisedquills: {
-		shortDesc: 'After using a status move, poisons the next foe that damages it.',
-		desc: 'Successfully using a status move prepares one poison retaliation. The next foe to damage it directly is poisoned if possible, even without contact. That hit spends the retaliation even if poison is blocked. Repeated status moves do not stack it; switching clears it.',
+		shortDesc: 'After a status move, poisons the next eligible foe that damages it.',
+		desc: 'Successfully using a status move prepares one poison retaliation. The next foe to damage it directly is poisoned if possible, even without contact. The charge lasts until it successfully poisons an attacker. Repeated status moves do not stack it; switching clears it.',
 	},
 	solarbud: {
 		shortDesc: 'End a turn in sun, then damage a foe with Grass to cure status and heal 1/8 HP. Once per switch-in.',

@@ -76,12 +76,14 @@ export const MegaSignaturesNov26B: Record<string, Signature> = {
 	},
 	hawluchamega: {
 		base: 'flyingpress', name: 'Atlas Press', num: 33247,
-		desc: '115 power. Once per entry, damaging a heavier foe clears the user’s negative Defense stages.',
+		desc: '115 power. Once per entry, damaging a heavier foe clears the user’s negative Attack and Defense stages.',
 		changes: { basePower: 115, onAfterHit(target, source, move) {
-			if (source.boosts.def < 0 && target.getWeight() > source.getWeight() && damagedFoe(target, source, move) &&
-				takeEntryUse(source, 'atlasPressEntry')) {
-				source.setBoost({ def: 0 });
-				this.add('-setboost', source, 'def', 0, '[from] move: Atlas Press');
+			const lowered = (['atk', 'def'] as const).filter(stat => source.boosts[stat] < 0);
+			if (!lowered.length || target.getWeight() <= source.getWeight() || !damagedFoe(target, source, move) ||
+				!takeEntryUse(source, 'atlasPressEntry')) return;
+			for (const stat of lowered) {
+				source.setBoost({ [stat]: 0 });
+				this.add('-setboost', source, stat, 0, '[from] move: Atlas Press');
 			}
 		} },
 	},
@@ -178,12 +180,14 @@ export const MegaSignaturesNov26B: Record<string, Signature> = {
 	},
 	metagrossmega: {
 		base: 'meteormash', name: 'Meteor Ram', num: 33260,
-		desc: '105 power and 100% accuracy. After dealing damage with a Convergence-charged hit, raises the user’s Defense one stage once per use. Keeps Meteor Mash’s Attack boost chance.',
+		desc: '105 power and 100% accuracy. After dealing damage with a Convergence-charged hit, raises Defense by 1, or Sp. Def instead if Cold Logic warned of a special move from that foe. Keeps Meteor Mash’s Attack boost chance.',
 		changes: { basePower: 105, accuracy: 100, onAfterHit(target, source, move) {
 			const ram = move as ActiveMove & { convergenceAttack?: boolean, meteorRamUsed?: boolean };
 			if (ram.convergenceAttack && !ram.meteorRamUsed && damagedFoe(target, source, move)) {
 				ram.meteorRamUsed = true;
-				this.boost({ def: 1 }, source, source, move);
+				const special = source.hasAbility('coldlogic') &&
+					source.volatiles.warnedmoves?.coldLogicReadings?.get(target) === 'Special';
+				this.boost(special ? { spd: 1 } : { def: 1 }, source, source, move);
 			}
 		} },
 	},

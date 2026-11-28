@@ -166,14 +166,14 @@ describe('October 19 approved restorations', () => {
 		battle.actions.runMove('watergun', q, q.getLocOf(p));
 		assert.equal(p.hp, 3200);
 	});
-	it('Fortress Shell removes Dual Wield only from its effective package', () => {
+	it('Fortress Shell combines Tidal Monarch’s Dual Wield with Stalwart', () => {
 		const [p, q] = setup('Mew', 'Fortress Shell');
 		const m = Dex.getActiveMove('waterpulse');
 		battle.runEvent('ModifyMove', p, q, m, m);
-		assert(!m.multihit);
+		assert.equal(m.multihit, 2);
 		assert(m.tracksTarget);
-		assert(!p.hasAbility('dualwield'));
-		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 100);
+		assert(p.hasAbility('dualwield'));
+		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 60);
 		p.setAbility('Water Barrage');
 		const n = Dex.getActiveMove('waterpulse');
 		battle.runEvent('ModifyMove', p, q, n, n);
@@ -191,7 +191,7 @@ describe('October 19 approved restorations', () => {
 		}
 		assert.deepEqual(losses, [0, 0, 0]);
 		assert.equal(p.hp, 1000);
-		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 80);
 	});
 	it('Guardian Presence boosts and guards allies once, never the holder', () => {
 		const [p, q] = setup('Mew', 'Guardian Presence', true);

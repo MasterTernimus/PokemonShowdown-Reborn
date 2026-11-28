@@ -6,8 +6,8 @@ describe('Field restoration history', () => {
 	afterEach(() => battle?.destroy());
 	function setup() {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
-			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
+			[{ species: 'Mew', ability: 'No Ability', moves: ['splash', 'gravity', 'harden'] }],
+			[{ species: 'Mew', ability: 'No Ability', moves: ['splash', 'harden'] }],
 		]);
 		battle.makeChoices('team 1', 'team 1');
 		return battle.p1.active[0];
@@ -65,10 +65,10 @@ describe('Field restoration history', () => {
 		const p = setup();
 		battle.field.startTerrain('rockyterrain');
 		battle.field.setTerrain('starlightarenaterrain', p);
-		battle.field.setTerrainDuration(5, false);
+		battle.field.setTerrainDuration(5);
 		assert(battle.field.setTerrain('caveterrain', p));
 		assert.equal(battle.field.terrain, 'caveterrain');
-		battle.field.setTerrainDuration(turns, false);
+		battle.field.setTerrainDuration(turns);
 		const expected = turns < 5 ? 'starlightarenaterrain' : 'rockyterrain';
 		assert.equal(battle.field.getPublicFieldReturn(), battle.dex.conditions.get(expected).name);
 		for (let i = 0; i < turns; i++) battle.makeChoices('move splash', 'move splash');
@@ -81,6 +81,31 @@ describe('Field restoration history', () => {
 			assert.match(restored, /Rocky Terrain\|\[turns\] 0/);
 		}
 	});
+	for (const turns of [2, 7]) it('keeps a private duration of ' + turns + ' from disclosing the destination', () => {
+		const p = setup();
+		battle.field.startTerrain('rockyterrain');
+		battle.field.setTerrain('starlightarenaterrain', p);
+		battle.field.setTerrainDuration(5);
+		battle.field.setTerrain('caveterrain', p);
+		battle.field.setTerrainDuration(turns, false);
+		assert.equal(battle.field.getPublicFieldReturn(), 'possible:Starlight Arena Terrain/Rocky Terrain');
+	});
+	for (const turns of [2, 4, 7]) it('restores the correct field after ' + turns + ' turns over Gravity', () => {
+		const p = setup();
+		const field = battle.field;
+		field.startTerrain('newworldterrain');
+		const original = field.terrainState;
+		battle.makeChoices('move gravity', 'move splash');
+		assert.equal(field.terrain, 'starlightarenaterrain');
+		assert.equal(field.getPublicFieldReturn(), 'gravity-active');
+		field.setTerrain('caveterrain', p);
+		field.setTerrainDuration(turns);
+		assert.equal(field.getPublicFieldReturn(), 'gravity-covered');
+		for (let i = 0; i < turns; i++) battle.makeChoices('move harden', 'move harden');
+		assert.equal(field.terrain, turns < 4 ? 'starlightarenaterrain' : 'newworldterrain');
+		for (let i = turns; i < 4; i++) battle.makeChoices('move harden', 'move harden');
+		assert.equal(field.terrainState, original);
+	});
 	for (const ability of ['Tyrant Domain', 'Neutralization']) {
 		it(ability + ' holds the countdown and releases the forecast when it leaves', () => {
 			const p = setup();
@@ -89,9 +114,11 @@ describe('Field restoration history', () => {
 			battle.field.setTerrainDuration(1);
 			p.setAbility(ability);
 			battle.sendUpdates();
-			assert(battle.log.includes('|fieldreturn|dragonsdenterrain|held'));
+			assert(!battle.log.includes('|fieldreturn|dragonsdenterrain|held'), 'an unobserved lock must stay private');
 			battle.makeChoices('move splash', 'move splash');
 			assert.equal(battle.field.terrain, 'dragonsdenterrain');
+			battle.sendUpdates();
+			assert(battle.log.includes('|fieldreturn|dragonsdenterrain|held'));
 			p.setAbility('No Ability');
 			battle.add('message', 'Lock released');
 			battle.sendUpdates();

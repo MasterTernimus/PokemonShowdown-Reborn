@@ -52,8 +52,8 @@ describe('Latest field and allied ability approvals', () => {
 		assert(q.addVolatile('confusion', p));
 	});
 	for (const [field, power] of [
-		['rockyterrain', 1500],
-		['coldeclipseterrain', 1500],
+		['rockyterrain', 1300],
+		['coldeclipseterrain', 1300],
 		['desertterrain', 1300],
 		['', 1000],
 	])

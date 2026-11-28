@@ -25,8 +25,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		desc: "Includes Flash Fire and its field effects. Fire or Ghost hits to opposing HP block healing through the next turn and restore one third of damage dealt, capped at 1/6 max HP per turn. Delayed attacks do not trigger this effect. Draining moves only grant their own healing.",
 	},
 	heatreservoir: {
-		shortDesc: "Preserves Sp. Def on the first Armor Cannon stat drop each entry.",
-		desc: "Once per switch-in, Armor Cannon’s own stat drop lowers only Defense. Later uses lower both Defense and Sp. Def as usual.",
+		shortDesc: "First Armor Cannon preserves Sp. Def and shields the next entry from hazard damage.",
+		desc: "Once per entry, Armor Cannon lowers only Defense and protects Armarouge from hazard damage the next time it enters. Sticky Web and Toxic Spikes still apply.",
 	},
 	flashfire: {
 		shortDesc: "Absorbs Fire for a 1.5× Fire Boost that carries through Mega Evolution.",
@@ -37,8 +37,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		desc: "Moves ignore redirection and bypass the target’s Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, raises Sp. Atk by 1.",
 	},
 	petalrhythm: {
-		name: "Petal Rhythm", shortDesc: "The first successful dance each entry restores 1/8 max HP.",
-		desc: "The first time the holder successfully uses a dance move after switching in, it restores 1/8 of its maximum HP. Dances copied by Dancer count.",
+		name: "Petal Rhythm", shortDesc: "First dance each entry: Petal Dance avoids locking in; other dances heal 1/8 HP.",
+		desc: "On its first successful dance each entry, Petal Dance avoids the lock and ending confusion. Any other dance restores 1/8 max HP. Copied dances count.",
 	},
 	splintershell: {
 		name: "Splinter Shell", shortDesc: "Blocks critical hits. Contact KOs trigger Aftermath.",
@@ -177,8 +177,8 @@ Object.assign(November16BalanceDescriptions, {
 		"shortDesc": "Mega Launcher + Dual Wield + Stalwart; all moves gain 10% accuracy.",
 	},
 	"fortressshell": {
-		"desc": "Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%; neither applies to the holder. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Existing Fairy Tale, New World, Cold Eclipse and Starlight Arena entry/terrain bonuses give +1 Defense and Sp. Def; the latter three retain 1.5x move power. All moves have 1.1x accuracy.",
-		"shortDesc": "Stalwart + Guardian Presence; field bonuses and Electric absorption; 10% accuracy.",
+		"desc": "Includes Tidal Monarch: Dual Wield strikes twice with eligible attacks, Shell Armor prevents critical hits and reduces incoming attack damage by 20% outside its restricted fields, and all moves gain 10% accuracy. Shell Armor grants +1 Defense on Fairy Tale and Dragon’s Den entry and +2 Sp. Def after an opposing stat drop. Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Fairy Tale, New World, Cold Eclipse and Starlight Arena grant +1 Defense and Sp. Def; the latter three grant 1.5x move power.",
+		"shortDesc": "Tidal Monarch + Stalwart + Guardian Presence; field bonuses and Electric absorption.",
 	},
 });
 

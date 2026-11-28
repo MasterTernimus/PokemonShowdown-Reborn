@@ -1,7 +1,7 @@
 import type { AbilityData, AbilityDataTable } from '../sim/dex-abilities';
 
 /** Approved roster additions. Component hooks come from this fork's actual abilities. */
-function lowestAlly(pokemon: Pokemon) {
+export function lowestAlly(pokemon: Pokemon) {
 	return pokemon
 		.adjacentAllies()
 		.filter(ally => ally.hp && !ally.fainted)
@@ -527,8 +527,12 @@ export function applyApprovedRosterAbilities(base: AbilityDataTable) {
 		},
 		onSourceModifyDamage(damage, source, target, move) {
 			base.shellarmor.onSourceModifyDamage!.call(this, damage, source, target, move);
-			if (!this.effectState.used && move.category === 'Special' && !source.isAlly(target))
-				this.chainModify(0.75);
+			if (move.category !== 'Special' || source.isAlly(target)) return;
+			const hit = target.getMoveHitData(move);
+			if (!this.effectState.used || hit.layeredShell) {
+				hit.layeredShell = true;
+				this.chainModify(0.65);
+			}
 		},
 		onDamagingHit(damage, target, source, move) {
 			if (damage && !source.isAlly(target) && move.category === 'Special')

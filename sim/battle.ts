@@ -3316,6 +3316,22 @@ export class Battle {
 		if (!damage) return damage;
 		if (!target?.hp) return false;
 		if (!target.isActive) return false;
+		if (effect?.id === 'drain' && source?.status === 'slp' && this.activeMove?.id === 'dreameater' &&
+			target === this.activePokemon && !target.isAlly(source) && target.hasAbility('dreamrefuge')) {
+			const overflow = Math.floor((damage - (target.maxhp - target.hp)) / 2);
+			if (overflow > 0) {
+				const dream = this.activeMove as ActiveMove & { dreamAlly?: Pokemon, dreamShare?: number };
+				const ally = dream.dreamAlly ??= target.adjacentAllies().filter(p => p.hp && p.hp < p.maxhp)
+					.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];
+				if (ally) {
+					const remaining = Math.floor(ally.baseMaxhp / 8) - (dream.dreamShare || 0);
+					if (remaining > 0) {
+						const shared = this.heal(Math.min(overflow, remaining), ally, target, this.dex.abilities.get('dreamrefuge'));
+						if (shared) dream.dreamShare = (dream.dreamShare || 0) + shared;
+					}
+				}
+			}
+		}
 		if (target.hp >= target.maxhp) return false;
 		if (residualHealing) {
 			damage = this.runEvent('ResidualHeal', target, source, effect, damage);
@@ -4504,6 +4520,12 @@ export class Battle {
 	}
 
 	add(...parts: (Part | (() => { side: SideID, secret: string, shared: string }))[]) {
+		if (parts[0] === '-fieldstart' && this.field &&
+			(toID(String(parts[1])) === this.field.terrain ||
+				(parts[1] === 'Icy Field' && this.field.terrain === 'icyterrain'))) {
+			const turns = parts.find(part => typeof part === 'string' && part.startsWith('[turns] '));
+			this.field.terrainState.publicDuration = !!turns;
+		}
 		// Status mechanics stay real for the owner; public status remains the disguise's.
 		if (
 			['-status', '-curestatus'].includes(String(parts[0])) &&
@@ -4839,7 +4861,7 @@ export class Battle {
 			const released = this.lastFieldPreview === this.field.terrain + '|held' && destination;
 			const turns = this.field.terrainState.duration;
 			this.add('fieldreturn', this.field.terrain, destination,
-				...(released && turns !== undefined ? [`[turns] ${turns}`] : []));
+				...(released && this.field.terrainState.publicDuration && turns !== undefined ? [`[turns] ${turns}`] : []));
 			this.lastFieldPreview = preview;
 		}
 		this.send('update', this.log.slice(this.sentLogPos));

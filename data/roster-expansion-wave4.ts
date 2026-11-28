@@ -46,7 +46,7 @@ export function applyRosterWave4(base: AbilityDataTable) {
 	});
 	add('deadwater', 'Deadwater', {
 		onAnyResidualHeal(amount, target, source, effect) {
-			const holder = this.effectState.target;
+			const holder: Pokemon = this.effectState.target;
 			if (typeof amount !== 'number' || target.isAlly(holder) || !holder.hp ||
 				['drain', 'leechseed', 'wish', 'deadwater'].includes(effect?.id)) return;
 			// Multiple holders do not repeatedly halve the same recovery.
@@ -60,8 +60,13 @@ export function applyRosterWave4(base: AbilityDataTable) {
 			}
 			const allowance = Math.max(0, Math.floor(holder.baseMaxhp / 8) - this.effectState.healed);
 			if (prevented > 0 && allowance > 0) {
-				const healed = this.heal(Math.min(prevented, allowance), holder, holder, this.effect);
-				if (healed) this.effectState.healed += healed;
+				const recipient = holder.hp < holder.maxhp ? holder : holder.adjacentAllies()
+					.filter(ally => ally.hp && ally.hp < ally.maxhp)
+					.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];
+				if (recipient) {
+					const healed = this.heal(Math.min(prevented, allowance), recipient, holder, this.effect);
+					if (healed) this.effectState.healed += healed;
+				}
 			}
 			return reduced;
 		},
@@ -154,11 +159,12 @@ export function applyRosterWave4(base: AbilityDataTable) {
 		},
 	};
 	add('falsebouquet', 'False Bouquet', {
-		onStart() { this.effectState.used = false; },
 		onSourceDamagingHit(damage, target, source, move) {
-			if (!foeHit(damage, target, source) || !target.hp || move.id !== 'flowertrick' || this.effectState.used) return;
-			this.effectState.used = true;
-			if (!target.hasType('Grass')) target.addVolatile('leechseed', source, this.effect);
+			if (!foeHit(damage, target, source) || !target.hp || move.id !== 'flowertrick' || target.hasType('Grass') ||
+				target.volatiles.leechseed || source.m.masqueradeSeedEntry === source.m.ultraRivalryEntryToken) return;
+			if (target.addVolatile('leechseed', source, this.effect)) {
+				source.m.masqueradeSeedEntry = source.m.ultraRivalryEntryToken;
+			}
 		},
 	});
 	base.funeralchoir.onModifyMove = function (move, source) {

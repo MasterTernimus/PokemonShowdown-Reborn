@@ -145,6 +145,20 @@ describe("Conqueror's Will", () => {
 		for (const screen of ['Reflect', 'Light Screen', 'Aurora Veil'])
 			assert(log.findIndex(x => x.includes('|-sideend|') && x.includes(screen)) < hit);
 	});
+	it('heals one eighth only on the first opposing screen removal each entry', () => {
+		const [user, foe] = start();
+		user.maxhp = user.baseMaxhp = foe.hp = foe.maxhp = 2000;
+		user.hp = 1000;
+		use(user, foe);
+		assert.equal(user.hp, 1000);
+		screens(foe);
+		use(user, foe);
+		assert.equal(user.hp, 1250);
+		screens(foe);
+		use(user, foe);
+		checkScreens(foe, false);
+		assert.equal(user.hp, 1250);
+	});
 	it('breaks screens through Substitute at zero fallen', () => {
 		const [p, t] = start();
 		t.addVolatile('substitute', t);

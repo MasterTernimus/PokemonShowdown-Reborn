@@ -213,7 +213,6 @@ describe('November roster and starter families', () => {
 			assert.equal(p.hp, 1256);
 		});
 	for (const [ability, move] of [
-		['Gale Fan', 'gust'],
 		['Toxic Canvas', 'sludgebomb'],
 	])
 		it(ability + ' lowers accuracy once per entry', () => {

@@ -65,15 +65,6 @@ export function installFireEmblemSignatures(abilities: AbilityDataTable) {
 			onStart(target) {
 				this.add('-start', target, 'Apocalyptic Flame');
 			},
-			onModifyDamage(damage, source, target, move) {
-				if (
-					move.category !== 'Physical' ||
-					!['normal', 'any', 'adjacentFoe', 'randomNormal'].includes(move.target)
-				)
-					return;
-				source.removeVolatile('apocalypticflame');
-				return this.chainModify(0.75);
-			},
 			onEnd(target) {
 				this.add('-end', target, 'Apocalyptic Flame');
 			},

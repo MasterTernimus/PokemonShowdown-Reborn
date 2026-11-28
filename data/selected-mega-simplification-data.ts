@@ -64,7 +64,7 @@ export const SelectedExactComponents: { [id: string]: string[] } = {
 	streettyrant: ['intimidate', 'moldbreaker'],
 	adaptivepower: ['magicguard', 'hugepower'],
 	phantomfist: ['unseenfist', 'aftermath', 'selfsufficient'],
-	toxicrenewal: ['adaptability', 'poisontouch'],
+	toxicrenewal: ['adaptability'],
 	freezerburn: ['slushrush', 'levitate'],
 	royalsun: ['supremeoverlord', 'drought'],
 };
@@ -258,8 +258,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk.',
 	},
 	toxicrenewal: {
-		shortDesc: 'Adaptability + Poison Touch.',
-		desc: 'Uses full local Adaptability for same-type moves, including its higher-STAB interaction. Contact hits have a 30% chance to poison; Shield Dust and Covert Cloak block this effect.',
+		shortDesc: 'Adaptability. Each entry, the first eligible single-target Poison hit poisons its foe.',
+		desc: 'Strengthens same-type attacks with Adaptability. Once per entry, a single-target Poison attack that damages an unstatused foe poisons it. An immune foe leaves the effect ready.',
 	},
 	heavyartillery: {
 		shortDesc: 'Unaware and custom pulse/bullet artillery.',

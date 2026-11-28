@@ -127,18 +127,59 @@ describe('Approved Fire Emblem signatures', () => {
 		assert.equal(mod('rockslide'), 100);
 	});
 	for (const id of ['fakeout', 'flamethrower', 'gigatonhammer']) {
-		it('Apocalyptic Flame: ' + id + ' weakens one physical hit', () => {
+		it('Apocalyptic Flame: ' + id + ' marks the foe for its next damaging move', () => {
 			const [p, q] = setup('Tinkaton', 'Apocalyptic Flame');
 			battle.actions.useMove(id, p, { target: q });
 			assert(q.volatiles.apocalypticflame, battle.log.join('\n'));
-			const damage = name => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove(name), 100);
-			assert.equal(damage('rockslide'), 100);
-			assert.equal(damage('swift'), 100);
-			assert.equal(damage('tackle'), 75);
-			assert.equal(damage('tackle'), 100);
+			battle.actions.useMove('splash', q);
+			assert(q.volatiles.apocalypticflame);
+			const damage = () => {
+				const hp = p.hp;
+				battle.actions.useMove('seismictoss', q, { target: p });
+				return hp - p.hp;
+			};
+			assert.equal(damage(), 70);
+			assert(!q.volatiles.apocalypticflame);
+			assert.equal(damage(), 100);
 			assert.equal(q.boosts.atk, id === 'gigatonhammer' ? -1 : 0);
 		});
 	}
+	for (const id of ['tackle', 'watergun', 'doublekick', 'swift']) {
+		it('Flame Mark reduces every hit and target of ' + id + ' for one use', () => {
+			const [p, q] = setup('Tinkaton', 'Apocalyptic Flame', 'No Ability', true);
+			const targets = id === 'swift' ? battle.p1.active : [p];
+			const attack = () => {
+				const hp = targets.map(target => target.hp);
+				battle.actions.useMove(Object.assign(Dex.getActiveMove(id), { willCrit: false }), q, { target: p });
+				return targets.map((target, index) => hp[index] - target.hp);
+			};
+			const normal = attack();
+			battle.actions.useMove('tackle', p, { target: q });
+			const marked = attack();
+			const hits = id === 'doublekick' ? 2 : 1;
+			assert(normal.every(damage => damage > 0));
+			assert.deepEqual(marked, normal.map(damage => hits * battle.modify(damage / hits, 0.7)));
+			assert(!q.volatiles.apocalypticflame);
+			assert.deepEqual(attack(), normal);
+		});
+	}
+	it('keeps Flame Mark through immunity and Protect, then weakens a hit to Substitute', () => {
+		const [p, q] = setup('Tinkaton', 'Apocalyptic Flame');
+		battle.actions.useMove('tackle', p, { target: q });
+		p.setType('Ghost');
+		battle.actions.useMove('seismictoss', q, { target: p });
+		assert(q.volatiles.apocalypticflame);
+		p.setType('Normal');
+		p.addVolatile('protect');
+		battle.actions.useMove('seismictoss', q, { target: p });
+		assert(q.volatiles.apocalypticflame);
+		p.removeVolatile('protect');
+		battle.actions.useMove('substitute', p);
+		const hp = p.volatiles.substitute.hp;
+		battle.actions.useMove('seismictoss', q, { target: p });
+		assert.equal(p.volatiles.substitute.hp, hp - 70);
+		assert(!q.volatiles.apocalypticflame);
+	});
 	it('Apocalyptic Flame lowers Special Attack when higher, once for the entire hammer move', () => {
 		const [p, q] = setup('Tinkaton', 'Apocalyptic Flame');
 		q.boosts.spa = 2;

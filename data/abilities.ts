@@ -70,6 +70,13 @@ Ratings and how they work:
 
 */
 
+function hasZenField(battle: Battle, pokemon: Pokemon) {
+	if (pokemon.baseSpecies.id === 'darmanitangalar') {
+		return battle.field.isTerrain(['icyterrain', 'snowymountainterrain', 'coldeclipseterrain']);
+	}
+	return pokemon.baseSpecies.id === 'darmanitan' && battle.field.isTerrain(['ashenbeachterrain', 'psychicterrain']);
+}
+
 function revealOpposingIllusions(battle: Battle, pokemon: Pokemon) {
 	for (const target of pokemon.foes()) {
 		if (target.illusion) {
@@ -412,6 +419,13 @@ function chooseAccumulationRelease(battle: Battle, pokemon: Pokemon) {
 	if (!targets.length) return null;
 	const moveid = battle.sample(['belch', 'spitup']);
 	return { moveid, target: battle.sample(targets) };
+}
+
+function clearBoreSpikes(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: ActiveMove) {
+	if (damage <= 0 || source.isAlly(target) || move.id !== 'dig' ||
+		source.m.boreDigEntry === source.m.ultraRivalryEntryToken || !source.side.sideConditions.spikes) return;
+	source.m.boreDigEntry = source.m.ultraRivalryEntryToken;
+	removeSpikesLayer(this, source.side);
 }
 
 function consumeAccumulationStockpileLayer(battle: Battle, pokemon: Pokemon) {
@@ -999,6 +1013,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10426,
 	},
 	boretunnel: {
+		onSourceDamagingHit: clearBoreSpikes,
+		onSourceAfterSubDamage: clearBoreSpikes,
 		onStart() {
 			this.effectState.hazardsCleared = false;
 		},
@@ -2266,10 +2282,13 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifySpe(spe, pokemon) {
 			return this.dex.abilities.get('violentrush').onModifySpe?.call(this, spe, pokemon);
 		},
+		onTryMove(source, target, move) {
+			if (move.category === 'Status' || source.m.vanguardAttackEntry === source.m.ultraRivalryEntryToken) return;
+			source.m.vanguardAttackEntry = source.m.ultraRivalryEntryToken;
+			move.unovaVanguardAttack = true;
+		},
 		onModifyAtk(atk, pokemon, target, move) {
-			return this.dex.abilities
-				.get('violentrush')
-				.onModifyAtk?.call(this, atk, pokemon, target, move);
+			if (move?.unovaVanguardAttack) return this.chainModify(1.2);
 		},
 		onTryAddVolatile(status, pokemon, source, effect) {
 			return this.dex.abilities
@@ -5309,7 +5328,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				!this.field.isTerrain('holyterrain')
 			) {
 				if (this.randomChance(3, 10) || this.field.isTerrain('hauntedterrain')) {
-					source.addVolatile('disable', this.effectState.target);
+					source.addVolatile('disable', this.effectState.target, this.dex.abilities.get('cursedbody'));
 				}
 			}
 		},
@@ -15194,8 +15213,16 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 141,
 	},
 	motordrive: {
+		onTryBoost(boost, target, source, effect) {
+			if (source === target && effect?.id === 'spinout' && boost.spe === -2 &&
+				target.m.motorDriveEntry && target.m.motorDriveEntry === target.m.ultraRivalryEntryToken) {
+				boost.spe = -1;
+				delete target.m.motorDriveEntry;
+			}
+		},
 		onTryHit(target, source, move) {
 			if (target !== source && this.movehasType(move, 'Electric')) {
+				if (target.species.baseSpecies === 'Revavroom') target.m.motorDriveEntry = target.m.ultraRivalryEntryToken;
 				let boost = 1;
 				if (this.field.isTerrain('shortcircuitterrain') || this.field.isTerrain('factoryterrain')) {
 					boost = 2;
@@ -17407,36 +17434,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (move.basePower <= 60) {
 				return priority + 1;
 			}
-		},
-		onBasePower(basePower, pokemon, target, move) {
-			// The field applies its one 2x modifier, including existing adaptive-field handling.
-			if (this.field.isTerrain('coldeclipseterrain')) return;
-			if (
-				this.field.isTerrain([
-					'rockyterrain',
-					'fairytaleterrain',
-					'bigtopterrain',
-					'dragonsdenterrain',
-					'mountainterrain',
-					'snowymountainterrain',
-					'coldeclipseterrain',
-				])
-			)
-				return this.chainModify(2);
-			if (
-				this.field.isTerrain([
-					'desertterrain',
-					'forestterrain',
-					'burningterrain',
-					'superheatedterrain',
-					'ashenbeachterrain',
-					'watersurfaceterrain',
-					'caveterrain',
-					'starlightarenaterrain',
-					'newworldterrain',
-				])
-			)
-				return this.chainModify(1.5);
 		},
 		onImmunity(type, pokemon) {
 			return this.dex.abilities.get('levitate').onImmunity?.call(this, type, pokemon);
@@ -20686,7 +20683,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.effectState.staminaHitTurn = this.turn;
 				const before = target.boosts.def;
 				this.boost({ def: 1 }, target, target);
-				if (target.boosts.def > before) target.m.staminaDefenseRiseTurn = this.turn;
+				if (target.boosts.def > before) target.m.pikeChargeEntry = target.m.ultraRivalryEntryToken;
 			}
 			this.heal(target.baseMaxhp / 16, target, target);
 		},
@@ -23239,7 +23236,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 						`[of] ${source}`,
 					);
 				}
-				target.setAbility(sourceAbility);
+				const swapped = target.setAbility(sourceAbility);
+				if (swapped && target.species.id === 'runerigus' && !target.isAlly(source) &&
+					sourceAbility !== 'wanderingspirit' && target.m.wanderingSpiritEntry !== target.m.ultraRivalryEntryToken) {
+					target.m.wanderingSpiritEntry = target.m.ultraRivalryEntryToken;
+					this.boost({ spe: -1 }, source, target, this.effect);
+				}
 			}
 		},
 		onResidual(pokemon) {
@@ -23771,73 +23773,32 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	zenmode: {
 		onResidualOrder: 29,
 		onSwitchIn(pokemon) {
-			if (pokemon.baseSpecies.baseSpecies !== 'Darmanitan' || pokemon.transformed) {
-				return;
-			}
-			const baseZenMode =
-				(this.field.isTerrain('ashenbeachterrain') || this.field.isTerrain('psychicterrain')) &&
-				pokemon.species.id !== 'darmanitanzen' &&
-				pokemon.baseSpecies.id === 'darmanitan';
-			const galarZenMode =
-				this.field.isTerrain(['icyterrain', 'snowymountainterrain', 'coldeclipseterrain']) &&
-				pokemon.species.id !== 'darmanitangalarzen' &&
-				pokemon.baseSpecies.id === 'darmanitangalar';
-			if (baseZenMode || galarZenMode) {
-				pokemon.addVolatile('zenmode');
-			}
+			if (!pokemon.transformed && hasZenField(this, pokemon)) pokemon.addVolatile('zenmode');
 		},
 		onTerrainChange(pokemon) {
-			if (pokemon.baseSpecies.baseSpecies !== 'Darmanitan' || pokemon.transformed) {
-				return;
-			}
-			const baseZenMode =
-				this.field.isTerrain(['ashenbeachterrain', 'psychicterrain']) &&
-				pokemon.species.id !== 'darmanitanzen' &&
-				pokemon.baseSpecies.id === 'darmanitan';
-			const galarZenMode =
-				this.field.isTerrain(['icyterrain', 'snowymountainterrain', 'coldeclipseterrain']) &&
-				pokemon.species.id !== 'darmanitangalarzen' &&
-				pokemon.baseSpecies.id === 'darmanitangalar';
-			if (baseZenMode || galarZenMode) {
+			if (pokemon.baseSpecies.baseSpecies !== 'Darmanitan' || pokemon.transformed) return;
+			if (hasZenField(this, pokemon)) {
 				pokemon.addVolatile('zenmode');
-			} else if (
-				['Zen', 'Galar-Zen'].includes(pokemon.species.forme) &&
-				pokemon.hp > pokemon.maxhp / 2
-			) {
+			} else if (['Zen', 'Galar-Zen'].includes(pokemon.species.forme) &&
+				pokemon.hp > pokemon.maxhp / 2 && pokemon.m.zenRecoveryTurn !== this.turn) {
 				pokemon.addVolatile('zenmode');
 				pokemon.removeVolatile('zenmode');
 			}
 		},
 		onResidual(pokemon) {
-			if (pokemon.baseSpecies.baseSpecies !== 'Darmanitan' || pokemon.transformed) {
-				return;
-			}
-			const isBaseNotZen =
-				pokemon.species.id !== 'darmanitanzen' && pokemon.baseSpecies.id === 'darmanitan';
-			const isGalarNotZen =
-				pokemon.species.id !== 'darmanitangalarzen' && pokemon.baseSpecies.id === 'darmanitangalar';
-			const alwaysZen = this.field.isTerrain(['ashenbeachterrain', 'psychicterrain']);
-			const alwaysGalarZen = this.field.isTerrain([
-				'icyterrain',
-				'snowymountainterrain',
-				'coldeclipseterrain',
-			]);
-			const baseZenMode = alwaysZen && isBaseNotZen;
-			const galarZenMode = alwaysGalarZen && isGalarNotZen;
-			if (
-				(pokemon.hp <= pokemon.maxhp / 2 &&
-					!['Zen', 'Galar-Zen'].includes(pokemon.species.forme)) ||
-					baseZenMode ||
-					galarZenMode
-			) {
-				pokemon.addVolatile('zenmode');
-			} else if (
-				['Zen', 'Galar-Zen'].includes(pokemon.species.forme) &&
-				pokemon.hp > pokemon.maxhp / 2 &&
-				!(isGalarNotZen || alwaysGalarZen) &&
-				!(alwaysZen || isBaseNotZen)
-			) {
-				pokemon.addVolatile('zenmode'); // in case of base Darmanitan-Zen
+			if (pokemon.baseSpecies.baseSpecies !== 'Darmanitan' || pokemon.transformed) return;
+			const zen = ['Zen', 'Galar-Zen'].includes(pokemon.species.forme);
+			const forced = hasZenField(this, pokemon);
+			if (!zen && (forced || pokemon.hp <= pokemon.maxhp / 2)) {
+				const galar = pokemon.species.id === 'darmanitangalar';
+				if (pokemon.addVolatile('zenmode') && galar && !forced &&
+					pokemon.ability === 'zenmode' && !pokemon.m.zenRecoveryUsed) {
+					pokemon.m.zenRecoveryUsed = true;
+					pokemon.m.zenRecoveryTurn = this.turn;
+					this.heal(pokemon.baseMaxhp / 8, pokemon, pokemon, this.effect);
+				}
+			} else if (zen && !forced && pokemon.hp > pokemon.maxhp / 2 && pokemon.m.zenRecoveryTurn !== this.turn) {
+				pokemon.addVolatile('zenmode'); // covers a directly selected Zen forme
 				pokemon.removeVolatile('zenmode');
 			}
 		},
@@ -25078,8 +25039,13 @@ Abilities.conquerorswill = {
 		// before damage (including Substitute). Only the three approved screens are removed.
 		move.onTryHit = function (defender, source) {
 			if (defender.isAlly(source)) return;
+			let removed = false;
 			for (const screen of ['reflect', 'lightscreen', 'auroraveil']) {
-				defender.side.removeSideCondition(screen);
+				if (defender.side.removeSideCondition(screen)) removed = true;
+			}
+			if (removed && source.m.conquerorsWillHealEntry !== source.previouslySwitchedIn) {
+				source.m.conquerorsWillHealEntry = source.previouslySwitchedIn;
+				this.heal(source.baseMaxhp / 8, source, source, this.dex.abilities.get('conquerorswill'));
 			}
 		};
 	},
@@ -25488,10 +25454,39 @@ Abilities.dozinggiant.onDragOut = function (pokemon, source) {
 		return null;
 	}
 };
+Abilities.shedscales = {
+	name: 'Shed Scales', num: 33611, rating: 3, flags: {},
+	shortDesc: 'After a foe hits first, a Dragon or Poison hit heals 1/8 HP once that turn.',
+	desc: 'When a foe attacks and damages its HP before it moves, its next Dragon or Poison attack that damages a foe that turn restores 1/8 max HP. Once per turn.',
+	onDamagingHit(damage, target, source, move) {
+		if (damage > 0 && !source.isAlly(target) && !target.moveThisTurn && !move.flags.futuremove) {
+			this.effectState.primedTurn = this.turn;
+		}
+	},
+	onSourceDamagingHit(damage, target, source, move) {
+		if (damage <= 0 || !source.hp || source.isAlly(target) || move.flags.futuremove ||
+			this.effectState.primedTurn !== this.turn || source.m.shedScalesHealedTurn === this.turn ||
+			!(this.movehasType(move, 'Dragon') || this.movehasType(move, 'Poison'))) return;
+		source.m.shedScalesHealedTurn = this.turn;
+		this.heal(source.baseMaxhp / 8, source, source, this.effect);
+	},
+};
 Abilities.causticchamber = {
 	...Abilities.owntempo,
 	onModifyMove(move) {
 		if (move.id === 'shellsidearm') move.ignorePositiveDefensive = true;
+	},
+	onBasePower(power, source, target, move) {
+		if (move.id !== 'shellsidearm' || target.isAlly(source)) return;
+		const shot = move as ActiveMove & { causticBoosted?: boolean };
+		shot.causticBoosted ??= source.m.causticEntry === source.m.ultraRivalryEntryToken &&
+			source.m.causticNext === move.category;
+		if (shot.causticBoosted) return this.chainModify(1.2);
+	},
+	onSourceDamagingHit(damage, target, source, move) {
+		if (damage <= 0 || target.isAlly(source) || move.id !== 'shellsidearm') return;
+		source.m.causticEntry = source.m.ultraRivalryEntryToken;
+		source.m.causticNext = move.category === 'Physical' ? 'Special' : 'Physical';
 	},
 	name: 'Caustic Chamber',
 	rating: 4,
@@ -25525,7 +25520,8 @@ Abilities.deepresonance = {
 		}
 		if (this.effectState.targets.includes(target)) return;
 		this.effectState.targets.push(target);
-		this.boost({ atk: -1 }, target, source, this.effect);
+		const offense = target.getStat('atk', false, true) >= target.getStat('spa', false, true) ? 'atk' : 'spa';
+		this.boost({ [offense]: -1 }, target, source, this.effect);
 	},
 	name: 'Deep Resonance',
 	rating: 4,
@@ -25543,8 +25539,16 @@ Abilities.siegemagnet = {
 			return;
 		source.addVolatile('siegemagnetspent', source, this.effect);
 		const alreadyBlocked = !!target.volatiles['healblock'];
-		if (target.hp && !alreadyBlocked && target.addVolatile('healblock', source, this.effect))
+		if (target.hp && !alreadyBlocked && target.addVolatile('healblock', source, this.effect)) {
 			target.volatiles['healblock'].duration = 2;
+			if (move.id === 'voltswitch') this.effectState.webPivot = source.lastMoveUsed;
+		}
+	},
+	onAfterSwitchOut(source, replacement, effect) {
+		if (effect?.id === 'voltswitch' && source.hasAbility('siegemagnet') &&
+			this.effectState.webPivot && this.effectState.webPivot === source.lastMoveUsed && source.side.removeSideCondition('stickyweb')) {
+			this.add('-sideend', source.side, 'Sticky Web', '[from] ability: Siege Magnet');
+		}
 	},
 	name: 'Siege Magnet',
 	rating: 4,
@@ -25563,8 +25567,7 @@ Abilities.sushitrick.onStart = function (pokemon) {
 Abilities.cradleward = { ...Abilities.sweetveil, name: 'Cradle Ward', rating: 4, num: 11266 };
 Abilities.raisedquills.onDamagingHit = function (damage, target, source) {
 	if (!this.effectState.charged || damage <= 0 || !source || target.isAlly(source)) return;
-	this.effectState.charged = false;
-	source.trySetStatus('psn', target, this.effect);
+	if (source.trySetStatus('psn', target, this.effect)) this.effectState.charged = false;
 };
 Abilities.sunreserve = {
 	...Abilities.flashfire,
@@ -27249,8 +27252,10 @@ Abilities.barbharvest = {
 	num: 11527,
 	rating: 4,
 	onBeforeSwitchIn(pokemon) {
-		if (pokemon.side.removeSideCondition('stealthrock'))
+		if (pokemon.side.removeSideCondition('stealthrock')) {
 			this.add('-message', 'Ferrothorn absorbed the pointed stones with its feelers!');
+			this.heal(pokemon.baseMaxhp / 8, pokemon, pokemon, this.effect);
+		}
 	},
 };
 
@@ -27650,7 +27655,7 @@ installTidalPoise(Abilities);
 import { installGoodraArmorReworks } from './goodra-armor-reworks';
 installGoodraArmorReworks(Abilities);
 
-import { DuneCarver } from './dune-carver';
+import { DuneCarver, removeSpikesLayer } from './dune-carver';
 Abilities.dunecarver = DuneCarver;
 
 import { installFieldSetterReductions } from './field-setter-reductions';
@@ -27726,23 +27731,28 @@ composeSelectedAbility(Abilities, 'shelteringbreeze', ['friendguard', 'windrider
 
 Abilities.cheekcapacitor = {
 	name: 'Cheek Capacitor',
+	onBasePower(power, source, target, move) {
+		if (!['splishysplash', 'floatyfall'].includes(move.id)) return;
+		const partnerMove = move as ActiveMove & { capacitorBoost?: boolean };
+		partnerMove.capacitorBoost ??= !!source.m.partnerMoveCharge &&
+			source.m.partnerMoveCharge === source.m.ultraRivalryEntryToken;
+		if (partnerMove.capacitorBoost) return this.chainModify(1.2);
+	},
 	num: 12195,
 	rating: 3,
 	flags: {},
 	shortDesc: 'First Electric hit on a foe each entry raises Speed by 1.',
-	desc: 'The first Electric attack each entry that damages an opposing Pokémon raises the user’s Speed by 1 stage.',
+	desc: 'The first Electric attack each entry that damages an opposing Pokémon raises Speed by 1. When this raises Starter Pikachu’s Speed, its next Splishy Splash or Floaty Fall that damages a foe has 1.2× power. Switching clears the charge.',
 	onSourceDamagingHit(damage, target, source, move) {
-		if (
-			damage <= 0 ||
-			source.isAlly(target) ||
-			move.flags.futuremove ||
-			!this.movehasType(move, 'Electric')
-		)
-			return;
+		if (damage <= 0 || source.isAlly(target) || move.flags.futuremove) return;
+		if ((move as ActiveMove & { capacitorBoost?: boolean }).capacitorBoost) delete source.m.partnerMoveCharge;
+		if (!this.movehasType(move, 'Electric')) return;
 		const entry = source.m.ultraRivalryEntryToken;
 		if (source.m.cheekCapacitorEntry === entry) return;
 		source.m.cheekCapacitorEntry = entry;
-		this.boost({ spe: 1 }, source, source, this.effect);
+		if (this.boost({ spe: 1 }, source, source, this.effect) && source.species.id === 'pikachustarter') {
+			source.m.partnerMoveCharge = entry;
+		}
 	},
 };
 
@@ -27865,6 +27875,9 @@ Abilities.waterbarrage.onModifyMove = Abilities.dualwield.onModifyMove;
 Abilities.waterbarrage.onSourceModifyDamage = Abilities.shellarmor.onSourceModifyDamage;
 Abilities.waterbarrage.onCriticalHit = Abilities.shellarmor.onCriticalHit;
 Abilities.waterbarrage.onAfterEachBoost = Abilities.shellarmor.onAfterEachBoost;
+Abilities.fortressshell.onSourceModifyDamage = Abilities.waterbarrage.onSourceModifyDamage;
+Abilities.fortressshell.onCriticalHit = Abilities.waterbarrage.onCriticalHit;
+Abilities.fortressshell.onAfterEachBoost = Abilities.waterbarrage.onAfterEachBoost;
 
 composeSelectedAbility(Abilities, 'pollenbloom', ['thickfat', 'aromaveil']);
 for (const id of ['toxicbloom', 'ancientbloom'] as const) {
@@ -27886,6 +27899,7 @@ Abilities.petalrhythm = {
 		if (!move.flags.dance || !pokemon.moveThisTurnResult || pokemon.volatiles['petalrhythmspent'])
 			return;
 		pokemon.addVolatile('petalrhythmspent', pokemon, this.effect);
+		if (move.id === 'petaldance') return;
 		this.heal(pokemon.baseMaxhp / 8, pokemon);
 	},
 };

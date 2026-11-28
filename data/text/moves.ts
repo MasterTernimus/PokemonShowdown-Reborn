@@ -2607,13 +2607,13 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxgravitas: {
 		name: 'G-Max Gravitas',
-		desc: "Power is equal to the base move's Max Move power. If this move is successful, Gravity begins. Each successful use sinks Water Surface to Underwater, Underwater to Midnight Zone, or Corrosive Mist to Corrosive, even if Gravity is already active. These field changes do not occur on New World.",
-		shortDesc: 'Base move affects power. Starts Gravity and sinks fields, except New World.',
+		desc: "Starts Gravity. Once per entry, starting Gravity shields the user's side from 25% of the next opposing Ground attack. Each successful use sinks Water Surface to Underwater, Underwater to Midnight Zone, or Corrosive Mist to Corrosive, even during Gravity.",
+		shortDesc: 'Starts Gravity and sinks fields. Starting Gravity guards against one Ground attack.',
 	},
 	gmaxhydrosnipe: {
 		name: 'G-Max Hydrosnipe',
-		desc: "Power is 160 regardless of the base move's Max Move power. This move and its effects ignore the Abilities of other Pokemon.",
-		shortDesc: 'Always 160 power. Ignores Abilities.',
+		desc: 'Always 160 power and ignores opposing abilities. When powered by Snipe Shot, it also ignores move redirection.',
+		shortDesc: '160 power. Ignores abilities. Snipe Shot also bypasses redirection.',
 	},
 	gmaxmalodor: {
 		name: 'G-Max Malodor',
@@ -2672,8 +2672,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxsteelsurge: {
 		name: 'G-Max Steelsurge',
-		desc: "Power is equal to the base move's Max Move power. If this move is successful, it sets up a hazard on the opposing side of the field, damaging each opposing Pokemon that switches in. Foes lose 1/32, 1/16, 1/8, 1/4, or 1/2 of their maximum HP, rounded down, based on their weakness to the Steel type; 0.25x, 0.5x, neutral, 2x, or 4x, respectively. Can be removed from the opposing side if any opposing Pokemon uses Rapid Spin or Defog successfully, or is hit by Defog.",
-		shortDesc: 'Base move affects power. Foes: Steel hazard.',
+		desc: "Power is equal to the base move's Max Move power. If this move is successful, it sets up a hazard on the opposing side of the field, damaging each opposing Pokemon that switches in. Foes lose 1/32, 1/16, 1/8, 1/4, or 1/2 of their maximum HP, rounded down, based on their weakness to the Steel type; 0.25x, 0.5x, neutral, 2x, or 4x, respectively. Once per entry, hitting a side that already has this hazard breaks its Reflect and Aurora Veil before damage. Can be removed from the opposing side if any opposing Pokemon uses Rapid Spin or Defog successfully, or is hit by Defog.",
+		shortDesc: 'Sets steel hazards. First repeat hit into them each entry breaks Reflect and Aurora Veil.',
 
 		start: '  Sharp-pointed pieces of steel started floating around [PARTY]!',
 		end: '  The pieces of steel surrounding [PARTY] disappeared!',
@@ -2686,8 +2686,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxstunshock: {
 		name: 'G-Max Stun Shock',
-		desc: "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the opposing side either becomes poisoned or paralyzed, even if they have a substitute.",
-		shortDesc: 'Base move affects power. Foes: psn or par.',
+		desc: 'Amped Toxtricity paralyzes the target. Low Key poisons it. Each other foe is randomly poisoned or paralyzed. These effects reach through Substitute and respect status immunities.',
+		shortDesc: 'Amped paralyzes its target, Low Key poisons it. Other foes get either status.',
 	},
 	gmaxsweetness: {
 		name: 'G-Max Sweetness',
@@ -3084,7 +3084,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	hex: {
 		name: 'Hex',
-		desc: 'Power doubles if the target has a non-volatile status condition.',
+		desc: 'Power doubles against a target with a major status. Once per entry, Kantonian Ninetales also gets double power against a foe disabled by its Cursed Body.',
 		shortDesc: 'Power doubles if the target has a status ailment.',
 	},
 	hiddenpower: {
@@ -4630,7 +4630,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	orderup: {
 		name: 'Order Up',
-		desc: "If an ally Tatsugiri has activated its Commander Ability, this move raises the user's Attack by 1 stage if the Tatsugiri is Curly Form, Defense by 1 stage if Droopy Form, or Speed by 1 stage if Stretchy Form. The effect happens even if the Tatsugiri that activated the effect has since fainted.",
+		desc: "If an ally Tatsugiri has activated its Commander Ability, this move raises the user's Attack by 1 stage if the Tatsugiri is Curly Form, Defense by 1 stage if Droopy Form, or Speed by 1 stage if Stretchy Form. The effect happens even if the Tatsugiri that activated the effect has since fainted. With Dozing Giant, landing this move through Sleep Talk restores 1/8 max HP.",
 		shortDesc: 'Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe.',
 	},
 	originpulse: {
@@ -8032,7 +8032,7 @@ MovesText.boltdash = { name: 'Bolt Dash', shortDesc: 'Bypasses Substitute and sw
 MovesText.galeslice = { name: 'Gale Slice', shortDesc: 'A damaging hit ends Tailwind on the opposing side.' };
 MovesText.saberparry = {
 	name: 'Saber Parry',
-	shortDesc: 'High critical-hit rate. The struck foe’s next contact attack against your side this turn deals 25% less damage.',
+	shortDesc: 'High crit rate. Through the end of next turn, the struck foe’s next contact attack against your side deals 25% less damage.',
 };
 MovesText.guardsong = {
 	name: 'Guard Song',

@@ -19,7 +19,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'First Water absorption each entry slows foes and clears confusion and negative accuracy.',
 	swarmdrive: 'First non-pivot Bug-move KO each switch-in raises Speed by 1.',
 	mirechorus: 'Noncontact sound hits have a 20% poison chance.',
-	boretunnel: 'First Ground absorption each switch-in clears own-side hazards.',
+	boretunnel: 'First Ground absorption clears hazards. Dig clears one Spikes layer per entry.',
 	mossarmor: 'Combines the listed abilities.',
 	stormcalling: 'Combines the listed abilities.',
 	hisuianpath: 'Combines the listed abilities.',
@@ -55,7 +55,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	hisuianoath: 'Combines the listed abilities.',
 	aevianoath: 'Combines the listed abilities.',
 	hisuianvanguard: 'Entry: 1.5x Spe, 1.2x SpA. Inner Focus.',
-	unovavanguard: 'Entry: 1.5x Spe, 1.2x Atk. Inner Focus.',
+	unovavanguard: "Entry Speed x1.5. First attack uses 1.2x Attack. Inner Focus.",
 	unovawing: 'Combines the listed abilities.',
 	aevianwing: 'Transforms Unfezant on entry.',
 	aeviandream: 'Transforms Musharna into Musharna-Rejuv.',
@@ -342,7 +342,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	razorcurrent: 'Summons rain on entry; Bites have 1.5x power; +1 Speed after each full active turn.',
 	rainsovereign:
 		'Eight-turn Rain; Electric/Water/Flying STAB; matching hits heal an ally once per turn.',
-	toxicrenewal: '2x STAB; switching heals 1/3 HP; contact attacks may poison.',
+	toxicrenewal: 'Adaptability. The first eligible single-target Poison hit each entry poisons its foe.',
 	stormcircuit: 'Combines the listed abilities.',
 	ironmountain: 'Combines the listed abilities.',
 	woolyconductor:
@@ -415,7 +415,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	stonewall: 'When Sturdy saves it, sets one Spikes layer on the opposing side.',
 	saltbastion: 'When Sturdy saves it, sets 5-turn Safeguard for its side.',
 	anchorbridge: November16BalanceDescriptions.anchorbridge.shortDesc,
-	layeredshell: 'The first special hit each entry deals 25% less damage.',
+	layeredshell: "Shell Armor. Takes 35% less from its first special attack each entry.",
 	fossilram: 'Once per turn, recoil-move damage lowers the foe’s Speed.',
 	rootediron: 'Heals 1/16 HP on turns when it does not attack.',
 	encorearia: 'The first secondary effect each entry sets 5-turn Safeguard.',
@@ -430,7 +430,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	tidaldominion: 'Foes with lowered Speed cannot use priority against its side.',
 	ironlash: 'Tail hits raise Sp. Def once per turn.',
 	gritgrappler: 'While statused, damaging Fighting hits heal 1/16 HP once per turn.',
-	dreadjaw: "A move KO lowers the next opposing entrant's Attack.",
+	dreadjaw: "Moxie. After a KO, lowers the next foe's Attack and reveals its item on a drop.",
 	floehunter: 'In hail, physical attacks deal 1.5x damage to Water-type foes.',
 	lanceguard: 'Blocking contact with Protect lowers the attacker’s Defense by 1.',
 	herdshelter: 'Adjacent allies are immune to opposing damaging sound moves.',
@@ -490,7 +490,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	freshplumage:
 		'First Flying attack has 1.2x power; successful Roost restores the charge once per entry.',
 	moonlithide: November16BalanceDescriptions.moonlithide.shortDesc,
-	conquerorswill: 'Kowtow Cleave breaks opposing screens.',
+	conquerorswill: 'Kowtow Cleave breaks screens and heals 1/8 HP once per entry.',
 	nightwatch: 'Once/entry, Disables a foe repeating its status move on consecutive turns.',
 	fruitfulbough: 'Consuming its own Berry heals active allies 1/8 HP once/turn, excluding itself.',
 	soulanchor: 'Its Anchor Shot tethers one trapped foe, draining 1/16 HP each turn.',
@@ -518,7 +518,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'First Poison attack to damage a foe each entry also attempts poison on all foes it damages.',
 	dreadwings: 'Weakens foes on entry; Dark Pulse damage applies Torment to surviving foes.',
 	causticchamber:
-		'Shell Side Arm ignores positive defensive stages without changing its category selection.',
+		'Shell Side Arm bypasses defensive boosts. Alternating categories gives 1.2× power.',
 	demolitiontrunk:
 		"First Heavy Slam or Heat Crash damage each entry clears the foe side's screens after damage.",
 	deepresonance: "Psychic Noise damage lowers surviving foes' Attack once per target per move.",
@@ -904,7 +904,7 @@ for (const [id, text] of Object.entries(FossilDescriptions))
 AbilityDisplaySummaries.crystalward = 'Blocks opposing ball/bomb moves for itself and adjacent allies.';
 
 AbilityDisplaySummaries.barbharvest =
-	'Suction Cups; removes own-side Stealth Rock before taking entry damage.';
+	'Suction Cups. Removing Stealth Rock on entry heals 1/8 max HP.';
 
 AbilityDisplaySummaries.rimeboundspirit = 'Heatproof; immune to wind moves.';
 

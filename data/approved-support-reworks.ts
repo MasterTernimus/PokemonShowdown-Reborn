@@ -99,7 +99,10 @@ export function installApprovedSupportReworks(abilities: AbilityDataTable) {
 		if (!(move as any).glacialHeartOpposingDamage || !source.hp) return;
 		const next = move.type === 'Ice' ? 'glacialheartdragon' : 'glacialheartice';
 		const previous = move.type === 'Ice' ? 'glacialheartice' : 'glacialheartdragon';
-		source.removeVolatile(previous);
+		const spent = source.removeVolatile(previous);
+		if (spent && move.name === 'Glacier Glaive' && previous === 'glacialheartdragon' && source.volatiles.glaiverush) {
+			source.volatiles.glaiverush.glacialHeartSpent = true;
+		}
 		source.addVolatile(next, source, this.effect);
 	};
 	abilities.steelwingescort = {

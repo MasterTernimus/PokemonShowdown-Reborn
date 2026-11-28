@@ -363,8 +363,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Boosts a random stat (except accuracy/evasion) +2 and another stat -1 every turn.",
 	},
 	"motordrive": {
-		"desc": "It is immune to Electric-type moves and raises its Speed by 1 stage when hit by an Electric-type move.",
-		"shortDesc": "Its Speed is raised 1 stage if hit by an Electric move; Electric immunity.",
+		"desc": "Absorbs Electric moves for +1 Speed, or +2 on Factory or Short Circuit. Electric Terrain grants +1 Speed at turn end. On Revavroom, absorbing an Electric move also reduces its next Spin Out Speed drop this entry to one stage.",
+		"shortDesc": "Absorbs Electric moves for Speed. On Revavroom, also softens the next Spin Out drop.",
 	},
 	"multitype": {
 		"desc": "If it is an Arceus, its type changes to match its held Plate.",
@@ -587,8 +587,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "It and its allies' moves have their accuracy multiplied by 1.1.",
 	},
 	"wanderingspirit": {
-		"desc": "Pokemon making contact with it have their Ability swapped with this one. Does not affect Pokemon with the Abilities As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Hunger Switch, Ice Face, Illusion, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Protosynthesis, Quark Drive, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Wonder Guard, Zen Mode, or Zero to Hero.",
-		"shortDesc": "Pokemon making contact with it have their Ability swapped with this one.",
+		"desc": "Pokemon making contact with it have their Ability swapped with this one. Once per entry, a successful swap by Runerigus lowers the opposing attacker's Speed by 1. Does not affect Pokemon with the Abilities As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Hunger Switch, Ice Face, Illusion, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Protosynthesis, Quark Drive, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Wonder Guard, Zen Mode, or Zero to Hero.",
+		"shortDesc": "Swaps abilities on contact. Runerigus lowers the first swapped foe's Speed.",
 	},
 	"waterbubble": {
 		"desc": "Its offensive stat is doubled while using Water attacks. Fire attacks against it use half the attacker's offensive stat. It also has Water Veil's effects.",
@@ -611,8 +611,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "It can only be damaged by supereffective moves and indirect damage.",
 	},
 	"zenmode": {
-		"desc": "If it is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
-		"shortDesc": "Darmanitan goes Zen at <=1/2 HP; fields force matching Zen formes.",
+		"desc": "If it is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
+		"shortDesc": "Zen at half HP or on matching fields. Galar heals 1/8 on its first low-HP transformation.",
 	},
 	"mountaineer": {
 		"desc": "On switch-in, it avoids all Rock-type attacks and Stealth Rock.",

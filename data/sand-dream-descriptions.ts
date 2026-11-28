@@ -50,7 +50,7 @@ export const SandDreamDescriptions = {
 	"dreamrefuge": {
 		"name": "Dream Refuge",
 		"shortDesc": "Telepathy; acts while asleep. Rest makes foes drowsy. Dream Eater hits awake targets.",
-		"desc": "Telepathy; acts while asleep. Rest makes foes drowsy. Dream Eater hits awake targets.",
+		"desc": "Includes Telepathy. The user can act while asleep. Rest makes foes drowsy, and Dream Eater can hit awake targets. When draining an actually sleeping foe, half the excess recovery heals the most injured adjacent ally, up to 1/8 of that ally’s max HP.",
 	},
 	"fortunatewing": {
 		"name": "Fortunate Wing",

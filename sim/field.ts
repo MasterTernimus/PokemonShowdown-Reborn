@@ -241,6 +241,7 @@ export class Field {
 	}
 
 	setTerrainDuration(duration: number | undefined, announce = true) {
+		if (!announce) this.terrainState.publicDuration = false;
 		const previous = this.terrainState.duration;
 		const extendingPermanent =
 			this.terrainState.permanent &&
@@ -1028,6 +1029,7 @@ export class Field {
 			);
 		if (!neutralizer) return false;
 		this.battle.add('-message', `${neutralizer.side.name}'s Pokemon neutralizes the field change`);
+		this.terrainState.observedFieldLock = neutralizer;
 		return true;
 	}
 
@@ -1327,6 +1329,8 @@ export class Field {
 			prevTerrain === 'dragonsdenterrain' &&
 			status.id === 'fairytaleterrain' &&
 			sourceEffect?.id === 'mistball';
+		const gravityOverlay = prevTerrain === 'newworldterrain' &&
+			status.id === 'starlightarenaterrain' && sourceEffect?.id === 'gravity';
 		const eclipseTransition = this.isEclipse() || !!prevTerrainState.purifiedEclipse;
 		const zMoveTerrain = !!prevTerrainState.zMoveTerrain;
 		const gardenBase = this.isFlowerGardenBase();
@@ -1367,14 +1371,14 @@ export class Field {
 			permanent: !prevTerrainState.zMoveExpired && !!prevTerrainState.permanent,
 			turn: this.battle.turn,
 			prevTerrain: prevTerrainState.id,
-			...([
+			...(([
 				'dragonsdenterrain',
 				'fairytaleterrain',
 				'crystalcavernterrain',
 				'darkcrystalcavernterrain',
 				'burningterrain',
 				'swampterrain',
-			].includes(status.id) && prevTerrain ?
+			].includes(status.id) && prevTerrain) || gravityOverlay ?
 				{ previousTerrainState: prevTerrainState } :
 				{}),
 			gardenBase,
@@ -1471,13 +1475,40 @@ export class Field {
 		return fallback ? this.changeTerrain(fallback, source, move) : this.clearTerrain();
 	}
 
+	private gravityReturnState(state: EffectState) {
+		return state.id === 'starlightarenaterrain' && state.origin?.id === 'gravity' &&
+			state.previousTerrainState?.id === 'newworldterrain' ? state.previousTerrainState as EffectState : null;
+	}
+
+	endGravityField() {
+		// An overlay may cover the arena for the rest of Gravity, even across a second use of Gravity.
+		const visited = new Set<EffectState>();
+		const uncovered = (state: EffectState): EffectState => {
+			const original = this.gravityReturnState(state);
+			if (original) return original;
+			if (!visited.has(state) && state.previousTerrainState) {
+				visited.add(state);
+				state.previousTerrainState = uncovered(state.previousTerrainState);
+			}
+			return state;
+		};
+		if (this.gravityReturnState(this.terrainState)) {
+			this.clearTerrain('restoreprevious');
+		} else {
+			this.terrainStack = this.terrainStack.map(uncovered);
+		}
+	}
+
 	/** The field underneath the current timed layer, accounting for elapsed covered turns. */
 	getPublicFieldReturn() {
 		const current = this.terrainState;
-		if (!this.terrain || current.permanent || !current.duration || current.duration >= 9999) return '';
-		if (this.isFlowerGardenBase()) return '';
-		if (this.isTerrain(['newworldterrain', 'underwaterterrain', 'midnightzoneterrain'])) return '';
-		if (this.tyrantMaintainsDen() || this.neutralizingTerrainEffects()) return 'held';
+		if (this.gravityReturnState(current) && this.pseudoWeather.gravity) return 'gravity-active';
+		if (!this.terrain) return '';
+		if (current.permanent || !current.duration || current.duration >= 9999 || this.isFlowerGardenBase() ||
+			this.isTerrain(['newworldterrain', 'underwaterterrain', 'midnightzoneterrain'])) return 'persistent';
+		const holder: Pokemon | undefined = current.observedFieldLock;
+		if (holder?.isActive && holder.hp && (holder.hasAbilityOrPassive('neutralization') ||
+			(this.terrain === 'dragonsdenterrain' && holder.hasAbilityOrPassive('tyrantdomain')))) return 'held';
 		const covered = this.terrainStack.filter(state => state !== current);
 		if (current.zMoveTerrain) {
 			while (covered[0]?.zMoveTerrain) covered.shift();
@@ -1485,13 +1516,25 @@ export class Field {
 			covered.unshift(current.previousTerrainState);
 		}
 		const tick = current.durationUpdatedTurn === this.battle.turn ? this.battle.turn : this.battle.turn - 1;
+		const possible: string[] = [];
+		let guaranteedReturn = false;
 		for (const state of covered) {
-			const age = Math.max(0, tick + current.duration - (state.durationUpdatedTurn ?? current.turn - 1));
-			if (state.permanent || state.duration === undefined || state.duration > age) {
-				return this.battle.dex.conditions.get(state.id).name;
+			const lastTick = state.durationUpdatedTurn ?? current.turn - 1;
+			const age = Math.max(0, tick + current.duration - lastTick);
+			const permanent = state.permanent || state.duration === undefined;
+			if (!permanent && state.publicDuration && state.duration! <= tick - lastTick) continue;
+			const uncertain = !permanent && !(current.publicDuration && state.publicDuration);
+			if (!permanent && !uncertain && state.duration! <= age) continue;
+			const name = this.gravityReturnState(state) && this.pseudoWeather.gravity ?
+				'gravity-covered' : this.battle.dex.conditions.get(state.id).name;
+			if (!possible.includes(name)) possible.push(name);
+			if (!uncertain) {
+				guaranteedReturn = true;
+				break;
 			}
 		}
-		return 'No Field';
+		if (!guaranteedReturn) possible.push('No Field');
+		return possible.length === 1 ? possible[0] : 'possible:' + possible.join('/');
 	}
 
 	clearTerrain(power: string | null = null) {
@@ -1503,7 +1546,11 @@ export class Field {
 		)
 			return false;
 		if (this.tyrantMaintainsDen()) {
-			if (this.terrainState.duration === 0) this.setTerrainDuration(1, false);
+			if (this.terrainState.duration === 0) {
+				this.terrainState.observedFieldLock = this.battle.getAllActive()
+					.find(p => p.hp && p.hasAbilityOrPassive('tyrantdomain'));
+				this.setTerrainDuration(1);
+			}
 			return false;
 		}
 		// Ordinary duration expiry remains allowed; this lock is not permanence.

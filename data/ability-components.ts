@@ -86,7 +86,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	duneterror: ['sandstream', 'shedskin', 'sandspit'],
 	waterbubble: ['waterveil'],
 	hisuianvanguard: ['rapidresponse', 'innerfocus'],
-	unovavanguard: ['violentrush', 'innerfocus'],
+	unovavanguard: ['innerfocus'],
 	hisuianresolve: ['bruteforce', 'reckless', 'rockhead', 'magmaarmor'],
 	nobleconduit: ['battery', 'solarpower', 'aftermath'],
 	nobledance: ['dancer', 'hospitality', 'owntempo'],
@@ -263,7 +263,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	terraresolve: ['stamina', 'suctioncups', 'solidrock', 'proficient'],
 	primalego: ['unaware', 'proficient', 'ultraego', 'moldbreaker'],
 	toxicbloom: ['pollenbloom', 'selfsufficient'],
-	toxicrenewal: ['adaptability', 'regenerator', 'poisontouch'],
+	toxicrenewal: ['adaptability'],
 	vendetta: ['angerpoint', 'secondwind', 'selfsufficient'],
 	auroracurrent: ['snowwarning'],
 	dunetyrant: ['sandstream', 'strongjaw'],
@@ -1100,7 +1100,7 @@ AbilityComponents.primalego = ['ultraego', 'hospitality'];
 AbilityComponents.verdanthospitality = ['friendguard', 'naturalcure'];
 AbilityComponents.waterbarrage = ['dualwield', 'shellarmor'];
 AbilityComponents.siegelauncher = ['megalauncher', 'dualwield', 'stalwart'];
-AbilityComponents.fortressshell = ['stalwart', 'guardianpresence'];
+AbilityComponents.fortressshell = ['waterbarrage', 'stalwart', 'guardianpresence'];
 
 AbilityComponents.cruelshell = [];
 

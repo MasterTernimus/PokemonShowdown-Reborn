@@ -53,9 +53,9 @@ export const MegaSignaturesWaveTwo: Record<string, Signature> = {
 	},
 	belliboltmega: {
 		base: 'paraboliccharge', name: 'Pond Circuit', num: 32904,
-		desc: 'Hits adjacent foes and drains 25% of the damage dealt, or 75% on Electric Terrain.',
+		desc: 'Hits adjacent foes and drains 40% of the damage dealt, or 75% on Electric Terrain.',
 		changes: {
-			target: 'allAdjacentFoes', drain: [1, 4],
+			target: 'allAdjacentFoes', drain: [2, 5],
 			onModifyMove(move) {
 				if (this.field.isTerrain('electricterrain')) move.drain = [3, 4];
 			},
@@ -63,12 +63,15 @@ export const MegaSignaturesWaveTwo: Record<string, Signature> = {
 	},
 	luxraymega: {
 		base: 'wildcharge', name: 'Rail Rush', num: 32905,
-		desc: 'Deals 25% recoil. Recoil is waived if the target already lost HP to an opposing attack this turn, or on Electric Terrain.',
-		changes: { onModifyMove(move, source, target) {
-			if (target?.attackedBy.some(hit => hit.thisTurn && hit.damage > 0 && !target.isAlly(hit.source))) {
-				delete move.recoil;
-			}
-		} },
+		desc: 'An 80-power bite with 25% recoil. Recoil is waived if the target already lost HP to an opposing attack this turn, or on Electric Terrain.',
+		changes: {
+			basePower: 80, flags: { bite: 1, contact: 1, protect: 1, mirror: 1, metronome: 1 },
+			onModifyMove(move, source, target) {
+				if (target?.attackedBy.some(hit => hit.thisTurn && hit.damage > 0 && !target.isAlly(hit.source))) {
+					delete move.recoil;
+				}
+			},
+		},
 	},
 	aurorusmega: {
 		base: 'freezedry', name: 'Polar Prism', num: 32906,

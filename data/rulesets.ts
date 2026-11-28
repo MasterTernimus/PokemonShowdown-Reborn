@@ -5441,10 +5441,6 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				'rule',
 				'Authority Clause: Limit one Neutralization, Royal Decree, Burning Ego, or Perfect Ego user per team',
 			);
-			this.add(
-				'rule',
-				'Authority Clause: Limit one Ultra Ego user and one Ultra Instinct user. Species passives and Ultra Instinct granted by Lucarionite or Lucarionite Z are exempt.',
-			);
 		},
 		onValidateTeam(team) {
 			const limitedAbilities = new Set([
@@ -5454,8 +5450,8 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				'perfectego',
 			]);
 			const seen: string[] = [];
-			const ultraUsers: { [component: string]: string[] } = { ultraego: [], ultrainstinct: [] };
-			for (const set of team) {
+			const ultraUsers: { [component: string]: { detail: string, fix: string }[] } = { ultraego: [], ultrainstinct: [] };
+			for (const [index, set] of team.entries()) {
 				const abilities = new Set<ID>();
 				const setAbility = this.dex.abilities.get(set.ability).id;
 				if (setAbility) abilities.add(setAbility);
@@ -5466,7 +5462,9 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 					abilities.add(this.toID(form.abilities[0]));
 				}
 				for (const component of Object.keys(ultraUsers)) {
-					const form = [species, ...forms].find(candidate => {
+					const sources = new Set<string>();
+					const fixes = new Set<string>();
+					for (const candidate of [species, ...forms]) {
 						const active =
 							candidate.id === species.id ?
 								set.ability || candidate.abilities[0] :
@@ -5477,9 +5475,29 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 							stone.megaStone?.Lucario === candidate.name &&
 							activeId === this.toID(candidate.abilities[0]) &&
 							(activeId === 'insight' || activeId === 'auraprecision');
-						return !lucarioStoneInstinct && abilityIncludesComponent(active, component);
-					});
-					if (form) ultraUsers[component].push(`${set.name || set.species} (${form.name})`);
+						if (lucarioStoneInstinct || !abilityIncludesComponent(active, component)) continue;
+						const abilityName = this.dex.abilities.get(active).name;
+						if (candidate.id === species.id) {
+							sources.add(`selected ability ${abilityName}`);
+							const alternate = Object.values(species.abilities).some(ability =>
+								!abilityIncludesComponent(ability, component));
+							fixes.add(alternate ? `change slot ${index + 1}’s ability` : `replace slot ${index + 1}`);
+						} else if (candidate.isMega) {
+							sources.add(`${stone.name} enables ${candidate.name} (${abilityName})`);
+							fixes.add(`remove ${stone.name} from slot ${index + 1}`);
+						} else {
+							sources.add(`${candidate.name} has ${abilityName}`);
+							fixes.add(`replace slot ${index + 1}`);
+						}
+					}
+					if (sources.size) {
+						const label = set.name && this.toID(set.name) !== species.id ?
+							`${set.name} (${species.name})` : species.name;
+						ultraUsers[component].push({
+							detail: `Slot ${index + 1} · ${label} — ${[...sources].join(', ')}`,
+							fix: fixes.has(`replace slot ${index + 1}`) ? `replace slot ${index + 1}` : [...fixes].join(' and '),
+						});
+					}
 				}
 				for (const ability of abilities) {
 					if (!limitedAbilities.has(ability)) continue;
@@ -5492,9 +5510,14 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			for (const [component, users] of Object.entries(ultraUsers)) {
 				if (users.length > 1) {
 					problems.push(
-						`Authority Clause allows only one ${this.dex.abilities.get(component).name} user per team through selected or Mega/Gmax abilities. Species passives are exempt.`,
-						`(You have ${users.join(', ')})`,
+						`Authority Clause allows only one ${this.dex.abilities.get(component).name} user. Your team has ${users.length}.`,
+						...users.map(user => user.detail),
 					);
+					if (users.length === 2) {
+						problems.push(`To resolve this pair, ${users[0].fix} or ${users[1].fix}.`);
+					} else {
+						problems.push(`Keep one of these ${users.length} slots as the ${this.dex.abilities.get(component).name} user.`);
+					}
 				}
 			}
 			if (seen.length > 1) {

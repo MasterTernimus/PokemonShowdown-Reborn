@@ -100,9 +100,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Sound moves: Water (Ice on Icy Field), 1.2x power; Contact hits have a 30% poison chance — noncontact sound hits have a 20% poison chance.',
 	},
 	boretunnel: {
-		desc: "Absorbs other Pokemon's Ground moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Cave and Desert. The first Ground-type move it absorbs each switch-in also removes Spikes, Toxic Spikes, Stealth Rock, Sticky Web, and G-Max Steelsurge from its own side.",
+		desc: "Absorbs other Pokemon's Ground moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Cave and Desert. The first Ground-type move it absorbs each switch-in also removes Spikes, Toxic Spikes, Stealth Rock, Sticky Web, and G-Max Steelsurge from its own side. A Dig that hits a foe or its Substitute can also clear one layer of its own Spikes once per entry.",
 		shortDesc:
-			'Absorbs Ground for 1/4 HP; heals on Cave/Desert — first Ground absorption each switch-in clears own-side hazards.',
+			'Absorbs Ground for 1/4 HP; heals on Cave/Desert — first Ground absorption clears hazards. Dig clears one Spikes layer per entry.',
 	},
 	mossarmor: {
 		desc: 'Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move. Switching out cures major status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. switching out heals 1/8 max HP only after a Grass attack dealt opposing HP damage on the current or immediately preceding turn, with no intervening action.',
@@ -303,8 +303,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Entry: 1.5x Spe, 1.2x SpA. Inner Focus.',
 	},
 	unovavanguard: {
-		desc: 'On its first active turn, its Speed is 1.5x and its Attack is 1.2x. Prevents flinching and Attack drops from Intimidate.',
-		shortDesc: 'Entry: 1.5x Spe, 1.2x Atk. Inner Focus.',
+		desc: "Speed is 1.5x on entry turn. The first attacking move each entry uses 1.2x Attack. Includes Inner Focus.",
+		shortDesc: "Entry Speed x1.5. First attack uses 1.2x Attack. Inner Focus.",
 	},
 	unovawing: {
 		desc: 'Critical-hit and Competitive effects. Stat drops can raise Special Attack.',
@@ -662,7 +662,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			"Physical hits set Stealth Rock on the attacker's side except in water fields. It cures status and restores exactly 1/3 max HP when switching out, with no extra healing for curing status.",
 	},
 	cursedbody: {
-		desc: 'Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends.',
+		desc: 'Once per entry, Kantonian Ninetales gets double Hex power against a foe disabled by its Cursed Body. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends.',
 		shortDesc: '30% chance to disable attacks; on faint, two 1/8-HP curse ticks.',
 	},
 	damp: {
@@ -1582,7 +1582,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Reflects opposing stat drops; takes 0.8x damage from attacks; Summons rain on entry; Airborne; move KOs raise its highest stat.',
 	},
 	mistysurge: {
-		desc: 'On entry, creates Misty Terrain for 5 turns, or 8 with Amplifield Rock, subject to field and Aura rules.',
+		desc: 'On entry, creates Misty Terrain for 5 turns, or 8 with Amplifield Rock, subject to field and Aura rules. Galarian Weezing’s first Strange Steam in Misty Terrain each entry clears the target’s positive evasion stages before accuracy is checked.',
 		shortDesc: 'Creates Misty Terrain on entry.',
 	},
 	moldbreaker: {
@@ -2248,8 +2248,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Eight-turn Rain; Electric/Water/Flying STAB; matching hits heal an ally once per turn.',
 	},
 	toxicrenewal: {
-		desc: 'Same-type moves use a 2x STAB multiplier. Switching out heals 1/3 max HP. Contact hits have a 30% chance to poison the target. Shield Dust and Covert Cloak block this effect.',
-		shortDesc: '2x STAB; switching heals 1/3 HP; contact attacks may poison.',
+		desc: 'Strengthens same-type moves with Adaptability. Once per entry, a single-target Poison attack that damages an unstatused foe poisons it.',
+		shortDesc: 'Adaptability. The first eligible single-target Poison hit each entry poisons its foe.',
 	},
 	currentcoil: {
 		desc: "Swift Swim, including this server's eligible water fields. Coil additionally raises Sp. Atk by 1 stage, preserving its other boosts.",
@@ -2630,9 +2630,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: November16BalanceDescriptions.anchorbridge.shortDesc,
 	},
 	layeredshell: {
-		desc: "Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale or Dragon's Den entry and +2 Sp. Def when a foe lowers its stats. Once per switch-in, its first opposing special hit deals a further 25% less damage.",
-		shortDesc:
-			'No critical hits; 20% less damage; foe stat drops give +2 Sp. Def — the first special hit each entry deals 25% less damage.',
+		desc: "Includes Shell Armor. Each entry, the first opposing special attack to hit its HP deals a further 35% less damage, including every hit.",
+		shortDesc: "Shell Armor. Takes 35% less from its first special attack each entry.",
 	},
 	fossilram: {
 		desc: 'Prevents move recoil except Struggle. Crash and Life Orb damage still apply. Once per turn, damaging a foe with a recoil move lowers its Speed by 1 stage. Struggle recoil is not prevented.',
@@ -2692,8 +2691,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: '1.5x Attack while statused; ignores burn attack penalty.',
 	},
 	dreadjaw: {
-		desc: "Gains +1 Attack for each Pokemon knocked out by its move. A move KO also stores one charge that lowers the next opposing entrant's Attack by 1 stage. Charges do not stack and end when the holder leaves.",
-		shortDesc: "Move KOs give +1 Attack — a move KO lowers the next opposing entrant's Attack.",
+		desc: "Moxie. A move KO prepares one charge. When the next foe enters, its Attack falls by 1. Reveals its held item if its Attack falls. Switching out clears the charge.",
+		shortDesc: "Moxie. After a KO, lowers the next foe's Attack and reveals its item on a drop.",
 	},
 	floehunter: {
 		desc: 'Full Slush Rush doubles Speed in hail, snow or on Icy, Snowy Mountain and Cold Eclipse. During effective hail only, physical attacks deal 1.5x damage to opposing Water-type targets, once even for dual types. Frozen Aura alone and snow do not activate the damage bonus; biting moves do not automatically critically hit.',
@@ -2837,8 +2836,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Water hits ground surviving foes.',
 	},
 	deadwater: {
-		desc: 'Foes receive half their normal passive end-of-turn healing. Absorbs the HP actually prevented, capped at 1/8 of its max HP per turn. Excludes healing moves, Wish, draining, Leech Seed and switching recovery. Multiple Deadwater holders do not stack.',
-		shortDesc: "Halves foes' passive end-turn healing and absorbs up to 1/8 HP per turn.",
+		desc: "Halves foes' passive end-of-turn healing. Absorbs the HP prevented, up to 1/8 of its max HP per turn. At full HP, passes this healing to the adjacent ally with the lowest HP percentage.",
+		shortDesc: "Halves passive foe healing. Absorbs up to 1/8 HP or shares it while full.",
 	},
 	vitalcircuit: {
 		desc: "Electric attacks without an existing drain effect restore 25% of damage dealt to foes, capped at 1/8 max HP per turn, including Big Root. Respects Liquid Ooze and Heal Block. Does not add to or cap a move's drain effect.",
@@ -2973,9 +2972,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Summons sun; allies take 25% less attack damage.',
 	},
 	transfixinggaze: {
-		desc: 'Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While it remains active with its ability functioning, opposing moves cannot switch their user out. Damage, stat changes and other move effects still occur. Manual switching, forced switching and item-triggered switches remain allowed. If it faints, leaves or loses its ability before the move finishes, the pivot succeeds.',
+		desc: 'Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While it remains active with its ability functioning, opposing moves cannot switch their user out. The first pivot it stops each entry is also Disabled through the following turn. Manual, forced and item-triggered switches still work.',
 		shortDesc:
-			'Reveals items/Illusions; item holders may receive Embargo; opposing moves cannot pivot while it stays active.',
+			'Frisk. Stops opposing pivot moves and Disables the first one each entry.',
 	},
 	freshplumage: {
 		desc: 'Natural Cure: cures status when switching out and heals 1/3 max HP only when curing a status; Bewitched Woods cures status at turn end without that heal. The first successful Flying damaging move each entry deals 1.2x damage across its entire hit sequence. Misses, Protect and immunity do not consume it; damaging a Substitute does. No additional recoil protection or Body Press bonus. Switching back in resets the Flying bonus.',
@@ -2986,7 +2985,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 Object.assign(AbilityDescriptionOverrides, {
 	glacialmass: {
 		name: 'Glacial Mass',
-		desc: 'Heavy Metal + Thick Fat: doubles weight, halves physical attack damage, and halves the attacking stat of Fire- and Ice-type moves. Immune to hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.',
+		desc: 'Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages after damage.',
 		shortDesc: 'Double weight; halves physical and Fire/Ice damage; hail immunity.',
 	},
 	unleashedego: {
@@ -3002,9 +3001,9 @@ Object.assign(AbilityDescriptionOverrides, {
 });
 
 AbilityDescriptionOverrides.conquerorswill = {
-	desc: "Supreme Overlord + Unnerve. Move power gains 10% per fallen ally, including an allied side, with no cap; Free-for-All doubles the count. At 2 fallen, moves bypass screens and Substitute; at 4, cannot flinch; at 5, gains +1 Attack and Sp. Atk once per entry and immunity to indirect damage. Faints update these effects while active. Opponents cannot eat Berries or use field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables this ability.",
+	desc: "Unnerve prevents opposing Pokémon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute. The first screen removal each entry restores 1/8 max HP.",
 	shortDesc:
-		'Grows stronger as allies fall. Opponents cannot eat Berries. Kowtow Cleave breaks their screens.',
+		'Unnerve. Kowtow Cleave breaks screens and heals 1/8 HP once per entry.',
 };
 
 AbilityDescriptionOverrides.parentalbond = {
@@ -3089,8 +3088,8 @@ AbilityDescriptionOverrides.chargedtail = {
 };
 
 AbilityDescriptionOverrides.falsebouquet = {
-	desc: 'Its first damaging Flower Trick against a surviving foe each entry attempts Leech Seed; Grass immunity and Substitute still apply. Includes full local Magician: when itemless, steals a removable item after an eligible damaging move, respecting normal theft restrictions. Fairy Tale, Bewitched Woods, Haunted, Misty and New World entry grant +1 Sp. Atk; on Psychic Terrain, incoming status moves with numeric accuracy use 50 accuracy.',
-	shortDesc: 'Magician; first Flower Trick hit each entry attempts Leech Seed.',
+	desc: 'Once per entry, Flower Trick plants Leech Seed on an eligible surviving foe. Grass types, Substitutes and already-seeded foes preserve the use. Includes full local Magician: when itemless, steals a removable item after an eligible damaging move, respecting normal theft restrictions. Fairy Tale, Bewitched Woods, Haunted, Misty and New World entry grant +1 Sp. Atk; on Psychic Terrain, incoming status moves with numeric accuracy use 50 accuracy.',
+	shortDesc: 'Magician. Flower Trick plants Leech Seed once per entry on an eligible foe.',
 };
 
 AbilityDescriptionOverrides.stancechange = {
@@ -3197,9 +3196,9 @@ AbilityDescriptionOverrides.dozinggiant = {
 };
 
 AbilityDescriptionOverrides.causticchamber = {
-	desc: 'Own Tempo prevents and cures confusion and blocks Intimidate Attack drops. Shell Side Arm ignores positive Defense or Sp. Def stages for damage, while retaining its normal Physical/Special selection, negative stages and all other effects.',
+	desc: 'Own Tempo prevents and cures confusion and blocks Intimidate Attack drops. Shell Side Arm ignores positive Defense or Sp. Def stages for damage, and keeps its normal category selection. Damaging a foe with Shell Side Arm primes its opposite category for 1.2× power on the next matching hit this entry.',
 	shortDesc:
-		'Own Tempo; Shell Side Arm ignores positive defensive stages without changing its category selection.',
+		'Own Tempo. Shell Side Arm bypasses defensive boosts. Alternating categories gives 1.2× power.',
 };
 
 AbilityDescriptionOverrides.demolitiontrunk = {
@@ -3434,8 +3433,8 @@ AbilityDescriptionOverrides.royalsun = {
 };
 
 AbilityDescriptionOverrides.conquerorswill = {
-	desc: "Full local Unnerve prevents opposing Pokemon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables these active effects.",
-	shortDesc: 'Unnerve. Kowtow Cleave breaks opposing screens. Supreme Overlord is a separate passive.',
+	desc: "Unnerve prevents opposing Pokémon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute. The first screen removal each entry restores 1/8 max HP.",
+	shortDesc: 'Unnerve. Kowtow Cleave breaks screens and heals 1/8 HP once per entry.',
 };
 
 AbilityDescriptionOverrides.apexbond = {
@@ -4429,8 +4428,8 @@ AbilityDescriptionOverrides.ruinedsky = {
 };
 AbilityDescriptionOverrides.apocalypticflame = {
 	shortDesc:
-		"Single-target hits weaken the foe's next physical hit. Steel deals 1.3x to Flying or Dragon foes.",
-	desc: 'Steel moves deal 1.3x damage to Flying or Dragon targets. A single-target attack that damages a foe weakens its next single-target physical hit by 25%. Gigaton Hammer also lowers the higher of Attack and Sp. Atk by 1 stage (Attack on ties). The mark lasts through the following turn. Spread moves skip the mark.',
+		"Single-target hits mark foes. Their next attack deals 30% less damage. Steel deals 1.3x to Flying or Dragon foes.",
+	desc: 'Steel moves deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).',
 };
 AbilityDescriptionOverrides.rupturedheaven = {
 	shortDesc: 'Sharpness; slicing moves become non-contact.',
@@ -4579,8 +4578,8 @@ AbilityDescriptionOverrides.agonyflame.desc =
 	'After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move.';
 
 AbilityDescriptionOverrides.barbharvest = {
-	shortDesc: 'Suction Cups; removes own-side Stealth Rock before taking entry damage.',
-	desc: 'Full local Suction Cups. On each genuine switch-in, absorbs and removes Stealth Rock from its own side before it causes entry damage. Other hazards remain. Ability restarts do not activate it, and suppression prevents removal.',
+	shortDesc: 'Suction Cups. Removing Stealth Rock on entry heals 1/8 max HP.',
+	desc: 'Full local Suction Cups. On each genuine switch-in, absorbs and removes Stealth Rock from its own side before it causes entry damage. Removing the stones restores 1/8 of its maximum HP.',
 };
 
 AbilityDescriptionOverrides.rimeboundspirit = {
@@ -5034,8 +5033,8 @@ AbilityDescriptionOverrides.armortail = {
 	desc: 'Protects its side from opposing priority moves. Takes 20% less attack damage; only the strongest ability/passive or Mist, Safeguard and Lucky Chant reduction applies. The damage reduction is inactive on New World, Dragon’s Den, Mountain, Holy, Haunted, Starlight Arena, Snowy Mountain and Flower Garden. Fairy Tale entry still raises Defense and Sp. Def by 1.',
 };
 AbilityDescriptionOverrides.twinfocus = {
-	shortDesc: 'Psychic attacks ignore the target’s Defense and Sp. Def boosts.',
-	desc: 'Damaging Psychic moves ignore positive Defense and Sp. Def stages on their target. Negative stages still apply. Other move types are unchanged.',
+	shortDesc: 'Psychic attacks ignore defensive boosts. Twin Beam’s second hit can bypass screens.',
+	desc: 'Damaging Psychic moves ignore positive Defense and Sp. Def stages. When Twin Beam’s first hit damages a foe’s HP, its second hit against that foe bypasses Light Screen and Aurora Veil.',
 };
 
 AbilityDescriptionOverrides.astralwitchcraft = {

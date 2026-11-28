@@ -450,12 +450,13 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		assert.equal(Dex.moves.get('laurelstorm').accuracy, 100);
 		assert.equal(Dex.moves.get('leafstorm').accuracy, 90);
 		target.side.addSideCondition('safeguard', target);
+		target.side.addSideCondition('mist', target);
 		target.addVolatile('substitute', target);
 		hit('leafstorm', user, target);
-		assert(target.side.sideConditions.safeguard);
+		assert(target.side.sideConditions.safeguard && target.side.sideConditions.mist);
 		target.removeVolatile('substitute');
 		hit('leafstorm', user, target);
-		assert(!target.side.sideConditions.safeguard);
+		assert(!target.side.sideConditions.safeguard && !target.side.sideConditions.mist);
 		assert.equal(user.boosts.spa, 4);
 	});
 });

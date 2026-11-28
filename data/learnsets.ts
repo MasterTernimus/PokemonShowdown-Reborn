@@ -57212,6 +57212,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	gastrodon: {
 		learnset: {
+			lifedew: ["9L1"],
 			amnesia: ["9M", "8M"],
 			ancientpower: ["9L25", "8L20", "4T"],
 			attract: ["9M", "8M", "7M", "6M", "5M", "4M"],
@@ -84376,6 +84377,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	ribombee: {
 		learnset: {
+			healpulse: ["9L1"],
 			encore: ["9M"],
 			mefirst: ["9M"],
 			taunt: ["9M"],

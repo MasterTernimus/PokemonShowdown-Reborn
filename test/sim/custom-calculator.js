@@ -75,6 +75,9 @@ describe('Custom engine calculator', () => {
 		const result = calculateScenario(input).results[1];
 		assert(result.damagingSamples > 0 && result.damagingSamples < 32);
 		assert.equal(result.kos, result.damagingSamples);
+		assert.equal(result.hitOutcomes.hit, result.damagingSamples);
+		assert.equal(result.hitOutcomes.miss, input.samples - result.kos);
+		assert.deepEqual(result.hitOutcomes.accuracyChecks, { passed: result.damagingSamples, total: input.samples });
 		assert.equal(result.min, 0);
 		assert.equal(result.maxPercent, 100);
 		assert(result.normalRange.minPercent > 100);
@@ -87,6 +90,53 @@ describe('Custom engine calculator', () => {
 		const status = calculateScenario(input).results[1];
 		assert.equal(status.damagingSamples, 0);
 		assert.equal(status.moveRange, null);
+		assert.equal(status.hitOutcomes, null);
+	});
+	it('distinguishes protection, type immunity, absorption, inability to act, and charging from misses', () => {
+		const input = scenario({ move: 'Surf' });
+		const target = input.actors[1];
+		target.protect = true;
+		let row = calculateScenario(input, false).results[1];
+		assert.equal(row.hitOutcomes.blocked, input.samples);
+		assert.equal(row.hitOutcomes.accuracyChecks.total, 0);
+		assert.equal(row.moveRange, null);
+		target.protect = false;
+		target.ability = 'Water Absorb';
+		target.hpPercent = 50;
+		row = calculateScenario(input, false).results[1];
+		assert.equal(row.hitOutcomes.blocked, input.samples);
+		assert(row.maxNetLoss < 0);
+		target.species = 'Groudon';
+		input.move = 'Thunderbolt';
+		assert.equal(calculateScenario(input, false).results[1].hitOutcomes.immune, input.samples);
+		input.move = 'Fly';
+		assert.equal(calculateScenario(input, false).results[1].hitOutcomes.other, input.samples);
+		input.move = 'Tackle';
+		input.actors[0].status = 'slp';
+		assert.equal(calculateScenario(input, false).results[1].hitOutcomes.noAction, input.samples);
+	});
+	it('tracks Substitute hits separately from direct HP damage and displays the actual Mega signature', () => {
+		const input = scenario({ move: 'Tackle' });
+		input.actors[1].substituteHP = 40;
+		const row = calculateScenario(input, false).results[1];
+		assert.equal(row.hitOutcomes.hit, input.samples);
+		assert.equal(row.damagingSamples, 0);
+		assert.equal(row.moveRange, null);
+		assert.equal(row.kos, 0);
+		Object.assign(input.actors[0], { species: 'Altaria', item: 'Altarianite' });
+		input.move = 'Dragon Pulse';
+		assert.equal(calculateScenario(input, false).signatureMove, undefined);
+		input.actors[0].gimmick = 'mega';
+		assert.equal(calculateScenario(input, false).signatureMove, 'Cloud Song');
+	});
+	it('keeps redirects in the selected defender’s overall denominator', () => {
+		const input = scenario({ format: format('doubles'), move: 'Thunderbolt' });
+		input.actors[3].ability = 'Lightning Rod';
+		const row = calculateScenario(input, false).results[1];
+		assert.equal(row.hitOutcomes.other, input.samples);
+		assert.equal(row.hitOutcomes.miss, 0);
+		assert.equal(row.hitOutcomes.accuracyChecks.total, 0);
+		assert.equal(row.kos, 0);
 	});
 	it('exposes the complete field and authoritative species/component inventory', () => {
 		const { calculatorMetadata } = require('../../dist/sim/custom-calculator');

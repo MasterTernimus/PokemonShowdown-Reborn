@@ -3151,8 +3151,8 @@ export class Pokemon {
 		return !!this.isGrounded() || this.hasGravityExemption();
 	}
 
-	isGrounded(negateImmunity = false) {
-		if ('gravity' in this.battle.field.pseudoWeather && !this.hasGravityExemption()) return true;
+	isGrounded(negateImmunity = false, ignoreGravity = false) {
+		if (!ignoreGravity && 'gravity' in this.battle.field.pseudoWeather && !this.hasGravityExemption()) return true;
 		if ('ingrain' in this.volatiles && this.battle.gen >= 4) return true;
 		if ('smackdown' in this.volatiles) return true;
 		const item = this.ignoringItem() ? '' : this.item;

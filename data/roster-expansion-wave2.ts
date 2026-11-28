@@ -208,6 +208,11 @@ export function applyRosterWave2(base: AbilityDataTable) {
 			this.effectState.charged = false;
 			this.boost({ atk: -1 }, pokemon, holder, this.effect);
 		},
+		onSourceAfterEachBoost(boost, target, source) {
+			if (this.event.effect?.id === 'dreadjaw' && (boost.atk || 0) < 0 && target.item) {
+				this.add('-item', target, target.getItem().name, '[from] ability: Dread Jaw', `[of] ${source}`, '[identify]');
+			}
+		},
 	});
 	add('floehunter', 'Floe Hunter', {
 		...base.slushrush,
@@ -435,6 +440,10 @@ export function applyRosterWave2(base: AbilityDataTable) {
 		});
 	}
 	add('heatreservoir', 'Heat Reservoir', {
+		onDamage(damage, target, source, effect) {
+			if (effect.effectType === 'Condition' && hazards.includes(effect.id) &&
+				target.m.heatReservoirSafeEntry === target.m.ultraRivalryEntryCount) return false;
+		},
 		onTryBoost(boost, target, source, effect) {
 			if (
 				target !== source ||
@@ -445,6 +454,7 @@ export function applyRosterWave2(base: AbilityDataTable) {
 			)
 				return;
 			target.addVolatile('heatreservoirspent', target, this.effect);
+			target.m.heatReservoirSafeEntry = target.m.ultraRivalryEntryCount + 1;
 			delete boost.spd;
 			this.add('-activate', target, 'ability: Heat Reservoir');
 		},
@@ -472,6 +482,11 @@ export function applyRosterWave2(base: AbilityDataTable) {
 	});
 	add('dozinggiant', 'Dozing Giant', {
 		...base.oblivious,
+		onSourceDamagingHit(damage, target, source, move) {
+			if (damage > 0 && !source.isAlly(target) && move.id === 'orderup' && move.sourceEffect === 'sleeptalk') {
+				this.heal(source.baseMaxhp / 8, source, source, this.effect);
+			}
+		},
 		onSourceModifyDamage(damage, source, target, move) {
 			if (target.status === 'slp' && move.category === 'Special') return this.chainModify(0.75);
 		},

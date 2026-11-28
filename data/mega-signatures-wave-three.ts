@@ -82,7 +82,7 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 	},
 	baxcaliburmega: {
 		base: 'glaiverush', name: 'Glacier Glaive', num: 32929,
-		desc: 'Until the user next moves, incoming attacks cannot miss and deal 1.5× their usual damage.',
+		desc: 'Until the user next moves, incoming attacks cannot miss and deal 1.5× damage, or 1.25× if Glacier Glaive spent Glacial Heart’s Dragon charge.',
 		changes: {},
 	},
 	gengarmega: {
@@ -129,9 +129,11 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 	},
 	serperiormega: {
 		base: 'leafstorm', name: 'Laurel Storm', num: 32933,
-		desc: '100% accuracy. Lowers the user’s Sp. Atk by 2. Removes Safeguard from a foe’s side after damaging it.',
+		desc: '100% accuracy. Lowers the user’s Sp. Atk by 2. Damaging a foe clears Mist and Safeguard from its side.',
 		changes: { accuracy: 100, onAfterHit(target, source, move) {
-			if (damagesFoe(target, source, move)) target.side.removeSideCondition('safeguard');
+			if (!damagesFoe(target, source, move)) return;
+			target.side.removeSideCondition('safeguard');
+			target.side.removeSideCondition('mist');
 		} },
 	},
 	emboarmega: furnaceCrash,

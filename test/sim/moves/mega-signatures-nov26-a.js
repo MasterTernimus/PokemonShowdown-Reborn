@@ -76,15 +76,18 @@ describe('November Mega signatures from Absol through Falinks', () => {
 		assert.equal(target.volatiles.trapped.duration, 2);
 		assert.equal(target.boosts.spe, -1);
 	});
-	it('Volley Shot shatters Reflect without a previous kick, but Protect preserves it', () => {
+	it('Volley Shot shatters Reflect and Aurora Veil without a previous kick, but Protect preserves both', () => {
 		const { user, target } = setup('cinderacemega');
 		target.side.addSideCondition('reflect', target);
+		target.side.addSideCondition('auroraveil', target);
 		target.addVolatile('protect', target);
 		attack('pyroball', user, target);
 		assert(target.side.sideConditions.reflect);
+		assert(target.side.sideConditions.auroraveil);
 		target.removeVolatile('protect');
 		attack('pyroball', user, target);
 		assert(!target.side.sideConditions.reflect);
+		assert(!target.side.sideConditions.auroraveil);
 	});
 	it('Vigil Flame feeds on a burned foe once per turn', () => {
 		const { user, target } = setup('chandeluremega');

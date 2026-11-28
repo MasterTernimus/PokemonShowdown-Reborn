@@ -49,7 +49,7 @@ export const AbilityComponentExclusions: { [id: string]: readonly string[] } = {
 	strikersmomentum: ['proficient'],
 	perfectstriker: ['proficient'],
 	siegelauncher: ['proficient'],
-	fortressshell: ['proficient', 'stalwart'],
+	fortressshell: ['proficient'],
 	draconicforce: ['proficient'],
 	tidaljaw: ['proficient'],
 	ragingcurrent: ['proficient'],
@@ -312,7 +312,7 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	glacialmass: {
 		passive: 'thickfat',
-		desc: 'Doubles weight and halves physical attack damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.',
+		desc: 'Doubles weight and halves physical attack damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages.',
 		shortDesc: 'Halves physical and Fire/Ice damage; hail immunity.',
 	},
 	apexarmor: {
@@ -944,7 +944,7 @@ AbilityComponentExclusions.astralwatcher = [
 	'defragment',
 ];
 SharedPassiveAbilityDescriptions.glacialmass.shortDesc =
-	'Double weight and half physical attack damage; field effects.';
+	'Double weight and half physical damage. A Heavy Slam against a lighter foe can clear Attack drops.';
 SharedPassiveAbilityDescriptions.lunarorbit.desc =
 	'Magic Guard prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Fairy Tale entry gives +1 Sp. Def. On entry or Mega Evolution, sets Gravity for 5 turns. Water Surface sinks to Underwater, Underwater to Midnight Zone, and Corrosive Mist to Corrosive, except on New World.';
 
@@ -1026,11 +1026,6 @@ SharedPassiveAbilityDescriptions.witheringshell.passive = 'naturalrecovery';
 SharedPassiveComponents.doomwarning = ['magicbounce'];
 delete SharedPassiveComponentAdditions.doomwarning;
 delete SharedPassiveAbilityDescriptions.doomwarning;
-
-// Full Tidal Monarch now contributes Stalwart to Fortress Shell; Dual Wield stays excluded.
-AbilityComponentExclusions.fortressshell = AbilityComponentExclusions.fortressshell.filter(
-	id => id !== 'stalwart',
-);
 
 // The approved Marionette rework has Prankster only in its native passive slot.
 delete SharedPassiveComponentAdditions.cursedmarionette;

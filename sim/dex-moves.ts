@@ -364,7 +364,9 @@ interface MoveHitData {
 		/** Highest HP before a direct hit, including healing between this move's hits. */
 		hpBeforeDamage?: number,
 		staminaTriggered?: boolean,
+		pikeChargeScreen?: 'Reflect' | 'Aurora Veil',
 		prideRoarApplied?: boolean,
+		layeredShell?: boolean,
 		faultArrowsAirborne?: boolean,
 		ultraEgoTriggered?: boolean,
 		attackerGuaranteedHit?: boolean,
@@ -374,6 +376,8 @@ interface MoveHitData {
 
 type MutableMove = BasicEffect & MoveData;
 export interface ActiveMove extends MutableMove {
+	unovaVanguardAttack?: boolean;
+	flameMarkSpent?: boolean;
 	signatureLearnedCategory?: 'Physical' | 'Special';
 	signatureLearnedPower?: number;
 	signaturePowerTotals?: { Physical: number, Special: number, defer?: boolean };

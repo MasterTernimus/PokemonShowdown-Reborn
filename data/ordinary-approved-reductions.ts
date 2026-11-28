@@ -24,9 +24,15 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 	a.fortressshell.onStart = function (pokemon) {
 		fortressStart?.call(this, pokemon);
 		this.dex.abilities.get('stalwart').onStart?.call(this, pokemon);
+		this.dex.abilities.get('waterbarrage').onStart?.call(this, pokemon);
 	};
-	a.fortressshell.onModifyMove = a.stalwart.onModifyMove;
-	a.fortressshell.onBasePower = function () {
+	a.fortressshell.onModifyMovePriority = a.waterbarrage.onModifyMovePriority;
+	a.fortressshell.onModifyMove = function (move, source, target) {
+		this.dex.abilities.get('stalwart').onModifyMove?.call(this, move, source, target);
+		this.dex.abilities.get('waterbarrage').onModifyMove?.call(this, move, source, target);
+	};
+	a.fortressshell.onBasePower = function (basePower, source, target, move) {
+		this.dex.abilities.get('waterbarrage').onBasePower?.call(this, basePower, source, target, move);
 		if (this.field.isTerrain(['newworldterrain', 'coldeclipseterrain', 'starlightarenaterrain']))
 			return this.chainModify(1.5);
 	};
@@ -34,8 +40,6 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 		this.dex.abilities.get('waterbarrage').onResidual?.call(this, pokemon);
 	};
 	delete a.fortressshell.onImmunity;
-	delete a.fortressshell.onAfterEachBoost;
-	delete a.fortressshell.onSourceModifyDamage;
 	delete a.fortressshell.onAnyCriticalHit;
 	a.fortressshell.onAllyBasePower = a.guardianpresence.onAllyBasePower;
 	a.fortressshell.onAnyModifyDamage = a.guardianpresence.onAnyModifyDamage;
@@ -173,7 +177,7 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 
 export const OrdinaryComponents: { [id: string]: string[] } = {
 	guardianpresence: ['friendguard', 'powerspot'],
-	fortressshell: ['waterbarrage', 'shellarmor', 'guardianpresence'],
+	fortressshell: ['waterbarrage', 'stalwart', 'guardianpresence'],
 	burningcrown: ['intimidate', 'unboundblaze', 'levitate'],
 	toxicbloom: ['pollenbloom'],
 	ancientbloom: ['pollenbloom', 'friendguard'],
@@ -202,7 +206,6 @@ export const OrdinaryComponents: { [id: string]: string[] } = {
 	seafiend: ['toxicdebris'],
 };
 export const OrdinaryRemovals: { [id: string]: string[] } = {
-	fortressshell: ['dualwield'],
 	burningcrown: ['moldbreaker', 'whitesmoke', 'filter'],
 	ancientbloom: ['effectspore'],
 	spiralevolution: ['dualwield'],

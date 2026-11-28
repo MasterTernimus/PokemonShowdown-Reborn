@@ -262,10 +262,10 @@ describe('November 16 approved balance changes', () => {
 	for (const ability of ['Tidal Monarch', 'Bombardment', 'Tidal Crown'])
 		it(ability + ' has only its intended armor and redirection', () => {
 			const [p, q] = setup(ability);
-			const armor = ability === 'Tidal Monarch',
+			const armor = ability !== 'Bombardment',
 				m = Dex.getActiveMove('waterpulse');
 			assert.equal(p.hasAbility('shellarmor'), armor);
-			assert.equal(p.hasAbility('stalwart'), !armor);
+			assert.equal(p.hasAbility('stalwart'), ability !== 'Tidal Monarch');
 			assert.equal(battle.runEvent('CriticalHit', p, q, m) !== false, !armor);
 			assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), armor ? 80 : 100);
 			battle.boost({ atk: -1 }, p, q);

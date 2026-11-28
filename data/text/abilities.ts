@@ -350,9 +350,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	causticchamber: {
 		name: 'Caustic Chamber',
-		desc: 'Own Tempo prevents and cures confusion and blocks Intimidate Attack drops. Shell Side Arm ignores positive Defense or Sp. Def stages for damage, while retaining its normal Physical/Special selection, negative stages and all other effects.',
+		desc: 'Own Tempo prevents and cures confusion and blocks Intimidate Attack drops. Shell Side Arm ignores positive Defense or Sp. Def stages for damage, and keeps its normal category selection. Damaging a foe with Shell Side Arm primes its opposite category for 1.2× power on the next matching hit this entry.',
 		shortDesc:
-			'Own Tempo; Shell Side Arm ignores positive defensive stages without changing its category selection.',
+			'Own Tempo. Shell Side Arm bypasses defensive boosts. Alternating categories gives 1.2× power.',
 	},
 	dreadwings: {
 		name: 'Dread Wings',
@@ -481,9 +481,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	conquerorswill: {
 		name: "Conqueror's Will",
-		desc: "Supreme Overlord + Unnerve. Move power gains 10% per fallen ally, including an allied side, capped at 5 after Free-for-All doubles the count. At 2 fallen, moves bypass screens and Substitute; at 4, cannot flinch; at 5, gains +1 Attack and Sp. Atk once per entry and immunity to indirect damage. Faints update these effects while active. Opponents cannot eat Berries or use field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute; protection, a miss or immunity prevents removal. Suppression disables this ability. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
+		desc: "Unnerve prevents opposing Pokémon from eating Berries or using field Seeds. On Cold Eclipse entry, lowers each foe's Speed one stage unless behind Substitute. Kowtow Cleave removes opposing Reflect, Light Screen and Aurora Veil before damage, even through Substitute. The first screen removal each entry restores 1/8 max HP.",
 		shortDesc:
-			'Grows stronger as allies fall. Opponents cannot eat Berries. Kowtow Cleave breaks their screens. Supreme Overlord caps at 5 effective faints (1.5x power).',
+			'Unnerve. Kowtow Cleave breaks screens and heals 1/8 HP once per entry.',
 	},
 	moonlithide: {
 		name: 'Moonlit Hide',
@@ -802,8 +802,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	unovavanguard: {
 		name: 'Unova Vanguard',
-		desc: "This Pokemon has Violent Rush and Inner Focus's effects.",
-		shortDesc: 'Violent Rush + Inner Focus.',
+		desc: "Speed is 1.5x on entry turn. The first attacking move each entry uses 1.2x Attack. Includes Inner Focus.",
+		shortDesc: "Entry Speed x1.5. First attack uses 1.2x Attack. Inner Focus.",
 	},
 	unovawing: {
 		name: 'Unova Wing',
@@ -1764,8 +1764,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	toxicrenewal: {
 		name: 'Toxic Renewal',
-		desc: 'Adaptability + Regenerator + Poison Touch. Same-type attacks deal more damage, switching out restores HP, and contact attacks can poison.',
-		shortDesc: 'Adaptability + Regenerator + Poison Touch.',
+		desc: 'Strengthens same-type moves with Adaptability. Once per entry, a single-target Poison attack that damages an unstatused foe poisons it.',
+		shortDesc: 'Adaptability. The first eligible single-target Poison hit each entry poisons its foe.',
 	},
 	stormcircuit: {
 		name: 'Storm Circuit',
@@ -2740,7 +2740,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	motordrive: {
 		name: 'Motor Drive',
-		desc: 'This Pokemon is immune to Electric-type moves and raises its Speed by 1 stage when hit by an Electric-type move.',
+		desc: 'Absorbs Electric moves for +1 Speed (+2 on Factory or Short Circuit). Electric Terrain grants +1 Speed at turn end. On Revavroom, absorbing an Electric move also reduces its next Spin Out Speed drop this entry to one stage.',
 		shortDesc:
 			"This Pokemon's Speed is raised 1 stage if hit by an Electric move; Electric immunity.",
 	},
@@ -3770,7 +3770,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	glacialmass: {
 		name: 'Glacial Mass',
-		desc: 'Heavy Metal + Thick Fat: doubles weight, halves physical attack damage, and halves the attacking stat of Fire- and Ice-type moves. Immune to hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.',
+		desc: 'Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages after damage.',
 		shortDesc: 'Double weight; halves physical and Fire/Ice damage; hail immunity.',
 	},
 	riftdancer: {
@@ -4383,8 +4383,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	wanderingspirit: {
 		name: 'Wandering Spirit',
-		desc: 'Pokemon making contact with this Pokemon have their Ability swapped with this one. Does not affect Pokemon with the Abilities As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Hunger Switch, Ice Face, Illusion, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Protosynthesis, Quark Drive, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Wonder Guard, Zen Mode, or Zero to Hero.',
-		shortDesc: 'Pokemon making contact with this Pokemon have their Ability swapped with this one.',
+		desc: 'Pokemon making contact with this Pokemon have their Ability swapped with this one. Once per entry, a successful swap by Runerigus lowers the opposing attacker\'s Speed by 1. Does not affect Pokemon with the Abilities As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Hunger Switch, Ice Face, Illusion, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Protosynthesis, Quark Drive, RKS System, Schooling, Shields Down, Stance Change, Tera Shell, Tera Shift, Teraform Zero, Wonder Guard, Zen Mode, or Zero to Hero.',
+		shortDesc: "Swaps abilities on contact. Runerigus lowers the first swapped foe's Speed.",
 		gen8: {
 			desc: 'Pokemon making contact with this Pokemon have their Ability swapped with this one. Does not affect Pokemon with the Abilities As One, Battle Bond, Comatose, Disguise, Gulp Missile, Hunger Switch, Ice Face, Illusion, Multitype, Neutralizing Gas, Power Construct, RKS System, Schooling, Shields Down, Stance Change, Wonder Guard, or Zen Mode.',
 		},
@@ -4468,8 +4468,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	zenmode: {
 		name: 'Zen Mode',
-		desc: "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its maximum HP at the end of a turn. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its maximum HP and the matching field is not active, it changes back to Standard Mode.",
-		shortDesc: 'Darmanitan goes Zen at <=1/2 HP; fields force matching Zen formes.',
+		desc: "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its maximum HP at the end of a turn. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its maximum HP and the matching field is not active, it changes back to Standard Mode.",
+		shortDesc: "Zen at half HP or on matching fields. Galar heals 1/8 on its first low-HP transformation.",
 		gen7: {
 			desc: "If this Pokemon is a Darmanitan, it changes to Zen Mode if it has 1/2 or less of its maximum HP at the end of a turn. If Darmanitan's HP is above 1/2 of its maximum HP at the end of a turn, it changes back to Standard Mode.",
 		},
@@ -5223,7 +5223,7 @@ AbilitiesText.venomignition = {
 
 AbilitiesText.transfixinggaze = {
 	name: 'Transfixing Gaze',
-	desc: 'Full local Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While this Pokemon remains active with its ability functioning, opposing moves cannot switch their user out. Damage, stat changes and other move effects still occur. Manual switching, forced switching and item-triggered switches remain allowed. If this Pokemon faints, leaves or loses its ability before the move finishes, the pivot succeeds.',
+	desc: 'Full local Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While this Pokemon remains active with its ability functioning, opposing moves cannot switch their user out. Damage, stat changes and other move effects still occur. Manual switching, forced switching and item-triggered switches remain allowed. The first opposing pivot stopped each entry is also Disabled through the following turn.',
 	shortDesc: 'Frisk; opposing moves cannot pivot while this Pokemon remains active.',
 };
 
@@ -5629,8 +5629,8 @@ AbilitiesText.agonyflame.desc =
 
 AbilitiesText.barbharvest = {
 	name: 'Mineral Grip',
-	shortDesc: 'Suction Cups; removes own-side Stealth Rock before taking entry damage.',
-	desc: 'Full local Suction Cups. On each genuine switch-in, absorbs and removes Stealth Rock from its own side before it causes entry damage. Other hazards remain. Ability restarts do not activate it, and suppression prevents removal.',
+	shortDesc: 'Suction Cups. Removing Stealth Rock on entry heals 1/8 max HP.',
+	desc: 'Full local Suction Cups. On each genuine switch-in, absorbs and removes Stealth Rock from its own side before it causes entry damage. Removing the stones restores 1/8 of its maximum HP.',
 };
 
 AbilitiesText.rimeboundspirit = {

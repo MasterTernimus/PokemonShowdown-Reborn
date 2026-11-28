@@ -1,3 +1,4 @@
+import { lowestAlly } from './roster-expansion';
 import type { Signature } from './stone-signatures';
 
 function damagedFoe(target: Pokemon, user: Pokemon, move: ActiveMove) {
@@ -10,21 +11,51 @@ function oncePerEntry(user: Pokemon, key: string) {
 	return true;
 }
 
+function spendPikeCharge(battle: Battle, target: Pokemon, user: Pokemon, move: ActiveMove) {
+	if (!user.m.pikeChargeEntry) return;
+	delete user.m.pikeChargeEntry;
+	const screen = target.getMoveHitData(move).pikeChargeScreen;
+	if (screen) {
+		battle.add('-message', `Pike Charge bypassed ${screen}.`,
+			`[why] Stamina raised the attacker's Defense earlier this switch-in. This hit spent the charge. ${screen} stays up.`);
+	}
+}
+
 const pikeCharge: Signature = {
 	base: 'megahorn', name: 'Pike Charge', num: 33282,
-	desc: '125 power, 100% accuracy. Ignores Reflect if Stamina raised the user’s Defense this turn.',
-	changes: { basePower: 125, accuracy: 100 },
+	desc: '125 power, 100% accuracy. After Stamina raises Defense, the next Pike Charge that hits a foe bypasses Reflect and Aurora Veil. Switching clears the charge.',
+	changes: { basePower: 125, accuracy: 100, onPrepareHit(target, user, move) {
+		(move as ActiveMove & { pikeChargeReady?: boolean }).pikeChargeReady =
+			!!user.m.pikeChargeEntry && user.m.pikeChargeEntry === user.m.ultraRivalryEntryToken;
+	}, onAfterHit(target, user, move) {
+		if (damagedFoe(target, user, move)) spendPikeCharge(this, target, user, move);
+	}, onAfterSubDamage(damage, target, user, move) {
+		if (damage > 0 && !target.isAlly(user)) spendPikeCharge(this, target, user, move);
+	} },
 };
 
 const sushiSurge: Signature = {
 	base: 'muddywater', name: 'Sushi Surge', num: 33293,
-	desc: '95 power, 95% accuracy. The first damaging use per entry clears the user’s accuracy drops.',
+	desc: '95 power, 95% accuracy. The first damaging use per entry clears the user’s accuracy drops. It also clears Attack (Curly), Defense (Droopy), or Speed (Stretchy) drops on the adjacent ally with the lowest HP percentage, or the user when alone.',
 	changes: {
 		basePower: 95, accuracy: 95,
 		onAfterHit(target, user, move) {
-			if (!damagedFoe(target, user, move) || !oncePerEntry(user, 'sushiSurgeEntry') || user.boosts.accuracy >= 0) return;
-			user.setBoost({ accuracy: 0 });
-			this.add('-setboost', user, 'accuracy', 0, '[from] move: Sushi Surge');
+			if (damagedFoe(target, user, move)) (move as ActiveMove & { sushiSurgeHit?: boolean }).sushiSurgeHit = true;
+		},
+		onAfterMove(user, target, move) {
+			if (!user.hp || !(move as ActiveMove & { sushiSurgeHit?: boolean }).sushiSurgeHit ||
+				!oncePerEntry(user, 'sushiSurgeEntry')) return;
+			if (user.boosts.accuracy < 0) {
+				user.setBoost({ accuracy: 0 });
+				this.add('-setboost', user, 'accuracy', 0, '[from] move: Sushi Surge');
+			}
+			const stat = user.species.id === 'tatsugiricurlymega' ? 'atk' :
+				user.species.id === 'tatsugiridroopymega' ? 'def' : 'spe';
+			const recipient = lowestAlly(user) || user;
+			if (recipient.boosts[stat] < 0) {
+				recipient.setBoost({ [stat]: 0 });
+				this.add('-setboost', recipient, stat, 0, '[from] move: Sushi Surge');
+			}
 		},
 	},
 };
@@ -46,7 +77,7 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 	},
 	pyroarmega: {
 		base: 'hypervoice', name: 'Pride Roar', num: 33277,
-		desc: '100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage.',
+		desc: '100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage. Lowering a foe’s Sp. Atk also clears an adjacent ally’s negative Sp. Atk stages.',
 		changes: { basePower: 100, onAfterHit(target, user, move) {
 			if (!damagedFoe(target, user, move) || !['sunnyday', 'desolateland'].includes(user.effectiveWeather())) return;
 			const attack = move as ActiveMove & { prideRoar?: boolean };
@@ -54,7 +85,14 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 			const hit = target.getMoveHitData(move);
 			if (!attack.prideRoar || hit.prideRoarApplied) return;
 			hit.prideRoarApplied = true;
+			const before = target.boosts.spa;
 			this.boost({ spa: -1 }, target, user, move);
+			if (target.boosts.spa >= before) return;
+			const ally = user.adjacentAllies().find(p => p.hp && p.boosts.spa < 0);
+			if (ally) {
+				ally.setBoost({ spa: 0 });
+				this.add('-setboost', ally, 'spa', 0, '[from] move: Pride Roar');
+			}
 		} },
 	},
 	rayquazamega: {
@@ -78,7 +116,7 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 	},
 	salazzlemega: {
 		base: 'venoshock', name: 'Venom Flash', num: 33281,
-		desc: '70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn.',
+		desc: '70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.',
 		changes: {
 			basePower: 70,
 			// Resolve the learned move's conditional doubling before Technician checks its power.
@@ -95,6 +133,14 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 				onModifyMove(move, user) {
 					if (move.category === 'Status' || move.type !== 'Fire') return;
 					user.removeVolatile('venomflash');
+					const afterHit = move.onAfterHit;
+					move.onAfterHit = function (target, source, attack) {
+						const result = afterHit?.call(this, target, source, attack);
+						if (source.hp && damagedFoe(target, source, attack) && oncePerEntry(source, 'venomFlashRecoveryEntry')) {
+							this.heal(source.baseMaxhp / 8, source, source, this.dex.conditions.get('venomflash'));
+						}
+						return result;
+					};
 					const previous = move.onBasePower;
 					move.onBasePower = function (bp, source, target, attack) {
 						const result = previous?.call(this, bp, source, target, attack);
@@ -108,11 +154,17 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 	scolipedemega: pikeCharge, scolipedemegaazzy: pikeCharge,
 	scovillainmega: {
 		base: 'seedbomb', name: 'Pepper Burst', num: 33283,
-		desc: '95 power. A hit primed by Crossfire also has a 20% chance to burn.',
+		desc: '95 power. Once per turn, a Crossfire-primed hit on an already burned foe restores 1/8 of the user’s max HP.',
 		changes: { basePower: 95, onPrepareHit(target, user, move) {
-			if ((move as ActiveMove & { crossfireBoost?: boolean }).crossfireBoost) {
-				move.secondaries = [...(move.secondaries || []), { chance: 20, status: 'brn' }];
-			}
+			const hit = target.getMoveHitData(move) as { pepperRecovery?: boolean };
+			hit.pepperRecovery = target.status === 'brn' &&
+				!!(move as ActiveMove & { crossfireBoost?: boolean }).crossfireBoost;
+		}, onAfterHit(target, user, move) {
+			const hit = target.getMoveHitData(move) as { pepperRecovery?: boolean };
+			if (!hit.pepperRecovery || !damagedFoe(target, user, move) ||
+				user.m.pepperRecoveryTurn === this.turn) return;
+			user.m.pepperRecoveryTurn = this.turn;
+			this.heal(user.baseMaxhp / 8, user, user, move);
 		} },
 	},
 	scraftymega: {
@@ -148,13 +200,8 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 	},
 	sunfloramega: {
 		base: 'solarbeam', name: 'Sunwheel', num: 33289,
-		desc: '130 power. Its first use on Grassy Terrain each entry fires immediately. Solar Beam’s weather and field effects apply.',
-		changes: { basePower: 130, onTryMove(user, target, move) {
-			if (!user.volatiles[move.id] && this.field.isTerrain('grassyterrain') && oncePerEntry(user, 'sunwheelEntry')) return;
-			const charge = this.dex.moves.get('solarbeam').onTryMove;
-			if (typeof charge === 'function') return charge.call(this, user, target, move);
-			return charge;
-		} },
+		desc: '130 power. Once per entry on Grassy Terrain, skips a charging turn that Solar Beam would otherwise need. Naturally instant shots preserve this use.',
+		changes: { basePower: 130 },
 	},
 	tatsugiricurlymega: sushiSurge, tatsugiridroopymega: sushiSurge, tatsugiristretchymega: sushiSurge,
 	weavilemega: {

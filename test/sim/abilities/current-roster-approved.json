@@ -1,6 +1,8 @@
 {
   "_comment": "Explicit local approvals through November 16. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "kommooaevian": { "H": "Shed Scales" },
+    "mukalola": { "1": "Poison Touch" },
     "lycanroc": { "H": "Daybreak Rush" },
     "lycanrocmidnight": { "0": "Moonlit Reprisal" },
     "samurott": {

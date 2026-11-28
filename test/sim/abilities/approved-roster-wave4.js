@@ -236,6 +236,19 @@ describe('Approved fourth roster pass', () => {
 			assert.equal(p.hp - hp, Math.min(recovery - Math.floor(recovery / 2), Math.floor(p.baseMaxhp / 8)));
 		});
 	}
+	it('Deadwater shares its remaining healing budget with an injured ally only while full', () => {
+		const [holder, ally, foe, other] = make('Deadwater', 'Jellicent');
+		holder.hp -= 3;
+		ally.hp -= 110;
+		foe.hp -= 200;
+		other.hp -= 180;
+		const allyHP = ally.hp;
+		leftovers(foe);
+		assert.equal(holder.hp, holder.maxhp);
+		assert.equal(ally.hp, allyHP);
+		for (let i = 0; i < 5; i++) { leftovers(foe); leftovers(other); }
+		assert.equal(ally.hp - allyHP, Math.floor(holder.baseMaxhp / 8) - 3);
+	});
 	it('Deadwater excludes normal healing, allies, full HP and blocked healing', () => {
 		const [p, ally, foe] = make('Deadwater');
 		p.hp -= 100;

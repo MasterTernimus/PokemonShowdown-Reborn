@@ -17,6 +17,17 @@ export function installRoomSetters(abilities: AbilityDataTable) {
 			},
 		};
 	}
+	abilities.gravitywell.onSourceDamagingHit = function (damage, target, source, move) {
+		if (damage <= 0 || !target.hp || source.isAlly(target) || source.species.baseSpecies !== 'Solrock' ||
+			move.id !== 'solarpledge' || !this.field.getPseudoWeather('gravity') || !target.isGrounded() ||
+			source.m.solarPledgeEntry === source.m.ultraRivalryEntryToken) return;
+		const normallyGrounded = target.isGrounded(false, true);
+		if (normallyGrounded || (normallyGrounded !== null && !target.hasType('Flying'))) return;
+		source.m.solarPledgeEntry = source.m.ultraRivalryEntryToken;
+		this.boost({ def: -1 }, target, source, this.effect);
+	};
+	abilities.gravitywell.desc = `${abilities.gravitywell.desc} Once per entry, Solrock’s Solar Pledge lowers Defense by one stage after damaging a foe that Gravity grounds from Flying or Levitate.`;
+	abilities.gravitywell.shortDesc = `${abilities.gravitywell.shortDesc} Solrock’s Solar Pledge can lower Defense.`;
 	abilities.lostepoch = {
 		name: 'Lost Epoch', num: 11992, rating: 5,
 		flags: { failroleplay: 1, failskillswap: 1, noentrain: 1, noreceiver: 1, notrace: 1, notransform: 1 },

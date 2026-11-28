@@ -1296,7 +1296,15 @@ export class BattleActions {
 		for (const i of targets.keys()) {
 			const targetMove = adaptiveMoveView(move, pokemon, targets[i]);
 			adaptiveCountertype(targets[i], pokemon, targetMove);
-			hitResults[i] = targets[i].runImmunity(targetMove, !move.smartTarget);
+			const target = targets[i];
+			hitResults[i] = target.runImmunity(targetMove, !move.smartTarget);
+			const conversion = pokemon.volatiles.electrify;
+			if (!hitResults[i] && conversion?.frillMove === move && conversion.frillCaster === target &&
+				targetMove.type === 'Electric' && target.hasType('Ground') && target.hasAbility('frillflash') &&
+				target.m.frillHealEntry !== target.m.ultraRivalryEntryToken) {
+				target.m.frillHealEntry = target.m.ultraRivalryEntryToken;
+				this.battle.heal(target.baseMaxhp / 8, target, target, this.dex.abilities.get('frillflash'));
+			}
 		}
 
 		return hitResults;
@@ -2281,7 +2289,7 @@ export class BattleActions {
 			const overflow =
 				!isSecondary && !isSelf ? takeCrescentOverflow(target, targetMove) : undefined;
 			const curDamage =
-				overflow === undefined ? this.getDamage(source, target, targetMove) : overflow;
+				overflow === undefined ? this.getHitDamage(source, target, targetMove) : overflow;
 			// getDamage has several possible return values:
 			//
 			//   a number:
@@ -2833,6 +2841,7 @@ export class BattleActions {
 			if (maxMove.id !== 'gmaxsyrupfall') maxMove.category = move.category;
 		}
 		maxMove.baseMove = move.id;
+		if (maxMove.id === 'gmaxhydrosnipe' && move.id === 'snipeshot') maxMove.tracksTarget = true;
 		// copy the priority for Psychic Terrain, Quick Guard
 		maxMove.priority = move.priority;
 		maxMove.isZOrMaxPowered = true;
@@ -2957,6 +2966,17 @@ export class BattleActions {
 			this.battle.armorHit = previousArmorHit;
 			restoreDualWieldContext(this.battle, previous);
 		}
+	}
+	getHitDamage(source: Pokemon, target: Pokemon, move: ActiveMove) {
+		const damage = this.getDamage(source, target, move);
+		if (typeof damage !== 'number' || damage <= 0 || move.category === 'Status') return damage;
+		// Each target and hit can have a separate move view. Spend the mark once on the whole attack.
+		const attack = (this.battle.activePokemon === source && this.battle.activeMove) || move;
+		if (!attack.flameMarkSpent && source.volatiles.apocalypticflame) {
+			source.removeVolatile('apocalypticflame');
+			attack.flameMarkSpent = true;
+		}
+		return attack.flameMarkSpent ? Math.max(1, this.battle.modify(damage, 0.7)) : damage;
 	}
 	private getDamageWithAbilityPower(
 		source: Pokemon,

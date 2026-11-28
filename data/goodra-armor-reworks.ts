@@ -14,8 +14,8 @@ export const ArmorTwinDescriptions = {
 export function installGoodraArmorReworks(abilities: AbilityDataTable) {
 	abilities.gentleembrace = {
 		name: 'Gentle Embrace', num: 12087, rating: 3, flags: { breakable: 1 },
-		shortDesc: 'Takes 20% less contact damage. Hydration.',
-		desc: 'Contact attacks deal 20% less damage. Cures major status at turn end in effective rain or on Water Surface, Underwater and Midnight Zone.',
+		shortDesc: 'Hydration. Takes 20% less contact damage. First Life Dew each entry also cures burns.',
+		desc: 'Contact attacks deal 20% less damage. Cures major status at turn end in effective rain or on Water Surface, Underwater and Midnight Zone. The first Life Dew each entry also cures burns on the user and adjacent allies.',
 		onSourceModifyDamage(damage, source, target, move) {
 			if (move.flags.contact) return this.chainModify(0.8);
 		},

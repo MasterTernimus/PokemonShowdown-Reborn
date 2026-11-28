@@ -76,7 +76,7 @@ export const RivalSupportDescriptions = {
 	apocalypticflame: {
 		name: 'Apocalyptic Flame',
 		shortDesc:
-			"Single-target hits weaken the foe's next physical hit. Steel deals 1.3x to Flying or Dragon foes.",
-		desc: 'Steel moves deal 1.3x damage to Flying or Dragon targets. A single-target attack that damages a foe weakens its next single-target physical hit by 25%. Gigaton Hammer also lowers the higher of Attack and Sp. Atk by 1 stage (Attack on ties). The mark lasts through the following turn. Spread moves skip the mark.',
+			"Single-target hits mark foes. Their next attack deals 30% less damage. Steel deals 1.3x to Flying or Dragon foes.",
+		desc: 'Steel moves deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).',
 	},
 };

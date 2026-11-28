@@ -10,6 +10,7 @@ import {
 } from '../data/passive-ability-cleanup';
 import { getAbilityDisplayComponents } from '../data/ability-display';
 import { StoneSignatures } from '../data/stone-signatures';
+import { MegaSignatureNames } from '../data/form-signatures';
 /** Isolated, bounded single-action scenarios using the real battle engine. */
 import { Battle } from './battle';
 import { Dex } from './dex';
@@ -651,10 +652,71 @@ export function buildCalculatorBattle(scenario: CalcScenario, sample: number) {
 	}
 }
 
+type HitOutcome = 'hit' | 'miss' | 'immune' | 'blocked' | 'noAction' | 'other';
+
+// Observe the simulator's target and accuracy decisions. Redirects in doubles can make a
+// perfectly accurate attack leave the selected defender untouched.
+function observeDefender(battle: Battle, attacker: Pokemon, defender: Pokemon) {
+	let landed = false;
+	let stoppedByTryHit = false;
+	let accuracyPassed: boolean | undefined;
+	let damaging = false;
+	let signatureName: string | undefined;
+	const actions = battle.actions;
+	const spread = actions.trySpreadMoveHit;
+	actions.trySpreadMoveHit = function (targets, user, move, notActive) {
+		const result = spread.call(this, targets, user, move, notActive);
+		if (user === attacker && move.category !== 'Status') {
+			damaging = true;
+			if (move.hitTargets?.includes(defender)) landed = true;
+			if (MegaSignatureNames.has(move.name)) signatureName = move.name;
+		}
+		return result;
+	};
+	const tryHit = actions.hitStepTryHitEvent;
+	actions.hitStepTryHitEvent = function (targets, user, move) {
+		const results = tryHit.call(this, targets, user, move);
+		const index = targets.indexOf(defender);
+		if (user === attacker && index >= 0 && move.category !== 'Status' && !results[index] && results[index] !== 0) {
+			stoppedByTryHit = true;
+		}
+		return results;
+	};
+	const accuracy = actions.hitStepAccuracy;
+	actions.hitStepAccuracy = function (targets, user, move) {
+		const results = accuracy.call(this, targets, user, move);
+		const index = targets.indexOf(defender);
+		if (user === attacker && index >= 0 && move.category !== 'Status') accuracyPassed ??= results[index];
+		return results;
+	};
+	return (baseMove: Move, damage: number, log: string[], userSlot: string, targetSlot: string) => {
+		if (!damaging && baseMove.category === 'Status') return null;
+		const eventFor = (event: string, slot: string) => log.some(line => line.startsWith(`|${event}|${slot}: `));
+		const immune = eventFor('-immune', targetSlot);
+		// The OHKO level/immunity check runs inside hitStepAccuracy before the accuracy roll.
+		const check = accuracyPassed === false && immune ? undefined : accuracyPassed;
+		let outcome: HitOutcome = 'other';
+		if (damage > 0 || landed) outcome = 'hit';
+		else if (stoppedByTryHit) outcome = 'blocked';
+		else if (immune) outcome = 'immune';
+		else if (check === false || log.some(line =>
+			line.startsWith(`|-miss|${userSlot}: `) && line.includes(`|${targetSlot}: `)
+		)) outcome = 'miss';
+		else if (!eventFor('move', userSlot)) outcome = 'noAction';
+		return { outcome, check, signatureName };
+	};
+}
+
 export function calculateScenario(input: unknown, includeActionOutcomes = true) {
 	const scenario = validateScenario(input);
 	const observedMoveTypes = new Set<string>();
 	let poweredMove: string | undefined;
+	let signatureMove: string | undefined;
+	let trackedUses = 0;
+	const hitOutcomes = {
+		hit: 0, miss: 0, immune: 0, blocked: 0, noAction: 0, other: 0,
+		accuracyChecks: { passed: 0, total: 0 },
+	};
 	const outcomes: {
 		damage: number[],
 		moveDamage: number[],
@@ -772,7 +834,11 @@ export function calculateScenario(input: unknown, includeActionOutcomes = true) 
 					);
 				}
 			}
-			battle.actions.runMove(move, attacker, attacker.getLocOf(mons[1]), options);
+			const defender = mons[1];
+			const observe = observeDefender(battle, attacker, defender);
+			const userSlot = attacker.getSlot();
+			const targetSlot = defender.getSlot();
+			battle.actions.runMove(move, attacker, attacker.getLocOf(defender), options);
 			if (
 				scenario.move === 'blacktestament' &&
 				!scenario.attackMode &&
@@ -783,10 +849,21 @@ export function calculateScenario(input: unknown, includeActionOutcomes = true) 
 				observedMoveTypes.add(battle.activeMove.type);
 			}
 			battle.faintMessages();
+			const log = battle.log.slice(logStart);
+			const observation = observe(move, moveDamage[1], log, userSlot, targetSlot);
+			if (observation) {
+				trackedUses++;
+				hitOutcomes[observation.outcome]++;
+				if (observation.check !== undefined) {
+					hitOutcomes.accuracyChecks.total++;
+					if (observation.check) hitOutcomes.accuracyChecks.passed++;
+				}
+				if (observation.signatureName) signatureMove = observation.signatureName;
+			}
 			actionOutcomes?.push({
 				before: beforeState,
 				after: publicState(battle, mons),
-				log: battle.log.slice(logStart).slice(0, 100),
+				log: log.slice(0, 100),
 			});
 			outcomes.push({
 				damage,
@@ -797,7 +874,7 @@ export function calculateScenario(input: unknown, includeActionOutcomes = true) 
 				maxhp,
 			});
 			if (!sample) {
-				exampleLog = battle.log.slice(logStart).slice(0, 100);
+				exampleLog = log.slice(0, 100);
 			}
 		} finally {
 			battle.destroy();
@@ -817,6 +894,7 @@ export function calculateScenario(input: unknown, includeActionOutcomes = true) 
 		moveType: observedMoveTypes.size === 1 ? [...observedMoveTypes][0] : undefined,
 		move: Dex.moves.get(scenario.move).name,
 		poweredMove,
+		signatureMove,
 		assumptions: incenseBranches ?
 			[
 				...assumptions,
@@ -848,6 +926,7 @@ export function calculateScenario(input: unknown, includeActionOutcomes = true) 
 				};
 			}
 			return {
+				hitOutcomes: i === 1 && trackedUses === scenario.samples ? hitOutcomes : null,
 				damagingSamples: damaging.length,
 				moveRange: range(damaging),
 				normalRange: range(damaging.filter(o => !o.critical[i])),

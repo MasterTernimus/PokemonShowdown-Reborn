@@ -214,7 +214,8 @@ describe('Fifteen newly approved signatures', () => {
 		hit(p, t, 'psychicnoise', { multihit: 2, basePower: 10 });
 		assert.equal(t.boosts.atk, -1);
 		hit(p, t, 'psychicnoise');
-		assert.equal(t.boosts.atk, -2);
+		assert.equal(t.boosts.atk, -1);
+		assert.equal(t.boosts.spa, -1);
 		const hp = p.hp;
 		hit(t, p, 'hypervoice');
 		assert.equal(p.hp, hp);
@@ -338,14 +339,18 @@ describe('Fifteen newly approved signatures', () => {
 		hit(t, p, 'watergun');
 		assert.equal(t.status, '');
 	});
-	it('Raised Quills charge is spent even if poison is immune, and not by allied damage', () => {
+	it('Raised Quills keeps its charge through poison immunity and allied damage', () => {
 		const [p, t] = start('Raised Quills', 'doubles', 'Immunity');
 		hit(p, p, 'splash');
 		hit(p.allies()[0], p, 'watergun');
 		assert(p.abilityState.charged);
 		hit(t, p, 'watergun');
-		assert(!p.abilityState.charged);
+		assert(p.abilityState.charged);
 		assert.equal(t.status, '');
+		t.setAbility('No Ability');
+		hit(t, p, 'watergun');
+		assert.equal(t.status, 'psn');
+		assert(!p.abilityState.charged);
 	});
 	it('Sun Reserve heals once per turn on absorption, retaining Flash Fire boosts', () => {
 		const [p, t] = start('Sun Reserve');

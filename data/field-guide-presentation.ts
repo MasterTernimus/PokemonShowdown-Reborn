@@ -1,3 +1,4 @@
+import { relentlessHuntFields } from './audit-reworks-approved';
 /** Player-facing wording only. Battle rules remain in terrains, moves and Field. */
 export const FieldTransitionNotes: Record<string, string[]> = {
 	dragonsdenterrain: [
@@ -267,36 +268,8 @@ for (const field of ['burningterrain', 'superheatedterrain', 'dragonsdenterrain'
 	(ConciseFieldAbilityNotes[field] ||= {}).thermalexchange = ['At turn end: +1 Attack.'];
 	ConciseFieldAbilityNotes[field].wellbakedbody = ['At turn end: +1 Defense.'];
 }
-for (const [power, fields] of [
-	[
-		1.5,
-		[
-			'fairytaleterrain',
-			'dragonsdenterrain',
-			'rockyterrain',
-			'bigtopterrain',
-			'mountainterrain',
-			'snowymountainterrain',
-			'coldeclipseterrain',
-		],
-	],
-	[
-		1.3,
-		[
-			'desertterrain',
-			'forestterrain',
-			'burningterrain',
-			'superheatedterrain',
-			'ashenbeachterrain',
-			'watersurfaceterrain',
-			'caveterrain',
-			'starlightarenaterrain',
-			'newworldterrain',
-		],
-	],
-] as const) {
-	for (const field of fields)
-		(ConciseFieldAbilityNotes[field] ||= {}).relentlesshunt = [`Attacks gain ${power}× power.`];
+for (const field of relentlessHuntFields) {
+	(ConciseFieldAbilityNotes[field] ||= {}).relentlesshunt = ['Attacks gain 1.3× power.'];
 }
 for (const field of [
 	'factoryterrain',

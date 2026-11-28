@@ -124,9 +124,12 @@ export const MegaSignaturesNov26A: Record<string, Signature> = {
 	},
 	cinderacemega: {
 		base: 'pyroball', name: 'Volley Shot', num: 33219,
-		desc: '125-power Fire kick and bullet. Shatters the foe’s Reflect before damage on a successful hit. Keeps Pyro Ball’s burn and thaw effects.',
+		desc: '125-power Fire kick and bullet. Shatters the foe’s Reflect and Aurora Veil before damage on a successful hit. Keeps Pyro Ball’s burn and thaw effects.',
 		changes: { basePower: 125, onTryHit(target, source) {
-			if (!source.isAlly(target)) target.side.removeSideCondition('reflect');
+			if (!source.isAlly(target)) {
+				target.side.removeSideCondition('reflect');
+				target.side.removeSideCondition('auroraveil');
+			}
 		} },
 	},
 	claydolmega: {
@@ -182,8 +185,11 @@ export const MegaSignaturesNov26A: Record<string, Signature> = {
 	},
 	dragalgemega: {
 		base: 'sludgebomb', name: 'Bilge Bomb', num: 33225,
-		desc: '100 power. The first damaging hit on an already poisoned foe per entry prevents its healing for two turns. Can poison.',
-		changes: { basePower: 100, onPrepareHit: markPoison, onAfterHit(target, source, move) {
+		desc: '100 power. Ignores positive defensive stages on an already poisoned foe. The first such hit each entry blocks healing for two turns. Can poison.',
+		changes: { basePower: 100, onPrepareHit(target, source, move) {
+			markPoison(target, source, move);
+			if (hitState(target, move).previouslyPoisoned) move.ignorePositiveDefensive = true;
+		}, onAfterHit(target, source, move) {
 			if (damagesFoe(target, source, move) && hitState(target, move).previouslyPoisoned &&
 				firstThisEntry(source, 'bilgeBombEntry') &&
 				target.addVolatile('healblock', source, move)) target.volatiles.healblock.duration = 2;

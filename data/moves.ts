@@ -15,6 +15,12 @@ import { crescentRendApplies, prepareCrescentRend } from '../sim/crescent-rend';
 /* eslint-disable @stylistic/max-len */
 // List of flags and their descriptions can be found in sim/dex-moves.ts
 
+function twinBeamPiercesScreen(source: Pokemon, target: Pokemon, move: ActiveMove) {
+	return move.id === 'twinbeam' && move.hit === 2 && source.hasAbility('twinfocus') &&
+		(!target.volatiles.substitute || move.flags.bypasssub || move.infiltrates) &&
+		(target.getMoveHitData(move).damage || 0) > 0;
+}
+
 function useHigherOffensiveStat(source: Pokemon, move: ActiveMove, physicalTie = false) {
 	// Compare stage-adjusted stats, before ability/item/status multipliers.
 	const atk = source.getStat('atk', false, true), spa = source.getStat('spa', false, true);
@@ -1017,6 +1023,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 						return;
 					}
 					if (!target.getMoveHitData(move).crit && !move.infiltrates && !move.ignoreScreens && !grandStrategyPrepared(source, target, move)) {
+						if ((move as ActiveMove & { pikeChargeReady?: boolean }).pikeChargeReady) {
+							target.getMoveHitData(move).pikeChargeScreen = 'Aurora Veil';
+							return;
+						}
+						if (twinBeamPiercesScreen(source, target, move)) return;
 						this.debug('Aurora Veil weaken');
 						if (crescentRendApplies(source, move)) return;
 						if (this.activePerHalf > 1) return this.chainModify([2732, 4096]);
@@ -7682,6 +7693,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				return true;
 			},
 			onSourceModifyDamage() {
+				if (this.effectState.glacialHeartSpent) return this.chainModify(1.25);
 				return this.chainModify(this.effectState.sourceEffect?.name === 'Glacier Glaive' ? 1.5 : 2);
 			},
 			onBeforeMovePriority: 100,
@@ -8035,9 +8047,30 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		self: {
 			onHit(pokemon, source, move) {
 				const gravityWasActive = !!this.field.getPseudoWeather('gravity');
-				this.field.addPseudoWeather('gravity', pokemon, move);
+				const started = this.field.addPseudoWeather('gravity', pokemon, move);
 				if (gravityWasActive) this.field.applyGravityTerrainChange(pokemon, move);
+				if (!gravityWasActive && started && pokemon.m.gravitasWardEntry !== pokemon.previouslySwitchedIn &&
+					pokemon.side.addSideCondition('gmaxgravitas', pokemon, move)) {
+					pokemon.m.gravitasWardEntry = pokemon.previouslySwitchedIn;
+				}
 			},
+		},
+		condition: {
+			onSideStart(side) { this.add('-sidestart', side, 'move: G-Max Gravitas'); },
+			onAnyModifyDamage(damage, source, target, move) {
+				if (!this.activeMove || source.isAlly(target) || !this.effectState.target.hasAlly(target) ||
+					move.type !== 'Ground' || move.category === 'Status') return;
+				if (this.effectState.attack && this.effectState.attack !== this.activeMove) return;
+				this.effectState.attack = this.activeMove;
+				return this.chainModify(0.75);
+			},
+			onAnyAfterMoveSecondary(source, target, move) {
+				if (this.effectState.attack === this.activeMove) this.effectState.target.removeSideCondition('gmaxgravitas');
+			},
+			onAnyAfterMove(source, target, move) {
+				if (this.effectState.attack === move) this.effectState.target.removeSideCondition('gmaxgravitas');
+			},
+			onSideEnd(side) { this.add('-sideend', side, 'move: G-Max Gravitas'); },
 		},
 		target: "adjacentFoe",
 		type: "Psychic",
@@ -8264,6 +8297,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: {},
 		isMax: "Copperajah",
+		onTryHit(target, source) {
+			if (target.isAlly(source) || !target.side.getSideCondition('gmaxsteelsurge') ||
+				source.m.steelsurgeEntry === source.m.ultraRivalryEntryToken) return;
+			source.m.steelsurgeEntry = source.m.ultraRivalryEntryToken;
+			target.side.removeSideCondition('reflect');
+			target.side.removeSideCondition('auroraveil');
+		},
 		self: {
 			onHit(source) {
 				for (const side of source.side.foeSidesWithConditions()) {
@@ -8325,15 +8365,16 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: {},
 		isMax: "Toxtricity",
+		onTryHit(target, source, move) {
+			(move as ActiveMove & { stunShockTarget?: Pokemon }).stunShockTarget = target;
+		},
 		self: {
-			onHit(source) {
-				for (const pokemon of source.foes()) {
-					const result = this.random(2);
-					if (result === 0) {
-						pokemon.trySetStatus('par', source);
-					} else {
-						pokemon.trySetStatus('psn', source);
-					}
+			onHit(source, unused, move) {
+				const struck = (move as ActiveMove & { stunShockTarget?: Pokemon }).stunShockTarget;
+				const lowKey = ['toxtricitylowkey', 'toxtricitylowkeygmax'].includes(source.species.id);
+				for (const foe of source.foes()) {
+					const status = foe === struck ? (lowKey ? 'psn' : 'par') : this.sample(['par', 'psn']);
+					foe.trySetStatus(status, source, move);
 				}
 			},
 		},
@@ -9116,9 +9157,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onFieldResidualSubOrder: 2,
 			onFieldEnd() {
 				this.add('-fieldend', 'move: Gravity');
-				if (this.field.terrainState.origin?.id === 'gravity' && this.field.isTerrain('starlightarenaterrain')) {
-					this.field.changeTerrain('newworldterrain');
-				}
+				this.field.endGravityField();
 			},
 		},
 		target: "all",
@@ -9948,6 +9987,16 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		},
 		category: "Physical",
 		name: "Heavy Slam",
+		onAfterHit(target, source, move) {
+			if (!source.hasAbility('glacialmass') || !source.hp || source.isAlly(target) ||
+				!(target.getMoveHitData(move).damage! > 0) || source.getWeight() <= target.getWeight() ||
+				source.m.glacialSlamEntry === source.m.ultraRivalryEntryToken) return;
+			source.m.glacialSlamEntry = source.m.ultraRivalryEntryToken;
+			if (source.boosts.atk < 0) {
+				source.setBoost({ atk: 0 });
+				this.add('-setboost', source, 'atk', 0, '[from] ability: Glacial Mass');
+			}
+		},
 		pp: 10,
 		priority: 0,
 		flags: { gravityboost: 1, tail: 1, contact: 1, protect: 1, mirror: 1, nonsky: 1, metronome: 1 },
@@ -10003,7 +10052,12 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 65,
 		basePowerCallback(pokemon, target, move) {
-			if (target.status || target.hasAbility('comatose') || this.field.isTerrain('infernaleclipseterrain') || (pokemon.hasAbility('hauntingpresence') &&
+			const disabled = target.volatiles.disable;
+			const cursedHex = pokemon.species.id === 'ninetales' && pokemon.hasAbility('cursedbody') &&
+				disabled?.source === pokemon && disabled.sourceEffect?.id === 'cursedbody' &&
+				pokemon.m.cursedHexEntry !== pokemon.m.ultraRivalryEntryToken;
+			if (cursedHex) (move as ActiveMove & { cursedHexTarget?: Pokemon }).cursedHexTarget = target;
+			if (cursedHex || target.status || target.hasAbility('comatose') || this.field.isTerrain('infernaleclipseterrain') || (pokemon.hasAbility('hauntingpresence') &&
 				['taunt', 'encore', 'disable', 'healblock'].some(id => !!target.volatiles[id]))) {
 				this.debug('BP doubled from status condition');
 				return move.basePower * 2;
@@ -10012,6 +10066,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		},
 		category: "Special",
 		name: "Hex",
+		onAfterHit(target, source, move) {
+			if ((move as ActiveMove & { cursedHexTarget?: Pokemon }).cursedHexTarget === target &&
+				(target.getMoveHitData(move).damage || 0) > 0) source.m.cursedHexEntry = source.m.ultraRivalryEntryToken;
+		},
 		pp: 10,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
@@ -11833,6 +11891,19 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Life Dew",
+		onPrepareHit(target, source, move) {
+			if (!source.hasAbility('gentleembrace') || source.m.gentleDewEntry === source.m.ultraRivalryEntryToken) return;
+			source.m.gentleDewEntry = source.m.ultraRivalryEntryToken;
+			const recovery = move.heal;
+			const fieldHit = move.onHit;
+			delete move.heal;
+			move.onHit = function (recipient, user, dew) {
+				const cured = recipient.status === 'brn' && recipient.cureStatus();
+				const fieldResult = typeof fieldHit === 'function' && fieldHit.call(this, recipient, user, dew);
+				const restored = recovery && this.heal(Math.round(recipient.baseMaxhp * recovery[0] / recovery[1]), recipient, user, dew);
+				return !!(cured || restored || fieldResult);
+			};
+		},
 		pp: 10,
 		priority: 0,
 		flags: { snatch: 1, heal: 1, bypasssub: 1 },
@@ -11900,6 +11971,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Special') {
 					if (!target.getMoveHitData(move).crit && !move.infiltrates && !move.ignoreScreens && !grandStrategyPrepared(source, target, move)) {
 						if (move.name === 'Cell Division' && (source.boosts.def > 0 || source.boosts.spd > 0)) return;
+						if (twinBeamPiercesScreen(source, target, move)) return;
 						this.debug('Light Screen weaken');
 						if (crescentRendApplies(source, move)) return;
 						if (this.activePerHalf > 1) return this.chainModify([2732, 4096]);
@@ -15315,6 +15387,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 140,
 		category: "Special",
 		name: "Petal Dance",
+		onModifyMove(move, source) {
+			if (source.hasAbilityOrPassive('petalrhythm') && !source.volatiles.petalrhythmspent) delete move.self;
+		},
 		pp: 10,
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, dance: 1, metronome: 1, failinstruct: 1 },
@@ -17180,7 +17255,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Physical') {
 					if (!target.getMoveHitData(move).crit && !move.infiltrates && !move.ignoreScreens && !grandStrategyPrepared(source, target, move)) {
-						if (move.name === 'Pike Charge' && source.m.staminaDefenseRiseTurn === this.turn) return;
+						if ((move as ActiveMove & { pikeChargeReady?: boolean }).pikeChargeReady) {
+							target.getMoveHitData(move).pikeChargeScreen = 'Reflect';
+							return;
+						}
 						this.debug('Reflect weaken');
 						if (crescentRendApplies(source, move)) return;
 						if (this.activePerHalf > 1) return this.chainModify([2732, 4096]);
@@ -20160,6 +20238,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (!this.runEvent('ChargeMove', attacker, defender, move)) {
 				return;
 			}
+			if (move.name === 'Sunwheel' && this.field.isTerrain('grassyterrain') &&
+				attacker.m.sunwheelEntry !== attacker.m.ultraRivalryEntryToken) {
+				attacker.m.sunwheelEntry = attacker.m.ultraRivalryEntryToken;
+				this.attrLastMove('[still]');
+				this.addMove('-anim', attacker, move.name, defender);
+				return;
+			}
 			attacker.addVolatile('twoturnmove', defender);
 			return null;
 		},
@@ -21287,6 +21372,15 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 90,
 		category: "Special",
 		name: "Strange Steam",
+		onPrepareHit(target, source) {
+			if (source.species.id !== 'weezinggalar' || !source.hasAbility('mistysurge') ||
+				!this.field.isTerrain('mistyterrain') || source.m.mistySteamEntry === source.m.ultraRivalryEntryToken) return;
+			source.m.mistySteamEntry = source.m.ultraRivalryEntryToken;
+			if (target.boosts.evasion > 0) {
+				target.setBoost({ evasion: 0 });
+				this.add('-setboost', target, 'evasion', 0, '[from] ability: Misty Surge');
+			}
+		},
 		pp: 10,
 		priority: 0,
 		flags: { protect: 1, mirror: 1 },
@@ -21528,7 +21622,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (target === source || move.flags['bypasssub'] || move.infiltrates) {
 					return;
 				}
-				let damage = this.actions.getDamage(source, target, move);
+				let damage = this.actions.getHitDamage(source, target, move);
 				if (!damage && damage !== 0) {
 					this.add('-fail', source);
 					this.attrLastMove('[still]');
@@ -25142,8 +25236,14 @@ const cradleRoomCondition = Moves.trickroom.condition as FieldConditionData;
 const cradleRoomStart = cradleRoomCondition.onFieldStart!;
 cradleRoomCondition.onFieldStart = function (target, source, effect) {
 	const result = cradleRoomStart.call(this, target, source, effect);
-	if (source?.hasAbility('cradleward') && effect?.id === 'trickroom' && source.side.addSideCondition('safeguard', source, this.dex.abilities.get('cradleward'))) {
-		source.side.sideConditions['safeguard'].duration = 5;
+	if (source?.hasAbility('cradleward') && effect?.id === 'trickroom') {
+		const ally = source.adjacentAllies().find(p => p.hp && p.status);
+		if (ally && source.m.cradleCureEntry !== source.m.ultraRivalryEntryToken && ally.cureStatus()) {
+			source.m.cradleCureEntry = source.m.ultraRivalryEntryToken;
+		}
+		if (source.side.addSideCondition('safeguard', source, this.dex.abilities.get('cradleward'))) {
+			source.side.sideConditions['safeguard'].duration = 5;
+		}
 	}
 	return result;
 };
@@ -25421,15 +25521,18 @@ Moves.saberparry.onAfterHit = function (target, source, move) {
 	if (!target.hp || source.isAlly(target) || !target.getMoveHitData(move).damage) return;
 	target.addVolatile('saberparry', source);
 	const state = target.volatiles.saberparry;
-	if (state) (state.guards ||= {})[source.side.id] ||= { source };
+	if (state) {
+		state.duration = 2;
+		(state.guards ||= {})[source.side.id] = { expires: this.turn + 1 };
+	}
 };
 Moves.saberparry.condition = {
-	duration: 1, noCopy: true,
+	duration: 2, noCopy: true,
 	onModifyDamage(damage, source, target, move) {
 		if (!this.checkMoveMakesContact(move, source, target)) return;
 		const guards = this.effectState.guards;
 		const guard = guards?.[target.side.id] || (target.side.allySide && guards?.[target.side.allySide.id]);
-		if (!guard || (guard.spent && guard.spent !== move)) return;
+		if (!guard || guard.expires < this.turn || (guard.spent && guard.spent !== move)) return;
 		if (!guard.spent) this.add('-activate', target, 'move: Saber Parry');
 		guard.spent = move;
 		return this.chainModify(0.75);

@@ -35,7 +35,7 @@ describe('Paired Inner Focus Vanguards', () => {
 			battle.boost({ atk: -1 }, p, t, Dex.abilities.get('Intimidate'));
 			assert.equal(p.boosts.atk, -1);
 		});
-		it(ability + ' retains its entry multipliers and loses them at the original time', () => {
+		it(ability + ' keeps first-turn Speed and its own offensive timing', () => {
 			const [p] = setup();
 			const a = Dex.abilities.get(ability),
 				base = Dex.abilities.get(entry),
@@ -49,10 +49,10 @@ describe('Paired Inner Focus Vanguards', () => {
 			};
 			for (const turns of [0, 1, 2]) {
 				p.activeTurns = turns;
-				for (const key of ['onModifySpe', stat === 'atk' ? 'onModifyAtk' : 'onModifySpA'])
-					assert.equal(a[key].call(context, 100, p), base[key].call(context, 100, p));
+				assert.equal(a.onModifySpe.call(context, 100, p), base.onModifySpe.call(context, 100, p));
+				if (stat === 'spa') assert.equal(a.onModifySpA.call(context, 100, p), base.onModifySpA.call(context, 100, p));
 			}
-			assert.deepEqual(calls, [1.5, 1.5, 1.2, 1.2, 1.5, 1.5, 1.2, 1.2]);
+			assert.deepEqual(calls, stat === 'atk' ? [1.5, 1.5, 1.5, 1.5] : [1.5, 1.5, 1.2, 1.2, 1.5, 1.5, 1.2, 1.2]);
 		});
 		it(ability + ' no longer absorbs wind, grows in Strong Winds or reacts to Tailwind', () => {
 			const [p, t] = setup();

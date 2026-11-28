@@ -13,17 +13,18 @@ function rewardHit(this: Battle, damage: number, target: Pokemon, source: Pokemo
 }
 function rewardResolve(this: Battle, source: Pokemon, target: Pokemon, move: ActiveMove) {
 	const id = this.effect.id.replace('speciespassive', '');
+	const holder = this.effectState.target as Pokemon;
 	if (
-		source !== this.effectState.target ||
-		!source.hp ||
-		!source.isActive ||
-		!(move as any).boneSpoilsHits?.delete(source)
+		!holder.hp ||
+		!holder.isActive ||
+		!((source === holder && (move as any).boneSpoilsHits?.delete(holder)) ||
+			(id === 'battlespoils' && (move as any).alliedSteelSpoils?.delete(holder)))
 	)
 		return;
-	const turns = (source.m.boneSpoilsTurns ||= {});
+	const turns = (holder.m.boneSpoilsTurns ||= {});
 	if (turns[id] === this.turn) return;
 	turns[id] = this.turn;
-	this.heal(source.maxhp / (id === 'bonewarrior' ? 8 : 16), source, source, this.effect);
+	this.heal(holder.baseMaxhp / (id === 'bonewarrior' ? 8 : 16), holder, holder, this.effect);
 }
 export function installBoneSpoilsInfernal(a: AbilityDataTable) {
 	a.bonewarrior = {
@@ -41,6 +42,13 @@ export function installBoneSpoilsInfernal(a: AbilityDataTable) {
 		num: 11492,
 		rating: 3,
 		onSourceDamagingHit: rewardHit,
+		onAnyDamagingHit(damage, target, source, move) {
+			const holder = this.effectState.target as Pokemon;
+			if (damage > 0 && holder !== source && holder.isAlly(source) && holder.isAdjacent(source) &&
+				!source.isAlly(target) && this.movehasType(move, 'Steel')) {
+				((move as any).alliedSteelSpoils ||= new Set()).add(holder);
+			}
+		},
 		onAnyAfterAttackResolved: rewardResolve,
 	};
 	for (const id of ['bonewarrior', 'battlespoils'] as const) {
@@ -98,8 +106,8 @@ export const BoneSpoilsInfernalDescriptions = {
 	},
 	battlespoils: {
 		name: 'Battle Spoils',
-		shortDesc: 'Contact attacks heal 1/16 max HP once per turn after opposing HP damage.',
-		desc: 'Once per turn after a contact attack damages opposing HP, the living active holder restores 1/16 max HP after the whole attack. No ally or Substitute-only trigger. Normal healing restrictions apply.',
+		shortDesc: 'Own contact hits or an adjacent ally’s Steel hits heal 1/16 HP once per turn.',
+		desc: 'Once per turn, restores 1/16 max HP after its contact attack or an adjacent ally’s Steel attack damages a foe’s HP. Healing occurs after the whole move.',
 	},
 	infernaldominion: {
 		name: 'Infernal Dominion',

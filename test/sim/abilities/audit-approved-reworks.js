@@ -64,10 +64,10 @@ describe('Approved balance audit reworks', () => {
 		assert.equal(q.hp, 450);
 	});
 	for (const [field, factor] of [
-		['dragonsdenterrain', 1.5],
-		['fairytaleterrain', 1.5],
-		['rockyterrain', 1.5],
-		['coldeclipseterrain', 1.5],
+		['dragonsdenterrain', 1.3],
+		['fairytaleterrain', 1.3],
+		['rockyterrain', 1.3],
+		['coldeclipseterrain', 1.3],
 		['desertterrain', 1.3],
 	])
 		it('Relentless Hunt uses ' + factor + ' on ' + field, () => {
@@ -213,7 +213,9 @@ describe('Approved balance audit reworks', () => {
 		it('Smite requires pre-existing confusion: ' + confused, () => {
 			const [p, q] = setup('Bewitching Majesty');
 			if (confused) q.addVolatile('confusion');
+			p.setStatus('brn');
 			hit('gmaxsmite', p, q);
+			assert.equal(p.status, confused ? '' : 'brn');
 			assert.equal(b.field.terrain, confused ? 'bewitchedwoodsterrain' : '');
 			assert.equal(b.field.auraField, confused ? '' : 'bewitchedaura');
 		});

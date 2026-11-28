@@ -396,7 +396,7 @@ CheckedFieldReferences.snowyterrain = {
 
 Object.assign(CheckedFieldReferences.coldeclipseterrain.abilities, {
 	refrigerate: ['Normal-to-Ice conversion gains a 1.5x power modifier on Cold Eclipse.'],
-	relentlesshunt: ['Cold Eclipse adds no extra move power or priority bonus to this ability.'],
+	relentlesshunt: ['Attacks gain 1.3× power. Damaging moves up to 80 base power gain +1 priority.'],
 	snowcloak: ['Reduces opposing move accuracy to approximately 0.8x even without hail or snow.'],
 });
 
