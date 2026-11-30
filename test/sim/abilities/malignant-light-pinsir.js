@@ -147,7 +147,7 @@ describe('Star Lens and Pinsir', () => {
 		battle.singleEvent('SwitchOut', p.getAbility(), p.abilityState, p);
 		assert.equal(p.status, 'par');
 	});
-	it('applies Victory Star to both partners and blocks repeats through Astral Core', () => {
+	it('applies Victory Star to both partners and cushions repeats through Astral Core', () => {
 		const [p, foe, ally] = start('Astral Core', 'Starmie-Mega', true);
 		for (const source of [p, ally]) {
 			assert.equal(battle.runEvent('ModifyAccuracy', foe, source, Dex.getActiveMove('hydropump'), 80), 88);
@@ -155,6 +155,7 @@ describe('Star Lens and Pinsir', () => {
 		assert.equal(battle.runEvent('ModifyAccuracy', p, foe, Dex.getActiveMove('hydropump'), 80), 80);
 		p.hp = 5000;
 		for (let i = 0; i < 4; i++) {
+			battle.turn++;
 			const damage = hit(foe, p, 'watergun');
 			assert(i % 2 ? damage < 0 : damage > 0);
 		}

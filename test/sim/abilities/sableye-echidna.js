@@ -46,8 +46,9 @@ describe('Sableye’s Echidna abilities', () => {
 			return before - target.hp;
 		};
 		const first = hit(q, 'watergun', { multihit: 2 });
-		assert.equal(hit(r, 'watergun', { multihit: 3 }), -3000);
+		const cushionedVolley = hit(r, 'watergun', { multihit: 3 });
 		const repeat = hit(q, 'watergun');
+		assert.equal(cushionedVolley, 3 * battle.modify(repeat, 0.5) - 2250);
 		assert(Math.abs(repeat - first * 0.35) <= 1);
 		assert.equal(battle.log.filter(line => line.includes('recorded Water Gun')).length, 1);
 		assert(p.hasAbilityOrPassive('magicbounce'));
@@ -60,11 +61,13 @@ describe('Sableye’s Echidna abilities', () => {
 		battle.makeChoices('switch 3, move splash', 'auto');
 		assert.equal(battle.p1.active[0], p);
 		p.hp = 2500;
-		assert.equal(hit(q, 'watergun'), battle.modify(repeat, 0.5) - 2250);
-		assert.equal(hit(r, 'watergun'), -3000);
+		assert.equal(hit(q, 'watergun'), battle.modify(repeat, 0.5) - 1125);
 		assert.equal(hit(r, 'watergun'), repeat);
 		p.hp = 2500;
-		assert.equal(hit(r, 'bubble'), -3000);
+		battle.turn++;
+		const bubbleRepeat = hit(r, 'bubble');
+		const bubbleDamage = hit(r, 'bubble');
+		assert.equal(bubbleRepeat, battle.modify(bubbleDamage, 0.5) - 1125);
 		for (const name of ['Water Gun', 'Bubble']) {
 			assert.equal(battle.log.filter(line => line.includes(p.name + "'s Tome of Avarice recorded " + name + '!')).length, 1);
 		}

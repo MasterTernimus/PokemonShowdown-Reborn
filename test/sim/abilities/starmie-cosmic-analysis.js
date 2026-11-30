@@ -41,8 +41,8 @@ describe('Starmie Cosmic Analysis', () => {
 		battle.makeChoices('move splash mega', 'move watergun');
 		assert.equal(p.ability, 'astralcore');
 		assert.deepEqual(p.getPassives(), ['purepower']);
-		assert.deepEqual(healing, [Math.floor(p.baseMaxhp / 3)]);
-		assert.equal(battle.log.filter(line => line.includes('The stars were bad')).length, 1);
+		assert.deepEqual(healing, [Math.floor(p.baseMaxhp / 4)]);
+		assert.equal(battle.log.filter(line => line === '|-activate|p1a: Starmie|ability: Astral Core').length, 1);
 		assert.equal(battle.log.filter(line => line.includes('the stars traced')).length, 1);
 	});
 	it('applies Analytic once and only after other active Pokémon have acted', () => {

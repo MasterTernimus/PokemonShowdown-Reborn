@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "bf7c94a56d5aa07efb2d47beea0894d73350b2ed2248c96a83281f963f8c1b58",
-  "packageManifestSHA256": "a23fb79103d2801b9a8490bb6a0c25114b14647e00a01a40d1d51a9e39c4e6d6",
-  "mechanicsSHA256": "0f7036e86e74e0326023eb7891d52ed1b8c3559b3469495333704280787a9e13",
+  "packageEngineRevision": "d2c14590cc53da3a04f6e51f0fa9d88a09ea2843ff6e2f2ac39539249088525d",
+  "packageManifestSHA256": "760e43c05b6e353679665ca0b1c876d0421e6b575ce30b5051ec7c53b69606ea",
+  "mechanicsSHA256": "b4bfe051b43591abd9d99b1054356ec95b68cbd5cf2b23468dd56f63e8a9354e",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -179,7 +179,7 @@
     },
     {
       "file": "dist/data/combat-sequences.js",
-      "sha256": "8682067ce4ffe854b1a40d83cd78ff6a2939a858c9fcc0fb5f26dfcc8d000a46"
+      "sha256": "a78588786182334054156ebc41d1e248e68f379f3cfbf23dfb18a6b75c8efc91"
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",

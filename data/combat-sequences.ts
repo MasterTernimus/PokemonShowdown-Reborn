@@ -88,7 +88,7 @@ export const CombatSequenceDescriptions = {
 		desc: 'Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching.',
 	},
 	misalignedstars: {
-		shortDesc: 'Takes 10% less attack damage. Once per turn, halves a repeat attack and heals or blocks a repeat status move.',
+		shortDesc: 'Takes 10% less damage. Once per turn, halves a repeat attack and heals, or blocks a repeat status.',
 		desc: misalignedStarsEffect,
 	},
 	frameperfect: {
