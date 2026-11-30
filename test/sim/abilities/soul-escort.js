@@ -8,10 +8,10 @@ describe('Dusknoir passive replacement', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('uses Pressure with Misaligned Stars in the freed slot; Mega retains Unaware', () => {
+	it('uses Pressure and selectable Misaligned Stars on base Dusknoir, and Pressure on its Mega', () => {
 		assert.deepEqual(Dex.species.get('dusknoir').passives, ['pressure']);
 		assert.equal(Dex.species.get('dusknoir').abilities[1], 'Misaligned Stars');
-		assert.deepEqual(Dex.species.get('dusknoirmega').passives, ['unaware']);
+		assert.deepEqual(Dex.species.get('dusknoirmega').passives, ['pressure']);
 	});
 	it('fainting no longer gives its replacement hazard immunity or creates Haunted Field', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [

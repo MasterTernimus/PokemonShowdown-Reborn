@@ -31,6 +31,7 @@ describe('Void Mega Gardevoir and New World', () => {
 		assert(!holder.isGrounded());
 		assert(holder.canBenefitFromTerrain());
 		const hit = source => {
+			battle.turn++;
 			const before = holder.hp;
 			const move = Object.assign(battle.dex.getActiveMove('watergun'), { damage: 10, accuracy: true });
 			battle.actions.runMove(move, source, source.getLocOf(holder), { externalMove: true });
@@ -39,8 +40,8 @@ describe('Void Mega Gardevoir and New World', () => {
 		holder.hp = 40;
 		assert.equal(hit(ally), 0);
 		assert.equal(hit(foe), -10);
-		assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 3));
+		assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 4) - 5);
 		assert.equal(hit(foe), -10);
-		assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 3));
+		assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 4) - 5);
 	});
 });

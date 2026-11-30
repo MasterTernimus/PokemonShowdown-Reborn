@@ -109,7 +109,7 @@ describe("Reaper's Grip", () => {
 		const dusknoir = battle.p1.active[0];
 		const foe = battle.p2.active[0];
 		assert(!dusknoir.hasAbility('ironfist'));
-		assert(dusknoir.hasAbility('selfsufficient'));
+		assert(!dusknoir.hasAbility('selfsufficient'));
 		assert(!dusknoir.hasAbility('pressure'));
 		assert.statStage(foe, 'def', -1);
 		assert.statStage(foe, 'spd', -1);

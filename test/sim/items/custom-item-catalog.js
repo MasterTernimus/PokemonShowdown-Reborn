@@ -36,6 +36,12 @@ describe('Custom item catalog', () => {
 		assert(battle.field.setTerrain('dragonsdenterrain', battle.p1.active[0]));
 		battle.makeChoices('move splash', 'move toxic');
 		assert.equal(battle.p1.active[0].status, '');
+		const message = 'The Amulet Coin gleamed like dragon gold and warded off the status!';
+		assert.equal(battle.log.filter(line => line.includes(message)).length, 1);
+		battle.field.clearTerrain();
+		battle.makeChoices('move splash', 'move toxic');
+		assert.equal(battle.p1.active[0].status, 'tox');
+		assert.equal(battle.log.filter(line => line.includes(message)).length, 1);
 	});
 
 	it('should describe Amplifield Rock accurately', () => {

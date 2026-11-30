@@ -64,11 +64,11 @@ describe('Approved balance audit reworks', () => {
 		assert.equal(q.hp, 450);
 	});
 	for (const [field, factor] of [
-		['dragonsdenterrain', 1.3],
-		['fairytaleterrain', 1.3],
-		['rockyterrain', 1.3],
-		['coldeclipseterrain', 1.3],
-		['desertterrain', 1.3],
+		['dragonsdenterrain', 1.5],
+		['fairytaleterrain', 1.5],
+		['rockyterrain', 1.5],
+		['coldeclipseterrain', 1.5],
+		['desertterrain', 1.5],
 	])
 		it('Relentless Hunt uses ' + factor + ' on ' + field, () => {
 			const [p, q] = setup('Relentless Hunt', field);
@@ -85,6 +85,22 @@ describe('Approved balance audit reworks', () => {
 			);
 			assert.equal(p.getAbility().onModifyPriority.call(b, 0, p, q, Dex.getActiveMove('tackle')), 1);
 		});
+	it('announces Hunt once per boosted move across hits and spread targets', () => {
+		const set = ability => ({ species: 'Mew', ability, moves: ['bulldoze', 'bonemerang', 'earthquake', 'splash'] });
+		b = common.createBattle({ gameType: 'doubles' }, [
+			[set('Relentless Hunt'), set('No Ability')], [set('No Ability'), set('No Ability')],
+		]);
+		const [user] = b.p1.active, [foe] = b.p2.active;
+		for (const mon of b.getAllActive()) mon.hp = mon.maxhp = mon.baseMaxhp = 4000;
+		const announcements = () => b.log.filter(line => line.includes('Relentless Hunt powered up'));
+		b.field.setTerrain('dragonsdenterrain', user);
+		for (const id of ['bulldoze', 'bonemerang', 'bonemerang', 'earthquake']) use(id, user, foe);
+		b.field.clearTerrain();
+		use('bulldoze', user, foe);
+		assert.deepEqual(announcements(), ['Bulldoze', 'Bonemerang', 'Bonemerang'].map(name =>
+			'|-message|Relentless Hunt powered up ' + name + '!'
+		));
+	});
 	it('all five exact redundant selectable choices are replaced', () => {
 		for (const [id, slot, ability] of [
 			['raikou', 'H', 'Volt Absorb'],

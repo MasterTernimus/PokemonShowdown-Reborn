@@ -45,6 +45,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		it(id + ' excludes only its extracted component from selected identity and preserves copied packages', () => {
 			const [p, q] = setup(id);
 			if (id === 'mismagiusmega') assert(!p.hasAbility('elevate'));
+			else if (id === 'dusknoirmega') assert(!p.hasAbility('unaware'));
 			else if (!['lucariomegaz', 'haxorusmega'].includes(id)) assert(p.getAbilityComponentExclusions().includes(passive));
 			const ability = p.ability;
 			q.setAbility(ability);
@@ -146,18 +147,18 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		q.activeTurns = 0;
 		assert.equal(battle.runEvent('ModifySpA', p, q, move, 100), 200);
 	});
-	it('Dusknoir keeps recovery and Haunted Aura while passive Unaware ignores opposing boosts', () => {
+	it('Dusknoir keeps Haunted Aura and respects opposing stat boosts', () => {
 		const [p, q] = setup('Dusknoir-Mega');
 		p.hp = 500;
 		battle.runEvent('Residual', p);
-		assert.equal(p.hp, 575);
+		assert.equal(p.hp, 500);
 		assert(!p.hasAbility('darkaura'));
 		assert(battle.field.isAura('hauntedaura'));
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('shadowball'), 100), 120);
 		battle.activePokemon = q;
 		battle.activeTarget = p;
 		const boosts = battle.runEvent('ModifyBoost', q, null, null, { atk: 6, def: 6, spa: 6, accuracy: 6 });
-		assert.deepEqual(boosts, { atk: 0, def: 0, spa: 0, accuracy: 0 });
+		assert.deepEqual(boosts, { atk: 6, def: 6, spa: 6, accuracy: 6 });
 		battle.clearActiveMove();
 		battle.runEvent('DamagingHit', p, q, Dex.getActiveMove('tackle'), 1);
 		assert.equal(battle.field.terrain, '');

@@ -13,7 +13,7 @@ export const WarningDescriptions = {
 	},
 	omensight: {
 		desc: `${timing}, a super-effective or OHKO move, and a strongest damaging move. Remembers each foe's warned moves until switching out. Forewarn reduces attack damage by 20%, or 25% for its warning. Anticipation reduces its warned attack by another 25%. Neither warning shields against OHKO moves. On Psychic Terrain, gains +2 Sp. Atk for each strongest-move reveal and each foe with no super-effective or OHKO threat. Includes Misaligned Stars. ${misalignedStarsEffect}`,
-		shortDesc: 'Forewarn + Misaligned Stars. Scouts threats and blocks repeat moves to heal.',
+		shortDesc: 'Forewarn + Misaligned Stars. Scouts threats, weakens repeat attacks and blocks repeat status moves.',
 	},
 };
 

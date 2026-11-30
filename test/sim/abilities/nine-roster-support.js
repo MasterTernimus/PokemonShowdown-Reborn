@@ -30,12 +30,12 @@ describe('Nine roster support interactions', () => {
 		hit(p, t, 'psychicnoise');
 		assert.equal(t.boosts.spa, -1);
 	});
-	for (const screen of ['lightscreen', 'auroraveil']) it('Twin Focus bypasses ' + screen + ' only after the first direct HP hit', () => {
+	for (const screen of ['lightscreen', 'auroraveil']) it('Twin Focus respects ' + screen + ' on both Twin Beam hits', () => {
 		const [p, t] = start('Farigiraf', 'Twin Focus', ['twinbeam']);
 		const plain = hit(p, t, 'twinbeam');
 		t.side.addSideCondition(screen, t);
 		const screened = hit(p, t, 'twinbeam');
-		assert(Math.abs(screened - plain * 0.75) <= 3, [screened, plain].join('/'));
+		assert(Math.abs(screened - plain * 0.5) <= 3, [screened, plain].join('/'));
 		t.addVolatile('substitute', t);
 		t.volatiles.substitute.hp = 1;
 		const sub = hit(p, t, 'twinbeam');

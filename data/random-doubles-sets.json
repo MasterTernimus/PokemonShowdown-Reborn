@@ -1479,7 +1479,7 @@
         "sets": [
             {
                 "role": "Doubles Setup Sweeper",
-                "movepool": ["Agility", "Baton Pass", "Bug Buzz", "Hurricane", "Hydro Pump"],
+                "movepool": ["Baton Pass", "Bug Buzz", "Hurricane", "Hydro Pump", "Quiver Dance"],
                 "teraTypes": ["Water"]
             },
             {

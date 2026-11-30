@@ -6520,6 +6520,8 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		spritenum: 709,
 		onSetStatus(condition, target, source, effect) {
 			if (this.field.isTerrain('dragonsdenterrain')) {
+				this.add('-activate', target, 'item: Amulet Coin');
+				this.add('-message', "The Amulet Coin gleamed like dragon gold and warded off the status!");
 				return false;
 			}
 		},

@@ -27663,28 +27663,18 @@ composeSelectedAbility(Abilities, 'shelteringbreeze', ['friendguard', 'windrider
 
 Abilities.cheekcapacitor = {
 	name: 'Cheek Capacitor',
-	onBasePower(power, source, target, move) {
-		if (!['splishysplash', 'floatyfall'].includes(move.id)) return;
-		const partnerMove = move as ActiveMove & { capacitorBoost?: boolean };
-		partnerMove.capacitorBoost ??= !!source.m.partnerMoveCharge &&
-			source.m.partnerMoveCharge === source.m.ultraRivalryEntryToken;
-		if (partnerMove.capacitorBoost) return this.chainModify(1.2);
-	},
 	num: 12195,
 	rating: 3,
 	flags: {},
 	shortDesc: 'First Electric hit on a foe each entry raises Speed by 1.',
-	desc: 'The first Electric attack each entry that damages an opposing Pokémon raises Speed by 1. When this raises Starter Pikachu’s Speed, its next Splishy Splash or Floaty Fall that damages a foe has 1.2× power. Switching clears the charge.',
+	desc: 'The first Electric attack each entry that damages an opposing Pokémon raises Speed by 1.',
 	onSourceDamagingHit(damage, target, source, move) {
 		if (damage <= 0 || source.isAlly(target) || move.flags.futuremove) return;
-		if ((move as ActiveMove & { capacitorBoost?: boolean }).capacitorBoost) delete source.m.partnerMoveCharge;
 		if (!this.movehasType(move, 'Electric')) return;
 		const entry = source.m.ultraRivalryEntryToken;
 		if (source.m.cheekCapacitorEntry === entry) return;
 		source.m.cheekCapacitorEntry = entry;
-		if (this.boost({ spe: 1 }, source, source, this.effect) && source.species.id === 'pikachustarter') {
-			source.m.partnerMoveCharge = entry;
-		}
+		this.boost({ spe: 1 }, source, source, this.effect);
 	},
 };
 
@@ -27831,7 +27821,6 @@ Abilities.petalrhythm = {
 		if (!move.flags.dance || !pokemon.moveThisTurnResult || pokemon.volatiles['petalrhythmspent'])
 			return;
 		pokemon.addVolatile('petalrhythmspent', pokemon, this.effect);
-		if (move.id === 'petaldance') return;
 		this.heal(pokemon.baseMaxhp / 8, pokemon);
 	},
 };

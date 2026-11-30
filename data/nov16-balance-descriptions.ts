@@ -1,6 +1,6 @@
 import { UltraEgoRivalryDescription } from './ultra-rivalry-description';
 
-export const misalignedStarsEffect = 'Includes Anticipation. Opposing attacks deal 10% less damage. Each opposing move alternates: the first successful use is recorded and the next is blocked, healing 1/3 max HP. The cycle repeats separately for each move. After switching back in, the first damaging use of each previously blocked attack deals half damage and heals 1/4 max HP if the holder survives. Its next use is blocked. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.';
+export const misalignedStarsEffect = 'Includes Anticipation. Opposing attacks deal 10% less damage. Remembers each opposing move that hits the holder. Once per turn, a repeat attack deals half damage and heals 1/4 max HP if the holder survives. The first repeat of a remembered attack after switching back in heals 1/8 instead. A repeat targeted status move is blocked without healing. Each activation clears the record for that move until it lands again. Each multihit attack counts as one use. Against Ultra Ego and Ultra Instinct, the holder ignores their matchup damage bonuses, protection and positive stat stages they grant. Ultra ability bypass cannot stop the Stars.';
 
 /** Current wording for the approved November 16 balance pass. */
 export const November16BalanceDescriptions: Record<string, { name?: string, desc: string, shortDesc: string }> = {
@@ -37,8 +37,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		desc: "Moves ignore redirection and bypass the target’s Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, raises Sp. Atk by 1.",
 	},
 	petalrhythm: {
-		name: "Petal Rhythm", shortDesc: "First dance each entry: Petal Dance avoids locking in; other dances heal 1/8 HP.",
-		desc: "On its first successful dance each entry, Petal Dance avoids the lock and ending confusion. Any other dance restores 1/8 max HP. Copied dances count.",
+		name: "Petal Rhythm", shortDesc: "The first successful dance each entry restores 1/8 max HP.",
+		desc: "The first dance the user successfully performs after switching in restores 1/8 of its maximum HP. Dances copied with Dancer count.",
 	},
 	splintershell: {
 		name: "Splinter Shell", shortDesc: "Blocks critical hits. Contact KOs trigger Aftermath.",

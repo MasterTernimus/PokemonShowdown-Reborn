@@ -42,16 +42,17 @@ describe('Temporal Shift and Mega Mismagius', () => {
 			assert.equal(user.hp, 60);
 			assert(user.hasType('Water'));
 			attack();
+			battle.turn++;
 			soak();
-			assert.equal(user.hp, 60 + 2 * 266);
-			assert.equal(battle.log.filter(line => line.includes('The stars were bad for that outcome')).length, 2);
+			assert.equal(user.hp, 60 + 200 - 3 * battle.modify(5, 0.5));
+			assert.equal(battle.log.filter(line => line.includes('The stars were bad for that outcome')).length, 1);
 			attack();
-			assert.equal(user.hp, 60 + 2 * 266 - 15);
+			assert.equal(user.hp, 60 + 200 - 3 * battle.modify(5, 0.5) - 15);
 			battle.makeChoices('switch 2', 'move splash');
 			battle.makeChoices('switch 2', 'move splash');
 			const returned = user.hp;
 			attack();
-			assert.equal(user.hp, returned - 3 * battle.modify(5, 0.5) + 200);
+			assert.equal(user.hp, returned - 3 * battle.modify(5, 0.5) + 100);
 		});
 	}
 

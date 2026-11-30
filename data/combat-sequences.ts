@@ -2,7 +2,6 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 import { composeSelectedAbility } from './selected-mega-simplifications';
 import { SharedPassiveAbilityDescriptions, skipPassiveComponent } from './passive-ability-cleanup';
 import { misalignedStarsEffect } from './nov16-balance-descriptions';
-import { hasCrescentSubDamage } from '../sim/crescent-rend';
 import { starsCompositeIds } from './ability-components';
 
 /** Entry identity survives Mega Evolution but changes on a genuine switch-in. */
@@ -18,10 +17,12 @@ type SequenceMove = ActiveMove & {
 function recordOpposingMove(this: Battle, target: Pokemon, source: Pokemon, move: ActiveMove) {
 	if (!target.hp || target.isAlly(source)) return;
 	const state = target.m.misalignedStars ||= { recorded: {}, spentEntry: {} };
-	state.recorded ||= {};
+	const hit = target.getMoveHitData(this.activeMove || move);
+	if (hit.starsHealDivisor || hit.starsBlocked) return;
 	if (!state.recorded[move.id]) {
 		state.recorded[move.id] = true;
-		target.getMoveHitData(this.activeMove || move).starsFirstUse = true;
+		hit.starsFirstUse = true;
+		state.spentEntry[move.id] = target.m.ultraRivalryEntryToken;
 	}
 }
 
@@ -30,8 +31,8 @@ function blockRecordedMove(this: Battle, target: Pokemon, move: ActiveMove, sour
 	if (!state?.recorded) return;
 	const hit = target.getMoveHitData(this.activeMove || move);
 	if (hit.starsBlocked) return null;
-	if (!state.recorded[move.id] || hit.starsFirstUse) return;
-	if (move.category !== 'Status' && cushionRepeat(target, move.id)) return;
+	if (state.lastTriggerTurn === this.turn || !state.recorded[move.id] || hit.starsFirstUse) return;
+	state.lastTriggerTurn = this.turn;
 	state.recorded[move.id] = null; // The next successful use re-arms this move.
 	source.m.starsBlockedBy = target;
 	source.m.starsBlockedTurn = this.turn;
@@ -40,7 +41,6 @@ function blockRecordedMove(this: Battle, target: Pokemon, move: ActiveMove, sour
 	hit.starsBlocked = true;
 	this.add('-activate', target, 'ability: Misaligned Stars');
 	this.add('-message', 'The stars were bad for that outcome…');
-	this.heal(target.baseMaxhp / 3, target, target);
 	return null;
 }
 
@@ -88,7 +88,7 @@ export const CombatSequenceDescriptions = {
 		desc: 'Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching.',
 	},
 	misalignedstars: {
-		shortDesc: 'Takes 10% less attack damage. Blocks every other use of each foe move and heals 1/3 HP.',
+		shortDesc: 'Takes 10% less attack damage. Once per turn, halves a repeat attack and heals or blocks a repeat status move.',
 		desc: misalignedStarsEffect,
 	},
 	frameperfect: {
@@ -152,22 +152,16 @@ export function installCombatSequences(
 		if (damage <= 0 || move.category === 'Status' || !target.hp || target.isAlly(source)) return;
 		recordOpposingMove.call(this, target, source, move);
 		const hit = target.getMoveHitData(this.activeMove || move);
-		if (hit.starsReduced) {
+		if (hit.starsHealDivisor) {
 			target.m.misalignedStars.spentEntry[move.id] = target.m.ultraRivalryEntryToken;
 			hit.starsHeal = target;
 		}
 	};
 	abilities.misalignedstars.onAfterSuccessfulStatusHit = recordOpposingMove;
-	// Spectral Thief steals boosts before hit callbacks. Its blocked use must leave those boosts in place.
-	abilities.misalignedstars.onMoveTargeted = function (target, source, move) {
-		if (move.stealsBoosts && !target.isAlly(source) &&
-			target.m.misalignedStars?.recorded?.[move.id] && !cushionRepeat(target, move.id))
-			move.stealsBoosts = false;
-	};
-	// Accuracy, immunities and Protect are resolved. Block before a damaging hit would consume a Gem.
 	abilities.misalignedstars.onTryPrimaryHitPriority = 1;
 	abilities.misalignedstars.onTryPrimaryHit = function (target, source, move) {
-		if (target.isAlly(source) || (target.volatiles.substitute && !move.flags.bypasssub && !move.infiltrates)) return;
+		if (move.category !== 'Status' || target.isAlly(source)) return;
+		if (target.volatiles.substitute && !move.flags.bypasssub && !move.infiltrates) return;
 		return blockRecordedMove.call(this, target, move, source);
 	};
 	abilities.misalignedstars.onDamagePriority = 2;
@@ -175,24 +169,24 @@ export function installCombatSequences(
 		if (damage <= 0 || effect.effectType !== 'Move' || effect.category === 'Status' ||
 			!source || target.isAlly(source)) return;
 		const state = target.m.misalignedStars;
-		// Crescent Rend can break a Substitute and send the remaining damage to the holder.
-		if (state?.recorded?.[effect.id] &&
-			hasCrescentSubDamage(target, effect) && !cushionRepeat(target, effect.id)) {
-			return blockRecordedMove.call(this, target, effect, source);
-		}
 		const hit = target.getMoveHitData(this.activeMove || effect);
-		if (!hit.starsReduced && !cushionRepeat(target, effect.id)) return;
-		hit.starsFirstUse = true;
-		hit.starsReduced = true;
+		if (!hit.starsHealDivisor) {
+			if (!state || state.lastTriggerTurn === this.turn || hit.starsFirstUse) return;
+			const returning = cushionRepeat(target, effect.id);
+			if (!returning && !state.recorded[effect.id]) return;
+			hit.starsHealDivisor = returning ? 8 : 4;
+			state.lastTriggerTurn = this.turn;
+			state.recorded[effect.id] = null;
+		}
 		return Math.max(1, this.modify(damage, 0.5));
 	};
 	abilities.misalignedstars.onAnyAfterAttackResolved = function (source, target, move) {
 		const holder: Pokemon = this.effectState.target;
 		const hit = move?.moveHitData?.[holder.getSlot()];
-		if (!holder.hp || hit?.starsHeal !== holder) return;
+		if (!holder.hp || hit?.starsHeal !== holder || !hit.starsHealDivisor) return;
 		delete hit.starsHeal;
 		this.add('-activate', holder, 'ability: Misaligned Stars');
-		this.heal(holder.baseMaxhp / 4, holder, holder);
+		this.heal(holder.baseMaxhp / hit.starsHealDivisor, holder, holder);
 	};
 	// Future Sight and other delayed hits reach this boundary outside the normal move action.
 	abilities.misalignedstars.onAnyAfterTargetedMove = abilities.misalignedstars.onAnyAfterAttackResolved;

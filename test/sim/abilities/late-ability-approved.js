@@ -52,9 +52,9 @@ describe('Latest field and allied ability approvals', () => {
 		assert(q.addVolatile('confusion', p));
 	});
 	for (const [field, power] of [
-		['rockyterrain', 1300],
-		['coldeclipseterrain', 1300],
-		['desertterrain', 1300],
+		['rockyterrain', 1500],
+		['coldeclipseterrain', 1500],
+		['desertterrain', 1500],
 		['', 1000],
 	])
 		it('Relentless Hunt once in ' + field, () => {

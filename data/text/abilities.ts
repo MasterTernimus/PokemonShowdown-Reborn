@@ -3770,7 +3770,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	glacialmass: {
 		name: 'Glacial Mass',
-		desc: 'Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages after damage.',
+		desc: 'Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.',
 		shortDesc: 'Double weight; halves physical and Fire/Ice damage; hail immunity.',
 	},
 	riftdancer: {

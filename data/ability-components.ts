@@ -283,7 +283,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	hotstreak: ['superluck'],
 	voidcraft: ['temporalshift', 'shadowshield'],
 	requiem: ['cursedbody', 'filter'],
-	reapersgrip: ['unaware', 'darkaura', 'selfsufficient'],
+	reapersgrip: ['misalignedstars'],
 	pendulumswing: ['insomnia', 'filter'],
 	nightmarepulse: ['pendulumswing', 'cursedbody', 'baddreams'],
 	pulsetriad: ['hydrabond', 'levitate', 'clearbody'],
@@ -1024,7 +1024,6 @@ AbilityComponents.titansknuckles = ['ironfist'];
 
 AbilityComponents.cursedkeepsake = [];
 AbilityComponents.cursedmarionette = [];
-AbilityComponents.reapersgrip = ['selfsufficient', 'misalignedstars'];
 AbilityComponents.bewitchingmajesty = ['magicbounce', 'queenlymajesty'];
 
 AbilityComponents.shelteringbreeze = ['friendguard', 'windrider'];

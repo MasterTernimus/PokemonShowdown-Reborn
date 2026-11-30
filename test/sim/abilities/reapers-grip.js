@@ -24,7 +24,7 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		const mon = setup(), foe = battle.p2.active[0];
 		assert.equal(mon.ability, 'reapersgrip');
 		assert.deepEqual(mon.species.baseStats, { hp: 65, atk: 165, def: 145, spa: 90, spd: 150, spe: 55 });
-		assert(mon.hasAbility('selfsufficient'));
+		assert(!mon.hasAbility('selfsufficient'));
 		for (const id of ['unaware', 'darkaura', 'ironfist', 'pressure'])assert(!mon.hasAbility(id));
 		assert(battle.field.isAura('hauntedaura'));
 		assert.equal(battle.field.terrain, '');
@@ -34,41 +34,37 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		}
 		mon.hp = 100;
 		battle.singleEvent('Residual', mon.getAbility(), mon.abilityState, mon);
-		assert.equal(mon.hp, 100 + Math.floor(mon.baseMaxhp / 16));
+		assert.equal(mon.hp, 100);
 	});
-	it('blocks the next use of each recorded attack or status move and heals once per block', () => {
+	it('keeps Pressure after Mega Evolution and charges extra PP', () => {
 		const mon = setup(), foe = battle.p2.active[0];
-		assert.equal(mon.volatiles.warnedmoves?.anticipation, 'moonblast');
-		mon.hp = 60;
-		const heal = Math.floor(mon.baseMaxhp / 3);
-		const use = (id, changes = {}) => {
-			const move = Object.assign(battle.dex.getActiveMove(id), { accuracy: true, willCrit: false }, changes);
+		assert.deepEqual(mon.getPassives(), ['pressure']);
+		const tackle = foe.moveSlots.find(slot => slot.id === 'tackle');
+		const pp = tackle.pp;
+		battle.makeChoices('move splash', 'move tackle');
+		assert.equal(tackle.pp, pp - 2);
+	});
+	it('halves a repeat attack, heals once, and blocks a repeat status move without healing', () => {
+		const mon = setup(), foe = battle.p2.active[0];
+		const use = id => {
+			const move = Object.assign(battle.dex.getActiveMove(id), { accuracy: true });
+			if (id === 'watergun') Object.assign(move, { damage: 10, multihit: 2 });
 			battle.actions.runMove(move, foe, foe.getLocOf(mon), { externalMove: true });
 		};
-		const attack = () => use('watergun', { damage: 10, multihit: 2 });
-		attack();
+		mon.hp = 80;
+		use('watergun');
 		use('growl');
-		assert.equal(mon.hp, 40);
+		use('watergun');
+		const hp = 50 + Math.floor(mon.baseMaxhp / 4);
+		assert.equal(mon.hp, hp);
+		battle.makeChoices('move splash', 'move splash');
+		use('growl');
+		assert.equal(mon.hp, hp);
 		assert.equal(mon.boosts.atk, -1);
-		attack();
-		assert.equal(mon.hp, 40 + heal);
-		use('growl');
-		assert.equal(mon.hp, 40 + 2 * heal);
-		assert.equal(mon.boosts.atk, -1);
-		assert.equal(battle.log.filter(line => line.includes('The stars were bad for that outcome')).length, 2);
-		attack();
-		use('growl');
-		assert.equal(mon.hp, 20 + 2 * heal);
-		assert.equal(mon.boosts.atk, -2);
 		battle.makeChoices('switch 2', 'move splash');
 		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(battle.p1.active[0], mon);
-		assert(battle.field.isAura('hauntedaura'));
-		const returnedHP = mon.hp;
-		attack();
-		use('growl');
-		assert.equal(mon.hp, Math.min(mon.maxhp, returnedHP - 10 + Math.floor(mon.baseMaxhp / 4) + heal));
-		assert.equal(mon.boosts.atk, 0);
+		use('watergun');
+		assert.equal(mon.hp, hp - 10 + Math.floor(mon.baseMaxhp / 8));
 	});
 	it('converts Haunted Aura after an opposing Ghost KO and does not extend an existing field', () => {
 		const mon = setup(), foe = battle.p2.active[0], move = battle.dex.getActiveMove('shadowball');

@@ -34,22 +34,16 @@ describe('November roster follow-through', () => {
 		use('aircutter', user, foe);
 		assert.equal(battle.p1.sideConditions.spikes.layers, 2);
 	});
-	it('Glacial Mass clears Attack only after the first Heavy Slam that damages a lighter foe', () => {
+	it('Glacial Mass respects Attack drops throughout Heavy Slam', () => {
 		const [user, foe] = start('Cetitan', 'Glacial Mass', ['heavyslam']);
 		user.setBoost({ atk: -2 });
-		foe.addVolatile('protect');
-		use('heavyslam', user, foe);
-		assert.equal(user.boosts.atk, -2);
-		foe.removeVolatile('protect');
 		const weakened = use('heavyslam', user, foe);
-		assert.equal(user.boosts.atk, 0);
+		assert.equal(user.boosts.atk, -2);
+		user.setBoost({ atk: 0 });
 		assert(use('heavyslam', user, foe) > weakened);
-		user.setBoost({ atk: -1 });
-		use('heavyslam', user, foe);
-		assert.equal(user.boosts.atk, -1);
 	});
 	for (const move of ['floatyfall', 'splishysplash']) {
-		it('Cheek Capacitor spends the banked bonus on one successful ' + move, () => {
+		it('Cheek Capacitor grants Speed and keeps ordinary power on ' + move, () => {
 			const [user, foe] = start('Pikachu-Starter', 'Mold Breaker', [move, 'nuzzle']);
 			const base = use(move, user, foe);
 			use('nuzzle', user, foe);
@@ -57,8 +51,6 @@ describe('November roster follow-through', () => {
 			foe.addVolatile('protect');
 			use(move, user, foe);
 			foe.removeVolatile('protect');
-			const charged = use(move, user, foe);
-			assert(charged > base * 1.13 && charged < base * 1.27, charged + '/' + base);
 			assert.equal(use(move, user, foe), base);
 		});
 	}
@@ -76,16 +68,13 @@ describe('November roster follow-through', () => {
 		use('dreameater', user, foe, { damage: 1200, multihit: 2 });
 		assert.equal(ally.hp, 380);
 	});
-	it('first Petal Dance allows a different next move and a later Petal Dance locks normally', () => {
+	it('Petal Rhythm heals on the first Petal Dance and preserves its normal lock', () => {
 		const [user] = start('Bellossom', 'Natural Cure', ['petaldance', 'splash']);
-		user.hp -= 200;
-		battle.makeChoices('move petaldance', 'move splash');
-		assert(!user.volatiles.lockedmove);
-		assert(!user.volatiles.confusion);
-		assert.equal(user.hp, 1800);
-		battle.makeChoices('move splash', 'move splash');
-		assert.equal(user.lastMove.id, 'splash');
+		user.hp = 1200;
 		battle.makeChoices('move petaldance', 'move splash');
 		assert(user.volatiles.lockedmove);
+		assert.equal(user.hp, 1450);
+		battle.makeChoices('move petaldance', 'move splash');
+		assert.equal(user.hp, 1450);
 	});
 });

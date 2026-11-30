@@ -312,7 +312,7 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	glacialmass: {
 		passive: 'thickfat',
-		desc: 'Doubles weight and halves physical attack damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages.',
+		desc: 'Doubles weight and halves physical attack damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.',
 		shortDesc: 'Halves physical and Fire/Ice damage; hail immunity.',
 	},
 	apexarmor: {
@@ -944,7 +944,7 @@ AbilityComponentExclusions.astralwatcher = [
 	'defragment',
 ];
 SharedPassiveAbilityDescriptions.glacialmass.shortDesc =
-	'Double weight and half physical damage. A Heavy Slam against a lighter foe can clear Attack drops.';
+	'Double weight and half physical damage.';
 SharedPassiveAbilityDescriptions.lunarorbit.desc =
 	'Magic Guard prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Fairy Tale entry gives +1 Sp. Def. On entry or Mega Evolution, sets Gravity for 5 turns. Water Surface sinks to Underwater, Underwater to Midnight Zone, and Corrosive Mist to Corrosive, except on New World.';
 

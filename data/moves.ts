@@ -15,12 +15,6 @@ import { crescentRendApplies, prepareCrescentRend } from '../sim/crescent-rend';
 /* eslint-disable @stylistic/max-len */
 // List of flags and their descriptions can be found in sim/dex-moves.ts
 
-function twinBeamPiercesScreen(source: Pokemon, target: Pokemon, move: ActiveMove) {
-	return move.id === 'twinbeam' && move.hit === 2 && source.hasAbility('twinfocus') &&
-		(!target.volatiles.substitute || move.flags.bypasssub || move.infiltrates) &&
-		(target.getMoveHitData(move).damage || 0) > 0;
-}
-
 function useHigherOffensiveStat(source: Pokemon, move: ActiveMove, physicalTie = false) {
 	// Compare stage-adjusted stats, before ability/item/status multipliers.
 	const atk = source.getStat('atk', false, true), spa = source.getStat('spa', false, true);
@@ -1027,7 +1021,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 							target.getMoveHitData(move).pikeChargeScreen = 'Aurora Veil';
 							return;
 						}
-						if (twinBeamPiercesScreen(source, target, move)) return;
 						this.debug('Aurora Veil weaken');
 						if (crescentRendApplies(source, move)) return;
 						if (this.activePerHalf > 1) return this.chainModify([2732, 4096]);
@@ -9987,16 +9980,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		},
 		category: "Physical",
 		name: "Heavy Slam",
-		onAfterHit(target, source, move) {
-			if (!source.hasAbility('glacialmass') || !source.hp || source.isAlly(target) ||
-				!(target.getMoveHitData(move).damage! > 0) || source.getWeight() <= target.getWeight() ||
-				source.m.glacialSlamEntry === source.m.ultraRivalryEntryToken) return;
-			source.m.glacialSlamEntry = source.m.ultraRivalryEntryToken;
-			if (source.boosts.atk < 0) {
-				source.setBoost({ atk: 0 });
-				this.add('-setboost', source, 'atk', 0, '[from] ability: Glacial Mass');
-			}
-		},
 		pp: 10,
 		priority: 0,
 		flags: { gravityboost: 1, tail: 1, contact: 1, protect: 1, mirror: 1, nonsky: 1, metronome: 1 },
@@ -11971,7 +11954,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Special') {
 					if (!target.getMoveHitData(move).crit && !move.infiltrates && !move.ignoreScreens && !grandStrategyPrepared(source, target, move)) {
 						if (move.name === 'Cell Division' && (source.boosts.def > 0 || source.boosts.spd > 0)) return;
-						if (twinBeamPiercesScreen(source, target, move)) return;
 						this.debug('Light Screen weaken');
 						if (crescentRendApplies(source, move)) return;
 						if (this.activePerHalf > 1) return this.chainModify([2732, 4096]);
@@ -14491,7 +14473,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "Mystical Power",
 		pp: 10,
 		priority: 0,
-		flags: { protect: 1, mirror: 1, metronome: 1 },
+		flags: { protect: 1, mirror: 1, metronome: 1, nosketch: 1 },
 		onModifyMove(move) {
 			if (this.field.isTerrain('psychicterrain')) {
 				move.secondaries = [];
@@ -15387,9 +15369,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 140,
 		category: "Special",
 		name: "Petal Dance",
-		onModifyMove(move, source) {
-			if (source.hasAbilityOrPassive('petalrhythm') && !source.volatiles.petalrhythmspent) delete move.self;
-		},
 		pp: 10,
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, dance: 1, metronome: 1, failinstruct: 1 },

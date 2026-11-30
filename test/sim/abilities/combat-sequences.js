@@ -46,7 +46,10 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 			assert(holder.hasAbilityOrPassive('misalignedstars'));
 			const announcements = () => battle.log.filter(line => line.includes('the stars traced an unfamiliar sky')).length;
 			assert.equal(announcements(), 1);
-			for (let i = 0; i < 4; i++) hit(foe, holder, 'growl');
+			for (let i = 0; i < 4; i++) {
+				battle.turn++;
+				hit(foe, holder, 'growl');
+			}
 			assert.equal(battle.log.filter(line => line.includes('The stars were bad for that outcome')).length, 2);
 			assert.equal(announcements(), 1);
 			battle.makeChoices('switch 2', 'move splash');
@@ -114,12 +117,12 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 	it('Ultra Ego cannot bypass the Stars inside Mega Gengar’s breakable Shadow Double', () => {
 		const [stars, ego] = start('Shadow Double', false, 'Gengar-Mega');
 		ego.setAbility('Ultra Ego');
-		const attack = () => hit(ego, stars, 'watergun', { damage: 10 });
+		const attack = () => { battle.turn++; return hit(ego, stars, 'watergun', { damage: 10 }); };
 		stars.hp = 1000;
 		assert.equal(attack(), 10);
-		assert.equal(attack(), -3333);
+		assert.equal(attack(), 5 - 2500);
 		assert.equal(attack(), 10);
-		assert.equal(attack(), -3333);
+		assert.equal(attack(), 5 - 2500);
 	});
 	it('Ultra Instinct’s first-hit guard remains available for another foe after a Stars attack', () => {
 		const [stars, instinct, ally] = start('Misaligned Stars', true);
@@ -146,7 +149,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 	function charged(p) {
 		p.m.convergence = { entry: p.m.ultraRivalryEntryToken, Physical: true, Special: true };
 	}
-	it('Misaligned Stars reduces an unrecorded enemy attack by 10% and still blocks the repeat', () => {
+	it('Misaligned Stars reduces an unrecorded enemy attack by 10% and halves the repeat', () => {
 		const [holder, foe, ally] = start('Misaligned Stars', true);
 		const baseline = hit(foe, ally);
 		assert.equal(hit(foe, holder), battle.modify(baseline, 0.9));
@@ -157,11 +160,12 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
 		const reduced = battle.modify(baseline, 0.9);
 		holder.hp = Math.floor(holder.maxhp / 2);
-		assert.equal(hit(foe, holder), battle.modify(reduced, 0.5) - Math.floor(holder.baseMaxhp / 4));
+		assert.equal(hit(foe, holder), battle.modify(reduced, 0.5) - Math.floor(holder.baseMaxhp / 8));
 		assert(holder.m.misalignedStars.spentEntry.tackle === holder.m.ultraRivalryEntryToken);
 		holder.hp = Math.floor(holder.maxhp / 2);
-		assert.equal(hit(foe, holder), -Math.floor(holder.baseMaxhp / 3));
 		assert.equal(hit(foe, holder), reduced);
+		battle.turn++;
+		assert.equal(hit(foe, holder), battle.modify(reduced, 0.5) - Math.floor(holder.baseMaxhp / 4));
 	});
 	function prepare(p, id) {
 		const move = Dex.getActiveMove(id);
@@ -284,49 +288,55 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.equal(p.boosts.accuracy, 1);
 		assert(p.volatiles.laserfocus);
 	});
-	it('records a whole multihit attack, blocks its next use once, then takes it normally', () => {
+	it('records a whole multihit attack, halves its next use and heals once, then takes it normally', () => {
 		const [p, foe] = start('Misaligned Stars');
 		assert.equal(hit(foe, p, 'tackle', { damage: 10, multihit: 3 }), 30);
 		assert.equal(hit(foe, p, 'tackle', { damage: 10, multihit: 3 }), -30);
 		assert.equal(hit(foe, p, 'tackle', { damage: 10 }), 10);
-		assert.equal(battle.log.filter(l => l.includes('The stars were bad for that outcome')).length, 1);
+		assert.equal(battle.log.filter(l => l.includes('|-activate|') && l.includes('Misaligned Stars')).length, 1);
 	});
 	it('records each move independently across attackers', () => {
 		const [p, foe, , other] = start('Misaligned Stars', true);
 		hit(foe, p, 'tackle', { damage: 10 });
 		assert.equal(hit(other, p, 'watergun', { damage: 10 }), 10);
 		assert.equal(hit(other, p, 'tackle', { damage: 10 }), -20);
-		assert.equal(hit(foe, p, 'watergun', { damage: 10 }), 0);
+		assert.equal(hit(foe, p, 'watergun', { damage: 10 }), 10);
+		battle.turn++;
+		assert.equal(hit(foe, p, 'watergun', { damage: 10 }), -10);
 	});
-	it('continues blocking every other Water Gun from the same foe across battle turns', () => {
+	it('continues cushioning every other Water Gun from the same foe across battle turns', () => {
 		const [holder] = start('Misaligned Stars');
 		holder.hp = 500;
 		for (let use = 1; use <= 6; use++) {
 			const before = holder.hp;
 			const logStart = battle.log.length;
 			battle.makeChoices('move splash', 'move watergun');
-			const blocks = battle.log.slice(logStart).filter(line => line.includes('The stars were bad for that outcome'));
+			const blocks = battle.log.slice(logStart).filter(line => line.includes('|-activate|') && line.includes('Misaligned Stars'));
 			assert.equal(blocks.length, use % 2 === 0 ? 1 : 0, 'Water Gun use ' + use);
 			if (use % 2 === 0) {
-				assert.equal(holder.hp, Math.min(holder.maxhp, before + Math.floor(holder.baseMaxhp / 3)));
+				const taken = battle.log.slice(logStart).find(line => line.includes('|-damage|p1'));
+				const afterHit = Number(taken.split('|')[3].split('/')[0]);
+				assert(afterHit < before);
+				assert.equal(holder.hp, Math.min(holder.maxhp, afterHit + Math.floor(holder.baseMaxhp / 4)));
 			} else {
 				assert(holder.hp < before, 'Water Gun should deal damage on use ' + use);
 			}
 		}
 	});
-	it('repeatedly blocks every other five-hit Double Slap after Knock Off', () => {
+	it('repeatedly cushions every other five-hit Double Slap after Knock Off', () => {
 		const [p, foe] = start('Misaligned Stars', false, 'Dusknoir');
 		p.hp = p.maxhp / 4;
 		assert(hit(foe, p, 'knockoff') > 0);
-		const slap = () => hit(foe, p, 'doubleslap', { damage: 10, multihit: 5 });
+		const slap = () => { battle.turn++; return hit(foe, p, 'doubleslap', { damage: 10, multihit: 5 }); };
 		assert.equal(slap(), 50);
-		assert.equal(slap(), -Math.floor(p.maxhp / 3));
+		assert.equal(slap(), 25 - Math.floor(p.maxhp / 4));
 		assert.equal(slap(), 50);
-		assert.equal(hit(foe, p, 'knockoff'), -Math.floor(p.maxhp / 3));
+		assert.equal(hit(foe, p, 'knockoff', { damage: 20 }), 10 - Math.floor(p.maxhp / 4));
 		const missingHP = p.maxhp - p.hp;
-		assert.equal(slap(), -Math.min(Math.floor(p.maxhp / 3), missingHP));
+		assert.equal(slap(), 25 - Math.min(Math.floor(p.maxhp / 4), missingHP + 25));
 		assert.equal(slap(), 50);
-		assert.equal(slap(), -50);
+		const beforeRepeat = p.hp;
+		assert.equal(slap(), 25 - Math.min(Math.floor(p.maxhp / 4), p.maxhp - beforeRepeat + 25));
 	});
 	it('records successful targeted status moves and ignores misses', () => {
 		const [p, foe] = start('Misaligned Stars');
@@ -370,14 +380,14 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.equal(holder.hp, 1960);
 		assert.equal(ally.hp, 2000);
 		volley();
-		assert.equal(holder.hp, 1960 + 3333);
+		assert.equal(holder.hp, 1960 - 20 + 2500);
 		assert.equal(ally.hp, 1960);
 		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
 		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
 		volley();
 		assert(foe.lastMoveUsed.hasSheerForce);
-		assert.equal(holder.hp, 1960 + 3333 - 20 + 2500);
-		assert.equal(ally.hp, 1960 + 3333);
+		assert.equal(holder.hp, 1960 - 20 + 2500 - 20 + 1250);
+		assert.equal(ally.hp, 1960 - 20 + 2500);
 	});
 	it('cushions a remembered delayed hit and heals when the attack lands', () => {
 		const [holder, foe] = start('Misaligned Stars');
@@ -392,23 +402,19 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		land();
 		assert.equal(holder.hp, 2960);
 		land();
-		assert.equal(holder.hp, 2960 + 3333);
+		assert.equal(holder.hp, 2960 - 20 + 2500);
 		battle.makeChoices('switch 2', 'move splash');
 		battle.makeChoices('switch 2', 'move splash');
 		land();
-		assert.equal(holder.hp, 2960 + 3333 - 20 + 2500);
+		assert.equal(holder.hp, 2960 - 20 + 2500 - 20 + 1250);
 	});
-	it('keeps a full block from stealing boosts or consuming an attacking Gem', () => {
+	it('allows a cushioned hit to steal boosts and consume its attacking Gem', () => {
 		const [holder, foe] = start('Misaligned Stars');
 		holder.hp = 3000;
 		hit(foe, holder, 'spectralthief', { damage: 20 });
 		foe.setItem('Ghost Gem');
 		holder.boosts.atk = 2;
-		assert.equal(hit(foe, holder, 'spectralthief'), -3333);
-		assert.equal(holder.boosts.atk, 2);
-		assert.equal(foe.boosts.atk, 0);
-		assert.equal(foe.item, 'ghostgem');
-		hit(foe, holder, 'spectralthief');
+		assert.equal(hit(foe, holder, 'spectralthief', { damage: 20 }), 10 - 2500);
 		assert.equal(holder.boosts.atk, 0);
 		assert.equal(foe.boosts.atk, 2);
 		assert.equal(foe.item, '');
@@ -503,17 +509,19 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		p.volatiles.substitute.hp = 500;
 		assert.equal(attack(), 0);
 		p.removeVolatile('substitute');
-		assert.equal(attack(), -3333);
-		assert.equal(status(), -3333);
+		assert.equal(attack(), 30 - 1250);
+		battle.turn++;
+		assert.equal(status(), 0);
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(attack(), 60);
 		reenter();
 		assert.equal(attack({ accuracy: 0 }), 0);
 		const before = p.hp;
-		assert.equal(attack(), 30 - Math.min(2500, p.maxhp - (before - 30)));
+		assert.equal(attack(), 30 - Math.min(1250, p.maxhp - (before - 30)));
 		p.hp = 2000;
-		assert.equal(attack(), -3333);
 		assert.equal(attack(), 60);
+		battle.turn++;
+		assert.equal(attack(), 30 - 2500);
 		assert.equal(status(), 0);
 		assert.equal(p.boosts.atk, -1);
 		reenter();
@@ -553,7 +561,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		battle = State.deserializeBattle(saved);
 		const holder = battle.p1.active[0];
 		holder.hp = holder.maxhp / 2;
-		assert.equal(hit(battle.p2.active[0], holder), -Math.floor(holder.maxhp / 3));
+		assert.equal(hit(battle.p2.active[0], holder, 'tackle', { damage: 20 }), 10 - Math.floor(holder.maxhp / 4));
 	});
 	it('clears Frame Perfect on a no-PP attempt or a failed before-move callback', () => {
 		const [p, foe] = start('Frame Perfect');

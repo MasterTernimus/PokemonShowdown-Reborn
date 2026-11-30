@@ -714,7 +714,7 @@ Object.assign(MegaMigrationPassives, {
 	mismagiusmega: ['elevate'],
 	bronzongmega: ['mirrorarmor'],
 	weavilemega: ['stakeout'],
-	dusknoirmega: ['unaware'],
+	dusknoirmega: ['pressure'],
 	scraftymega: ['shedskin'],
 	reuniclusmega: ['regenerator'],
 	eelektrossmega: ['elevate'],

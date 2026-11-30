@@ -92,12 +92,13 @@ describe('Approved Shadow Double and Crossfire', () => {
 		const [p, q] = setup('Gengar-Mega'); p.setType(['Normal']); battle.randomizer = n => n;
 		const attack = () => move(q, p, Object.assign(Dex.getActiveMove('doublehit'), { accuracy: true, willCrit: false }));
 		let hp = p.hp; attack(); const ordinary = hp - p.hp;
-		move(p, q, 'shadowball'); attack();
-		assert(p.volatiles.shadowdoublespent.armed, 'The Stars block preserves the double');
-		hp = p.hp; attack();
+		move(p, q, 'shadowball');
+		// A distinct move ID isolates Shadow Double from the Stars repeat bonus.
+		hp = p.hp;
+		move(q, p, Object.assign(Dex.getActiveMove('doublehit'), { id: 'testdoublehit', accuracy: true, willCrit: false }));
 		const guarded = hp - p.hp;
-		assert(guarded >= ordinary * 0.70 && guarded <= ordinary * 0.80, `${guarded}/${ordinary}`);
-		attack(); // Misaligned Stars blocks the fourth use.
+		assert(guarded >= ordinary * 0.70 && guarded <= ordinary * 0.80);
+		attack(); // Spend the stored Stars record before checking ordinary damage.
 		hp = p.hp; attack(); assert.equal(hp - p.hp, ordinary);
 	});
 	it('clears once-entry shield and Crossfire charges on actual switching', () => {

@@ -2,7 +2,7 @@
 const assert = require('../../assert'),
 	common = require('../../common');
 let battle;
-describe("Night Hunt and Self Sufficient Reaper's Grip", () => {
+describe("Night Hunt and Reaper's Grip", () => {
 	afterEach(() => battle?.destroy());
 	it('Mega Evolves Luxray with Strong Jaw, Intimidate and Illuminate', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
@@ -30,7 +30,7 @@ describe("Night Hunt and Self Sufficient Reaper's Grip", () => {
 		assert(move.ignoreEvasion);
 		assert.equal(battle.runEvent('BasePower', mon, foe, move, 100), 150);
 	});
-	it("heals Reaper's Grip each turn and grants weather immunity", () => {
+	it("takes weather damage and receives no idle healing with Reaper's Grip", () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 			[{ species: 'Dusknoir-Mega', ability: "Reaper's Grip", moves: ['splash'] }],
 			[{ species: 'Mew', ability: 'Synchronize', moves: ['splash'] }],
@@ -40,9 +40,9 @@ describe("Night Hunt and Self Sufficient Reaper's Grip", () => {
 		mon.hp -= 80;
 		const hp = mon.hp;
 		battle.makeChoices('move splash', 'move splash');
-		assert.equal(mon.hp - hp, Math.floor(mon.baseMaxhp / 16));
-		assert(mon.hasAbility('selfsufficient'));
+		assert.equal(mon.hp, hp);
+		assert(!mon.hasAbility('selfsufficient'));
 		for (const type of ['hail', 'sandstorm'])
-			assert.equal(battle.runEvent('Immunity', mon, null, null, type), false);
+			assert.equal(battle.runEvent('Immunity', mon, null, null, type), type);
 	});
 });

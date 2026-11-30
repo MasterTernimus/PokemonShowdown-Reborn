@@ -2985,7 +2985,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 Object.assign(AbilityDescriptionOverrides, {
 	glacialmass: {
 		name: 'Glacial Mass',
-		desc: 'Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage. The first Heavy Slam each entry that damages a lighter foe clears the user’s negative Attack stages after damage.',
+		desc: 'Heavy Metal + Thick Fat: doubles weight, halves physical damage and the attacking stat of Fire and Ice moves, and prevents hail damage. On entry to Factory Field, Defense rises one stage and Speed falls one stage.',
 		shortDesc: 'Double weight; halves physical and Fire/Ice damage; hail immunity.',
 	},
 	unleashedego: {
@@ -5033,8 +5033,8 @@ AbilityDescriptionOverrides.armortail = {
 	desc: 'Protects its side from opposing priority moves. Takes 20% less attack damage; only the strongest ability/passive or Mist, Safeguard and Lucky Chant reduction applies. The damage reduction is inactive on New World, Dragon’s Den, Mountain, Holy, Haunted, Starlight Arena, Snowy Mountain and Flower Garden. Fairy Tale entry still raises Defense and Sp. Def by 1.',
 };
 AbilityDescriptionOverrides.twinfocus = {
-	shortDesc: 'Psychic attacks ignore defensive boosts. Twin Beam’s second hit can bypass screens.',
-	desc: 'Damaging Psychic moves ignore positive Defense and Sp. Def stages. When Twin Beam’s first hit damages a foe’s HP, its second hit against that foe bypasses Light Screen and Aurora Veil.',
+	shortDesc: 'Psychic attacks ignore the target’s Defense and Sp. Def boosts.',
+	desc: 'Damaging Psychic moves ignore the target’s positive Defense and Sp. Def stages.',
 };
 
 AbilityDescriptionOverrides.astralwitchcraft = {

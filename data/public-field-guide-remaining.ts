@@ -56,7 +56,7 @@ export const RemainingFieldGuide: { [id: string]: { [section: string]: string[] 
 			'Bitter Malice, Blood Moon, Freezing Glare, Moongeist Beam, Fiery Wrath, Roar of Time, Freeze Shock, Ice Burn and Menacing Moonraze Maelstrom gain 1.5×. Hydro Steam, Scald, Steam Eruption and Light That Burns the Sky gain 0.5×.',
 			'Rage becomes a 60-power physical Dark move that raises Attack by one stage. Chilling Water lowers Attack by two stages; Snarl lowers Special Attack by two. Blizzard, Bleakwind Storm, Icy Wind, Cold Snap and Dark Void bypass accuracy checks.',
 		],
-		Abilities: ['Relentless Hunt grants 1.3× move power and gives +1 priority to moves whose current base power is at most 80. Fortress Shell grants one Defense and Special Defense stage when first activated for this field on the current entry.'],
+		Abilities: ['Relentless Hunt gives attacks up to 80 base power +1 priority and 1.5× power. Fortress Shell grants one Defense and Special Defense stage when first activated for this field on the current entry.'],
 		'Seeds and other effects': ['Elemental Seed raises Speed by one stage and uses the local Soak effect on its holder; its final typing follows Soak’s Cold Eclipse rule.'],
 		'Battle messages': ['The morning has arrived!', 'The hail deepened the Cold Eclipse!'],
 	},

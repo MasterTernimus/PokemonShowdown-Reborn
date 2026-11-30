@@ -7,6 +7,10 @@ export const relentlessHuntFields = [
 	'watersurfaceterrain', 'caveterrain', 'starlightarenaterrain', 'newworldterrain',
 ];
 
+function gainsHuntPriority(field: Field, move: ActiveMove) {
+	return move.category !== 'Status' && move.basePower <= (field.isTerrain('coldeclipseterrain') ? 80 : 60);
+}
+
 export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: string }> = {
 	cursedkeepsake: {
 		shortDesc: 'Once per entry: curses an attacker. Cursed foes deal 20% less; own Curse heals.',
@@ -19,9 +23,9 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 	},
 	reapersgrip: {
 		shortDesc:
-			'Self-Sufficient + Misaligned Stars. Haunted Aura. Ghost hits drain 25%. Ghost KOs can set Haunted.',
+			'Misaligned Stars. Haunted Aura. Ghost hits drain 25%. Ghost KOs can set Haunted.',
 		desc: misalignedStarsEffect +
-			' Heals 1/16 max HP each turn and ignores sandstorm/hail damage. Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.',
+			' Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.',
 	},
 	bewitchingmajesty: {
 		shortDesc:
@@ -29,8 +33,8 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 		desc: 'Reflects eligible status moves and protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists.',
 	},
 	relentlesshunt: {
-		shortDesc: 'Rough Skin; weak attacks gain priority; field power 1.3x.',
-		desc: 'Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Attacks have 1.3x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain, Cold Eclipse, Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World. Each ability bonus applies once.',
+		shortDesc: 'Rough Skin. Low-power attacks gain +1 priority and 1.5x power on certain fields.',
+		desc: 'Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. These priority-boosted attacks also gain 1.5x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain, Cold Eclipse, Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World.',
 	},
 };
 function entry(pokemon: Pokemon, id: string) {
@@ -131,13 +135,6 @@ export function installAuditReworks(a: AbilityDataTable) {
 		onStart(pokemon) {
 			auraEntry(this, pokemon, 'reapersgrip', 'hauntedaura', 'hauntedterrain');
 		},
-		onResidualOrder: 28,
-		onResidual(pokemon) {
-			this.heal(pokemon.baseMaxhp / 16, pokemon);
-		},
-		onImmunity(type) {
-			if (type === 'sandstorm' || type === 'hail') return false;
-		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (damage > 0 && source.hp && !source.isAlly(target) && this.movehasType(move, 'Ghost'))
 				this.heal(damage / 4, source, target, 'drain');
@@ -189,14 +186,16 @@ export function installAuditReworks(a: AbilityDataTable) {
 		},
 	};
 	a.relentlesshunt.onModifyPriority = function (priority, source, target, move) {
-		if (
-			move.category !== 'Status' &&
-			move.basePower <= (this.field.isTerrain('coldeclipseterrain') ? 80 : 60)
-		)
-			return priority + 1;
+		if (gainsHuntPriority(this.field, move)) return priority + 1;
 	};
 	a.relentlesshunt.onBasePower = function (bp, source, target, move) {
-		if (move.category !== 'Status' && this.field.isTerrain(relentlessHuntFields)) return this.chainModify(1.3);
+		if (!gainsHuntPriority(this.field, move) || !this.field.isTerrain(relentlessHuntFields)) return;
+		const attack = this.activeMove;
+		if (this.activePokemon === source && attack?.id === move.id && !attack.relentlessHuntAnnounced) {
+			attack.relentlessHuntAnnounced = true;
+			this.add('-message', `Relentless Hunt powered up ${move.name}!`);
+		}
+		return this.chainModify(1.5);
 	};
 	for (const [id, text] of Object.entries(AuditReworkDescriptions))
 		Object.assign(a[id as keyof AbilityDataTable], text);

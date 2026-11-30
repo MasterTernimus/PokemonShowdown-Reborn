@@ -49,6 +49,7 @@ describe('Omen Sight', () => {
 		p.hp = Math.floor(p.maxhp / 2);
 		for (let i = 0; i < 4; i++) {
 			const before = p.hp;
+			battle.turn++;
 			battle.actions.useMove('watergun', foe, { target: p });
 			assert(i % 2 ? p.hp > before : p.hp < before);
 		}

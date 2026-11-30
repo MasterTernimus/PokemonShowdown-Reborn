@@ -29982,7 +29982,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			softboiled: ["9M"],
 			solarbeam: ["9M", "8M", "7M", "6M", "5M", "4M"],
 			spikecannon: ["9L35"],
-			springtidestorm: ["9M"],
 			steelwing: ["9M", "8M", "7M", "6M", "4M"],
 			storedpower: ["9M", "8M"],
 			substitute: ["9M", "8M", "7M", "6M", "5M", "4M"],
@@ -75451,7 +75450,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	chesnaught: {
 		learnset: {
-			meteormash: ["9M"],
 			spikecannon: ["9M"],
 			aerialace: ["9M", "7M", "6M"],
 			attract: ["9M", "7M", "6M"],
@@ -85324,7 +85322,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			curse: ["9M"],
 			doubleedge: ["9M"],
 			doublekick: ["9L20", "8L1", "7L15"],
-			axekick: ["9M"],
 			jumpkick: ["9M"],
 			highjumpkick: ["9M"],
 			doubleteam: ["9M", "7M"],
@@ -113291,7 +113288,7 @@ for (const id of ['corsola', 'corsolareborn', 'bastiodon'] as const) {
 	if (Learnsets[id]?.learnset) delete Learnsets[id].learnset!.saltcure;
 }
 
-import {November16MoveRemovals} from './nov16-movepool-removals';
+import {MysticalPowerUsers, November16MoveRemovals} from './nov16-movepool-removals';
 for (const [id, moves] of Object.entries(November16MoveRemovals)) {
  const learnset = Learnsets[id as ID]?.learnset;
  if (learnset) for (const move of moves) delete learnset[move as ID];
@@ -113304,3 +113301,7 @@ for (const id of ['golisopod', 'golisopodaevian'] as const) Learnsets[id].learns
 
 for (const id of ['feraligatr', 'sharpedo', 'huntail', 'bruxish'] as const) Learnsets[id].learnset!.riptidefang = ['9L1'];
 for (const id of ['ledian', 'buzzwole'] as const) Learnsets[id].learnset!.carapacejab = ['9L1'];
+
+for (const [id, entry] of Object.entries(Learnsets)) {
+	if (entry.learnset && !MysticalPowerUsers.has(id)) delete entry.learnset.mysticalpower;
+}

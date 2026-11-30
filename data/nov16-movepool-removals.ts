@@ -1,5 +1,12 @@
+export const MysticalPowerUsers: ReadonlySet<string> = new Set(['uxie', 'mesprit', 'azelf', 'golduck']);
+
 /** Approved species removals, including their existing combat and cosmetic variants. */
 export const November16MoveRemovals: { [id: string]: readonly string[] } = {
+	mudsdale: ['axekick'],
+	chesnaught: ['meteormash'],
+	chesnaughtmega: ['meteormash'],
+	togekiss: ['springtidestorm'],
+	togekissalde: ['springtidestorm'],
 	eeveestarter: ['tidyup'],
 	eeveestarteralt: ['tidyup'],
 	mandibuzz: ['spikes'],
@@ -40,7 +47,6 @@ export const November16MoveRemovals: { [id: string]: readonly string[] } = {
 	altaria: ['dragonascent'],
 	altariamega: ['dragonascent'],
 	maractus: ['quiverdance', 'sizzlyslide'],
-	masquerain: ['quiverdance'],
 	grapploct: ['surgingstrikes'],
 	vanilluxe: ['glaciallance'],
 	rotomfrost: ['freezyfrost'],

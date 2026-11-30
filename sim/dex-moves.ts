@@ -344,7 +344,7 @@ interface MoveHitData {
 		chainHit?: boolean,
 		starsFirstUse?: boolean,
 		starsBlocked?: boolean,
-		starsReduced?: boolean,
+		starsHealDivisor?: 4 | 8,
 		starsHeal?: Pokemon,
 		armorFactor?: number,
 		/** Did this move crit against the target? */
@@ -382,6 +382,7 @@ export interface ActiveMove extends MutableMove {
 	signatureLearnedPower?: number;
 	signaturePowerTotals?: { Physical: number, Special: number, defer?: boolean };
 	keenHuntAnnounced?: boolean;
+	relentlessHuntAnnounced?: boolean;
 	attackerGuaranteedHit?: boolean;
 	/** Chosen moveset slot for PP accounting when multiple slots share an ID. */
 	ppSlot?: number;
