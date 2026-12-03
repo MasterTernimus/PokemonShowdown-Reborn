@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "755256fef16e91066f462fe52cb0b3e8d94e28597a59fd2e0a7e0a5c81e64206",
-  "packageManifestSHA256": "e61ad2817e896994760695011433151a709cb9f56a4f8802de342d28efd24df0",
-  "mechanicsSHA256": "2e01bbcd3bd29ffb9020fc8cca5414d070cb5e39cdc47f78a892a282cf2c55a5",
+  "packageEngineRevision": "f062846274dd0352627b659b4b0304f540ab4cacdfdd07903329adfa5708d702",
+  "packageManifestSHA256": "d3db2c19fa9a3f639bd9a07494a1232c821fc27990ef1bc7ed0bc87505a0e67f",
+  "mechanicsSHA256": "3a4f53da184fe9f877788d35fdff6ac05c1a94d0e27b61b07a71995d6a1737db",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -427,7 +427,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "79ed75aaeddb98ed64c282c13bd615a4debcc06c6492330c07cea1ff52b8810c"
+      "sha256": "88a1c8002d88ee304a8cc49000d328572f52d84f106f0caf2c08cfc2c42e544e"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",

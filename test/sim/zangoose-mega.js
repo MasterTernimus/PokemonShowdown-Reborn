@@ -1,10 +1,21 @@
 'use strict';
 const assert = require('./../assert');
 const common = require('./../common');
+const { TeamValidator } = require('../../dist/sim');
+const { officialMovesValidationFormat } = require('../../dist/server/official-moves');
 let battle;
 
 describe('Zangoose-Mega', () => {
 	afterEach(() => battle?.destroy());
+	it('rejects Extreme Speed on ordinary and Mega Stone sets while allowing Crush Claw', () => {
+		const validator = TeamValidator.get(officialMovesValidationFormat('gen9dragonsden', 'challengeofficial'));
+		for (const item of ['Toxic Orb', 'Zangoosite']) {
+			const set = {species: 'Zangoose', ability: 'Toxic Boost', item};
+			const problems = validator.validateTeam([{...set, moves: ['Extreme Speed']}]);
+			assert(problems?.some(problem => problem.includes('Extreme Speed')));
+			assert.equal(validator.validateTeam([{...set, moves: ['Crush Claw']}]), null);
+		}
+	});
 	for (const ability of ['Quick Feet', 'Toxic Boost', 'Scrappy']) {
 		it(`activates Toxic Armor poison and Rival Resolve healing on Mega Evolution from ${ability}`, () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[

@@ -28,7 +28,5 @@ describe('True Devotion', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		assert.equal(rose.status, 'par');
 		assert.equal(rose.hp, hp);
-		assert(battle.dex.species.get('Zangoose').exists);
-		assert(battle.dex.species.getLearnsetData('zangoose').learnset.extremespeed);
 	});
 });

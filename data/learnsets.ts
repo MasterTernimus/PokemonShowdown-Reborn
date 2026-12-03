@@ -48161,7 +48161,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			embargo: ["9L25", "7M", "7L33", "6M", "6L19", "5M", "5L19", "4M", "4L27"],
 			endeavor: ["9M", "7T", "6T", "5T", "4T"],
 			endure: ["9M", "4M", "3T"],
-			extremespeed: [],
 			facade: ["9L43", "7M", "6M", "5M", "4M", "3M"],
 			fakeout: ["9M"],
 			falseswipe: ["9L18", "7M", "7L29", "6M", "6L29", "5M", "5L29", "4M", "4L44", "3L55"],
@@ -112881,7 +112880,7 @@ const documentLearnsetAdditions: {[id: string]: {[move: string]: string[]}} = {
 	wobbuffet: {tickle: ["9L1"]},
 	wormadam: {magicalleaf: ["9M"]},
 	yanmega: {curse: ["9M"], mimic: ["9M"]},
-	zangoose: {extremespeed: ["9M"], crosspoison: ["9M"], fakeout: ["9M"], lashout: ["9M"], smartstrike: ["9M"]},
+	zangoose: {crosspoison: ["9M"], fakeout: ["9M"], lashout: ["9M"], smartstrike: ["9M"]},
 	zebstrika: {megakick: ["9M"]},
 	zoroark: {counter: ["9M"], detect: ["9M"], fakeout: ["9M"]},
 };
