@@ -16,6 +16,11 @@ export const RivalSupportDescriptions = {
 		shortDesc: 'Heals 1/8 max HP from poison, even through Heal Block. Resists Poison attacks.',
 		desc: 'Full local Poison Heal prevents poison damage and restores 1/8 base max HP, including its Corrosive, Wasteland, Corrosive Mist and Murkwater field recovery. Only this passive recovery bypasses healing prevention; it cannot revive or exceed max HP. Incoming Poison-type attacks are at most 0.5x effective after offensive matchup overrides; immunity and stronger resistance remain. Dragon-type Drake Fang is not Poison.',
 	},
+	counterclaw: {
+		name: 'Counterclaw',
+		shortDesc: 'Crush Claw and Scar Claw gain +1 critical-hit stage against a foe that hit the user with contact this turn.',
+		desc: 'If a foe damages the user with a contact move, Crush Claw and Scar Claw gain one critical-hit stage against that foe for the rest of the turn. Repeated hits grant the same single bonus.',
+	},
 	rivalmalice: {
 		name: 'Rival Malice',
 		shortDesc:

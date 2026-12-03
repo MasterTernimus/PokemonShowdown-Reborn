@@ -17,7 +17,7 @@ describe('Zangoose-Mega', () => {
 		}
 	});
 	for (const ability of ['Quick Feet', 'Toxic Boost', 'Scrappy']) {
-		it(`activates Toxic Armor poison and Rival Resolve healing on Mega Evolution from ${ability}`, () => {
+		it(`replaces Rival Resolve with Counterclaw and takes poison damage after Mega Evolution from ${ability}`, () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 				{ species: 'Zangoose', ability, item: 'Zangoosite', moves: ['splash'] },
 			], [{ species: 'Magikarp', ability: 'No Ability', moves: ['splash'] }]]);
@@ -31,10 +31,35 @@ describe('Zangoose-Mega', () => {
 			assert.species(zangoose, 'Zangoose-Mega');
 			assert(zangoose.hasType('Steel'));
 			assert.equal(zangoose.status, 'psn');
-			assert.equal(zangoose.hp, before + 2 * Math.floor(zangoose.maxhp / 8));
-			assert(battle.log.some(line => line.includes('|-heal|p1a: Zangoose|') && line.includes('passive: Rival Resolve')));
+			assert.deepEqual(zangoose.getPassives(), ['counterclaw']);
+			assert.equal(zangoose.hp, before, 'Mega Energy recovery offsets the first poison tick');
+			battle.makeChoices('move splash', 'move splash');
+			assert.equal(zangoose.hp, before - Math.floor(zangoose.maxhp / 8));
 		});
 	}
+
+	it('raises Scar Claw crit chance only against the foe that made contact this turn', () => {
+		const partner = {species: 'Magikarp', ability: 'No Ability', moves: ['splash']};
+		battle = common.createBattle({gameType: 'doubles'}, [[
+			{species: 'Zangoose-Mega', ability: 'Toxic Armor', moves: ['crushclaw', 'splash']}, partner,
+		], [partner, partner]]);
+		const user = battle.p1.active[0];
+		const [foe, other] = battle.p2.active;
+		const ratio = (target, move = 'crushclaw') =>
+			battle.runEvent('ModifyCritRatio', user, target, battle.dex.getActiveMove(move), 1);
+		const hit = move => battle.actions.useMove(move, foe, {target: user});
+		assert.equal(ratio(foe), 1);
+		hit('watergun');
+		assert.equal(ratio(foe), 1);
+		hit('tackle');
+		hit('tackle');
+		assert.equal(ratio(foe), 2);
+		assert.equal(ratio(foe, 'scarclaw'), 2);
+		assert.equal(ratio(other), 1);
+		assert.equal(ratio(foe, 'metalclaw'), 1);
+		battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		assert.equal(ratio(foe), 1);
+	});
 
 	it('keeps existing status and only self-poisons at the evolution itself', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[

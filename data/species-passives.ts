@@ -903,12 +903,13 @@ ThematicPassiveIds.add('fairyring');
 ThematicPassiveIds.add('eclipsevision');
 for (const id of ['mrrime', 'mrmimegalar']) SpeciesPassives[id] = Object.freeze(['mimecraft']);
 ThematicPassiveIds.add('mimecraft');
-for (const id of ['zangoose', 'zangoosemega']) SpeciesPassives[id] = Object.freeze(['rivalresolve']);
+SpeciesPassives.zangoose = Object.freeze(['rivalresolve']);
+SpeciesPassives.zangoosemega = Object.freeze(['counterclaw']);
 for (const id of ['seviper', 'sevipermega']) SpeciesPassives[id] = Object.freeze(['rivalmalice']);
 for (const id of ['parasect', 'parasectrejuv', 'parasectparasite'])
 	SpeciesPassives[id] = Object.freeze(['mycelialbond']);
 SpeciesPassives.tinkaton = Object.freeze(['moldbreaker']);
-for (const id of ['rivalresolve', 'rivalmalice', 'mycelialbond', 'moldbreaker'])
+for (const id of ['rivalresolve', 'counterclaw', 'rivalmalice', 'mycelialbond', 'moldbreaker'])
 	ThematicPassiveIds.add(id);
 SpeciesPassives.klinklang = Object.freeze(['aimassist']);
 ThematicPassiveIds.add('aimassist');

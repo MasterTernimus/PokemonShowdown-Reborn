@@ -79,6 +79,16 @@ export function installRivalSupport(a: AbilityDataTable) {
 				rivalHeal(this, p);
 		},
 	};
+	a.counterclaw = {
+		name: 'Counterclaw',
+		num: 47621,
+		rating: 2,
+		flags: {},
+		onModifyCritRatio(ratio, user, target, move) {
+			if (user.isAlly(target) || (move.id !== 'crushclaw' && move.id !== 'scarclaw')) return;
+			if (user.attackedBy.some(hit => hit.thisTurn && hit.contact && hit.source === target)) return ratio + 1;
+		},
+	};
 	a.rivalmalice = {
 		name: 'Rival Malice',
 		num: 11480,

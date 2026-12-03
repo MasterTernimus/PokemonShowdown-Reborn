@@ -35,8 +35,8 @@ describe('Approved rival and support queue', () => {
 			1: 'Toxic Boost',
 			H: 'Scrappy',
 		});
-		for (const id of ['zangoose', 'zangoosemega'])
-			assert.deepEqual(Dex.species.get(id).passives, ['rivalresolve']);
+		assert.deepEqual(Dex.species.get('zangoose').passives, ['rivalresolve']);
+		assert.deepEqual(Dex.species.get('zangoosemega').passives, ['counterclaw']);
 		for (const id of ['seviper', 'sevipermega'])
 			assert.deepEqual(Dex.species.get(id).passives, ['rivalmalice']);
 		assert.deepEqual(Dex.species.get('sevipermega').baseStats, {

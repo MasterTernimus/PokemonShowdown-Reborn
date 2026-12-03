@@ -39,7 +39,7 @@ describe('Mega Zangoose armor and poison power', () => {
 		b.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
 		assert.equal(p.boosts.def, 3);
 	});
-	it('doubles poisoned physical power while Rival Resolve handles healing', () => {
+	it('doubles poisoned physical power while the Mega still takes poison damage', () => {
 		const [p, q] = setup();
 		const m = Dex.getActiveMove('metalclaw');
 		b.runEvent('ModifyMove', p, q, m, m);
@@ -54,12 +54,12 @@ describe('Mega Zangoose armor and poison power', () => {
 		}
 		p.status = 'psn';
 		b.field.terrain = '';
-		assert.deepEqual(p.getPassives(), ['rivalresolve']);
+		assert.deepEqual(p.getPassives(), ['counterclaw']);
 		assert.equal(p.status, 'psn');
 		p.hp = 100;
 		p.baseMaxhp = 800;
-		b.runEvent('Damage', p, p, Dex.conditions.get('psn'), 50);
-		assert.equal(p.hp, 200);
+		b.damage(50, p, p, Dex.conditions.get('psn'));
+		assert.equal(p.hp, 50);
 	});
 	it('preserves legitimate pre-Mega stat boosts without retaining Venom Armor callbacks', () => {
 		const [p, q] = setup('Zangoose', 'Venom Armor');
