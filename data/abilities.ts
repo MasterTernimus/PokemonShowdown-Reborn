@@ -11629,15 +11629,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onStart(pokemon) {
 			return Abilities.stalwart.onStart?.call(this, pokemon);
 		},
-		onBasePowerPriority: 30,
-		onBasePower(basePower, attacker, defender, move) {
-			return this.dex.abilities
-				.get('technician')
-				.onBasePower?.call(this, basePower, attacker, defender, move);
-		},
 		onModifyMovePriority: 1,
 		onModifyMove(move, source, target) {
-			return Abilities.stalwart.onModifyMove?.call(this, move, source, target);
+			Abilities.stalwart.onModifyMove?.call(this, move, source, target);
+			Abilities.longreach.onModifyMove?.call(this, move, source, target);
 		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (

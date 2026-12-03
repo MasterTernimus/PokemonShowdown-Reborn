@@ -93,6 +93,20 @@ describe('Skull Bash damaging-action unlock and official custom moves', () => {
 		const legal = { species: 'Roserade', ability: 'Natural Cure', moves: ['revivalblessing'] };
 		assert.equal(TeamValidator.get(official).validateTeam([legal, structuredClone(filler)]), null);
 	});
+	it('accepts Sheer Cold on both Froslass lines in official field challenges', () => {
+		for (const format of ['gen9dragonsden', 'gen9doublesrockyfield', 'gen9rifteclipsefield']) {
+			const validator = TeamValidator.get(officialMovesValidationFormat(format, 'challengeofficial'));
+			for (const species of ['Froslass', 'Froslass-Aevian']) {
+				for (const item of ['', 'Froslassite']) {
+					const team = [{ species, item, ability: Dex.species.get(species).abilities[0], moves: ['Sheer Cold'] }];
+					if (validator.format.gameType === 'doubles') {
+						team.push({ species: 'Mew', ability: 'Synchronize', moves: ['Psychic'] });
+					}
+					assert.deepEqual(validator.validateTeam(team), null, [format, species, item].join(' '));
+				}
+			}
+		}
+	});
 	it('cannot negate official move legality through custom rules', () => {
 		const f = officialMovesValidationFormat(
 			'gen9doublesrockyfield@@@!Obtainable Moves',

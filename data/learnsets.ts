@@ -113244,7 +113244,11 @@ for (const id of [
 
 // Approved seed-holder additions; related regional forms retain their independent learnsets.
 Learnsets.weavile.learnset!.sheercold = ['9L1'];
+Learnsets.arbolivaaevian.learnset!.sheercold = ['9M'];
 Learnsets.ninetales.learnset!.eruption = ['9L1'];
+for (const id of ['froslass', 'froslassaevian'] as const) {
+	Learnsets[id].learnset!.sheercold = ['9M'];
+}
 
 import {AevianDisciplineMoves} from './alakazam-rejuv';
 Learnsets.alakazamrejuv = {learnset: Object.fromEntries(AevianDisciplineMoves.map(id => [id, ['9M']]))};

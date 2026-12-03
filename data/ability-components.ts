@@ -496,7 +496,7 @@ Object.assign(AbilityComponents, {
 	mossarmor: ['stamina', 'naturalcure'],
 });
 
-Object.assign(AbilityComponents, { searescuer: [], dreepyvanguard: ['stalwart'], groundingtail: [] });
+Object.assign(AbilityComponents, { searescuer: [], dreepyvanguard: ['stalwart', 'longreach'], groundingtail: [] });
 
 // Venom Veil forwards selected Corrosion hooks; this identity enables poison-status immunity bypass.
 AbilityComponents.venomveil = ['liquidooze', 'corrosion', 'waterveil'];
@@ -960,7 +960,6 @@ AbilityComponents.pastelsanctuary = ['pastelveil'];
 
 AbilityComponents.moonlitprowl = ['infiltrator', 'limber'];
 
-AbilityComponents.dreepyvanguard = ['stalwart', 'technician'];
 AbilityComponents.duskdrive = ['keeneye', 'ultraego'];
 AbilityComponents.twilightinstinct = ['ultrainstinct', 'opportunist'];
 AbilityComponents.forsakensleeper = ['comatose', 'soundproof', 'rattled'];

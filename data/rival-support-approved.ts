@@ -64,9 +64,6 @@ export function installRivalSupport(a: AbilityDataTable) {
 		num: 11479,
 		rating: 5,
 		flags: {},
-		onSwitchIn(p) {
-			if (!p.status) p.setStatus('psn', p, this.effect, true);
-		},
 		onDamagePriority: 1,
 		onDamage(damage, target, source, effect) {
 			if (['psn', 'tox'].includes(effect.id)) {
@@ -107,6 +104,11 @@ export function installRivalSupport(a: AbilityDataTable) {
 		name: 'Toxic Armor',
 		num: a.toxicarmor.num,
 		rating: 5,
+		onAfterMega(pokemon) {
+			if (pokemon.species.id === 'zangoosemega' && !pokemon.status) {
+				pokemon.setStatus('psn', pokemon, this.effect, true);
+			}
+		},
 		onBasePowerPriority: a.toxicboost.onBasePowerPriority,
 		onBasePower: a.toxicboost.onBasePower,
 	};

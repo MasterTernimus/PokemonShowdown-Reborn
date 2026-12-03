@@ -1,4 +1,5 @@
 import { FieldCoolingMoves } from '../data/field-cooling';
+import { mistBallDurationNote } from '../data/field-guide-presentation';
 import { Dex } from '../sim/dex';
 
 export interface FieldTransitionRoute {
@@ -34,7 +35,7 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 	add('dragonsdenterrain', 'volcanicterrain', normalCooling, '2 uses total', 'Mix these moves. Misses, immunities and Protect count; the first use keeps Dragon’s Den. Draco Meteor / Dragon Energy undo 1 step; Devastating Drake resets progress.');
 	add('dragonsdenterrain', 'volcanicterrain', 'Sparkling Aria', '1 use', 'Skips the cooling counter, even on a miss, immunity or Protect.');
 	add('dragonsdenterrain', 'caveterrain', strongCooling, '1 use', 'Skips Volcanic entirely, even on a miss, immunity or Protect.');
-	add('dragonsdenterrain', 'fairytaleterrain', 'Mist Ball', '1 damaging hit', 'Fairy Tale lasts 5 turns.');
+	add('dragonsdenterrain', 'fairytaleterrain', 'Mist Ball', '1 damaging hit', mistBallDurationNote);
 	add('volcanicterrain', 'caveterrain', allCooling, '1 use', 'Misses, immunities and Protect count.');
 	add('volcanicterrain', 'caveterrain', drying, '2 uses total');
 	add('volcanicterrain', 'caveterrain', 'Continental Crush, Supersonic Skystrike, Acid Downpour');
@@ -121,17 +122,17 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 	add('rainbowterrain', 'previous', 'Light That Burns the Sky', '1 use', 'Clears Rainbow.');
 	add('rainbowterrain', 'previous', 'Hail or sandstorm', 'At turn end', 'Clears Rainbow.');
 	add('newworldterrain', 'starlightarenaterrain', 'Gravity, Geomancy, Light of Ruin');
-	add('coldeclipseterrain', 'rifteclipseterrain', heating + ', ' + strongHeating, '1 successful use');
-	add('coldeclipseterrain', 'infernaleclipseterrain', 'Eruption with Ashen Aura', '1 successful use', 'Consumes the aura and keeps the field timer.');
+	add('coldeclipseterrain', 'rifteclipseterrain', heating + ', ' + strongHeating, '1 use');
+	add('coldeclipseterrain', 'infernaleclipseterrain', 'Eruption with Ashen Aura', '1 use', 'Consumes the aura and adds two turns to a temporary field timer.');
 	add('coldeclipseterrain', 'icyterrain', 'Purify', '1 successful use', 'Permanent Icy with Cave underneath.');
 	add('rifteclipseterrain', 'infernaleclipseterrain', heating, '2 heating points', 'Each adds 1; freezing cancels heating.');
-	add('rifteclipseterrain', 'infernaleclipseterrain', strongHeating, '1 successful use', 'Adds 2 heating points; existing freezing progress can offset them.');
+	add('rifteclipseterrain', 'infernaleclipseterrain', strongHeating, '1 use', 'Adds 2 heating points; existing freezing progress can offset them.');
 	add('rifteclipseterrain', 'coldeclipseterrain', 'Blizzard, Cold Truth, Sheer Cold, Avalanche, Freezing Glare, Cold Snap', '2 freezing points', 'Each adds 1; heating cancels freezing.');
-	add('rifteclipseterrain', 'coldeclipseterrain', 'Glaciate, Freeze Shock, Ice Burn, Subzero Slammer', '1 successful use', 'Adds 2 freezing points; existing heating progress can offset them.');
+	add('rifteclipseterrain', 'coldeclipseterrain', 'Glaciate, Freeze Shock, Ice Burn, Subzero Slammer', '1 use', 'Adds 2 freezing points; existing heating progress can offset them.');
 	add('rifteclipseterrain', 'previous', 'Purify, Seed Flare', '1 successful use', 'Clears Rift Eclipse.');
 	add('infernaleclipseterrain', 'rifteclipseterrain', 'Surf, Muddy Water, Sparkling Aria, Water Pledge, Blizzard, Chilling Water, Hydro Pump, Sheer Cold', '2 cooling points', 'Each adds 1; heating removes cooling progress.');
-	add('infernaleclipseterrain', 'rifteclipseterrain', 'Glaciate, Water Spout, Hydro Vortex, Oceanic Operetta, Subzero Slammer', '1 successful use', 'Adds 2 cooling points.');
-	add('infernaleclipseterrain', 'coldeclipseterrain', 'Glaciate or Sheer Cold with Frozen Aura', '1 successful use', 'Consumes the aura and keeps the field timer.');
+	add('infernaleclipseterrain', 'rifteclipseterrain', 'Glaciate, Water Spout, Hydro Vortex, Oceanic Operetta, Subzero Slammer', '1 use', 'Adds 2 cooling points.');
+	add('infernaleclipseterrain', 'coldeclipseterrain', 'Glaciate or Sheer Cold with Frozen Aura', '1 use', 'Consumes the aura and adds two turns to a temporary field timer.');
 	add('infernaleclipseterrain', 'volcanicterrain', 'Purify, Judgment, Origin Pulse', '1 successful use', 'Permanent Volcanic with Cave underneath.');
 	for (const field of ['coldeclipseterrain', 'infernaleclipseterrain']) {
 		add(field, 'starlightarenaterrain', 'Geomancy, Light of Ruin', '1 successful use',

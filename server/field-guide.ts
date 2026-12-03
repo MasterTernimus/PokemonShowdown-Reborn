@@ -164,21 +164,21 @@ export function publicFieldGuide() {
 			];
 			sections.Transitions = [
 				frozen ?
-					'An unsuppressed Bad Seeds holder can develop Frozen Aura into Cold Eclipse with successful Blizzard, Glaciate or Sheer Cold.' :
+					'Either side can develop Frozen Aura into Cold Eclipse using Blizzard, Glaciate or Sheer Cold.' :
 					ashen ?
-						'An unsuppressed Ashen Seeds holder can develop Ashen Aura into Infernal Eclipse with successful Infernal Parade or Eruption.' :
+						'Either side can develop Ashen Aura into Infernal Eclipse using Infernal Parade or Eruption.' :
 						'Any user can develop an existing Rift Aura into Rift Eclipse with successful Rift Opening. Rift Herald is not required.',
 				rift ?
-					'Development consumes the aura and keeps its remaining turns, including when the underlying field is another Eclipse.' :
-					'Ordinary development consumes the aura and keeps its remaining turns. The matching ability must belong to the move user.',
+					'Development consumes the aura. Use the temporary field’s remaining turns plus two, or the remaining aura turns over a permanent or empty field.' :
+					'Development uses the temporary field’s remaining turns plus two, or the remaining aura turns over a permanent or empty field. It takes two uses, or one on an Eclipse field. Misses, immunities and Protect count.',
 				...(rift ?
 					[
 						'Over another field, use Rift Opening once to create Rift Aura, then again to develop it. Rift Herald can prepare the aura on entry so that only one move use is needed.',
 					] :
 					[
 						frozen ?
-							'Direct Eclipse change: on Infernal Eclipse, any user can successfully use Glaciate or Sheer Cold with Frozen Aura to create Cold Eclipse. This consumes the aura but keeps the FIELD timer, not the aura timer.' :
-							'Direct Eclipse change: on Cold Eclipse, any user can successfully use Eruption with Ashen Aura to create Infernal Eclipse. This consumes the aura but keeps the FIELD timer, not the aura timer.',
+							'Direct Eclipse change: on Infernal Eclipse, any user can use Glaciate or Sheer Cold with Frozen Aura to create Cold Eclipse. This consumes the aura and adds two turns to a temporary field timer.' :
+							'Direct Eclipse change: on Cold Eclipse, any user can use Eruption with Ashen Aura to create Infernal Eclipse. This consumes the aura and adds two turns to a temporary field timer.',
 					]),
 				rift ?
 					'Field locks still apply. Failed or blocked conversions leave the aura intact. Gravity, weather and repeated ability entry do not develop this aura.' :

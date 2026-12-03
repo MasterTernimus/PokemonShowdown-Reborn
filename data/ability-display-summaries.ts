@@ -121,7 +121,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	terraresolve: November16BalanceDescriptions.terraresolve.shortDesc,
 	primalego: November16BalanceDescriptions.primalego.shortDesc,
 	venomarmor: 'Dual Wield and Battle Armor; Metal Claw hits twice at 60% power.',
-	toxicarmor: 'Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.',
+	toxicarmor: 'Toxic Boost + Battle Armor. Poisons Zangoose on Mega Evolution.',
 	corrosiveburn: 'Fire damage 1.2x against poisoned targets.',
 	noseformation: 'Three adaptive 30 BP Mini-Noses chain after KOs and trigger Elevate.',
 	mourningvessel: 'Fainted allies increase power up to 2x; fainted foes restore HP.',

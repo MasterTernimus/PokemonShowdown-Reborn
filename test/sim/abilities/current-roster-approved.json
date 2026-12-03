@@ -1,6 +1,13 @@
 {
   "_comment": "Explicit local approvals through November 16. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "crabominable": { "S": "Hot Streak" },
+    "scrafty": { "S": "Hot Streak" },
+    "tauros": { "S": "Hot Streak" },
+    "taurospaldeacombat": { "S": "Hot Streak" },
+    "taurospaldeablaze": { "H": "Fire Mane", "S": "Hot Streak" },
+    "taurospaldeaaqua": { "S": "Hot Streak" },
+    "zangoose": { "0": "Quick Feet" },
     "kommooaevian": { "H": "Shed Scales" },
     "mukalola": { "1": "Poison Touch" },
     "lycanroc": { "H": "Daybreak Rush" },
@@ -1424,19 +1431,19 @@
     },
     "cacturne": {
       "hp": 75,
-      "atk": 145,
+      "atk": 135,
       "def": 70,
-      "spa": 90,
+      "spa": 120,
       "spd": 70,
-      "spe": 85
+      "spe": 80
     },
     "cacturnealt": {
       "hp": 75,
-      "atk": 145,
+      "atk": 135,
       "def": 70,
-      "spa": 90,
+      "spa": 120,
       "spd": 70,
-      "spe": 85
+      "spe": 80
     },
     "venusaur": {
       "hp": 80,

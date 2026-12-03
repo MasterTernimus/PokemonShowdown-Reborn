@@ -56,7 +56,7 @@ describe('Triple Dive and Shadow Force fields', () => {
 		it('new field duration ' + item, () => {
 			const [p, q] = setup('', 'No Ability', item);
 			use(p, q);
-			assert.equal(battle.field.terrainState.duration, item ? 9 : 6);
+			assert.equal(battle.field.terrainState.duration, item ? 10 : 7);
 		});
 	for (const failAt of [1, 2, 3])
 		it('stops field progression when hit ' + failAt + ' misses', () => {
@@ -158,7 +158,7 @@ describe('Triple Dive and Shadow Force fields', () => {
 		const [p, q] = setup('watersurfaceterrain');
 		battle.field.setTerrainDuration(3);
 		use(p, q);
-		assert.equal(battle.field.terrainState.duration, 4);
+		assert.equal(battle.field.terrainState.duration, 5);
 	});
 	it('Shadow Force miss does not create a field', () => {
 		const [p, q] = setup();

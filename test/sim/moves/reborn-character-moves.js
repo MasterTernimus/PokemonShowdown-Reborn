@@ -35,6 +35,14 @@ describe('Reborn character signature moves', () => {
 		battle?.destroy();
 		battle = null;
 	});
+	it('treats Black Testament as both a bite and a tail move', () => {
+		const [user, foe] = setup();
+		const move = Dex.getActiveMove('blacktestament');
+		assert.equal(move.flags.bite, 1);
+		assert.equal(move.flags.tail, 1);
+		user.setAbility('strongjaw');
+		assert.equal(battle.runEvent('BasePower', user, foe, move, 100), 150);
+	});
 
 	for (const [species, item, mega, learned, signature, defendingType, expected] of [
 		['Garchomp', 'Garchompite', 'Garchomp-Mega', 'earthquake', 'Fault Cleave', 'Electric', 'Ground'],

@@ -1,6 +1,7 @@
 'use strict';
 const assert = require('assert').strict;
 const { Dex, TeamValidator, Teams } = require('../../../dist/sim');
+const { officialMovesValidationFormat } = require('../../../dist/server/official-moves');
 const common = require('../../common');
 
 const holders = [
@@ -19,6 +20,13 @@ const holders = [
 const validator = new TeamValidator('gen9nofieldsinglesgame@@@Obtainable Abilities');
 
 describe('Eclipse Special Event ability distribution', () => {
+	it('allows every natural Bad Seeds user to bring Sheer Cold to an official challenge', () => {
+		const official = TeamValidator.get(officialMovesValidationFormat('gen9dragonsden', 'challengeofficial'));
+		for (const species of Dex.species.all().filter(s => Object.values(s.abilities).includes('Bad Seeds'))) {
+			const set = { species: species.name, ability: 'Bad Seeds', moves: ['Sheer Cold'] };
+			assert.deepEqual(official.validateTeam([set]), null, species.name);
+		}
+	});
 	for (const [name, ability, move, passives] of holders) {
 		it(`${name} exports and validates its event selection with an available setup move`, () => {
 			const species = Dex.species.get(name);

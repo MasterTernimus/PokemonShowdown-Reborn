@@ -663,9 +663,9 @@ ReviewedFieldGuide.coldeclipseterrain = {
 		'Rain and sandstorm work normally. Sun does not remove Cold Eclipse.',
 	],
 	Transitions: [
-		'One successful heating move thaws Cold Eclipse into Rift Eclipse.',
+		'One use of a heating move thaws Cold Eclipse into Rift Eclipse.',
 		'Heating moves: ' + [...eclipseHeatingMoves, ...eclipseStrongHeatingMoves].join(', ') + '.',
-		"Direct change to Infernal Eclipse: use Eruption successfully while Ashen Aura is active. This consumes Ashen Aura and keeps the field's remaining turns. The user does not need Ashen Seeds.",
+		"Direct change to Infernal Eclipse: use Eruption while Ashen Aura is active. This consumes Ashen Aura and adds two turns to a temporary field timer. The user does not need Ashen Seeds.",
 		'Purify leaves a permanent Icy Field with Cave underneath. It has no expiry timer, but normal Cave transitions, Ice Spinner and Steel Roller can still change or clear it.',
 		'Geomancy or Light of Ruin creates permanent Starlight Arena.',
 	],
@@ -700,7 +700,7 @@ ReviewedFieldGuide.rifteclipseterrain = {
 		'Weather and auras work normally.',
 	],
 	Transitions: [
-		'Accumulate 2 heating points to become Infernal Eclipse, or 2 freezing points to become Cold Eclipse. Heating and freezing cancel each other.',
+		'Accumulate 2 heating points to become Infernal Eclipse, or 2 freezing points to become Cold Eclipse. Heating and freezing cancel each other. Uses count even on a miss or through Protect.',
 		'Heating +1: ' + eclipseHeatingMoves.join(', ') + '.',
 		'Heating +2: ' + eclipseStrongHeatingMoves.join(', ') + '.',
 		'Freezing +1: Blizzard, Cold Truth, Sheer Cold, Avalanche, Freezing Glare, Cold Snap.',
@@ -716,11 +716,11 @@ ReviewedFieldGuide.rifteclipseterrain = {
 	Abilities: [
 		'On switch-in: Rattled raises Speed by 1 stage; Berserk raises Sp. Atk by 1 stage; Justified raises Attack by 1 stage.',
 		'Rift Herald creates full Rift Eclipse on entry only on an empty field. Over another field it creates Rift Aura, preserving the base field. Both last 5 turns, or 8 with Amplifield Rock. Existing Rift Aura or Rift Eclipse is not refreshed; field restrictions apply.',
-		'Rift Herald prepares Rift Aura so that one successful Rift Opening can develop full Rift Eclipse. Any move user can develop the Aura; the ability is not required. This consumes the Aura and uses its remaining turns. Repeated ability entry does not develop it.',
+		'Rift Herald prepares Rift Aura so that one successful Rift Opening can develop full Rift Eclipse. Any move user can develop the Aura; the ability is not required. This consumes the Aura and uses its remaining turns unless the underlying field is temporary, in which case its remaining turns plus two are used. Repeated ability entry does not develop it.',
 	],
 	'Seeds and other effects': [
 		'Magical Seed raises Defense by 1 stage and starts an 8-turn Trick Room.',
-		"Rift Opening creates full Rift Eclipse on an empty field without Rift Aura; over another field it creates Rift Aura, preserving the base. New effects last 5 turns, or 8 with Amplifield Rock. If Rift Aura is already active, any user's successful Rift Opening instead develops full Rift Eclipse, consuming the Aura and using its remaining turns. An existing full Rift Eclipse is not refreshed. All field and development restrictions still apply.",
+		"Rift Opening creates full Rift Eclipse on an empty field without Rift Aura; over another field it creates Rift Aura, preserving the base. New effects last 5 turns, or 8 with Amplifield Rock. If Rift Aura is already active, any user's successful Rift Opening instead develops full Rift Eclipse, consuming the Aura and using its remaining turns unless the underlying field is temporary, in which case its remaining turns plus two are used. An existing full Rift Eclipse is not refreshed. All field and development restrictions still apply.",
 		'Establishing Trick Room and Magic Room together can still open full Rift Eclipse directly.',
 	],
 };
@@ -747,7 +747,7 @@ ReviewedFieldGuide.infernaleclipseterrain = {
 		'Heating -2 cooling points: ' +
 		eclipseStrongHeatingMoves.join(', ') +
 		'. Cooling cannot fall below zero.',
-		"Direct change to Cold Eclipse: use Glaciate or Sheer Cold successfully while Frozen Aura is active. This consumes Frozen Aura and keeps the field's remaining turns. The user does not need Bad Seeds.",
+		"Direct change to Cold Eclipse: use Glaciate or Sheer Cold while Frozen Aura is active. This consumes Frozen Aura and adds two turns to a temporary field timer. The user does not need Bad Seeds.",
 		'Purify, Judgment or Origin Pulse leaves a permanent Volcanic Field with Cave underneath. It has no expiry timer, but normal Cave transitions, Ice Spinner and Steel Roller can still change or clear it.',
 		'Geomancy or Light of Ruin creates permanent Starlight Arena.',
 	],
@@ -783,10 +783,10 @@ ReviewedFieldGuide.infernaleclipseterrain = {
 };
 for (const id of ['coldeclipseterrain', 'rifteclipseterrain', 'infernaleclipseterrain']) {
 	ReviewedFieldGuide[id]['Shared rules and limitations'] = [
-		'Changing between temporary Eclipse fields adds one turn to the remaining duration; it does not start a fresh timer.',
-		'Only successful moves trigger transitions. Failed, fully blocked or charge-only uses do not count. One move use causes at most one field change.',
-		'Bad Seeds can develop Frozen Aura using Blizzard, Glaciate or Sheer Cold. Ashen Seeds can develop Ashen Aura using Infernal Parade or Eruption. Developing either Aura takes two successful qualifying attacks, or one if an Eclipse field is already active. These require the matching active ability on the move user. Any user can develop an existing Rift Aura using Rift Opening, without Rift Herald.',
-		'Ordinary aura development consumes the aura and keeps its remaining turns. The direct Eclipse-to-Eclipse aura combinations listed above instead use the remaining field timer, add one turn if temporary, and do not require the matching ability.',
+		'Changing between temporary Eclipse fields adds two turns to the remaining duration; it does not start a fresh timer.',
+		'Heating, cooling and seed Aura development count once when an attack is used, even on a miss, immunity or Protect. Two-turn attacks count when released. Purification and Starlight transitions require success.',
+		'Bad Seeds can develop Frozen Aura using Blizzard, Glaciate or Sheer Cold. Ashen Seeds can develop Ashen Aura using Infernal Parade or Eruption. Developing either Aura takes two qualifying move uses from either side, even on a miss or through Protect, or one if an Eclipse field is already active. Any user can develop an existing Rift Aura using Rift Opening, without Rift Herald.',
+		'Over a temporary field, aura development uses the remaining field turns plus two. Otherwise Eclipse auras use their remaining turns. The direct Eclipse-to-Eclipse aura combinations listed above instead use the remaining field timer, add two turns if temporary, and do not require the matching ability.',
 		'All transitions respect field locks. A failed or blocked aura conversion leaves the aura intact.',
 	];
 }

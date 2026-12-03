@@ -3,6 +3,14 @@ const assert = require('assert').strict,
 	{ publicFieldGuide } = require('../../dist/server/field-guide'),
 	{ calculatorMetadata } = require('../../dist/sim/custom-calculator');
 describe('Public Field Guide', () => {
+	it('explains both Mist Ball clocks in the notes and the transition table', () => {
+		const den = publicFieldGuide().entries.find(entry => entry.id === 'dragonsdenterrain');
+		const route = den.transitions.outgoing.find(entry => entry.trigger === 'Mist Ball');
+		for (const text of [den.sections.Transitions.join(' '), route.note]) {
+			assert.match(text, /5 turns, or 8 with Amplifield Rock/);
+			assert.match(text, /temporary Dragon.s Den.*remaining field turns plus 2/);
+		}
+	});
 	it('lists Black Testament’s power and healing rules only in their respective fields', () => {
 		const fields = publicFieldGuide().entries.filter(entry => entry.kind === 'field');
 		const powerFields = [
@@ -106,21 +114,22 @@ describe('Eclipse guide sections', () => {
 				assert(sections[name].length, name);
 			}
 			assert.match(sections['Shared rules and limitations'].join(' '), /remaining turns/);
-			assert.match(sections['Shared rules and limitations'].join(' '), /at most one field change/);
+			assert.match(sections['Shared rules and limitations'].join(' '), /count once when an attack is used, even on a miss, immunity or Protect/);
 		});
 	}
-	for (const [id, ability, moves] of [
-		['frozenaura', 'Bad Seeds', ['Blizzard', 'Glaciate', 'Sheer Cold']],
-		['ashenaura', 'Ashen Seeds', ['Infernal Parade', 'Eruption']],
+	for (const [id, moves] of [
+		['frozenaura', ['Blizzard', 'Glaciate', 'Sheer Cold']],
+		['ashenaura', ['Infernal Parade', 'Eruption']],
 	]) {
 		it('documents all development moves and both timer routes for ' + id, () => {
 			const sections = entry(id).sections,
 				development = sections.Transitions;
-			assert(development[0].includes(ability));
+			assert.match(development[0], /Either side/);
+			assert.match(development.join(' '), /two uses, or one on an Eclipse/);
 			for (const move of moves) assert(development[0].includes(move), move);
 			assert.match(development[1], /remaining turns/);
 			assert.match(development.join(' '), /any user/);
-			assert.match(development.join(' '), /FIELD timer, not the aura timer/);
+			assert.match(development.join(' '), /two turns to a temporary field timer/);
 			assert.match(development.join(' '), /blocked conversions leave the aura intact/);
 			assert.match(sections.Duration.join(' '), /5 turns, or 8 with Amplifield Rock/);
 		});
@@ -137,7 +146,7 @@ describe('Eclipse guide sections', () => {
 			sections.Transitions.join(' '),
 			/Any user.*Rift Opening.*Rift Herald is not required/
 		);
-		assert.match(sections.Transitions.join(' '), /consumes the aura and keeps its remaining turns/);
+		assert.match(sections.Transitions.join(' '), /remaining turns plus two/);
 		assert.match(
 			sections.Transitions.join(' '),
 			/once to create Rift Aura, then again to develop it/

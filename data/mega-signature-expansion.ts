@@ -24,7 +24,7 @@ export const MegaSignatureExpansion: Record<string, Signature> = {
 		base: 'dragonpulse', name: 'Sonic Lance', num: 32821,
 		desc: 'A sound and pulse attack that hits through Substitute.',
 		changes: {
-			basePower: 125, secondary: null, infiltrates: true,
+			basePower: 95, secondary: null, infiltrates: true,
 			flags: { sound: 1, pulse: 1, bypasssub: 1, protect: 1, mirror: 1, distance: 1, metronome: 1 },
 		},
 	},

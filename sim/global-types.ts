@@ -389,7 +389,7 @@ interface ModdedBattleScriptsData extends Partial<BattleScriptsData> {
 	tiebreak?: (this: Battle) => boolean;
 	calculatePP?: (this: Battle, move: Move, ppUps?: number) => number;
 	checkMoveMakesContact?: (
-		this: Battle, move: ActiveMove, attacker: Pokemon, defender: Pokemon, announcePads?: boolean
+		this: Battle, move: Move, attacker: Pokemon, defender: Pokemon, announcePads?: boolean
 	) => boolean;
 	checkMoveBypassesProtect?: (
 		this: Battle, move: ActiveMove, attacker: Pokemon, defender: Pokemon, blockStatus?: boolean

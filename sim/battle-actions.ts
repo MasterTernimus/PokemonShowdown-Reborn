@@ -916,6 +916,7 @@ export class BattleActions {
 		if (!target) {
 			this.battle.attrLastMove('[notarget]');
 			this.battle.add(this.battle.gen >= 5 ? '-fail' : '-notarget', pokemon);
+			if (!move.flags.charge || pokemon.volatiles[move.id]) this.battle.field.eclipseAfterAttack(pokemon, move);
 			return false;
 		}
 
@@ -1013,6 +1014,7 @@ export class BattleActions {
 			if (!targets.length) {
 				this.battle.attrLastMove('[notarget]');
 				this.battle.add(this.battle.gen >= 5 ? '-fail' : '-notarget', pokemon);
+				this.battle.field.eclipseAfterAttack(pokemon, move);
 				return false;
 			}
 			if (this.battle.gen === 4 && move.selfdestruct === 'always') {
@@ -1020,6 +1022,7 @@ export class BattleActions {
 			}
 			moveResult = this.trySpreadMoveHit(targets, pokemon, move);
 		}
+		this.battle.field.eclipseAfterAttack(pokemon, move);
 		if (move.selfBoost && moveResult)
 			this.moveHit(pokemon, pokemon, move, move.selfBoost, false, true);
 		if (!pokemon.hp) {
@@ -2849,6 +2852,9 @@ export class BattleActions {
 
 	runZPower(move: ActiveMove, pokemon: Pokemon) {
 		if (!this.battle.useGimmick(pokemon, 'zMove')) return false;
+		if (!pokemon.volatiles.jackpot && pokemon.hasAbilityOrPassive('hotstreak')) {
+			pokemon.addVolatile('jackpot', pokemon, this.dex.abilities.get('hotstreak'));
+		}
 		const zPower = this.dex.conditions.get('zpower');
 		const zTerrains: { [moveid: string]: [string, number] } = {
 			oceanicoperetta: ['watersurfaceterrain', 4],

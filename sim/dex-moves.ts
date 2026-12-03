@@ -376,6 +376,7 @@ interface MoveHitData {
 
 type MutableMove = BasicEffect & MoveData;
 export interface ActiveMove extends MutableMove {
+	frozenAuraAnnounced?: boolean;
 	unovaVanguardAttack?: boolean;
 	flameMarkSpent?: boolean;
 	signatureLearnedCategory?: 'Physical' | 'Special';

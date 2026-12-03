@@ -840,11 +840,11 @@ export function calculateScenario(input: unknown, includeActionOutcomes = true) 
 			const targetSlot = defender.getSlot();
 			battle.actions.runMove(move, attacker, attacker.getLocOf(defender), options);
 			if (
-				scenario.move === 'blacktestament' &&
+				['blacktestament', 'triattack', 'aurorabeam', 'magnetbomb'].includes(scenario.move) &&
 				!scenario.attackMode &&
 				battle.lastMoveLine >= logStart &&
 				battle.activePokemon === attacker &&
-				battle.activeMove?.id === 'blacktestament'
+				battle.activeMove?.id === scenario.move
 			) {
 				observedMoveTypes.add(battle.activeMove.type);
 			}

@@ -41,6 +41,40 @@ function use(p, q, id, props = {}) {
 	return hp - q.hp;
 }
 describe('Seed holder Aura development', () => {
+	for (const [move, aura, next] of [
+		['blizzard', 'frozenaura', 'coldeclipseterrain'],
+		['eruption', 'ashenaura', 'infernaleclipseterrain'],
+	]) {
+		it(move + ' completes development when an ally knocks out both targets first', () => {
+			const mon = (species, attack) => ({ species, ability: 'No Ability', moves: [attack] });
+			battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [
+				[mon('Electrode', 'swift'), mon('Kingdra', move), mon('Mew', 'splash')],
+				[mon('Clefable', 'splash'), mon('Snorlax', 'splash'), mon('Blissey', 'splash')],
+			]);
+			battle.makeChoices('team 123', 'team 123');
+			const user = battle.p1.active[1];
+			battle.field.startTerrain('crystalcavernterrain');
+			assert(battle.field.setAura(aura, 5, user));
+			battle.actions.useMove(move, user, { target: battle.p2.active[0] });
+			assert.equal(battle.field.auraState.seedAttacks, 1);
+			for (const foe of battle.p2.active) foe.hp = 1;
+			const pp = user.getMoveData(move).pp;
+			battle.makeChoices('move swift, move ' + move, 'move splash, move splash');
+			assert(battle.log.some(line => line.includes('[notarget]')));
+			assert.equal(user.getMoveData(move).pp, pp - 1);
+			assert.equal(battle.field.terrain, next);
+		});
+	}
+	it('announces both Frozen Aura Blizzard bonuses once per use and keeps their combined power', () => {
+		const [user, foe] = setup('crystalcavernterrain', 'badseeds');
+		const blizzard = battle.dex.getActiveMove('blizzard');
+		assert.equal(battle.field.auraPowerMultiplier(user, foe, blizzard), 1.2 * 1.3);
+		for (let i = 0; i < 2; i++) {
+			const start = battle.log.length;
+			use(user, foe, 'blizzard');
+			assert.equal(battle.log.slice(start).filter(line => line.includes('Frozen Aura strengthened')).length, 1);
+		}
+	});
 	afterEach(() => {
 		battle?.destroy();
 		battle = null;
@@ -79,10 +113,6 @@ describe('Seed holder Aura development', () => {
 				assert.equal(battle.field.terrainState.duration, 3);
 			});
 		for (const failure of [
-			'protect',
-			'miss',
-			'suppressed',
-			'differentholder',
 			'wrongmove',
 			'neutralization',
 			'pulseblockade',
@@ -90,16 +120,12 @@ describe('Seed holder Aura development', () => {
 			it(ability + ' keeps Aura when ' + failure, () => {
 				const [p, q] = setup('rockyterrain', ability);
 				const state = battle.field.auraState;
-				if (failure === 'protect') q.addVolatile('protect');
-				if (failure === 'suppressed') p.addVolatile('gastroacid', q);
-				if (failure === 'differentholder') p.setAbility('noability');
 				if (['neutralization', 'pulseblockade'].includes(failure)) q.setAbility(failure);
 				const previousField = battle.field.terrain;
 				use(
 					p,
 					q,
-					failure === 'wrongmove' ? 'tackle' : moves[0],
-					failure === 'miss' ? { accuracy: 0 } : {}
+					failure === 'wrongmove' ? 'tackle' : moves[0]
 				);
 				assert.equal(battle.field.terrain, previousField);
 				assert.equal(battle.field.auraField, aura);
@@ -107,6 +133,30 @@ describe('Seed holder Aura development', () => {
 				assert.equal(battle.field.auraTurns, 5);
 				assert.equal(battle.field.auraState.seedAttacks || 0, 0);
 			});
+		it(ability + ' counts a miss and a protected attack from opposite sides without the setter ability', () => {
+			const [p, q] = setup('crystalcavernterrain', ability);
+			p.setAbility('noability');
+			use(q, p, moves[0], { accuracy: 0 });
+			assert.equal(battle.field.auraState.seedAttacks, 1);
+			q.addVolatile('protect');
+			use(p, q, moves[0]);
+			assert.equal(battle.field.terrain, field);
+			assert.equal(battle.field.auraField, '');
+		});
+		it(ability + ' develops even when the target is immune', () => {
+			const [p, q] = setup('crystalcavernterrain', ability);
+			p.setAbility('noability');
+			q.setAbility(ability === 'badseeds' ? 'wonderguard' : 'flashfire');
+			q.setType('Normal');
+			for (let i = 0; i < 2; i++) assert.equal(use(p, q, moves[ability === 'badseeds' ? 0 : 1]), 0);
+			assert.equal(battle.field.terrain, field);
+		});
+		it(ability + ' earns nothing when flinching prevents the move', () => {
+			const [p, q] = setup('crystalcavernterrain', ability);
+			p.addVolatile('flinch');
+			use(p, q, moves[0]);
+			assert.equal(battle.field.auraState.seedAttacks || 0, 0);
+		});
 		it(ability + ' cannot develop the Aura on a locked Chessboard', () => {
 			const [p, q] = setup('chessboardterrain', ability);
 			use(p, q, moves[0]);

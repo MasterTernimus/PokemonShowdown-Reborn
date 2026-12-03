@@ -20,9 +20,6 @@ export function installArbolivaAevianAbilities(abilities: AbilityDataTable) {
 				this.field.setAura('frozenaura', duration, pokemon, this.effect);
 			}
 		},
-		onAfterMove(source, target, move) {
-			this.field.promoteSeedAura(source, move);
-		},
 		// Observe the normal effectiveness event once, after field rules; never rerun it for damage protection.
 		onEffectivenessPriority: -100,
 		onEffectiveness(typeMod, target, type, move) {

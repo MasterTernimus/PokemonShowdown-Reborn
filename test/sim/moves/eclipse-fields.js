@@ -52,21 +52,21 @@ describe('Eclipse field rework', () => {
 		assert.equal(battle.field.terrain, 'coldeclipseterrain');
 		assert.equal(battle.field.auraField, 'riftaura');
 	});
-	it('creates Rift Eclipse with its dedicated move and adds one turn per heat/cooling transition', () => {
+	it('creates Rift Eclipse with its dedicated move and adds two turns per heat/cooling transition', () => {
 		setup(['riftopening', 'heatwave', 'eruption', 'glaciate']);
 		battle.makeChoices('move riftopening', 'move splash');
 		assert.equal(battle.field.terrain, 'rifteclipseterrain');
 		assert.equal(battle.field.terrainState.duration, 4);
 		battle.makeChoices('move eruption', 'move splash');
 		assert.equal(battle.field.terrain, 'infernaleclipseterrain');
-		assert.equal(battle.field.terrainState.duration, 4);
+		assert.equal(battle.field.terrainState.duration, 5);
 		assert.equal(battle.field.terrainStack.length, 1);
 		battle.makeChoices('move glaciate', 'move splash');
 		assert.equal(battle.field.terrain, 'rifteclipseterrain');
-		assert.equal(battle.field.terrainState.duration, 4);
+		assert.equal(battle.field.terrainState.duration, 6);
 		battle.makeChoices('move glaciate', 'move splash');
 		assert.equal(battle.field.terrain, 'coldeclipseterrain');
-		assert.equal(battle.field.terrainState.duration, 4);
+		assert.equal(battle.field.terrainState.duration, 7);
 	});
 	it('uses Amplifield Rock for Rift Opening', () => {
 		setup(['riftopening'], ['splash'], { item: 'amplifieldrock' });
@@ -89,10 +89,35 @@ describe('Eclipse field rework', () => {
 		assert.equal(battle.field.terrain, 'rifteclipseterrain');
 		assert.equal(battle.field.terrainState.terrainChanges.get('eclipseTemperature'), 0);
 	});
-	it('does not heat through Protect', () => {
+	it('counts Freeze Shock on release even when Protect blocks it', () => {
+		setup(['freezeshock'], ['celebrate', 'protect']);
+		field('rifteclipseterrain');
+		battle.makeChoices('move freezeshock', 'move celebrate');
+		assert.equal(battle.field.terrain, 'rifteclipseterrain');
+		assert.equal(battle.field.terrainState.terrainChanges.get('eclipseTemperature'), undefined);
+		battle.makeChoices('move freezeshock', 'move protect');
+		assert.equal(battle.field.terrain, 'coldeclipseterrain');
+	});
+	it('counts a spread Blizzard once for Kingdra even with both targets protected', () => {
+		const idle = { species: 'Blissey', ability: 'No Ability', moves: ['Celebrate', 'Protect'] };
+		battle = common.createBattle({ formatid: 'gen9doublesrockyfield' }, [
+			[{ species: 'Kingdra', ability: 'Abyss Sniper', moves: ['Blizzard'] }, { ...idle }],
+			[{ ...idle }, { ...idle }],
+		]);
+		battle.makeChoices('team 12', 'team 12');
+		const kingdra = battle.p1.active[0];
+		battle.field.startTerrain('crystalcavernterrain');
+		battle.field.setAura('frozenaura', 5, kingdra, battle.dex.abilities.get('badseeds'));
+		battle.makeChoices('move blizzard, move celebrate', 'move protect, move protect');
+		assert.equal(battle.field.terrain, 'crystalcavernterrain');
+		assert.equal(battle.field.auraState.seedAttacks, 1);
+		battle.makeChoices('move blizzard, move celebrate', 'move celebrate, move celebrate');
+		assert.equal(battle.field.terrain, 'coldeclipseterrain');
+	});
+	it('heats through Protect', () => {
 		setup(['eruption'], ['protect']); field('rifteclipseterrain');
 		battle.makeChoices('move eruption', 'move protect');
-		assert.equal(battle.field.terrain, 'rifteclipseterrain');
+		assert.equal(battle.field.terrain, 'infernaleclipseterrain');
 	});
 	for (const [start, result] of [['coldeclipseterrain', 'icyterrain'], ['infernaleclipseterrain', 'volcanicterrain']]) {
 		it(`Purify makes ${result} permanent without requiring a status target`, () => {
@@ -168,14 +193,15 @@ describe('Eclipse field rework', () => {
 		battle.field.setWeather('raindance', p);
 		battle.makeChoices('move splash', 'move splash'); assert.equal(battle.field.weather, 'hail');
 	});
-	it('Frozen Aura cannot promote through Gravity, hail or attacks without its seed holder', () => {
+	it('Frozen Aura develops after two Blizzards from a non-holder; Gravity and hail give no progress', () => {
 		const [p] = setup(['blizzard', 'gravity', 'celebrate'], ['celebrate']);
 		battle.field.setAura('frozenaura', 8, p, battle.dex.abilities.get('badseeds'));
 		battle.field.setWeather('hail', p);
 		battle.makeChoices('move gravity', 'move celebrate');
+		assert.equal(battle.field.auraState.seedAttacks || 0, 0);
 		battle.makeChoices('move blizzard', 'move celebrate');
 		battle.makeChoices('move blizzard', 'move celebrate');
-		assert.equal(battle.field.terrain, ''); assert.equal(battle.field.auraTurns, 5);
+		assert.equal(battle.field.terrain, 'coldeclipseterrain'); assert.equal(battle.field.auraField, '');
 	});
 	it('Cold Eclipse seed gives +2 Speed and Torment without changing typing', () => {
 		const [p] = setup(['splash'], ['splash'], { item: 'elementalseed' });

@@ -62,14 +62,21 @@ describe('Mega signature move effects', () => {
 		assert(!regular.flags.slicing);
 	});
 
+	it('turns 80 BP Shadow Ball into 90 BP Widow Wail for Mega Froslass', () => {
+		const { user, foe } = start('Froslass-Mega', 'shadowball');
+		assert.equal(Dex.moves.get('shadowball').basePower, 80);
+		const move = use('shadowball', user, foe);
+		assert.equal(move.name, 'Widow Wail');
+		assert.equal(move.basePower, 90);
+	});
 	it('passes through a Substitute with Sonic Lance and retains the Rocky Field pulse rebound', () => {
 		const { user, foe } = start('Garchomp-Mega-Z', 'dragonpulse');
 		foe.addVolatile('substitute', foe);
 		const doll = foe.volatiles.substitute.hp;
 		const move = use('dragonpulse', user, foe);
 		assert.equal(move.name, 'Sonic Lance');
-		assert.equal(move.basePower, 125);
-		assert.equal(Dex.moves.get('soniclance').basePower, 125);
+		assert.equal(move.basePower, 95);
+		assert.equal(Dex.moves.get('soniclance').basePower, 95);
 		assert.equal(Dex.moves.get('dragonpulse').basePower, 85);
 		assert(move.flags.sound && move.flags.pulse);
 		assert.equal(move.category, 'Special');

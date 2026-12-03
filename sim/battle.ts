@@ -2079,7 +2079,7 @@ export class Battle {
 		}
 	}
 
-	checkMoveMakesContact(move: ActiveMove, attacker: Pokemon, defender: Pokemon, announcePads = false) {
+	checkMoveMakesContact(move: Move, attacker: Pokemon, defender: Pokemon, announcePads = false) {
 		if (move.flags['contact'] && attacker.hasItem('protectivepads')) {
 			if (announcePads) {
 				this.add('-activate', defender, this.effect.fullname);

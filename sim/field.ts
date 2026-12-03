@@ -94,14 +94,8 @@ export class Field {
 	}
 
 	/** A prepared opposing Aura lets these attacks skip the intermediate Rift. */
-	shiftEclipseWithAura(source: Pokemon, move: ActiveMove) {
-		if (
-			source.moveThisTurnResult !== true ||
-			source.volatiles.twoturnmove ||
-			this.auraTurns < 1 ||
-			this.moveTransitionBlocked(source, move)
-		)
-			return false;
+	private shiftEclipseWithAura(source: Pokemon, move: ActiveMove) {
+		if (this.auraTurns < 1) return false;
 		const ignite =
 			this.terrain === 'coldeclipseterrain' && this.isAura('ashenaura') && move.id === 'eruption';
 		const freeze =
@@ -130,7 +124,6 @@ export class Field {
 			this.moveTransitionBlocked(source, move)
 		)
 			return;
-		if (this.shiftEclipseWithAura(source, move)) return;
 		if (
 			(this.terrain === 'rifteclipseterrain' && move.id === 'seedflare') ||
 			(this.terrain === 'infernaleclipseterrain' && ['judgment', 'originpulse'].includes(move.id))
@@ -148,6 +141,18 @@ export class Field {
 			}
 			return;
 		}
+	}
+
+	/** Count an executed attack once, after resolving its targets and hit checks. */
+	eclipseAfterAttack(source: Pokemon, move: ActiveMove) {
+		if (move.category === 'Status') return;
+		const seedAura = this.isAura('frozenaura') || this.isAura('ashenaura');
+		if (!seedAura && !this.isEclipse()) return;
+		if (this.moveTransitionBlocked(source, move)) return;
+		if (seedAura && (this.shiftEclipseWithAura(source, move) || this.developSeedAura(source, move))) {
+			return;
+		}
+		if (!this.isEclipse()) return;
 		const heatOne = [
 			'heatwave',
 			'lavaplume',
@@ -238,6 +243,13 @@ export class Field {
 				);
 			}
 		}
+	}
+
+	private extendedShiftDuration() {
+		const { duration, permanent, zMoveExpired } = this.terrainState;
+		if (zMoveExpired || permanent || !duration || duration <= 0 || duration >= 9999) return undefined;
+		// 9999 is the permanent-field sentinel.
+		return Math.min(duration + 2, 9998);
 	}
 
 	setTerrainDuration(duration: number | undefined, announce = true) {
@@ -389,29 +401,18 @@ export class Field {
 				this.auraField === 'bewitchedaura' ?
 					'bewitchedwoodsterrain' :
 					this.auraField;
-		const success = this.setFieldOrAura(destination, duration, source, sourceEffect, true);
+		const success = this.setFieldOrAura(destination, this.extendedShiftDuration() ?? duration, source, sourceEffect, true);
 		if (success && this.auraField) this.clearAura();
 		return success;
-	}
-
-	/** The elemental Seeds develop after a successful move; Rift Opening resolves on hit. */
-	promoteSeedAura(source: Pokemon, move: ActiveMove) {
-		if (source.moveThisTurnResult !== true || source.volatiles.twoturnmove || this.auraTurns < 1)
-			return false;
-		// Use the shared Eclipse clock even when a seed holder triggers the direct swap first.
-		if (this.shiftEclipseWithAura(source, move)) return true;
-		return this.developSeedAura(source, move);
 	}
 
 	private developSeedAura(source: Pokemon, move: ActiveMove) {
 		if (this.auraTurns < 1) return false;
 		const frozen =
 			this.isAura('frozenaura') &&
-			source.hasAbility('badseeds') &&
 			['blizzard', 'glaciate', 'sheercold'].includes(move.id);
 		const ashen =
 			this.isAura('ashenaura') &&
-			source.hasAbility('ashenseeds') &&
 			['infernalparade', 'eruption'].includes(move.id);
 		const rift = this.isAura('riftaura') && move.id === 'riftopening';
 		if ((!frozen && !ashen && !rift) || this.moveTransitionBlocked(source, move)) return false;
@@ -431,8 +432,6 @@ export class Field {
 		)
 			return false;
 		if ((frozen || ashen) && !this.isEclipse()) {
-			if (this.auraState.seedDevelopmentMove === move) return false;
-			this.auraState.seedDevelopmentMove = move;
 			this.auraState.seedAttacks = (this.auraState.seedAttacks || 0) + 1;
 			if (this.auraState.seedAttacks < 2) {
 				this.battle.add(
@@ -445,7 +444,7 @@ export class Field {
 			}
 		}
 		const aura = this.auraField,
-			duration = this.auraTurns;
+			duration = this.extendedShiftDuration() ?? this.auraTurns;
 		if (
 			!this.setFieldOrAura(
 				frozen ? 'coldeclipseterrain' : ashen ? 'infernaleclipseterrain' : 'rifteclipseterrain',
@@ -460,9 +459,9 @@ export class Field {
 		this.battle.add(
 			'-message',
 			frozen ?
-				'Bad Seeds developed the Frozen Aura into Cold Eclipse!' :
+				'The Frozen Aura developed into Cold Eclipse!' :
 				ashen ?
-					'Ashen Seeds developed the Ashen Aura into Infernal Eclipse!' :
+					'The Ashen Aura developed into Infernal Eclipse!' :
 					'Rift Opening developed the Rift Aura into Rift Eclipse!',
 		);
 		return true;
@@ -626,7 +625,14 @@ export class Field {
 			}
 			if (shared > 1) multiplier = Math.max(shared, multiplier) / shared;
 		}
-		if (multiplier !== 1) this.battle.add('-message', aura.moveMessages[move.id] || aura.typeMessage);
+		const announceBoost = (message: string) => {
+			if (aura.id === 'frozenaura') {
+				if (move.frozenAuraAnnounced) return;
+				move.frozenAuraAnnounced = true;
+			}
+			this.battle.add('-message', message);
+		};
+		if (multiplier !== 1) announceBoost(aura.moveMessages[move.id] || aura.typeMessage);
 		const types = move.types || [move.type];
 		const grounded = source.canBenefitFromTerrain() && !source.isSemiInvulnerable();
 		const typeAllowed =
@@ -672,7 +678,7 @@ export class Field {
 			const overlapFloor = this.isAura('riftaura') ? 1 : 1.5;
 			multiplier *=
 				baseBoost > 1 && boost > 1 ? Math.max(overlapFloor, baseBoost, boost) / baseBoost : boost;
-			this.battle.add('-message', aura.typeMessage);
+			announceBoost(aura.typeMessage);
 		}
 		return multiplier;
 	}
@@ -1329,6 +1335,7 @@ export class Field {
 			prevTerrain === 'dragonsdenterrain' &&
 			status.id === 'fairytaleterrain' &&
 			sourceEffect?.id === 'mistball';
+		const shiftedDuration = this.extendedShiftDuration();
 		const gravityOverlay = prevTerrain === 'newworldterrain' &&
 			status.id === 'starlightarenaterrain' && sourceEffect?.id === 'gravity';
 		const eclipseTransition = this.isEclipse() || !!prevTerrainState.purifiedEclipse;
@@ -1338,14 +1345,6 @@ export class Field {
 			!!prevTerrainState.riftGarden &&
 			gardenTransition &&
 			(/^flowergarden[1-5]$/.test(status.id) || status.id === 'burningterrain');
-		const oldGardenStage = /^flowergarden[1-5]$/.test(prevTerrain) ?
-			Number(prevTerrain.slice(-1)) :
-			0;
-		const newGardenStage = /^flowergarden[1-5]$/.test(status.id) ? Number(status.id.slice(-1)) : 0;
-		const riftGrowthTurns =
-			riftGardenTransition && oldGardenStage && newGardenStage ?
-				Math.max(0, newGardenStage - oldGardenStage) :
-				0;
 		// Preserve the field actually frozen, even when older history remains below it.
 		const underlyingTerrain = status.id === 'icyterrain' ? this.terrain : undefined;
 		this.terrain = status.id;
@@ -1359,14 +1358,7 @@ export class Field {
 			origin: sourceEffect,
 			duration: prevTerrainState.zMoveExpired ?
 				1 :
-				prevTerrainState.duration === undefined ?
-					undefined :
-					prevTerrainState.duration +
-					(!prevTerrainState.permanent &&
-						prevTerrainState.duration > 0 &&
-						prevTerrainState.duration < 9999 ?
-						Math.max(1, riftGrowthTurns) :
-						riftGrowthTurns),
+				shiftedDuration ?? prevTerrainState.duration,
 			durationUpdatedTurn: prevTerrainState.durationUpdatedTurn ?? this.battle.turn - 1,
 			permanent: !prevTerrainState.zMoveExpired && !!prevTerrainState.permanent,
 			turn: this.battle.turn,
@@ -1396,7 +1388,7 @@ export class Field {
 			Object.assign(this.terrainState, {
 				terrain_type: 'Temp',
 				permanent: false,
-				duration: 5,
+				duration: shiftedDuration ?? (source && source !== 'debug' && source.hasItem('amplifieldrock') ? 8 : 5),
 				durationUpdatedTurn: this.battle.turn - 1,
 			});
 		} else if (zMoveTerrain) {
@@ -1413,7 +1405,7 @@ export class Field {
 			return false;
 		}
 		// Rift Garden stages share one lifetime instead of stacking obsolete stages.
-		if (mistBallOverlay) this.setTerrainDuration(5);
+		if (mistBallOverlay) this.setTerrainDuration(this.terrainState.duration);
 		if (
 			!mistBallOverlay &&
 			(prevTerrainState.terrain_type === 'Base' || prevTerrainState.riftGarden || eclipseTransition)

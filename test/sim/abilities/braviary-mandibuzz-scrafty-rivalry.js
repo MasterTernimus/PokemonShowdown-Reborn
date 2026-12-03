@@ -6,7 +6,7 @@ const selected = {
 	braviary: { 0: 'Contrary', 1: 'Unova Vanguard', H: 'Defiant' },
 	braviaryhisui: { 0: 'Hisuian Vanguard', 1: 'Sheer Force', H: 'Tinted Lens' },
 	mandibuzz: { 0: 'Scavenger', 1: 'Stamina', H: 'Carrion Watch' },
-	scrafty: { 0: 'Shed Skin', 1: 'Moxie', H: 'Intimidate' },
+	scrafty: { 0: 'Shed Skin', 1: 'Moxie', H: 'Intimidate', S: 'Hot Streak' },
 };
 describe('Explicit Braviary, Mandibuzz and Scrafty Rivalry passives', () => {
 	for (const [id, abilities] of Object.entries(selected)) {

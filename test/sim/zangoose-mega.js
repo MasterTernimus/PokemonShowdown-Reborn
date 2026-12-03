@@ -5,14 +5,14 @@ let battle;
 
 describe('Zangoose-Mega', () => {
 	afterEach(() => battle?.destroy());
-	for (const ability of ['Toxic Boost', 'Scrappy']) {
-		it(`keeps Rival Resolve poison and healing through Mega Evolution from ${ability}`, () => {
+	for (const ability of ['Quick Feet', 'Toxic Boost', 'Scrappy']) {
+		it(`activates Toxic Armor poison and Rival Resolve healing on Mega Evolution from ${ability}`, () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 				{ species: 'Zangoose', ability, item: 'Zangoosite', moves: ['splash'] },
 			], [{ species: 'Magikarp', ability: 'No Ability', moves: ['splash'] }]]);
 			battle.makeChoices('team 1', 'team 1');
 			const zangoose = battle.p1.active[0];
-			assert.equal(zangoose.status, 'psn');
+			assert.equal(zangoose.status, '');
 			assert.deepEqual(zangoose.getPassives(), ['rivalresolve']);
 			zangoose.hp = Math.floor(zangoose.maxhp / 2);
 			const before = zangoose.hp;
@@ -20,10 +20,27 @@ describe('Zangoose-Mega', () => {
 			assert.species(zangoose, 'Zangoose-Mega');
 			assert(zangoose.hasType('Steel'));
 			assert.equal(zangoose.status, 'psn');
-			assert(zangoose.hp > before, 'Poison Heal should heal rather than deal poison damage');
+			assert.equal(zangoose.hp, before + 2 * Math.floor(zangoose.maxhp / 8));
 			assert(battle.log.some(line => line.includes('|-heal|p1a: Zangoose|') && line.includes('passive: Rival Resolve')));
 		});
 	}
+
+	it('keeps existing status and only self-poisons at the evolution itself', () => {
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
+			{ species: 'Zangoose', item: 'Zangoosite', ability: 'Quick Feet', moves: ['splash'] },
+			{ species: 'Magikarp', moves: ['splash'] },
+		], [{ species: 'Magikarp', moves: ['splash'] }]]);
+		battle.makeChoices('team 12', 'team 1');
+		const mon = battle.p1.active[0];
+		mon.setStatus('par');
+		battle.makeChoices('move splash mega', 'move splash');
+		assert.species(mon, 'Zangoose-Mega');
+		assert.equal(mon.status, 'par');
+		mon.cureStatus();
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(mon.status, '');
+	});
 
 	it('defines the base and Mega as separate battle forms', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
@@ -56,7 +73,7 @@ describe('Zangoose-Mega', () => {
 		assert.equal(zangoose.ability, 'toxicarmor');
 		for (const component of ['toxicboost', 'battlearmor']) assert(zangoose.hasAbility(component));
 		assert.false(zangoose.hasAbility('scrappy'));
-		assert.equal(zangoose.status, 'psn', 'Rival Resolve should preserve poison through Mega Evolution');
+		assert.equal(zangoose.status, 'psn', 'Toxic Armor should poison on Mega Evolution');
 		battle.boost({ atk: -1 }, zangoose, battle.p2.active[0], battle.dex.abilities.get('intimidate'));
 		assert.equal(zangoose.boosts.atk, -1, 'Intimidate lowers Attack');
 		battle.boost({ atk: -1 }, zangoose, battle.p2.active[0], battle.dex.moves.get('growl'));

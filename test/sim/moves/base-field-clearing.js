@@ -35,6 +35,16 @@ describe('Clearing moves preserve naturally transitioned base fields', () => {
 		assert(battle.field.clearTerrain());
 		assert.equal(battle.field.terrain, 'dragonsdenterrain');
 	});
+	for (const [remaining, turns] of [[null, 8], [2, 4]]) {
+		it('uses the correct Mist Ball clock with Amplifield Rock and remaining turns ' + remaining, () => {
+			p.setItem('amplifieldrock');
+			if (remaining !== null) battle.field.setTerrainDuration(remaining);
+			use('mistball');
+			assert.equal(battle.field.terrain, 'fairytaleterrain');
+			assert.equal(battle.field.terrainState.duration, turns);
+			assert(battle.log.includes('|-message|Mist Ball transformed the field for ' + turns + ' turns!'));
+		});
+	}
 	it('retains the cooled base field through Ice Spinner', () => {
 		use('surf'); use('surf'); assert.equal(battle.field.terrain, 'volcanicterrain');
 		use('surf'); assert.equal(battle.field.terrain, 'caveterrain');

@@ -36,8 +36,8 @@ export const MegaSignaturesNov26B: Record<string, Signature> = {
 	},
 	froslassmega: {
 		base: 'shadowball', name: 'Widow Wail', num: 33242,
-		desc: '95 power. Once per entry, hitting a foe with a disabled move lowers its Speed one stage.',
-		changes: { basePower: 95, onAfterHit(target, source, move) {
+		desc: 'Once per entry, hitting a foe with a disabled move lowers its Speed one stage.',
+		changes: { basePower: 90, onAfterHit(target, source, move) {
 			const disabled = target.volatiles.disable || target.moveSlots.some(slot => slot.disabled);
 			if (target.hp && damagedFoe(target, source, move) && disabled &&
 				takeEntryUse(source, 'widowWailEntry')) this.boost({ spe: -1 }, target, source, move);

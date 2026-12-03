@@ -48,7 +48,7 @@ describe('Rift Opening Aura creation and development', () => {
 		});
 	}
 	for (const field of ['coldeclipseterrain', 'infernaleclipseterrain']) {
-		it(`creates an Aura first over ${field}, then develops with the Aura timer`, () => {
+		it(`creates an Aura first over temporary ${field}, then extends its seven-turn field clock`, () => {
 			const [p] = setup(field);
 			battle.field.setTerrainDuration(7);
 			use(p);
@@ -59,7 +59,7 @@ describe('Rift Opening Aura creation and development', () => {
 			battle.field.auraTurns = 3;
 			use(p);
 			assert.equal(battle.field.terrain, 'rifteclipseterrain');
-			assert.equal(battle.field.terrainState.duration, 3);
+			assert.equal(battle.field.terrainState.duration, 9);
 			assert.equal(battle.field.auraField, '');
 		});
 	}

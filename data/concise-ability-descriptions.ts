@@ -71,8 +71,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Dual Wield + Battle Armor.",
 	},
 	"toxicarmor": {
-		"desc": "Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.",
-		"shortDesc": "Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.",
+		"desc": "On Mega Evolution, Zangoose poisons itself if it has no status. Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.",
+		"shortDesc": "Toxic Boost + Battle Armor. Poisons Zangoose on Mega Evolution.",
 	},
 	"noseformation": {
 		"shortDesc": "Elevate; successful opposing attacks trigger three 30 BP Special Mini-Noses.",
@@ -676,8 +676,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Rain Dish; Grass moves have 1.3x power in effective rain.",
 	},
 	"rivalresolve": {
-		"desc": "On genuine entry, becomes regularly poisoned if status-free. Poison Heal prevents poison damage and restores 1/8 base max HP, including its Corrosive, Wasteland, Corrosive Mist and Murkwater field recovery. Only this passive recovery bypasses healing prevention; it cannot revive or exceed max HP. Incoming Poison-type attacks are at most 0.5x effective after offensive matchup overrides; immunity and stronger resistance remain. Dragon-type Drake Fang is not Poison.",
-		"shortDesc": "Poisons on entry; protected Poison Heal; Poison attacks are at most resisted.",
+		"desc": "Poison Heal prevents poison damage and restores 1/8 base max HP, including its Corrosive, Wasteland, Corrosive Mist and Murkwater field recovery. Only this passive recovery bypasses healing prevention; it cannot revive or exceed max HP. Incoming Poison-type attacks are at most 0.5x effective after offensive matchup overrides; immunity and stronger resistance remain. Dragon-type Drake Fang is not Poison.",
+		"shortDesc": "Heals 1/8 max HP from poison, even through Heal Block. Resists Poison attacks.",
 	},
 	"mycelialbond": {
 		"desc": "Dry Skin, including Water absorption, Fire vulnerability, weather and field effects, once even with Parasitism. Self and adjacent allies’ eligible single-target single-hit attacks hit once more at 25% calculated damage. Does not stack with another holder or multihit/bond, retarget after a KO or recurse. Excludes spread, Z/Max, fixed/OHKO, delayed, charge/recharge, self-KO and item-consuming/repeating exceptions. No extra secondary or self-stat rolls; ordinary per-hit drain, recoil and Substitute interaction remain.",

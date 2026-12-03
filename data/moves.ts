@@ -972,10 +972,15 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 20,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1, pulse: 1 },
+		onModifyType(move, source, target) {
+			if (!target) return;
+			const fairy = this.dex.getEffectiveness('Fairy', target);
+			if (fairy > 0 && fairy > this.dex.getEffectiveness('Ice', target)) move.type = 'Fairy';
+		},
 		secondary: {
 			chance: 10,
-			boosts: {
-				atk: -1,
+			onHit(target, source, move) {
+				this.boost(move.type === 'Fairy' ? { spa: -1 } : { atk: -1 }, target, source, move);
 			},
 		},
 		target: "normal",
@@ -3744,7 +3749,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	crosschop: {
 		num: 238,
-		accuracy: 80,
+		accuracy: 85,
 		basePower: 100,
 		category: "Physical",
 		name: "Cross Chop",
@@ -3752,6 +3757,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		critRatio: 2,
+		onPrepareHit(target, source, move) {
+			if (move.accuracy !== true && source.attackedBy.some(hit => hit.thisTurn && hit.contact && hit.source === target)) move.accuracy = 100;
+		},
 		target: "normal",
 		type: "Fighting",
 		contestType: "Cool",
@@ -8959,7 +8967,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (target.moveThisTurnResult === true && ['blizzard', 'avalanche', 'subzeroslammer', 'powdersnow'].includes(move.id)) {
 					const count = (this.field.terrainState.terrainChanges.get('snowyPowder') || 0) + (move.id === 'powdersnow' ? 1 : 2);
 					this.field.terrainState.terrainChanges.set('snowyPowder', count);
-					if (count >= 2 && this.field.changeTerrain('snowyterrain', target, move)) this.field.setTerrainDuration(5);
+					if (count >= 2 && this.field.changeTerrain('snowyterrain', target, move)) {
+						this.field.setTerrainDuration(this.field.terrainState.permanent ? 5 : this.field.terrainState.duration ?? 5);
+					}
 					return;
 				}
 				const igniteMoves = ['eruption', 'explosion', 'firepledge', 'flameburst', 'heatwave', 'incinerate', 'lavaplume', 'mindblown', 'searingshot', 'selfdestruct', 'infernooverdrive'];
@@ -11413,6 +11423,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		critRatio: 2,
+		onPrepareHit(target, source, move) {
+			if (target.boosts.def > 0) move.willCrit = true;
+		},
 		target: "normal",
 		type: "Fighting",
 		contestType: "Tough",
@@ -12502,7 +12515,16 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "Magnet Bomb",
 		pp: 20,
 		priority: 0,
-		flags: { protect: 1, mirror: 1, metronome: 1, bullet: 1 },
+		flags: { protect: 1, mirror: 1, metronome: 1, bullet: 1, adaptivecategory: 1 },
+		onModifyType(move, source, target) {
+			if (target && !target.isGrounded() && this.dex.getImmunity('Electric', target) &&
+				this.dex.getEffectiveness('Electric', target) > this.dex.getEffectiveness('Steel', target)) {
+				move.type = 'Electric';
+			}
+		},
+		onModifyMove(move, source) {
+			useHigherOffensiveStat(source, move);
+		},
 		target: "normal",
 		type: "Steel",
 		contestType: "Cool",
@@ -14953,7 +14975,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	octazooka: {
 		num: 190,
-		accuracy: 85,
+		accuracy: 95,
 		basePower: 65,
 		category: "Special",
 		isNonstandard: "Past",
@@ -14980,20 +15002,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 						chance: 10,
 						status: 'par',
 					},
-					{
-						chance: 10,
-						boosts: {
-							accuracy: -1,
-						},
-					},
 				];
 			}
 		},
-		secondary: {
-			chance: 50,
-			boosts: {
-				accuracy: -1,
-			},
+		onHit(target) {
+			if (target.boosts.evasion <= 0) return;
+			target.setBoost({ evasion: 0 });
+			this.add('-setboost', target, 'evasion', 0, '[from] move: Octazooka');
 		},
 		target: "normal",
 		type: "Water",
@@ -19202,8 +19217,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		secondary: {
-			chance: 10,
-			volatileStatus: 'confusion',
+			chance: 20,
+			onHit(target, source, move) {
+				const physical = target.getStat('atk', false, true) > target.getStat('spa', false, true);
+				this.boost(physical ? { atk: -1 } : { spa: -1 }, target, source, move);
+			},
 		},
 		target: "normal",
 		type: "Bug",
@@ -19695,6 +19713,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 20,
 		priority: 0,
 		flags: { tail: 1, contact: 1, protect: 1, mirror: 1, nonsky: 1, metronome: 1 },
+		volatileStatus: 'smackdown',
 		target: "normal",
 		type: "Normal",
 		contestType: "Tough",
@@ -23338,6 +23357,26 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 10,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
+		onModifyType(move, source, target) {
+			if (!target) return;
+			let best = 0;
+			move.type = 'Normal';
+			for (const type of ['Fire', 'Ice', 'Electric']) {
+				if (!this.dex.getImmunity(type, target)) continue;
+				const score = this.dex.getEffectiveness(type, target);
+				if (score > best) {
+					best = score;
+					move.type = type;
+				} else if (score === best) {
+					move.type = 'Normal';
+				}
+			}
+		},
+		onPrepareHit(target, source, move) {
+			if (['Fire', 'Ice', 'Electric'].includes(move.type)) {
+				this.add('-message', 'The ' + move.type.toLowerCase() + ' beam led the attack!');
+			}
+		},
 		onModifyMove(move) {
 			if (this.gameType === 'freeforall') {
 				move.target = 'allAdjacentFoes';
@@ -23346,15 +23385,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		},
 		secondary: {
 			chance: 20,
-			onHit(target, source) {
-				const result = this.random(3);
-				if (result === 0) {
-					target.trySetStatus('brn', source);
-				} else if (result === 1) {
-					target.trySetStatus('par', source);
-				} else {
-					target.trySetStatus('frz', source);
-				}
+			onHit(target, source, move) {
+				const status = { Fire: 'brn', Ice: 'frz', Electric: 'par' }[move.type];
+				target.trySetStatus(status || this.sample(['brn', 'par', 'frz']), source);
 			},
 		},
 		target: "normal",

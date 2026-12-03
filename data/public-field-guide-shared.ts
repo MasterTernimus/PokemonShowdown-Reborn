@@ -131,6 +131,7 @@ export const FieldSeedNotes: { [id: string]: string } = {
 };
 
 export const SharedFieldGuideRules: string[] = [
+	'When a temporary field shifts, the new field gets the remaining field turns plus 2. An Aura developing over a temporary field uses that same timer.',
 	"Strong Winds on any field boosts Fairy Wind, Gust, Icy Wind, Ominous Wind, Razor Wind, Silver Wind, Twister, Heavenly Wing and Airstream Assault by 1.5x. Special Flying moves independently gain 1.5x, giving 2.25x when both apply. The message 'The wind strengthened the attack!' marks this bonus. Gale Wings gives all moves +1 priority at any HP; Wind Power and Wind Rider each gain +1 Attack and Special Attack per turn. Weather suppression disables these weather bonuses.",
 	'Power multipliers apply during battle, not permanently to base stats. Named and type bonuses may stack unless a shared rule reconciles them. Adaptive field protection can alter their contribution.',
 	'Clearing moves remove separately placed fields. Infernal Rage, Ice Spinner, Steel Roller and Roar of Time do not undo natural transitions of the starting field. Timed transitions still expire normally. Transitions remain subject to shared field locks, including Bad Seeds, Pulse Blockade and applicable Neutralization rules. An end-of-move trigger does not always require damage; explicit success requirements are stated in the transition text.',

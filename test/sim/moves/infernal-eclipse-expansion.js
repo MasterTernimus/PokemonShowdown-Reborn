@@ -91,7 +91,7 @@ describe('Prepared Eclipse direct swaps', () => {
 		['infernaleclipseterrain', 'frozenaura', 'sheercold', 'coldeclipseterrain', 'badseeds', 'ashenseeds'],
 	]) {
 		for (const ability of ['noability', seed]) {
-			it(`${start} skips Rift with the prepared Aura and ${ability}, adding one turn to the field clock`, () => {
+			it(`${start} skips Rift with the prepared Aura and ${ability}, adding two turns to the field clock`, () => {
 				const [p, q] = setup(start, 3);
 				assert(battle.field.setAura(aura, 7, p, battle.dex.moves.get('splash')));
 				p.setAbility(ability);
@@ -99,7 +99,7 @@ describe('Prepared Eclipse direct swaps', () => {
 				use(p, q, attack);
 				assert.equal(battle.field.terrain, end);
 				assert.equal(battle.field.auraField, '');
-				assert.equal(battle.field.terrainState.duration, 4);
+				assert.equal(battle.field.terrainState.duration, 5);
 				assert.equal(battle.field.terrainStack.length, layers);
 				assert(!battle.log.some(line => line.includes('|-fieldstart|Rift Eclipse')));
 			});
@@ -110,7 +110,7 @@ describe('Prepared Eclipse direct swaps', () => {
 			if (attack === 'sheercold') assert.equal(battle.field.terrainState.terrainChanges.get('eclipseCooling'), 1);
 		});
 		for (const failure of ['protect', 'miss', 'neutralization', 'pulseblockade', lock]) {
-			it(`${attack} does not consume its Aura or bypass ${failure}`, () => {
+			it(`${attack} resolves the prepared Aura against ${failure}`, () => {
 				const [p, q] = setup(start);
 				assert(battle.field.setAura(aura, 7, p, battle.dex.moves.get('splash')));
 				if (failure === 'protect') q.addVolatile('protect');
@@ -118,16 +118,17 @@ describe('Prepared Eclipse direct swaps', () => {
 				if (failure === 'pulseblockade') q.ability = failure;
 				else if (!['protect', 'miss'].includes(failure)) q.setAbility(failure);
 				use(p, q, attack, failure === 'miss' ? { accuracy: 0 } : {});
-				assert.equal(battle.field.terrain, start);
-				assert.equal(battle.field.auraField, aura);
-				assert.equal(battle.field.auraTurns, 7);
+				const shifted = failure === 'miss' || failure === 'protect';
+				assert.equal(battle.field.terrain, shifted ? end : start);
+				assert.equal(battle.field.auraField, shifted ? '' : aura);
+				assert.equal(battle.field.auraTurns, shifted ? 0 : 7);
 			});
 		}
 	}
-	it('a lesser heating move still thaws Cold to Rift despite Ashen Aura', () => {
+	it('a heating move outside the Ashen Aura trigger list thaws Cold to Rift', () => {
 		const [p, q] = setup('coldeclipseterrain');
 		assert(battle.field.setAura('ashenaura', 7, p, battle.dex.moves.get('splash')));
-		use(p, q, 'infernalparade');
+		use(p, q, 'heatwave');
 		assert.equal(battle.field.terrain, 'rifteclipseterrain');
 		assert.equal(battle.field.auraField, 'ashenaura');
 	});

@@ -735,8 +735,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Poisons itself; poison heals; eligible moves hit twice; 1.3x physical damage with status; stronger Metal Claw.',
 	},
 	toxicarmor: {
-		desc: 'Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.',
-		shortDesc: 'Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.',
+		desc: 'On Mega Evolution, Zangoose poisons itself if it has no status. Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.',
+		shortDesc: 'Toxic Boost + Battle Armor. Poisons Zangoose on Mega Evolution.',
 	},
 	venomignition: {
 		desc: 'Fire attacks deal 1.2x damage to poisoned or badly poisoned targets. Checks status separately for each hit; poison is not consumed.',
@@ -2011,7 +2011,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'At 1/3 or less of its max HP, its offensive stat is 1.5x with Grass attacks.',
 	},
 	riftdancer: {
-		desc: "Doubles Speed in sun or Stage 4 Flower Garden. Copies other Pokemon's dance moves. Grass attacks use 1.5x attacking stats at 1/3 HP or less; Flower Garden stage 2 raises the HP threshold to 2/3, stage 4 gives 1.8x at any HP and stage 5 gives 2x. Grassy Terrain gives 1.5x attacking stats for all attacks. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Each actual stage gained adds 1 remaining turn to this garden, including re-growth; lowering a stage or trying to grow at maximum adds nothing. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.",
+		desc: "Doubles Speed in sun or Stage 4 Flower Garden. Copies other Pokemon's dance moves. Grass attacks use 1.5x attacking stats at 1/3 HP or less; Flower Garden stage 2 raises the HP threshold to 2/3, stage 4 gives 1.8x at any HP and stage 5 gives 2x. Grassy Terrain gives 1.5x attacking stats for all attacks. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Each change of stage extends the temporary garden by 2 turns, including regrowth. Growth at maximum stage leaves the timer unchanged. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.",
 		shortDesc:
 			'Sun Speed boost; copies dances; stronger Grass moves; once-battle half-HP guard and growing Flower Garden.',
 	},
@@ -4823,8 +4823,8 @@ Object.assign(AbilityDescriptionOverrides, {
 		desc: "Full local Ice Body, Ice Scales and Technician. Half special attack damage; hail immunity, contact frostbite and cold-weather/field recovery. Mirror Arena grants +2 evasion; Icy/Snowy Mountain neutralize Ice weaknesses; Cold Eclipse doubles Defense. Moves at most 60 effective BP (80 on Factory) receive Technician's 1.5x boost.",
 	},
 	dreepyvanguard: {
-		shortDesc: 'Stalwart + Technician; first Dragon Darts breaks the matching screen.',
-		desc: 'Full local Stalwart and Technician. Moves cannot be redirected; specified Stalwart field entries raise Sp. Atk. Moves at most 60 effective BP (80 on Factory) receive 1.5x power. Once per entry, the first Dragon Darts dealing opposing HP damage removes Reflect if Physical or Light Screen if Special from each opposing side it damaged after both darts finish. Uses the actual higher-offense category; ability changes do not reset the use.',
+		shortDesc: 'Stalwart + Long Reach. First damaging Dragon Darts per entry breaks the matching screen.',
+		desc: 'Moves avoid contact, ignore redirection and bypass Substitute. On entry in New World, Starlight Arena, Fairy Tale or Chessboard, Sp. Atk rises by 1. Once per entry, when Dragon Darts damages a foe, it removes Reflect if physical or Light Screen if special from each opposing side it damaged, after both darts finish.',
 	},
 });
 

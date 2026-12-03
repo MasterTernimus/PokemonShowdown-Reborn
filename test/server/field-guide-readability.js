@@ -26,7 +26,7 @@ describe('Concise Field Notes', () => {
 		}
 		const den = guide.entries.find(e => e.id === 'dragonsdenterrain');
 		assert(!den.transitions.notes.some(line => line.startsWith('To Volcanic')));
-		assert(den.transitions.notes.some(line => line.includes('clearing moves cannot end it early')));
+		assert(den.transitions.notes.some(line => /clearing moves cannot end .*early/i.test(line)));
 	});
 	it('lists Power Drill once instead of repeating its composite on the same field', () => {
 		for (const id of ['rockyterrain', 'caveterrain', 'volcanicterrain', 'mountainterrain', 'snowymountainterrain']) {

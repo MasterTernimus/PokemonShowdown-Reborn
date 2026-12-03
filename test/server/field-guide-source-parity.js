@@ -59,14 +59,18 @@ describe('Field Guide checked source facts', () => {
 		}
 	});
 	it('checks Cold Eclipse thawing and subsequent Rift heating', () => {
-		const { battle: b, mons: [p, q] } = setup('');
+		const b = require('../common').createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
+			[{ species: 'Mew', ability: 'No Ability', moves: ['heatwave'] }],
+			[{ species: 'Blissey', ability: 'No Ability', moves: ['splash'] }],
+		]);
 		try {
-			b.field.setTerrain('coldeclipseterrain', p, Dex.moves.get('snowscape'));
-			after(b, p, q, 'heatwave');
+			b.makeChoices('team 1', 'team 1');
+			b.field.setTerrain('coldeclipseterrain', b.p1.active[0], Dex.moves.get('snowscape'));
+			b.makeChoices('move heatwave', 'move splash');
 			assert.equal(b.field.terrain, 'rifteclipseterrain');
-			after(b, p, q, 'heatwave');
+			b.makeChoices('move heatwave', 'move splash');
 			assert.equal(b.field.terrain, 'rifteclipseterrain');
-			after(b, p, q, 'heatwave');
+			b.makeChoices('move heatwave', 'move splash');
 			assert.equal(b.field.terrain, 'infernaleclipseterrain');
 		} finally {
 			b.destroy();

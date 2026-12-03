@@ -46,9 +46,9 @@ export const CharacterMoveProfiles: { [id: string]: Profile } = {
 		powerFields: Object.keys(testamentMessages),
 		powerMultiplier: 1.2,
 		message: 'Sirius left no promise of mercy!',
-		short: 'User-type, higher offense. Blocks healing for 2 turns.',
+		short: 'Adaptive bite and tail move. Blocks healing for 2 turns.',
 		details:
-			'Uses the user’s second current type, or its first if the second is Fairy, Dark, or absent. Uses the higher staged attacking stat, Special on ties. Damaging opposing HP blocks healing for 2 turns.',
+			'A bite and tail move. Uses the user’s second current type, or its first if the second is Fairy, Dark, or absent. Uses the higher staged attacking stat, Special on ties. Damaging opposing HP blocks healing for 2 turns.',
 	},
 	unboundrefrain: {
 		credit: 'Taka',
@@ -394,6 +394,7 @@ for (const [index, [id, name, type, basePower]] of specs.entries()) {
 	};
 }
 CharacterMoves.blacktestament.flags.tail = 1;
+CharacterMoves.blacktestament.flags.bite = 1;
 CharacterMoves.laurellash.flags.arrow = 1;
 CharacterMoves.blacktestament.onModifyType = gildedType;
 CharacterMoves.ancestralwrath.onModifyType = function (move, source, target) {

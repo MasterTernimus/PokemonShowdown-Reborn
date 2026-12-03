@@ -1,11 +1,12 @@
 import { relentlessHuntFields } from './audit-reworks-approved';
+export const mistBallDurationNote = 'Fairy Tale lasts 5 turns, or 8 with Amplifield Rock. On temporary Dragon’s Den, it lasts the remaining field turns plus 2.';
 /** Player-facing wording only. Battle rules remain in terrains, moves and Field. */
 export const FieldTransitionNotes: Record<string, string[]> = {
 	dragonsdenterrain: [
 		'To Volcanic: two cooling uses in total: Surf, Muddy Water, Blizzard or Water Pledge. The first leaves Dragon’s Den active.',
 		'To Volcanic immediately: Sparkling Aria.',
 		'To Cave immediately: one strong cooling use: Glaciate, Water Spout, Hydro Vortex, Oceanic Operetta or Subzero Slammer.',
-		'To Fairy Tale: Mist Ball (5 turns). Infernal Rage, Ice Spinner and Steel Roller cannot end this transition early.',
+		'To Fairy Tale: Mist Ball. ' + mistBallDurationNote + ' Infernal Rage, Ice Spinner and Steel Roller cannot end this transition early.',
 		'Cooling counts even on a miss, immunity or Protect. Mist Ball still needs to deal damage. Draco Meteor and Dragon Energy undo one cooling use; Devastating Drake resets cooling.',
 		'Ordinary field setters cannot replace Dragon’s Den.',
 		'After reaching Volcanic, one more cooling use turns it into Cave.',
@@ -135,7 +136,7 @@ export const FieldTransitionExtraNotes: Record<string, string[]> = Object.fromEn
 Object.assign(FieldTransitionExtraNotes, {
 	dragonsdenterrain: [
 		'Ordinary field setters cannot replace Dragon’s Den.',
-		'Mist Ball’s Fairy Tale lasts 5 turns; clearing moves cannot end it early.',
+		'Clearing moves cannot end Mist Ball’s Fairy Tale early.',
 		'After reaching Volcanic, one more cooling use turns it into Cave.',
 	],
 	caveterrain: [

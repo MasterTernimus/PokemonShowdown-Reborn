@@ -7,9 +7,9 @@ const { AbilityComponents } = require('../../../dist/data/ability-components');
 describe('Hot Streak and False Salvation', () => {
 	let battle;
 	const mon = (ability = 'No Ability', species = 'Mew') => ({ species, ability, moves: ['splash', 'swordsdance', 'shellsmash', 'sonicboom'] });
-	function start(ability = 'Hot Streak', doubles = false, species = 'Mew') {
+	function start(ability = 'Hot Streak', doubles = false, species = 'Mew', set = {}) {
 		battle = common.createBattle({ formatid: doubles ? 'gen9nofielddoublesbattle' : 'gen9nofieldsinglesgame' }, [
-			[mon(ability, species), mon(), mon()], [mon(), mon(), mon()],
+			[{ ...mon(ability, species), ...set }, mon(), mon()], [mon(), mon(), mon()],
 		]);
 		battle.makeChoices('team 123', 'team 123');
 		return [battle.p1.active[0], battle.p2.active[0], battle.p1.active[1], battle.p2.active[1]];
@@ -29,6 +29,59 @@ describe('Hot Streak and False Salvation', () => {
 		assert.deepEqual(Dex.species.get('Audino-Mega').passives, ['friendguard']);
 		assert.deepEqual(Dex.species.get('Audino').abilities, { 0: 'Vital Signs', 1: 'Regenerator', H: 'Triage' });
 	});
+	for (const species of ['Crabominable', 'Scrafty', 'Tauros', 'Tauros-Paldea-Combat', 'Tauros-Paldea-Blaze', 'Tauros-Paldea-Aqua']) {
+		it(species + ' can activate Jackpot with its selected Hot Streak', () => {
+			const ability = Dex.species.get(species).abilities.S;
+			assert.equal(ability, 'Hot Streak');
+			const [user, foe] = start(ability, false, species);
+			battle.randomChance = (n, d) => (n === 1 && d === 5) || n >= d;
+			attack(user, foe);
+			assert.equal(user.volatiles.jackpot?.turns, 4);
+		});
+	}
+	for (const move of ['tackle', 'splash']) {
+		it('guarantees Jackpot immediately on Z-' + move, () => {
+			const [p] = start('Hot Streak', false, 'Tauros', { item: 'Normalium Z', moves: [move] });
+			p.hp = 1;
+			battle.randomChance = (n, d) => n >= d;
+			battle.makeChoices('move 1 zmove', 'move splash');
+			assert.equal(messageCount('The restless gambler hit the jackpot!'), 1);
+			assert.equal(p.volatiles.jackpot.turns, 3);
+			assert.equal(p.hp, 1 + Math.floor(p.maxhp / 4));
+		});
+	}
+	it('keeps an active Jackpot timer when using a Z-Move', () => {
+		const [p] = start('Hot Streak', false, 'Tauros', { item: 'Normalium Z' });
+		p.addVolatile('jackpot');
+		battle.makeChoices('move splash', 'move splash');
+		battle.makeChoices('move splash zmove', 'move splash');
+		assert.equal(p.volatiles.jackpot.turns, 2);
+		assert.equal(messageCount('The restless gambler hit the jackpot!'), 1);
+	});
+	it('only grants the Z-Move trigger to an active Hot Streak', () => {
+		const [p] = start('Hot Streak', false, 'Tauros', { item: 'Normalium Z' });
+		p.addVolatile('gastroacid');
+		battle.makeChoices('move splash zmove', 'move splash');
+		assert(!p.volatiles.jackpot);
+	});
+	for (const [species, stone] of [['Scrafty', 'Scraftinite'], ['Crabominable', 'Crabominite']]) {
+		it(species + ' finishes the original Jackpot after Mega Evolution', () => {
+			const [p, foe] = start('Hot Streak', false, species, { item: stone });
+			battle.randomChance = (n, d) => (n === 1 && d === 5) || n >= d;
+			attack(p, foe);
+			battle.makeChoices('move splash', 'move splash');
+			battle.makeChoices('move splash mega', 'move splash');
+			assert.equal(p.species.name, species + '-Mega');
+			assert.equal(p.volatiles.jackpot.turns, 2);
+			for (const remaining of [1, 0]) {
+				p.hp = 1;
+				battle.makeChoices('move splash', 'move splash');
+				assert.equal(p.hp, 1 + Math.floor(p.maxhp / 4));
+				assert.equal(p.volatiles.jackpot?.turns || 0, remaining);
+			}
+			assert.equal(messageCount('The restless gambler hit the jackpot!'), 1);
+		});
+	}
 	it('rolls exactly 1/5 once per turn across hits, targets, and additional moves', () => {
 		const [p, foe] = start('Hot Streak', true);
 		let rolls = 0;

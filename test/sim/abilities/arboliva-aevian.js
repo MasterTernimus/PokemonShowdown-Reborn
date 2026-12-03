@@ -35,7 +35,7 @@ const levels = {
 	blizzard: 78,
 };
 const machine =
-	'auroraveil blizzard bulletseed charm chillingwater darkpulse earthpower energyball frostbreath gigadrain grassknot helpinghand icebeam icespinner iciclecrash iciclespear icywind lashout leafstorm magicalleaf nastyplot seedbomb snarl solarbeam solarblade sunnyday swift synthesis taunt torment weatherball memento'.split(
+	'auroraveil blizzard bulletseed charm chillingwater darkpulse earthpower energyball frostbreath gigadrain grassknot helpinghand icebeam icespinner iciclecrash iciclespear icywind lashout leafstorm magicalleaf nastyplot seedbomb sheercold snarl solarbeam solarblade sunnyday swift synthesis taunt torment weatherball memento'.split(
 		' '
 	);
 describe('Arboliva-Aevian approved independent form', () => {

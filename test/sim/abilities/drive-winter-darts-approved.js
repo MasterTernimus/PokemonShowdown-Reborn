@@ -19,13 +19,20 @@ function power(p, q, move = 'dragondarts', bp = 60) {
 }
 describe('Approved Darts, Drive and Mamoswine packages', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
-	it('sets 60 power per dart and applies Technician exactly once', () => {
+	it('keeps Dragon Darts at 60 power per dart and avoids Rocky Helmet on contact attacks', () => {
 		const [p, q] = start('Dreepy Vanguard');
+		assert.deepEqual(AbilityComponents.dreepyvanguard, ['stalwart', 'longreach']);
 		assert.equal(Dex.moves.get('dragondarts').basePower, 60);
-		assert.equal(power(p, q), 90);
-		assert.equal(power(p, q, 'tackle', 61), 61);
-		p.addVolatile('gastroacid', q);
 		assert.equal(power(p, q), 60);
+		assert.equal(power(p, q, 'tackle', 40), 40);
+		q.setItem('rockyhelmet');
+		const hp = p.hp, targetHP = q.hp;
+		battle.actions.useMove('tackle', p, { target: q });
+		assert(q.hp < targetHP);
+		assert.equal(p.hp, hp);
+		p.addVolatile('gastroacid', q);
+		battle.actions.useMove('tackle', p, { target: q });
+		assert(p.hp < hp);
 	});
 	it('keeps the two darts split across the opposing active targets', () => {
 		const [p, q] = start('Dreepy Vanguard', 'Mew', true), ally = battle.p2.active[1];
@@ -34,7 +41,7 @@ describe('Approved Darts, Drive and Mamoswine packages', () => {
 		assert(q.hp < q.maxhp && ally.hp < ally.maxhp);
 		assert.equal(q.maxhp - q.hp, ally.maxhp - ally.hp);
 	});
-	it('does not double Technician when the same primitive is also a passive', () => {
+	it('still applies Technician when granted by a separate passive', () => {
 		const [p, q] = start('Dreepy Vanguard');
 		p.getPassives = () => ['technician'];
 		assert.equal(power(p, q), 90);

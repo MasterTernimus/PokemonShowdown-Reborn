@@ -7323,7 +7323,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	guaranteedsecondarymod: {
 		effectType: 'Rule',
 		name: 'Guaranteed Secondary Mod',
-		desc: "All moves' secondary effect chances are set to 100% (Tri Attack and Dire Claw set a random status; Poison Touch is not a real secondary and remains at 30%).",
+		desc: "All moves' secondary effect chances are set to 100%. Tri Attack inflicts its beam's status or a random one on a Normal hit. Dire Claw inflicts a random status. Poison Touch remains at 30%.",
 		onModifyMove(move) {
 			if (move.secondaries) {
 				this.debug('Freeze test: Guaranteeing secondary');

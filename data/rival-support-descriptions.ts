@@ -13,8 +13,8 @@ export const RivalSupportDescriptions = {
 	},
 	rivalresolve: {
 		name: 'Rival Resolve',
-		shortDesc: 'Poisons on entry; protected Poison Heal; Poison attacks are at most resisted.',
-		desc: 'On genuine entry, becomes regularly poisoned if status-free. Full local Poison Heal prevents poison damage and restores 1/8 base max HP, including its Corrosive, Wasteland, Corrosive Mist and Murkwater field recovery. Only this passive recovery bypasses healing prevention; it cannot revive or exceed max HP. Incoming Poison-type attacks are at most 0.5x effective after offensive matchup overrides; immunity and stronger resistance remain. Dragon-type Drake Fang is not Poison.',
+		shortDesc: 'Heals 1/8 max HP from poison, even through Heal Block. Resists Poison attacks.',
+		desc: 'Full local Poison Heal prevents poison damage and restores 1/8 base max HP, including its Corrosive, Wasteland, Corrosive Mist and Murkwater field recovery. Only this passive recovery bypasses healing prevention; it cannot revive or exceed max HP. Incoming Poison-type attacks are at most 0.5x effective after offensive matchup overrides; immunity and stronger resistance remain. Dragon-type Drake Fang is not Poison.',
 	},
 	rivalmalice: {
 		name: 'Rival Malice',
@@ -29,8 +29,8 @@ export const RivalSupportDescriptions = {
 	},
 	toxicarmor: {
 		name: 'Toxic Armor',
-		shortDesc: 'Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.',
-		desc: 'Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.',
+		shortDesc: 'Toxic Boost + Battle Armor. Poisons Zangoose on Mega Evolution.',
+		desc: 'On Mega Evolution, Zangoose poisons itself if it has no status. Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.',
 	},
 	apexvenom: {
 		name: 'Apex Venom',

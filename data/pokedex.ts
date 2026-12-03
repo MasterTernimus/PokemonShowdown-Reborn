@@ -3265,7 +3265,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Normal'],
 		gender: 'M',
 		baseStats: { hp: 85, atk: 110, def: 105, spa: 40, spd: 90, spe: 110 },
-		abilities: { 0: 'Bull Rush', 1: 'Gluttony', H: 'Brute Force' },
+		abilities: { 0: 'Bull Rush', 1: 'Gluttony', H: 'Brute Force', S: 'Hot Streak' },
 		heightm: 1.4,
 		weightkg: 88.4,
 		color: 'Brown',
@@ -3281,7 +3281,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Fighting'],
 		gender: 'M',
 		baseStats: { hp: 85, atk: 120, def: 115, spa: 30, spd: 90, spe: 100 },
-		abilities: { 0: 'Bull Rush', 1: 'Gluttony', H: 'Ultra Ego' },
+		abilities: { 0: 'Bull Rush', 1: 'Gluttony', H: 'Ultra Ego', S: 'Hot Streak' },
 		heightm: 1.4,
 		weightkg: 115,
 		color: 'Black',
@@ -3295,7 +3295,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Fighting', 'Fire'],
 		gender: 'M',
 		baseStats: { hp: 85, atk: 120, def: 115, spa: 30, spd: 90, spe: 100 },
-		abilities: { 0: 'Bull Rush', 1: 'Gluttony', H: 'Fire Mane' },
+		abilities: { 0: 'Bull Rush', 1: 'Gluttony', H: 'Fire Mane', S: 'Hot Streak' },
 		heightm: 1.4,
 		weightkg: 85,
 		color: 'Black',
@@ -3309,7 +3309,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Fighting', 'Water'],
 		gender: 'M',
 		baseStats: { hp: 85, atk: 120, def: 115, spa: 30, spd: 90, spe: 100 },
-		abilities: { 0: 'Bull Rush', 1: 'Gluttony', H: 'Thick Fat' },
+		abilities: { 0: 'Bull Rush', 1: 'Gluttony', H: 'Thick Fat', S: 'Hot Streak' },
 		heightm: 1.4,
 		weightkg: 110,
 		color: 'Black',
@@ -7295,7 +7295,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		num: 332,
 		name: 'Cacturne',
 		types: ['Grass', 'Dark'],
-		baseStats: { hp: 75, atk: 145, def: 70, spa: 90, spd: 70, spe: 85 },
+		baseStats: { hp: 75, atk: 135, def: 70, spa: 120, spd: 70, spe: 80 },
 		abilities: { 0: 'Scarecrow', 1: 'Solar Rush', H: 'Storm Drain' },
 		heightm: 1.3,
 		weightkg: 77.4,
@@ -7312,7 +7312,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		baseSpecies: 'Cacturne',
 		forme: 'Alt',
 		types: ['Grass', 'Dark'],
-		baseStats: { hp: 75, atk: 145, def: 70, spa: 90, spd: 70, spe: 85 },
+		baseStats: { hp: 75, atk: 135, def: 70, spa: 120, spd: 70, spe: 80 },
 		abilities: { 0: 'Scarecrow', 1: 'Solar Rush', H: 'Storm Drain' },
 		heightm: 1.3,
 		weightkg: 77.4,
@@ -7367,7 +7367,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Zangoose',
 		types: ['Normal', 'Fighting'],
 		baseStats: { hp: 75, atk: 115, def: 80, spa: 75, spd: 70, spe: 95 },
-		abilities: { 0: 'Venom Armor', 1: 'Violent Rush', H: 'Scrappy' },
+		abilities: { 0: 'Quick Feet', 1: 'Toxic Boost', H: 'Scrappy' },
 		heightm: 1.3,
 		weightkg: 40.3,
 		color: 'White',
@@ -12472,7 +12472,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Scrafty',
 		types: ['Dark', 'Fighting'],
 		baseStats: { hp: 65, atk: 90, def: 115, spa: 45, spd: 115, spe: 58 },
-		abilities: { 0: 'Shed Skin', 1: 'Moxie', H: 'Intimidate' },
+		abilities: { 0: 'Shed Skin', 1: 'Moxie', H: 'Intimidate', S: 'Hot Streak' },
 		heightm: 1.1,
 		weightkg: 30,
 		color: 'Red',
@@ -16551,7 +16551,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Crabominable',
 		types: ['Fighting', 'Ice'],
 		baseStats: { hp: 97, atk: 132, def: 97, spa: 62, spd: 87, spe: 43 },
-		abilities: { 0: 'Hyper Cutter', 1: 'Iron Fist', H: 'Anger Point' },
+		abilities: { 0: 'Hyper Cutter', 1: 'Iron Fist', H: 'Anger Point', S: 'Hot Streak' },
 		heightm: 1.7,
 		weightkg: 180,
 		color: 'White',
@@ -25244,8 +25244,6 @@ Pokedex.reuniclus.abilities!['0'] = 'Cellular Concord';
 Pokedex.mrmimegalar.abilities!['0'] = 'Invisible Wall';
 Pokedex.mrmime.abilities!.H = 'Trick Performer';
 Pokedex.mrrime.abilities!['0'] = 'Tap Tempo';
-
-Pokedex.zangoose.abilities!['1'] = 'Toxic Boost';
 
 Pokedex.mrmime.abilities!['1'] = 'Silent Act';
 Pokedex.mrrime.abilities!['1'] = 'Curtain Call';

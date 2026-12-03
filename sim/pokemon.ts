@@ -54,6 +54,7 @@ interface MoveSlot {
 interface Attacker {
 	source: Pokemon;
 	damage: number;
+	contact?: boolean;
 	soundTurn?: number;
 	thisTurn: boolean;
 	move?: ID;
@@ -1141,6 +1142,7 @@ export class Pokemon {
 		this.attackedBy.push({
 			source,
 			damage: damageNumber,
+			contact: damageNumber > 0 && this.battle.checkMoveMakesContact(move, source, this),
 			soundTurn: damageNumber > 0 && move.flags.sound ? this.battle.turn : undefined,
 			move: move.id,
 			thisTurn: true,

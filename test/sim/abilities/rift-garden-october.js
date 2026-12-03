@@ -38,7 +38,7 @@ describe('Rift Garden lifetime and components', () => {
 			assert.equal(battle.field.terrain, 'flowergarden2');
 			assert.equal(battle.field.auraField, '');
 			assert(p.m.riftGardenUsed);
-			assert.equal(battle.field.terrainState.duration, 5);
+			assert.equal(battle.field.terrainState.duration, 6);
 		});
 	it('replaces an eligible full field rather than creating an aura, and restores it on expiry', () => {
 		const [p] = setup('Lilligant', 'gen9freeforall4pmistyfieldadrienn');
@@ -47,7 +47,7 @@ describe('Rift Garden lifetime and components', () => {
 		assert.equal(f.auraField, '');
 		assert.equal(f.terrainState.duration, 5);
 		assert(!f.terrainState.permanent);
-		for (let i = 0; i < 9; i++)
+		for (let i = 0; i < 13; i++)
 			battle.makeChoices('move splash', 'move splash', 'move splash', 'move splash');
 		assert.equal(f.terrain, 'mistyterrain');
 	});
@@ -73,23 +73,23 @@ describe('Rift Garden lifetime and components', () => {
 		assert.equal(battle.field.terrainState.duration, 3);
 		assert(p.m.riftGardenUsed);
 	});
-	it('adds stage gains or the standard one-turn transition bonus, without refreshing max stage', () => {
+	it('adds two turns per stage change, without refreshing max stage', () => {
 		const [p, t] = setup();
 		const f = activate(p);
 		grow(p);
-		assert.equal(f.terrainState.duration, 6);
+		assert.equal(f.terrainState.duration, 7);
 		t.setAbility('Ripen');
 		grow(t);
 		assert.equal(f.terrain, 'flowergarden4');
-		assert.equal(f.terrainState.duration, 8);
-		grow(p);
 		assert.equal(f.terrainState.duration, 9);
-		assert.equal(grow(p), false);
-		assert.equal(f.terrainState.duration, 9);
-		f.changeTerrain('flowergarden3', p, null, true);
-		assert.equal(f.terrainState.duration, 10);
 		grow(p);
 		assert.equal(f.terrainState.duration, 11);
+		assert.equal(grow(p), false);
+		assert.equal(f.terrainState.duration, 11);
+		f.changeTerrain('flowergarden3', p, null, true);
+		assert.equal(f.terrainState.duration, 13);
+		grow(p);
+		assert.equal(f.terrainState.duration, 15);
 		assert.equal(f.terrainStack.length, 1);
 	});
 	it('keeps the field-owned growth bonus after the setter leaves and never resets its creation budget', () => {
@@ -98,7 +98,7 @@ describe('Rift Garden lifetime and components', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		const before = f.terrainState.duration;
 		grow(t);
-		assert.equal(f.terrainState.duration, before + 1);
+		assert.equal(f.terrainState.duration, before + 2);
 		battle.makeChoices('switch 2', 'move splash');
 		p.setAbility('No Ability');
 		p.setAbility('Rift Dancer');
@@ -112,9 +112,9 @@ describe('Rift Garden lifetime and components', () => {
 		const f = activate(p);
 		grow(p);
 		grow(p);
-		assert.equal(f.terrainState.duration, 7);
+		assert.equal(f.terrainState.duration, 9);
 		assert.equal(f.terrainStack.filter(s => s.riftGarden).length, 1);
-		for (let i = 0; i < 9; i++)
+		for (let i = 0; i < 13; i++)
 			battle.makeChoices('move splash', 'move splash', 'move splash', 'move splash');
 		assert.equal(f.terrain, 'mistyterrain');
 	});
@@ -127,10 +127,10 @@ describe('Rift Garden lifetime and components', () => {
 		f.changeTerrain('flowergarden1', p, null, false);
 		const before = f.terrainState.duration;
 		grow(p);
-		assert.equal(f.terrainState.duration, before + 1);
+		assert.equal(f.terrainState.duration, before + 2);
 		assert(!f.terrainState.riftGarden);
 	});
-	it('ignition and dousing each add the standard transition turn', () => {
+	it('ignition and dousing each add the standard two-turn bonus', () => {
 		const [p] = setup();
 		const f = activate(p);
 		grow(p);
@@ -141,9 +141,9 @@ describe('Rift Garden lifetime and components', () => {
 		assert(f.terrainState.riftGarden);
 		f.douseFlowerGarden(p);
 		assert.equal(f.terrain, 'flowergarden3');
-		assert.equal(f.terrainState.duration, before + 2);
+		assert.equal(f.terrainState.duration, before + 4);
 		grow(p);
-		assert.equal(f.terrainState.duration, before + 3);
+		assert.equal(f.terrainState.duration, before + 6);
 	});
 	it('restores full Chlorophyll Speed conditions and retains Dancer copying without Opportunist', () => {
 		const [p, t] = setup();

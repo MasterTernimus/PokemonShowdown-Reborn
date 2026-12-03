@@ -178,7 +178,7 @@ describe('Field audit regressions', () => {
 		if (outcome === 'miss')battle.onEvent('Accuracy', battle.format, () => 0);
 		if (outcome === 'hit')battle.onEvent('Accuracy', battle.format, () => true);
 		battle.makeChoices('move heatwave', outcome === 'protect' ? 'move protect' : 'move splash');
-		assert.equal(battle.field.terrain, outcome === 'hit' ? 'rifteclipseterrain' : 'coldeclipseterrain');
+		assert.equal(battle.field.terrain, 'rifteclipseterrain');
 	});
 	for (const field of ['coldeclipseterrain', 'infernaleclipseterrain'])it('completed Geomancy changes ' + field + ' to permanent Starlight', () => {
 		const [source] = setup('geomancy'); battle.field.setTerrain(field, source);

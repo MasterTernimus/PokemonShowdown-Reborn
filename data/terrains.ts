@@ -1138,7 +1138,9 @@ export const Terrains: { [k: string]: TerrainData } = {
 				// Cooling changes the environment even when the attack does not damage its target.
 				if (!denCooling[move.id] && (!move.totalDamage || move.totalDamage <= 0)) return;
 				if (move.id === 'mistball') {
-					if (this.field.changeTerrain('fairytaleterrain', source, move)) this.add('-message', 'Mist Ball transformed the field for 5 turns!');
+					if (this.field.changeTerrain('fairytaleterrain', source, move)) {
+						this.add('-message', `Mist Ball transformed the field for ${this.field.terrainState.duration} turns!`);
+					}
 					return;
 				}
 				if (move.id === 'sparklingaria') {

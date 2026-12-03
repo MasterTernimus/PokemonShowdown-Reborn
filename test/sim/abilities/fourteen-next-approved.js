@@ -59,7 +59,7 @@ describe('Fourteen approved roster refinements', () => {
 			['taurospaldeablaze', 'Fire Mane'],
 			['taurospaldeaaqua', 'Thick Fat'],
 		])
-			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Rousing Feast', H: h });
+			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Rousing Feast', H: h, S: 'Hot Streak' });
 		const m = require('../../../dist/sim/custom-calculator').calculatorMetadata();
 		for (const [id, a] of Object.entries(slots))
 			assert.deepEqual(m.species.find(p => p.name === Dex.species.get(id).name).abilities, a);

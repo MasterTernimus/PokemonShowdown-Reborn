@@ -1571,8 +1571,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	toxicarmor: {
 		name: 'Toxic Armor',
-		shortDesc: 'Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.',
-		desc: 'Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.',
+		shortDesc: 'Toxic Boost + Battle Armor. Poisons Zangoose on Mega Evolution.',
+		desc: 'On Mega Evolution, Zangoose poisons itself if it has no status. Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.',
 	},
 	corrosiveburn: {
 		name: 'Corrosive Burn',
@@ -3775,7 +3775,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	riftdancer: {
 		name: 'Rift Dancer',
-		desc: 'Chlorophyll + Dancer + Overgrow. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Each actual stage gained adds 1 remaining turn to this garden, including re-growth; lowering a stage or trying to grow at maximum adds nothing. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.',
+		desc: 'Chlorophyll + Dancer + Overgrow. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Each change of stage extends the temporary garden by 2 turns, including regrowth. Growth at maximum stage leaves the timer unchanged. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.',
 		shortDesc:
 			'Chlorophyll + Dancer + Overgrow; growing Garden; once/battle half-HP guard + 25% heal.',
 	},

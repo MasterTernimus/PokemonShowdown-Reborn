@@ -7,7 +7,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	riftopening: {
 		name: 'Rift Opening',
 		shortDesc: 'Creates Rift Aura; another use develops Rift Eclipse.',
-		desc: 'On an empty field without Rift Aura, creates full Rift Eclipse for 5 turns, or 8 with Amplifield Rock. Over another field, creates Rift Aura for the same duration without replacing the base field. If Rift Aura is already active, a successful use instead develops full Rift Eclipse, consuming the Aura and preserving its remaining turns; Rift Herald is not required. Does not refresh an existing full Rift Eclipse. Normal Aura, field and development restrictions apply; blocked development leaves the Aura intact.',
+		desc: 'On an empty field without Rift Aura, creates full Rift Eclipse for 5 turns, or 8 with Amplifield Rock. Over another field, creates Rift Aura for the same duration without replacing the base field. If Rift Aura is already active, a successful use instead develops full Rift Eclipse, consuming the Aura and preserving its remaining turns unless the underlying field is temporary, in which case its remaining turns plus two are used; Rift Herald is not required. Does not refresh an existing full Rift Eclipse. Normal Aura, field and development restrictions apply; blocked development leaves the Aura intact.',
 	},
 	deluge: {
 		name: 'Deluge',
@@ -312,8 +312,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	aurorabeam: {
 		name: 'Aurora Beam',
-		desc: "Has a 10% chance to lower the target's Attack by 1 stage.",
-		shortDesc: "10% chance to lower the target's Attack by 1.",
+		desc: 'Ice unless Fairy is super effective and has the better matchup. A 10% roll lowers Attack by one stage on an Ice hit or Sp. Atk on a Fairy hit.',
+		shortDesc: 'Ice or Fairy. 10% to lower Atk (Ice) or SpA (Fairy).',
 		gen1: {
 			desc: "Has a 33% chance to lower the target's Attack by 1 stage.",
 			shortDesc: "33% chance to lower the target's Attack by 1.",
@@ -1236,8 +1236,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	crosschop: {
 		name: 'Cross Chop',
-		desc: 'Has a higher chance for a critical hit.',
-		shortDesc: 'High critical hit ratio.',
+		desc: 'High critical-hit rate. Base accuracy rises to 100% if the target damaged the user with a contact move this turn.',
+		shortDesc: 'High crit. 100% base accuracy after contact from the target.',
 	},
 	crosspoison: {
 		name: 'Cross Poison',
@@ -2907,8 +2907,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	hail: {
 		name: 'Hail',
-		desc: 'For 5 turns, the weather becomes Hail. At the end of each turn except the last, all active Pokemon lose 1/16 of their maximum HP, rounded down, unless they are an Ice type or have the Ice Body, Magic Guard, Overcoat, or Snow Cloak Abilities. Lasts for 8 turns if the user is holding Icy Rock. Fails if the current weather is Hail.',
-		shortDesc: 'For 5 turns, hail crashes down.',
+		desc: 'Summons Hail. Each turn Hail remains active at turn end, exposed Pokémon lose 1/16 max HP, or 1/8 on Cold Eclipse. Ice and Ghost types are immune. Fairy Tale also protects Steel, Dragon and Fire types. Weather protection such as Overcoat or Safety Goggles prevents the damage. Normally lasts 5 turns, or 8 with Icy Rock.',
+		shortDesc: 'Hail chips 1/16 max HP each turn. Cold Eclipse doubles the damage.',
 		gen4: {
 			desc: 'For 5 turns, the weather becomes Hail. At the end of each turn except the last, all active Pokemon lose 1/16 of their maximum HP, rounded down, unless they are an Ice type or have the Ice Body, Magic Guard, or Snow Cloak Abilities. Lasts for 8 turns if the user is holding Icy Rock. Fails if the current weather is Hail.',
 		},
@@ -3531,8 +3531,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	karatechop: {
 		name: 'Karate Chop',
-		desc: 'Has a higher chance for a critical hit.',
-		shortDesc: 'High critical hit ratio.',
+		desc: 'High critical-hit rate. Always crits against a target with a positive Defense stage unless critical hits are prevented.',
+		shortDesc: 'High crit. Always crits against boosted Defense.',
 	},
 	kinesis: {
 		name: 'Kinesis',
@@ -3872,7 +3872,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	magnetbomb: {
 		name: 'Magnet Bomb',
-		shortDesc: 'This move does not check accuracy.',
+		desc: 'Uses the higher staged attacking stat, Special on a tie. Becomes Electric against an airborne target if Electric has a better type matchup than Steel. Bypasses accuracy checks.',
+		shortDesc: 'Adaptive. Steel or Electric against airborne foes. Never misses.',
 	},
 	magneticflux: {
 		name: 'Magnetic Flux',
@@ -4602,8 +4603,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	octazooka: {
 		name: 'Octazooka',
-		desc: "Has a 50% chance to lower the target's accuracy by 1 stage.",
-		shortDesc: "50% chance to lower the target's accuracy by 1.",
+		desc: 'Clears the target’s positive evasion stages on hit. Wasteland also rolls its status effects.',
+		shortDesc: 'Clears the target’s positive evasion stages on hit.',
 	},
 	octolock: {
 		name: 'Octolock',
@@ -5878,8 +5879,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	signalbeam: {
 		name: 'Signal Beam',
-		desc: 'Has a 10% chance to confuse the target.',
-		shortDesc: '10% chance to confuse the target.',
+		desc: 'Has a 20% chance to lower the higher of the target’s stage-adjusted Attack and Sp. Atk by one stage. Lowers Sp. Atk on a tie.',
+		shortDesc: '20% to lower the target’s higher offense. Ties lower SpA.',
 	},
 	silktrap: {
 		name: 'Silk Trap',
@@ -6028,7 +6029,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	slam: {
 		name: 'Slam',
-		shortDesc: 'No additional effect.',
+		desc: 'Grounds an airborne target on hit until it switches out, like Smack Down.',
+		shortDesc: 'Grounds airborne targets on hit.',
 	},
 	slash: {
 		name: 'Slash',
@@ -7208,8 +7210,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	triattack: {
 		name: 'Tri Attack',
-		desc: 'Has a 20% chance to either burn, freeze, or paralyze the target. In Free-for-All battles, this move hits all adjacent foes at full power.',
-		shortDesc: '20% status. FFA: hits all adjacent foes at full power.',
+		desc: 'Uses Fire, Ice or Electric if one is the unique strongest super-effective type against the chosen target. Otherwise it stays Normal. On hit, it has a 20% chance to burn (Fire), freeze (Ice), or paralyze (Electric). The Normal hit picks one of the three at random. In Free-for-All the same beam hits all adjacent foes at full power.',
+		shortDesc: 'Best unique Fire/Ice/Electric weakness, else Normal. 20% status.',
 		gen2: {
 			desc: 'This move selects burn, freeze, or paralysis at random, and has a 20% chance to inflict the target with that status. If the target is frozen and burn was selected, it thaws out.',
 		},

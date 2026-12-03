@@ -79,7 +79,7 @@ describe('Frozen Aura remains separate from Snowscape and Eclipse fields', () =>
 		battle.actions.useMove('naturepower', p, { target: q });
 		assert(battle.log.some(x => x.includes('|move|p1a: Mew|Ice Beam|')));
 	});
-	for (const id of ['blizzard', 'freezeshock', 'iceburn', 'subzeroslammer'])
+	for (const id of ['icebeam', 'freezeshock', 'iceburn', 'subzeroslammer'])
 		it(id + ' cannot promote Frozen Aura', () => {
 			const [p, q] = setup();
 			aura(p);
