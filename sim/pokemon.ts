@@ -879,7 +879,7 @@ export class Pokemon {
 
 	/** Get targets for Dragon Darts */
 	getSmartTargets(target: Pokemon, move: ActiveMove) {
-		const target2 = target.adjacentAllies()[0];
+		const target2 = target.adjacentAllies().find(ally => !ally.volatiles['commanding']);
 		if (!target2 || target2 === this || !target2.hp) {
 			move.smartTarget = false;
 			return [target];
@@ -947,6 +947,7 @@ export class Pokemon {
 			// falls through
 		case 'allAdjacentFoes':
 			targets.push(...this.adjacentFoes());
+			targets = targets.filter(pokemon => !pokemon.volatiles['commanding']);
 			if (targets.length && !targets.includes(target)) {
 				this.battle.retargetLastMove(targets[targets.length - 1]);
 			}
@@ -965,6 +966,9 @@ export class Pokemon {
 				if (!possibleTarget) return { targets: [], pressureTargets: [] };
 				target = possibleTarget;
 			}
+			// A foe aiming at a swallowed Tatsugiri targets its current Dondozo instead.
+			const host = target.volatiles['commanding']?.source;
+			if (host?.hp && host.isActive && !this.isAlly(target)) target = host;
 			if (this.battle.activePerHalf > 1 && !move.tracksTarget) {
 				const isCharging =
 						move.flags['charge'] &&

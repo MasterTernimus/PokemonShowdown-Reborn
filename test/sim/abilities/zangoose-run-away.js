@@ -34,7 +34,7 @@ describe('Regular Zangoose scoped Run Away replacement', () => {
 	});
 	for (const [species, ability, protect] of [
 		['Zangoose', 'Venom Armor', false],
-		['Zangoose-Mega', 'Toxic Armor', true],
+		['Zangoose-Mega', 'Toxic Armor', false],
 		['Mew', 'Venom Armor', true],
 	])
 		it(species + ' retains the intended Attack-drop scope', () => {

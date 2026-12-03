@@ -33,9 +33,9 @@ describe('Composite and field audit fixes', () => {
 		assert(p.hasAbility('flamebody'));
 		assert(p.hasAbility('flashfire'));
 	});
-	it('copied Toxic Armor retains Dual Wield and Violent Rush without removed Poison Heal', () => {
+	it('copied Toxic Armor grants Toxic Boost and Battle Armor', () => {
 		const p = setup('Perfect Foresight', 'Toxic Armor');
-		assert(p.hasAbility('dualwield')); assert(p.hasAbility('violentrush'));
+		assert(p.hasAbility('toxicboost')); assert(p.hasAbility('battlearmor'));
 		assert(!p.hasAbility('poisonheal'));
 	});
 	for (const field of ['watersurfaceterrain', 'underwaterterrain', 'midnightzoneterrain']) {

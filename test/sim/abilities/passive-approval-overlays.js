@@ -216,7 +216,9 @@ const reviewedStats = {
 	cinccinodeso: [75, 110, 85, 70, 85, 125],
 	toxicroak: [83, 121, 70, 111, 70, 95],
 	toxicroakdeso: [83, 121, 70, 111, 70, 95],
-	sevipermega: [75, 140, 120, 90, 120, 65],
+	zangoose: [75, 115, 80, 75, 70, 95],
+	zangoosemega: [75, 135, 135, 90, 105, 70],
+	sevipermega: [75, 140, 125, 90, 120, 60],
 	staraptor: [85, 120, 80, 50, 70, 105],
 	staraptormega: [85, 140, 110, 60, 100, 115],
 };

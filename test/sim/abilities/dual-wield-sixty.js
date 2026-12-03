@@ -19,7 +19,7 @@ describe('Dual Wield uniform sixty-percent hits', () => {
 		b = null;
 	});
 	for (const mode of ['singles', 'doubles', 'freeforall'])
-		for (const ability of ['Dual Wield', 'Venom Armor', 'Toxic Armor', 'Apex Cleave'])
+		for (const ability of ['Dual Wield', 'Venom Armor', 'Apex Cleave'])
 			for (const passive of [false, true])
 				it(mode + '/' + ability + '/passive=' + passive, () => {
 					const [p, q] = setup(ability);
@@ -41,17 +41,6 @@ describe('Dual Wield uniform sixty-percent hits', () => {
 		const m = Dex.getActiveMove('metalclaw');
 		b.runEvent('ModifyMove', p, q, m, m);
 		assert.equal(m.multihit, 2);
-		for (const hit of [1, 2]) {
-			m.hit = hit;
-			assert.equal(b.runEvent('BasePower', p, q, m, 100), 60);
-		}
-	});
-	it('priority preparation changes priority without changing hit power', () => {
-		const [p, q] = setup('Toxic Armor');
-		p.m.toxicPreparation = b.turn;
-		const m = Dex.getActiveMove('metalclaw');
-		assert.equal(b.runEvent('ModifyPriority', p, q, m, 0), 1);
-		b.runEvent('ModifyMove', p, q, m, m);
 		for (const hit of [1, 2]) {
 			m.hit = hit;
 			assert.equal(b.runEvent('BasePower', p, q, m, 100), 60);

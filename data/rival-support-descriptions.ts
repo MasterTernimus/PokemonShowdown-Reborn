@@ -29,8 +29,8 @@ export const RivalSupportDescriptions = {
 	},
 	toxicarmor: {
 		name: 'Toxic Armor',
-		shortDesc: 'Dual Wield + opening Violent Rush; blocks Intimidate; priority preparation.',
-		desc: 'Full local Dual Wield, Metal Claw with two 60%-power hits, and opening Violent Rush. Immune to Intimidate regardless of status. Other opposing and self-inflicted Attack drops still apply. A native positive-priority damaging attack that damages opposing HP prepares the next eligible Dual Wield attack on the following turn for +1 priority. Consumes on attempt, including miss, protection or immunity; expires at that turn end and clears on switching. No stacking, generated attacks, Z/Max attacks or self-rearming from the granted priority. Cannot be suppressed, replaced or bypassed by Mold Breaker.',
+		shortDesc: 'Toxic Boost + Battle Armor. Poison doubles physical power. Blocks critical hits.',
+		desc: 'Poison doubles physical move power. While unpoisoned, Corrosive, Murkwater Surface and Wasteland grant 1.5x physical power. Battle Armor prevents critical hits, reduces attack damage by 20% where its field protection applies, grants +2 Defense when a foe lowers a stat, and grants +1 Defense on Fairy Tale entry.',
 	},
 	apexvenom: {
 		name: 'Apex Venom',

@@ -124,15 +124,15 @@ describe('Approved Vendetta, poison armor and Mienshao', () => {
 		hit(q, p);
 		assert(!q.volatiles.taunt);
 	});
-	it('Toxic Armor remains unsuppressible and blocks only Intimidate', () => {
+	it('Toxic Armor can be suppressed by Gastro Acid', () => {
 		const [p, q] = setup('Toxic Armor');
 		p.status = 'tox';
-		b.actions.runMove(Dex.getActiveMove('gastroacid'), q, q.getLocOf(p));
-		assert(!p.ignoringAbility());
+		b.actions.useMove('gastroacid', q, { target: p });
+		assert(p.ignoringAbility());
 		b.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
-		assert.equal(p.boosts.atk, 0);
-		b.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
 		assert.equal(p.boosts.atk, -1);
+		b.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
+		assert.equal(p.boosts.atk, -2);
 	});
 	it('Mienshao Infiltrator actually bypasses Substitute', () => {
 		const [p, q] = setup('Infiltrator', 'Mienshao');
@@ -152,19 +152,19 @@ describe('Approved Vendetta, poison armor and Mienshao', () => {
 					p.boosts.atk,
 					ability === 'Venom Armor' && ['psn', 'tox'].includes(status) ? 0 : -1
 				);
-				assert.equal(p.boosts.def, -1);
+				assert.equal(p.boosts.def, ability === 'Toxic Armor' ? 3 : -1);
 				const atk = p.boosts.atk;
 				b.boost({ atk: -1 }, p, p);
 				assert.equal(p.boosts.atk, atk - 1);
-				assert(p.hasAbility('dualwield'));
+				assert.equal(p.hasAbility('dualwield'), ability === 'Venom Armor');
 				const move = Dex.getActiveMove('metalclaw');
 				b.runEvent('ModifyMove', p, q, move, move);
-				assert.equal(move.multihit, 2);
+				assert.equal(move.multihit, ability === 'Venom Armor' ? 2 : undefined);
 			});
-	it('Toxic Armor retains Violent Rush and priority preparation callbacks', () => {
+	it('Toxic Armor has no opening rush', () => {
 		const [p] = setup('Toxic Armor');
-		assert(p.hasAbility('violentrush'));
-		assert.equal(typeof p.getAbility().onModifyPriority, 'function');
+		assert(!p.hasAbility('violentrush'));
+		assert.equal(p.getAbility().onModifyPriority, undefined);
 	});
 	it('Mienshao changes only the approved slot', () => {
 		const s = Dex.species.get('mienshao');

@@ -7,6 +7,17 @@ const { Dex } = require('./../../dist/sim/dex');
 let battle;
 
 describe('Custom battle data updates', () => {
+	for (const [species, move] of [['Regice', 'mirrorcoat'], ['Registeel', 'metalburst'], ['Seviper', 'powerwhip']]) {
+		it(species + ' can legally use ' + move + ' in field formats', () => {
+			const { Dex, TeamValidator } = require('../../dist/sim');
+			const mon = Dex.species.get(species);
+			assert(Dex.species.getMovePool(mon.id, true).has(move));
+			for (const format of ['gen9dragonsden', 'gen9doublesrockyfield']) {
+				const set = { species, name: species, ability: mon.abilities[0], moves: [move], level: 100, evs: { hp: 4 } };
+				assert.equal(TeamValidator.get(format).validateSet(set, {}), null);
+			}
+		});
+	}
 	afterEach(() => {
 		if (battle) {
 			battle.destroy();
@@ -161,7 +172,7 @@ describe('Custom battle data updates', () => {
 		const dex = battle.dex;
 		const zangoose = dex.species.get('Zangoose');
 		const seviper = dex.species.get('Seviper');
-		assert.deepEqual(zangoose.baseStats, { hp: 75, atk: 130, def: 80, spa: 60, spd: 70, spe: 95 });
+		assert.deepEqual(zangoose.baseStats, { hp: 75, atk: 115, def: 80, spa: 75, spd: 70, spe: 95 });
 		assert.equal(Object.values(zangoose.baseStats).reduce((sum, stat) => sum + stat, 0), 510);
 		assert.equal(zangoose.bst, 510);
 		assert.deepEqual(seviper.baseStats, { hp: 75, atk: 110, def: 70, spa: 90, spd: 70, spe: 95 });

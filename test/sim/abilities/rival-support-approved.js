@@ -42,10 +42,10 @@ describe('Approved rival and support queue', () => {
 		assert.deepEqual(Dex.species.get('sevipermega').baseStats, {
 			hp: 75,
 			atk: 140,
-			def: 120,
+			def: 125,
 			spa: 90,
 			spd: 120,
-			spe: 65,
+			spe: 60,
 		});
 		assert.deepEqual(Dex.species.get('parasectmega').passives, ['mycelialbond']);
 	});
@@ -142,26 +142,11 @@ describe('Approved rival and support queue', () => {
 		assert.equal(p.moveSlots[0].id, 'poisonfang');
 		assert.equal(p.moveSlots[0].pp, 7);
 	});
-	it('Toxic Armor preparation query is side-effect-free and consumes the following attack attempt', () => {
+	it('Toxic Armor grants no follow-up priority after Quick Attack', () => {
 		const [p, q] = setup('Zangoose-Mega', 'Toxic Armor');
 		hit(p, q, 'quickattack');
-		assert.equal(p.m.toxicPreparation, battle.turn + 1);
 		battle.turn++;
-		const move = Dex.getActiveMove('metalclaw');
-		for (let i = 0; i < 2; i++) assert.equal(battle.runEvent('ModifyPriority', p, q, move, 0), 1);
-		hit(p, q, 'metalclaw');
-		assert.equal(p.m.toxicPreparation, undefined);
-		assert.equal(
-			battle.runEvent(
-				'BasePower',
-				p,
-				q,
-				Object.assign(Dex.getActiveMove('metalclaw'), { multihitType: 'dualwield', hit: 2 }),
-				100
-			),
-			60
-		);
-		assert(!p.setAbility('No Ability'));
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('metalclaw'), 0), 0);
 	});
 	for (const species of ['Parasect', 'Parasect-Rejuv', 'Parasect-Parasite', 'Parasect-Mega'])
 		it(species + ' has full Dry Skin without doubled Fire weakness', () => {
@@ -310,13 +295,13 @@ describe('Rival/support boundary checks', () => {
 		battle.actions.getDamage(p, q, move);
 		assert.equal(q.getMoveHitData(move).typeMod, 1);
 	});
-	it('Toxic Armor no longer reduces protection-breaking Drake Fang after the approved Battle Armor removal', () => {
+	it('Toxic Armor reduces protection-breaking Drake Fang', () => {
 		const [p, q] = setup('Mew', 'Sirius');
 		q.setAbility('Toxic Armor', null, null, true);
 		const move = Dex.getActiveMove('drakefang');
 		battle.runEvent('ModifyMove', p, q, move, move);
 		assert(move.breaksProtect);
-		assert.equal(battle.runEvent('ModifyDamage', p, q, move, 100), 100);
+		assert.equal(battle.runEvent('ModifyDamage', p, q, move, 100), 80);
 	});
 	it('Sirius contains Venam poison bypass for Steel targets', () => {
 		const [p, q] = setup('Seviper-Mega', 'Sirius');

@@ -990,7 +990,6 @@ SharedPassiveAbilityDescriptions.sirius = {
 };
 
 AbilityComponentExclusions.venomarmor = ['poisonheal'];
-AbilityComponentExclusions.toxicarmor = ['poisonheal', 'battlearmor'];
 AbilityComponentExclusions.scrapbreaker = ['moldbreaker'];
 
 AbilityComponentExclusions.ragingstorm = [];

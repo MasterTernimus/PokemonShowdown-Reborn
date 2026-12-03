@@ -7366,7 +7366,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		num: 335,
 		name: 'Zangoose',
 		types: ['Normal', 'Fighting'],
-		baseStats: { hp: 75, atk: 130, def: 80, spa: 60, spd: 70, spe: 95 },
+		baseStats: { hp: 75, atk: 115, def: 80, spa: 75, spd: 70, spe: 95 },
 		abilities: { 0: 'Venom Armor', 1: 'Violent Rush', H: 'Scrappy' },
 		heightm: 1.3,
 		weightkg: 40.3,
@@ -7394,7 +7394,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		baseSpecies: 'Zangoose',
 		forme: 'Mega',
 		types: ['Normal', 'Steel'],
-		baseStats: { hp: 75, atk: 155, def: 125, spa: 70, spd: 90, spe: 95 },
+		baseStats: { hp: 75, atk: 135, def: 135, spa: 90, spd: 105, spe: 70 },
 		abilities: { 0: 'Toxic Armor' },
 		heightm: 1.3,
 		weightkg: 40.3,
@@ -7412,7 +7412,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		baseSpecies: 'Seviper',
 		forme: 'Mega',
 		types: ['Poison', 'Dragon'],
-		baseStats: { hp: 75, atk: 140, def: 115, spa: 70, spd: 115, spe: 95 },
+		baseStats: { hp: 75, atk: 140, def: 125, spa: 90, spd: 120, spe: 60 },
 		abilities: { 0: 'Sirius' },
 		heightm: 2.7,
 		weightkg: 52.5,
@@ -25246,7 +25246,6 @@ Pokedex.mrmime.abilities!.H = 'Trick Performer';
 Pokedex.mrrime.abilities!['0'] = 'Tap Tempo';
 
 Pokedex.zangoose.abilities!['1'] = 'Toxic Boost';
-Pokedex.sevipermega.baseStats = { hp: 75, atk: 140, def: 120, spa: 90, spd: 120, spe: 65 };
 
 Pokedex.mrmime.abilities!['1'] = 'Silent Act';
 Pokedex.mrrime.abilities!['1'] = 'Curtain Call';

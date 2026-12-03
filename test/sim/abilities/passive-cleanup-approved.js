@@ -86,7 +86,7 @@ describe('Approved ordinary passive cleanup', () => {
 			stunfiskgalar: [109, 95, 109, 66, 99, 32],
 			staraptor: [85, 120, 80, 50, 70, 105],
 			staraptormega: [85, 140, 110, 60, 100, 115],
-			sevipermega: [75, 140, 120, 90, 120, 65],
+			sevipermega: [75, 140, 125, 90, 120, 60],
 			kingdra: [85, 105, 90, 105, 90, 95],
 			mightyena: [90, 115, 80, 75, 80, 110],
 			mightyenadeso: [90, 115, 80, 75, 80, 110],

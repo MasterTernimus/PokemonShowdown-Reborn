@@ -83,7 +83,7 @@ describe('Commander', () => {
 		assert(!!dondozo.volatiles['commanded']);
 	});
 
-	it(`should cause Tatsugiri to dodge all moves, including moves which normally bypass semi-invulnerability`, () => {
+	it('redirects opposing attacks and targeted status moves to the Dondozo that swallowed Tatsugiri', () => {
 		battle = common.createBattle({ gameType: 'doubles' }, [[
 			{ species: 'machamp', ability: 'noguard', moves: ['closecombat'] },
 			{ species: 'seviper', moves: ['toxic'] },
@@ -94,11 +94,52 @@ describe('Commander', () => {
 
 		battle.makeChoices('move closecombat 1, move toxic 1', 'auto');
 
-		// Tatsugiri shouldn't be damaged from No Guard CC or Toxic
 		assert.fullHP(battle.p2.active[0]);
+		assert.equal(battle.p2.active[0].status, '');
+		assert.false.fullHP(battle.p2.active[1]);
+		assert.equal(battle.p2.active[1].status, 'tox');
+	});
 
-		// It shouldn't redirect to Dondozo either
-		assert.fullHP(battle.p2.active[1]);
+	it('deals single-target Rock Slide damage to the host and still counts an exposed ally for Earthquake', () => {
+		battle = common.createBattle({ gameType: 'doubles' }, [[
+			{ species: 'Mew', ability: 'No Guard', moves: ['rockslide', 'earthquake'] },
+			{ species: 'Wynaut', moves: ['splash'] },
+		], [
+			{ species: 'Dondozo', moves: ['splash'] },
+			{ species: 'Tatsugiri', ability: 'Commander', moves: ['splash'] },
+		]]);
+		const user = battle.p1.active[0];
+		const [host, fish] = battle.p2.active;
+		const hits = [];
+		battle.onEvent('DamagingHit', battle.format, (damage, target, source, move) => {
+			if (source === user) hits.push([move.id, target, !!move.spreadHit]);
+		});
+		battle.makeChoices('move rockslide, move splash', 'auto');
+		battle.makeChoices('move earthquake, move splash', 'auto');
+		const slide = hits.filter(hit => hit[0] === 'rockslide');
+		assert.equal(slide.length, 1);
+		assert(slide[0][1] === host && !slide[0][2]);
+		const quake = hits.filter(hit => hit[0] === 'earthquake');
+		assert.equal(quake.length, 2);
+		assert(quake.every(hit => hit[2]));
+		assert(quake.some(hit => hit[1] === host));
+		assert(quake.some(hit => hit[1] === battle.p1.active[1]));
+		assert.fullHP(fish);
+	});
+
+	it('lets the next attack hit Tatsugiri if Dondozo faints earlier that turn', () => {
+		battle = common.createBattle({ gameType: 'doubles' }, [[
+			{ species: 'Mew', ability: 'No Guard', moves: ['extremespeed'] },
+			{ species: 'Shuckle', ability: 'No Guard', moves: ['nightshade'] },
+		], [
+			{ species: 'Tatsugiri', ability: 'Commander', moves: ['splash'] },
+			{ species: 'Dondozo', moves: ['splash'] },
+		]]);
+		const [fish, host] = battle.p2.active;
+		host.hp = 1;
+		battle.makeChoices('move extremespeed 1, move nightshade 1', 'auto');
+		assert(host.fainted);
+		assert.false.fullHP(fish);
 	});
 
 	it(`should prevent all kinds of switchouts`, () => {

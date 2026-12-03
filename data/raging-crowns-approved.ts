@@ -122,18 +122,14 @@ export function installRagingCrowns(a: AbilityDataTable) {
 			source.addVolatile('taunt', target, this.effect);
 		},
 	};
-	for (const id of ['venomarmor', 'toxicarmor'] as const) {
-		const previous = a[id].onTryBoost;
-		a[id].onTryBoost = function (boost, target, source, effect) {
-			previous?.call(this, boost, target, source, effect);
-			if (!source || source.isAlly(target) || !boost.atk || boost.atk >= 0) return;
-			if (id === 'toxicarmor') {
-				if (effect?.id === 'intimidate') delete boost.atk;
-			} else if (target.species.id !== 'zangoose' && ['psn', 'tox'].includes(target.status)) {
-				delete boost.atk;
-			}
-		};
-	}
+	const previousVenomBoost = a.venomarmor.onTryBoost;
+	a.venomarmor.onTryBoost = function (boost, target, source, effect) {
+		previousVenomBoost?.call(this, boost, target, source, effect);
+		if (source && !source.isAlly(target) && boost.atk && boost.atk < 0 &&
+			target.species.id !== 'zangoose' && ['psn', 'tox'].includes(target.status)) {
+			delete boost.atk;
+		}
+	};
 	a.thorntempered = { name: 'Thorn-Tempered', num: 11894, rating: 2, flags: {} };
 	delete a.scaleshelter.onSourceModifyDamage;
 	a.scaleshelter.onTryBoost = function (boost, target, source) {

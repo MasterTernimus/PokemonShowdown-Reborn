@@ -4951,7 +4951,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.queue.cancelAction(pokemon);
 				// Add volatiles to both pokemon
 				this.add('-activate', pokemon, 'ability: Commander', `[of] ${ally}`);
-				pokemon.addVolatile('commanding');
+				pokemon.addVolatile('commanding', ally);
 				ally.addVolatile('commanded', pokemon);
 				// Continued in conditions.ts in the volatiles
 			} else {
@@ -6248,40 +6248,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10154,
 	},
 	toxicarmor: {
-		onStart(pokemon) {
-			this.dex.abilities.get('venomarmor').onStart?.call(this, pokemon);
-		},
-		onModifyMovePriority: -5,
-		onModifyMove(move, source, target) {
-			this.dex.abilities.get('venomarmor').onModifyMove?.call(this, move, source, target);
-		},
-		onBasePowerPriority: 20,
-		onBasePower(basePower, source, target, move) {
-			return this.dex.abilities
-				.get('venomarmor')
-				.onBasePower?.call(this, basePower, source, target, move);
-		},
-		onModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('venomarmor')
-				.onModifyDamage?.call(this, damage, source, target, move);
-		},
-		onDamage(damage, target, source, effect) {
-			return this.dex.abilities
-				.get('venomarmor')
-				.onDamage?.call(this, damage, target, source, effect);
-		},
-		onResidual(pokemon) {
-			return this.dex.abilities.get('venomarmor').onResidual?.call(this, pokemon);
-		},
-		onModifySpe(spe, pokemon) {
-			return this.dex.abilities.get('violentrush').onModifySpe?.call(this, spe, pokemon);
-		},
-		onModifyAtk(atk, pokemon, target, move) {
-			return this.dex.abilities
-				.get('violentrush')
-				.onModifyAtk?.call(this, atk, pokemon, target, move);
-		},
 		flags: { breakable: 1 },
 		name: 'Toxic Armor',
 		rating: 5,
@@ -21814,13 +21780,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	toxicboost: {
 		onBasePowerPriority: 19,
 		onBasePower(basePower, attacker, defender, move) {
-			if (
-				(attacker.status === 'psn' ||
-					attacker.status === 'tox' ||
-					this.field.isTerrain('corrosiveterrain') ||
-					this.field.isTerrain('murkwatersurfaceterrain') ||
-					this.field.isTerrain('wastelandterrain'))
-			) {
+			if (attacker.status === 'psn' || attacker.status === 'tox') {
+				return this.chainModify(categoryPower(move, 'Physical', 2));
+			}
+			if (this.field.isTerrain(['corrosiveterrain', 'murkwatersurfaceterrain', 'wastelandterrain'])) {
 				return this.chainModify(categoryPower(move, 'Physical', 1.5));
 			}
 		},

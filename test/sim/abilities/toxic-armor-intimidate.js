@@ -4,7 +4,7 @@ const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 
-describe('Toxic Armor Intimidate-only protection', () => {
+describe('Toxic Armor Battle Armor responses', () => {
 	let battle;
 	afterEach(() => {
 		battle?.destroy();
@@ -30,20 +30,22 @@ describe('Toxic Armor Intimidate-only protection', () => {
 
 	for (const status of ['', 'psn', 'tox', 'brn']) {
 		for (const ability of ['Intimidate', 'Infernal Dominion', 'Street Tyrant']) {
-			it(`blocks actual ${ability} Intimidate activation with status ${status || 'healthy'}`, () => {
+			it(`reacts to ${ability} Intimidate activation with status ${status || 'healthy'}`, () => {
 				const [holder, foe] = setup(status);
 				foe.setAbility(ability, foe, null, true);
 				assert(foe.abilityState.intimidateActivated, 'Intimidate actually activated');
-				assert.equal(holder.boosts.atk, 0);
+				assert.equal(holder.boosts.atk, -1);
+				assert.equal(holder.boosts.def, 2);
 			});
 		}
 		for (const [move, drop] of [['growl', -1], ['charm', -2], ['featherdance', -2]]) {
 			it(`allows ${move} from an Intimidate holder with status ${status || 'healthy'}`, () => {
 				const [holder, foe] = setup(status);
 				foe.setAbility('Intimidate', foe, null, true);
-				assert.equal(holder.boosts.atk, 0);
+				assert.equal(holder.boosts.atk, -1);
+				assert.equal(holder.boosts.def, 2);
 				useMove(foe, holder, move);
-				assert.equal(holder.boosts.atk, drop);
+				assert.equal(holder.boosts.atk, drop - 1);
 			});
 		}
 		it(`allows Deep Resonance's Attack drop with status ${status || 'healthy'}`, () => {
@@ -64,7 +66,7 @@ describe('Toxic Armor Intimidate-only protection', () => {
 			const [holder, foe] = setup(status, 'Zangoose-Mega', 'Toxic Armor', 'doubles');
 			battle.boost({ atk: -1 }, holder, battle.p1.active[1], Dex.moves.get('growl'));
 			battle.boost({ def: -1, spa: -1, spd: -1, spe: -1, accuracy: -1, evasion: -1 }, holder, foe, Dex.moves.get('partingshot'));
-			assert.deepEqual(holder.boosts, { atk: -1, def: -1, spa: -1, spd: -1, spe: -1, accuracy: -1, evasion: -1 });
+			assert.deepEqual(holder.boosts, { atk: -1, def: 6, spa: -1, spd: -1, spe: -1, accuracy: -1, evasion: -1 });
 		});
 	}
 	for (const sourceAbility of ['Intimidate', 'Infernal Dominion']) {
@@ -97,11 +99,9 @@ describe('Toxic Armor Intimidate-only protection', () => {
 		useMove(copiedFoe, copiedHolder, 'charm');
 		assert.equal(copiedHolder.boosts.atk, 0);
 	});
-	it('describes Intimidate immunity without a poison requirement or general Attack protection', () => {
+	it('describes both components', () => {
 		const ability = Dex.abilities.get('toxicarmor');
-		assert(ability.desc.includes('Immune to Intimidate regardless of status'));
-		assert(ability.desc.includes('Other opposing and self-inflicted Attack drops still apply'));
-		assert(!ability.desc.includes('opposing Pokemon cannot lower its Attack'));
-		assert(ability.shortDesc.includes('Intimidate'));
+		assert(ability.shortDesc.includes('Toxic Boost + Battle Armor'));
+		assert(ability.desc.includes('Poison doubles physical move power'));
 	});
 });

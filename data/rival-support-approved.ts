@@ -102,60 +102,13 @@ export function installRivalSupport(a: AbilityDataTable) {
 		onBasePowerPriority: 20,
 		onBasePower: venom.onBasePower,
 	};
-	const toxic = a.toxicarmor;
-	// Mega Zangoose retains the offensive Venom Armor hooks, not its Battle Armor callbacks.
 	a.toxicarmor = {
-		...a.dualwield,
+		...a.battlearmor,
 		name: 'Toxic Armor',
-		num: toxic.num,
+		num: a.toxicarmor.num,
 		rating: 5,
-		onBasePowerPriority: 20,
-		onBasePower: venom.onBasePower,
-		flags: {
-			cantsuppress: 1,
-			failroleplay: 1,
-			noreceiver: 1,
-			noentrain: 1,
-			notrace: 1,
-			failskillswap: 1,
-		},
-		onModifySpe: toxic.onModifySpe,
-		onModifyAtk: toxic.onModifyAtk,
-		onSwitchIn(p) {
-			delete p.m.toxicPreparation;
-		},
-		onModifyPriority(priority, p, target, move) {
-			if (!ordinary(move) || p.m.toxicPreparation !== this.turn) return;
-			const preview = this.dex.getActiveMove(move.id);
-			a.dualwield.onModifyMove!.call(this, preview, p, target);
-			if (preview.multihitType === 'dualwield') return priority + 1;
-		},
-		onTryMove(p, target, move) {
-			if (p.m.toxicPreparation === this.turn && ordinary(move)) {
-				const preview = this.dex.getActiveMove(move.id);
-				a.dualwield.onModifyMove!.call(this, preview, p, target);
-				if (preview.multihitType === 'dualwield') {
-					delete p.m.toxicPreparation;
-					(move as any).toxicPrepared = true;
-				}
-			}
-		},
-		onSourceDamagingHit(damage, target, source, move) {
-			if (
-				damage > 0 &&
-				!target.isAlly(source) &&
-				ordinary(move) &&
-				!(move as any).toxicPrepared &&
-				this.dex.moves.get(move.id).priority > 0
-			)
-				source.m.toxicPreparation = this.turn + 1;
-		},
-		onResidual(p) {
-			if (p.m.toxicPreparation <= this.turn) delete p.m.toxicPreparation;
-		},
-		onSwitchOut(p) {
-			delete p.m.toxicPreparation;
-		},
+		onBasePowerPriority: a.toxicboost.onBasePowerPriority,
+		onBasePower: a.toxicboost.onBasePower,
 	};
 	// Merge every Venam callback, retaining Sirius callbacks on overlapping events.
 	for (const [key, value] of Object.entries(a.venamskiss)) {
@@ -172,7 +125,9 @@ export function installRivalSupport(a: AbilityDataTable) {
 	}
 	a.sirius = {
 		...a.sirius,
-		flags: { ...a.toxicarmor.flags },
+		flags: {
+			cantsuppress: 1, failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1,
+		},
 		onResidualOrder: a.shedskin.onResidualOrder,
 		onResidualSubOrder: a.shedskin.onResidualSubOrder,
 		onResidual(pokemon) {

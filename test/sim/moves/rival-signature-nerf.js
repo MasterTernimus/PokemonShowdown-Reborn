@@ -34,18 +34,17 @@ describe('Approved adaptive Corrosive Strike and signature nerfs', () => {
 			assert.equal(m.onEffectiveness.call(b, 0, q, 'Steel'), 1);
 			assert.equal(m.volatileStatus, 'corrosivestrike');
 		});
-	for (const ability of ['Venom Armor', 'Toxic Armor'])
-		it(ability + ' retains two 60% Metal Claw hits without signature power', () => {
-			const [p, q] = setup(ability);
-			const m = Dex.getActiveMove('metalclaw');
-			b.runEvent('ModifyMove', p, q, m, m);
-			assert.equal(m.multihit, 2);
-			assert.equal(m.secondaries[0].chance, 30);
-			for (const hit of [1, 2]) {
-				m.hit = hit;
-				assert.equal(b.runEvent('BasePower', p, q, m, 100), 60);
-			}
-		});
+	it('Venom Armor retains two 60% Metal Claw hits without signature power', () => {
+		const [p, q] = setup('Venom Armor');
+		const m = Dex.getActiveMove('metalclaw');
+		b.runEvent('ModifyMove', p, q, m, m);
+		assert.equal(m.multihit, 2);
+		assert.equal(m.secondaries[0].chance, 30);
+		for (const hit of [1, 2]) {
+			m.hit = hit;
+			assert.equal(b.runEvent('BasePower', p, q, m, 100), 60);
+		}
+	});
 	for (const ability of ['Apex Venom', 'Sirius'])
 		for (const id of ['poisonfang', 'drakefang'])
 			it(ability + ' ' + id + ' has exactly Strong Jaw power', () => {

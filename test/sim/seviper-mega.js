@@ -14,7 +14,7 @@ describe('Seviper-Mega', () => {
 		assert.deepEqual(base.otherFormes, ['Seviper-Mega']);
 		assert.false(battle.dex.species.get('Seviper-Reborn').exists);
 		assert.deepEqual(mega.types, ['Poison', 'Dragon']);
-		assert.deepEqual(mega.baseStats, { hp: 75, atk: 140, def: 120, spa: 90, spd: 120, spe: 65 });
+		assert.deepEqual(mega.baseStats, { hp: 75, atk: 140, def: 125, spa: 90, spd: 120, spe: 60 });
 		assert.equal(mega.bst, 610);
 		assert.equal(mega.abilities[0], 'Sirius');
 		assert.equal(mega.requiredItem, 'Sevipite');

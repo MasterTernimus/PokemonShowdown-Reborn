@@ -329,7 +329,7 @@ export const ReviewedReferenceDetails = {
 				"Heals 1/8 base max HP each turn on Corrosive Mist and Murkwater Surface regardless of grounding, or on Corrosive/Wasteland while grounded. Poison is not required for this field recovery; healing in place of poison damage is a separate effect.",
 			],
 			"toxicboost": [
-				"On Corrosive, Murkwater Surface and Wasteland, physical moves gain 1.5× power even if the holder is not poisoned. Poisoning and the field do not stack this bonus.",
+				"Physical moves have 1.5× power here, or 2× while poisoned.",
 			],
 			"crosscurrent": [
 				"Water Surface, Murkwater Surface, Underwater and Midnight Zone double Speed without requiring rain. Rain plus one of these fields does not stack the Speed bonus. Its alternating physical/special hit bonus remains separate.",
@@ -2470,7 +2470,7 @@ export const ReviewedReferenceDetails = {
 				"Grassy and Forest fields give 1.5× Defense. On Corrosive, the holder instead loses 1/8 base max HP each turn unless it is Poison- or Steel-type.",
 			],
 			"toxicboost": [
-				"On Corrosive, Murkwater Surface and Wasteland, physical moves gain 1.5× power even if the holder is not poisoned. Poisoning and the field do not stack this bonus.",
+				"Physical moves have 1.5× power here, or 2× while poisoned.",
 			],
 			"neutralizinggas": [
 				"Its current special-field bookkeeping does not prevent Corrosive Field damage or poisoning: the field-specific poisoning check is on Corrosive Mist, while the ability records its state only on Corrosive. Ordinary ability suppression still operates. This is a source discrepancy, not additional poison immunity.",
@@ -2521,7 +2521,7 @@ export const ReviewedReferenceDetails = {
 				"On Corrosive Mist and Wasteland, the chance after a damaging hit to badly poison rises from 30% to 60%; Shield Dust and Covert Cloak block it. Wasteland also grants Poison attacks 1.3× power.",
 			],
 			"toxicboost": [
-				"On Corrosive, Murkwater Surface and Wasteland, physical moves gain 1.5× power even if the holder is not poisoned. Poisoning and the field do not stack this bonus.",
+				"Physical moves have 1.5× power here, or 2× while poisoned.",
 			],
 			"liquidooze": [
 				"On Murkwater Surface and Wasteland, draining moves, Leech Seed and Strength Sap damage their user for twice the HP they would have restored instead of restoring it.",

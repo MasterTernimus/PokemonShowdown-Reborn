@@ -309,7 +309,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	neurotoxin: ['hydrabond', 'shedskin', 'regenerator'],
 	patternshift: ['protean', 'shedskin', 'unaware'],
 	venomarmor: ['poisonheal', 'dualwield'],
-	toxicarmor: ['dualwield', 'violentrush'],
+	toxicarmor: ['toxicboost', 'battlearmor'],
 	corrosiveburn: ['corrosion', 'oblivious', 'venomignition'],
 	solarrush: ['sandrush', 'chlorophyll'],
 	ultrainstinct: ['innerfocus'],
@@ -794,7 +794,7 @@ AbilityComponents.trickperformer = ['technician', 'prankster'];
 AbilityComponents.taptempo = ['owntempo'];
 
 AbilityComponents.venomarmor = ['dualwield', 'battlearmor'];
-AbilityComponents.toxicarmor = ['dualwield', 'violentrush'];
+AbilityComponents.toxicarmor = ['toxicboost', 'battlearmor'];
 AbilityComponents.sirius = [...(AbilityComponents.sirius || []), 'venamskiss'];
 AbilityComponents.mycelialbond = ['dryskin'];
 AbilityComponents.scrapbreaker = [];

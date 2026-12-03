@@ -131,8 +131,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "It cannot be statused, and is considered to be asleep.",
 	},
 	"commander": {
-		"desc": "If it is a Tatsugiri and a Dondozo is an active ally, it goes into the Dondozo's mouth. The Dondozo has its Attack, Special Attack, Speed, Defense, and Special Defense raised by 2 stages. During the effect, the Dondozo cannot be switched out, it cannot select an action, and attacks targeted at it will be avoided but it will still take indirect damage. If it faints during the effect, a Pokemon can be switched in as a replacement but the Dondozo remains unable to be switched out. If the Dondozo faints during the effect, it regains the ability to select an action.",
-		"shortDesc": "If ally is Dondozo: it cannot act or be hit, +2 to all Dondozo's stats.",
+		"desc": "Tatsugiri enters its allied Dondozo and raises its Attack, Defense, Sp. Atk, Sp. Def, and Speed by two stages. Inside, Tatsugiri cannot act and can still take indirect damage. Opposing moves aimed at its slot target Dondozo. Spread attacks skip Tatsugiri when counting targets. Dondozo is trapped even if Tatsugiri faints. If Dondozo faints first, Tatsugiri can act again.",
+		"shortDesc": "Tatsugiri hides inside allied Dondozo, boosts five stats by 2, and sends incoming moves to Dondozo.",
 	},
 	"costar": {
 		"desc": "On switch-in, it copies all of its ally's stat stage changes.",
@@ -547,8 +547,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "At 1/3 or less of its max HP, its offensive stat is 1.5x with Water attacks.",
 	},
 	"toxicboost": {
-		"desc": "While it is poisoned, the power of its physical attacks is multiplied by 1.5.",
-		"shortDesc": "While it is poisoned, its physical attacks have 1.5x power.",
+		"desc": "Physical moves have double power while poisoned or badly poisoned. Otherwise, Corrosive, Murkwater Surface and Wasteland give them 1.5x power.",
+		"shortDesc": "Physical moves have double power while poisoned.",
 	},
 	"trace": {
 		"desc": "On switch-in, it copies a random opposing Pokemon's Ability. Abilities that cannot be copied are As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Flower Gift, Forecast, Hunger Switch, Ice Face, Illusion, Imposter, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Power of Alchemy, Protosynthesis, Quark Drive, Receiver, RKS System, Schooling, Shields Down, Stance Change, Teraform Zero, Tera Shell, Tera Shift, Trace, Zen Mode, and Zero to Hero. If no opposing Pokemon has an Ability that can be copied, this Ability will activate as soon as one does.",
