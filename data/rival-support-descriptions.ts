@@ -18,7 +18,7 @@ export const RivalSupportDescriptions = {
 	},
 	counterclaw: {
 		name: 'Counterclaw',
-		shortDesc: 'Crush Claw and Scar Claw gain +1 critical-hit stage against a foe that hit the user with contact this turn.',
+		shortDesc: 'Crush Claw and Scar Claw gain +1 crit stage against foes that hit the user with contact this turn.',
 		desc: 'If a foe damages the user with a contact move, Crush Claw and Scar Claw gain one critical-hit stage against that foe for the rest of the turn. Repeated hits grant the same single bonus.',
 	},
 	rivalmalice: {

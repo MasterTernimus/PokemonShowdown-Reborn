@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "7186b8eae5010f62ac701da743aea80269a49b7728fb56c9914f2d3eef33f121",
-  "packageManifestSHA256": "a07c4a71b0bf3c740abb71d758a93bce38ead034220d8b583d230a2c6b06171a",
-  "mechanicsSHA256": "90d1d17e92ee73a3a9aab6f0a1314f3d53bcd67dc62ec4b86e6aec3da3d76c98",
+  "packageEngineRevision": "31fe98c3af8a27f6bc1f016b6dac2f1a7159135af21712bd79db24c75e4bf119",
+  "packageManifestSHA256": "9294f07a1c3c55e9e497481dd9326c3dc09d5d5c500ffc34d4f773ebfd863140",
+  "mechanicsSHA256": "c908b4023bd75c635471fe117315aeeed9301f4f27693f0500b3a786a1a107f6",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "bedf863c09bef91a3f15e8dce9ba761e50bb2ce07ff377678ea1ffcd53cdd67c"
+      "sha256": "3071ef307196822046c8ff4e97e1724891b7203c07ffb48b34ab52e52fe454b4"
     },
     {
       "file": "dist/data/absorption.js",
@@ -723,7 +723,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "409f09ec89bede9582af5bf6410186a323937626ab3f034989a4f3b1bd66dab3"
+      "sha256": "0b2a0603fba1f43aaa62d4c285a57e21a23267756c37342a73cc367c7344b818"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -879,7 +879,7 @@
     },
     {
       "file": "dist/data/rival-support-descriptions.js",
-      "sha256": "be979e924111a10a416317d95f8087359a159bb91a6d60b6072546b8ec3af04a"
+      "sha256": "2ef88ec904e894eaae9456dc16e7c88ce1b5cb1a8df7cf6cbf80a096df4ff390"
     },
     {
       "file": "dist/data/rks-system-memory.js",

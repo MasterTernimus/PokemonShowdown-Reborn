@@ -29,7 +29,7 @@ describe('Current-effect ability wording', () => {
 		assert.match(Dex.abilities.get('deltastream').desc, /no longer active/);
 		assert.match(Dex.abilities.get('anticipation').desc, /opposing switch-ins/);
 		assert.match(Dex.abilities.get('anticipation').desc, /foes' Illusions/);
-		assert.match(Dex.abilities.get('exaltedaether').desc, /Substitute damage and allied damage do not heal/);
+		assert.match(Dex.abilities.get('exaltedaether').desc, /damage a surviving foe/);
 		assert.match(Dex.abilities.get('royalremedy').desc, /only if a status was cured/);
 		assert.match(Dex.abilities.get('rockhead').desc, /Struggle/);
 	});

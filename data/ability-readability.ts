@@ -35,7 +35,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	royaldecree: 'Resets/locks foe stats/screens; Safeguard guards stats; skips charges. Neutralization stops it.',
 	strikersmomentum: 'Stronger kicks; foe stat drops boost Attack; never misses; changes type; first KO boosts Speed.',
 	stormcircuit: 'Entry: Electric Terrain or Aura for 5 turns (8 with Amplifield Rock).',
-	ultraego: 'Bypasses abilities. Foe hits raise Atk/SpA twice per entry, a turn apart. Dealing or taking damage heals 1/16 HP once per turn.',
+	ultraego: 'Bypasses abilities. Foe hits can raise Atk/SpA twice per entry. Combat heals 1/16 HP once per turn.',
 	territorial: 'Blocks Berries/forced switching; HP hits heal 1/16, +1 Defense once/turn; Intimidate: +1 Attack.',
 	ultrainstinct: UltraInstinctDescription.shortDesc,
 	empress: 'Queenly Majesty + Royal Decree; once-battle half-HP rally cures allies and sets Safeguard.',

@@ -25,7 +25,7 @@ describe('Readable ability summaries', () => {
 			assert.equal(Dex.abilities.get(id).shortDesc, revised[id] || shortDesc);
 			assert(Dex.abilities.get(id).desc.length > shortDesc.length, id);
 		}
-		assert.match(Dex.abilities.get('exaltedaether').desc, /heals 25%.*second deals 40%.*Defensive screens apply normally/);
+		assert.match(Dex.abilities.get('exaltedaether').desc, /Once per switch-in.*single-target Dragon or Flying.*lowers its Speed by one stage/);
 		assert.match(Dex.abilities.get('forewarn').desc, /excluding OHKO moves/);
 	});
 	it('keeps battle, reference and exported descriptions consistent', () => {
