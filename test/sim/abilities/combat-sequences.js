@@ -98,12 +98,13 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		ego.setAbility('Ultra Ego');
 		const damage = (from, to) => battle.actions.getDamage(from, to, Object.assign(Dex.getActiveMove('watergun'), { willCrit: false }));
 		const base = damage(ego, stars);
-		battle.boost({ spa: 2 }, ego, ego, Dex.moves.get('nastyplot'));
+		battle.boost({ spa: 1 }, ego, ego, Dex.moves.get('nastyplot'));
 		const setup = damage(ego, stars);
 		assert(setup > base);
-		battle.makeChoices('move splash', 'move watergun');
-		assert.equal(ego.boosts.spa, 3);
+		battle.makeChoices('move watergun', 'move splash');
+		assert.equal(ego.boosts.spa, 2);
 		assert.equal(damage(ego, stars), setup);
+		hit(ego, stars, 'tackle');
 		const beforeDefense = damage(stars, ego);
 		battle.field.terrain = 'fairytaleterrain';
 		hit(stars, ego, 'watergun');
@@ -111,7 +112,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		battle.field.terrain = '';
 		assert.equal(damage(stars, ego), beforeDefense);
 		ego.clearBoosts();
-		battle.boost({ spa: 2 }, ego, ego, Dex.moves.get('nastyplot'));
+		battle.boost({ spa: 1 }, ego, ego, Dex.moves.get('nastyplot'));
 		assert.equal(damage(ego, stars), setup);
 	});
 	it('Ultra Ego cannot bypass the Stars inside Mega Gengar’s breakable Shadow Double', () => {

@@ -31,7 +31,7 @@ import {
 import { Dex, toID } from './dex';
 import { takeCrescentOverflow, hasCrescentSubDamage } from './crescent-rend';
 import { predatorUltraMatch } from './predator';
-import { ultraRivalry, ultraGuardAvailable } from './ultra-rivalry';
+import { resolveUltraEgoCombat, ultraRivalry, ultraGuardAvailable } from './ultra-rivalry';
 import {
 	ringmasterSwitch,
 	ringmasterEntry,
@@ -788,6 +788,7 @@ export class BattleActions {
 			this.battle.activeMove,
 		);
 		settleFinisherCost(this.battle, pokemon, resolvedMove);
+		resolveUltraEgoCombat(this.battle, resolvedMove);
 		if (oldMoveResult === pokemon.moveThisTurnResult) pokemon.moveThisTurnResult = moveResult;
 		return moveResult;
 	}
@@ -2018,7 +2019,6 @@ export class BattleActions {
 			move.angeFlower ||
 			(move as any).mycelialBond ||
 			(move as any).twinFang ||
-			(move as any).exaltedAether ||
 			(move as any).wraithProcession
 		)
 			return null;
@@ -2511,7 +2511,6 @@ export class BattleActions {
 		if (
 			((move as any).mycelialBond ||
 				(move as any).twinFang ||
-				(move as any).exaltedAether ||
 				(move as any).wraithProcession) &&
 				move.hit > 1
 		)
@@ -2547,7 +2546,7 @@ export class BattleActions {
 		if (move.angeFlower && move.hit > 1) return;
 		if (!moveData.secondaries) return;
 		if (
-			((move as any).mycelialBond || (move as any).twinFang || (move as any).exaltedAether) &&
+			((move as any).mycelialBond || (move as any).twinFang) &&
 			move.hit > 1
 		)
 			return;
@@ -3027,12 +3026,12 @@ export class BattleActions {
 				damage = Math.max(1, this.battle.modify(damage, 0.25));
 			}
 			if (
-				((move as any).wraithProcession || (move as any).exaltedAether) &&
+				(move as any).wraithProcession &&
 				move.hit > 1 &&
 				typeof damage === 'number' &&
 				damage > 0
 			) {
-				damage = Math.max(1, this.battle.modify(damage, (move as any).exaltedAether ? 0.4 : 0.5));
+				damage = Math.max(1, this.battle.modify(damage, 0.5));
 			}
 			if (typeof damage === 'number' && adaptiveZHit(target, move)) return damage * 4;
 			return guardFixedDamage(this.battle, damage, source, target, move);
@@ -3198,7 +3197,6 @@ export class BattleActions {
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
-			(!!(move as any).exaltedAether && move.hit > 1) ||
 			grandStrategyPrepared(source, target, move) ||
 			((move as any).aimAssistTarget ?
 				(move as any).aimAssistTarget === target :
@@ -3370,8 +3368,6 @@ export class BattleActions {
 			}
 			this.battle.debug(`Spread modifier: ${spreadModifier}`);
 			baseDamage = this.battle.modify(baseDamage, spreadModifier);
-		} else if ((move as any).exaltedAether && move.hit > 1) {
-			baseDamage = this.battle.modify(baseDamage, 0.4);
 		} else if ((move as any).wraithProcession && move.hit > 1) {
 			baseDamage = this.battle.modify(baseDamage, 0.5);
 		} else if (

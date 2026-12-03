@@ -3,8 +3,8 @@ import { composeSelectedAbility } from './selected-mega-simplifications';
 
 export const AwakeningDragonDescriptions = {
 	exaltedaether: {
-		shortDesc: 'Physical Dragon/Flying attacks hit twice: 25% healing, then 40% damage ignoring positive Defense stages.',
-		desc: "Eligible single-target physical Dragon- and Flying-type attacks strike twice, including Aerilate conversions. The first strike deals normal damage and heals 25% of actual opposing HP damage dealt, in addition to any native drain. The second deals 40% of normal damage and ignores positive Defense stages. Defensive screens apply normally to both strikes. Target secondary effects and user effects occur only on the first strike. Uses one PP and the ordinary accuracy check. No extra strike for spread, existing multi-hit, charging, delayed, OHKO, Z, Max or bond-excluded moves. Never transfers to another Pokemon. Substitute damage and allied damage do not heal. Normal healing prevention, contact, recoil, abilities and immunities apply. Suppression disables this ability.",
+		shortDesc: 'Once per switch-in, a single-target Dragon or Flying hit lowers the foe’s Speed by 1.',
+		desc: 'Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Includes attacks converted by Aerilate.',
 	},
 	rightfulexalt: {
 		shortDesc: 'Serene Grace + Inner Focus.',
@@ -14,20 +14,15 @@ export const AwakeningDragonDescriptions = {
 
 export function installAwakeningDragons(abilities: AbilityDataTable) {
 	abilities.exaltedaether = {
-		name: 'Exalted Aether', num: 11986, rating: 4.5, flags: {},
+		name: 'Exalted Aether', num: 11986, rating: 3, flags: {},
 		...AwakeningDragonDescriptions.exaltedaether,
-		onPrepareHit(source, target, move) {
-			if (move.category !== 'Physical' || !this.movehasType(move, ['Dragon', 'Flying']) ||
-				move.multihit || move.spreadHit || move.flags.noparentalbond || move.flags.charge ||
-				move.flags.futuremove || move.ohko || move.isZ || move.isMax ||
-				!['normal', 'adjacentFoe', 'any', 'randomNormal'].includes(move.target)) return;
-			move.multihit = 2;
-			(move as any).exaltedAether = true;
-		},
-		onSourceAfterDamageApplied(damage, target, source, move) {
-			if (move?.effectType !== 'Move' || !(move as any).exaltedAether || move.hit !== 1 ||
-				damage <= 0 || !source.hp || source.isAlly(target)) return;
-			this.heal(damage / 4, source, source, this.effect);
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!damage || !target.hp || source.isAlly(target) || move.category === 'Status' ||
+				!this.movehasType(move, ['Dragon', 'Flying']) ||
+				!['normal', 'adjacentFoe', 'any', 'randomNormal'].includes(move.target) ||
+				source.m.exaltedAetherEntry === source.previouslySwitchedIn) return;
+			source.m.exaltedAetherEntry = source.previouslySwitchedIn;
+			this.boost({ spe: -1 }, target, source, this.effect);
 		},
 	};
 	abilities.rightfulexalt = {

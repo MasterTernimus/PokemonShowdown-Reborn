@@ -269,13 +269,13 @@ describe('Adaptive Cycle', () => {
 			battle.setActiveMove(move, foe, p);
 			battle.runEvent('DamagingHit', p, foe, move, 10);
 			assert.equal(foe.hp, hp);
-			assert(!foe.volatiles.ultraegocombat);
+			assert(!move.ultraEgoParticipants);
 			const other = battle.p1.pokemon[1];
 			other.isActive = true;
 			battle.setActiveMove(move, other, foe);
 			battle.runEvent('DamagingHit', foe, other, move, 10);
 			assert(
-				foe.volatiles.ultraegocombat?.hitTurn === battle.turn,
+				move.ultraEgoParticipants?.some(p => p.holder === foe),
 				'unrelated interaction must still trigger the composite'
 			);
 			other.isActive = false;

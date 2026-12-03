@@ -112,67 +112,21 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		battle.fieldEvent('Residual');
 		assert.equal(p.hp, 100);
 	});
-	it('Unleashed Ego heals once at turn end across multiple attacks', () => {
-		const [p, foe] = start('Unleashed Ego');
-		p.hp = 100;
-		hit(p, foe);
-		hit(p, foe);
-		assert.equal(p.boosts.atk, 0);
-		assert.equal(p.boosts.spa, 0);
-		assert.equal(p.hp, 100);
-		battle.singleEvent(
-			'AfterMove',
-			p.getAbility(),
-			p.abilityState,
-			p,
-			foe,
-			battle.dex.getActiveMove('splash')
-		);
-		hit(p, foe);
-		assert.equal(p.boosts.atk, 0);
-		const hp = p.hp;
-		battle.singleEvent(
-			'AfterMove',
-			p.getAbility(),
-			p.abilityState,
-			p,
-			foe,
-			battle.dex.getActiveMove('tackle')
-		);
-		hit(p, foe);
-		assert.equal(p.boosts.atk, 0);
-		battle.fieldEvent('Residual');
-		assert.equal(p.hp, hp + Math.floor(p.baseMaxhp / 16));
-	});
-	it('Unleashed Ego preserves field defense and pinch-healing limits', () => {
+	it('Unleashed Ego heals once after surviving an attack and preserves field defenses', () => {
 		const [p, foe] = start('Unleashed Ego');
 		battle.field.setTerrain('ashenbeachterrain', p, p.getAbility());
-		p.hp = 50;
-		hit(p, foe);
+		p.hp = 100;
+		const attack = id => battle.actions.useMove(Object.assign(battle.dex.getActiveMove(id), { damage: 10 }), foe, { target: p });
+		const healed = Math.floor(p.baseMaxhp / 16);
+		attack('tackle');
+		assert.equal(p.hp, 90 + healed);
+		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.boosts.def, 1);
-		assert.equal(p.hp, 50);
-		battle.singleEvent(
-			'AfterMove',
-			p.getAbility(),
-			p.abilityState,
-			p,
-			foe,
-			battle.dex.getActiveMove('tackle')
-		);
-		hit(p, foe);
-		assert.equal(p.boosts.def, 1);
-		battle.singleEvent(
-			'AfterMove',
-			p.getAbility(),
-			p.abilityState,
-			p,
-			foe,
-			battle.dex.getActiveMove('tackle')
-		);
-		hit(p, foe, 'psychic');
+		battle.actions.useMove('tackle', p, { target: foe });
+		battle.singleEvent('AfterMove', p.getAbility(), p.abilityState, p, foe, battle.dex.getActiveMove('tackle'));
+		attack('psychic');
 		assert.equal(p.boosts.spd, 1);
-		battle.fieldEvent('Residual');
-		assert.equal(p.hp, 50 + Math.floor(p.baseMaxhp / 8));
+		assert.equal(p.hp, 80 + healed);
 	});
 	it('Unleashed Ego preserves priority resistance without inherited Battle Armor', () => {
 		const [p, foe] = start('Unleashed Ego');

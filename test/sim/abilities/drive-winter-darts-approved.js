@@ -52,10 +52,10 @@ describe('Approved Darts, Drive and Mamoswine packages', () => {
 		assert(!Dex.abilities.get('duskdrive').onModifyCritRatio);
 		assert(Dex.abilities.get('duskdrive').desc.includes('Ultra Ego'));
 	});
-	it('Dusk Ego rewards an opposing hit at turn end and respects suppression', () => {
+	it('Dusk Ego rewards an opposing hit after the move and respects suppression', () => {
 		const [p, q] = start('Dusk Ego');
 		battle.actions.useMove('tackle', q, { target: p });
-		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.atk, 1);
 		battle.fieldEvent('Residual');
 		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.boosts.spa, 1);

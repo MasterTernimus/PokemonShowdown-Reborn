@@ -23,7 +23,7 @@ describe('Mega Torterra attack cadence', () => {
 	it('X boosts on the first and third damaging turns even when it also attacks', () => {
 		const [p, q] = start('Torterra-Mega-X', 'Terra Ascendant');
 		attack(q, p, 5);
-		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.atk, 1);
 		battle.fieldEvent('Residual');
 		assert.deepEqual([p.boosts.atk, p.boosts.spa, p.hp], [1, 1, 850]);
 		battle.turn++;

@@ -79,12 +79,10 @@ describe('Emboar abilities and Mega Evolution', () => {
 		battle.makeChoices('move splash mega', 'move splash');
 		emboar.hp = Math.floor(emboar.maxhp * 0.75);
 		const before = emboar.hp;
-		battle.singleEvent('DamagingHit', emboar.getAbility(), emboar.abilityState, emboar, foe, battle.dex.getActiveMove('tackle'), 40);
-		assert.equal(emboar.boosts.atk, 0);
-		assert.equal(emboar.boosts.spa, 0);
-		assert.equal(emboar.hp, before);
-		battle.fieldEvent('Residual');
-		assert.equal(emboar.hp, before + Math.floor(emboar.baseMaxhp / 16));
+		battle.actions.useMove(Object.assign(battle.dex.getActiveMove('tackle'), { damage: 40 }), foe, { target: emboar });
+		assert.equal(emboar.boosts.atk, 1);
+		assert.equal(emboar.boosts.spa, 1);
+		assert.equal(emboar.hp, before - 40 + Math.floor(emboar.baseMaxhp / 16));
 		assert.equal(battle.runEvent('SourceModifyAtk', emboar, foe, battle.dex.getActiveMove('firepunch'), 100), 100,
 			'Magma Armor should not retain Thick Fat Fire reduction');
 		assert.equal(battle.runEvent('SourceModifySpA', emboar, foe, battle.dex.getActiveMove('icebeam'), 100), 50,

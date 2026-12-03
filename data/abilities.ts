@@ -8692,7 +8692,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onSourceDamagingHit(damage, target, source, move) {
 			if (isUltraSuppressedTerrain(this)) return;
 			if (!move || move.category === 'Status') return;
-			if (damage > 0 && !source.isAlly(target)) recordUltraEgoCombat(this, source);
+			if (damage > 0 && !source.isAlly(target)) recordUltraEgoCombat(this, source, move, false);
 		},
 		onDamagingHit(damage, target, source, move) {
 			if (isUltraSuppressedTerrain(this)) return;
@@ -8701,7 +8701,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			const hit = target.getMoveHitData(move);
 			if (hit.ultraEgoTriggered) return;
 			hit.ultraEgoTriggered = true;
-			recordUltraEgoCombat(this, target, true);
+			recordUltraEgoCombat(this, target, move, true);
 			if (target.abilityState.ultraEgoHitTriggered) return;
 			target.abilityState.ultraEgoHitTriggered = true;
 			if ((this.dex.abilities.get('ultraego') as any).boostedField.call(this)) {
@@ -22640,7 +22640,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onSourceDamagingHit(damage, target, source, move) {
 			if (isUltraSuppressedTerrain(this)) return;
 			if (!move || move.category === 'Status') return;
-			if (damage > 0 && !source.isAlly(target)) recordUltraEgoCombat(this, source);
+			if (damage > 0 && !source.isAlly(target)) recordUltraEgoCombat(this, source, move, false);
 		},
 		onDamagingHit(damage, target, source, move) {
 			if (isUltraSuppressedTerrain(this)) return;
@@ -22649,7 +22649,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			const hit = target.getMoveHitData(move);
 			if (hit.ultraEgoTriggered) return;
 			hit.ultraEgoTriggered = true;
-			recordUltraEgoCombat(this, target, true);
+			recordUltraEgoCombat(this, target, move, true);
 			if (target.abilityState.ultraEgoHitTriggered) return;
 			target.abilityState.ultraEgoHitTriggered = true;
 			if ((this.dex.abilities.get('burningego') as any).boostedField.call(this)) {
@@ -22955,7 +22955,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onSourceDamagingHit(damage, target, source, move) {
 			if (isUltraSuppressedTerrain(this)) return;
 			if (!move || move.category === 'Status') return;
-			if (damage > 0 && !source.isAlly(target)) recordUltraEgoCombat(this, source);
+			if (damage > 0 && !source.isAlly(target)) recordUltraEgoCombat(this, source, move, false);
 		},
 		onDamagingHit(damage, target, source, move) {
 			this.dex.abilities.get('flamebody').onDamagingHit?.call(this, damage, target, source, move);
@@ -22965,7 +22965,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			const hit = target.getMoveHitData(move);
 			if (hit.ultraEgoTriggered) return;
 			hit.ultraEgoTriggered = true;
-			recordUltraEgoCombat(this, target, true);
+			recordUltraEgoCombat(this, target, move, true);
 			if (target.abilityState.ultraEgoHitTriggered) return;
 			target.abilityState.ultraEgoHitTriggered = true;
 			if ((this.dex.abilities.get('perfectego') as any).boostedField.call(this)) {

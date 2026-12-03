@@ -55,8 +55,8 @@ describe('Three exact Lycanroc passive replacements', () => {
 		assert(p.side.sideConditions.stealthrock);
 	});
 	it('Midnight earns Ultra Ego stages on combat turns with a different selected ability', () => {
-		const [p] = setup('Lycanroc-Midnight', 'No Guard');
-		battle.makeChoices('move tackle', 'move splash');
+		const [p, q] = setup('Lycanroc-Midnight', 'No Guard');
+		hit(q, p);
 		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.boosts.spa, 1);
 		assert.equal(p.getAbility().name, 'No Guard');

@@ -68,8 +68,8 @@ describe('Tempest Fury local Anger Point and Gyarados distribution', () => {
 		it('composes Mega passive Anger Point exactly once with ' + selected, () => {
 			const [p, q] = setup('Gyarados-Mega', selected);
 			hit(q, p);
-			assert.equal(p.boosts.atk, 1);
-			assert.equal(p.boosts.spa, 0);
+			assert.equal(p.boosts.atk, selected === 'Unleashed Ego' ? 2 : 1);
+			assert.equal(p.boosts.spa, selected === 'Unleashed Ego' ? 1 : 0);
 			assert(p.m.megaTempestAcquired);
 			assert(p.m.megaTempestCharged);
 			hit(q, p, true);

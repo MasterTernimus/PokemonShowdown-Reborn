@@ -2,12 +2,41 @@ export function isUltraSuppressedTerrain(battle: Battle) {
 	return battle.field.isTerrain(['bewitchedwoodsterrain', 'hauntedterrain', 'holyterrain']);
 }
 
-export function recordUltraEgoCombat(battle: Battle, holder: Pokemon, tookDamage = false) {
-	if (!holder.volatiles.ultraegocombat) holder.addVolatile('ultraegocombat', holder, battle.effect);
-	const state = holder.volatiles.ultraegocombat;
-	if (state) {
-		state.combatTurn = battle.turn;
-		if (tookDamage) state.hitTurn = battle.turn;
+export function recordUltraEgoCombat(battle: Battle, holder: Pokemon, move: ActiveMove, tookHit: boolean) {
+	if (!holder.isActive || !holder.hp) return;
+	const attack = battle.activeMove || move;
+	const participants = attack.ultraEgoParticipants ||= [];
+	const entry = holder.previouslySwitchedIn;
+	const participant = participants.find(p => p.holder === holder && p.entry === entry);
+	if (participant) participant.tookHit ||= tookHit;
+	else participants.push({ holder, entry, tookHit });
+}
+
+export function resolveUltraEgoCombat(battle: Battle, move: ActiveMove | null) {
+	const participants = move?.ultraEgoParticipants;
+	if (!participants || !move) return;
+	delete move.ultraEgoParticipants;
+	if (isUltraSuppressedTerrain(battle)) return;
+	const ability = battle.dex.abilities.get('ultraego');
+	for (const { holder, entry, tookHit } of participants) {
+		if (!holder.hp || !holder.isActive || holder.previouslySwitchedIn !== entry ||
+			!holder.hasAbilityOrPassive('ultraego')) continue;
+		if (!holder.volatiles.ultraegocombat) holder.addVolatile('ultraegocombat', holder, ability);
+		const state = holder.volatiles.ultraegocombat;
+		if (!state) continue;
+		const lastBoost = holder.m.ultraEgoLastRewardTurn;
+		if (tookHit && (state.boostsUsed || 0) < 2 && (lastBoost === undefined || battle.turn >= lastBoost + 2)) {
+			state.boostsUsed = (state.boostsUsed || 0) + 1;
+			holder.m.ultraEgoLastRewardTurn = battle.turn;
+			const boosts: SparseBoostsTable = {};
+			if (holder.boosts.atk < 2) boosts.atk = 1;
+			if (holder.boosts.spa < 2) boosts.spa = 1;
+			if (boosts.atk || boosts.spa) battle.boost(boosts, holder, holder, ability);
+		}
+		if (holder.m.ultraEgoHealTurn !== battle.turn) {
+			holder.m.ultraEgoHealTurn = battle.turn;
+			battle.heal(holder.baseMaxhp / 16, holder, holder, ability);
+		}
 	}
 }
 

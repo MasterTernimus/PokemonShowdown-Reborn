@@ -1,6 +1,6 @@
 import { categoryPower } from '../sim/signature-category-power';
 import { adaptiveZHit } from '../sim/adaptive-cycle';
-import { isUltraSuppressedTerrain } from '../sim/ultra-rivalry';
+import { resolveUltraEgoCombat } from '../sim/ultra-rivalry';
 import { updatePreparedIndicator } from './grand-strategy';
 import { updateRelicArmorIndicator } from './relic-armor';
 import { protectsWarnedMove } from './warned-moves';
@@ -19,26 +19,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 	ultraegocombat: {
 		name: 'Ultra Ego Combat',
 		noCopy: true,
-		onResidualOrder: 26,
-		onResidual(holder) {
-			const state = this.effectState;
-			if (
-				state.combatTurn !== this.turn ||
-				!holder.hp ||
-				isUltraSuppressedTerrain(this) ||
-				!holder.hasAbilityOrPassive('ultraego')
-			)
-				return;
-			delete state.combatTurn;
-			state.combatTurns = (state.combatTurns || 0) + 1;
-			if (state.combatTurns <= 5 && state.combatTurns % 2 === 1)
-				this.boost({ atk: 1, spa: 1 }, holder, holder, this.dex.abilities.get('ultraego'));
-			if (state.hitTurn !== this.turn) return;
-			const pinch = !state.pinchUsed && holder.hp <= holder.maxhp / 2 &&
-				this.field.isTerrain(['ashenbeachterrain', 'fairytaleterrain']);
-			const healed = this.heal(holder.baseMaxhp / (pinch ? 8 : 16), holder, holder, this.dex.abilities.get('ultraego'));
-			if (pinch && healed) state.pinchUsed = true;
-		},
 	},
 	aimassistlock: {
 		name: 'Aim Assist Lock',
@@ -1614,6 +1594,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			const hitMove = new this.dex.Move(data.moveData) as ActiveMove;
 
 			const hitResult = this.actions.trySpreadMoveHit([target], data.source, hitMove, true);
+			resolveUltraEgoCombat(this, hitMove);
 			if (data.starVerdictEntry !== undefined && data.source.isActive &&
 				data.source.previouslySwitchedIn === data.starVerdictEntry &&
 				!data.source.isAlly(target) && (target.getMoveHitData(hitMove).damage || 0) > 0) {

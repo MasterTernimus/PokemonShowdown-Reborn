@@ -163,8 +163,8 @@ describe('Final approved Predator Aura Precision and Entrenched designs', () => 
 		const [p, q] = setup('Mew', 'Predator', 'Ultra Ego');
 		q.hp = 800;
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('tackle'), { damage: 120, accuracy: true }), p, { target: q });
-		assert.equal(q.hp, 680);
-		assert.equal(q.boosts.atk, 0);
+		assert.equal(q.hp, 755);
+		assert.equal(q.boosts.atk, 1);
 		battle.fieldEvent('Residual');
 		assert.equal(q.hp, 755);
 		assert.equal(q.boosts.atk, 1);

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "ee71438a2be9c24c385249eafe7ae1ebd6d6a209307cffd92cafb388b6392368",
-  "packageManifestSHA256": "8fa3524eefff32607468871e7c579a073e9063af3b19c214a5a02acb0631562a",
-  "mechanicsSHA256": "f3ead23f58e5403db254ff17fa3e2f1e023e4c96f76702fb4080281a535a2aa3",
+  "packageEngineRevision": "7186b8eae5010f62ac701da743aea80269a49b7728fb56c9914f2d3eef33f121",
+  "packageManifestSHA256": "a07c4a71b0bf3c740abb71d758a93bce38ead034220d8b583d230a2c6b06171a",
+  "mechanicsSHA256": "90d1d17e92ee73a3a9aab6f0a1314f3d53bcd67dc62ec4b86e6aec3da3d76c98",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,7 +11,7 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "57523c938431a81bbe6d614e0b002c26d63c34d196fdd4485080ed1d8b12bee3"
+      "sha256": "6c03bb6e6e40a91b4ccecd32ef3f95d52de78fa143ee0974f8b06817be9216c6"
     },
     {
       "file": "dist/data/ability-components.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "e7d097086ab4a46240b87714ba1d14e4694d95831fbe75989d73d4e45f09779a"
+      "sha256": "bedf863c09bef91a3f15e8dce9ba761e50bb2ce07ff377678ea1ffcd53cdd67c"
     },
     {
       "file": "dist/data/absorption.js",
@@ -127,7 +127,7 @@
     },
     {
       "file": "dist/data/awakening-dragons.js",
-      "sha256": "6c63963b032c434067f0ba2ea11b23395378f278238a37f496de08388115c3a7"
+      "sha256": "ca41f21c1caf3ebbf68bd15811a6e640df28a5c9fae8b69017d74914923a7afb"
     },
     {
       "file": "dist/data/banked-pressure.js",
@@ -187,7 +187,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "26408b453a15898477e8059a2645066aa4e26023a30adda02849e9ce90688d1b"
+      "sha256": "2838df4769dc3282b4d4e44012fae9e36a5c6432dadf7f96b8e8af379152e639"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -723,7 +723,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "780b69f2bbbafac67f0d26f58bc6136c0cabd8bf662843533ba0ef52707348fc"
+      "sha256": "409f09ec89bede9582af5bf6410186a323937626ab3f034989a4f3b1bd66dab3"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -1219,7 +1219,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "6ffda4e78c8761c163623a41df1878bf76e4000ff17c9bc2cfde91c3bef8e14a"
+      "sha256": "9dec52b33fbd9cea7b308019cc3f00d4b1b44fa53fbef79977cb79c662ef9693"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1383,7 +1383,7 @@
     },
     {
       "file": "dist/sim/ultra-rivalry.js",
-      "sha256": "fd2b24b7befd47d8cc752fed414853e3a6bbede348336bba9b1e2b108f08bb6a"
+      "sha256": "4d485a18ebcffec08b877c1e2b6536a4d06163414a7224e90a4e72349958ed62"
     },
     {
       "file": "node_modules/sql-template-strings/index.js",

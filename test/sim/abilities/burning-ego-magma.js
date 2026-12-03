@@ -39,11 +39,11 @@ describe('Burning Ego Magma Armor replacement', () => {
 	it('retains one Flame Body roll, Ultra Ego hit healing/boosts and Proficient', () => {
 		const [p, foe] = start(); p.hp = 100; const rolls = [];
 		battle.randomChance = (a, b) => { rolls.push([a, b]); return true; };
-		battle.singleEvent('DamagingHit', p.getAbility(), p.abilityState, p, foe, battle.dex.getActiveMove('tackle'), 10);
-		assert.deepEqual(rolls, [[3, 10]]); assert.equal(foe.status, 'brn');
-		assert.equal(p.boosts.atk, 0); assert.equal(p.boosts.spa, 0); assert.equal(p.hp, 100);
+		const move = Object.assign(battle.dex.getActiveMove('tackle'), { damage: 10, accuracy: true, willCrit: false });
+		battle.actions.useMove(move, foe, { target: p });
+		assert.deepEqual(rolls.filter(([n, d]) => n === 3 && d === 10), [[3, 10]]); assert.equal(foe.status, 'brn');
+		assert.equal(p.boosts.atk, 1); assert.equal(p.boosts.spa, 1);
 		assert.equal(battle.runEvent('BasePower', p, foe, battle.dex.getActiveMove('firepunch'), 100), 130);
-		battle.fieldEvent('Residual');
-		assert.equal(p.hp, 100 + Math.floor(p.baseMaxhp / 16));
+		assert.equal(p.hp, 90 + Math.floor(p.baseMaxhp / 16));
 	});
 });

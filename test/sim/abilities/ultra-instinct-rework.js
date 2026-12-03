@@ -126,7 +126,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 				const [p, q] = setup(instinct); q.setAbility(ego, null, null, true);
 				hit(q, p, { multihit: 3 }); assert.equal(p.hp, 3820);
 				hit(q, p); assert.equal(p.hp, 3720);
-				hit(p, q); assert.equal(q.boosts.atk, 0); assert.equal(q.boosts.spa, 0);
+				hit(p, q); assert.equal(q.boosts.atk, 1); assert.equal(q.boosts.spa, 1);
 				hit(p, q); battle.fieldEvent('Residual');
 				assert.equal(q.boosts.atk, 1); assert.equal(q.boosts.spa, 1);
 			});

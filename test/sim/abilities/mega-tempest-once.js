@@ -39,13 +39,16 @@ describe('Mega Gyarados once-per-battle Tempest Fury', () => {
 	});
 	it('acquires once, does not stack, consumes and cannot recharge with Unleashed Ego', () => {
 		const [p, q] = setup();
-		charge(p, q);
+		const hit = Object.assign(Dex.getActiveMove('tackle'), { willCrit: false });
+		b.actions.useMove(hit, q, { target: p });
 		assert(p.m.megaTempestAcquired);
 		assert(p.m.megaTempestCharged);
-		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.atk, 2);
+		assert.equal(p.boosts.spa, 1);
 		charge(p, q);
 		b.fieldEvent('Residual');
-		assert.equal(p.boosts.atk, 1);
+		assert.equal(p.boosts.atk, 2);
+		assert.equal(p.boosts.spa, 1);
 		assert(move(p, q).willCrit);
 		spend(p, q);
 		assert(!p.m.megaTempestCharged);

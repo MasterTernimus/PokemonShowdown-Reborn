@@ -376,6 +376,7 @@ interface MoveHitData {
 
 type MutableMove = BasicEffect & MoveData;
 export interface ActiveMove extends MutableMove {
+	ultraEgoParticipants?: { holder: Pokemon, entry: number, tookHit: boolean }[];
 	frozenAuraAnnounced?: boolean;
 	unovaVanguardAttack?: boolean;
 	flameMarkSpent?: boolean;
