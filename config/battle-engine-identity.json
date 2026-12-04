@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "31fe98c3af8a27f6bc1f016b6dac2f1a7159135af21712bd79db24c75e4bf119",
-  "packageManifestSHA256": "9294f07a1c3c55e9e497481dd9326c3dc09d5d5c500ffc34d4f773ebfd863140",
-  "mechanicsSHA256": "c908b4023bd75c635471fe117315aeeed9301f4f27693f0500b3a786a1a107f6",
+  "packageEngineRevision": "d7162a0f32c129af87a3848b33a85d3b0c29234aad95b59c2c2ee42cba008049",
+  "packageManifestSHA256": "293e46b633207854e76690fdb2c390370264f8bbe9cebf74a0611d2bfcb58549",
+  "mechanicsSHA256": "3082145cafb84eaab082daf1cd7b706c76ebcd6bc90ccf47b97cb64a340205b8",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -183,7 +183,7 @@
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
-      "sha256": "05eb01193534fd6490caf4b902651e10fe92a6398e6c0ecfb72a6fa514953052"
+      "sha256": "76b718519349a238460eea4b6afba973e1542b04f2bce6ec36cfcff7f71ebc19"
     },
     {
       "file": "dist/data/conditions.js",
@@ -303,7 +303,7 @@
     },
     {
       "file": "dist/data/fire-emblem-signatures.js",
-      "sha256": "a3dc7e29a336227b679366837bcff506a1af06ba2b67761023d06aa8e5dee48f"
+      "sha256": "e74680b193687065b6a06320c552c321f73585428840940dcc52cca710e34788"
     },
     {
       "file": "dist/data/foresight-memory.js",
@@ -699,7 +699,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "e48de7c805e30fd051e6da0394f4e603ed0366b218ecfc44e490b4bce3e7af2a"
+      "sha256": "50d23f5da7048754cc8f04214ae2ddb5a665ce790dc597d2e138fccd436ab07e"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -771,7 +771,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "7cf24dc71f2878bcd0403e9c444426ee872fad1e78cb6db857dae9f490dd5cdf"
+      "sha256": "808ea233e5503aab3e31dfd01a9b5500771c17f65ca73b59cc2330f716ac7daf"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -999,7 +999,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "c510e26a7848def294af56806f2f67f52f6d9ecede1340a6852d225502d6c6aa"
+      "sha256": "2b9f853f2b3e2574d0f9768fe394d7eb752a2f901345fbf1b032d4755683c636"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",
@@ -1063,7 +1063,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "2ac3bbabcd575920e18403acf821b90167db012a7dfdc59e5aa7fd562c98d482"
+      "sha256": "c989fa2b7145459c9242574ab31b3c44b332190b35d2e594f693a727d438a00b"
     },
     {
       "file": "dist/data/text/pokedex.js",
@@ -1418,7 +1418,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "b7c1a29277a55faede4c0701223750282c4d1034767fbc1eb473dc35fc559d04",
+      "sha256": "c76e53f897fb9c718c29410a6fa4c9c22fe51ee98b9e1477f277c92497ff0abf",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
