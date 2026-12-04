@@ -2,16 +2,16 @@
 const assert = require('assert').strict;
 const { Battle, Dex, TeamValidator } = require('../../../dist/sim');
 const additions = ['encore', 'disable', 'willowisp', 'partingshot', 'astonish'];
-const abilities = { 0: 'Moonlit Prowl', 1: 'Natural Cure', H: 'Wonder Skin' };
+const abilities = { 0: 'Prankster', 1: 'Natural Cure', H: 'Wonder Skin' };
 describe('Explicit Delcatty redesign', () => {
-	it('has Normal/Ghost, the approved 550 BST and one Rivalry passive', () => {
+	it('has Normal/Ghost, the approved 550 BST and Moonlit Prowl passive', () => {
 		const s = Dex.species.get('delcatty');
 		assert.deepEqual(s.types, ['Normal', 'Ghost']);
 		assert.deepEqual(s.baseStats, { hp: 90, atk: 70, def: 75, spa: 100, spd: 100, spe: 115 });
 		assert.equal(s.bst, 550);
 		assert.deepEqual(s.abilities, abilities);
-		assert.deepEqual(s.passives, ['rivalry']);
-		assert(!Object.values(s.abilities).includes('Rivalry'));
+		assert.deepEqual(s.passives, ['moonlitprowl']);
+		assert(!Object.values(s.abilities).includes('Moonlit Prowl'));
 	});
 	for (const move of additions) it('adds one current-generation source for ' + move, () => {
 		assert.deepEqual(Dex.species.getLearnsetData('delcatty').learnset[move], [move === 'astonish' ? '9L1' : '9M']);
@@ -33,18 +33,14 @@ describe('Explicit Delcatty redesign', () => {
 		assert.deepEqual(l.batonpass, ['9M']);
 		assert.deepEqual(l.nastyplot, ['9M']);
 	});
-	it('gets ordinary Normal and Ghost STAB with exactly one Rivalry boost', () => {
-		const b = new Battle({ formatid: 'gen9nofieldsinglesgame', p1: { name: 'A', team: [{ species: 'Delcatty', ability: 'Moonlit Prowl', moves: ['astonish'] }] }, p2: { name: 'B', team: [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }] } });
+	it('uses Prankster as a selectable ability while Moonlit Prowl stays passive', () => {
+		const b = new Battle({ formatid: 'gen9nofieldsinglesgame', p1: { name: 'A', team: [{ species: 'Delcatty', ability: 'Prankster', moves: ['encore'] }] }, p2: { name: 'B', team: [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }] } });
 		try {
 			if (b.requestState === 'teampreview') b.makeChoices('team 1', 'team 1');
-			const p = b.p1.active[0], q = b.p2.active[0]; q.setType('Water'); b.randomizer = n => n;
-			assert.deepEqual(p.getPassives(), ['rivalry']);
-			assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 130);
-			const damage = type => b.actions.getDamage(p, q, Object.assign(Dex.getActiveMove('tackle'), { type, basePower: 80, willCrit: false }));
-			const normal = damage('Normal'), ghost = damage('Ghost'), psychic = damage('Psychic');
-			assert.equal(normal, ghost);
-			assert(normal > psychic);
-			assert(Math.abs(normal - psychic * 1.5) <= 2);
+			const p = b.p1.active[0], q = b.p2.active[0];
+			assert.deepEqual(p.getPassives(), ['moonlitprowl']);
+			assert.equal(p.ability, 'prankster');
+			assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('encore'), 0), 1);
 		} finally { b.destroy(); }
 	});
 	it('preserves Skitty, Mightyena selected slots and the approved non-Mega/Mega split', () => {

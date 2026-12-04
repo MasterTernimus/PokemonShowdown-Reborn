@@ -102,12 +102,13 @@ describe('Hydreigon final ability split and Spiral Power Drill', () => {
 		b.singleEvent('ModifyMove', converted, {}, converted, user, target);
 		assert.equal(converted.name, 'Triple Sting');
 		assert.equal(converted.multihit, 3);
+		assert.equal(converted.basePower, 50);
 		for (const move of [converted, Dex.getActiveMove('triplesting')]) {
 			for (const field of ['', 'rockyterrain']) {
 				b.field.terrain = field;
 				for (const hit of [1, 2, 3]) {
 					move.hit = hit;
-					assert.equal(b.runEvent('BasePower', user, target, move, move.basePower), field ? 100 : 75);
+					assert.equal(b.runEvent('BasePower', user, target, move, move.basePower), field ? 200 : 150);
 				}
 			}
 		}

@@ -4422,14 +4422,18 @@ Object.assign(AbilityDescriptionOverrides, LateDisplayClarifications);
 import { UltraEgoRivalryDescription, UltraEgoRivalryAbilities } from './ultra-rivalry-description';
 for (const id of UltraEgoRivalryAbilities)
 	AbilityDescriptionOverrides[id].desc += UltraEgoRivalryDescription;
+AbilityDescriptionOverrides.beastfang = {
+	shortDesc: 'Physical bites and slices target the lower defense; super effective and 1.3x vs Dragons.',
+	desc: 'Physical biting and slicing moves target whichever of the foe’s Defense or Sp. Def would take more damage. These moves are super effective against Dragon types and deal 1.3x damage to them.',
+};
 AbilityDescriptionOverrides.ruinedsky = {
 	shortDesc: 'Mold Breaker; 1.3x damage against Flying or Dragon targets (once).',
 	desc: "This Pokemon's moves have the effects of Mold Breaker. Damage is multiplied by 1.3 if the target is currently Flying-type or Dragon-type; the bonus applies only once against Flying/Dragon targets. This does not bypass type immunities, including Flying's Ground immunity.",
 };
 AbilityDescriptionOverrides.apocalypticflame = {
 	shortDesc:
-		"Single-target hits weaken the foe’s next attack by 30%. Steel deals 1.3x to Flying or Dragon foes.",
-	desc: 'Steel moves deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).',
+		"Steel hits are super effective against Dragon foes. Single-target hits weaken the foe’s next attack by 30%.",
+	desc: 'Steel moves are super effective against Dragon targets and deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).',
 };
 AbilityDescriptionOverrides.rupturedheaven = {
 	shortDesc: 'Sharpness; slicing moves become non-contact.',
@@ -4437,8 +4441,8 @@ AbilityDescriptionOverrides.rupturedheaven = {
 };
 AbilityDescriptionOverrides.burningquake = {
 	shortDesc:
-		'Physical hits deal 1.3x to Dragons. +1 crit ratio; damaging crits grant +1 Speed once per turn.',
-	desc: 'Physical attacks deal 1.3x damage to Dragon types. Raises the critical-hit ratio by 1 stage. Once per turn, after a move finishes landing a critical hit that damages an opponent’s HP, raises the user’s Speed by 1 stage. Multi-hit and spread moves trigger once. Ally and Substitute-only damage do not qualify. The user must survive the move.',
+		'Physical hits are super effective against Dragons. +1 crit ratio; damaging crits grant +1 Speed once per turn.',
+	desc: 'Physical attacks are super effective against Dragon types and deal 1.3x damage to them. Raises the critical-hit ratio by 1 stage. Once per turn, after a move finishes landing a critical hit that damages an opponent’s HP, raises the user’s Speed by 1 stage. Multi-hit and spread moves trigger once. Ally and Substitute-only damage do not qualify. The user must survive the move.',
 };
 AbilityDescriptionOverrides.swiftvenom = {
 	shortDesc: 'Swift Swim + Merciless.',
@@ -5015,8 +5019,8 @@ AbilityDescriptionOverrides.royalscales = {
 	desc: 'Marvel Scale boosts Defense while statused or on supported fields. Swift Swim boosts Speed in rain and supported water fields. Normal moves become Dragon-type with 1.2× power.',
 };
 AbilityDescriptionOverrides.burningquake = {
-	shortDesc: 'Super Luck; physical attacks deal 1.3× damage to Dragons.',
-	desc: 'Raises the critical-hit ratio by 1 stage. Physical attacks deal 1.3× damage to Dragon-type targets.',
+	shortDesc: 'Super Luck; physical attacks are super effective and deal 1.3x damage to Dragons.',
+	desc: 'Raises the critical-hit ratio by 1 stage. Physical attacks are super effective against Dragon types and deal 1.3x damage to them.',
 };
 AbilityDescriptionOverrides.voidcommand = {
 	shortDesc: 'Insomnia + Super Luck; first successful Z-Move gives +1 higher offense.',

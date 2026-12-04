@@ -337,14 +337,14 @@ describe('Approved guard and support species passives', () => {
 		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
 		assert.equal(reserve.status, 'par');
 	});
-	it('Legacy Comforting Presence is suppressed as a selected ability; Delcatty retains Rivalry', () => {
+	it('Legacy Comforting Presence is suppressed as a selected ability; Delcatty retains Moonlit Prowl', () => {
 		const [p, q, a] = setup('Mew');
 		p.setAbility('Comforting Presence');
 		p.addVolatile('gastroacid');
 		a.hp = 500;
 		hit(p, a, 'decorate');
 		assert.equal(a.hp, 500);
-		assert.deepEqual(Dex.species.get('Delcatty').passives, ['rivalry']);
+		assert.deepEqual(Dex.species.get('Delcatty').passives, ['moonlitprowl']);
 	});
 	it('Legacy Comforting Presence heals successful ally status once per turn while active', () => {
 		const [p, q, a] = setup('Mew');

@@ -6714,7 +6714,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Normal', 'Ghost'],
 		genderRatio: { M: 0.25, F: 0.75 },
 		baseStats: { hp: 90, atk: 70, def: 75, spa: 100, spd: 100, spe: 115 },
-		abilities: { 0: 'Moonlit Prowl', 1: 'Natural Cure', H: 'Wonder Skin' },
+		abilities: { 0: 'Prankster', 1: 'Natural Cure', H: 'Wonder Skin' },
 		heightm: 1.1,
 		weightkg: 32.6,
 		color: 'Purple',

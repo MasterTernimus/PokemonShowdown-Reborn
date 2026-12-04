@@ -193,20 +193,24 @@ describe('Approved Moonlit Prowl local component parity', () => {
 		p.addVolatile('gastroacid');
 		assert.equal(modified(p, q).infiltrates, true);
 	});
-	it('Delcatty keeps Rivalry independent and grants its power and ally guard once', () => {
-		const [p, q] = setup('Moonlit Prowl', 'Delcatty');
+	it('Delcatty keeps Moonlit Prowl as a passive independent of its selected ability', () => {
+		const [p, q] = setup('Prankster', 'Delcatty');
 		q.gender = 'N';
-		assert.deepEqual(p.getPassives(), ['rivalry']);
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.deepEqual(p.getPassives(), ['moonlitprowl']);
+		assert.equal(p.ability, 'prankster');
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1000);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
-			3072
+			4096
 		);
 		p.addVolatile('gastroacid');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		hit(q, p, 'thunderwave');
+		assert.equal(p.status, '');
+		assert.equal(modified(p, q).infiltrates, true);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1000);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
-			3072
+			4096
 		);
 	});
 });

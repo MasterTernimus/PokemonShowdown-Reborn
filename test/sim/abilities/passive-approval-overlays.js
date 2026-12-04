@@ -469,7 +469,7 @@ const october27Slots = {
 	jumpluff: { 0: 'Chlorophyll', 1: 'Wind Rider', H: 'Windy Surge' },
 	umbreon: { 1: 'Lunar Ward' },
 	hariyama: { 0: 'Grit Grappler', 1: 'Sheer Force', H: 'Stamina' },
-	delcatty: { 0: 'Moonlit Prowl', 1: 'Natural Cure' },
+	delcatty: { 0: 'Prankster', 1: 'Natural Cure' },
 	salamence: { H: 'Rightful Exalt' },
 	salamencemega: { 0: 'Exalted Aether' },
 	rampardos: { H: 'Primeval Skull' },

@@ -5,16 +5,33 @@ function isBeastFangAttack(move: ActiveMove) {
 	return move.category === 'Physical' && (move.flags.bite || move.flags.slicing);
 }
 
+function makeDragonSuperEffective(move: ActiveMove) {
+	const previous = move.onEffectiveness;
+	move.onEffectiveness = function (typeMod, target, type, activeMove) {
+		const current = previous?.call(this, typeMod, target, type, activeMove) ?? typeMod;
+		if (type !== 'Dragon' || !target) return current;
+		const otherTypes = target.getTypes().filter(targetType => targetType !== 'Dragon');
+		if (otherTypes.length && !this.dex.getImmunity(move.type, otherTypes)) return current;
+		const otherTypeMod = this.dex.getEffectiveness(move.type, otherTypes);
+		return Math.max(current, 1 - otherTypeMod);
+	};
+}
+
 export function installFireEmblemSignatures(abilities: AbilityDataTable) {
 	abilities.beastfang = {
 		name: 'Beast Fang',
 		num: 12192,
 		rating: 4,
 		flags: {},
-		shortDesc: 'Physical bites and slices target Sp. Def; 1.3x damage to Dragons.',
-		desc: 'Physical biting and slicing moves use the target’s Sp. Def and deal 1.3x damage to Dragon types.',
-		onModifyMove(move) {
-			if (isBeastFangAttack(move)) move.overrideDefensiveStat = 'spd';
+		shortDesc: 'Physical bites and slices target the lower defense and are super effective against Dragons.',
+		desc: 'Physical biting and slicing moves target whichever of the foe’s Defense or Sp. Def would take more damage. These moves are super effective against Dragon types and deal 1.3x damage to them.',
+		onModifyMove(move, source, target) {
+			if (!isBeastFangAttack(move)) return;
+			if (target) {
+				move.overrideDefensiveStat =
+					target.getStat('def', false, true) <= target.getStat('spd', false, true) ? 'def' : 'spd';
+			}
+			makeDragonSuperEffective(move);
 		},
 		onModifyDamage(damage, source, target, move) {
 			if (!isBeastFangAttack(move) || !target.hasType('Dragon')) return;
@@ -34,6 +51,9 @@ export function installFireEmblemSignatures(abilities: AbilityDataTable) {
 		name: 'Apocalyptic Flame',
 		num: 11454,
 		rating: 3.5,
+		onModifyMove(move) {
+			if (this.movehasType(move, 'Steel')) makeDragonSuperEffective(move);
+		},
 		onModifyDamage(damage, source, target, move) {
 			if (this.movehasType(move, 'Steel') && target.hasType(['Flying', 'Dragon']))
 				return this.chainModify([5325, 4096]);
@@ -84,6 +104,9 @@ export function installFireEmblemSignatures(abilities: AbilityDataTable) {
 		name: 'Burning Quake',
 		num: 11456,
 		rating: 3.5,
+		onModifyMove(move) {
+			if (move.category === 'Physical' && move.basePower) makeDragonSuperEffective(move);
+		},
 		onModifyDamage(damage, source, target, move) {
 			if (target.hasType('Dragon')) return this.chainModify(categoryPower(move, 'Physical', 5325 / 4096));
 		},

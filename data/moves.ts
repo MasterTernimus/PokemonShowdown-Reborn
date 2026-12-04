@@ -25468,7 +25468,7 @@ const signatureVariants = {
 	heavyslam: { name: 'Armor Slam', overrideOffensiveStat: 'def' },
 	healbell: { name: 'Pulse Chime' },
 	irontail: { name: 'Anchor Slam', basePower: 85, volatileStatus: 'smackdown' },
-	twineedle: { name: 'Triple Sting', basePower: 25, multihit: 3, accuracy: 100, flags: { ...Moves.twineedle.flags, drill: 1 } },
+	twineedle: { name: 'Triple Sting', basePower: 50, multihit: 3, accuracy: 100, flags: { ...Moves.twineedle.flags, drill: 1 } },
 	stoneedge: { name: 'Talon Dive', volatileStatus: 'smackdown', target: 'normal', basePower: 85, accuracy: 100, flags: { ...Moves.stoneedge.flags, contact: 1 }, secondary: null },
 	darkpulse: { name: 'Dread Howl', basePower: 85, flags: { ...Moves.darkpulse.flags, sound: 1, bypasssub: 1 }, secondary: null },
 	voltswitch: { name: 'Bolt Dash', basePower: 65, flags: { ...Moves.voltswitch.flags, bypasssub: 1 } },

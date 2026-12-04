@@ -81,7 +81,7 @@ describe('Approved Fire Emblem signatures', () => {
 			p.addVolatile('gastroacid', q);
 			assert.deepEqual(p.getPassives(), Dex.species.get(species).passives);
 		});
-	it('Beast Fang targets Sp. Def only with physical bites and slices', () => {
+	it('Beast Fang targets the lower defense with physical bites and slices', () => {
 		const [p, q] = setup('Absol', 'Beast Fang');
 		const hit = (id, extra = {}) => {
 			const before = q.hp;
@@ -93,12 +93,16 @@ describe('Approved Fire Emblem signatures', () => {
 			return before - q.hp;
 		};
 		for (const id of ['bite', 'nightslash']) {
-			q.boosts.def = q.boosts.spd = 0;
-			const neutral = hit(id);
-			q.boosts.def = 4;
-			assert.equal(hit(id), neutral);
+			q.boosts.def = 0;
 			q.boosts.spd = 4;
-			assert(hit(id) < neutral);
+			const first = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false });
+			battle.runEvent('ModifyMove', p, q, first, first);
+			assert.equal(first.overrideDefensiveStat, 'def');
+			q.boosts.def = 4;
+			q.boosts.spd = 0;
+			const second = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false });
+			battle.runEvent('ModifyMove', p, q, second, second);
+			assert.equal(second.overrideDefensiveStat, 'spd');
 		}
 		q.setType(['Dragon', 'Flying']);
 		const mod = id => battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove(id), 100);
@@ -113,6 +117,27 @@ describe('Approved Fire Emblem signatures', () => {
 		assert.equal(mod('bite'), 100);
 		assert.equal(Dex.species.get('absol').abilities[1], 'Beast Fang');
 		assert.deepEqual(Dex.species.get('absol').passives, ['omensight']);
+	});
+	it('makes Beast Fang, Burning Quake and Apocalyptic Flame attacks super effective against Dragons', () => {
+		for (const [species, ability, id] of [
+			['Absol', 'Beast Fang', 'bite'],
+			['Skarmory', 'Burning Quake', 'rockslide'],
+			['Tinkaton', 'Apocalyptic Flame', 'ironhead'],
+		]) {
+			const [p, q] = setup(species, ability);
+			q.setType('Dragon');
+			const mark = battle.log.length;
+			battle.actions.useMove(id, p, { target: q });
+			assert(battle.log.slice(mark).some(line => line.includes('-supereffective')), ability);
+			if (ability === 'Beast Fang') {
+				q.setType(['Dragon', 'Fairy']);
+				const dualTypeMark = battle.log.length;
+				battle.actions.useMove(id, p, { target: q });
+				assert(battle.log.slice(dualTypeMark).some(line => line.includes('-supereffective')), 'Dragon/Fairy target');
+			}
+			battle.destroy();
+			battle = null;
+		}
 	});
 	it('Burning Quake applies one damage bonus to physical attacks against Dragon targets', () => {
 		const [p, q] = setup('Skarmory', 'Burning Quake');

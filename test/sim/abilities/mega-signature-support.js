@@ -441,7 +441,7 @@ describe('Mega signature support moves', () => {
 	});
 	it('Triple Sting lands three drill hits and receives Power Drill', () => {
 		const [p,,t] = start('Beedrill', 'twineedle'); const m = hit(p, t, 'twineedle');
-		assert(m.flags.drill); assert.equal(m.hit, 3); assert.equal(m.basePower, 25);
+		assert(m.flags.drill); assert.equal(m.hit, 3); assert.equal(m.basePower, 50);
 		assert.equal(m.secondaries[0].status, 'psn'); assert.equal(m.secondaries[0].chance, 20);
 		assert.equal(b.runEvent('BasePower', p, t, m, 100), 300);
 	});

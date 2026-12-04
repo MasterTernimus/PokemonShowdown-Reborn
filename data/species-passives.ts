@@ -1157,9 +1157,9 @@ ThematicPassiveIds.add('rivalry');
 SpeciesPassives.venomoth = Object.freeze(['mothborn']);
 ThematicPassiveIds.add('mothborn');
 
-// Explicit Delcatty redesign; does not distribute to Skitty.
-SpeciesPassives.delcatty = Object.freeze(['rivalry']);
-ThematicPassiveIds.add('rivalry');
+// Delcatty gains Moonlit Prowl as its passive; Skitty stays unchanged.
+SpeciesPassives.delcatty = Object.freeze(['moonlitprowl']);
+ThematicPassiveIds.add('moonlitprowl');
 
 // Individually approved Mamoswine innate package; pre-evolutions stay unchanged.
 SpeciesPassives.mamoswine = Object.freeze(['coldexpertise']);
