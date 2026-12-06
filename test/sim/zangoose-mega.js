@@ -86,7 +86,7 @@ describe('Zangoose-Mega', () => {
 		assert.deepEqual(base.otherFormes, ['Zangoose-Mega']);
 		assert.false(battle.dex.species.get('Zangoose-Reborn').exists);
 		assert.deepEqual(mega.types, ['Normal', 'Steel']);
-		assert.deepEqual(mega.baseStats, { hp: 83, atk: 145, def: 97, spa: 70, spd: 80, spe: 120 });
+		assert.deepEqual(mega.baseStats, { hp: 83, atk: 125, def: 115, spa: 70, spd: 102, spe: 100 });
 		assert.equal(mega.bst, 595);
 		assert.deepEqual(base.baseStats, { hp: 83, atk: 115, def: 75, spa: 60, spd: 68, spe: 94 });
 		const seviper = battle.dex.species.get('Seviper-Mega');
