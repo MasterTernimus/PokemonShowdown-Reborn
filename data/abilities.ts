@@ -20372,6 +20372,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('magmaarmor')
 				.onSourceModifySpA?.call(this, spa, attacker, defender, move);
 		},
+		onSourceModifyDamage(damage, source, target, move) {
+			return this.dex.abilities.get('solidrock').onSourceModifyDamage?.call(this, damage, source, target, move);
+		},
 		flags: { breakable: 1 },
 		name: 'Caldera Core',
 		rating: 4.5,

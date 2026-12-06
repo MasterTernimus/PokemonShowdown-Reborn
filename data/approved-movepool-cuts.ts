@@ -37,7 +37,6 @@ export const ApprovedMovepoolCuts: Record<string, readonly string[]> = {
 	blaziken: ['thunderouskick'],
 	braviary: ['headlongrush'],
 	breloom: ['coaching', 'ironhead'],
-	bronzong: ['triattack'],
 	cacturne: ['baddybad', 'barbbarrage', 'ceaselessedge', 'earthpower', 'sludgebomb', 'smartstrike'],
 	camerupt: ['steameruption'],
 	ceruledge: ['psyblade'],
@@ -75,7 +74,7 @@ export const ApprovedMovepoolCuts: Record<string, readonly string[]> = {
 	goodrahisui: ['dragondance'],
 	gothitelle: ['freezingglare', 'magicpowder'],
 	grapploct: ['matblock', 'surgingstrikes'],
-	haxorus: ['mightycleave', 'psyblade', 'sacredsword'],
+	haxorus: ['mightycleave', 'psyblade'],
 	heliolisk: ['hurricane', 'mysticalfire', 'seedbomb', 'snipeshot'],
 	hippowdon: ['shoreup'],
 	houndoom: ['torchsong', 'fierywrath'],
@@ -192,7 +191,15 @@ for (const id of formIDs) {
 	ApprovedFormMoveExclusions[id] = [...excluded];
 }
 
+const restoredBronzongMoves = [
+	'afteryou', 'assurance', 'eerieimpulse', 'icebeam', 'magicalleaf', 'magiccoat', 'magicroom',
+	'mefirst', 'mirrorbeam', 'mirrorcoat', 'mirrorshot', 'reflecttype', 'roleplay', 'selfdestruct',
+	'shockwave', 'snatch', 'snowscape', 'synchronoise', 'terrainpulse', 'thunderwave', 'torment',
+	'triattack', 'waterpulse',
+];
+
 export const ApprovedMoveGrants: Record<string, readonly string[]> = {
+	haxorus: ['sacredsword'], bronzong: restoredBronzongMoves, bronzongrejuv: restoredBronzongMoves,
 	beedrill: ['quicksilverspear'], empoleon: ['quicksilverspear'], excadrill: ['quicksilverspear'],
 	escavalier: ['quicksilverspear'], sirfetchd: ['quicksilverspear'], skarmory: ['quicksilverspear'],
 	nidoking: ['quicksilverspear'], golisopod: ['quicksilverspear'],

@@ -434,7 +434,7 @@ describe('Composite ability cleanup', () => {
 			omenedge: ['sharpness', 'pressure'],
 			ragingcurrent: ['swiftswim', 'dryskin', 'stamina'],
 			shadowcurrent: ['protean', 'technician', 'anticipation', 'infiltrator'],
-			calderacore: ['magmaarmor', 'drought'],
+			calderacore: ['magmaarmor', 'drought', 'solidrock'],
 			doublestrike: ['technician', 'skilllink'],
 			ragingoverlord: ['ragingstorm', 'supremeoverlord', 'moldbreaker'],
 			riotamp: ['galvanize', 'resonanceforce', 'voltabsorb'],

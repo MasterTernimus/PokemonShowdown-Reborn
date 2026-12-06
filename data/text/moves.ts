@@ -7225,8 +7225,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	triattack: {
 		name: 'Tri Attack',
-		desc: 'Uses Fire, Ice or Electric if one is the unique strongest super-effective type against the chosen target. Otherwise it stays Normal. On hit, it has a 20% chance to burn (Fire), freeze (Ice), or paralyze (Electric). The Normal hit picks one of the three at random. In Free-for-All the same beam hits all adjacent foes at full power.',
-		shortDesc: 'Best unique Fire/Ice/Electric weakness, else Normal. 20% status.',
+		desc: 'Uses Fire, Ice or Electric only if it is the unique strongest weakness of the chosen target and hits for at least 4×. Otherwise it stays Normal. On hit, it has a 20% chance to burn (Fire), freeze (Ice), or paralyze (Electric). The Normal hit picks one of the three at random. In Free-for-All the same beam hits all adjacent foes at full power.',
+		shortDesc: 'Uses the sole best Fire/Ice/Electric type at 4× or more, else Normal. 20% status.',
 		gen2: {
 			desc: 'This move selects burn, freeze, or paralysis at random, and has a 20% chance to inflict the target with that status. If the target is frozen and burn was selected, it thaws out.',
 		},

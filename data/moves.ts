@@ -23361,7 +23361,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onModifyType(move, source, target) {
 			if (!target) return;
-			let best = 0;
+			// A type-chart score of 2 is a quadruple weakness.
+			let best = 1;
 			move.type = 'Normal';
 			for (const type of ['Fire', 'Ice', 'Electric']) {
 				if (!this.dex.getImmunity(type, target)) continue;

@@ -8,9 +8,9 @@ type CalderaMove = ActiveMove & {
 	calderaLanded?: boolean,
 };
 
-export const calderaSummary = 'Drought + Magma Armor; surviving hits build offense, Speed and healing for a Fire/Ground eruption.';
+export const calderaSummary = 'Drought, Magma Armor and Solid Rock. Surviving hits charge a Fire/Ground eruption.';
 export const calderaDescription = AbilityDescriptionOverrides.calderacore.desc +
-	' Surviving an opposing attack that damages its HP builds one Caldera charge, once per move. The first charge raises the higher of Attack or Sp. Atk by 1 stage and heals 1/16 max HP; the second raises Speed by 1 stage, heals another 1/16, and readies the eruption. Its next damaging Fire or Ground move has 1.35× power and heals 1/8 max HP if it damages a foe or its Substitute. Using that move spends both charges and removes the stat stages Caldera granted, even if it misses or is blocked. Switching banks the charges but stat boosts reset normally. Losing the ability clears active charges.';
+	' Solid Rock reduces attack damage by 10%, or 32.5% against super-effective hits, on fields that allow its protection. Surviving an opposing attack that damages its HP builds one Caldera charge, once per move. The first charge raises the higher of Attack or Sp. Atk by 1 stage and heals 1/16 max HP; the second raises Speed by 1 stage, heals another 1/16, and readies the eruption. Its next damaging Fire or Ground move has 1.35× power and heals 1/8 max HP if it damages a foe or its Substitute. Using that move spends both charges and removes the stat stages Caldera granted, even if it misses or is blocked. Switching banks the charges but stat boosts reset normally. Losing the ability clears active charges.';
 
 function landed(damage: number, target: Pokemon, source: Pokemon, move: CalderaMove) {
 	if (damage > 0 && move?.calderaRelease === source && !source.isAlly(target)) move.calderaLanded = true;

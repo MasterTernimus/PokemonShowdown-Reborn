@@ -178,7 +178,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	shadowcurrent: ['protean', 'technician', 'anticipation', 'infiltrator', 'proficient'],
 	astralwitchcraft: ['levitate', 'magicguard', 'serenegrace'],
 	ragingcurrent: ['swiftswim', 'dryskin', 'stamina', 'proficient'],
-	calderacore: ['magmaarmor', 'sheerforce', 'drought'],
+	calderacore: ['magmaarmor', 'sheerforce', 'drought', 'solidrock'],
 	doublestrike: ['ironfist', 'technician', 'skilllink'],
 	siegelauncher: ['stalwart', 'proficient'],
 	soulcremation: ['soulsiphon', 'malicewell', 'hauntedwick'],

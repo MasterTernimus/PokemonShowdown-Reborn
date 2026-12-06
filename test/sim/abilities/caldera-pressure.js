@@ -26,6 +26,18 @@ describe('Caldera Core pressure and Dune Echo', () => {
 		battle.clearActiveMove();
 		return user.lastMoveUsed;
 	}
+	it('uses Solid Rock once for neutral and super-effective hits and respects its field restrictions', () => {
+		const [holder, foe] = setup();
+		const move = Dex.getActiveMove('tackle');
+		assert(holder.hasAbilityOrPassive('solidrock'));
+		battle.field.terrain = '';
+		const damage = () => battle.runEvent('ModifyDamage', foe, holder, move, 1000);
+		assert.equal(damage(), 900);
+		holder.getMoveHitData(move).typeMod = 1;
+		assert.equal(damage(), 675);
+		battle.field.terrain = 'dragonsdenterrain';
+		assert.equal(damage(), 1000);
+	});
 	it('charges once per opposing attack, caps recovery and releases on Crater Burst', () => {
 		const [p, foe, other] = setup();
 		hit(foe, p, 'doubleslap', { damage: 20, multihit: 3 });

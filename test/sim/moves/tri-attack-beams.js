@@ -18,6 +18,7 @@ describe('Tri Attack beams', () => {
 	for (const [types, beam, status] of [
 		[['Bug', 'Steel'], 'Fire', 'brn'], [['Dragon', 'Ground'], 'Ice', 'frz'],
 		[['Water', 'Flying'], 'Electric', 'par'], [['Grass'], 'Normal'], [['Psychic'], 'Normal'],
+		[['Ground'], 'Normal'], [['Water'], 'Normal'], [['Steel'], 'Normal'],
 		[['Water', 'Ground'], 'Normal'], [['Ghost'], 'Normal'],
 	]) {
 		it('resolves ' + types.join('/') + ' to ' + beam, () => {

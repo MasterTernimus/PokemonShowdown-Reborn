@@ -702,7 +702,7 @@ Object.assign(AbilityDisplaySummaries, {
 	hauntingveil: 'Cursed Body + Infiltrator.',
 	parentalbond: 'Mold Breaker; eligible attacks hit twice; stronger contact moves; hits Ghosts.',
 	ironwill: 'Prism Armor, Self-Sufficient and Whiplash.',
-	calderacore: 'Drought + Magma Armor; surviving hits build two-stage Caldera pressure.',
+	calderacore: 'Drought, Magma Armor and Solid Rock. Surviving hits build Caldera pressure.',
 	razorcurrent: 'Drizzle, Strong Jaw and Speed Boost. Bloodwake charges build Attack, Speed and healing; the next bite gets 1.3x power.',
 });
 
