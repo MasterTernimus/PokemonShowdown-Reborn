@@ -4090,8 +4090,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	megadrain: {
 		name: 'Mega Drain',
-		desc: 'The user recovers 1/2 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.',
-		shortDesc: 'User recovers 50% of the damage dealt.',
+		desc: 'The user recovers 3/4 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.',
+		shortDesc: 'User recovers 75% of the damage dealt.',
 		gen4: {
 			desc: 'The user recovers 1/2 the HP lost by the target, rounded down. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded down.',
 		},
@@ -4333,8 +4333,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	mirrorshot: {
 		name: 'Mirror Shot',
-		desc: "Has a 30% chance to lower the target's accuracy by 1 stage.",
-		shortDesc: "30% chance to lower the target's accuracy by 1.",
+		desc: "Breaks Light Screen on the target's side before dealing damage.",
+		shortDesc: "Breaks Light Screen before dealing damage.",
 	},
 	mist: {
 		name: 'Mist',
@@ -6461,8 +6461,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	steamroller: {
 		name: 'Steamroller',
-		desc: 'Has a 30% chance to make the target flinch. Damage doubles and no accuracy check is done if the target has used Minimize while active.',
-		shortDesc: '30% chance to make the target flinch.',
+		desc: 'Clears one layer of Spikes from the user’s side after damaging a target or its Substitute. Damage doubles and no accuracy check is done if the target has used Minimize while active.',
+		shortDesc: 'A damaging hit clears one layer of Spikes from the user’s side.',
 		gen5: {
 			desc: 'Has a 30% chance to make the target flinch. Damage doubles if the target has used Minimize while active.',
 		},

@@ -1,3 +1,4 @@
+import { removeSpikesLayer } from './dune-carver';
 import { rewardFirstDraft, rewardTeamCure, rewardWideGuard } from './legendary-abilities';
 import { adaptiveFieldMultiplier, adaptiveEnvironment } from '../sim/adaptive-cycle';
 import { clearWonderRoomDrops, wonderRoomPowerTrick } from './room-move-effects';
@@ -31,6 +32,12 @@ function useHigherOffensiveStat(source: Pokemon, move: ActiveMove, physicalTie =
 
 function useLowerDefense(target: Pokemon, move: ActiveMove) {
 	move.overrideDefensiveStat = target.getStat('def', false, true) <= target.getStat('spd', false, true) ? 'def' : 'spd';
+}
+
+function flattenSpikes(battle: Battle, damage: number, source: Pokemon, move: ActiveMove & {flattenedSpikes?: boolean}) {
+	if (damage <= 0 || move.flattenedSpikes) return;
+	move.flattenedSpikes = true;
+	removeSpikesLayer(battle, source.side);
 }
 
 function consumeStockpileLayer(pokemon: Pokemon, battle: Battle) {
@@ -13313,7 +13320,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 15,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, heal: 1, metronome: 1 },
-		drain: [1, 2],
+		drain: [3, 4],
 		target: "normal",
 		type: "Grass",
 		zMove: { basePower: 120 },
@@ -13869,26 +13876,16 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	mirrorshot: {
 		num: 429,
-		accuracy: 85,
-		basePower: 65,
+		accuracy: 100,
+		basePower: 70,
 		category: "Special",
 		isNonstandard: "Past",
 		name: "Mirror Shot",
 		pp: 10,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
-		onModifyMove(move) {
-			if (this.field.isTerrain('mirrorarenaterrain')) {
-				move.boosts = {
-					accuracy: -1,
-				};
-			}
-		},
-		secondary: {
-			chance: 30,
-			boosts: {
-				accuracy: -1,
-			},
+		onTryHit(target) {
+			target.side.removeSideCondition('lightscreen');
 		},
 		target: "normal",
 		type: "Steel",
@@ -21033,16 +21030,18 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	steamroller: {
 		num: 537,
 		accuracy: 100,
-		basePower: 65,
+		basePower: 75,
 		category: "Physical",
 		isNonstandard: "Past",
 		name: "Steamroller",
 		pp: 20,
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
-		secondary: {
-			chance: 30,
-			volatileStatus: 'flinch',
+		onAfterHit(target, source, move) {
+			flattenSpikes(this, target.getMoveHitData(move).damage || 0, source, move);
+		},
+		onAfterSubDamage(damage, target, source, move) {
+			flattenSpikes(this, damage, source, move);
 		},
 		target: "normal",
 		type: "Bug",
