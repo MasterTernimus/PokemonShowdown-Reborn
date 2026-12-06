@@ -89,7 +89,8 @@ describe('Approved Nido pair and defensive passive swaps', () => {
 	it('Patriarch has full components, category adaptation and crit without blanket boost', () => {
 		const [p, a, q] = setup();
 		p.setAbility("Patriarch's Wrath");
-		assert.equal(p.boosts.accuracy, 1);
+		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, q, battle.dex.getActiveMove('tackle'), 1), 2);
 		q.gender = 'M';
 		p.gender = 'F';
 		for (const [id, power] of [
@@ -109,7 +110,7 @@ describe('Approved Nido pair and defensive passive swaps', () => {
 		move = Dex.getActiveMove('earthquake');
 		battle.runEvent('ModifyMove', p, q, move, move);
 		assert.equal(move.category, 'Special');
-		assert.equal(battle.runEvent('ModifyCritRatio', p, q, Dex.getActiveMove('irontail'), 1), 2);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, q, Dex.getActiveMove('irontail'), 1), 3);
 		battle.field.terrain = 'rockyterrain';
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('hornattack'), 100), 300);
 		move = Dex.getActiveMove('hornattack');
@@ -127,12 +128,12 @@ describe('Approved Nido pair and defensive passive swaps', () => {
 			stunfiskgalar: { hp: 109, atk: 95, def: 109, spa: 66, spd: 99, spe: 32 },
 			staraptor: { hp: 85, atk: 120, def: 80, spa: 50, spd: 70, spe: 105 },
 			staraptormega: { hp: 85, atk: 145, def: 110, spa: 60, spd: 100, spe: 110 },
-			sevipermega: { hp: 75, atk: 140, def: 125, spa: 90, spd: 120, spe: 60 },
+			sevipermega: { hp: 75, atk: 132, def: 113, spa: 100, spd: 110, spe: 65 },
 			mightyena: { hp: 90, atk: 115, def: 80, spa: 75, spd: 80, spe: 110 },
 			mightyenadeso: { hp: 90, atk: 115, def: 80, spa: 75, spd: 80, spe: 110 },
-			toxicroak: { hp: 83, atk: 121, def: 70, spa: 111, spd: 70, spe: 95 },
-			toxicroakdeso: { hp: 83, atk: 121, def: 70, spa: 111, spd: 70, spe: 95 },
-			cinccinodeso: { hp: 75, atk: 110, def: 85, spa: 70, spd: 85, spe: 125 },
+			toxicroak: { hp: 83, atk: 115, def: 70, spa: 105, spd: 70, spe: 92 },
+			toxicroakdeso: { hp: 83, atk: 115, def: 70, spa: 105, spd: 70, spe: 92 },
+			cinccinodeso: { hp: 75, atk: 105, def: 75, spa: 70, spd: 75, spe: 120 },
 		};
 		const approvedPassives = {
 			clefable: ['magicguard'],

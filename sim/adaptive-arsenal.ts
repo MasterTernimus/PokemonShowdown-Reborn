@@ -5,7 +5,7 @@ export function arsenalType(pokemon: Pokemon) {
 	return pokemon.terastallized ? undefined : overlays.get(pokemon)?.type;
 }
 export function beginArsenal(battle: Battle, target: Pokemon, move: ActiveMove) {
-	if (target.terastallized || overlays.has(target) || move.category === 'Status') return;
+	if (target.m.adaptiveArsenalUsed || target.terastallized || overlays.has(target) || move.category === 'Status') return;
 	// Alphabetical first genuine chart resistance; no fabricated reduction for ??? or Stellar.
 	const type = battle.dex.types
 		.all()
@@ -17,6 +17,7 @@ export function beginArsenal(battle: Battle, target: Pokemon, move: ActiveMove) 
 		)
 		.sort((a, b) => a.name.localeCompare(b.name))[0]?.name;
 	if (!type) return;
+	target.m.adaptiveArsenalUsed = true;
 	const active = battle.activeMove || move;
 	overlays.set(target, { move: active, type });
 	let set = targets.get(active);

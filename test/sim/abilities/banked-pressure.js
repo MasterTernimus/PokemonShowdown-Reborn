@@ -52,16 +52,16 @@ describe('Pressure across switches', () => {
 	it('Sharpedo banks partial and ready charges, then spends them once on a bite', () => {
 		const [p, foe] = setup('Sharpedo', 'Sharpedonite');
 		attack(p, foe, 'waterpulse');
-		swapAndReturn(p, 'undertowcharge');
+		swapAndReturn(p, 'bloodwakecharge');
 		attack(p, foe, 'darkpulse');
-		swapAndReturn(p, 'undertowready');
+		swapAndReturn(p, 'bloodwakeready');
 		attack(p, foe, 'waterpulse');
-		assert(p.volatiles.undertowready);
+		assert(p.volatiles.bloodwakeready);
 		const move = attack(p, foe, 'crunch');
 		assert.equal(move.pressureRelease, p);
 		assert.equal(battle.runEvent('BasePower', p, foe, move, 1000),
 			Math.round(1.3 * battle.runEvent('BasePower', p, foe, { ...move, pressureRelease: undefined }, 1000)));
-		assert(!p.volatiles.undertowcharge && !p.volatiles.undertowready);
+		assert(!p.volatiles.bloodwakecharge && !p.volatiles.bloodwakeready);
 	});
 	it('a blocked sound attack cannot build Pressure, and a blocked release spends it without healing', () => {
 		const [p, foe, ally] = setup('Altaria', 'Altarianite');

@@ -71,7 +71,7 @@ export function finishDualWieldPower(battle: Battle) {
 export const DualWieldFinalDamageHooks = new Set([
 	'voidpromise', 'corrosiveburn', 'abysssniper', 'freezerburn', 'voidvoice', 'eternalflower', 'desertspirit', 'neuroforce',
 	'pastelveil', 'queenlymajesty', 'rkssystem', 'sniper', 'tintedlens', 'empress', 'prismwings', 'spentforce', 'venomignition',
-	'patientmarksman', 'guidinggallop', 'crushingdepths', 'ruinedsky', 'rivalmalice', 'pastelsanctuary',
+	'patientmarksman', 'guidinggallop', 'crushingdepths', 'ruinedsky', 'pastelsanctuary',
 	'beastfang', 'apocalypticflame', 'burningquake',
 	'convergence', 'insight', 'coldlogic', 'frameperfect', 'signaturedrive',
 ]);
@@ -110,7 +110,6 @@ export function dualWieldFinalDamageBoost(
 	case 'crushingdepths':
 		return move.category === 'Physical' && battle.movehasType(move, 'Steel') && target.boosts.def < 0;
 	case 'ruinedsky': return target.hasType(['Flying', 'Dragon']);
-	case 'rivalmalice': return target.hp > 0;
 	case 'rkssystem': {
 		const ability = battle.dex.abilities.get('rkssystem') as any;
 		return ability.memoryAbilities.call(battle, source).some((part: string) =>

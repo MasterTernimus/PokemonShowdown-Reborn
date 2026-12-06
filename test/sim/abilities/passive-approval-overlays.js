@@ -18,7 +18,7 @@ exports.passives = expected => {
 	return expected;
 };
 exports.abilities = (id, expected) => {
-	if (id === 'seviper') expected.H = "Venam's Kiss";
+	if (id === 'seviper') Object.assign(expected, { 0: 'Strong Jaw', 1: 'Whiplash', H: "Venam's Strike" });
 	if (require('./gmax-approved.json').abilities[id])
 		return { ...require('./gmax-approved.json').abilities[id] };
 	if (id === 'mismagiusmega') expected[0] = 'Void Craft';
@@ -229,6 +229,7 @@ exports.stats = (id, fallback) =>
 		) :
 		fallback;
 exports.types = (id, fallback) =>
+	id === 'bellossom' ? ['Grass', 'Fire'] :
 	id === 'marshadow' ? ['Ghost', 'Fighting'] :
 	['typhlosion', 'typhlosionalt'].includes(id) ?
 		['Fire', 'Electric'] :
@@ -790,8 +791,10 @@ exports.abilities = (id, fallback) => {
 	}
 	return slots;
 };
-exports.current = (id, fallback) =>
-	currentRoster.passives[id] ? [...currentRoster.passives[id]] : priorRoster.current(id, fallback);
+exports.current = (id, fallback) => {
+	const canonical = id === 'empoleonmega' ? 'empoleonmegay' : id;
+	return currentRoster.passives[canonical] ? [...currentRoster.passives[canonical]] : priorRoster.current(id, fallback);
+};
 exports.passives = expected => {
 	priorRoster.passives(expected);
 	for (const [id, passives] of Object.entries(currentRoster.passives)) expected[id] = [...passives];

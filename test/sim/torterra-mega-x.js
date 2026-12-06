@@ -51,10 +51,10 @@ describe('Torterra-Mega-X and Terra Ascendant', () => {
 		assert(Math.abs(withStab - withoutStab * 1.3) <= 1, 'Proficient boosts matching-type moves');
 	});
 
-	it('lets regular Torterra learn the three Rock moves', () => {
+	it('lets regular Torterra retain its Rock coverage and Precipice Blades', () => {
 		const validator = TeamValidator.get('gen9nofieldsinglesgame');
 		assert.equal(validator.validateTeam([
-			{ species: 'Torterra', item: 'Torterranite', moves: ['Power Gem', 'Ancient Power', 'Rock Wrecker', 'Rock Slide'] },
+			{ species: 'Torterra', item: 'Torterranite', moves: ['Power Gem', 'Ancient Power', 'Precipice Blades', 'Rock Slide'] },
 			{ species: 'Mew', moves: ['Splash'] },
 		]), null);
 	});

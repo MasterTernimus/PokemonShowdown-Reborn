@@ -77,7 +77,7 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 	},
 	pyroarmega: {
 		base: 'hypervoice', name: 'Pride Roar', num: 33277,
-		desc: '100 power. The first damaging use in sunlight each entry lowers each damaged foe’s Sp. Atk by one stage. Lowering a foe’s Sp. Atk also clears an adjacent ally’s negative Sp. Atk stages.',
+		desc: '100 power. The first damaging use in sunlight each entry lowers each damaged foe’s higher Attack or Sp. Atk by one stage (Sp. Atk on ties). That drop also clears the same negative stage from one adjacent ally.',
 		changes: { basePower: 100, onAfterHit(target, user, move) {
 			if (!damagedFoe(target, user, move) || !['sunnyday', 'desolateland'].includes(user.effectiveWeather())) return;
 			const attack = move as ActiveMove & { prideRoar?: boolean };
@@ -85,13 +85,14 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 			const hit = target.getMoveHitData(move);
 			if (!attack.prideRoar || hit.prideRoarApplied) return;
 			hit.prideRoarApplied = true;
-			const before = target.boosts.spa;
-			this.boost({ spa: -1 }, target, user, move);
-			if (target.boosts.spa >= before) return;
-			const ally = user.adjacentAllies().find(p => p.hp && p.boosts.spa < 0);
+			const stat = target.getStat('atk', false, true) > target.getStat('spa', false, true) ? 'atk' : 'spa';
+			const before = target.boosts[stat];
+			this.boost({ [stat]: -1 }, target, user, move);
+			if (target.boosts[stat] >= before) return;
+			const ally = user.adjacentAllies().find(p => p.hp && p.boosts[stat] < 0);
 			if (ally) {
-				ally.setBoost({ spa: 0 });
-				this.add('-setboost', ally, 'spa', 0, '[from] move: Pride Roar');
+				ally.setBoost({ [stat]: 0 });
+				this.add('-setboost', ally, stat, 0, '[from] move: Pride Roar');
 			}
 		} },
 	},

@@ -74,8 +74,8 @@ describe('Triple Threat reviewed component replacement', () => {
 		const { calculatorMetadata } = require('../../../dist/sim/custom-calculator');
 		assert.deepEqual(calculatorMetadata().abilityComponents.triplethreat, ['Inner Focus', 'Keen Eye', 'Early Bird']);
 	});
-	it('keeps Dodrio at 520 BST with the final approved Attack and Speed', () => {
-		const [p] = start(); assert.deepEqual(p.species.baseStats, { hp: 90, atk: 110, def: 85, spa: 50, spd: 75, spe: 110 }); assert.equal(p.species.bst, 520);
+	it('keeps Dodrio at 506 BST with the final approved Attack and Speed', () => {
+		const [p] = start(); assert.deepEqual(p.species.baseStats, { hp: 78, atk: 110, def: 77, spa: 60, spd: 71, spe: 110 }); assert.equal(p.species.bst, 506);
 		assert.deepEqual(p.species.types, ['Ground', 'Flying']); assert.deepEqual(p.species.abilities, { 0: 'Tripwire Kick', 1: 'Speed Boost', H: 'Guts' });
 	});
 });

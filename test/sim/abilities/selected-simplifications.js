@@ -5,8 +5,9 @@ const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 const historical = require('./selected-simplifications-approved.json');
 const approved = { ...historical, exact: { ...historical.exact }, removed: { ...historical.removed } };
+approved.exact.enlightenment = ['innerfocus', 'limber'];
 // Later approvals replace Ange's selected/passive split and restore Stamina.
-approved.exact.siegelauncher = ['megalauncher', 'dualwield', 'stalwart'];
+approved.exact.siegelauncher = ['waterbarrage', 'stalwart'];
 approved.exact.cursedarmament = ['misalignedstars'];
 approved.exact.railguncircuit = ['lightningrod'];
 approved.exact.ange = ['fairyaura'];
@@ -29,14 +30,14 @@ function setup(species = 'Mew', ability = 'No Ability', doubles = false) {
 const residual = p => battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
 describe('Individually selected Mega simplifications', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
-	it('Bombardment no longer has Shell Armor, Overcoat or Bulletproof', () => {
-		const [p, q] = setup('Mew', 'siegelauncher');
-		assert.equal(battle.runEvent('CriticalHit', p, q, Dex.getActiveMove('tackle')), true);
-		assert(!p.hasAbility('shellarmor'));
+	it('Bombardment inherits Shell Armor and Rain Dish from Tidal Monarch', () => {
+		const [p, q] = setup('Mew', 'Bombardment');
+		assert.equal(battle.runEvent('CriticalHit', p, q, Dex.getActiveMove('tackle')), false);
+		assert(p.hasAbility('shellarmor'));
+		assert(p.hasAbility('raindish'));
+		assert(p.hasAbility('stalwart'));
 		assert(!p.hasAbility('overcoat'));
 		assert(!p.hasAbility('bulletproof'));
-		assert.equal(p.getAbility().onWeather, undefined);
-		assert(!p.getAbility().shortDesc.includes('Shell Armor'));
 	});
 	it('changes exactly six approved passive records and only renames the Void Craft slot', () => {
 		const changed = [];
@@ -63,22 +64,27 @@ describe('Individually selected Mega simplifications', () => {
 			assert(!p.hasAbility('proficient'));
 		});
 	}
-	for (const [species, ability] of [['Venusaur-Mega', 'Toxic Bloom'], ['Charizard-Mega-X', 'Atrocity'], ['Charizard-Mega-Y', 'Sun Sovereign'], ['Blastoise-Mega', 'Siege Launcher']]) {
-		it(ability + ' retains Proficient passive but loses independent end-turn healing', () => {
-			const [p, q] = setup(species, ability); p.hp = 400; q.hp = 0;
-			assert(p.getPassives().includes('proficient')); residual(p); assert.equal(p.hp, 400);
+	for (const [species, ability, passive, healed] of [
+		['Venusaur-Mega', 'Toxic Bloom', 'toxicsink', 100],
+		['Charizard-Mega-X', 'Atrocity', 'toughclaws', 0],
+		['Charizard-Mega-Y', 'Sun Sovereign', 'drought', 0],
+		['Blastoise-Mega', 'Siege Launcher', 'megalauncher', 0],
+	]) {
+		it(ability + ' uses its approved passive and residual healing', () => {
+			const [p, q] = setup(species, ability);
+			assert.deepEqual(p.getPassives(), [passive]);
+			p.hp = 400;
+			residual(p);
+			assert.equal(p.hp, 400 + healed);
+			assert.equal(q.hp, 1600);
 		});
 	}
-	it('Pollen Bloom no longer chips or drains', () => {
-		const [p, q] = setup('Venusaur-Mega', 'Toxic Bloom'); p.hp = 400; residual(p);
-		assert.equal(q.hp, 1600); assert.equal(p.hp, 400);
-	});
-	it('Siege Launcher delegates one Dual Wield pair with boosted first hit and unboosted 15% follow-up with its separate Proficient passive', () => {
-		const [p, q] = setup('Blastoise-Mega', 'Siege Launcher'), move = Dex.getActiveMove('darkpulse');
-		battle.runEvent('ModifyMove', p, q, move, move); assert.equal(move.multihit, 2); assert.equal(move.multihitType, 'dualwield');
-		for (const hit of [1, 2]) { move.hit = hit; assert.equal(battle.runEvent('BasePower', p, q, move, 100), hit === 1 ? 150 : 15); }
-		assert.equal(move.tracksTarget, true);
-		p.hp = 400; residual(p); assert.equal(p.hp, 400); assert.equal(q.hp, 1600);
+	it('Bombardment retains single-hit pulses boosted by Mega Launcher on Mega Blastoise', () => {
+		const [p, q] = setup('Blastoise-Mega', 'Bombardment'), move = Dex.getActiveMove('darkpulse');
+		battle.runEvent('ModifyMove', p, q, move, move);
+		assert(!move.multihit);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 150);
+		assert(p.hasAbility('stalwart'));
 	});
 	it('Mega Arbok X gets full Shed Skin and selected Regenerator exactly once', () => {
 		const [p] = setup('Arbok-Mega-X', 'Neurotoxin'); p.hp = 400;
@@ -131,8 +137,12 @@ describe('Individually selected Mega simplifications', () => {
 		q.setType('Normal'); q.trySetStatus('psn', p, Dex.moves.get('toxic'));
 		assert.equal(q.boosts.def, 0); assert.equal(q.boosts.spd, 0);
 	});
-	it('Pure Power is passive once and Enlightenment retains Inner Focus/Technician', () => {
+	it('Pure Power is passive once and Enlightenment retains Inner Focus and Limber', () => {
 		const [p, q] = setup('Medicham-Mega', 'Enlightenment');
+		assert(!p.trySetStatus('par', q));
+		battle.boost({ spe: -1 }, p, q);
+		assert.equal(p.boosts.spe, 0);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 40), 40);
 		assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('tackle'), 100), 200);
 		p.addVolatile('gastroacid'); assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('tackle'), 100), 200);
 	});
@@ -197,17 +207,16 @@ describe('Individually selected Mega simplifications', () => {
 	it('Magic Guard does not waive the ordinary local Ghost Curse HP cost', () => {
 		const [p, q] = setup('Gengar', 'Magic Guard'); battle.actions.useMove('curse', p, { target: q }); assert.equal(p.hp, 1067);
 	});
-	it('ordinary Blastoise Water Barrage owns one pair, separate accuracy and 60% hits in singles and FFA', () => {
-		const [p, q] = setup('Blastoise', 'Water Barrage');
+	it('ordinary Blastoise uses one unboosted pulse with Tidal Monarch', () => {
+		const [p, q] = setup('Blastoise', 'Tidal Monarch');
 		for (const gameType of ['singles', 'freeforall']) {
 			battle.gameType = gameType;
 			const move = Dex.getActiveMove('waterpulse');
 			battle.runEvent('ModifyMove', p, q, move, move);
-			assert.equal(move.multihit, 2); assert.equal(move.multihitType, 'dualwield');
-			assert.equal(move.dualWieldAccuracy, 100); assert.equal(move.accuracy, true);
-			for (const hit of [1, 2]) { move.hit = hit; assert.equal(battle.runEvent('BasePower', p, q, move, 100), 60); }
+			assert(!move.multihit);
+			assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100);
 		}
-		assert(!p.hasAbilityOrPassive('proficient'));
+		assert(p.hasAbility('raindish') && p.hasAbility('shellarmor'));
 	});
 	for (const terrain of ['', 'psychicterrain', 'darkcrystalcavernterrain', 'coldeclipseterrain']) {
 		it('native Cold Logic applies strongest reduction once on ' + terrain, () => {

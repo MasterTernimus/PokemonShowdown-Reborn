@@ -1,5 +1,5 @@
 import { UltraInstinctDescription, BurningSpiritDescription } from '../ultra-instinct-description';
-import { AbilityDescriptionOverrides } from '../ability-descriptions';
+import { AbilityDescriptionOverrides, StarterPackageTextIds } from '../ability-descriptions';
 import { getAbilitySelectorSummary } from '../ability-display';
 import {
 	RosterExpansionDescriptions,
@@ -493,8 +493,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	adaptivecycle: {
 		name: 'Adaptive Cycle',
 		shortDesc:
-			'Learns to resist attacks and battlefield effects. Damaging Z-Moves always have a 4x matchup.',
-		desc: "Damaging Z-Moves have a fixed 4x matchup, even against immune types. Protect, weather and learned resistances cannot reduce them. Cannot be suppressed by Neutralizing Gas, Gastro Acid or similar effects. Battle-long individual memory pauses while inactive or replaced. After surviving a whole opposing move, its type joins two active memories (oldest archived): active end turns grant 20/35/50% damage reduction. Observed opposing actions grant 1 analysis point per turn (2 with shared typing); 4 points unlock 50% incoming reduction, 1.5x outgoing damage, known harmful move/secondary immunity, interaction-specific negation of that individual's entire ability (including composites) and resistant countertyping. Damaging attacks from that foe are at least resisted; attacks against it bypass type immunities and are at least super effective. Stronger natural effectiveness is retained; completed defender adaptation wins if both have analyzed each other. Fixed-damage and OHKO moves retain their normal damage rules. Type/opponent reductions use the stronger only. Learns each foe's bypass or encountered defensive reduction at turn end. Two observed boosted turns counter positive combat/accuracy stages, not Speed. Status and named chip causes complete in two active end turns, curing/removing the learned condition. Each full field/weather completes in three: ignores personal penalties and incoming direct damage bonuses, retaining benefits, Auras and shared transformations. See the Adapted display for observed progress.",
+			'Learns to resist attacks and battlefield effects. Z-Moves grant no adaptation progress.',
+		desc: "Z-Moves grant no type or opponent analysis progress and cannot trigger countertyping. Cannot be suppressed by Neutralizing Gas, Gastro Acid or similar effects. Battle-long individual memory pauses while inactive or replaced. After surviving a whole opposing move, its type joins two active memories (oldest archived): active end turns grant 20/35/50% damage reduction. Observed opposing actions grant 1 analysis point per turn (2 with shared typing); 4 points unlock 50% incoming reduction, 1.5x outgoing damage, known harmful move/secondary immunity, interaction-specific negation of that individual's entire ability (including composites) and resistant countertyping. Damaging attacks from that foe are at least resisted; attacks against it bypass type immunities and are at least super effective. Stronger natural effectiveness is retained; completed defender adaptation wins if both have analyzed each other. Fixed-damage and OHKO moves retain their normal damage rules. Type/opponent reductions use the stronger only. Learns each foe's bypass or encountered defensive reduction at turn end. Two observed boosted turns counter positive combat/accuracy stages, not Speed. Status and named chip causes complete in two active end turns, curing/removing the learned condition. Each full field/weather completes in three: ignores personal penalties and incoming direct damage bonuses, retaining benefits, Auras and shared transformations. See the Adapted display for observed progress.",
 	},
 	reservoir: {
 		name: 'Reservoir',
@@ -3148,7 +3148,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	ironwill: {
 		name: 'Iron Will',
-		desc: 'Prism Armor + Second Wind + Self Sufficient + Whiplash. Raises Accuracy by one stage on entry and strengthens tail moves by 50%.',
+		desc: 'Prism Armor + Second Wind + Self Sufficient + Whiplash. Raises the critical-hit rate by one stage and strengthens tail moves by 50%.',
 		shortDesc: 'Prism Armor + Second Wind + Self Sufficient + Whiplash.',
 	},
 	breakwater: {
@@ -4061,7 +4061,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	surgesurfer: {
 		name: 'Surge Surfer',
-		shortDesc: "If Electric Terrain is active, this Pokemon's Speed is doubled.",
+		desc: "Doubles the user's Speed on Electric Terrain or Electric Aura, and on Water Surface, Underwater, Murkwater Surface and Short-Circuit fields.",
+		shortDesc: "Doubles Speed on Electric Terrain/Aura and eligible water fields.",
 	},
 	swarm: {
 		name: 'Swarm',
@@ -4769,8 +4770,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	relentlesshunt: {
 		name: 'Relentless Hunt',
-		desc: "This Pokemon has Levitate. Its moves with 60 or less Base Power gain +1 priority; Cold Eclipse raises the threshold to 80 without stacking another priority boost. In Fairy Tale, Big Top, Dragon's Den, Mountain, Snowy Mountain, or Cold Eclipse, its damaging moves deal 2x damage, applied once. In Desert, Rocky, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena, or New World, its damaging moves deal 1.5x damage.",
-		shortDesc: 'Levitate; moves <=60 BP gain +1 priority; boosted fields give 1.5x or 2x damage.',
+		desc: "This Pokemon has Levitate. Its moves with 60 or less Base Power gain +1 priority; Cold Eclipse raises the threshold to 80. Priority-boosted moves gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
+		shortDesc: 'Levitate; moves <=60 BP gain +1 priority; listed fields give 1.3x power.',
 	},
 	soulfire: {
 		name: 'Soul Fire',
@@ -5307,7 +5308,6 @@ AbilitiesText.soulcremation.desc = (AbilitiesText.soulcremation.desc || '') +
 AbilitiesText.gentlescales = { name: 'Gentle Scales', ...AbilityDescriptionOverrides.gentlescales };
 AbilitiesText.hivecourier = { name: 'Hive Courier', ...AbilityDescriptionOverrides.hivecourier };
 AbilitiesText.deepchill = { name: 'Deep Chill', ...AbilityDescriptionOverrides.deepchill };
-AbilitiesText.venamskiss = { name: "Venam's Kiss", ...AbilityDescriptionOverrides.venamskiss };
 AbilitiesText.dredger = { name: 'Dredger', ...AbilityDescriptionOverrides.dredger };
 
 AbilitiesText.grapplingclaws = {
@@ -5356,7 +5356,7 @@ Object.assign(AbilitiesText, {
 		shortDesc: 'Mold Breaker; eligible attacks hit twice; stronger contact moves; hits Ghosts.',
 	},
 	ironwill: {
-		desc: 'Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Gains +1 accuracy on entry; tail moves have 1.5x power.',
+		desc: 'Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Raises the critical-hit rate by one stage; tail moves have 1.5x power.',
 		shortDesc: 'Prism Armor, Self-Sufficient and Whiplash.',
 	},
 	calderacore: {
@@ -5886,6 +5886,7 @@ Object.assign(AbilitiesText.emperorsresolve, EmpoleonDescriptions.emperorsresolv
 for (const id of ['serenegrace', 'fortunatewing', 'voidomen', 'lunarorbit'])
 	Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
 
+AbilitiesText.hauntedwick = {name: "Haunted Wick", shortDesc: "Surviving the first opposing attack each entry gives +1 Sp. Atk.", desc: "Once per switch-in, gains +1 Sp. Atk after the first opposing damaging move aimed at it finishes, if it survives. A miss, immunity or Protect still counts."};
 for (const [id, text] of Object.entries(PlainLanguageAbilityDescriptions))
 	Object.assign(AbilitiesText[id as ID], text);
 
@@ -6008,8 +6009,8 @@ for (const [id, { name, desc, shortDesc }] of Object.entries(LycanrocAbilities))
 	AbilitiesText[id as ID] = { name, desc, shortDesc };
 }
 import { bankedPressureText } from '../banked-pressure';
-AbilitiesText.undertowcharge = { name: 'Undertow Charge', start: '  [POKEMON] gathered the current!' };
-AbilitiesText.undertowready = { name: 'Undertow Ready', start: '  [POKEMON] is ready to unleash the undertow!' };
+AbilitiesText.bloodwakecharge = { name: 'Bloodwake Charge', start: '  [POKEMON] gathered a blood-red wake!' };
+AbilitiesText.bloodwakeready = { name: 'Bloodwake Ready', start: '  [POKEMON] is ready to strike through the wake!' };
 AbilitiesText.choruscharge = { name: 'Chorus Charge', start: '  [POKEMON] found its harmony!' };
 AbilitiesText.chorusready = { name: 'Chorus Ready', start: '  [POKEMON] is ready for its final chorus!' };
 for (const [id, text] of Object.entries(bankedPressureText)) Object.assign(AbilitiesText[id as ID], text);
@@ -6018,3 +6019,15 @@ AbilitiesText.calderacore.shortDesc = calderaSummary;
 AbilitiesText.calderacore.activate = '  [POKEMON] released its stored volcanic pressure!';
 AbilitiesText.calderacharge = { name: 'Caldera Charge', start: "  Pressure built inside [POKEMON]'s caldera!" };
 AbilitiesText.calderaready = { name: 'Caldera Ready', start: "  [POKEMON]'s caldera is ready to erupt!" };
+AbilitiesText.hexpressure = { name: 'Hex Pressure 1/2', start: "  [POKEMON]'s hex began to kindle!" };
+AbilitiesText.hexpressureready = { name: 'Hex Pressure 2/2', start: "  [POKEMON]'s hex is fully charged!" };
+AbilitiesText.flyingstab = {name: 'Flying STAB', ...AbilityDescriptionOverrides.flyingstab};
+AbilitiesText.blazemastery = {name: 'Blaze Mastery', ...AbilityDescriptionOverrides.blazemastery};
+for (const id of [
+	'toxicbloom', 'atrocity', 'draconicforce', 'primalego', 'terraresolve', 'burningspirit',
+	'monarchofice', 'emperorsresolve', 'burningego', 'queensguard', 'shadowcurrent',
+	'perfectstriker', 'wrathshield', 'sunsovereign', 'waterbarrage', 'siegelauncher',
+	'astralwitchcraft', 'blazemastery', 'flyingstab', 'falsebouquet', 'funeralchoir', 'festivalstep',
+]) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
+
+for (const id of StarterPackageTextIds) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);

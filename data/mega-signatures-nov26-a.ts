@@ -104,10 +104,14 @@ export const MegaSignaturesNov26A: Record<string, Signature> = {
 	},
 	chandeluremega: {
 		base: 'shadowball', name: 'Vigil Flame', num: 33217,
-		desc: '100-power Ghost bullet. Against a burned foe, has 120 power and heals 1/8 max HP after dealing damage, once per turn. Keeps Shadow Ball’s Sp. Def-drop chance.',
-		changes: { basePower: 100, basePowerCallback(source, target) { return target.status === 'brn' ? 120 : 100; },
+		desc: '100-power Ghost bullet with a 30% chance to burn. Against an already-burned foe it has 120 power and heals 1/8 max HP on damage once per turn.',
+		changes: { basePower: 100, secondary: {chance: 30, status: 'brn'},
+			basePowerCallback(source, target) { return target.status === 'brn' ? 120 : 100; },
+			onTryHit(target, source, move) {
+				target.getMoveHitData(move).burnedBeforeVigilFlame = target.status === 'brn';
+			},
 			onAfterHit(target, source, move) {
-				if (!damagesFoe(target, source, move) || target.status !== 'brn' || source.m.vigilFlameTurn === this.turn) return;
+				if (!damagesFoe(target, source, move) || !target.getMoveHitData(move).burnedBeforeVigilFlame || source.m.vigilFlameTurn === this.turn) return;
 				source.m.vigilFlameTurn = this.turn;
 				this.heal(source.baseMaxhp / 8, source, source, move);
 			},

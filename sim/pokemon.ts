@@ -2426,9 +2426,7 @@ export class Pokemon {
 			!soulFireBurn &&
 			status.id &&
 			!(
-				(source?.hasAbility(['corrosion', 'ancientbloom', 'toxicspines']) ||
-					(['venamskiss', 'speciespassivevenamskiss', 'sirius'].includes(sourceEffect?.id || '') &&
-						source?.hasAbilityOrPassive('venamskiss'))) &&
+				source?.hasAbility(['corrosion', 'ancientbloom', 'toxicspines']) &&
 						['tox', 'psn'].includes(status.id)
 			)
 		) {

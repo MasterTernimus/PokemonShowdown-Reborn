@@ -29,6 +29,55 @@ describe('Final approved starter selected abilities', () => {
 		battle?.destroy();
 		battle = null;
 	});
+	it('resolves current starter components in the Dex, search and active battle', () => {
+		const { getAbilityDisplayComponents } = require('../../../dist/data/ability-display');
+		const { AbilityComponents } = require('../../../dist/data/ability-components');
+		const [holder, target] = setup('Mew', 'No Ability');
+		assert.equal(Dex.abilities.get('flyingstabs').id, Dex.abilities.get('Flying STAB').id);
+		for (const [id, expected] of Object.entries({
+			atrocity: ['unboundblaze', 'fireward'],
+			sunsovereign: ['infernaldominion', 'whitesmoke'],
+			toxicbloom: ['pollenbloom', 'selfsufficient'],
+			blazemastery: ['striker', 'flyingstab', 'flamebody'],
+			monarchofice: ['competitive'],
+			emperorsresolve: ['competitive'],
+			shadowcurrent: ['technician', 'anticipation', 'infiltrator'],
+			wrathshield: ['dauntlessshield', 'selfrepair'],
+		})) {
+			holder.setAbility(id);
+			assert.deepEqual(AbilityComponents[id], expected);
+			assert.deepEqual(getAbilityDisplayComponents(id), expected);
+			for (const component of expected) assert(holder.hasAbility(component), id + '/' + component);
+			if (id === 'blazemastery') {
+				assert.equal(battle.runEvent('ModifySTAB', holder, target, Dex.getActiveMove('aerialace'), 1), 1.5);
+			}
+		}
+	});
+	it('applies Fire Ward once on Mega Charizard X and preserves Blazing Monarch’s field immunity', () => {
+		const [holder, foe] = setup('Charizard-Mega-X', 'Atrocity');
+		assert(holder.hasAbility('fireward'));
+		assert.deepEqual(holder.getPassives(), ['toughclaws']);
+		for (const [field, multiplier] of [['', 1.3], ['dragonsdenterrain', 1.5]]) {
+			battle.field.terrain = field;
+			for (const event of ['ModifyDef', 'ModifySpD']) {
+				holder.setAbility('Blazing Monarch');
+				const base = battle.runEvent(event, holder, foe, Dex.getActiveMove('ember'), 100);
+				holder.setAbility('Atrocity');
+				assert.equal(battle.runEvent(event, holder, foe, Dex.getActiveMove('ember'), 100), Math.round(base * multiplier));
+			}
+			const before = holder.hp;
+			use(foe, holder, 'ember');
+			assert.equal(holder.hp < before, field === '');
+		}
+	});
+	it('keeps Drought as Mega Charizard Y’s passive', () => {
+		const [holder] = setup();
+		holder.setAbility('Sun Sovereign');
+		assert(!holder.hasAbility('drought'));
+		assert.equal(battle.field.weather, '');
+		holder.formeChange('Charizard-Mega-Y', null, true);
+		assert.deepEqual(holder.getPassives(), ['drought']);
+	});
 	it('Cloyster uses approved native Water Absorb, distinct from Gorebyss Pearl Tide', () => {
 		const [p, q] = setup('Cloyster', 'Shell Armor');
 		assert.deepEqual(p.getPassives(), ['waterabsorb']);

@@ -27,7 +27,7 @@ describe('Wish, bone moves and Poison Tail updates', () => {
 		it('Poison Tail toxic outcome: ' + outcome, () => {
 			const [p, q] = setup();
 			const random = battle.random.bind(battle);
-			battle.random = (m, n) => m === 100 && n === undefined ? (outcome === 'failed-roll' ? 20 : 19) : random(m, n);
+			battle.random = (m, n) => m === 100 && n === undefined ? (outcome === 'failed-roll' ? 40 : 39) : random(m, n);
 			if (outcome === 'protect') q.addVolatile('protect');
 			if (outcome === 'substitute') q.addVolatile('substitute');
 			if (outcome === 'immune') q.setType('Steel');

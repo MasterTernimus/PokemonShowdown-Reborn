@@ -153,6 +153,7 @@ export function applyRosterWave3(base: AbilityDataTable) {
 		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (!foeHit(damage, target, source) || !target.hp || target.status !== 'brn' || move.type !== 'Ghost' ||
+				target.getMoveHitData(move).burnedBeforeVigilFlame === false ||
 				this.effectState.dropTurn === this.turn) return;
 			this.effectState.dropTurn = this.turn;
 			this.boost({ spd: -1 }, target, source, this.effect);
@@ -160,7 +161,7 @@ export function applyRosterWave3(base: AbilityDataTable) {
 	});
 	add('blackviper', 'Black Viper', {
 		...base.whiplash,
-		onStart(pokemon) { this.effectState.used = false; base.whiplash.onStart!.call(this, pokemon); },
+		onStart() { this.effectState.used = false; },
 		onSourceDamagingHit(damage, target, source, move) {
 			if (!foeHit(damage, target, source) || this.effectState.used || !(move.flags['tail'] || move.flags['tailmove'])) return;
 			this.effectState.used = true;

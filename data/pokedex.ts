@@ -4590,7 +4590,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 	bellossom: {
 		num: 182,
 		name: 'Bellossom',
-		types: ['Grass'],
+		types: ['Grass', 'Fire'],
 		baseStats: { hp: 90, atk: 60, def: 105, spa: 110, spd: 90, spe: 95 },
 		abilities: { 0: 'Chlorophyll', 1: 'Natural Cure', H: 'Dancer' },
 		heightm: 0.4,
@@ -7380,7 +7380,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Seviper',
 		types: ['Poison', 'Dark'],
 		baseStats: { hp: 75, atk: 110, def: 70, spa: 90, spd: 70, spe: 95 },
-		abilities: { 0: 'Apex Venom', 1: 'Whiplash', H: 'Accumulation' },
+		abilities: { 0: 'Strong Jaw', 1: 'Whiplash', H: "Venam's Strike" },
 		heightm: 2.7,
 		weightkg: 52.5,
 		color: 'Black',
@@ -17329,7 +17329,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		baseForme: 'Normal',
 		types: ['Normal'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17385,7 +17385,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Bug',
 		types: ['Bug'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17401,7 +17401,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Dark',
 		types: ['Dark'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17417,7 +17417,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Dragon',
 		types: ['Dragon'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17433,7 +17433,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Electric',
 		types: ['Electric'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17449,7 +17449,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Fairy',
 		types: ['Fairy'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17465,7 +17465,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Fighting',
 		types: ['Fighting'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17481,7 +17481,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Fire',
 		types: ['Fire'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17497,7 +17497,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Flying',
 		types: ['Flying'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17513,7 +17513,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Ghost',
 		types: ['Ghost'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17529,7 +17529,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Grass',
 		types: ['Grass'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17545,7 +17545,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Ground',
 		types: ['Ground'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17561,7 +17561,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Ice',
 		types: ['Ice'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17577,7 +17577,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Poison',
 		types: ['Poison'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17593,7 +17593,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Psychic',
 		types: ['Psychic'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17609,7 +17609,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Rock',
 		types: ['Rock'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17625,7 +17625,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Steel',
 		types: ['Steel'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -17641,7 +17641,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Water',
 		types: ['Water'],
 		gender: 'N',
-		baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 },
+		baseStats: { hp: 95, atk: 95, def: 95, spa: 95, spd: 95, spe: 95 },
 		abilities: { 0: 'RKS System', 1: 'Mimicry', H: 'Memory Leak' },
 		heightm: 2.3,
 		weightkg: 100.5,
@@ -24697,9 +24697,6 @@ for (const [id, abilities] of Object.entries({
 	chandelure: {
 		'1': 'Soul Pyre',
 	},
-	seviper: {
-		'1': 'Black Viper',
-	},
 	accelgor: {
 		'0': 'Silk Shuriken',
 		'1': 'Hidden Scroll',
@@ -24796,7 +24793,7 @@ Pokedex.cradily.abilities!.H = 'Primeval Hunger';
 Pokedex.skarmory.abilities![0] = 'Fresh Plumage';
 
 // Regular components of Soul Cremation; Soul Fire remains a special event ability.
-Pokedex.chandelure.abilities = { 0: 'Soul Siphon', 1: 'Soul Pyre', H: 'Malice Well', S: 'Soul Fire' };
+Pokedex.chandelure.abilities = { 0: 'Soul Siphon', 1: 'Malice Well', H: 'Haunted Wick', S: 'Soul Fire' };
 
 Pokedex.noctowl.abilities![1] = 'Night Watch';
 Pokedex.tropius.abilities![0] = 'Fruitful Bough';
@@ -25327,7 +25324,6 @@ Object.assign(Pokedex.stunfisk.abilities!, { 0: 'Livewire Trap', 1: 'Mudflat Dyn
 Object.assign(Pokedex.stunfiskgalar.abilities!, { 0: 'Iron Clamp', 1: 'Baited Counter' });
 
 // Approved base Seviper: remove automatic Stockpile setup before Mega Evolution.
-Pokedex.seviper.abilities!.H = "Venam's Kiss";
 
 Pokedex.floetteeternal.abilities!.H = 'Lasting Promise';
 Pokedex.cacturne.abilities!['0'] = 'Desert Vigil';
@@ -25728,7 +25724,7 @@ Pokedex.ninetalesalt.abilities![1] = 'Cursed Body';
 Pokedex.arcaninehisui.abilities![1] = 'Sturdy';
 Pokedex.houndoom.abilities![0] = 'Agony Flame';
 Pokedex.houndoom.abilities!.H = 'Unnerve';
-Pokedex.chandelure.abilities[0] = 'Misaligned Stars';
+
 
 Pokedex.meganium.abilities![0] = 'Hospitality';
 Pokedex.meganium.abilities![1] = 'Bloom Shelter';
@@ -25755,8 +25751,6 @@ for (const id of ['typhlosion', 'typhlosionalt', 'typhlosionhisui']) {
 }
 Pokedex.togetic.baseStats = { hp: 65, atk: 40, def: 85, spa: 80, spd: 105, spe: 50 };
 Pokedex.dusclops.baseStats = { hp: 55, atk: 70, def: 130, spa: 60, spd: 130, spe: 25 };
-Pokedex.solrock.baseStats = { hp: 100, atk: 125, def: 90, spa: 35, spd: 90, spe: 70 };
-Pokedex.lunatone.baseStats = { hp: 100, atk: 35, def: 90, spa: 125, spd: 90, spe: 70 };
 
 Pokedex.drampa.abilities![0] = 'Dragonize';
 Pokedex.gigalith.abilities!.H = 'Dune Chorus';
@@ -25771,3 +25765,9 @@ for (const [id, slots] of Object.entries(reserveSlots)) Pokedex[id as ID].abilit
 Pokedex.stakataka.baseStats = { ...Pokedex.stakataka.baseStats!, hp: 76, spa: 38 };
 import { legendarySlots } from './legendary-roster';
 for (const [id, slots] of Object.entries(legendarySlots)) Pokedex[id as ID].abilities = { ...slots };
+
+// Requested starter passive migrations and ability slot adjustments.
+Pokedex.blastoise.abilities!.H = 'Hydration';
+Pokedex.serperior.abilities![1] = 'Shed Skin';
+Pokedex.serperiorazzy.abilities![1] = 'Shed Skin';
+Pokedex.greninja.abilities!.H = 'Infiltrator';

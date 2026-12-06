@@ -86,12 +86,12 @@ describe('Zangoose-Mega', () => {
 		assert.deepEqual(base.otherFormes, ['Zangoose-Mega']);
 		assert.false(battle.dex.species.get('Zangoose-Reborn').exists);
 		assert.deepEqual(mega.types, ['Normal', 'Steel']);
-		assert.deepEqual(mega.baseStats, { hp: 75, atk: 135, def: 135, spa: 90, spd: 105, spe: 70 });
-		assert.equal(mega.bst, 610);
-		assert.deepEqual(base.baseStats, { hp: 75, atk: 115, def: 80, spa: 75, spd: 70, spe: 95 });
+		assert.deepEqual(mega.baseStats, { hp: 83, atk: 145, def: 97, spa: 70, spd: 80, spe: 120 });
+		assert.equal(mega.bst, 595);
+		assert.deepEqual(base.baseStats, { hp: 83, atk: 115, def: 75, spa: 60, spd: 68, spe: 94 });
 		const seviper = battle.dex.species.get('Seviper-Mega');
-		assert.deepEqual(seviper.baseStats, { hp: 75, atk: 140, def: 125, spa: 90, spd: 120, spe: 60 });
-		assert.equal(seviper.bst, 610);
+		assert.deepEqual(seviper.baseStats, { hp: 75, atk: 132, def: 113, spa: 100, spd: 110, spe: 65 });
+		assert.equal(seviper.bst, 595);
 		assert.equal(mega.abilities[0], 'Toxic Armor');
 		assert.equal(mega.requiredItem, 'Zangoosite');
 		assert.equal(mega.battleOnly, 'Zangoose');

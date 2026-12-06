@@ -22,7 +22,7 @@ describe('Corrosive Touch', () => {
 			atk: 130,
 			def: 80,
 			spa: 60,
-			spd: 80,
+			spd: 65,
 			spe: 70,
 		});
 		battle.makeChoices('move splash mega', 'move splash');
@@ -36,7 +36,7 @@ describe('Corrosive Touch', () => {
 			atk: 145,
 			def: 90,
 			spa: 75,
-			spd: 105,
+			spd: 90,
 			spe: 105,
 		});
 		assert.deepEqual(mon.getTypes(), ['Poison', 'Fighting']);

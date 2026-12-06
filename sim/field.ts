@@ -1497,7 +1497,8 @@ export class Field {
 		if (this.gravityReturnState(current) && this.pseudoWeather.gravity) return 'gravity-active';
 		if (!this.terrain) return '';
 		if (current.permanent || !current.duration || current.duration >= 9999 || this.isFlowerGardenBase() ||
-			this.isTerrain(['newworldterrain', 'underwaterterrain', 'midnightzoneterrain'])) return 'persistent';
+			this.isTerrain(['newworldterrain', 'midnightzoneterrain']) ||
+			(this.isTerrain('underwaterterrain') && !current.zMoveTerrain)) return 'persistent';
 		const holder: Pokemon | undefined = current.observedFieldLock;
 		if (holder?.isActive && holder.hp && (holder.hasAbilityOrPassive('neutralization') ||
 			(this.terrain === 'dragonsdenterrain' && holder.hasAbilityOrPassive('tyrantdomain')))) return 'held';
@@ -1556,8 +1557,12 @@ export class Field {
 		const clearedTerrain = this.terrain;
 		const clearedTerrainState = this.terrainState;
 		if (this.isTerrain(['underwaterterrain', 'midnightzoneterrain'])) {
-			if (this.terrainState.zMoveTerrain) this.terrainState.zMoveExpired = true;
-			return false;
+			const timedZUnderwaterExpired = this.isTerrain('underwaterterrain') &&
+				this.terrainState.zMoveTerrain && this.terrainState.duration === 0 && power === this.terrain;
+			if (!timedZUnderwaterExpired) {
+				if (this.terrainState.zMoveTerrain) this.terrainState.zMoveExpired = true;
+				return false;
+			}
 		}
 		if (power !== 'neutralization' && power !== 'mid' && this.neutralizeTerrainChange()) {
 			this.terrainState.neutralizationHeldExpired = true;

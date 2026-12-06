@@ -41,7 +41,7 @@ describe('Approved fourth roster pass', () => {
 	}
 	it('keeps the approved slots and searchable components after later roster revisions', () => {
 		for (const [species, ability, component] of [
-			['Seviper-Mega', 'Sirius', 'Black Viper'], ['Rhyperior', 'Quarry Cannon', 'Mega Launcher'],
+			['Seviper-Mega', 'Sirius', "Venam's Strike"], ['Rhyperior', 'Quarry Cannon', 'Mega Launcher'],
 			['Mamoswine', 'Old North', 'Ice Body'], ['Jellicent', 'Unnerve', 'Unnerve'],
 			['Incineroar', 'Ring Performer', 'Tough Claws'], ['Mudsdale', 'Unyielding', 'Inner Focus'],
 		]) {
@@ -140,12 +140,12 @@ describe('Approved fourth roster pass', () => {
 		hit('bite', p, foe);
 		assert(!foe.volatiles.healblock);
 	});
-	it('Sirius gains Black Viper poison while keeping Apex Venom and entry accuracy', () => {
+	it('Sirius gains Super Luck and preserves Aqua Tail without adding poison', () => {
 		const [p, , foe, other] = make('Sirius', 'Seviper-Mega');
-		assert.equal(p.boosts.accuracy, 1);
-		assert.equal(modify('poisonfang', p, foe).type, 'Dragon');
+		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, foe, battle.dex.getActiveMove('tackle'), 1), 2);
 		hit('aquatail', p, foe);
-		assert.equal(foe.status, 'tox');
+		assert.equal(foe.status, '');
 		hit('aquatail', p, other);
 		assert.equal(other.status, '');
 	});

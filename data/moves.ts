@@ -1,5 +1,5 @@
 import { rewardFirstDraft, rewardTeamCure, rewardWideGuard } from './legendary-abilities';
-import { adaptiveZHit, adaptiveFieldMultiplier, adaptiveEnvironment } from '../sim/adaptive-cycle';
+import { adaptiveFieldMultiplier, adaptiveEnvironment } from '../sim/adaptive-cycle';
 import { clearWonderRoomDrops, wonderRoomPowerTrick } from './room-move-effects';
 import { resolveNaturePowerMove } from './nature-power';
 import { tidalSoundproofSource } from './primarina-approved';
@@ -3108,7 +3108,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { snatch: 1, metronome: 1 },
 		onModifyMove(move) {
-			if (this.field.isTerrain('grassyterrain') || this.field.isTerrain('dragonsdenterrain')) {
+			if (
+				this.field.isTerrain(['grassyterrain', 'dragonsdenterrain']) ||
+				this.field.isAura('grassyterrain')
+			) {
 				move.boosts = {
 					atk: 2,
 					def: 2,
@@ -9270,7 +9273,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		damageCallback(pokemon, target) {
 			const hp75 = Math.floor(target.getUndynamaxedHP() * 3 / 4);
-			if (adaptiveZHit(target, this.dex.moves.get('guardianofalola'))) return Math.max(1, hp75);
 			if (
 				target.volatiles['protect'] || target.volatiles['banefulbunker'] || target.volatiles['kingsshield'] ||
 				target.volatiles['spikyshield'] || target.side.getSideCondition('matblock')
@@ -10614,6 +10616,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 15,
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, bite: 1 },
+		ignoreAbility: true,
 		secondary: {
 			chance: 10,
 			volatileStatus: 'flinch',
@@ -12908,7 +12911,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onTryHitPriority: 3,
 			onTryHit(target, source, move) {
-				if (adaptiveZHit(target, move)) return;
 				const bypassesMaxGuard = [
 					'acupressure', 'afteryou', 'allyswitch', 'aromatherapy', 'aromaticmist', 'coaching', 'confide', 'copycat', 'curse', 'decorate', 'doomdesire', 'feint', 'futuresight', 'gmaxoneblow', 'gmaxrapidflow', 'healbell', 'holdhands', 'howl', 'junglehealing', 'lifedew', 'meanlook', 'perishsong', 'playnice', 'powertrick', 'roar', 'roleplay', 'tearfullook',
 				];
@@ -15672,7 +15674,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 15,
 		priority: 0,
 		flags: { tail: 1, contact: 1, protect: 1, mirror: 1, slicing: 1, metronome: 1 },
-		secondary: { chance: 20, status: 'tox' },
+		critRatio: 2,
+		secondary: { chance: 40, status: 'tox' },
 		target: "normal",
 		type: "Poison",
 		contestType: "Clever",
@@ -25338,14 +25341,28 @@ Moves.mudbarrage = { ...Moves.mudslap, name: 'Mud Barrage' };
 delete Moves.mudslap;
 
 Moves.drakefang = {
-	...Moves.poisonfang, num: 11485, name: 'Drake Fang', type: 'Dragon', basePower: 100, isNonstandard: 'Custom',
-	flags: { ...Moves.poisonfang.flags, adaptivecategory: 1, megasignature: 1 },
-	onModifyMove(move, user) {
-		move.signatureLearnedCategory = 'Physical';
-		move.signatureLearnedPower = Moves.poisonfang.basePower;
-		useHigherOffensiveStat(user, move, true);
-	},
+	...Moves.poisonfang, num: 11485, name: 'Drake Fang', type: 'Dragon', basePower: 85, isNonstandard: 'Custom',
+	flags: { ...Moves.poisonfang.flags, megasignature: 1 },
+	secondary: null, secondaries: [{ chance: 30, status: 'tox' }, { chance: 10, volatileStatus: 'flinch' }],
 };
+
+Object.assign(Moves, {
+	quicksilverspear: {
+		num: 20061, name: 'Quicksilver Spear', type: 'Steel', category: 'Physical', basePower: 75,
+		accuracy: 100, pp: 16, priority: 0, target: 'normal', flags: { contact: 1, protect: 1, mirror: 1, drill: 1 },
+		secondary: { chance: 20, boosts: { spe: -1 } },
+	},
+	solarflare: {
+		num: 20062, name: 'Solar Flare', type: 'Fire', category: 'Physical', basePower: 85,
+		accuracy: 100, pp: 10, priority: 0, target: 'normal', flags: { contact: 1, protect: 1, mirror: 1 },
+		secondary: { chance: 30, self: { boosts: { atk: 1 } } },
+	},
+	hoarfrostmoon: {
+		num: 20063, name: 'Hoarfrost Moon', type: 'Ice', category: 'Special', basePower: 75,
+		accuracy: 100, pp: 10, priority: 0, target: 'normal', flags: { protect: 1, mirror: 1 },
+		secondary: { chance: 20, self: { boosts: { spa: 1 } } },
+	},
+} satisfies import('../sim/dex-moves').MoveDataTable);
 
 import { installStarterFinishMoves } from './starter-finish-approved';
 installStarterFinishMoves(Moves);

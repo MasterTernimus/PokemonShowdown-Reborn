@@ -47,8 +47,9 @@ export function composeSelectedAbility(
 export function installSelectedMegaSimplifications(abilities: AbilityDataTable) {
 	installCursedArmament(abilities);
 	const compose = (id: string, parts: string[]) => composeSelectedAbility(abilities, id, parts);
-	// Keep Bombardment independent of Tidal Monarch’s defensive component.
-	compose('siegelauncher', ['megalauncher', 'dualwield', 'stalwart']);
+	// Tidal Monarch is its own defensive package; Bombardment adds Stalwart.
+	compose('waterbarrage', ['shellarmor', 'raindish']);
+	compose('siegelauncher', ['waterbarrage', 'stalwart']);
 	compose('neurotoxin', ['hydrabond', 'regenerator']);
 	compose('surgeconduit', ['lightningrod', 'rockhead']);
 	compose('railguncircuit', ['lightningrod']);
@@ -63,7 +64,7 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 		target.side.removeSideCondition('lightscreen');
 		target.side.removeSideCondition('auroraveil');
 	};
-	compose('enlightenment', ['innerfocus', 'technician']);
+	compose('enlightenment', ['innerfocus', 'limber']);
 	compose('stormfright', ['stormpower', 'lightningrod']);
 	compose('apexcleave', ['dualwield', 'moxie']);
 	compose('streettyrant', ['intimidate', 'moldbreaker']);
@@ -80,6 +81,18 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 	compose('freezerburn', ['slushrush', 'levitate']);
 	compose('solarhydra', ['hydrabond', 'grassysurge']);
 	compose('royalsun', ['supremeoverlord', 'drought']);
+	compose('toxicbloom', ['pollenbloom', 'selfsufficient']);
+	compose('draconicforce', ['strongjaw', 'roughskin']);
+	compose('astralwitchcraft', ['magicguard', 'magician']);
+	compose('primalego', ['hospitality', 'aromaveil']);
+	compose('terraresolve', ['suctioncups', 'solidrock']);
+	compose('burningspirit', ['magmaarmor', 'flamebody']);
+
+	compose('emperorsresolve', ['competitive']);
+	compose('burningego', ['flamebody', 'magmaarmor']);
+	compose('queensguard', ['shedskin', 'intimidate']);
+	compose('shadowcurrent', ['technician', 'anticipation', 'infiltrator']);
+	compose('perfectstriker', ['striker', 'libero']);
 	// Eternal Flower already supplies move-level Mold Breaker; only its entry is additional.
 	compose('ange', ['eternalflower']);
 	abilities.ange.onStart = abilities.moldbreaker.onStart;

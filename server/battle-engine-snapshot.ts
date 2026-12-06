@@ -46,9 +46,9 @@ export function captureEngineSnapshot(root: string, pinFile: string): EngineSnap
 		[id: string]: string,
 	} = {
 		// Reviewed November wording updates; imported mechanics remain in the engine manifest.
-		'dist/data/ability-descriptions.js': 'c76e53f897fb9c718c29410a6fa4c9c22fe51ee98b9e1477f277c92497ff0abf',
+		'dist/data/ability-descriptions.js': '9c9c0053579b58db3262f7974925af8a9501cc8245e93557c66343c08552d364',
 		'dist/data/ability-prose-audit.js': 'aeeeeb5c8719627c143767d8f6c74acc6098eaf46d8f965a4cdb683a9fb48c25',
-		'dist/data/short-description-audit.js': 'f1332256ab5ec6976c7feff7f60794f639750cf7dff41aad8ef3d4c34476ec54',
+		'dist/data/short-description-audit.js': '279ffa5c3796e82f647213643a613da67ee65eea51480de036ededf16f051d7c',
 	};
 	const display = (pin.excludedNonmechanics || []).filter(e => e.file.endsWith('.js'));
 	if (display.length !== 3 || display.some(e => reviewedDisplay[e.file] !== e.sha256))

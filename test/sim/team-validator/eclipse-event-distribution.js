@@ -10,8 +10,8 @@ const holders = [
 	['Glalie', 'Bad Seeds', 'blizzard', ['levitate']],
 	['Weavile', 'Bad Seeds', 'blizzard', ['infiltrator']],
 	['Typhlosion-Hisui', 'Ashen Seeds', 'eruption', ['blaze']],
-	['Ninetales', 'Ashen Seeds', 'eruption', ['flashfire']],
-	['Ninetales-Reborn', 'Ashen Seeds', 'eruption', ['flashfire']],
+	['Ninetales', 'Ashen Seeds', 'heatwave', ['flashfire']],
+	['Ninetales-Reborn', 'Ashen Seeds', 'heatwave', ['flashfire']],
 	['Camerupt', 'Ashen Seeds', 'eruption', ['soundproof']],
 	['Torkoal', 'Ashen Seeds', 'eruption', ['whitesmoke']],
 	['Hoopa', 'Rift Herald', 'riftopening', ['magician']],
@@ -73,11 +73,11 @@ describe('Eclipse Special Event ability distribution', () => {
 		}
 	});
 
-	it('makes the two approved moves learnable without granting them to pre-evolutions or Alolan Ninetales', () => {
-		for (const [name, move] of [['Weavile', 'sheercold'], ['Weavile-Mega', 'sheercold'], ['Ninetales', 'eruption']]) {
+	it('keeps Sheer Cold on Weavile and excludes Eruption from Ninetales', () => {
+		for (const [name, move] of [['Weavile', 'sheercold'], ['Weavile-Mega', 'sheercold']]) {
 			assert.equal(validator.checkCanLearn(Dex.moves.get(move), Dex.species.get(name), undefined, { level: 100 }), null);
 		}
-		for (const [name, move] of [['Sneasel', 'sheercold'], ['Vulpix', 'eruption'], ['Ninetales-Alola', 'eruption']]) {
+		for (const [name, move] of [['Sneasel', 'sheercold'], ['Vulpix', 'eruption'], ['Ninetales', 'eruption'], ['Ninetales-Reborn', 'eruption'], ['Ninetales-Alola', 'eruption']]) {
 			assert(validator.checkCanLearn(Dex.moves.get(move), Dex.species.get(name), undefined, { level: 100 }), name);
 		}
 	});

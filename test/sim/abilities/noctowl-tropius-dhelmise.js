@@ -53,12 +53,12 @@ describe('Approved Noctowl, Tropius and Dhelmise abilities', () => {
 			[
 				'noctowl',
 				{ 0: 'Duskilate', 1: 'Night Watch', H: 'Tinted Lens' },
-				[100, 50, 78, 96, 106, 80],
+				[100, 50, 70, 95, 101, 79],
 			],
 			[
 				'tropius',
 				{ 0: 'Fruitful Bough', 1: 'Hospitality', H: 'Windy Surge' },
-				[115, 90, 95, 75, 95, 70],
+				[105, 90, 90, 75, 90, 70],
 			],
 			[
 				'dhelmise',

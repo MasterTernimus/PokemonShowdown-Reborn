@@ -690,6 +690,7 @@ export class TeamValidator {
 		// Moves. Enforce this explicit removal even for pasted/packed teams.
 		if (
 			dex.gen >= 9 &&
+			!ruleTable.has('rebornmovepool') &&
 			species.baseSpecies !== 'Shaymin' &&
 			set.moves.some(move => toID(move) === 'seedflare')
 		) {
@@ -701,6 +702,7 @@ export class TeamValidator {
 		}
 		if (
 			dex.gen >= 9 &&
+			!ruleTable.has('rebornmovepool') &&
 			(November16MoveRemovals[species.id] ||
 				species.baseSpecies === 'Raichu' ||
 				[
@@ -2460,6 +2462,10 @@ export class TeamValidator {
 		const ruleTable = this.ruleTable;
 
 		setHas['move:' + move.id] = true;
+		const species = dex.species.get(set.species);
+		if (ruleTable.has('rebornmovepool') && Gen9MoveLearnsetExclusions[species.id]?.includes(move.id)) {
+			return `${species.name} can't learn ${move.name}.`;
+		}
 		const aevianGastrodonHiddenPower =
 			move.id === 'hiddenpower' &&
 			['gastrodonaevian', 'gastrodoneastaevian'].includes(dex.species.get(set.species).id);

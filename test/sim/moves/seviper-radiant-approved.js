@@ -51,8 +51,8 @@ describe('Approved Seviper sustain, fang-tail move and Radiant Assault', () => {
 		battle.actions.runMove(m, p, p.getLocOf(q));
 		return m;
 	}
-	it('base selected slot is Venams Kiss and Accumulation is no longer legal', () => {
-		assert.equal(Dex.species.get('seviper').abilities.H, "Venam's Kiss");
+	it("base hidden slot is Venam's Strike and Accumulation is no longer legal", () => {
+		assert.equal(Dex.species.get('seviper').abilities.H, "Venam's Strike");
 		const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
 		const set = {
 			species: 'Seviper',
@@ -92,27 +92,28 @@ describe('Approved Seviper sustain, fang-tail move and Radiant Assault', () => {
 	});
 	for (const ability of ["Venam's Kiss", 'Sirius'])
 		for (const item of ['', 'Big Root'])
-			it(ability + ' cap is 1/4 base HP even with doubled max HP and ' + item, () => {
+			it(ability + ' drains every multihit with doubled max HP and ' + item, () => {
 				const [p, q] = setup(ability, ability === 'Sirius' ? 'Seviper-Mega' : 'Seviper');
 				p.maxhp = 1600;
 				if (item) p.setItem(item);
 				q.status = 'psn';
 				hit(p, q, 'poisontail', { damage: 300, multihit: 3 });
-				assert.equal(p.hp, 300);
-				assert.equal(q.volatiles.healblock.duration, 2);
+				assert.equal(p.hp, item ? 490 : 400);
+				assert.equal(q.volatiles.healblock.duration, 3);
 				hit(p, q, 'poisontail', { damage: 300 });
-				assert.equal(p.hp, 300);
+				assert.equal(p.hp, item ? 620 : 500);
 			});
 	it('one-third drain rate against fresh and existing poison', () => {
 		const [p, q] = setup();
 		hit(p, q, 'poisontail', { damage: 60 });
 		assert.equal(p.hp, 120);
-		assert.equal(q.status, 'psn');
+		assert.equal(q.status, '');
 		assert(!q.volatiles.healblock);
+		q.setStatus('psn', p);
 		hit(p, q, 'poisontail', { damage: 60 });
 		assert.equal(p.hp, 140);
 	});
-	it('one budget across spread targets', () => {
+	it('drains each spread target', () => {
 		const [p, q] = setup("Venam's Kiss", 'Seviper', true);
 		for (const t of p.foes()) t.status = 'psn';
 		hit(p, q, 'sludgewave', { damage: 300 });
@@ -125,16 +126,16 @@ describe('Approved Seviper sustain, fang-tail move and Radiant Assault', () => {
 				ability +
 				' drains ' +
 				(status || 'unstatused') +
-				' foes exactly once and shares its quarter-HP budget',
+				' foes exactly once per hit',
 				() => {
 					const [p, q] = setup(ability, ability === 'Sirius' ? 'Seviper-Mega' : 'Seviper');
 					q.status = status;
 					hit(p, q, 'poisontail', { damage: 60 });
 					assert.equal(p.hp, 120);
 					hit(p, q, 'poisontail', { damage: 300, multihit: 3 });
-					assert.equal(p.hp, 300);
+					assert.equal(p.hp, 420);
 					hit(p, q, 'poisontail', { damage: 300 });
-					assert.equal(p.hp, 300);
+					assert.equal(p.hp, 520);
 				}
 			);
 	for (const ability of ["Venam's Kiss", 'Sirius'])
@@ -145,14 +146,14 @@ describe('Approved Seviper sustain, fang-tail move and Radiant Assault', () => {
 			assert(!p.volatiles.venamskissturn);
 			assert(!Dex.moves.get('venamskiss').drain);
 		});
-	it('refreshes the healing budget next turn', () => {
+	it('drains one third on consecutive turns', () => {
 		const [p, q] = setup();
 		hit(p, q, 'poisontail', { damage: 900 });
-		assert.equal(p.hp, 300);
+		assert.equal(p.hp, 400);
 		battle.makeChoices('move coil', 'move coil');
 		p.hp = 100;
 		hit(p, q, 'poisontail', { damage: 900 });
-		assert.equal(p.hp, 300);
+		assert.equal(p.hp, 400);
 	});
 	it('native drain stays absent, Substitute does not heal, Heal Block and Liquid Ooze remain', () => {
 		const [p, q] = setup();
@@ -198,11 +199,11 @@ describe('Approved Seviper sustain, fang-tail move and Radiant Assault', () => {
 					rolls++;
 					return true;
 				};
-				battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
+				battle.fieldEvent('Residual');
 				assert.equal(rolls, field ? 0 : 1);
 				assert.equal(p.hp, 300);
 				assert.equal(p.status, '');
-				assert.equal(p.getAbility().onResidualOrder, Dex.abilities.get('shedskin').onResidualOrder);
+				assert.equal(Dex.abilities.get('rivalmalice').onResidualOrder, Dex.abilities.get('shedskin').onResidualOrder);
 			});
 	const states = [
 		'ordinary',
@@ -266,22 +267,22 @@ describe('Approved Seviper sustain, fang-tail move and Radiant Assault', () => {
 		hit(p, q, 'radiantassault');
 		assert(!p.volatiles.mustrecharge, battle.log.join(' | '));
 	});
-	it('Sirius bite retains Protect bypass and its separate 30% toxic secondary', () => {
+	it('Sirius respects Protect and preserves the move secondary', () => {
 		const [p, q] = setup('Sirius', 'Seviper-Mega');
 		const m = Dex.getActiveMove('venamskiss');
 		battle.runEvent('ModifyMove', p, q, m, m);
-		assert(m.breaksProtect);
-		assert(m.secondaries.some(s => s.chance === 30 && s.status === 'tox'));
+		assert(!m.breaksProtect);
+		assert.deepEqual(m.secondaries, Dex.moves.get('venamskiss').secondaries);
 		q.addVolatile('protect');
 		const hp = q.hp;
 		hit(p, q, 'venamskiss', { damage: 60 });
-		assert(q.hp < hp);
+		assert.equal(q.hp, hp);
 	});
 	for (const ability of ['Black Viper', 'Sirius'])
 		it(ability + ' first tail hit bad-poison behavior', () => {
 			const [p, q] = setup(ability, ability === 'Sirius' ? 'Seviper-Mega' : 'Seviper');
 			hit(p, q, 'venamskiss', { damage: 60 });
-			assert.equal(q.status, 'tox');
+			assert.equal(q.status, ability === 'Black Viper' ? 'tox' : '');
 		});
 
 	it('move search finds Venams Kiss under bite, tail and their intersection', () => {

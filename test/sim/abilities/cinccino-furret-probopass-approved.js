@@ -33,7 +33,7 @@ describe('Approved Cinccino packages', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('exact slots, old import compatibility, Shield Dust and 550 BST', () => {
+	it('exact slots, old import compatibility, Shield Dust and 520 BST', () => {
 		assert.deepEqual(Dex.species.get('cinccino').abilities, {
 			0: 'Plush Whiplash',
 			1: 'Skill Link',
@@ -48,14 +48,15 @@ describe('Approved Cinccino packages', () => {
 			assert.deepEqual(Dex.species.get(id).passives, ['shielddust']);
 			assert.equal(
 				Object.values(Dex.species.get(id).baseStats).reduce((a, b) => a + b),
-				550
+				520
 			);
 		}
 		assert.equal(Dex.abilities.get('fluffycraft').id, 'silkensalvo');
 	});
-	it('Plush uses Technician before Whiplash and retains accuracy without Fluffy', () => {
+	it('Plush uses Technician before Whiplash and retains Super Luck without Fluffy', () => {
 		const [p, q] = setup('Mew', 'Plush Whiplash');
-		assert.equal(p.boosts.accuracy, 1);
+		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, q, battle.dex.getActiveMove('tackle'), 1), 2);
 		const m = Object.assign(Dex.getActiveMove('tackle'), { flags: { tail: 1, contact: 1 } });
 		assert.equal(battle.runEvent('BasePower', p, q, m, 60), 135);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 100);

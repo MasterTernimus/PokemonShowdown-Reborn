@@ -172,13 +172,13 @@ describe('Custom battle data updates', () => {
 		const dex = battle.dex;
 		const zangoose = dex.species.get('Zangoose');
 		const seviper = dex.species.get('Seviper');
-		assert.deepEqual(zangoose.baseStats, { hp: 75, atk: 115, def: 80, spa: 75, spd: 70, spe: 95 });
-		assert.equal(Object.values(zangoose.baseStats).reduce((sum, stat) => sum + stat, 0), 510);
-		assert.equal(zangoose.bst, 510);
-		assert.deepEqual(seviper.baseStats, { hp: 75, atk: 110, def: 70, spa: 90, spd: 70, spe: 95 });
-		assert.equal(Object.values(seviper.baseStats).reduce((sum, stat) => sum + stat, 0), 510);
-		assert.equal(seviper.bst, 510);
-		assert.deepEqual(dex.species.get('Kingler').baseStats, { hp: 80, atk: 135, def: 115, spa: 60, spd: 80, spe: 75 });
+		assert.deepEqual(zangoose.baseStats, { hp: 83, atk: 115, def: 75, spa: 60, spd: 68, spe: 94 });
+		assert.equal(Object.values(zangoose.baseStats).reduce((sum, stat) => sum + stat, 0), 495);
+		assert.equal(zangoose.bst, 495);
+		assert.deepEqual(seviper.baseStats, { hp: 75, atk: 104, def: 68, spa: 100, spd: 64, spe: 84 });
+		assert.equal(Object.values(seviper.baseStats).reduce((sum, stat) => sum + stat, 0), 495);
+		assert.equal(seviper.bst, 495);
+		assert.deepEqual(dex.species.get('Kingler').baseStats, { hp: 73, atk: 130, def: 115, spa: 59, spd: 68, spe: 75 });
 		assert.deepEqual(dex.species.get('Kingler-Gmax').baseStats, { hp: 120, atk: 135, def: 115, spa: 60, spd: 80, spe: 75 });
 		assert.equal(dex.species.get('Yanmega').abilities.H, 'Slipstream');
 		assert.equal(dex.species.get('Starmie-Mega').baseStats.atk, 100);
@@ -762,6 +762,13 @@ describe('Custom battle data updates', () => {
 		}
 	});
 
+	it('keeps every Mega-Z form at 151 Speed', () => {
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
+		const forms = battle.dex.species.all().filter(species => species.name.includes('-Mega-Z'));
+		assert(forms.some(species => species.id === 'banettemegaz'));
+		for (const form of forms) assert.equal(form.baseStats.spe, 151, form.name);
+	});
+
 	it('should restore Banette-Mega-Z and Cursed Armament', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Banette', ability: 'Cursed Armament', item: 'Banettite', moves: ['curse', 'splash'] },
@@ -773,15 +780,15 @@ describe('Custom battle data updates', () => {
 		const megaZ = dex.species.get('Banette-Mega-Z');
 		assert.deepEqual(banette.otherFormes, ['Banette-Mega', 'Banette-Mega-Z']);
 		assert.deepEqual(megaZ.types, ['Ghost', 'Steel']);
-		assert.deepEqual(megaZ.baseStats, { hp: 84, atk: 105, def: 110, spa: 90, spd: 100, spe: 151 });
-		assert.equal(megaZ.bst, 640);
+		assert.deepEqual(megaZ.baseStats, { hp: 75, atk: 105, def: 90, spa: 107, spd: 81, spe: 151 });
+		assert.equal(megaZ.bst, 609);
 		assert.deepEqual(megaZ.abilities, { 0: 'Cursed Armament' });
 		assert.equal(megaZ.requiredItem, 'Banettite');
 		const cursedArmament = dex.abilities.get('Cursed Armament');
 		assert.equal(cursedArmament.name, 'Cursed Armament');
 		assert(!require('../../dist/data/ability-components').AbilityComponents.cursedarmament.includes('filter'));
 		const banetteMoves = dex.species.getLearnsetData('banette').learnset;
-		for (const move of ['flashcannon', 'magnetbomb', 'mirrorshot', 'bittermalice', 'ancientpower', 'eeriespell']) {
+		for (const move of ['magnetbomb', 'mirrorshot', 'ancientpower']) {
 			assert(banetteMoves[move]?.length, `Banette should learn ${move}`);
 		}
 		battle.makeChoices('team 1', 'team 1');

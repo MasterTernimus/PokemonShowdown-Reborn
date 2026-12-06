@@ -11,7 +11,6 @@ describe('Canonical learnset move IDs', () => {
 	it('removes approved nonexistent entries without inventing replacement moves', () => {
 		assert.equal(Dex.species.getLearnsetData('unown').learnset.unownpower, undefined);
 		assert.equal(Dex.species.getLearnsetData('skuntank').learnset.fireflash, undefined);
-		for (const entry of Object.values(Dex.data.Learnsets))assert.equal(entry.learnset?.quicksilverspear, undefined);
 	});
 
 	it('unions renamed sources, orders them, and updates event move references', () => {

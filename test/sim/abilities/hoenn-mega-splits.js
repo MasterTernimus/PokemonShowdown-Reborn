@@ -2,7 +2,7 @@
 const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
-const approved = { ...require('./hoenn-mega-approved.json'), ...require('./sinnoh-unova-mega-approved.json'), sevipermega: 'rivalmalice', haxorusmega: 'twinfang' };
+const approved = { ...require('./hoenn-mega-approved.json'), ...require('./sinnoh-unova-mega-approved.json'), sevipermega: 'rivalmalice', haxorusmega: 'twinfang', chandeluremega: 'infiltrator' };
 let battle;
 function setup(species, ability, doubles = false) {
 	const set = (species = 'Mew', ability = 'No Ability') => ({ species, ability, moves: ['splash', 'tackle', 'protect', 'poisonfang'] });
@@ -142,30 +142,33 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		assert.equal(ally.hp, 1200);
 		assert(q.hp < 1200);
 	});
-	it('Sirius keeps Poison Fang at one 1.5x multiplier with its Dragon and custom matchup effects', () => {
+	it("Sirius boosts Drake Fang once and applies Venam's Steel matchup", () => {
 		const [p, q] = setup('Seviper-Mega');
-		const move = Dex.getActiveMove('poisonfang');
+		const move = Dex.getActiveMove('drakefang');
 		battle.runEvent('ModifyMove', p, q, move, move);
 		assert.equal(move.type, 'Dragon');
-		assert(move.breaksProtect);
+		assert(!move.breaksProtect);
 		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 150);
-		for (const type of ['Poison', 'Steel']) assert.equal(move.onEffectiveness.call(battle, -1, q, type, move), 1);
+		assert.equal(move.onEffectiveness.call(battle, -1, q, 'Steel', move), 1);
 		assert(move.secondaries.some(s => s.chance === 30 && s.status === 'tox'));
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('crunch'), 100), 150);
 	});
-	it('Sirius preserves Wasteland replacement order and does not acquire full Corrosion', () => {
+	it('Sirius preserves Wasteland replacement order and includes full Corrosion', () => {
 		const [p, q] = setup('Seviper-Mega');
 		battle.field.terrain = 'wastelandterrain';
 		const move = Dex.getActiveMove('poisonfang');
 		battle.runEvent('ModifyMove', p, q, move, move);
-		assert.deepEqual(move.secondaries.map(s => [s.chance, s.status]), [[2.5, 'frz'], [2.5, 'brn'], [2.5, 'par'], [2.5, 'psn'], [30, 'tox']]);
-		assert(!p.hasAbility('corrosion'));
+		assert.deepEqual(move.secondaries.map(s => [s.chance, s.status]), [[2.5, 'frz'], [2.5, 'brn'], [2.5, 'par'], [2.5, 'psn']]);
+		assert(p.hasAbility('corrosion'));
 		q.setType('Steel');
 		assert(!q.trySetStatus('tox', p, Dex.moves.get('toxic')));
+		battle.field.terrain = '';
+		assert(q.trySetStatus('tox', p, Dex.moves.get('toxic')));
 	});
-	it('Sirius retains full Shed Skin, entry accuracy and independent tail effects', () => {
+	it('Mega Seviper retains passive Shed Skin and gains Super Luck and tail power', () => {
 		const [p, q] = setup('Seviper-Mega');
-		assert.equal(p.boosts.accuracy, 1);
+		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, q, Dex.getActiveMove('tackle'), 1), 2);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('irontail'), 100), 150);
 		p.hp = 100;
 		battle.field.terrain = 'dragonsdenterrain';
@@ -173,7 +176,7 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		assert.equal(p.hp, 400);
 		battle.field.terrain = '';
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('irontail'), { accuracy: true }), p, { target: q });
-		assert.equal(q.status, 'tox');
+		assert.equal(q.status, '');
 	});
 	for (const id of ['claydolmega', 'chimechomegay']) it(id + ' retains passive Levitate without the removed Elevate KO boost', () => {
 		const [p, q] = setup(id);
@@ -211,7 +214,7 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		assert.deepEqual(result.resolved.actors[0].passives, ['rivalmalice']);
 		assert(result.results[1].max > 0);
 	});
-	it('Sirius Venams Kiss poisons, drains every HP hit and slows poisoned foes', () => {
+	it('Sirius drains every Poison HP hit and Rival Malice speeds up its holder', () => {
 		const [p, q] = setup('Seviper-Mega');
 		p.hp = 100;
 		q.setType(['Steel', 'Poison']);
@@ -220,18 +223,19 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 			battle.clearActiveMove();
 		};
 		hit();
-		assert.equal(q.status, 'psn');
+		assert.equal(q.status, '');
+		assert(q.setStatus('psn', p));
 		assert.equal(p.hp, 120);
-		assert.equal(battle.runEvent('ModifySpe', q, null, null, 100), 75);
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 150);
 		hit();
 		assert.equal(p.hp, 140);
-		assert.equal(q.volatiles.healblock.duration, 2);
+		assert.equal(q.volatiles.healblock.duration, 3);
 		p.addVolatile('gastroacid');
 		hit();
 		assert.equal(p.hp, 160);
-		assert.equal(battle.runEvent('ModifySpe', q, null, null, 100), 75);
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 150);
 	});
-	it('Venams Kiss Steel matchup overlaps Apex Venom once and preserves other type contributions', () => {
+	it('Venam treats Steel as weak and preserves resistance from Poison', () => {
 		const [p, q] = setup('Seviper-Mega');
 		battle.randomizer = n => n;
 		const hit = types => {
@@ -243,32 +247,31 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		};
 		const normal = hit(['Normal']), steel = hit(['Steel']), both = hit(['Steel', 'Poison']);
 		assert(steel >= normal * 1.95 && steel <= normal * 2.05);
-		assert(both >= steel * 1.95 && both <= steel * 2.05);
+		assert(both >= normal * 0.98 && both <= normal * 1.02);
 	});
-	it('Sirius first Poison Tail retains toxic instead of being preempted by passive regular poison', () => {
+	it('Sirius does not add automatic poison to a Tail hit', () => {
 		const [p, q] = setup('Seviper-Mega');
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('poisontail'), { damage: 60, accuracy: true, secondaries: undefined }), p, { target: q });
-		assert.equal(q.status, 'tox');
-		assert(p.abilityState.used);
+		assert.equal(q.status, '');
+		assert(!p.abilityState.used);
 	});
-	it('Dragon Poison Fang keeps Sirius power but does not trigger Poison-only passive drain or poison', () => {
+	it('Drake Fang drains and blocks healing against a poisoned foe', () => {
 		const [p, q] = setup('Seviper-Mega');
 		p.hp = 100;
 		q.status = 'psn';
-		battle.actions.useMove(Object.assign(Dex.getActiveMove('poisonfang'), { damage: 60, accuracy: true, secondaries: undefined }), p, { target: q });
-		assert.equal(p.hp, 100);
-		assert(!q.volatiles.healblock);
+		battle.actions.useMove(Object.assign(Dex.getActiveMove('drakefang'), { damage: 60, accuracy: true, secondaries: undefined }), p, { target: q });
+		assert.equal(p.hp, 120);
+		assert.equal(q.volatiles.healblock.duration, 3);
 		assert.equal(p.ability, 'sirius');
 		assert(p.hasAbility('strongjaw'));
 	});
-	it('Venams Kiss drain caps across hits and is not added to native drain', () => {
+	it('Venam drains each hit and preserves native drain', () => {
 		const [p, q] = setup('Seviper-Mega');
 		p.hp = 100;
 		q.hp = q.maxhp = q.baseMaxhp = 10000;
 		q.status = 'psn';
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('sludgebomb'), { damage: 600, multihit: 3, accuracy: true, secondaries: undefined }), p, { target: q });
-		assert.equal(p.hp, 400);
-		p.removeVolatile('venamskissturn');
+		assert.equal(p.hp, 700);
 		p.hp = 100;
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('sludgebomb'), { damage: 60, drain: [1, 2], accuracy: true, secondaries: undefined }), p, { target: q });
 		assert.equal(p.hp, 130);
@@ -304,18 +307,18 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		assert.equal(q.hp, hp);
 		assert.equal(q.status, '');
 	});
-	it('multiple active/passive Venams Kiss holders do not stack the Speed reduction', () => {
+	it('Rival Malice supplies one Speed boost independent of selected Venam holders', () => {
 		const [p, q] = setup('Seviper-Mega', undefined, true), ally = battle.p1.active[1];
 		ally.setAbility("Venam's Kiss");
 		q.status = 'psn';
-		assert.equal(battle.runEvent('ModifySpe', q, null, null, 100), 75);
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 150);
 		p.setAbility("Venam's Kiss");
-		assert.equal(battle.runEvent('ModifySpe', q, null, null, 100), 75);
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 150);
 		p.addVolatile('gastroacid');
 		ally.addVolatile('gastroacid');
-		assert.equal(battle.runEvent('ModifySpe', q, null, null, 100), 75);
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 150);
 	});
-	it('redundant selected Venams Kiss triggers only one poison attempt and one drain', () => {
+	it('selected Venam drains once and adds no poison roll', () => {
 		const [p, q] = setup('Seviper-Mega', "Venam's Kiss");
 		p.hp = 100;
 		q.status = 'psn';
@@ -326,7 +329,7 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 			return original.apply(this, args);
 		};
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('sludgebomb'), { damage: 60, accuracy: true, secondaries: undefined }), p, { target: q });
-		assert.equal(attempts, 1);
+		assert.equal(attempts, 0);
 		assert.equal(p.hp, 120);
 	});
 	it('Rival Malice follows Perfect Illusion disguise passives and restores actual passives on reveal', () => {

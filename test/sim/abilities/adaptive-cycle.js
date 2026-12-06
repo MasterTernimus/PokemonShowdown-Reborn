@@ -50,108 +50,43 @@ describe('Adaptive Cycle', () => {
 		).validateTeam([set]);
 		assert(result && result.some(line => /Conversion/.test(line)), JSON.stringify(result));
 	});
-	it('does not erase offensive boosts from Z-Moves against fully adapted Kecleon', () => {
-		setup();
-		analyzed();
-		battle.randomizer = damage => damage;
-		const attack = () =>
-			Object.assign(Dex.getActiveMove('infernooverdrive'), {
-				category: 'Special',
-				basePower: 100,
-				willCrit: false,
-			});
-		const neutral = battle.actions.getDamage(foe, p, attack());
-		foe.boosts.spa = 2;
-		const boosted = battle.actions.getDamage(foe, p, attack());
-		assert(boosted > neutral * 1.8, boosted + ' vs ' + neutral);
-	});
-
-	for (const [category, offense, defense] of [
-		['Physical', 'atk', 'def'],
-		['Special', 'spa', 'spd'],
-	]) {
-		it('Z-Moves bypass Kecleon ' + defense + ' boosts but retain attacker penalties', () => {
-			setup();
-			analyzed();
-			battle.randomizer = damage => damage;
-			const attack = () =>
-				Object.assign(Dex.getActiveMove('infernooverdrive'), {
-					category,
-					basePower: 100,
-					willCrit: false,
-				});
-			const damage = () => battle.actions.getDamage(foe, p, attack());
-			const baseline = damage();
-			p.boosts[defense] = 6;
-			assert.equal(damage(), baseline, 'positive defense stages must be ignored');
-			foe.boosts[offense] = -2;
-			assert(damage() < baseline, 'attacker penalties still apply');
-			foe.boosts[offense] = 0;
-			p.boosts[defense] = -2;
-			assert(damage() > baseline, 'defensive drops still apply');
-			p.boosts[defense] = 0;
-			p.setAbility('No Ability');
-			const ordinary = damage();
-			p.boosts[defense] = 6;
-			assert(damage() < ordinary, 'other Kecleon abilities keep ordinary defensive stages');
-		});
-	}
-	for (const weather of ['', 'raindance', 'primordialsea'])
-		it('takes the full Fire Z-Move through Protect: ' + (weather || 'clear'), () => {
-			setup();
-			battle.randomizer = damage => damage;
-			foe.setItem('firiumz');
-			p.setType('Normal');
-			const z = Object.assign(Dex.getActiveMove('infernooverdrive'), {
-				basePower: 100,
-				category: 'Special',
-				willCrit: false,
-			});
-			p.setAbility('No Ability');
-			const neutral = battle.actions.getDamage(foe, p, z);
-			p.setAbility('Adaptive Cycle');
-			analyzed();
-			p.setType('Fire');
-			const memory = A.adaptiveMemory(p);
-			memory.types.Fire = { stage: 3, turn: battle.turn };
-			memory.activeTypes = ['Fire'];
-			p.hp = p.maxhp = p.baseMaxhp = 4000;
-			if (weather) battle.field.setWeather(weather, foe);
-			p.side.addSideCondition('lightscreen', p);
-			let directDamage = 0;
-			battle.onEvent('DamagingHit', battle.format, (damage, target, source, move) => {
-				if (target === p && move.isZ) directDamage += damage;
-			});
-			battle.makeChoices('move protect', 'move ember zmove');
-			assert.equal(directDamage, neutral * 4);
-		});
-	it('Hydro Vortex hits through harsh sun and Max Guard at full strength', () => {
+	it('takes ordinary Z-Move damage without learning its type or observing the move', () => {
 		setup();
 		battle.randomizer = damage => damage;
-		const attack = () =>
-			Object.assign(Dex.getActiveMove('hydrovortex'), {
-				category: 'Special',
-				basePower: 100,
-				willCrit: false,
-			});
+		foe.setItem('firiumz');
 		p.hp = p.maxhp = p.baseMaxhp = 4000;
-		const expected = battle.actions.getDamage(foe, p, attack());
-		battle.field.setWeather('desolateland', foe);
-		p.addVolatile('maxguard', p);
-		battle.actions.useMove(attack(), foe, { target: p });
-		assert.equal(4000 - p.hp, expected);
+		const attack = () => Object.assign(Dex.getActiveMove('infernooverdrive'), {
+			category: 'Special', basePower: 100, willCrit: false,
+		});
+		p.setAbility('No Ability');
+		const ordinaryDamage = battle.actions.getDamage(foe, p, attack());
+		p.setAbility('Adaptive Cycle');
+		assert.equal(battle.actions.getDamage(foe, p, attack()), ordinaryDamage);
+		battle.makeChoices('move splash', 'move ember zmove');
+		assert(p.hp < 4000);
+		const memory = A.adaptiveMemory(p);
+		assert.deepEqual(memory.activeTypes, []);
+		assert.deepEqual(memory.pendingTypes, []);
+		assert(!Object.values(memory.opponents).some(record => record.moves.length || record.points));
+		battle.makeChoices('move splash', 'move ember');
+		assert(memory.activeTypes.includes('Fire'));
+		assert(Object.values(memory.opponents).some(record => record.moves.includes('ember')));
 	});
-	it('hits a naturally immune holder but respects other Pokémon’s immunities', () => {
+	it('retains type immunity and ordinary weather and protection rules against Z-Moves', () => {
 		setup();
 		p.setType('Ground');
-		const z = Object.assign(Dex.getActiveMove('gigavolthavoc'), {
-			category: 'Special',
-			basePower: 100,
-		});
-		assert(battle.actions.getDamage(foe, p, z) > 0);
-		assert.equal(p.getMoveHitData(z).typeMod, 2);
-		p.setAbility('No Ability');
 		assert.equal(battle.actions.getDamage(foe, p, Dex.getActiveMove('gigavolthavoc')), false);
+		p.hp = p.maxhp = p.baseMaxhp = 4000;
+		const water = () => Object.assign(Dex.getActiveMove('hydrovortex'), {
+			category: 'Special', basePower: 100, willCrit: false,
+		});
+		battle.field.setWeather('desolateland', foe);
+		battle.actions.useMove(water(), foe, { target: p });
+		assert.equal(p.hp, 4000);
+		battle.field.clearWeather();
+		p.addVolatile('maxguard', p);
+		battle.actions.useMove(water(), foe, { target: p });
+		assert.equal(p.hp, 4000);
 	});
 	it('stops Murkwater damage and hurt messages after natural field adaptation', () => {
 		setup();
@@ -252,7 +187,7 @@ describe('Adaptive Cycle', () => {
 		setup();
 		assert(!p.hasAbility('mimicry'));
 	});
-	for (const ability of ['Ultra Ego', 'Burning Ego', 'Terra Ascendant', 'Perfect Ego']) {
+	for (const ability of ['Ultra Ego', 'Dusk Drive', 'Perfect Ego']) {
 		it(`negates ${ability}'s interaction callbacks in both directions, leaving other targets unaffected`, () => {
 			setup();
 			analyzed();

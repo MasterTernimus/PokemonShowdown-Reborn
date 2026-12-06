@@ -60,6 +60,9 @@ describe('Approved eleven dancer passives and Anchored Battery extension', () =>
 			}
 			if (['lilligant', 'lilliganthisui'].includes(old.id)) delete expectedLearnset.moonblast;
 			if (old.id === 'lilligant') delete expectedLearnset.fierydance;
+			if (expectedLearnset) {
+				for (const move of require('../../../dist/data/approved-movepool-cuts').ApprovedFormMoveExclusions[old.id] || []) delete expectedLearnset[move];
+			}
 			assert.deepEqual(Dex.species.getLearnsetData(old.id).learnset, expectedLearnset, old.id + '/learnset');
 		}
 		assert.deepEqual(Dex.species.get('quaquaval').passives, ['torrent']);

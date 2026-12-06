@@ -56,26 +56,27 @@ describe('Rejuvenation move migration and retained abilities', () => {
 		hit(t, p, 'tackle', { damage: 20 });
 		assert.equal(t.boosts.spe, -1);
 	});
-	it('Venams Kiss hits and poisons Steel, respects other typing and caps drain', () => {
+	it('Venams Kiss hits Steel, drains each hit and blocks healing after poison', () => {
 		const [p, t] = setup("Venam's Kiss");
 		t.setType(['Steel', 'Grass']);
 		p.hp = 5000;
 		hit(p, t, 'sludgebomb', { damage: 900 });
-		assert.equal(t.status, 'psn');
+		assert.equal(t.status, '');
+		assert(t.setStatus('psn', p));
 		assert.equal(p.hp, 5300);
 		hit(p, t, 'sludgebomb', { damage: 9000 });
-		assert.equal(p.hp, 7500);
+		assert.equal(p.hp, 8300);
 		assert(t.volatiles.healblock);
-		assert.equal(t.volatiles.healblock.duration, 2);
+		assert.equal(t.volatiles.healblock.duration, 3);
 	});
-	it('Venams Kiss speed aura does not stack and ends on suppression', () => {
+	it('Venam leaves foe Speed unchanged before and after suppression', () => {
 		const [p, t, ally] = setup("Venam's Kiss", 'Mew', true);
 		ally.setAbility("Venam's Kiss");
 		t.setStatus('psn');
 		const base = t.getStat('spe', false, true);
-		assert.equal(t.getStat('spe'), Math.floor(base * 0.75));
+		assert.equal(t.getStat('spe'), base);
 		p.addVolatile('gastroacid');
-		assert.equal(t.getStat('spe'), Math.floor(base * 0.75));
+		assert.equal(t.getStat('spe'), base);
 		ally.addVolatile('gastroacid');
 		assert.equal(t.getStat('spe'), base);
 	});
@@ -124,7 +125,7 @@ describe('Rejuvenation move migration and retained abilities', () => {
 		assert(t.hp < hp);
 		assert(hp - t.hp >= steel * 1.95);
 	});
-	it('Venams Kiss drain observes Liquid Ooze and Heal Block, and does not bypass poison protection globally', () => {
+	it('Venams Kiss drain observes Liquid Ooze and Heal Block, and permits poisoning Steel via Corrosion', () => {
 		const [p, t] = setup("Venam's Kiss");
 		p.hp = 5000;
 		t.setAbility('Liquid Ooze');
@@ -140,7 +141,7 @@ describe('Rejuvenation move migration and retained abilities', () => {
 		assert.equal(t.status, '');
 		t.setAbility('No Ability');
 		t.setType('Steel');
-		assert.equal(t.trySetStatus('psn', p, Dex.getActiveMove('toxic')), false);
+		assert.equal(t.trySetStatus('psn', p, Dex.getActiveMove('toxic')), true);
 	});
 	it('keeps the sixteen approved move recipient lists exact', () => {
 		const actual = require('../../../dist/data/rejuvenation-signature-moves').RejuvenationSignatureLearnsets;
@@ -171,7 +172,7 @@ describe('Rejuvenation move migration and retained abilities', () => {
 	});
 	it('retains Venams Kiss inside Sirius after the approved Rival Malice migration', () => {
 		assert.deepEqual(Dex.species.get('sevipermega').passives, ['rivalmalice']);
-		assert(require('../../../dist/data/ability-components').AbilityComponents.sirius.includes('venamskiss'));
+		assert(require('../../../dist/data/ability-components').AbilityComponents.sirius.includes('venamsstrike'));
 		for (const id of ['venamskiss', 'deepchill', 'vendetta', 'silksights', 'steadyaim']) assert(Dex.abilities.get(id).exists, id);
 		assert(Dex.moves.get('venamskiss').exists);
 	});

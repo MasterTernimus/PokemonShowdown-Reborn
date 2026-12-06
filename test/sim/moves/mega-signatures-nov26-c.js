@@ -151,17 +151,17 @@ describe('Mega signature battle effects from Parasect through Zygarde', () => {
 		hit(user, target, 'thousandarrows');
 		assert.equal(target.boosts.spe, -1);
 	});
-	it('Drake Fang is 100 power, retains its Dragon bite and changes category with offensive stages', () => {
+	it('Drake Fang retains its physical Dragon bite when Special Attack rises', () => {
 		const { user, target } = start('sevipermega');
 		user.storedStats.atk = 200;
 		user.storedStats.spa = 180;
 		const physical = hit(user, target, 'drakefang');
 		assert.equal(physical.category, 'Physical');
-		assert.equal(physical.basePower, 100);
+		assert.equal(physical.basePower, 85);
 		assert.equal(physical.type, 'Dragon');
 		assert(physical.flags.contact && physical.flags.bite);
 		user.boosts.spa = 1;
-		assert.equal(hit(user, target, 'drakefang').category, 'Special');
+		assert.equal(hit(user, target, 'drakefang').category, 'Physical');
 		assert.equal(Dex.moves.get('poisonfang').basePower, 85);
 	});
 });

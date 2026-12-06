@@ -35,8 +35,8 @@ describe('October 16 explicit Seviper and mystery-type changes', () => {
 		assert.equal(m.basePowerCallback.call(battle, p, q, Dex.getActiveMove(m.id)), 60);
 		q.status = 'psn';
 		assert.equal(m.basePowerCallback.call(battle, p, q, Dex.getActiveMove(m.id)), 120);
-		assert.equal(m.critRatio, 1);
-		assert.deepEqual(m.secondaries, [{ chance: 20, status: 'tox' }]);
+		assert.equal(m.critRatio, 2);
+		assert.deepEqual(m.secondaries, [{ chance: 40, status: 'tox' }]);
 		assert(m.flags.tail && m.flags.slicing);
 		assert(!/heal|restor/i.test(m.desc));
 	});
@@ -59,7 +59,7 @@ describe('October 16 explicit Seviper and mystery-type changes', () => {
 			null
 		));
 	for (const success of [false, true])
-		it('Sirius delegates full local Shed Skin, activation=' + success, () => {
+		it('Rival Malice delegates full local Shed Skin, activation=' + success, () => {
 			const [p] = setup('Sirius', 'Seviper-Mega');
 			p.hp = 100;
 			p.status = 'par';
@@ -69,23 +69,23 @@ describe('October 16 explicit Seviper and mystery-type changes', () => {
 			p.addVolatile('healblock');
 			battle.randomChance = () => success;
 			const hp = p.hp;
-			battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
+			battle.fieldEvent('Residual');
 			assert.equal(p.hp, success ? hp + Math.floor(p.maxhp / 4) : hp);
 			assert.equal(p.status, success ? '' : 'par');
 			assert.equal(p.boosts.atk, success ? 0 : -2);
 			assert.equal(p.boosts.spe, 2);
 			assert.equal(!!p.volatiles.confusion, !success);
 			assert.equal(!!p.volatiles.healblock, !success);
-			assert.equal(p.getAbility().onResidualOrder, Dex.abilities.get('shedskin').onResidualOrder);
+			assert.equal(Dex.abilities.get('rivalmalice').onResidualOrder, Dex.abilities.get('shedskin').onResidualOrder);
 		});
-	it('Sirius retains Dragon Den Shed Skin behavior', () => {
+	it('Rival Malice retains Dragon Den Shed Skin behavior', () => {
 		const [p] = setup('Sirius', 'Seviper-Mega');
 		battle.field.terrain = 'dragonsdenterrain';
 		p.hp = 100;
 		p.status = 'par';
 		p.addVolatile('confusion');
 		battle.randomChance = () => false;
-		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
+		battle.fieldEvent('Residual');
 		assert.equal(p.status, '');
 		assert.equal(p.hp, 100 + Math.floor(p.maxhp / 4));
 		assert.equal(p.boosts.atk, 1);

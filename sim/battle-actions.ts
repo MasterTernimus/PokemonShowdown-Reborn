@@ -16,7 +16,6 @@ import { endArsenal } from './adaptive-arsenal';
 import { settleFinisherCost } from './finisher-cost';
 import { settleRecharge } from './recharge';
 import {
-	adaptiveZHit,
 	adaptiveAnalyzed,
 	adaptiveHarmfulStatus,
 	adaptiveMoveSnapshot,
@@ -30,7 +29,6 @@ import {
 } from './adaptive-cycle';
 import { Dex, toID } from './dex';
 import { takeCrescentOverflow, hasCrescentSubDamage } from './crescent-rend';
-import { predatorUltraMatch } from './predator';
 import { resolveUltraEgoCombat, ultraRivalry, ultraGuardAvailable } from './ultra-rivalry';
 import {
 	ringmasterSwitch,
@@ -266,6 +264,7 @@ export class BattleActions {
 			pokemon.details = pokemon.getUpdatedDetails();
 		}
 		// Reset only on an actual entry, never on ability Start/resumption or transfer.
+		delete pokemon.m.adaptiveArsenalUsed;
 		delete pokemon.m.paperAegisSpent;
 		delete pokemon.m.toxicCanvasSpent;
 		delete pokemon.m.galeFanSpent;
@@ -3033,7 +3032,6 @@ export class BattleActions {
 			) {
 				damage = Math.max(1, this.battle.modify(damage, 0.5));
 			}
-			if (typeof damage === 'number' && adaptiveZHit(target, move)) return damage * 4;
 			return guardFixedDamage(this.battle, damage, source, target, move);
 		}
 
@@ -3181,17 +3179,11 @@ export class BattleActions {
 				atkBoosts < 0 ||
 				(atkBoosts > 0 &&
 					reachesHP &&
-					ultraGuardAvailable(this.battle, source, target, move) &&
-					!predatorUltraMatch(this.battle, source, target))
+					ultraGuardAvailable(this.battle, source, target, move))
 			)
 				atkBoosts = 0;
 		}
-		if (
-			atkBoosts > 0 &&
-			!(target.species.id === 'kecleon' && adaptiveZHit(target, move)) &&
-			adaptiveSetup(target, attacker)
-		)
-			atkBoosts = 0;
+		if (atkBoosts > 0 && adaptiveSetup(target, attacker)) atkBoosts = 0;
 		if (defBoosts > 0 && adaptiveSetup(source, defender)) defBoosts = 0;
 		if (move.name === 'Psi Knuckle' && defender === target && defenseStat === 'def' && defBoosts > 0) defBoosts--;
 
@@ -3201,18 +3193,6 @@ export class BattleActions {
 			((move as any).aimAssistTarget ?
 				(move as any).aimAssistTarget === target :
 				!!move.ignorePositiveDefensive);
-		// Kecleon's Z-Move weakness bypasses defensive setup, not the attacker's penalties.
-		if (defender === target && target.species.id === 'kecleon' && adaptiveZHit(target, move)) {
-			ignorePositiveDefensive = true;
-		}
-		if (
-			defender === target &&
-			(target.status === 'psn' || target.status === 'tox') &&
-			!source.isAlly(target) &&
-			source.hasAbilityOrPassive('rivalmalice')
-		) {
-			ignorePositiveDefensive = true;
-		}
 		if (
 			move.category !== 'Status' &&
 			this.battle.movehasType(move, 'Fire') &&
@@ -3227,12 +3207,6 @@ export class BattleActions {
 		)
 			ignorePositiveDefensive = true;
 		if (defenseStat === 'def' && move.flags.kick && source.hasAbility('imperialprincess'))
-			ignorePositiveDefensive = true;
-		if (
-			defender === target &&
-			['def', 'spd'].includes(defenseStat) &&
-			predatorUltraMatch(this.battle, source, target)
-		)
 			ignorePositiveDefensive = true;
 		if (
 			defenseStat === 'spd' &&
@@ -3415,7 +3389,7 @@ export class BattleActions {
 		) {
 			if (move.type === 'Fire' || move.id === 'hydrosteam')
 				baseDamage = this.battle.modify(baseDamage, 1.5);
-			else if (move.type === 'Water' && !adaptiveZHit(target, move))
+			else if (move.type === 'Water')
 				baseDamage = this.battle.modify(baseDamage, 0.5);
 		}
 
@@ -3470,9 +3444,7 @@ export class BattleActions {
 			typeMod = 0;
 		}
 		// Completed defender adaptation wins when both individuals have analyzed each other.
-		if (adaptiveZHit(target, move)) {
-			typeMod = 2;
-		} else if (adaptiveAnalyzed(target, pokemon)) {
+		if (adaptiveAnalyzed(target, pokemon)) {
 			typeMod = Math.min(typeMod, -1);
 		} else if (adaptiveAnalyzed(pokemon, target)) {
 			typeMod = Math.max(typeMod, 1);
@@ -3577,7 +3549,7 @@ export class BattleActions {
 		}
 
 		const bypassProtect = target.getMoveHitData(move).bypassProtect;
-		if (bypassProtect && !adaptiveZHit(target, move)) {
+		if (bypassProtect) {
 			const shadowFeint = bypassProtect !== true && bypassProtect.id === 'shadowfeint';
 			baseDamage = this.battle.modify(baseDamage, shadowFeint ? [1, 3] : 0.25);
 			if (bypassProtect !== true && bypassProtect.effectType === 'Ability') {

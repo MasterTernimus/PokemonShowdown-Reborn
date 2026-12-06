@@ -1,3 +1,4 @@
+import { ApprovedFormMoveExclusions, ApprovedMoveGrants } from './approved-movepool-cuts';
 import { PULSE_FIXED_MOVES } from './pulse-fixed-moves';
 import {Gen8Gen9NatDexLearnsets} from './natdex-gen8-gen9-learnsets';
 import {Pokedex} from './pokedex';
@@ -28430,6 +28431,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	feraligatr: {
 		learnset: {
+			hyperfang: ["9M"],
 			cometpunch: ["9M"],
 			aerialace: ["9M", "7M", "6M", "5M", "4M", "3M"],
 			agility: ["9L1", "7L1", "6L30", "5L30", "4L30"],
@@ -112130,7 +112132,7 @@ const musharnaEggMoves = [
 	'assist', 'curse', 'disable', 'encore', 'meanlook', 'memento', 'nightshade', 'snore', 'sonicboom',
 ];
 const musharnaCompatibleMoves = [
-	'aerialace', 'amnesia', 'assurance', 'aurasphere', 'batonpass', 'beatup', 'block', 'bodypress',
+	'aerialace', 'amnesia', 'assurance', 'aurasphere', 'batonpass', 'beatup', 'block', 'bodypress', 'hail',
 	'bodyslam', 'breakingswipe', 'brutalswing', 'chargebeam', 'crosspoison', 'cut', 'darkestlariat',
 	'darkpulse', 'dazzlinggleam', 'drainingkiss', 'dreameater', 'dualchop', 'eerieimpulse', 'encore',
 	'explosion', 'faketears', 'falseswipe', 'fling', 'fly', 'foulplay', 'futuresight', 'gastroacid',
@@ -112347,20 +112349,33 @@ const umbreonLearnset = (Learnsets as any).umbreon?.learnset;
 if (umbreonLearnset) umbreonLearnset.radiantassault ??= ['9M'];
 
 const bronzongRejuvLevelUp = [
-	'flash', 'nightshade', 'mirrorshot', 'magiccoat', 'mimic', 'signalbeam',
-	'reflecttype', 'mefirst', 'flashcannon', 'healblock', 'mirrorcoat', 'synchronoise',
+	'mirrorbeam', 'mirrormove', 'copycat', 'confuseray', 'spotlight', 'flash', 'nightshade',
+	'metalsound', 'mirrorshot', 'magiccoat', 'mimic', 'signalbeam', 'mefirst', 'reflect',
+	'lightscreen', 'gyroball', 'flashcannon', 'payback', 'healblock', 'mirrorcoat',
 ];
 const bronzongRejuvTutor = [
-	'afteryou', 'assurance', 'aurasphere', 'darkpulse', 'dazzlinggleam', 'eerieimpulse',
-	'icebeam', 'magicroom', 'magicalleaf', 'mysticalfire', 'rocksmash', 'roleplay',
-	'selfdestruct', 'shockwave', 'snatch', 'terrainpulse', 'thunderwave', 'thunderbolt',
-	'torment', 'triattack', 'waterpulse', 'snowscape', 'mirrorbeam',
+	'afteryou', 'allyswitch', 'aurasphere', 'block', 'futuresight', 'gravity', 'heavyslam',
+	'irondefense', 'ironhead', 'magiccoat', 'magicroom', 'recycle', 'roleplay', 'shockwave',
+	'signalbeam', 'skillswap', 'snatch', 'stealthrock', 'terrainpulse', 'trick', 'waterpulse',
+	'wonderroom', 'snowscape',
+];
+const bronzongRejuvTMs = [
+	'assurance', 'bodypress', 'calmmind', 'chargebeam', 'darkpulse', 'dazzlinggleam', 'dreameater',
+	'eerieimpulse', 'explosion', 'flash', 'flashcannon', 'gigaimpact', 'grassknot', 'guardswap',
+	'gyroball', 'hail', 'hex', 'hyperbeam', 'icebeam', 'lightscreen', 'magicalleaf', 'mysticalfire',
+	'payback', 'psychup', 'psychic', 'psyshock', 'raindance', 'reflect', 'rockpolish', 'rockslide',
+	'rocksmash', 'rocktomb', 'safeguard', 'sandstorm', 'selfdestruct', 'shadowball', 'steelbeam',
+	'strength', 'sunnyday', 'thunderwave', 'thunderbolt', 'torment', 'triattack', 'trickroom',
+	'weatherball', 'arenitewall',
 ];
 const bronzongRejuvLearnset: NonNullable<import('../sim/dex-species').LearnsetData['learnset']> = {};
 for (const move of bronzongRejuvLevelUp) bronzongRejuvLearnset[move as IDEntry] = ['9L1'];
 for (const move of bronzongRejuvTutor) bronzongRejuvLearnset[move as IDEntry] = ['9M'];
-mergeLearnsetData((Learnsets as any).bronzong, {learnset: bronzongRejuvLearnset});
-(Learnsets as any).bronzongrejuv = {...Learnsets.bronzong, learnset: {...(Learnsets as any).bronzong.learnset}};
+for (const move of bronzongRejuvTMs) bronzongRejuvLearnset[move as IDEntry] ??= ['9M'];
+(Learnsets as any).bronzongrejuv = {
+	...Learnsets.bronzong,
+	learnset: {...Learnsets.bronzong.learnset, ...bronzongRejuvLearnset},
+};
 
 const rebornFlowerMoves = ['tackle', 'ember', 'fairywind', 'flamewheel', 'wish', 'incinerate', 'sunnyday', 'mysticalfire', 'morningsun', 'cauterize', 'revivalblessing'];
 for (const move of rebornFlowerMoves) {
@@ -113058,12 +113073,12 @@ Object.assign(Learnsets.veluza.learnset!, veluzaRejuvMoveAdditions);
 Learnsets.glimmora.learnset!.injection = ["9M"];
 const glimmoraAevianMoveIds = [
 	'injection curse ancientpower harden tackle magnetbomb gust twister autotomize wonderroom magicroom mirrorshot trickroom',
-	'paraboliccharge airslash discharge flashcannon disable conversion2 charge workup psyshock toxic lightscreen taunt',
+	'paraboliccharge airslash discharge flashcannon disable conversion2 charge workup psyshock toxic lightscreen taunt arenitewall',
 	'safeguard hyperbeam smackdown thunderbolt thunder psychic shadowball reflect sludgebomb aerialace overheat',
 	'energyball chargebeam acrobatics explosion embargo rockpolish flash voltswitch thunderwave psychup zapcannon',
 	'triattack selfdestruct screech weatherball mudshot electricterrain ironhead bugbuzz powergem metalsound psybeam',
 	'stealthrock gravity magiccoat recycle shockwave waterpulse roleplay electroweb focusenergy signalbeam laserfocus',
-	'electroball allyswitch trick helpinghand magnetrise terrainpulse defog hurricane gigadrain earthpower',
+	'electroball allyswitch trick helpinghand magnetrise terrainpulse defog hurricane gigadrain earthpower endure snore',
 	'psychicnoise snowscape nastyplot',
 ].join(' ').split(' ');
 const glimmoraAevianLearnset = Object.fromEntries(glimmoraAevianMoveIds.map(move => [move, ["9M"]]));
@@ -113258,7 +113273,7 @@ for (const id of ['raichu', 'raichualola'] as const) delete Learnsets[id].learns
 
 for (const id of ['pidgey', 'pidgeotto'] as const) delete Learnsets[id].learnset!.sing;
 Learnsets.pidgeot.learnset!.sing = ['9L1'];
-delete Learnsets.bronzong.learnset!.recover;
+Learnsets.bronzong.learnset!.recover = ['9M'];
 
 delete Learnsets.lycanroc.learnset!.thousandarrows;
 
@@ -113304,9 +113319,137 @@ Learnsets.toucannon.learnset!.eggbomb = ['9L1'];
 
 for (const id of ['golisopod', 'golisopodaevian'] as const) Learnsets[id].learnset!.bulletpunch = ['9L1'];
 
+// Rejuvenation Aevian learnset parity. Parasect-Rejuv is this project's alias
+// for Aevian Parasect; use its own listed pool instead of inheriting ordinary
+// Parasect's unrelated moves.
+const parasectAevianLevelMoves: {[move: string]: import('../sim/dex-species').MoveSource[]} = {
+	shadowclaw: ['9L1'], phantomforce: ['9L1'], shadowsneak: ['9L1'], scratch: ['9L1'],
+	poisonpowder: ['9L6'], stunspore: ['9L6'], poisonsting: ['9L11'], furycutter: ['9L17'],
+	toxic: ['9L22'], slash: ['9L29'], aromatherapy: ['9L37'], crosspoison: ['9L41'],
+	venomdrench: ['9L45'], sleeppowder: ['9L49'], xscissor: ['9L52'], gunkshot: ['9L56'],
+};
+const parasectAevianEggMoves = [
+	'agility', 'bugbite', 'metalclaw', 'crosspoison', 'endure', 'leechseed', 'flail', 'knockoff',
+	'pursuit', 'psybeam', 'screech', 'disable',
+];
+const parasectAevianTMs = [
+	'aerialace', 'bodypress', 'brickbreak', 'crosspoison', 'cut', 'darkpulse', 'dreameater', 'embargo',
+	'falseswipe', 'gigaimpact', 'hex', 'hyperbeam', 'infestation', 'irritation', 'leechlife', 'mudshot',
+	'payback', 'phantomforce', 'pinmissile', 'poisonjab', 'poisonsweep', 'raindance', 'retaliate',
+	'rockclimb', 'rocksmash', 'scaryface', 'screech', 'shadowball', 'shadowclaw', 'slashandburn',
+	'sludgebomb', 'sludgewave', 'speedswap', 'storedpower', 'strength', 'strugglebug', 'suckerpunch',
+	'thief', 'throatchop', 'uturn', 'venoshock', 'willowisp', 'xscissor', 'stackingshot',
+];
+const parasectAevianTutorMoves = [
+	'block', 'bugbite', 'electroweb', 'endeavor', 'gastroacid', 'gigadrain', 'gunkshot', 'icywind',
+	'knockoff', 'laserfocus', 'lastresort', 'magicroom', 'painsplit', 'pollenpuff', 'poltergeist',
+	'recycle', 'signalbeam', 'skittersmack', 'spite', 'stompingtantrum', 'toxicspikes', 'venomdrench',
+	'waterpulse', 'wonderroom',
+];
+const parasectRejuvLearnset: NonNullable<import('../sim/dex-species').LearnsetData['learnset']> = {};
+for (const [move, sources] of Object.entries(parasectAevianLevelMoves)) parasectRejuvLearnset[move as ID] = sources;
+for (const move of parasectAevianEggMoves) parasectRejuvLearnset[move as ID] ??= ['9E'];
+for (const move of parasectAevianTMs) parasectRejuvLearnset[move as ID] ??= ['9M'];
+for (const move of parasectAevianTutorMoves) parasectRejuvLearnset[move as ID] ??= ['9T'];
+for (const move of ['attract', 'confide', 'doubleteam', 'facade', 'frustration', 'protect', 'rest', 'return', 'round', 'secretpower', 'sleeptalk', 'substitute', 'swagger', 'toxic']) {
+	parasectRejuvLearnset[move as ID] ??= ['9M'];
+}
+Learnsets.parasectrejuv = {learnset: parasectRejuvLearnset};
+
+// Froslass-Aevian follows the Rejuvenation pool except for Water Spout, which
+// is intentionally excluded from this project's distribution.
+const froslassAevianRejuvAdditions = [
+	'brine', 'drainingkiss', 'faketears', 'flash', 'irritation', 'agility', 'flipturn', 'gunkshot',
+	'bide', 'leechseed', 'rollout', 'switcheroo', 'wideguard', 'leer', 'bubblebeam', 'soak', 'wavecrash',
+	'leaftornado', 'toxic', 'confuseray',
+	'deluge', 'infestation', 'leafstorm', 'nastyplot', 'payback', 'powerswap', 'retaliate', 'rockblast',
+	'rockslide', 'rocktomb', 'slashandburn', 'sludgewave', 'suckerpunch', 'torment', 'venoshock',
+	'attract', 'confide', 'doubleteam', 'frustration', 'protect', 'rest', 'substitute', 'swagger',
+	'secretpower', 'round', 'return', 'steelroller', 'synthesis', 'toxicspikes', 'endure', 'chipaway', 'disable', 'spikes',
+	'surf', 'waterfall', 'whirlpool', 'weatherball', 'mudbarrage', 'snatch', 'signalbeam', 'worryseed',
+];
+for (const move of froslassAevianRejuvAdditions) {
+	Learnsets.froslassaevian.learnset![move as ID] ??= ['9M'];
+}
+const froslassAevianLevelUpSources: {[move: string]: import('../sim/dex-species').MoveSource[]} = {
+	absorb: ['9L1'], leer: ['9L1'], bubblebeam: ['9L1', '9L10'], worryseed: ['9L1', '9L5'],
+	muddywater: ['9L1'], razorleaf: ['9L14'], aquaring: ['9L19'], leaftornado: ['9L23'],
+	toxic: ['9L28'], confuseray: ['9L32'], soak: ['9L37'], hydropump: ['9L41'], raindance: ['9L42'],
+	gigadrain: ['9L48'], grassyterrain: ['9L54'], wavecrash: ['9L61'],
+};
+for (const [move, sources] of Object.entries(froslassAevianLevelUpSources)) {
+	const learnset = Learnsets.froslassaevian.learnset!;
+	learnset[move as ID] = [...new Set([...(learnset[move as ID] ?? []), ...sources])];
+}
+delete Learnsets.froslassaevian.learnset!.waterspout;
+if ((Learnsets as any).froslassaevianmega?.learnset) delete (Learnsets as any).froslassaevianmega.learnset.waterspout;
+
+// The Aevian Golisopod line gets its Rejuvenation moves independently of the
+// ordinary Golisopod learnset, including First Impression.
+const golisopodAevianRejuvAdditions = [
+	'firstimpression', 'irritation', 'slashandburn',
+	'attract', 'confide', 'doubleteam', 'facade', 'frustration', 'protect', 'rest', 'return', 'round',
+	'secretpower', 'sleeptalk', 'substitute', 'swagger', 'astonish', 'metalclaw', 'shadowsneak', 'wideguard',
+];
+for (const move of golisopodAevianRejuvAdditions) {
+	Learnsets.golisopodaevian.learnset![move as ID] ??= ['9M'];
+}
+Learnsets.golisopodaevian.learnset!.firstimpression = ['9L1'];
+
+// Verified missing Rejuvenation move additions from the previous Aevian audit.
+const rejuvMoveAdditions: {[species: string]: string[]} = {
+	roseradeaevian: ['arenitewall', 'mudbarrage', 'poisonsweep', 'return', 'sleeptalk', 'stackingshot', 'stompingtantrum'],
+	breloomrejuv: ['slashandburn', 'stackingshot', 'irritation', 'poisonsweep', 'afteryou', 'allyswitch', 'powergem', 'spikes', 'steelroller', 'dualchop'],
+	ampharosaevian: ['hail', 'tailslap', 'stackingshot'],
+	chandelureaevian: ['sleeptalk', 'thunderbolt'],
+	gastrodonaevian: ['venoshock'],
+	gastrodoneastaevian: ['venoshock'],
+	glalieaevian: ['slashandburn', 'irritation'],
+	bronzongrejuv: ['hail', 'mirrormove', 'copycat', 'spotlight'],
+	sigilyphrejuv: ['flashcannon', 'icebeam', 'irritation'],
+	drapionrejuv: ['iceshard', 'poisonsweep'],
+	druddigonrejuv: ['poisonsweep', 'stackingshot'],
+	turtonatorrejuv: ['stackingshot', 'magmadrift', 'mudbarrage'],
+	toxtricityaevian: ['magmadrift', 'poisonsweep'],
+	unfezantrejuv: ['defog', 'vitalthrow', 'headsmash'],
+};
+for (const [species, moves] of Object.entries(rejuvMoveAdditions)) {
+	if (!(Learnsets as any)[species] && species === 'unfezantrejuv') {
+		(Learnsets as any)[species] = {learnset: {...Learnsets.unfezant.learnset}};
+	}
+	const learnset = (Learnsets as any)[species]?.learnset;
+	if (!learnset) continue;
+	for (const move of moves) learnset[move as ID] ??= ['9M'];
+}
+
+// Glimmora-Aevian has a standalone learnset, so include the shared Rejuvenation
+// utility TMs as well as its form-specific TMs and tutor/relearner moves.
+const glimmoraAevianGenericTMs = [
+	'attract', 'confide', 'doubleteam', 'facade', 'frustration', 'protect', 'rest', 'return', 'round',
+	'secretpower', 'sleeptalk', 'substitute', 'swagger',
+];
+for (const move of glimmoraAevianGenericTMs) {
+	Learnsets.glimmoraaevian.learnset![move as ID] ??= ['9M'];
+	Learnsets.glimmoraaevianmega.learnset![move as ID] ??= ['9M'];
+}
+
 for (const id of ['feraligatr', 'sharpedo', 'huntail', 'bruxish'] as const) Learnsets[id].learnset!.riptidefang = ['9L1'];
 for (const id of ['ledian', 'buzzwole'] as const) Learnsets[id].learnset!.carapacejab = ['9L1'];
 
 for (const [id, entry] of Object.entries(Learnsets)) {
 	if (entry.learnset && !MysticalPowerUsers.has(id)) delete entry.learnset.mysticalpower;
+}
+
+for (const [id, moves] of Object.entries(ApprovedMoveGrants)) {
+	const learnset = Learnsets[id as ID].learnset!;
+	for (const move of moves) {
+		const sources = learnset[move as ID] ||= [];
+		if (!sources.includes('9M')) sources.unshift('9M');
+	}
+}
+
+// Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.
+for (const [id, entry] of Object.entries(Learnsets)) {
+	if (!entry.learnset) continue;
+	for (const move of ApprovedFormMoveExclusions[id] || []) delete entry.learnset[move as ID];
 }

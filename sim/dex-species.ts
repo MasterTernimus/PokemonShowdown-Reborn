@@ -1,3 +1,4 @@
+import { ApprovedFormMoveExclusions } from '../data/approved-movepool-cuts';
 import { assignMissingFields, BasicEffect, toID } from './dex-data';
 import { Utils } from '../lib/utils';
 import { SpeciesPassives } from '../data/species-passives';
@@ -486,7 +487,6 @@ export const Gen9MoveLearnsetExclusions: { [id: string]: readonly string[] } = {
 	appletun: ['dragonenergy'],
 	appletungmax: ['dragonenergy'],
 	rampardos: ['accelerock'],
-	bronzong: ['recover'],
 	gigalith: ['diamondstorm'],
 	lycanroc: ['thousandarrows', 'shadowbone'],
 	lycanrocdusk: ['shadowbone'],
@@ -569,7 +569,7 @@ export const Gen9MoveLearnsetExclusions: { [id: string]: readonly string[] } = {
 	volcarona: ['blueflare'],
 };
 import { November16MoveRemovals } from '../data/nov16-movepool-removals';
-for (const [id, moves] of Object.entries(November16MoveRemovals)) {
+for (const [id, moves] of [...Object.entries(November16MoveRemovals), ...Object.entries(ApprovedFormMoveExclusions)]) {
 	Gen9MoveLearnsetExclusions[id] = [...new Set([...(Gen9MoveLearnsetExclusions[id] || []), ...moves])];
 }
 
@@ -923,6 +923,10 @@ export class DexSpecies {
 				if (this.dex.gen === 8 && species.evoRegion === 'Alola') maxGen = 7;
 			}
 		}
+		if (this.dex.gen >= 9) {
+			// Sketch adds moves independently of the species' source records.
+			for (const move of Gen9MoveLearnsetExclusions[this.get(id).id] || []) movePool.delete(move as ID);
+		}
 		return movePool;
 	}
 
@@ -968,7 +972,7 @@ export class DexSpecies {
 		const excluded = this.dex.gen >= 9 ? Gen9MoveLearnsetExclusions[originalSpecies.id] : undefined;
 		const excludeIce = this.dex.gen >= 9 && originalSpecies.id === 'ninetales';
 		if (!excluded && !excludeIce) return out;
-		return out.map(entry => ({
+		return out.map(entry => !excludeIce && !excluded?.some(move => move in entry.learnset) ? entry : ({
 			...entry,
 			learnset: Object.fromEntries(
 				Object.entries(entry.learnset).filter(([move]) =>

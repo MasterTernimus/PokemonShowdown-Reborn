@@ -8,7 +8,7 @@ export const ShortDescriptionAudit: Record<string, string> = {
 	"wingedwraith": "Infiltrator; Flying moves gain +1 priority at full HP.",
 	"argentdevotion": "Normal-to-Steel conversion (1.2x, 1.5x on listed fields); entry ally healing; double secondaries; skips charging; bypasses abilities.",
 	"knightsguard": "Entry heals adjacent allies 1/4 HP (1/3 on Fairy Tale); once per entry, intercepts an ally-targeting attack: 25% less damage, +1 Attack if surviving.",
-	"relentlesshunt": "Levitate; moves up to 60 BP gain +1 priority (80 on Cold Eclipse); listed fields boost damage 1.5x or 2x.",
+	"relentlesshunt": "Levitate; moves up to 60 BP gain +1 priority (80 on Cold Eclipse); listed fields give 1.3x power.",
 	"soulcremation": "Fire/Ghost HP hits drain 1/3 damage (1/6 HP cap/turn) and block healing through next turn; burn, recovery and entry bonuses.",
 	"royaldecree": "Entry resets stats/screens; Safeguard protects stats. Locks opposing stats/screens; instant charges. Neutralization disables.",
 	"supremeoverlord": "10% damage per fallen ally (max 50%); 2+ grants Infiltrator, 4+ Inner Focus.",

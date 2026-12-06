@@ -12,6 +12,10 @@ function damagesFoe(target: Pokemon, source: Pokemon, move: ActiveMove) {
 	return !source.isAlly(target) && (target.getMoveHitData(move).damage || 0) > 0;
 }
 
+function higherAttackStat(user: Pokemon): 'atk' | 'spa' {
+	return user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'atk' : 'spa';
+}
+
 const furnaceCrash: Signature = {
 	base: 'heatcrash', name: 'Furnace Crash', num: 32934,
 	desc: 'Power scales with the user’s weight relative to its target, with a minimum of 70 power.',
@@ -58,8 +62,14 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 	},
 	hydreigonmega: {
 		base: 'heavenfall', name: 'Voidfall', num: 32926,
-		desc: 'Bypasses Substitute. Lowers the user’s Sp. Atk by 2. On New World, gains Heavenfall’s power boost, never misses, and lowers Sp. Atk by only 1.',
-		changes: { flags: { protect: 1, mirror: 1, bypasssub: 1 } },
+		desc: 'Bypasses Substitute. Lowers the user’s higher Attack or Sp. Atk by 2 (Sp. Atk on ties). On New World, gains Heavenfall’s power boost, never misses, and lowers that stat by only 1.',
+		changes: {
+			flags: { protect: 1, mirror: 1, bypasssub: 1 },
+			onModifyMove(move, user) {
+				const stat = higherAttackStat(user);
+				move.self = { boosts: { [stat]: this.field.isTerrain('newworldterrain') ? -1 : -2 } };
+			},
+		},
 	},
 	salamencemega: {
 		base: 'dragonclaw', name: 'Sky Rake', num: 32927,
@@ -129,12 +139,19 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 	},
 	serperiormega: {
 		base: 'leafstorm', name: 'Laurel Storm', num: 32933,
-		desc: '100% accuracy. Lowers the user’s Sp. Atk by 2. Damaging a foe clears Mist and Safeguard from its side.',
-		changes: { accuracy: 100, onAfterHit(target, source, move) {
-			if (!damagesFoe(target, source, move)) return;
-			target.side.removeSideCondition('safeguard');
-			target.side.removeSideCondition('mist');
-		} },
+		desc: '100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 (Sp. Atk on ties). Damaging a foe clears Mist and Safeguard from its side.',
+		changes: {
+			accuracy: 100,
+			onModifyMove(move, user) {
+				const stat = higherAttackStat(user);
+				move.self = { boosts: { [stat]: -2 } };
+			},
+			onAfterHit(target, source, move) {
+				if (!damagesFoe(target, source, move)) return;
+				target.side.removeSideCondition('safeguard');
+				target.side.removeSideCondition('mist');
+			},
+		},
 	},
 	emboarmega: furnaceCrash,
 	emboarmegareborn: furnaceCrash,

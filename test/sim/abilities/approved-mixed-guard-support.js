@@ -28,11 +28,11 @@ describe('Approved mixed attacker and guardian abilities', () => {
 	it('Knuckle Tide primes both physical and special Water attacks', () => {
 		const [holder, , foe] = doubles('Poliwrath', 'Knuckle Tide');
 		assert.deepEqual(holder.species.baseStats, {
-			hp: 95,
-			atk: 100,
-			def: 95,
-			spa: 80,
-			spd: 85,
+			hp: 94,
+			atk: 95,
+			def: 99,
+			spa: 87,
+			spd: 90,
 			spe: 75,
 		});
 		assert(holder.hasAbility('ironfist'));
@@ -165,11 +165,11 @@ describe('Approved mixed attacker and guardian abilities', () => {
 	it('Mimecraft and Pearl Current heal allies from their stated triggers', () => {
 		let [holder, ally, foe] = doubles('Mr. Mime', 'Silent Act');
 		assert.deepEqual(holder.species.baseStats, {
-			hp: 65,
+			hp: 57,
 			atk: 45,
-			def: 80,
-			spa: 110,
-			spd: 125,
+			def: 74,
+			spa: 109,
+			spd: 120,
 			spe: 95,
 		});
 		assert.equal(holder.species.abilities[1], 'Technician');
@@ -213,7 +213,8 @@ describe('Approved mixed attacker and guardian abilities', () => {
 		battle = null;
 		const [torterra] = doubles('Torterra-Mega-Y', 'Terra Eternal');
 		assert(!torterra.hasAbility('rockypayload'));
-		assert(torterra.hasAbility('stamina'));
+		assert.deepEqual(torterra.getPassives(), ['stamina']);
+		assert(torterra.hasAbilityOrPassive('stamina'));
 		assert.equal(battle.dex.species.get('Tangrowth').abilities.H, 'Root Entanglement');
 		assert.equal(battle.dex.species.get('Luxrayalt').exists, false);
 		assert.equal(battle.dex.species.get('Weavilealt').exists, false);

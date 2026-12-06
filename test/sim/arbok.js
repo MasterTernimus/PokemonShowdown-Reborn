@@ -14,8 +14,8 @@ describe('Arbok custom data', () => {
 
 	const requestedMoves = [
 		'nastyplot', 'psychicfangs', 'scaleshot', 'lashout', 'trailblaze', 'skittersmack',
-		'throatchop', 'stompingtantrum', 'mudbomb', 'earthpower', 'flamethrower', 'fireblast',
-		'overheat', 'heatwave', 'flameburst', 'fierydance', 'burningjealousy', 'firespin', 'firelash',
+		'throatchop', 'stompingtantrum', 'mudbomb', 'flamethrower', 'fireblast',
+		'overheat', 'heatwave', 'flameburst', 'burningjealousy', 'firespin', 'firelash',
 	];
 
 	function canLearn(species, move) {
@@ -25,7 +25,7 @@ describe('Arbok custom data', () => {
 	it('uses the requested typing, stats, abilities, and moves', () => {
 		const arbok = Dex.species.get('Arbok');
 		assert.deepEqual(arbok.types, ['Poison']);
-		assert.deepEqual(arbok.baseStats, { hp: 80, atk: 95, def: 90, spa: 65, spd: 90, spe: 80 });
+		assert.deepEqual(arbok.baseStats, { hp: 75, atk: 95, def: 85, spa: 65, spd: 85, spe: 80 });
 		assert.deepEqual(arbok.abilities, { 0: 'Intimidate', 1: 'Shed Skin', H: 'Accumulation' });
 		for (const move of requestedMoves) assert(canLearn('Arbok', move), `Arbok should learn ${move}`);
 	});
@@ -36,8 +36,8 @@ describe('Arbok custom data', () => {
 		const arbokite = Dex.items.get('Arbokite');
 		assert.deepEqual(arbok.otherFormes, ['Arbok-Mega-X', 'Arbok-Mega-Y']);
 		assert.deepEqual(mega.types, ['Poison', 'Dark']);
-		assert.deepEqual(mega.baseStats, { hp: 80, atk: 130, def: 100, spa: 60, spd: 140, spe: 90 });
-		assert.equal(mega.bst, 600);
+		assert.deepEqual(mega.baseStats, { hp: 75, atk: 130, def: 100, spa: 65, spd: 125, spe: 90 });
+		assert.equal(mega.bst, 585);
 		assert.deepEqual(mega.abilities, { 0: 'Neurotoxin' });
 		assert.equal(mega.requiredItem, 'Arbokite');
 		assert.deepEqual(arbokite.megaStone, { Arbok: 'Arbok-Mega-X' });
@@ -45,8 +45,8 @@ describe('Arbok custom data', () => {
 		assert(!Dex.abilities.get('Neurotoxin').onStart, 'Neurotoxin should not retain Intimidate');
 		const megaY = Dex.species.get('Arbok-Mega-Y');
 		assert.deepEqual(megaY.types, ['Poison']);
-		assert.deepEqual(megaY.baseStats, { hp: 80, atk: 65, def: 110, spa: 135, spd: 90, spe: 120 });
-		assert.equal(megaY.bst, 600);
+		assert.deepEqual(megaY.baseStats, { hp: 75, atk: 65, def: 105, spa: 135, spd: 85, spe: 120 });
+		assert.equal(megaY.bst, 585);
 		assert.deepEqual(megaY.abilities, { 0: 'Pattern Shift' });
 		assert.equal(megaY.requiredItem, 'Arbokite');
 	});

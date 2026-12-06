@@ -209,14 +209,16 @@ describe('November 16 approved balance changes', () => {
 			assert.equal(battle.StrikerBonus(p, move), normal);
 		}
 	});
-	it('Terra Ascendant is Ultra Ego + Hospitality without Unaware', () => {
+	it('Terra Ascendant grants Hospitality and Aroma Veil while Mega Torterra X supplies Ultra Ego', () => {
 		const [p, q] = setup('Terra Ascendant');
-		assert(p.hasAbility('ultraego'));
+		assert(!p.hasAbility('ultraego'));
 		assert(p.hasAbility('hospitality'));
+		assert(p.hasAbility('aromaveil'));
+		assert.deepEqual(Dex.species.get('torterramegax').passives, ['ultraego']);
 		assert(!p.hasAbility('unaware'));
 		const m = Dex.getActiveMove('tackle');
 		battle.runEvent('ModifyMove', p, q, m, m);
-		assert(m.ignoreAbility);
+		assert(!m.ignoreAbility);
 		battle.destroy();
 		const set = ability => ({ species: 'Mew', ability, moves: ['splash'] });
 		battle = common.createBattle({ gameType: 'doubles' }, [
@@ -262,18 +264,17 @@ describe('November 16 approved balance changes', () => {
 	for (const ability of ['Tidal Monarch', 'Bombardment', 'Tidal Crown'])
 		it(ability + ' has only its intended armor and redirection', () => {
 			const [p, q] = setup(ability);
-			const armor = ability !== 'Bombardment',
-				m = Dex.getActiveMove('waterpulse');
-			assert.equal(p.hasAbility('shellarmor'), armor);
+			const m = Dex.getActiveMove('waterpulse');
+			assert(p.hasAbility('shellarmor'));
 			assert.equal(p.hasAbility('stalwart'), ability !== 'Tidal Monarch');
-			assert.equal(battle.runEvent('CriticalHit', p, q, m) !== false, !armor);
-			assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), armor ? 80 : 100);
+			assert.equal(battle.runEvent('CriticalHit', p, q, m), false);
+			assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 80);
 			battle.boost({ atk: -1 }, p, q);
-			assert.equal(p.boosts.spd, armor ? 2 : 0);
+			assert.equal(p.boosts.spd, 2);
 			battle.field.terrain = 'dragonsdenterrain';
 			p.boosts.def = 0;
 			battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
-			assert.equal(p.boosts.def, armor ? 1 : 0);
+			assert.equal(p.boosts.def, 1);
 		});
 	it('all Tauros forms use Intimidate instead of Bull Rush', () => {
 		for (const s of Dex.species.all().filter(s => s.id.startsWith('tauros'))) {

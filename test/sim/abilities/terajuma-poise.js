@@ -30,9 +30,10 @@ describe('Milotic-Terajuma Tidal Poise', () => {
 			species: 'Milotic-Terajuma', ability: 'Tidal Poise', moves: ['aquatail'],
 		}, {}), null);
 	});
-	it('raises accuracy exactly once and boosts both tail flags without boosting other moves', () => {
+	it('raises critical-hit rate exactly once and boosts both tail flags without boosting other moves', () => {
 		const [user, target] = start();
-		assert.equal(user.boosts.accuracy, 1);
+		assert.equal(user.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', user, target, battle.dex.getActiveMove('tackle'), 1), 2);
 		assert(user.hasAbility('whiplash'));
 		assert(user.hasAbility('owntempo'));
 		assert.equal(power(user, target, 'aquatail'), 150);
@@ -65,7 +66,8 @@ describe('Milotic-Terajuma Tidal Poise', () => {
 	it('does not change the standalone abilities or ordinary Milotic', () => {
 		assert(!Object.values(Dex.species.get('milotic').abilities).includes('Tidal Poise'));
 		const [user, target] = start('Whiplash');
-		assert.equal(user.boosts.accuracy, 1);
+		assert.equal(user.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', user, target, battle.dex.getActiveMove('tackle'), 1), 2);
 		assert.equal(power(user, target, 'aquatail'), 150);
 		assert(!user.hasAbility('owntempo'));
 		assert(user.addVolatile('confusion', target));

@@ -13,7 +13,8 @@ const requestedMoves = [
 	'triattack selfdestruct screech weatherball mudshot electricterrain ironhead bugbuzz powergem metalsound psybeam',
 	'stealthrock gravity magiccoat recycle shockwave waterpulse roleplay electroweb focusenergy signalbeam laserfocus',
 	'electroball allyswitch trick helpinghand magnetrise terrainpulse defog hurricane gigadrain earthpower',
-	'psychicnoise snowscape nastyplot',
+	'psychicnoise snowscape nastyplot arenitewall endure snore',
+	'attract confide doubleteam facade frustration protect rest return round secretpower sleeptalk substitute swagger',
 ].join(' ').split(' ');
 
 let battle;

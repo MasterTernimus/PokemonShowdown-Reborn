@@ -16,9 +16,9 @@ describe('Approved Fearow and Poliwrath refinements', () => {
 	function modified(id, p) { const m = battle.dex.getActiveMove(id); return battle.runEvent('ModifyMove', p, battle.p2.active[0], m, m); }
 	it('loads exact approved species, independent ability alternatives, and selective moves', () => {
 		const p = Dex.species.get('Poliwrath'), f = Dex.species.get('Fearow');
-		assert.deepEqual(p.baseStats, { hp: 95, atk: 100, def: 95, spa: 80, spd: 85, spe: 75 });
+		assert.deepEqual(p.baseStats, { hp: 94, atk: 95, def: 99, spa: 87, spd: 90, spe: 75 });
 		assert.deepEqual(p.abilities, { 0: 'Reservoir', 1: 'Knuckle Tide', H: 'Crosscurrent', S: 'Aevian Ascendance' });
-		assert.deepEqual(f.baseStats, { hp: 80, atk: 105, def: 65, spa: 45, spd: 65, spe: 110 });
+		assert.deepEqual(f.baseStats, { hp: 75, atk: 110, def: 70, spa: 61, spd: 69, spe: 120 });
 		assert.deepEqual(f.types, ['Normal', 'Flying']);
 		assert.deepEqual(f.abilities, { 0: 'Power Drill', H: 'Sniper' });
 		for (const id of ['hyperdrill', 'swordsdance', 'taunt']) assert(Dex.species.getLearnsetData('fearow').learnset[id].length);

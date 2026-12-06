@@ -177,7 +177,7 @@ describe('Approved local Kingdra balance and scope', () => {
 			.filter(old => {
 				const reviewed = require('./passive-approval-overlays').snapshot(old);
 				const laterStats = {
-					lanturn: [125, 58, 88, 106, 96, 67],
+					lanturn: [125, 58, 75, 100, 90, 67],
 					torterramegax: [95, 129, 130, 90, 105, 86],
 					torterramegay: [95, 105, 130, 144, 105, 56],
 					garchompbattlebond: [108, 155, 100, 125, 110, 112],

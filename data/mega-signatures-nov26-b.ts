@@ -17,8 +17,11 @@ function psychicField(battle: Battle, source: Pokemon) {
 
 const fleurSalvo: Signature = {
 	base: 'fleurcannon', name: 'Fleur Salvo', num: 33250,
-	desc: '130 power and 100% accuracy. Lowers Sp. Atk by one stage on a knockout, otherwise by two.',
-	changes: { accuracy: 100 },
+	desc: '130 power and 100% accuracy. Lowers the user’s higher Attack or Sp. Atk by 2 stages (Sp. Atk on ties).',
+	changes: { accuracy: 100, onModifyMove(move, user) {
+		const stat = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'atk' : 'spa';
+		move.self = { boosts: { [stat]: -2 } };
+	} },
 };
 
 export const MegaSignaturesNov26B: Record<string, Signature> = {

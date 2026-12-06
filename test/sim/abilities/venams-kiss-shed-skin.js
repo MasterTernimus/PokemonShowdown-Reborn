@@ -3,13 +3,13 @@ const assert = require('assert').strict;
 const { Battle, Dex } = require('../../../dist/sim');
 const { AbilityComponents } = require('../../../dist/data/ability-components');
 
-describe('Venams Kiss full local Shed Skin', () => {
+describe('Rival Malice full local Shed Skin', () => {
 	let battle;
-	function setup(ability = "Venam's Kiss") {
+	function setup(ability = "Rival Malice", species = "Mew") {
 		battle = new Battle({
 			formatid: 'gen9nofieldsinglesgame',
 			seed: [1, 2, 3, 4],
-			p1: { team: [{ species: 'Mew', ability, moves: ['splash', 'sludgebomb'] }] },
+			p1: { team: [{ species, ability, moves: ['splash', 'sludgebomb'] }] },
 			p2: { team: [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }] },
 		});
 		if (battle.requestState === 'teampreview') battle.makeChoices('team 1', 'team 1');
@@ -113,8 +113,8 @@ describe('Venams Kiss full local Shed Skin', () => {
 			assert.equal(p.boosts.accuracy, -1);
 			assert(p.volatiles.confusion);
 		});
-	it('preserves Steel poison bypass, drain, pre-poison Heal Block and Speed effects', () => {
-		const [p, q] = setup();
+	it('preserves Steel poison bypass, drain and pre-poison Heal Block for Venam', () => {
+		const [p, q] = setup("Venam's Strike");
 		p.hp = 500;
 		q.setType(['Steel', 'Grass']);
 		const move = Object.assign(Dex.getActiveMove('sludgebomb'), {
@@ -124,10 +124,11 @@ describe('Venams Kiss full local Shed Skin', () => {
 			secondaries: null,
 		});
 		battle.actions.useMove(move, p, { target: q });
-		assert.equal(q.status, 'psn');
+		assert.equal(q.status, '');
+		assert(q.setStatus('psn', p, move));
 		assert.equal(p.hp, 530);
 		const baseSpeed = q.getStat('spe', false, true);
-		assert.equal(q.getStat('spe'), Math.floor(baseSpeed * 0.75));
+		assert.equal(q.getStat('spe'), baseSpeed);
 		battle.actions.useMove(
 			Object.assign(Dex.getActiveMove('sludgebomb'), {
 				accuracy: true,
@@ -138,11 +139,11 @@ describe('Venams Kiss full local Shed Skin', () => {
 			{ target: q }
 		);
 		assert(q.volatiles.healblock);
-		assert.equal(q.volatiles.healblock.duration, 2);
+		assert.equal(q.volatiles.healblock.duration, 3);
 		assert.equal(p.hp, 560);
 	});
 	it('keeps Sirius at one Shed Skin residual activation', () => {
-		const [p] = setup('Sirius');
+		const [p] = setup('Sirius', 'Seviper-Mega');
 		p.hp = 250;
 		let rolls = 0;
 		battle.randomChance = (n, d) => {
@@ -155,18 +156,15 @@ describe('Venams Kiss full local Shed Skin', () => {
 		assert.equal(rolls, 1);
 		assert.equal(p.hp, 500);
 		assert.equal(
-			battle.log.filter(line => line.includes('|-activate|') && line.includes('ability: Sirius'))
+			battle.log.filter(line => line.includes('|-activate|') && line.includes('ability: Shed Skin'))
 				.length,
 			1
 		);
 	});
 	it('publishes the component and complete descriptions without altering the move', () => {
-		assert.deepEqual(AbilityComponents.venamskiss, ['shedskin']);
-		assert(publishedDescription().includes('frostbite'));
-		assert(Dex.abilities.get('venamskiss').shortDesc.includes('Shed Skin'));
+		assert.deepEqual(AbilityComponents.rivalmalice, ['shedskin']);
+		assert(Dex.abilities.get('venamsstrike').desc.includes('Corrosion'));
+		assert(Dex.abilities.get('rivalmalice').shortDesc.includes('Shed Skin'));
 		assert.equal(Dex.moves.get('venamskiss').basePower, 60);
 	});
 });
-function publishedDescription() {
-	return Dex.abilities.get('venamskiss').desc;
-}

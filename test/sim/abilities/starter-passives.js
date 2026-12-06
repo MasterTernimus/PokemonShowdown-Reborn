@@ -29,7 +29,7 @@ describe('Starter species passives', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('maps all 77 internal records and 28 Proficient gimmick records', () => {
+	it('maps all 77 internal records and four Proficient gimmick records', () => {
 		const { abilityIncludesComponent } = require('../../../dist/data/ability-components');
 		for (const id of ProficientPassiveForms)
 			assert(
@@ -39,7 +39,7 @@ describe('Starter species passives', () => {
 				id + ' chosen abilities must not duplicate Proficient'
 			);
 		assert.equal(Object.keys(StarterPassives).length, 77);
-		assert.equal(ProficientPassiveForms.size, 28);
+		assert.equal(ProficientPassiveForms.size, 4);
 		for (const [id, passives] of Object.entries(StarterPassives)) {
 			const s = Dex.species.get(id);
 			assert(s.exists, id);
@@ -100,11 +100,11 @@ describe('Starter species passives', () => {
 			assert.equal(event(p, t, 'BasePower', 'tackle'), 130);
 		});
 	for (const [species, ability, move, expected] of [
-		['Venusaur-Mega', 'Toxic Bloom', 'tackle', 130],
+		['Venusaur-Mega', 'Toxic Bloom', 'tackle', 100],
 		['Venusaur-Gmax', 'Ancient Bloom', 'tackle', 100],
 		['Feraligatr-Gmax', 'Tidal Jaw', 'tackle', 100],
 		['Feraligatr-Gmax', 'Tidal Jaw', 'bite', 150],
-		['Charizard-Mega-X', 'Atrocity', 'swift', 130],
+		['Charizard-Mega-X', 'Atrocity', 'swift', 100],
 	])
 		it(species + ' ' + ability + ' preserves independent multipliers', () => {
 			const [p, t] = start(species, ability);
@@ -129,7 +129,7 @@ describe('Starter species passives', () => {
 		const [p, t] = start('Charizard');
 		t.formeChange('Venusaur-Mega', null, true);
 		assert(p.transformInto(t));
-		assert.deepEqual(p.getPassives(), ['proficient']);
+		assert.deepEqual(p.getPassives(), ['toxicsink']);
 		battle.makeChoices('switch 2', 'move splash');
 		battle.makeChoices('switch 2', 'move splash');
 		assert.deepEqual(p.getPassives(), ['blaze']);
@@ -149,7 +149,7 @@ describe('Starter species passives', () => {
 		assert.deepEqual(p.storedStats, stats);
 		assert(!battle.log.slice(before).some(line => /Blaze|passive/.test(line)));
 	});
-	it('mechanical form changes add and remove Proficient; Perfect Illusion copies disguise passives without exposing the actual form', () => {
+	it('mechanical form changes add and remove Tough Claws; Perfect Illusion copies disguise passives without exposing the actual form', () => {
 		const [p, t] = start('Charizard');
 		p.m.perfectIllusion = true;
 		p.illusion = t;
@@ -165,7 +165,7 @@ describe('Starter species passives', () => {
 		p.illusion = null;
 		assert.equal(event(p, t, 'BasePower', 'tackle'), 130);
 		assert.equal(disguisedPower, 100);
-		// Proficient follows the actual passive; Atrocity adds no contact boost.
+		// Tough Claws boosts contact after the disguise ends.
 		p.formeChange('Charizard', null, true);
 		assert.deepEqual(p.getPassives(), ['blaze']);
 		assert(!battle.log.some(line => line.includes('|-ability|') && line.includes('Proficient')));
@@ -211,7 +211,7 @@ describe('Starter species passives', () => {
 		}
 	});
 	it('deduplicates Perfect Foresight copied components without replaying entry events', () => {
-		const [p, t] = start('Charizard-Mega-X', 'Perfect Foresight');
+		const [p, t] = start('Greninja-Bond', 'Perfect Foresight');
 		p.m.perfectForesightAbility = 'proficient';
 		p.m.perfectForesightAbilityState = { id: 'proficient', target: p };
 		p.setType('Normal');
@@ -233,7 +233,7 @@ describe('Starter species passives', () => {
 		assert.deepEqual(t.getPassives(), ['synchronize']);
 	});
 	it('preserves current-type Proficient and excludes off-type moves', () => {
-		const [p, t] = start('Charizard-Mega-X');
+		const [p, t] = start('Greninja-Bond');
 		p.setType('Water');
 		assert.equal(event(p, t, 'BasePower', 'surf'), 130);
 		assert.equal(event(p, t, 'BasePower', 'flamethrower'), 100);
@@ -258,7 +258,7 @@ describe('Starter species passives', () => {
 			input.actors[0].ability = 'Proficient';
 			assert.deepEqual(calculateScenario(input).results, result.results);
 		});
-	it('calculator runs real Mega/Gmax transitions and matches equivalent active Proficient damage once', () => {
+	it('calculator runs real Mega/Gmax transitions and matches equivalent active Tough Claws damage once', () => {
 		const {
 			calculateScenario,
 			validateScenario,
@@ -266,14 +266,14 @@ describe('Starter species passives', () => {
 		} = require('../../../dist/sim/custom-calculator');
 		const input = {
 			format: 'gen9nofieldsinglesgame',
-			move: 'Flamethrower',
+			move: 'Fire Punch',
 			samples: 8,
 			seed: 42,
 			actors: Array.from({ length: 4 }, () => ({ species: 'Mew', ability: 'No Ability' })),
 		};
 		input.actors[0] = { species: 'Charizard-Mega-X', ability: 'No Ability', hpPercent: 25 };
 		const plain = calculateScenario(input);
-		input.actors[0].ability = 'Proficient';
+		input.actors[0].ability = 'Tough Claws';
 		assert.deepEqual(calculateScenario(input).results, plain.results);
 		input.actors[0] = {
 			species: 'Charizard',
@@ -282,7 +282,7 @@ describe('Starter species passives', () => {
 			gimmick: 'mega',
 		};
 		const { battle: calc } = buildCalculatorBattle(validateScenario(input), 0);
-		assert.deepEqual(calc.p1.active[0].getPassives(), ['proficient']);
+		assert.deepEqual(calc.p1.active[0].getPassives(), ['toughclaws']);
 		calc.destroy();
 		input.format = 'gen9factoryfield';
 		input.actors[0] = { species: 'Charizard', ability: 'No Ability', gimmick: 'gmax' };

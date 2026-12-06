@@ -41,11 +41,11 @@ describe('Approved rival and support queue', () => {
 			assert.deepEqual(Dex.species.get(id).passives, ['rivalmalice']);
 		assert.deepEqual(Dex.species.get('sevipermega').baseStats, {
 			hp: 75,
-			atk: 140,
-			def: 125,
-			spa: 90,
-			spd: 120,
-			spe: 60,
+			atk: 132,
+			def: 113,
+			spa: 100,
+			spd: 110,
+			spe: 65,
 		});
 		assert.deepEqual(Dex.species.get('parasectmega').passives, ['mycelialbond']);
 	});
@@ -76,19 +76,20 @@ describe('Approved rival and support queue', () => {
 		battle.actions.getDamage(q, p, next);
 		assert.equal(p.getMoveHitData(next).typeMod, -2);
 	});
-	it('Rival Malice tracks poisoned foes and applies HP-dependent damage once', () => {
+	it('Rival Malice tracks poisoned foes without changing damage with target HP', () => {
 		const [p, q] = setup('Seviper', 'Rival Malice');
 		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 100);
 		for (const status of ['', 'psn', 'tox']) {
 			q.status = status;
+			assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), status ? 150 : 100);
 			assert.equal(battle.runEvent('ModifyAccuracy', q, p, Dex.getActiveMove('irontail'), 75), 75);
 			assert.equal(battle.runEvent('ModifyAccuracy', q, p, Dex.getActiveMove('hypnosis'), 60), 60);
 		}
-		assert.equal(battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('tackle'), 100), 150);
+		assert.equal(battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('tackle'), 100), 100);
 		q.hp = 500;
-		assert.equal(battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('tackle'), 100), 125);
+		assert.equal(battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('tackle'), 100), 100);
 	});
-	it('Rival Malice ignores only positive defensive stages on poisoned foes', () => {
+	it('Rival Malice respects defensive stages regardless of poison', () => {
 		const [user, foe] = setup('Seviper', 'Apex Venom');
 		battle.randomizer = damage => damage;
 		for (const [id, stat] of [
@@ -102,8 +103,7 @@ describe('Approved rival and support queue', () => {
 				foe.boosts[stat] = 0;
 				const baseline = damage();
 				foe.boosts[stat] = 2;
-				if (status) assert.equal(damage(), baseline);
-				else assert(damage() < baseline);
+				assert(damage() < baseline);
 				assert.equal(foe.boosts[stat], 2);
 				foe.boosts[stat] = -2;
 				assert(damage() > baseline);
@@ -122,8 +122,7 @@ describe('Approved rival and support queue', () => {
 			const baseline = battle.actions.getDamage(user, target, move);
 			target.boosts.def = 2;
 			const boosted = battle.actions.getDamage(user, target, move);
-			if (target === poisoned) assert.equal(boosted, baseline);
-			else assert(boosted < baseline);
+			assert(boosted < baseline);
 		}
 	});
 	it('Fang attacks retain Strong Jaw without a signature multiplier', () => {
@@ -278,13 +277,13 @@ describe('Rival/support boundary checks', () => {
 		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('quickattack'), 100), 50);
 	});
-	it('Dragon Drake Fang retains normal Steel resistance while Poison Fang retains its override', () => {
+	it('Sirius makes Drake Fang super effective against Steel while retaining Fairy immunity', () => {
 		const [p, q] = setup('Mew', 'Sirius');
 		q.setType('Steel');
 		let move = Dex.getActiveMove('drakefang');
 		battle.runEvent('ModifyMove', p, q, move, move);
 		battle.actions.getDamage(p, q, move);
-		assert.equal(q.getMoveHitData(move).typeMod, -1);
+		assert.equal(q.getMoveHitData(move).typeMod, 1);
 		q.setType('Fairy');
 		const hp = q.hp;
 		hit(p, q, 'drakefang');
@@ -296,18 +295,21 @@ describe('Rival/support boundary checks', () => {
 		battle.actions.getDamage(p, q, move);
 		assert.equal(q.getMoveHitData(move).typeMod, 1);
 	});
-	it('Toxic Armor reduces protection-breaking Drake Fang', () => {
+	it('Drake Fang respects Protect with Toxic Armor', () => {
 		const [p, q] = setup('Mew', 'Sirius');
 		q.setAbility('Toxic Armor', null, null, true);
 		const move = Dex.getActiveMove('drakefang');
 		battle.runEvent('ModifyMove', p, q, move, move);
-		assert(move.breaksProtect);
-		assert.equal(battle.runEvent('ModifyDamage', p, q, move, 100), 80);
+		assert(!move.breaksProtect);
+		q.addVolatile('protect');
+		const before = q.hp;
+		hit(p, q, 'drakefang');
+		assert.equal(q.hp, before);
 	});
 	it('Sirius contains Venam poison bypass for Steel targets', () => {
 		const [p, q] = setup('Seviper-Mega', 'Sirius');
 		q.setType('Steel');
-		hit(p, q, 'sludgebomb', { secondaries: [] });
+		hit(p, q, 'sludgebomb', { secondaries: [{chance: 100, status: 'psn'}] });
 		assert.equal(q.status, 'psn');
 	});
 	it('Rival Resolve retains ordinary Poison immunity where attacks do not bypass it', () => {
@@ -406,8 +408,8 @@ describe('Rival/support boundary checks', () => {
 });
 
 describe('Drake Fang move text', () => {
-	it('states ordinary Dragon typing and preserved poison effect', () => {
-		assert.match(Dex.moves.get('drakefang').desc, /Fairy immunity and Steel resistance/);
-		assert.match(Dex.moves.get('drakefang').shortDesc, /50%/);
+	it('states Dragon typing and independent poison and flinch rolls', () => {
+		assert.match(Dex.moves.get('drakefang').desc, /physical Dragon bite/);
+		assert.match(Dex.moves.get('drakefang').shortDesc, /30%.*10%/);
 	});
 });

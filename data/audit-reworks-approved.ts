@@ -1,10 +1,8 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { misalignedStarsEffect } from './nov16-balance-descriptions';
 export const relentlessHuntFields = [
-	'dragonsdenterrain', 'fairytaleterrain', 'rockyterrain', 'bigtopterrain',
-	'mountainterrain', 'snowymountainterrain', 'coldeclipseterrain', 'desertterrain',
-	'forestterrain', 'burningterrain', 'superheatedterrain', 'ashenbeachterrain',
-	'watersurfaceterrain', 'caveterrain', 'starlightarenaterrain', 'newworldterrain',
+	'caveterrain', 'fairytaleterrain', 'volcanicterrain', 'crystalcavernterrain', 'bigtopterrain',
+	'rockyterrain', 'mountainterrain', 'snowymountainterrain', 'newworldterrain', 'dragonsdenterrain',
 ];
 
 function gainsHuntPriority(field: Field, move: ActiveMove) {
@@ -33,8 +31,8 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 		desc: 'Reflects eligible status moves and protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists.',
 	},
 	relentlesshunt: {
-		shortDesc: 'Rough Skin. Low-power attacks gain +1 priority and 1.5x power on certain fields.',
-		desc: 'Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. These priority-boosted attacks also gain 1.5x power on Dragon’s Den, Fairy Tale, Rocky, Big Top, Mountain, Snowy Mountain, Cold Eclipse, Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena and New World.',
+		shortDesc: 'Rough Skin. Low-power attacks gain +1 priority and field power boosts.',
+		desc: 'Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Priority-boosted attacks gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon’s Den.',
 	},
 };
 function entry(pokemon: Pokemon, id: string) {
@@ -195,7 +193,7 @@ export function installAuditReworks(a: AbilityDataTable) {
 			attack.relentlessHuntAnnounced = true;
 			this.add('-message', `Relentless Hunt powered up ${move.name}!`);
 		}
-		return this.chainModify(1.5);
+		return this.chainModify(1.3);
 	};
 	for (const [id, text] of Object.entries(AuditReworkDescriptions))
 		Object.assign(a[id as keyof AbilityDataTable], text);

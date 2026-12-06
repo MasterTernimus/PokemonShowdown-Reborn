@@ -169,15 +169,15 @@ Object.assign(November16BalanceDescriptions, {
 		"shortDesc": "Friend Guard + Natural Cure.",
 	},
 	"waterbarrage": {
-		"desc": "Eligible slicing, pulse, bullet, horn, drill, and Arrow moves hit twice at 60% power, with an independent accuracy check for each hit. With an ability power boost such as Mega Launcher, the first hit uses that boost at full power and the second uses 15% base power. In Free-for-All, both hits still use 60% power: the first hits the selected foe and the second targets another random living foe when possible. Existing multi-hit moves are not given an additional Dual Wield pair. All moves have 1.1x accuracy. Shell Armor prevents critical hits and reduces attack damage by 20% outside its restricted fields. Fairy Tale and Dragon’s Den entry grant +1 Defense; opposing stat drops grant +2 Sp. Def.",
-		"shortDesc": "Dual Wield + Shell Armor; all moves gain 10% accuracy.",
+		"desc": "Shell Armor prevents critical hits. Rain Dish restores 1/16 max HP at the end of each turn in rain.",
+		"shortDesc": "Shell Armor + Rain Dish.",
 	},
 	"siegelauncher": {
-		"desc": "Mega Launcher gives pulse and bullet moves 1.5x power. Dual Wield supplies exactly one eligible pair: outside Free-for-All, pulse/bullet attacks use 1.5x power for the first hit and 0.15x for the second before STAB and passives. In Free-for-All both hits use full power, with the second-target selection. Existing multi-hit, charging, delayed, Z/Max and ineligible moves gain no extra pair. Stalwart: bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. All moves have 1.1x accuracy.",
-		"shortDesc": "Mega Launcher + Dual Wield + Stalwart; all moves gain 10% accuracy.",
+		"desc": "Includes Tidal Monarch (Shell Armor + Rain Dish) and Stalwart. Prevents critical hits, restores 1/16 max HP each turn in rain, and ignores redirection and substitutes.",
+		"shortDesc": "Tidal Monarch + Stalwart.",
 	},
 	"fortressshell": {
-		"desc": "Includes Tidal Monarch: Dual Wield strikes twice with eligible attacks, Shell Armor prevents critical hits and reduces incoming attack damage by 20% outside its restricted fields, and all moves gain 10% accuracy. Shell Armor grants +1 Defense on Fairy Tale and Dragon’s Den entry and +2 Sp. Def after an opposing stat drop. Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Fairy Tale, New World, Cold Eclipse and Starlight Arena grant +1 Defense and Sp. Def; the latter three grant 1.5x move power.",
+		"desc": "Rain Dish restores 1/16 max HP each turn in rain. Shell Armor prevents critical hits and reduces incoming attack damage by 20% outside its restricted fields, and all moves gain 10% accuracy. Shell Armor grants +1 Defense on Fairy Tale and Dragon’s Den entry and +2 Sp. Def after an opposing stat drop. Stalwart bypasses redirection and Substitute, and gives +1 Sp. Atk on New World, Starlight Arena, Fairy Tale or Chessboard entry. Guardian Presence boosts allies move power by 1.3x, or 1.5x on Haunted, Bewitched Woods, Holy and Psychic fields, and reduces their attack damage by 25%. During Electric Aura or Electric Terrain, Murkwater Surface, Water Surface, Underwater, Midnight Zone, Factory and Short-Circuit, redirects and absorbs Electric moves for +1 Attack and Sp. Atk. Fairy Tale, New World, Cold Eclipse and Starlight Arena grant +1 Defense and Sp. Def; the latter three grant 1.5x move power.",
 		"shortDesc": "Tidal Monarch + Stalwart + Guardian Presence; field bonuses and Electric absorption.",
 	},
 });

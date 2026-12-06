@@ -17,9 +17,10 @@ describe('Milotic-Terajuma moves and Whiplash', () => {
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
 
-	it('raises Accuracy on entry and lets Tail Smash lower Defense', () => {
+	it('raises critical-hit rate and lets Tail Smash lower Defense', () => {
 		const [milotic, foe] = setup(['tailsmash']);
-		assert.equal(milotic.boosts.accuracy, 1);
+		assert.equal(milotic.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', milotic, foe, battle.dex.getActiveMove('tailsmash'), 1), 2);
 		const move = battle.dex.moves.get('tailsmash');
 		assert.equal(move.flags.contact, 1);
 		assert.equal(move.flags.tailmove, 1);

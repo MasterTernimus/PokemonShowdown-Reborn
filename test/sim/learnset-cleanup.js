@@ -1,7 +1,8 @@
 'use strict';
 
 const assert = require('./../assert');
-const { Dex } = require('./../../dist/sim/dex');
+const { Dex, TeamValidator } = require('../../dist/sim');
+const { ApprovedFormMoveExclusions, ApprovedMoveGrants } = require('../../dist/data/approved-movepool-cuts');
 const { CustomLearnsetRemovals } = require('./../../dist/data/learnsets');
 
 describe('Custom learnset cleanup', () => {
@@ -68,8 +69,8 @@ describe('Custom learnset cleanup', () => {
 		for (const move of ['ember', 'fierydance', 'flamethrower', 'fireblast']) {
 			assert(canLearn('maractus', move), `maractus should learn ${move}`);
 		}
-		assert(canLearn('abomasnow', 'glaciallance'));
-		assert(canLearn('cradily', 'sappyseed'));
+		assert.false(canLearn('abomasnow', 'glaciallance'));
+		assert.false(canLearn('cradily', 'sappyseed'));
 		for (const move of ['gyroball', 'heavyslam', 'irondefense', 'ironhead', 'metalburst', 'smartstrike', 'steelroller']) {
 			assert(canLearn('falinks', move), `falinks should learn ${move}`);
 		}
@@ -80,5 +81,50 @@ describe('Custom learnset cleanup', () => {
 		const falinksGhostMoves = ['astonish', 'destinybond', 'nightshade', 'ominouswind', 'phantomforce', 'poltergeist', 'shadowball', 'shadowclaw', 'shadowpunch', 'shadowsneak', 'spectralthief'];
 		for (const move of falinksGhostMoves) assert.false(canLearn('falinks', move), `falinks should not learn ${move}`);
 		assert(canLearn('falinks', 'curse'));
+	});
+
+	it('blocks the approved cuts in direct, inherited, Sketch, and imported sources', function () {
+		this.timeout(120000);
+		const validator = TeamValidator.get('gen9dragonsden');
+		for (const species of Dex.species.all()) {
+			const cuts = ApprovedFormMoveExclusions[species.id];
+			assert(cuts, species.id);
+			// The Raid Boss placeholder has no source learnset.
+			const pool = species.id === 'raidboss' ? new Set() : Dex.species.getMovePool(species.id, true);
+			for (const id of cuts) {
+				assert.false(pool.has(id), species.id + ' ' + id);
+				assert.false(Dex.data.Learnsets[species.id]?.learnset?.[id], species.id + ' ' + id);
+				const move = Dex.moves.get(id);
+				if (move.exists) assert(validator.checkMove({ species: species.name }, move, {}), species.id + ' ' + id);
+			}
+		}
+	});
+
+	it('rejects pasted cuts across field formats and keeps approved move sources legal', () => {
+		for (const format of Dex.formats.all()) {
+			const problems = TeamValidator.get(format.id).validateSet({ species: 'Kingambit', moves: ['Psyblade'] });
+			assert(problems?.some(message => message.includes("can't learn Psyblade")), format.id);
+		}
+		const validator = TeamValidator.get('gen9dragonsden');
+		for (const [species, moves] of Object.entries(ApprovedMoveGrants)) {
+			for (const move of moves) {
+				assert(Dex.species.getMovePool(species).has(move), species + ' ' + move);
+				assert.equal(validator.validateSet({ species, moves: [move] }), null, species + ' ' + move);
+			}
+		}
+		for (const [species, move] of [
+			['pikachu', 'revivalblessing'], ['flygon', 'quiverdance'], ['masquerain', 'quiverdance'],
+			['torterra', 'precipiceblades'], ['shayminsky', 'seedflare'], ['bronzong', 'recover'],
+			['parasectrejuv', 'stackingshot'], ['golisopodaevian', 'firstimpression'], ['froslassaevian', 'wavecrash'],
+		]) {
+			assert(canLearn(species, move), species + ' ' + move);
+			assert.equal(validator.validateSet({ species, moves: [move] }), null, species + ' ' + move);
+		}
+		for (const species of ['froslassaevian', 'froslassaevianmega']) {
+			const errors = validator.validateSet({ species, moves: ['Water Spout'] });
+			assert(errors?.some(message => message.includes("can't learn Water Spout")), species);
+		}
+		assert.equal(Dex.moves.get('quicksilverspear').flags.drill, 1);
+		assert.deepEqual(Dex.moves.get('quicksilverspear').secondary, { chance: 20, boosts: { spe: -1 } });
 	});
 });

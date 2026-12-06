@@ -67,10 +67,10 @@ describe('Starter family passives', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('replaces the family boost with Proficient on gimmick changes and restores it on reversion', () => {
-		for (const [base, form, move] of [
-			['Charizard', 'Charizard-Mega-X', 'flamethrower'],
-			['Torterra', 'Torterra-Rift', 'energyball'],
+	it('replaces the family boost with the form passive on gimmick changes and restores it on reversion', () => {
+		for (const [base, form, move, passive] of [
+			['Charizard', 'Charizard-Mega-X', 'flamethrower', 'toughclaws'],
+			['Torterra', 'Torterra-Rift', 'energyball', 'proficient'],
 		]) {
 			const [p, t] = setup(base);
 			p.hp = 1;
@@ -79,7 +79,7 @@ describe('Starter family passives', () => {
 			p.setAbility('No Ability');
 			p.hp = 1;
 			assert.equal(boost(p, t, move), 100);
-			assert.deepEqual(p.getPassives(), ['proficient']);
+			assert.deepEqual(p.getPassives(), [passive]);
 			p.formeChange(base, null, true);
 			p.setAbility('No Ability');
 			p.hp = 1;
@@ -103,7 +103,6 @@ describe('Starter family passives', () => {
 					.flat()
 					.some(f => s.id.startsWith(f))
 		);
-		// Mega Cinderace adds one final-stage form and one Proficient recipient.
 		assert.equal(expected.length, 77);
 		assert.equal(new Set(expected.map(s => s.id)).size, 77);
 		assert.deepEqual(Object.keys(StarterPassives).sort(), expected.map(s => s.id).sort());
@@ -111,12 +110,12 @@ describe('Starter family passives', () => {
 			const family = Object.keys(families).find(p => families[p].some(f => s.id.startsWith(f)));
 			assert.deepEqual(
 				s.passives,
-				ProficientPassiveForms.has(s.id) ? ['proficient'] : [family],
+				require('./current-roster-approved.json').passives[s.id] || (ProficientPassiveForms.has(s.id) ? ['proficient'] : [family]),
 				s.id
 			);
 			assert(!s.evos.length, s.id);
 		}
-		assert.equal(expected.filter(s => s.passives.includes('proficient')).length, 28);
+		assert.equal(expected.filter(s => s.passives.includes('proficient')).length, 4);
 		const { SpeciesPassives } = require('../../../dist/data/species-passives');
 		for (const s of Dex.species.all())
 			if (!expected.includes(s)) assert.deepEqual(s.passives, SpeciesPassives[s.id] || [], s.id);
@@ -268,7 +267,7 @@ describe('Starter family passives', () => {
 		assert.deepEqual(p.getSwitchRequestData().stats, raw);
 		for (const [id, names] of [
 			['charizard', ['Blaze']],
-			['charizardmegax', ['Proficient']],
+			['charizardmegax', ['Tough Claws']],
 			['venusaur', ['Overgrow']],
 			['blastoise', ['Torrent']],
 		]) {

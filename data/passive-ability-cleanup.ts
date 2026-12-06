@@ -688,11 +688,6 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 		shortDesc: 'Resonance Force, Sand Force and extra Bug STAB.',
 		desc: 'Own and allied damaging sound moves have 1.5x power. Its sound moves use its higher offensive stat without changing category; allied sound attacks do not damage allies. Does not bypass Soundproof. Rock, Ground and Steel attacks have 1.3x power in sandstorm or on Desert/Ashen Beach Terrain, and sandstorm damage is blocked. Bug attacks receive STAB.',
 	},
-	sirius: {
-		passive: 'venamskiss',
-		shortDesc: 'Apex Venom, Dragon Poison Fang, Shed Skin and full tail effects.',
-		desc: "Has full Sirius: Strong Jaw remains selected, and Poison Fang has Dragon conversion and the normal Strong Jaw bite boost. Poison Fang and Poison attacks retain their custom Poison/Steel matchups; biting attacks bypass protection and append a 30% toxic chance. Wasteland has its secondary replacement before the added biting toxic chance. Full Shed Skin, +1 entry accuracy, 1.5x tail power and first-tail-hit toxic remain. Venam's Kiss is a separate passive: Poison HP hits can poison Steel/Poison foes; pre-poisoned foes are drained and heal-blocked, and poisoned foes have 0.75x Speed. The overlapping Steel matchup applies once; Dragon Poison Fang does not trigger Poison-only passive effects.",
-	},
 	windchime: {
 		passive: 'levitate',
 		shortDesc: 'Armorize and Punk Rock.',
@@ -719,7 +714,7 @@ Object.assign(SharedPassiveComponents, {
 	streettyrant: ['shedskin'],
 	adaptivepower: ['regenerator'],
 	stormcircuit: ['elevate'],
-	soulcremation: ['soulpyre'],
+
 	phantomfist: ['noguard'],
 });
 Object.assign(SharedPassiveAbilityDescriptions, {
@@ -769,9 +764,9 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 		desc: "Has Electric Surge, its rain and water-field Speed multiplier, and Coil's additional +1 Special Attack.",
 	},
 	soulcremation: {
-		passive: 'soulpyre',
-		shortDesc: 'Soul Siphon and Malice Well.',
-		desc: 'Has full Soul Siphon and Malice Well, including their field effects.',
+		passive: 'infiltrator',
+		shortDesc: 'Soul Siphon + Malice Well + Haunted Wick.',
+		desc: 'Combines Soul Siphon, Malice Well and Haunted Wick.',
 	},
 	phantomfist: {
 		passive: 'noguard',

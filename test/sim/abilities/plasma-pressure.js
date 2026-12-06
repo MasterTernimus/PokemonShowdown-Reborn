@@ -30,7 +30,7 @@ describe('Plasma Eruption pressure cycle', () => {
 	}
 	for (const type of ['Fire', 'Electric']) {
 		it('keeps Galvanize power once on converted ' + type + ' attacks', () => {
-			const [user, target] = setup();
+			const [user, target] = setup(false, '', 'Typhlosion-Mega');
 			let rolls = 0;
 			battle.randomChance = (n, d) => {
 				assert.deepEqual([n, d], [1, 2]);
@@ -110,18 +110,18 @@ describe('Plasma Eruption pressure cycle', () => {
 		hit(p, q);
 		assert.equal(p.boosts.atk, 2);
 	});
-	it('has no regular 30% power boost and keeps Proficient as a separate passive', () => {
+	it('keeps Galvanize as its passive and only boosts converted Normal moves', () => {
 		let [p, q] = setup();
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('flamethrower'), 1000), 1000);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('firepunch'), 1000), 1000);
 		battle.destroy();
 		const [mega, foe] = setup(false, '', 'Typhlosion-Mega');
-		assert.deepEqual(mega.getPassives(), ['proficient']);
+		assert.deepEqual(mega.getPassives(), ['galvanize']);
 		assert.equal(
 			battle.runEvent('BasePower', mega, foe, Dex.getActiveMove('flamethrower'), 1000),
-			1300
+			1000
 		);
-		assert.equal(battle.runEvent('BasePower', mega, foe, Dex.getActiveMove('firepunch'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', mega, foe, Dex.getActiveMove('firepunch'), 1000), 1000);
 		battle.destroy();
 		[p, q] = setup();
 		p.getPassives = () => [];
@@ -395,7 +395,7 @@ describe('Plasma Eruption pressure cycle', () => {
 		assert.equal(p.boosts.spe, 4);
 		assert.equal(p.boosts.spa, -2);
 	});
-	it('suppression stops ability effects and clears phases without removing Proficient', () => {
+	it('suppression stops ability effects and clears phases', () => {
 		const [p, q] = setup();
 		ready(p, q);
 		p.addVolatile('gastroacid');
@@ -447,12 +447,11 @@ describe('Plasma Eruption pressure cycle', () => {
 			assert.equal(plasmaFieldMultiplier(battle, p, type), value);
 		});
 	}
-	it('stacks detonation with Proficient exactly once on the actual Mega', () => {
+	it('applies only the detonation boost to an ordinary Fire attack on Mega Typhlosion', () => {
 		const [p, q] = setup(false, '', 'Typhlosion-Mega');
 		ready(p, q);
 		const move = hit(p, q);
-		// Each 1.3× modifier uses Showdown's fixed-point rounding.
-		assert.equal(battle.runEvent('BasePower', p, q, move, 1000), 1689);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 1000), 1300);
 	});
 	it('Ground attacks fail during flight, and Gravity forces landing', () => {
 		const [p, q] = setup();

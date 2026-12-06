@@ -705,7 +705,6 @@ Object.assign(MegaMigrationPassives, {
 	breloommega: ['technician'],
 	flygonmega: ['levitate'],
 	flygonmegaz: ['levitate'],
-	sevipermega: ['venamskiss'],
 	claydolmega: ['levitate'],
 	chimechomega: ['levitate'],
 	chimechomegay: ['levitate'],
@@ -718,7 +717,7 @@ Object.assign(MegaMigrationPassives, {
 	scraftymega: ['shedskin'],
 	reuniclusmega: ['regenerator'],
 	eelektrossmega: ['elevate'],
-	chandeluremega: ['soulpyre'],
+	chandeluremega: ['infiltrator'],
 	golurkmega: ['noguard'],
 	lucariomegaz: ['auraguard'],
 	haxorusmega: ['entrenched'],
@@ -1310,7 +1309,7 @@ for (const id of [
 ]) {
 	SpeciesPassives[id] = Object.freeze(['flashfire']);
 }
-SpeciesPassives.chandelure = Object.freeze(['soulsiphon']);
+SpeciesPassives.chandelure = Object.freeze(['infiltrator']);
 ThematicPassiveIds.add('soulsiphon');
 // Synchronize final passives after all base-form revisions.
 for (const [skin, base] of Object.entries(CosmeticBattleCounterparts)) {
@@ -1355,5 +1354,18 @@ import { legendaryPassiveGroups } from './legendary-roster';
 for (const [passive, species] of Object.entries(legendaryPassiveGroups)) {
 	ThematicPassiveIds.add(passive);
 	for (const id of species) SpeciesPassives[id] = Object.freeze([passive]);
+}
+for (const [id, passive] of Object.entries({
+	venusaurmega: 'toxicsink',
+	charizardmegax: 'toughclaws', charizardmegaxalt: 'toughclaws', charizardmegay: 'drought',
+	blastoisemega: 'megalauncher', meganiummega: 'megasol', meganiummegay: 'megasol',
+	typhlosionmega: 'galvanize', feraligatrmega: 'dragonize',
+	torterramegax: 'ultraego', torterramegay: 'stamina', infernapemega: 'ultrainstinct',
+	empoleonmegax: 'slushrush', empoleonmegay: 'swiftswim', serperiormega: 'contrary',
+	emboarmega: 'ultraego', emboarmegareborn: 'ultraego', chesnaughtmega: 'bulletproof',
+	delphoxmega: 'levitate', greninjamega: 'protean', cinderacemega: 'noguard',
+})) {
+	SpeciesPassives[id] = Object.freeze([passive]);
+	ThematicPassiveIds.add(passive);
 }
 Object.freeze(SpeciesPassives);

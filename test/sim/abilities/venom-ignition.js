@@ -75,8 +75,8 @@ describe('Venom Ignition and Corrosive Burn', () => {
 	it('applies the approved four Araquanid reductions once, leaving Totem unchanged', () => {
 		setup();
 		const a = battle.dex.species.get('araquanid');
-		assert.deepEqual(a.baseStats, { hp: 88, atk: 80, def: 92, spa: 50, spd: 147, spe: 43 });
-		assert.equal(a.bst, 500);
+		assert.deepEqual(a.baseStats, { hp: 83, atk: 80, def: 92, spa: 50, spd: 137, spe: 43 });
+		assert.equal(a.bst, 485);
 		assert.deepEqual(battle.dex.species.get('araquanidtotem').baseStats, { hp: 68, atk: 70, def: 92, spa: 50, spd: 132, spe: 42 });
 	});
 });

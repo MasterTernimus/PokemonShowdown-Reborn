@@ -1,6 +1,7 @@
 {
-  "_comment": "Explicit local approvals through November 16. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
+  "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "delcatty": { "0": "Prankster" },
     "crabominable": { "S": "Hot Streak" },
     "scrafty": { "S": "Hot Streak" },
     "tauros": { "S": "Hot Streak" },
@@ -43,12 +44,8 @@
     "drednaw": {
       "0": "Hyper Cutter"
     },
-    "serperior": {
-      "1": "Leaf Guard"
-    },
-    "serperiorazzy": {
-      "1": "Leaf Guard"
-    },
+    "serperior": {"1":"Shed Skin"},
+    "serperiorazzy": {"1":"Shed Skin"},
     "kingambit": {
       "H": "Pressure"
     },
@@ -74,9 +71,7 @@
       "0": "Agony Flame",
       "H": "Unnerve"
     },
-    "chandelure": {
-      "0": "Misaligned Stars"
-    },
+    "chandelure": {"0":"Soul Siphon","1":"Malice Well","H":"Haunted Wick"},
     "donphan": {
       "0": "Sturdy",
       "S": "Aevian Frost"
@@ -176,9 +171,7 @@
     "charizardalt": {
       "1": "Rivalry"
     },
-    "blastoise": {
-      "H": "Rain Dish"
-    },
+    "blastoise": {"H":"Hydration"},
     "machamp": {
       "0": "Guts",
       "1": "Inner Focus",
@@ -248,7 +241,9 @@
     },
     "starmie": {
       "1": "Misaligned Stars"
-    }
+    },
+    "seviper": {"0":"Strong Jaw","1":"Whiplash","H":"Venam's Strike"},
+    "greninja": {"H":"Infiltrator"}
   },
   "exactSlots": {
     "heatran": {
@@ -805,9 +800,7 @@
     "coalossalgmax": [
       "flashfire"
     ],
-    "chandelure": [
-      "soulsiphon"
-    ],
+    "chandelure": ["infiltrator"],
     "sneasel": [
       "sharpness"
     ],
@@ -1275,48 +1268,78 @@
     ],
     "divineon": [
       "misalignedstars"
-    ]
+    ],
+    "venusaurmega": ["toxicsink"],
+    "charizardmegax": ["toughclaws"],
+    "charizardmegaxalt": ["toughclaws"],
+    "charizardmegay": ["drought"],
+    "blastoisemega": ["megalauncher"],
+    "meganiummega": ["megasol"],
+    "meganiummegay": ["megasol"],
+    "typhlosionmega": ["galvanize"],
+    "feraligatrmega": ["dragonize"],
+    "sceptilemega": ["lightningrod"],
+    "blazikenmega": ["speedboost"],
+    "swampertmega": ["swiftswim"],
+    "torterramegax": ["ultraego"],
+    "torterramegay": ["stamina"],
+    "infernapemega": ["ultrainstinct"],
+    "empoleonmegax": ["slushrush"],
+    "empoleonmegay": ["swiftswim"],
+    "serperiormega": ["contrary"],
+    "emboarmega": ["ultraego"],
+    "emboarmegareborn": ["ultraego"],
+    "chesnaughtmega": ["bulletproof"],
+    "delphoxmega": ["levitate"],
+    "greninjamega": ["protean"],
+    "cinderacemega": ["noguard"],
+    "delcatty": ["moonlitprowl"],
+    "chandeluremega": ["infiltrator"],
+    "seviper": ["rivalmalice"],
+    "sevipermega": ["rivalmalice"],
+    "emboarmegaego": ["ultraego"],
+    "emboarmegaalt": ["ultraego"]
   },
   "stats": {
     "rapidash": {
-      "hp": 80,
-      "atk": 110,
+      "hp": 78,
+      "atk": 108,
       "def": 70,
       "spa": 80,
       "spd": 80,
-      "spe": 110
+      "spe": 109
     },
     "rapidashgalar": {
-      "hp": 80,
-      "atk": 110,
+      "hp": 78,
+      "atk": 108,
       "def": 70,
       "spa": 80,
       "spd": 80,
-      "spe": 110
+      "spe": 109
     },
     "dodrio": {
-      "hp": 90,
+      "hp": 78,
       "atk": 110,
-      "def": 85,
-      "spa": 50,
-      "spd": 75,
+      "def": 77,
+      "spa": 60,
+      "spd": 71,
       "spe": 110
     },
     "houndoom": {
       "hp": 75,
-      "atk": 110,
+      "atk": 100,
       "def": 60,
-      "spa": 120,
+      "spa": 115,
       "spd": 85,
-      "spe": 95
+      "spe": 100
     },
     "houndoommega": {
       "hp": 75,
-      "atk": 110,
+      "atk": 100,
       "def": 100,
-      "spa": 150,
+      "spa": 145,
       "spd": 95,
-      "spe": 115
+      "spe": 120
     },
     "staraptormega": {
       "hp": 85,
@@ -1327,10 +1350,10 @@
       "spe": 110
     },
     "ambipom": {
-      "hp": 80,
-      "atk": 110,
+      "hp": 75,
+      "atk": 105,
       "def": 70,
-      "spa": 100,
+      "spa": 90,
       "spd": 70,
       "spe": 115
     },
@@ -1343,12 +1366,12 @@
       "spe": 124
     },
     "fearow": {
-      "hp": 80,
-      "atk": 105,
-      "def": 65,
-      "spa": 45,
-      "spd": 65,
-      "spe": 110
+      "hp": 75,
+      "atk": 110,
+      "def": 70,
+      "spa": 61,
+      "spd": 69,
+      "spe": 120
     },
     "gardevoirmega": {
       "hp": 75,
@@ -1391,19 +1414,19 @@
       "spe": 130
     },
     "lunatone": {
-      "hp": 100,
-      "atk": 35,
-      "def": 90,
-      "spa": 125,
-      "spd": 90,
+      "hp": 93,
+      "atk": 55,
+      "def": 81,
+      "spa": 105,
+      "spd": 91,
       "spe": 70
     },
     "solrock": {
-      "hp": 100,
-      "atk": 125,
-      "def": 90,
-      "spa": 35,
-      "spd": 90,
+      "hp": 93,
+      "atk": 105,
+      "def": 88,
+      "spa": 55,
+      "spd": 84,
       "spe": 70
     },
     "dusclops": {
@@ -1431,20 +1454,20 @@
       "spe": 20
     },
     "cacturne": {
-      "hp": 75,
-      "atk": 135,
-      "def": 70,
-      "spa": 120,
-      "spd": 70,
-      "spe": 80
+      "hp": 73,
+      "atk": 128,
+      "def": 66,
+      "spa": 115,
+      "spd": 67,
+      "spe": 71
     },
     "cacturnealt": {
-      "hp": 75,
-      "atk": 135,
-      "def": 70,
-      "spa": 120,
-      "spd": 70,
-      "spe": 80
+      "hp": 73,
+      "atk": 128,
+      "def": 66,
+      "spa": 115,
+      "spd": 67,
+      "spe": 71
     },
     "venusaur": {
       "hp": 80,
@@ -1694,14 +1717,7 @@
       "spd": 75,
       "spe": 65
     },
-    "emboarreborn": {
-      "hp": 110,
-      "atk": 123,
-      "def": 75,
-      "spa": 87,
-      "spd": 75,
-      "spe": 65
-    },
+    "emboarreborn": {"hp":110,"atk":123,"def":75,"spa":87,"spd":75,"spe":65},
     "emboarmegaalt": {
       "hp": 110,
       "atk": 150,
@@ -1710,14 +1726,7 @@
       "spd": 115,
       "spe": 75
     },
-    "emboarmegareborn": {
-      "hp": 110,
-      "atk": 150,
-      "def": 93,
-      "spa": 92,
-      "spd": 115,
-      "spe": 75
-    },
+    "emboarmegareborn": {"hp":110,"atk":150,"def":93,"spa":92,"spd":115,"spe":75},
     "samurott": {
       "hp": 90,
       "atk": 100,
@@ -1903,60 +1912,60 @@
       "spe": 60
     },
     "sandslash": {
-      "hp": 95,
-      "atk": 115,
-      "def": 125,
+      "hp": 85,
+      "atk": 110,
+      "def": 120,
       "spa": 45,
-      "spd": 75,
-      "spe": 75
+      "spd": 65,
+      "spe": 80
     },
     "sandslashalola": {
-      "hp": 95,
-      "atk": 115,
-      "def": 125,
+      "hp": 85,
+      "atk": 110,
+      "def": 120,
       "spa": 45,
-      "spd": 75,
-      "spe": 75
+      "spd": 65,
+      "spe": 80
     },
     "nidoqueen": {
       "hp": 90,
       "atk": 95,
-      "def": 100,
-      "spa": 88,
-      "spd": 97,
+      "def": 98,
+      "spa": 91,
+      "spd": 91,
       "spe": 80
     },
     "nidoking": {
-      "hp": 84,
-      "atk": 110,
-      "def": 82,
-      "spa": 102,
-      "spd": 82,
+      "hp": 81,
+      "atk": 105,
+      "def": 85,
+      "spa": 104,
+      "spd": 80,
       "spe": 90
     },
     "ninetales": {
       "hp": 73,
       "atk": 76,
       "def": 75,
-      "spa": 81,
-      "spd": 100,
-      "spe": 100
+      "spa": 98,
+      "spd": 104,
+      "spe": 104
     },
     "ninetalesalola": {
       "hp": 73,
       "atk": 67,
       "def": 75,
-      "spa": 81,
-      "spd": 100,
-      "spe": 109
+      "spa": 98,
+      "spd": 104,
+      "spe": 113
     },
     "venomoth": {
       "hp": 70,
-      "atk": 60,
-      "def": 65,
+      "atk": 65,
+      "def": 70,
       "spa": 110,
-      "spd": 90,
-      "spe": 105
+      "spd": 85,
+      "spe": 100
     },
     "persian": {
       "hp": 75,
@@ -1975,11 +1984,11 @@
       "spe": 110
     },
     "poliwrath": {
-      "hp": 95,
-      "atk": 100,
-      "def": 95,
-      "spa": 80,
-      "spd": 85,
+      "hp": 94,
+      "atk": 95,
+      "def": 99,
+      "spa": 87,
+      "spd": 90,
       "spe": 75
     },
     "poliwrathrejuv": {
@@ -2009,18 +2018,18 @@
     "tentacruel": {
       "hp": 80,
       "atk": 70,
-      "def": 70,
-      "spa": 90,
-      "spd": 120,
+      "def": 80,
+      "spa": 96,
+      "spd": 124,
       "spe": 100
     },
     "rhydon": {
       "hp": 105,
       "atk": 130,
-      "def": 120,
+      "def": 127,
       "spa": 45,
-      "spd": 55,
-      "spe": 45
+      "spd": 58,
+      "spe": 50
     },
     "lapras": {
       "hp": 130,
@@ -2055,53 +2064,32 @@
       "spe": 60
     },
     "sandslashalt": {
-      "hp": 95,
-      "atk": 115,
-      "def": 125,
+      "hp": 85,
+      "atk": 110,
+      "def": 120,
       "spa": 45,
-      "spd": 75,
-      "spe": 75
+      "spd": 65,
+      "spe": 80
     },
-    "sandslashreborn": {
-      "hp": 95,
-      "atk": 115,
-      "def": 125,
-      "spa": 45,
-      "spd": 75,
-      "spe": 75
-    },
+    "sandslashreborn": {"hp":85,"atk":110,"def":120,"spa":45,"spd":65,"spe":80},
     "ninetalesalt": {
       "hp": 73,
       "atk": 76,
       "def": 75,
-      "spa": 81,
-      "spd": 100,
-      "spe": 100
+      "spa": 98,
+      "spd": 104,
+      "spe": 104
     },
-    "ninetalesreborn": {
-      "hp": 73,
-      "atk": 76,
-      "def": 75,
-      "spa": 81,
-      "spd": 100,
-      "spe": 100
-    },
+    "ninetalesreborn": {"hp":73,"atk":76,"def":75,"spa":98,"spd":104,"spe":104},
     "tentacruelalt": {
       "hp": 80,
       "atk": 70,
-      "def": 70,
-      "spa": 90,
-      "spd": 120,
+      "def": 80,
+      "spa": 96,
+      "spd": 124,
       "spe": 100
     },
-    "tentacruelreborn": {
-      "hp": 80,
-      "atk": 70,
-      "def": 70,
-      "spa": 90,
-      "spd": 120,
-      "spe": 100
-    },
+    "tentacruelreborn": {"hp":80,"atk":70,"def":80,"spa":96,"spd":124,"spe":100},
     "laprasazzy": {
       "hp": 130,
       "atk": 85,
@@ -2117,7 +2105,186 @@
       "spa": 38,
       "spd": 101,
       "spe": 13
-    }
+    },
+    "lanturn": { "hp": 125, "atk": 58, "def": 75, "spa": 100, "spd": 90, "spe": 67 },
+    "banette": { "hp": 75, "atk": 120, "def": 75, "spa": 83, "spd": 71, "spe": 85 },
+    "banettemega": { "hp": 75, "atk": 165, "def": 93, "spa": 93, "spd": 90, "spe": 93 },
+    "banettemegaz": { "hp": 75, "atk": 105, "def": 90, "spa": 107, "spd": 81, "spe": 151 },
+    "hitmonchan": { "hp": 70, "atk": 120, "def": 89, "spa": 40, "spd": 110, "spe": 81 },
+    "hitmonlee": { "hp": 67, "atk": 120, "def": 70, "spa": 39, "spd": 110, "spe": 104 },
+    "hitmontop": { "hp": 68, "atk": 109, "def": 104, "spa": 44, "spd": 110, "spe": 75 },
+    "jynx": { "hp": 70, "atk": 50, "def": 62, "spa": 124, "spd": 109, "spe": 95 },
+    "spiritomb": { "hp": 75, "atk": 102, "def": 108, "spa": 102, "spd": 108, "spe": 35 },
+    "cinccino": { "hp": 75, "atk": 105, "def": 75, "spa": 70, "spd": 75, "spe": 120 },
+    "granbull": { "hp": 90, "atk": 125, "def": 95, "spa": 70, "spd": 75, "spe": 45 },
+    "grumpig": { "hp": 97, "atk": 58, "def": 65, "spa": 103, "spd": 117, "spe": 80 },
+    "torkoal": { "hp": 85, "atk": 90, "def": 160, "spa": 90, "spd": 70, "spe": 20 },
+    "tropius": { "hp": 105, "atk": 90, "def": 90, "spa": 75, "spd": 90, "spe": 70 },
+    "liepard": { "hp": 70, "atk": 100, "def": 60, "spa": 100, "spd": 60, "spe": 110 },
+    "crawdaunt": { "hp": 75, "atk": 120, "def": 95, "spa": 90, "spd": 72, "spe": 60 },
+    "trevenant": { "hp": 95, "atk": 110, "def": 90, "spa": 65, "spd": 92, "spe": 68 },
+    "tsareena": { "hp": 72, "atk": 120, "def": 100, "spa": 72, "spd": 100, "spe": 90 },
+    "swellow": { "hp": 70, "atk": 90, "def": 65, "spa": 90, "spd": 60, "spe": 130 },
+    "archeops": { "hp": 75, "atk": 140, "def": 65, "spa": 112, "spd": 65, "spe": 110 },
+    "whiscash": { "hp": 110, "atk": 94, "def": 90, "spa": 90, "spd": 71, "spe": 60 },
+    "dewgong": { "hp": 90, "atk": 88, "def": 80, "spa": 89, "spd": 95, "spe": 78 },
+    "druddigon": { "hp": 96, "atk": 124, "def": 98, "spa": 60, "spd": 90, "spe": 62 },
+    "furfrou": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "kingler": { "hp": 73, "atk": 130, "def": 115, "spa": 59, "spd": 68, "spe": 75 },
+    "carnivine": { "hp": 75, "atk": 114, "def": 84, "spa": 90, "spd": 75, "spe": 67 },
+    "manectric": { "hp": 70, "atk": 97, "def": 65, "spa": 118, "spd": 65, "spe": 105 },
+    "manectricmega": { "hp": 70, "atk": 103, "def": 80, "spa": 135, "spd": 80, "spe": 152 },
+    "mantine": { "hp": 85, "atk": 70, "def": 73, "spa": 92, "spd": 140, "spe": 70 },
+    "slurpuff": { "hp": 96, "atk": 82, "def": 93, "spa": 90, "spd": 87, "spe": 72 },
+    "swalot": { "hp": 107, "atk": 74, "def": 95, "spa": 81, "spd": 98, "spe": 55 },
+    "bellossom": { "hp": 83, "atk": 80, "def": 98, "spa": 99, "spd": 100, "spe": 70 },
+    "exploud": { "hp": 104, "atk": 100, "def": 72, "spa": 108, "spd": 73, "spe": 73 },
+    "gliscor": { "hp": 88, "atk": 103, "def": 125, "spa": 45, "spd": 84, "spe": 95 },
+    "mrmime": { "hp": 57, "atk": 45, "def": 74, "spa": 109, "spd": 120, "spe": 95 },
+    "octillery": { "hp": 81, "atk": 105, "def": 88, "spa": 111, "spd": 85, "spe": 45 },
+    "thievul": { "hp": 75, "atk": 58, "def": 63, "spa": 99, "spd": 92, "spe": 113 },
+    "toxicroak": { "hp": 83, "atk": 115, "def": 70, "spa": 105, "spd": 70, "spe": 92 },
+    "unfezant": { "hp": 83, "atk": 115, "def": 85, "spa": 84, "spd": 63, "spe": 95 },
+    "bombirdier": { "hp": 70, "atk": 103, "def": 85, "spa": 88, "spd": 85, "spe": 94 },
+    "noctowl": { "hp": 100, "atk": 50, "def": 70, "spa": 95, "spd": 101, "spe": 79 },
+    "noctowlmega": { "hp": 100, "atk": 60, "def": 76, "spa": 126, "spd": 133, "spe": 100 },
+    "garbodor": { "hp": 80, "atk": 112, "def": 89, "spa": 69, "spd": 85, "spe": 75 },
+    "gourgeist": { "hp": 85, "atk": 100, "def": 122, "spa": 64, "spd": 75, "spe": 84 },
+    "gourgeistsmall": { "hp": 55, "atk": 86, "def": 122, "spa": 93, "spd": 75, "spe": 99 },
+    "masquerain": { "hp": 78, "atk": 60, "def": 72, "spa": 104, "spd": 89, "spe": 92 },
+    "seismitoad": { "hp": 105, "atk": 103, "def": 84, "spa": 94, "spd": 84, "spe": 75 },
+    "toedscruel": { "hp": 80, "atk": 70, "def": 80, "spa": 96, "spd": 124, "spe": 100 },
+    "toxapex": { "hp": 65, "atk": 70, "def": 152, "spa": 61, "spd": 142, "spe": 35 },
+    "arbok": { "hp": 75, "atk": 95, "def": 85, "spa": 65, "spd": 85, "spe": 80 },
+    "arbokmegax": { "hp": 75, "atk": 130, "def": 100, "spa": 65, "spd": 125, "spe": 90 },
+    "arbokmegay": { "hp": 75, "atk": 65, "def": 105, "spa": 135, "spd": 85, "spe": 120 },
+    "doublade": { "hp": 75, "atk": 110, "def": 150, "spa": 45, "spd": 65, "spe": 35 },
+    "seviper": { "hp": 75, "atk": 104, "def": 68, "spa": 100, "spd": 64, "spe": 84 },
+    "sevipermega": { "hp": 75, "atk": 132, "def": 113, "spa": 100, "spd": 110, "spe": 65 },
+    "zangoose": { "hp": 83, "atk": 115, "def": 75, "spa": 60, "spd": 68, "spe": 94 },
+    "zangoosemega": { "hp": 83, "atk": 145, "def": 97, "spa": 70, "spd": 80, "spe": 120 },
+    "cherrimsunshine": { "hp": 70, "atk": 94, "def": 74, "spa": 99, "spd": 117, "spe": 95 },
+    "lurantis": { "hp": 79, "atk": 105, "def": 90, "spa": 80, "spd": 90, "spe": 71 },
+    "bewear": { "hp": 120, "atk": 129, "def": 80, "spa": 70, "spd": 64, "spe": 67 },
+    "bouffalant": { "hp": 105, "atk": 110, "def": 105, "spa": 40, "spd": 105, "spe": 55 },
+    "drapion": { "hp": 80, "atk": 105, "def": 115, "spa": 60, "spd": 75, "spe": 95 },
+    "durant": { "hp": 58, "atk": 109, "def": 112, "spa": 48, "spd": 83, "spe": 109 },
+    "furfroudandy": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "furfroudebutante": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "furfroudiamond": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "furfrouheart": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "furfroukabuki": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "furfroulareine": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "furfroumatron": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "furfroupharaoh": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "furfroustar": { "hp": 75, "atk": 100, "def": 75, "spa": 65, "spd": 90, "spe": 112 },
+    "jumpluff": { "hp": 75, "atk": 65, "def": 90, "spa": 55, "spd": 100, "spe": 110 },
+    "mabosstiff": { "hp": 100, "atk": 130, "def": 90, "spa": 60, "spd": 70, "spe": 85 },
+    "miltank": { "hp": 98, "atk": 93, "def": 109, "spa": 40, "spd": 80, "spe": 100 },
+    "minior": { "hp": 80, "atk": 105, "def": 60, "spa": 105, "spd": 60, "spe": 120 },
+    "miniorblue": { "hp": 80, "atk": 105, "def": 60, "spa": 105, "spd": 60, "spe": 120 },
+    "miniorgreen": { "hp": 80, "atk": 105, "def": 60, "spa": 105, "spd": 60, "spe": 120 },
+    "miniorindigo": { "hp": 80, "atk": 105, "def": 60, "spa": 105, "spd": 60, "spe": 120 },
+    "miniororange": { "hp": 80, "atk": 105, "def": 60, "spa": 105, "spd": 60, "spe": 120 },
+    "miniorviolet": { "hp": 80, "atk": 105, "def": 60, "spa": 105, "spd": 60, "spe": 120 },
+    "minioryellow": { "hp": 80, "atk": 105, "def": 60, "spa": 105, "spd": 60, "spe": 120 },
+    "mrrime": { "hp": 80, "atk": 102, "def": 88, "spa": 110, "spd": 105, "spe": 70 },
+    "mudsdale": { "hp": 110, "atk": 125, "def": 110, "spa": 55, "spd": 95, "spe": 35 },
+    "rabsca": { "hp": 92, "atk": 50, "def": 90, "spa": 115, "spd": 100, "spe": 58 },
+    "seaking": { "hp": 84, "atk": 103, "def": 70, "spa": 65, "spd": 85, "spe": 78 },
+    "tauros": { "hp": 80, "atk": 105, "def": 105, "spa": 40, "spd": 80, "spe": 110 },
+    "taurospaldeaaqua": { "hp": 80, "atk": 115, "def": 115, "spa": 30, "spd": 80, "spe": 100 },
+    "taurospaldeablaze": { "hp": 80, "atk": 115, "def": 115, "spa": 30, "spd": 80, "spe": 100 },
+    "taurospaldeacombat": { "hp": 80, "atk": 115, "def": 115, "spa": 30, "spd": 80, "spe": 100 },
+    "ursaluna": { "hp": 130, "atk": 140, "def": 115, "spa": 45, "spd": 95, "spe": 50 },
+    "volcarona": { "hp": 95, "atk": 60, "def": 80, "spa": 135, "spd": 105, "spe": 100 },
+    "xatu": { "hp": 65, "atk": 75, "def": 85, "spa": 100, "spd": 85, "spe": 95 },
+    "araquanid": { "hp": 83, "atk": 80, "def": 92, "spa": 50, "spd": 137, "spe": 43 },
+    "hariyama": { "hp": 144, "atk": 120, "def": 75, "spa": 40, "spd": 75, "spe": 50 },
+    "arcanine": { "hp": 90, "atk": 115, "def": 85, "spa": 105, "spd": 85, "spe": 100 },
+    "arcaninehisui": { "hp": 97, "atk": 117, "def": 92, "spa": 95, "spd": 87, "spe": 92 },
+    "conkeldurr": { "hp": 105, "atk": 140, "def": 99, "spa": 76, "spd": 70, "spe": 45 },
+    "cramorant": { "hp": 76, "atk": 85, "def": 70, "spa": 85, "spd": 102, "spe": 87 },
+    "dusknoir": { "hp": 58, "atk": 113, "def": 135, "spa": 69, "spd": 135, "spe": 45 },
+    "dusknoirmega": { "hp": 58, "atk": 143, "def": 150, "spa": 105, "spd": 150, "spe": 49 },
+    "golem": { "hp": 93, "atk": 120, "def": 130, "spa": 55, "spd": 65, "spe": 62 },
+    "golemalola": { "hp": 93, "atk": 120, "def": 130, "spa": 55, "spd": 65, "spe": 62 },
+    "gorebyss": { "hp": 70, "atk": 84, "def": 105, "spa": 119, "spd": 85, "spe": 52 },
+    "huntail": { "hp": 70, "atk": 109, "def": 105, "spa": 94, "spd": 85, "spe": 52 },
+    "lucario": { "hp": 80, "atk": 110, "def": 75, "spa": 120, "spd": 75, "spe": 95 },
+    "lucariomega": { "hp": 80, "atk": 145, "def": 98, "spa": 140, "spd": 80, "spe": 112 },
+    "lucariomegaz": { "hp": 80, "atk": 110, "def": 77, "spa": 164, "spd": 73, "spe": 151 },
+    "machamp": { "hp": 94, "atk": 130, "def": 89, "spa": 69, "spd": 85, "spe": 68 },
+    "relicanth": { "hp": 100, "atk": 103, "def": 134, "spa": 45, "spd": 69, "spe": 64 },
+    "ursalunabloodmoon": { "hp": 115, "atk": 70, "def": 124, "spa": 135, "spd": 84, "spe": 52 },
+    "dragalge": { "hp": 82, "atk": 89, "def": 90, "spa": 97, "spd": 123, "spe": 44 },
+    "dragalgemega": { "hp": 82, "atk": 99, "def": 105, "spa": 132, "spd": 163, "spe": 44 },
+    "appletun": { "hp": 110, "atk": 89, "def": 88, "spa": 104, "spd": 89, "spe": 30 },
+    "audino": { "hp": 103, "atk": 60, "def": 91, "spa": 77, "spd": 91, "spe": 50 },
+    "audinomega": { "hp": 103, "atk": 60, "def": 131, "spa": 97, "spd": 131, "spe": 50 },
+    "avalugg": { "hp": 95, "atk": 117, "def": 184, "spa": 44, "spd": 71, "spe": 28 },
+    "avalugghisui": { "hp": 95, "atk": 127, "def": 184, "spa": 34, "spd": 61, "spe": 38 },
+    "beartic": { "hp": 100, "atk": 130, "def": 86, "spa": 70, "spd": 83, "spe": 61 },
+    "breloom": { "hp": 80, "atk": 130, "def": 80, "spa": 60, "spd": 65, "spe": 70 },
+    "breloommega": { "hp": 80, "atk": 145, "def": 90, "spa": 75, "spd": 90, "spe": 105 },
+    "camerupt": { "hp": 85, "atk": 100, "def": 75, "spa": 105, "spd": 80, "spe": 40 },
+    "cameruptmega": { "hp": 85, "atk": 120, "def": 105, "spa": 145, "spd": 110, "spe": 20 },
+    "crabominable": { "hp": 97, "atk": 132, "def": 92, "spa": 62, "spd": 82, "spe": 43 },
+    "crabominablemega": { "hp": 97, "atk": 167, "def": 127, "spa": 62, "spd": 122, "spe": 33 },
+    "drednaw": { "hp": 90, "atk": 120, "def": 105, "spa": 48, "spd": 73, "spe": 74 },
+    "exeggutor": { "hp": 95, "atk": 95, "def": 93, "spa": 125, "spd": 92, "spe": 55 },
+    "exeggutoralola": { "hp": 95, "atk": 105, "def": 93, "spa": 125, "spd": 92, "spe": 45 },
+    "flapple": { "hp": 75, "atk": 110, "def": 80, "spa": 95, "spd": 60, "spe": 90 },
+    "gothitelle": { "hp": 75, "atk": 55, "def": 105, "spa": 95, "spd": 115, "spe": 65 },
+    "heatmor": { "hp": 85, "atk": 97, "def": 80, "spa": 105, "spd": 82, "spe": 65 },
+    "lilligant": { "hp": 77, "atk": 60, "def": 78, "spa": 117, "spd": 79, "spe": 94 },
+    "lumineon": { "hp": 78, "atk": 69, "def": 78, "spa": 84, "spd": 86, "spe": 91 },
+    "mamoswine": { "hp": 110, "atk": 130, "def": 90, "spa": 70, "spd": 70, "spe": 80 },
+    "mimikyu": { "hp": 55, "atk": 90, "def": 80, "spa": 75, "spd": 105, "spe": 96 },
+    "mimikyubusted": { "hp": 55, "atk": 90, "def": 80, "spa": 75, "spd": 105, "spe": 96 },
+    "reuniclus": { "hp": 130, "atk": 65, "def": 77, "spa": 125, "spd": 88, "spe": 30 },
+    "reuniclusmega": { "hp": 130, "atk": 85, "def": 97, "spa": 155, "spd": 98, "spe": 50 },
+    "scolipede": { "hp": 83, "atk": 100, "def": 91, "spa": 55, "spd": 69, "spe": 112 },
+    "scolipedemega": { "hp": 83, "atk": 140, "def": 151, "spa": 75, "spd": 99, "spe": 62 },
+    "scolipedemegaazzy": { "hp": 83, "atk": 140, "def": 151, "spa": 75, "spd": 99, "spe": 62 },
+    "sharpedo": { "hp": 70, "atk": 120, "def": 45, "spa": 105, "spd": 45, "spe": 100 },
+    "sharpedomega": { "hp": 70, "atk": 150, "def": 70, "spa": 110, "spd": 65, "spe": 120 },
+    "sharpedomegay": { "hp": 70, "atk": 65, "def": 113, "spa": 129, "spd": 113, "spe": 95 },
+    "toucannon": { "hp": 80, "atk": 120, "def": 90, "spa": 75, "spd": 90, "spe": 60 },
+    "vespiquen": { "hp": 78, "atk": 87, "def": 107, "spa": 80, "spd": 107, "spe": 40 },
+    "victreebel": { "hp": 80, "atk": 110, "def": 75, "spa": 110, "spd": 75, "spe": 70 },
+    "victreebelmega": { "hp": 80, "atk": 135, "def": 85, "spa": 135, "spd": 95, "spe": 90 },
+    "vileplume": { "hp": 83, "atk": 80, "def": 94, "spa": 114, "spd": 94, "spe": 50 },
+    "whimsicott": { "hp": 60, "atk": 67, "def": 85, "spa": 102, "spd": 75, "spe": 116 },
+    "breloomrejuv": { "hp": 80, "atk": 130, "def": 80, "spa": 60, "spd": 65, "spe": 70 },
+    "toxicroakdeso": { "hp": 83, "atk": 115, "def": 70, "spa": 105, "spd": 70, "spe": 92 },
+    "cinccinodeso": { "hp": 75, "atk": 105, "def": 75, "spa": 70, "spd": 75, "spe": 120 },
+    "lumineonalt": { "hp": 78, "atk": 69, "def": 78, "spa": 84, "spd": 86, "spe": 91 },
+    "arcaninealt": { "hp": 90, "atk": 115, "def": 85, "spa": 105, "spd": 85, "spe": 100 },
+    "machampalt": { "hp": 94, "atk": 130, "def": 89, "spa": 69, "spd": 85, "spe": 68 },
+    "jynxalt": { "hp": 70, "atk": 50, "def": 62, "spa": 124, "spd": 109, "spe": 95 },
+    "lanturnalt": { "hp": 125, "atk": 58, "def": 75, "spa": 100, "spd": 90, "spe": 67 },
+    "scolipedeazzy": { "hp": 83, "atk": 100, "def": 91, "spa": 55, "spd": 69, "spe": 112 },
+    "tsareenaalt": { "hp": 72, "atk": 120, "def": 100, "spa": 72, "spd": 100, "spe": 90 },
+    "gliscoralt": { "hp": 88, "atk": 103, "def": 125, "spa": 45, "spd": 84, "spe": 95 },
+    "silvally": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallybug": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallydark": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallydragon": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyelectric": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyfairy": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyfighting": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyfire": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyflying": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyghost": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallygrass": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyground": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyice": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallypoison": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallypsychic": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallyrock": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallysteel": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 },
+    "silvallywater": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 }
   },
   "slotRenamesByPrefix": {
     "tauros": {

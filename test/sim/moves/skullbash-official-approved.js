@@ -76,21 +76,21 @@ describe('Skull Bash damaging-action unlock and official custom moves', () => {
 		assert(Dex.formats.getRuleTable(Dex.formats.get(official)).has('obtainablemoves'));
 		assert(!Dex.formats.getRuleTable(Dex.formats.get(official)).has('obtainableabilities'));
 		assert.equal(officialMovesValidationFormat(base, 'challenge'), base);
-		const invalid = { species: 'Feraligatr', ability: 'Torrent', moves: ['aquastep'] };
+		const invalid = { species: 'Feraligatr', ability: 'Torrent', moves: ['spore'] };
 		const filler = { species: 'Mew', ability: 'No Ability', moves: ['psychic'] };
 		const result = TeamValidator.get(official).validateTeam([
 			structuredClone(invalid),
 			structuredClone(filler),
 		]);
 		assert(
-			result?.some(x => /Aqua Step/.test(x)),
+			result?.some(x => /Spore/.test(x)),
 			JSON.stringify(result)
 		);
 		assert.equal(
 			TeamValidator.get(base).validateTeam([structuredClone(invalid), structuredClone(filler)]),
 			null
 		);
-		const legal = { species: 'Roserade', ability: 'Natural Cure', moves: ['revivalblessing'] };
+		const legal = { species: 'Meowstic', ability: 'Symbiosis', moves: ['revivalblessing'] };
 		assert.equal(TeamValidator.get(official).validateTeam([legal, structuredClone(filler)]), null);
 	});
 	it('accepts Sheer Cold on both Froslass lines in official field challenges', () => {

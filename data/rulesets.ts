@@ -5392,6 +5392,11 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 		},
 	},
+	rebornmovepool: {
+		effectType: 'ValidatorRule',
+		name: 'Reborn Movepool',
+		desc: 'Enforces species-specific move removals.',
+	},
 	fightingclause: {
 		effectType: 'ValidatorRule',
 		name: 'Fighting Clause',

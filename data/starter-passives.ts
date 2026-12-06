@@ -1,10 +1,6 @@
 /** Explicit final-stage starter roster, grouped by original family affiliation. These are species traits, never selectable abilities. */
 export const StarterPassives: { [id: string]: readonly string[] } = {};
-export const ProficientPassiveForms = new Set(
-	'venusaurmega charizardmegax charizardmegaxalt charizardmegay blastoisemega meganiummega meganiummegay typhlosionmega feraligatrmega sceptilemega blazikenmega swampertmega torterramegax torterramegay infernapemega empoleonmegax empoleonmegay serperiormega emboarmega emboarmegareborn chesnaughtmega delphoxmega greninjaash greninjamega cinderacemega torterrarift torterrariftshatter greninjabond'.split(
-		' ',
-	),
-);
+export const ProficientPassiveForms = new Set(['greninjaash', 'greninjabond', 'torterrarift', 'torterrariftshatter']);
 export const StarterFamilies = {
 	overgrow: [
 		'venusaur',
@@ -94,4 +90,31 @@ for (const [passive, ids] of Object.entries(StarterFamilies)) {
 	for (const id of ids)
 		StarterPassives[id] = Object.freeze(ProficientPassiveForms.has(id) ? ['proficient'] : [passive]);
 }
+// Mega starters use their selected species passives instead of Proficient.
+Object.assign(StarterPassives, {
+	venusaurmega: ['toxicsink'],
+	charizardmegax: ['toughclaws'],
+	charizardmegaxalt: ['toughclaws'],
+	charizardmegay: ['drought'],
+	blastoisemega: ['megalauncher'],
+	meganiummega: ['megasol'],
+	meganiummegay: ['megasol'],
+	typhlosionmega: ['galvanize'],
+	feraligatrmega: ['dragonize'],
+	sceptilemega: ['lightningrod'],
+	blazikenmega: ['speedboost'],
+	swampertmega: ['swiftswim'],
+	torterramegax: ['ultraego'],
+	torterramegay: ['stamina'],
+	infernapemega: ['ultrainstinct'],
+	empoleonmegax: ['slushrush'],
+	empoleonmegay: ['swiftswim'],
+	serperiormega: ['contrary'],
+	emboarmega: ['ultraego'],
+	emboarmegareborn: ['ultraego'],
+	chesnaughtmega: ['bulletproof'],
+	delphoxmega: ['levitate'],
+	greninjamega: ['protean'],
+	cinderacemega: ['noguard'],
+});
 Object.freeze(StarterPassives);

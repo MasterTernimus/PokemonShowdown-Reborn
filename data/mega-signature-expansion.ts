@@ -1,6 +1,10 @@
 import type { MoveData } from '../sim/dex-moves';
 import type { Signature } from './stone-signatures';
 
+function higherAttackStat(user: Pokemon): 'atk' | 'spa' {
+	return user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'atk' : 'spa';
+}
+
 function restoreGlideStage(stat: 'spa' | 'spd'): NonNullable<MoveData['onAfterHit']> {
 	return function (target, source, move) {
 		if (source.isAlly(target) || source.boosts[stat] >= 0) return;
@@ -30,9 +34,25 @@ export const MegaSignatureExpansion: Record<string, Signature> = {
 	},
 	latiasmega: {
 		base: 'mistball', name: 'Mist Glide', num: 32822,
-		shortDesc: 'May lower Sp. Atk. Restores one lost Sp. Def stage once per entry.',
-		desc: '50% chance to lower Sp. Atk by one stage (100% with Eon Sanctuary). Once per entry, damaging a foe restores one lost Sp. Def stage.',
-		changes: { onAfterHit: restoreGlideStage('spd') },
+		shortDesc: 'May lower the foe’s higher Attack or Sp. Atk. Restores one lost Sp. Def stage once per entry.',
+		desc: '50% chance to lower the foe’s higher Attack or Sp. Atk by one stage (Sp. Atk on ties; 100% with Eon Sanctuary). Once per entry, damaging a foe restores one lost Sp. Def stage.',
+		changes: {
+			onModifyMove(move, _user, target) {
+				if (!target) return;
+				const stat = higherAttackStat(target);
+				const secondary = move.secondaries?.find(effect => effect.boosts?.spa && effect.boosts.spa < 0);
+				if (secondary?.boosts) {
+					delete secondary.boosts.spa;
+					secondary.boosts[stat] = -1;
+				} else if (move.secondary?.boosts?.spa && move.secondary.boosts.spa < 0) {
+					const boosts = { ...move.secondary.boosts };
+					delete boosts.spa;
+					boosts[stat] = -1;
+					move.secondary.boosts = boosts;
+				}
+			},
+			onAfterHit: restoreGlideStage('spd'),
+		},
 	},
 	latiosmega: {
 		base: 'lusterpurge', name: 'Luster Glide', num: 32823,

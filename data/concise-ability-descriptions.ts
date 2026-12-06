@@ -548,7 +548,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Poison Touch; first opposing contact HP hit per entry lowers target Speed.",
 	},
 	"patriarchswrath": {
-		"desc": "Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Whiplash grants +1 accuracy on entry and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.",
+		"desc": "Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Whiplash grants +1 critical-hit stage and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.",
 		"shortDesc": "Power Drill + Whiplash; adaptive Poison/Ground category; horn/tail +1 critical stage.",
 	},
 	"matriarchsvigil": {
@@ -612,7 +612,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Frisk + Stalwart.",
 	},
 	"plushwhiplash": {
-		"desc": "Whiplash, Technician and Fluffy: entry raises accuracy, tail attacks gain 1.5x power, Technician checks calculated power before the tail boost, contact damage is halved and Fire damage doubled.",
+		"desc": "Whiplash, Technician and Fluffy: critical-hit rate rises one stage, tail attacks gain 1.5x power, Technician checks calculated power before the tail boost, contact damage is halved and Fire damage doubled.",
 		"shortDesc": "Whiplash + Technician + Fluffy.",
 	},
 	"silkensalvo": {

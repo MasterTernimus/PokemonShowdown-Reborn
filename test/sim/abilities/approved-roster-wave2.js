@@ -138,7 +138,8 @@ describe('Approved roster follow-up', () => {
 	});
 	it('Iron Lash preserves Whiplash and adds one SpD stage per turn', () => {
 		const [p, , foe] = make('Iron Lash');
-		assert.equal(p.boosts.accuracy, 1);
+		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, foe, battle.dex.getActiveMove('tackle'), 1), 2);
 		hit('irontail', p, foe); hit('irontail', p, foe);
 		assert.equal(p.boosts.spd, 1);
 	});

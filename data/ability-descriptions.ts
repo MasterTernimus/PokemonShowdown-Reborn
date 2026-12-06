@@ -489,11 +489,11 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			"Bites have 1.5x power; 50% end-turn cure/reset and 1/4 heal; Dragon's Den changes the effect — Poison hits Poison/Steel; bites bypass protection and badly poison 30%.",
 	},
 	blackviper: {
-		desc: 'Whiplash: +1 accuracy on entry and 1.5x tail-move power. Its first tail hit against a foe each entry badly poisons that target, subject to normal status immunities.',
-		shortDesc: 'Entry gives +1 accuracy; 1.5x tail power; first tail hit each entry badly poisons.',
+		desc: 'Whiplash: +1 critical-hit stage and 1.5x tail-move power. Its first tail hit against a foe each entry badly poisons that target, subject to normal status immunities.',
+		shortDesc: '+1 critical-hit stage; 1.5x tail power; first tail hit each entry badly poisons.',
 	},
 	sirius: {
-		desc: "Biting moves have 1.5x power. At turn end, if statused, affected by a listed ailment, negatively boosted or at half HP or less, has a 50% chance to heal 1/4 max HP, cure status, clear negative stages and remove Attract, confusion, Curse, Disable, Encore, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment and Yawn. On Dragon's Den, activation is guaranteed but only cures status and heals, then raises Speed and its higher attacking stat by 1 each and lowers both defenses by 1. Poison moves, including Poison Fang, are super effective against Poison- and Steel-type Pokemon. Poison Fang has 1.5x power. Biting moves bypass protection and have a 30% chance to badly poison the target. Whiplash: +1 accuracy on entry and 1.5x tail-move power. Its first tail hit against a foe each entry badly poisons that target, subject to normal status immunities. Has Apex Venom, Dragon-type Poison Fang, +1 accuracy on entry and 1.5x tail power. Its first tail hit against a foe each entry also badly poisons it, subject to status immunities.",
+		desc: "Biting moves have 1.5x power. At turn end, if statused, affected by a listed ailment, negatively boosted or at half HP or less, has a 50% chance to heal 1/4 max HP, cure status, clear negative stages and remove Attract, confusion, Curse, Disable, Encore, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment and Yawn. On Dragon's Den, activation is guaranteed but only cures status and heals, then raises Speed and its higher attacking stat by 1 each and lowers both defenses by 1. Poison moves, including Poison Fang, are super effective against Poison- and Steel-type Pokemon. Poison Fang has 1.5x power. Biting moves bypass protection and have a 30% chance to badly poison the target. Whiplash: +1 critical-hit stage and 1.5x tail-move power. Its first tail hit against a foe each entry badly poisons that target, subject to normal status immunities. Has Apex Venom, Dragon-type Poison Fang, +1 accuracy on entry and 1.5x tail power. Its first tail hit against a foe each entry also badly poisons it, subject to status immunities.",
 		shortDesc:
 			"Bites have 1.5x power; 50% end-turn cure/reset and 1/4 heal; Dragon's Den changes the effect; Poison hits Poison/Steel; bites bypass protection and badly poison 30%.",
 	},
@@ -1711,11 +1711,11 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: '20% less attack damage; 40% less if super effective; field defenses.',
 	},
 	whiplash: {
-		desc: 'On entry, it gains +1 accuracy. Its Tail moves have their power multiplied by 1.5.',
+		desc: 'Raises the critical-hit rate by one stage. Tail moves have 1.5x power.',
 		shortDesc: 'On entry: +1 accuracy. Tail moves have 1.5x power.',
 	},
 	ironwill: {
-		desc: 'Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. The first otherwise lethal attack has a 50% chance to leave it at 1 HP. This Ability rolls only once per battle, even if the roll fails or it switches out. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Gains +1 accuracy on entry; tail moves have 1.5x power.',
+		desc: 'Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. The first otherwise lethal attack has a 50% chance to leave it at 1 HP. This Ability rolls only once per battle, even if the roll fails or it switches out. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Raises the critical-hit rate by one stage; tail moves have 1.5x power.',
 		shortDesc:
 			'20%/40% less attack damage; one survival roll; heals each turn; +1 accuracy; 1.5x tail power.',
 	},
@@ -1777,9 +1777,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Heals 1/3 HP on switching out.',
 	},
 	relentlesshunt: {
-		desc: "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Its moves with 60 or less Base Power gain +1 priority; Cold Eclipse raises the threshold to 80 without stacking another priority boost. In Fairy Tale, Big Top, Dragon's Den, Mountain, Snowy Mountain, or Cold Eclipse, its damaging moves deal 2x damage, applied once. In Desert, Rocky, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena, or New World, its damaging moves deal 1.5x damage.",
+		desc: "Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Its moves with 60 or less Base Power gain +1 priority; Cold Eclipse raises the threshold to 80. Priority-boosted moves gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 		shortDesc:
-			'Airborne; immune to Ground attacks unless grounded — moves <=60 BP gain +1 priority; boosted fields give 1.5x or 2x damage.',
+			'Airborne; moves <=60 BP gain +1 priority; listed fields give 1.3x power.',
 	},
 	rockhead: {
 		desc: 'Prevents move recoil except Struggle. Crash and Life Orb damage still apply.',
@@ -2239,8 +2239,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Lightning Rod. Special Electric hits break Light Screen and Aurora Veil.',
 	},
 	razorcurrent: {
-		desc: 'On entry, summons rain for 5 turns, or 8 with Damp Rock. Biting moves have 1.5x power. Gains +1 Speed at the end of each full turn it spends active.',
-		shortDesc: 'Summons rain on entry; Bites have 1.5x power; +1 Speed after each full active turn.',
+		desc: 'Drizzle, Strong Jaw and Speed Boost. Summons rain on entry, biting moves have 1.5x power, and Speed rises each full active turn.',
+		shortDesc: 'Rain, stronger bites and end-of-turn Speed boosts.',
 	},
 	rainsovereign: {
 		desc: 'Sets Rain for 8 turns on entry. Electric, Water and Flying moves receive STAB. Once per turn, after one of those moves damages opposing HP, heals the living active ally with the lowest HP percentage by 1/16 max HP. Heals itself when no living active ally exists.',
@@ -2682,7 +2682,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Double Speed in rain and water fields — foes with lowered Speed cannot use priority against its side.',
 	},
 	ironlash: {
-		desc: 'On entry, it gains +1 accuracy. Its Tail moves have their power multiplied by 1.5. Gains +1 accuracy on entry and tail moves have 1.5x power. Once per turn, damaging a foe with a tail move also raises its Sp. Def by 1 stage.',
+		desc: 'Raises the critical-hit rate by one stage. Tail moves have 1.5x power. Once per turn, damaging a foe with a tail move also raises its Sp. Def by 1 stage.',
 		shortDesc:
 			'On entry: +1 accuracy. Tail moves have 1.5x power — tail hits raise Sp. Def once per turn.',
 	},
@@ -3964,11 +3964,6 @@ Object.assign(AbilityDescriptionOverrides, {
 	deepchill: {
 		...AbilityDescriptionOverrides.deepchill,
 	},
-	venamskiss: {
-		desc: "Poison attacks treat Steel typing as a weakness, with other typing counted normally, and actual opposing HP damage attempts regular poison even on Steel/Poison types. They drain one-third actual HP damage against any foe, capped at 1/4 base max HP per turn. Foes poisoned before the attack are also heal-blocked through the following turn. Ability drain is not added to draining moves; Heal Block and Liquid Ooze apply. Active poisoned foes have 0.75x Speed; multiple holders do not stack. Full local Shed Skin: at turn end, when statused, affected by a listed ailment, negatively boosted or at half HP or less, has a 50% chance to cure status (including frostbite), clear negative stages, remove Attract, confusion, Curse, Disable, Encore, Heal Block, Leech Seed, Nightmare, Perish Song, Taunt, Torment and Yawn, and heal 1/4 max HP. On Dragon's Den, eligible activation is guaranteed; instead it cures status, heals 1/4 max HP, raises its higher staged attacking stat by 1 (Attack on ties), and lowers both defenses by 1 without clearing other ailments or negative stages.",
-		shortDesc:
-			'Poison attacks treat Steel typing as a weakness, with other typing counted normally, and actual opposing HP damage attempts regular poison even on Steel/Poison types.',
-	},
 	dredger: {
 		desc: "Once per turn after its Ground attack deals opposing HP damage, removes one layer of its side's Spikes, or one Toxic Spikes layer if no Spikes remain. No other hazards are removed. Multihit and spread attacks activate once.",
 		shortDesc:
@@ -4076,13 +4071,8 @@ if (AbilityDescriptionOverrides.pulseeruption) {
 	).replace(/5 turns|five turns|5-turn/g, '3 turns');
 }
 
-for (const [id, shortDesc] of Object.entries({
-	venamskiss:
-		'Shed Skin; Poison hits drain any foe (up to 1/4 base HP/turn); pre-poisoned foes are heal-blocked. Poisoned foes are slower.',
-	dredger:
-		'First Ground HP hit each turn removes one own Spikes layer, then Toxic Spikes if none remain.',
-}))
-	AbilityDescriptionOverrides[id].shortDesc = shortDesc;
+AbilityDescriptionOverrides.dredger.shortDesc =
+	'First Ground HP hit each turn removes one own Spikes layer, then Toxic Spikes if none remain.';
 
 AbilityDescriptionOverrides.pulseblockade = {
 	desc: 'On entry, sets Snowy Mountain Field for 3 turns. While active and effective, prevents other fields from being created or replacing the current field. Auras, natural field expiry, and restoration of an underlying field still work. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Avalugg-Pulse always uses Avalanche, Earthquake, Hammer Arm, and Heavy Slam; it cannot use Recover. Its field creation or refresh lasts exactly 3 turns; Amplifield Rock does not extend it.',
@@ -4232,7 +4222,7 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Mold Breaker; eligible attacks hit twice; stronger contact moves; hits Ghosts.',
 	},
 	ironwill: {
-		desc: 'Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Gains +1 accuracy on entry; tail moves have 1.5x power.',
+		desc: 'Takes 20% less attack damage, plus a further 25% reduction against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern (40% total). Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Raises the critical-hit rate by one stage; tail moves have 1.5x power.',
 		shortDesc: 'Prism Armor, Self-Sufficient and Whiplash.',
 	},
 	calderacore: {
@@ -4240,8 +4230,8 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Drought + Magma Armor.',
 	},
 	razorcurrent: {
-		desc: 'On entry, summons rain for 5 turns, or 8 with Damp Rock. Gains +1 Speed at the end of each full turn it spends active.',
-		shortDesc: 'Summons rain; gains Speed each full active turn.',
+		desc: 'Drizzle, Strong Jaw and Speed Boost. Summons rain on entry, biting moves have 1.5x power, and Speed rises each full active turn.',
+		shortDesc: 'Rain, stronger bites and end-of-turn Speed boosts.',
 	},
 });
 // Full local behavior, including field and fainting effects, is retained by this composite.
@@ -4282,9 +4272,8 @@ AbilityDescriptionOverrides.auraguard = {
 };
 AbilityDescriptionOverrides.auraprecision = AuraPrecisionDescription;
 AbilityDescriptionOverrides.predator = {
-	shortDesc:
-		'1.3x timing power, or 1.5x on rocky fields or against authority/Ultra abilities; no stacking.',
-	desc: "Attacks have 1.5x power against active Ultra Ego, Ultra Instinct and composites containing them. In this matchup only, ignores positive Defense and Special Defense stages and those Ultra damage reductions; negative stages, unrelated defenses and post-hit healing remain. This replaces its first-action bonus and is disabled when the Ultra component is suppressed, including Bewitched Woods, Haunted and Holy Terrain. Against Neutralization, or Royal Decree/Empress without active Neutralization, attacks also have 1.5x power. Otherwise newly switched or pending-action targets take 1.3x power, or 1.5x on Mountain/Snowy Mountain/Rocky. Fairy Tale/Dragon's Den/Big Top use the ordinary 1.3x bonus. Predator's bonuses never stack and never exceed 1.5x. Reverses received stat-stage changes without stacking with Contrary.",
+	shortDesc: 'Reverses stat changes; boosted damage against authority users and fresh foes.',
+	desc: 'Reverses received stat-stage changes without stacking with Contrary. Its regular damage boosts apply against authority users and newly switched or pending-action targets; no special bonus or defense bypass applies against Ultra Ego or Ultra Instinct.',
 };
 AbilityDescriptionOverrides.divinemockery = {
 	shortDesc: 'Hydra Bond, Mold Breaker and extra Water STAB.',
@@ -4365,10 +4354,6 @@ Object.assign(AbilityDescriptionOverrides, IllusionDescriptions);
 import { NidoDescriptions } from './nido-approved';
 Object.assign(AbilityDescriptionOverrides, NidoDescriptions);
 
-AbilityDescriptionOverrides.relentlesshunt.desc = AbilityDescriptionOverrides.relentlesshunt.desc
-	.replace('In Fairy Tale,', 'In Rocky, Fairy Tale,')
-	.replace('In Desert, Rocky, Forest,', 'In Desert, Forest,');
-AbilityDescriptionOverrides.relentlesshunt.shortDesc += ' Rocky Field gives 2x power.';
 AbilityDescriptionOverrides.voidomen.desc +=
 	' While active, grants other actual allies full local Serene Grace: doubles secondary-effect chances and removes charging turns. This grant does not stack with their own Serene Grace or multiple providers; it ends when the provider leaves, faints or is suppressed.';
 AbilityDescriptionOverrides.voidomen.shortDesc += ' Grants allies Serene Grace, once.';
@@ -4596,7 +4581,7 @@ Object.assign(AbilityDescriptionOverrides, StunfiskDescriptions);
 
 AbilityDescriptionOverrides.blackviper = {
 	shortDesc: 'Whiplash + Shed Skin; first tail hit each entry badly poisons.',
-	desc: 'Full local Whiplash and Shed Skin. Gains +1 accuracy on entry and 1.5x tail-move power; the first opposing HP-damaging tail hit each entry attempts bad poison. Shed Skin has one 50% end-turn activation chance when statused, afflicted, negatively boosted or at half HP or less: heals 1/4 max HP, cures status, removes its listed ailments and clears negative stages. Has its guaranteed Dragon’s Den behavior. Sirius executes its inherited Shed Skin only once.',
+	desc: 'Full local Whiplash and Shed Skin. Raises the critical-hit rate by one stage and grants 1.5x tail-move power; the first opposing HP-damaging tail hit each entry attempts bad poison. Shed Skin has one 50% end-turn activation chance when statused, afflicted, negatively boosted or at half HP or less: heals 1/4 max HP, cures status, removes its listed ailments and clears negative stages. Has its guaranteed Dragon’s Den behavior.',
 };
 
 import { LoreEntryDescriptions } from './lore-entry-approved';
@@ -4812,7 +4797,7 @@ Object.assign(AbilityDescriptionOverrides, {
 	},
 	twilightinstinct: {
 		shortDesc: 'Ultra Instinct + Opportunist.',
-		desc: "Copies opposing stat boosts. Ultra Instinct boosts attacks by 1.3x against foes still queued to move or that switched in this turn, except foes with Battle Bond. When that boost applies, it takes precedence over Dusk Lycanroc's Tough Claws. Otherwise, Tough Claws gives contact moves its usual 1.3x power. Ultra Instinct also prevents flinching, Intimidate and opposing accuracy drops, guards against the first attack each turn, and heals after damaging a foe. Ultra Ego cannot bypass active Ultra Instinct.",
+		desc: "Copies opposing stat boosts. Ultra Instinct boosts attacks by 1.2x against foes still queued to move or that switched in this turn. It also prevents flinching, Intimidate and opposing accuracy drops, guards against the first attack each turn, and heals after damaging a foe. Ultra Ego cannot bypass active Ultra Instinct.",
 	},
 	forsakensleeper: {
 		shortDesc: 'Comatose + Soundproof + Rattled.',
@@ -5183,3 +5168,63 @@ import { reserveDescriptions, reserveSummaries } from './legendary-reserves';
 for (const [id, desc] of Object.entries(reserveDescriptions)) {
 	AbilityDescriptionOverrides[id] = { shortDesc: reserveSummaries[id], desc };
 }
+
+AbilityDescriptionOverrides.waterbarrage = {
+	shortDesc: 'Shell Armor + Rain Dish.',
+	desc: AbilityDescriptionOverrides.shellarmor.desc + ' ' + AbilityDescriptionOverrides.raindish.desc,
+};
+AbilityDescriptionOverrides.siegelauncher = {
+	shortDesc: 'Tidal Monarch + Stalwart.',
+	desc: AbilityDescriptionOverrides.waterbarrage.desc + ' ' + AbilityDescriptionOverrides.stalwart.desc,
+};
+AbilityDescriptionOverrides.astralwitchcraft = {
+	shortDesc: 'Afflictions and Mystical Fire/Hexfire drops build Hex Pressure; charges boost, heal and empower a hex.',
+	desc: 'Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per turn, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally.',
+};
+AbilityDescriptionOverrides.blazemastery = {
+	shortDesc: 'Striker + Flying STAB + Flame Body.',
+	desc: 'Striker boosts its qualifying moves, Flying-type moves receive STAB, and contact attackers can be burned by Flame Body.',
+};
+AbilityDescriptionOverrides.flyingstab = {
+	shortDesc: 'Flying-type moves receive STAB.',
+	desc: 'Flying-type moves receive the standard 1.5× STAB bonus even when the user is not Flying-type.',
+};
+AbilityDescriptionOverrides.falsebouquet = {
+	shortDesc: 'Prankster; Flower Trick can seed a foe once per entry.',
+	desc: 'Status moves gain Prankster priority. Flower Trick can Leech Seed a non-Grass foe once per entry.',
+};
+AbilityDescriptionOverrides.funeralchoir = {
+	shortDesc: 'Sound attacks heal with fallen allies and gain 1.1× power.',
+	desc: 'Damaging sound moves restore HP based on fainted teammates, up to 1/8 max HP once per turn. While a teammate is fainted, damaging Ghost moves become sound moves and sound attacks gain 1.1× power.',
+};
+AbilityDescriptionOverrides.festivalstep = {
+	shortDesc: 'Dance hits clear negative stages; first dance hit per entry raises Speed.',
+	desc: 'A damaging dance move clears the user’s negative stat stages. The first dance move to damage a foe each time it enters also raises Speed by 1.',
+};
+const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
+	toxicbloom: ['Verdant Monarch + Self Sufficient.', 'pollenbloom', 'selfsufficient'],
+	atrocity: ['Blazing Monarch + Fire Ward.', 'unboundblaze', 'fireward'],
+	draconicforce: ['Bites have 1.5x power. Contact attackers lose 1/8 max HP.', 'strongjaw', 'roughskin'],
+	primalego: ['Heals adjacent allies on entry and protects the team from move restrictions.', 'hospitality', 'aromaveil'],
+	terraresolve: ['Prevents forced switching and reduces attack damage.', 'suctioncups', 'solidrock'],
+	burningspirit: ['Magma Armor + Flame Body.', 'magmaarmor', 'flamebody'],
+	monarchofice: ['Competitive.', 'competitive'],
+	emperorsresolve: ['Competitive.', 'competitive'],
+	burningego: ['Flame Body + Magma Armor.', 'flamebody', 'magmaarmor'],
+	queensguard: ['Shed Skin + Intimidate.', 'shedskin', 'intimidate'],
+	shadowcurrent: ['Technician + Anticipation + Infiltrator.', 'technician', 'anticipation', 'infiltrator'],
+	perfectstriker: ['Kicks have 1.4x power. Libero changes its type before it moves.', 'striker', 'libero'],
+	wrathshield: ['Dauntless Shield + Self Repair.', 'dauntlessshield', 'selfrepair'],
+	sunsovereign: ['Infernal Dominion + White Smoke.', 'infernaldominion', 'whitesmoke'],
+};
+for (const [id, [shortDesc, ...parts]] of Object.entries(starterPackageDescriptions)) {
+	AbilityDescriptionOverrides[id] = {
+		shortDesc,
+		desc: parts.map(part => AbilityDescriptionOverrides[part].desc).join(' '),
+	};
+}
+
+export const StarterPackageTextIds = [
+	...Object.keys(starterPackageDescriptions), 'waterbarrage', 'siegelauncher', 'astralwitchcraft',
+	'blazemastery', 'flyingstab', 'falsebouquet', 'funeralchoir', 'festivalstep',
+];

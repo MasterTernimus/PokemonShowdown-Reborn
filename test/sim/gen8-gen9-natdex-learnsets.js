@@ -3,10 +3,11 @@
 const assert = require('./../assert');
 const { CustomLearnsetRemovals, Learnsets } = require('./../../dist/data/learnsets');
 const { Gen8Gen9NatDexLearnsets } = require('./../../dist/data/natdex-gen8-gen9-learnsets');
+const { ApprovedFormMoveExclusions } = require('../../dist/data/approved-movepool-cuts');
 const { November16MoveRemovals } = require('../../dist/data/nov16-movepool-removals');
 
 function intentionallyRemoved(species, move) {
-	return move === 'terablast' || (move === 'decorate' && species !== 'alcremie') ||
+	return ApprovedFormMoveExclusions[species]?.includes(move) || move === 'terablast' || (move === 'decorate' && species !== 'alcremie') ||
 		(['corsola', 'corsolaalt'].includes(species) && ['hex', 'nightshade', 'willowisp', 'trickroom', 'shadowball'].includes(move)) ||
 		(CustomLearnsetRemovals[species] || []).includes(move) || !!November16MoveRemovals[species]?.includes(move);
 }

@@ -19,7 +19,6 @@ import { updateStarterBoostIndicators } from './starter-boost-indicators';
 import { updateCocoonIndicator } from './cocoon-indicator';
 import { takeCrescentSubDamage } from './crescent-rend';
 import {
-	adaptiveZHit,
 	adaptiveMoveView,
 	adaptiveDisplay,
 	adaptiveMoveSnapshot,
@@ -1125,23 +1124,6 @@ export class Battle {
 		const parentEvent = this.event;
 		this.event = { id: eventid, target, source, effect: sourceEffect, modifier: 1 };
 		this.eventDepth++;
-		const damagingZ =
-			sourceEffect?.effectType === 'Move' && sourceEffect.isZ && sourceEffect.category !== 'Status';
-		const defendingStat = eventid === 'ModifyDef' || eventid === 'ModifySpD';
-		const zDefender = defendingStat || eventid === 'Damage' ? target : source;
-		const unmitigatedZ =
-			damagingZ &&
-			zDefender instanceof Pokemon &&
-			adaptiveZHit(zDefender, sourceEffect) &&
-			(defendingStat ||
-				[
-					'BasePower',
-					'ModifyAtk',
-					'ModifySpA',
-					'WeatherModifyDamage',
-					'ModifyDamage',
-					'Damage',
-				].includes(eventid));
 		const zMoveDamageModifier =
 			eventid.endsWith('ModifyDamage') &&
 			sourceEffect?.effectType === 'Move' &&
@@ -1416,20 +1398,6 @@ export class Battle {
 					returnVal,
 					previousModifier,
 				);
-			}
-			if (unmitigatedZ) {
-				if (
-					defendingStat ?
-						this.event.modifier > previousModifier :
-						this.event.modifier < previousModifier
-				)
-					this.event.modifier = previousModifier;
-				if (
-					typeof returnVal === 'number' &&
-					typeof args[0] === 'number' &&
-					(defendingStat ? returnVal > args[0] : returnVal < args[0])
-				)
-					returnVal = args[0];
 			}
 			if (
 				zMoveDamageModifier &&
@@ -2096,7 +2064,6 @@ export class Battle {
 		defender: Pokemon,
 		blockStatus = true,
 	) {
-		if (adaptiveZHit(defender, move)) return true;
 		// One target-local final reduction, even when another package also removes protection.
 		if (
 			move.quarterContactProtect ||

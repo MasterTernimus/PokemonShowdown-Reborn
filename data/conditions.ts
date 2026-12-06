@@ -1,5 +1,4 @@
 import { categoryPower } from '../sim/signature-category-power';
-import { adaptiveZHit } from '../sim/adaptive-cycle';
 import { resolveUltraEgoCombat } from '../sim/ultra-rivalry';
 import { updatePreparedIndicator } from './grand-strategy';
 import { updateRelicArmorIndicator } from './relic-armor';
@@ -155,7 +154,14 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 	crossfirecharge: { name: 'Crossfire charge', noCopy: true },
 
 	dredgerturn: { name: 'Dredger turn', noCopy: true, duration: 1 },
-	venamskissturn: { name: 'venamskissturn', noCopy: true, duration: 1 },
+	rivalmaliceactive: {
+		name: 'rivalmaliceactive', noCopy: true,
+		onStart(pokemon) {
+			this.add('-start', pokemon, 'Rival Malice', '[silent]');
+			this.add('-message', pokemon.name + "'s Rival Malice raised its Speed to 1.5x while a foe is poisoned!");
+		},
+		onEnd(pokemon) { this.add('-end', pokemon, 'Rival Malice', '[silent]'); },
+	},
 	relicarmoractive: {
 		name: 'relicarmoractive',
 		noCopy: true,
@@ -1814,7 +1820,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		duration: 0,
 		onTryMovePriority: 1,
 		onTryMove(attacker, defender, move) {
-			if (adaptiveZHit(defender, move)) return;
 			if (move.type === 'Fire' && move.category !== 'Status') {
 				this.debug('Primordial Sea fire suppress');
 				this.add('-fail', attacker, move, '[from] Primordial Sea');
@@ -1904,7 +1909,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		duration: 0,
 		onTryMovePriority: 1,
 		onTryMove(attacker, defender, move) {
-			if (adaptiveZHit(defender, move)) return;
 			if (move.type === 'Water' && move.category !== 'Status') {
 				this.debug('Desolate Land water suppress');
 				this.add('-fail', attacker, move, '[from] Desolate Land');
@@ -2742,6 +2746,16 @@ Object.assign(Conditions, LoreConditions);
 Conditions.lastbloom = { name: 'Last Bloom' };
 Conditions.tyrantlegacy = { name: 'Tyrant Legacy' };
 Conditions.harborpassage = { name: 'Harbor Passage' };
+Conditions.hexpressure = {
+	name: 'Hex Pressure 1/2', noCopy: true,
+	onStart(pokemon) { this.add('-start', pokemon, 'Hex Pressure 1/2'); },
+	onEnd(pokemon) { this.add('-end', pokemon, 'Hex Pressure 1/2'); },
+};
+Conditions.hexpressureready = {
+	name: 'Hex Pressure 2/2', noCopy: true,
+	onStart(pokemon) { this.add('-start', pokemon, 'Hex Pressure 2/2'); },
+	onEnd(pokemon) { this.add('-end', pokemon, 'Hex Pressure 2/2'); },
+};
 
 Conditions.risingmomentum = {
 	name: 'Rising Momentum',

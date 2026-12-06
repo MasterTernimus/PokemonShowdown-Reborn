@@ -46,7 +46,7 @@ describe('Passive and selected component separation', () => {
 			const s = Dex.species.get(row.id);
 			if (row.id === 'empoleonmega') {
 				assert.equal(s.id, 'empoleonmegay');
-				assert.deepEqual(s.passives, ['proficient']);
+				assert.deepEqual(s.passives, ['swiftswim']);
 				assert.deepEqual(s.abilities, { 0: 'Imperial Eternal' });
 				continue;
 			}
@@ -85,15 +85,9 @@ describe('Passive and selected component separation', () => {
 							selected(row.id, slot.slot, slot.name);
 				const [p] = setup(row.id, name);
 				for (const component of slot.overlap) {
-					if (
-						row.id.endsWith('gmax') &&
-						component === 'proficient' &&
-						require('../../../dist/data/starter-passives').StarterPassives[row.id]
-					) {
-						assert.deepEqual(
-							p.getPassives(),
-							require('../../../dist/data/starter-passives').StarterPassives[row.id]
-						);
+					const approved = require('../../../dist/data/starter-passives').StarterPassives[p.species.id];
+					if (component === 'proficient' && approved && !approved.includes('proficient')) {
+						assert.deepEqual(p.getPassives(), approved);
 						assert(!p.hasAbilityOrPassive('proficient'));
 						continue;
 					}

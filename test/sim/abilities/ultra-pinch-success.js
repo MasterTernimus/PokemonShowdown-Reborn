@@ -4,7 +4,7 @@ const common = require('../../common');
 describe('Ultra Ego recovery at low HP', () => {
 	let battle;
 	afterEach(() => battle?.destroy());
-	for (const ability of ['Ultra Ego', 'Burning Ego', 'Terra Ascendant', 'Perfect Ego'])it(ability + ' heals each subsequent attacking turn after Heal Block wears off', () => {
+	for (const ability of ['Ultra Ego', 'Dusk Ego', 'Perfect Ego'])it(ability + ' heals each subsequent attacking turn after Heal Block wears off', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 			[{ species: 'Mew', ability, moves: ['tackle'] }],
 			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],

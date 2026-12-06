@@ -57,11 +57,13 @@ describe('Composite and field audit fixes', () => {
 		});
 	}
 	for (const ability of ['Sirius', 'Whiplash']) {
-		it(ability + ' grants one accuracy stage on entry', () => {
+		it(ability + ' raises critical-hit rate by one stage across turns', () => {
 			const p = setup(ability);
-			assert.equal(p.boosts.accuracy, 1);
+			assert.equal(p.boosts.accuracy, 0);
+			assert.equal(battle.runEvent('ModifyCritRatio', p, battle.p2.active[0], battle.dex.getActiveMove('tackle'), 1), 2);
 			battle.makeChoices('move splash', 'move splash');
-			assert.equal(p.boosts.accuracy, 1);
+			assert.equal(p.boosts.accuracy, 0);
+			assert.equal(battle.runEvent('ModifyCritRatio', p, battle.p2.active[0], battle.dex.getActiveMove('tackle'), 1), 2);
 		});
 	}
 	for (let stage = 1; stage <= 5; stage++) {

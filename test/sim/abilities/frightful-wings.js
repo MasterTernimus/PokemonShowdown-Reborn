@@ -14,15 +14,15 @@ describe('Approved Swellow and Masquerain', () => {
 	}
 	it('effective stats and approved hidden slot', () => {
 		assert.deepEqual(Dex.species.get('swellow').baseStats, {
-			hp: 75,
-			atk: 95,
+			hp: 70,
+			atk: 90,
 			def: 65,
-			spa: 100,
+			spa: 90,
 			spd: 60,
-			spe: 135,
+			spe: 130,
 		});
 		const m = Dex.species.get('masquerain');
-		assert.deepEqual(m.baseStats, { hp: 80, atk: 50, def: 80, spa: 110, spd: 90, spe: 100 });
+		assert.deepEqual(m.baseStats, { hp: 78, atk: 60, def: 72, spa: 104, spd: 89, spe: 92 });
 		assert.deepEqual(m.abilities, { 0: 'Frightful Wings', 1: 'Scale Shelter', H: 'Storm Drain' });
 	});
 	it('normal entry Intimidate and component identity', () => {

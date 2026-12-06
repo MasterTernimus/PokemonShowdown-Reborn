@@ -13,8 +13,8 @@ describe('Toxic Spines custom effects', () => {
 
 	it('should expose Toxapex stats and abilities', () => {
 		const toxapex = Dex.species.get('Toxapex');
-		assert.deepEqual(toxapex.baseStats, { hp: 85, atk: 73, def: 152, spa: 63, spd: 142, spe: 35 });
-		assert.equal(Object.values(toxapex.baseStats).reduce((sum, stat) => sum + stat, 0), 550);
+		assert.deepEqual(toxapex.baseStats, { hp: 65, atk: 70, def: 152, spa: 61, spd: 142, spe: 35 });
+		assert.equal(Object.values(toxapex.baseStats).reduce((sum, stat) => sum + stat, 0), 525);
 		assert.deepEqual(toxapex.abilities, { 0: 'Battle Armor', 1: 'Toxic Spines', H: 'Regenerator' });
 	});
 

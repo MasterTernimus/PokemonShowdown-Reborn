@@ -252,7 +252,7 @@ export const AuditCleanupDescriptions: { [id: string]: { shortDesc: string, desc
 	},
 	plushwhiplash: {
 		shortDesc: 'Whiplash + Technician.',
-		desc: 'Entry raises accuracy by 1. Tail attacks gain 1.5x power. Technician checks effective power before the tail boost: moves with 60 or less power (80 on Factory) gain 1.5x power.',
+		desc: 'Critical-hit rate rises one stage. Tail attacks gain 1.5x power. Technician checks effective power before the tail boost: moves with 60 or less power (80 on Factory) gain 1.5x power.',
 	},
 	resonanceforce: {
 		shortDesc: 'Side sound moves gain 1.5x power; allies avoid allied damaging sound moves.',

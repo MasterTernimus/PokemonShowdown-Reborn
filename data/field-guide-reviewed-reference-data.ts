@@ -19,7 +19,7 @@ export const ReviewedReferenceDetails = {
 				"Forest, Grassy Field and Stage 2 Flower Garden prevent major status and Yawn without requiring sun. This does not cure an existing status. Rest cannot inflict its required sleep while this protection applies; Utility Umbrella affects the weather alternative, not the field condition.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"sapsipper": [
 				"At turn end, Forest heals 1/8 base max HP and Grassy Field heals 1/16. A Grass attack is not required; absorption and its offensive boosts remain separate.",
@@ -185,7 +185,7 @@ export const ReviewedReferenceDetails = {
 				"Standard Darmanitan is forced into Zen on Ashen Beach or Psychic Field; Galarian Darmanitan is forced into Galar-Zen on Icy, Snowy Mountain or Cold Eclipse. These checks run on entry, field change and turn end, regardless of HP. Transformed Pokémon are excluded. Outside the matching fields, the usual half-HP form condition applies.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"battlefervor": [
 				"Ashen Beach, New World, Starlight Arena and Cold Eclipse add flinch immunity and protection from externally lowered stat stages. Cold Eclipse entry also attempts -1 Speed against foes, blocked by Substitute. Bewitched Woods, Haunted and Holy disable these benefits along with its ordinary power, defensive, berry/seed and retaliation effects; Holy does not grant the listed defensive benefits.",
@@ -266,7 +266,7 @@ export const ReviewedReferenceDetails = {
 				"At each turn end on Cave or Desert, attempts to heal 1/16 base max HP and prints that the holder swallowed the rocks. Healing prevention or full HP can prevent recovery. Ground-move absorption remains its ordinary separate 1/4-HP effect.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"dryskin": [
 				"Field recovery is independent of weather recovery: 1/16 base max HP each turn on Underwater, Swamp, Misty or grounded Water Surface; 1/8 on Murkwater for a grounded Poison type. Corrosive Mist heals Poison types by 1/8, damages non-Poison/non-Steel holders by 1/8, and leaves Steel types unaffected. Desert deals 1/8 each turn. Successful Water Surface/Underwater healing prints “absorbed some of the water!”; successful Murkwater healing prints “is healed by the poisoned water!”.",
@@ -500,7 +500,7 @@ export const ReviewedReferenceDetails = {
 				"Delegates the full Power Drill field package: drill/horn moves receive 2× power and bypass protection on Rocky, Mountain, Snowy Mountain, Cave and Volcanic. Its separate positive-defense-stage bypass remains. Native Power Drill is not applied twice.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"windysurge": [
 				"On Mountain, Snowy Mountain or Cold Eclipse entry, also attempts to summon strong winds, unless Desolate Land or Primordial Sea is active. Its two-turn Tailwind still applies. Refreshing an existing Tailwind attempts +1 Special Attack for Wind Power/Hisuian Vanguard allies and +1 Attack for Wind Rider/Unova Vanguard/Scarecrow allies.",
@@ -724,7 +724,7 @@ export const ReviewedReferenceDetails = {
 				"Burning, Superheated and Volcanic grant +6 Speed on entry. Water Surface, Underwater and Volcanic grant +1 Speed each turn. Murkwater alone does not grant the turn-end Speed boost. Midnight Zone entry changes the holder to Water when allowed. Full Magma Armor is also delegated, including its entry defenses, weather/status rules and Dragon’s Den Fire immunity.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"dryskin": [
 				"Field recovery is independent of weather recovery: 1/16 base max HP each turn on Underwater, Swamp, Misty or grounded Water Surface; 1/8 on Murkwater for a grounded Poison type. Corrosive Mist heals Poison types by 1/8, damages non-Poison/non-Steel holders by 1/8, and leaves Steel types unaffected. Desert deals 1/8 each turn. Successful Water Surface/Underwater healing prints “absorbed some of the water!”; successful Murkwater healing prints “is healed by the poisoned water!”.",
@@ -1322,7 +1322,7 @@ export const ReviewedReferenceDetails = {
 				"Burning, Superheated, Dragon’s Den and Volcanic grant +1 Defense each turn. The ordinary Fire-move absorption still grants +2 Defense separately when hit.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"soulfire": [
 				"Haunted and Cold Eclipse grant +1 Defense and Sp. Def on entry. Haunted, Burning, Volcanic and Bewitched Woods grant +1 Attack and Sp. Atk each turn. These are additional to ordinary Fire/Ghost redirection, absorption and attack rules.",
@@ -1459,7 +1459,7 @@ export const ReviewedReferenceDetails = {
 				"Burning, Superheated, Dragon’s Den and Volcanic grant +1 Defense each turn. The ordinary Fire-move absorption still grants +2 Defense separately when hit.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"armorize": [
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
@@ -1548,7 +1548,7 @@ export const ReviewedReferenceDetails = {
 				"Fairy Tale, Starlight Arena, New World, Burning, Volcanic, Superheated and Cold Eclipse grant +1 Defense and Sp. Def on entry. Snowy Mountain, Icy and Cold Eclipse add Ice typing while this is the active ability, except for Abysseon and Divineon; this is not a blanket passive typing grant. Its ordinary self-burn, burn recovery and opposing chip remain separate.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"queenlymajesty": [
 				"Damaging attacks deal 1.5× damage on Fairy Tale. On Chessboard the same bonus applies only when the attacker does not have the Queen role. Its protection against opposing priority attacks remains.",
@@ -1737,7 +1737,7 @@ export const ReviewedReferenceDetails = {
 				"Entry on Holy, Crystal Cavern, Dark Crystal Cavern, New World, Starlight Arena, Cave, Volcanic or Desert grants +1 Defense and Sp. Def. Its weather-setting call uses Hail, despite older prose calling it Snow. Effective Hail or Snow enables its ordinary never-miss Electric attacks and weather-based defenses; the field bonus itself does not require weather.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"stalwart": [
 				"On entry, gains +1 Special Attack on Chessboard, Fairy Tale, New World and Starlight Arena. Moves still ignore redirection; Stalwart also protects against Cave collapse.",
@@ -1875,7 +1875,7 @@ export const ReviewedReferenceDetails = {
 				"Entry on Holy, Crystal Cavern, Dark Crystal Cavern, New World, Starlight Arena, Cave, Volcanic or Desert grants +1 Defense and Sp. Def. Its weather-setting call uses Hail, despite older prose calling it Snow. Effective Hail or Snow enables its ordinary never-miss Electric attacks and weather-based defenses; the field bonus itself does not require weather.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"stalwart": [
 				"On entry, gains +1 Special Attack on Chessboard, Fairy Tale, New World and Starlight Arena. Moves still ignore redirection; Stalwart also protects against Cave collapse.",
@@ -2001,7 +2001,7 @@ export const ReviewedReferenceDetails = {
 				"Burning, Superheated, Dragon’s Den and Volcanic grant +1 Defense each turn. The ordinary Fire-move absorption still grants +2 Defense separately when hit.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 		},
 		"moves": {
@@ -2037,7 +2037,7 @@ export const ReviewedReferenceDetails = {
 				"Delegates the full Power Drill field package: drill/horn moves receive 2× power and bypass protection on Rocky, Mountain, Snowy Mountain, Cave and Volcanic. Its separate positive-defense-stage bypass remains. Native Power Drill is not applied twice.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"punkrock": [
 				"Sound moves have 1.5× power here instead of the usual 1.3×; incoming sound-move damage remains halved.",
@@ -2232,7 +2232,7 @@ export const ReviewedReferenceDetails = {
 				"Delegates the full Power Drill field package: drill/horn moves receive 2× power and bypass protection on Rocky, Mountain, Snowy Mountain, Cave and Volcanic. Its separate positive-defense-stage bypass remains. Native Power Drill is not applied twice.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"windysurge": [
 				"On Mountain, Snowy Mountain or Cold Eclipse entry, also attempts to summon strong winds, unless Desolate Land or Primordial Sea is active. Its two-turn Tailwind still applies. Refreshing an existing Tailwind attempts +1 Special Attack for Wind Power/Hisuian Vanguard allies and +1 Attack for Wind Rider/Unova Vanguard/Scarecrow allies.",
@@ -2271,7 +2271,7 @@ export const ReviewedReferenceDetails = {
 				"Delegates the full Power Drill field package: drill/horn moves receive 2× power and bypass protection on Rocky, Mountain, Snowy Mountain, Cave and Volcanic. Its separate positive-defense-stage bypass remains. Native Power Drill is not applied twice.",
 			],
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"rockypayload": [
 				"Rocky Payload gives its usual 1.5× attacking-stat bonus. Rocky Field separately boosts Rock move power by 1.5×.",
@@ -2292,7 +2292,7 @@ export const ReviewedReferenceDetails = {
 	"bigtopterrain": {
 		"abilities": {
 			"relentlesshunt": [
-				"Attacks that gain priority from Relentless Hunt gain 1.5× power.",
+				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"dancer": [
 				"On Big Top, after a copied Dancer/Performer action processes a stat change with no positive stages in that change, the Pokémon receiving the stat change also gains +1 Attack and Sp. Atk. A copied stat change already containing a positive boost does not receive this bonus. Ordinary dance-copy targeting and restrictions remain.",

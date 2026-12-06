@@ -287,7 +287,8 @@ describe('Approved third roster pass', () => {
 	});
 	it('Black Viper keeps Whiplash and only the first landed tail hit inflicts toxic poison', () => {
 		const [p, , foe, other] = make('Black Viper');
-		assert.equal(p.boosts.accuracy, 1);
+		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, foe, battle.dex.getActiveMove('tackle'), 1), 2);
 		hit('irontail', p, foe);
 		assert.equal(foe.status, 'tox');
 		hit('irontail', p, other);

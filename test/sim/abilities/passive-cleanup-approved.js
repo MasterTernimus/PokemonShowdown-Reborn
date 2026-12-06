@@ -86,13 +86,13 @@ describe('Approved ordinary passive cleanup', () => {
 			stunfiskgalar: [109, 95, 109, 66, 99, 32],
 			staraptor: [85, 120, 80, 50, 70, 105],
 			staraptormega: [85, 140, 110, 60, 100, 115],
-			sevipermega: [75, 140, 125, 90, 120, 60],
+			sevipermega: [75, 132, 113, 100, 110, 65],
 			kingdra: [85, 105, 90, 105, 90, 95],
 			mightyena: [90, 115, 80, 75, 80, 110],
 			mightyenadeso: [90, 115, 80, 75, 80, 110],
-			toxicroak: [83, 121, 70, 111, 70, 95],
-			toxicroakdeso: [83, 121, 70, 111, 70, 95],
-			cinccinodeso: [75, 110, 85, 70, 85, 125],
+			toxicroak: [83, 115, 70, 105, 70, 92],
+			toxicroakdeso: [83, 115, 70, 105, 70, 92],
+			cinccinodeso: [75, 105, 75, 70, 75, 120],
 		};
 		for (const old of before) {
 			const s = Dex.species.get(old.id);

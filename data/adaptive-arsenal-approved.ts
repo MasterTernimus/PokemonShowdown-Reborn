@@ -3,8 +3,8 @@ import { beginArsenal } from '../sim/adaptive-arsenal';
 export const AdaptiveArsenalDescriptions = {
 	adaptivearsenal: {
 		name: 'Adaptive Arsenal',
-		shortDesc: 'Temporary resisting type when attacked; Multi-Attack spreads at 1.2x (??? 1.8x).',
-		desc: 'Before an incoming damaging move, temporarily uses the alphabetically first type with a genuine chart resistance to its type, never a chart immunity. Keeps that type through all hits and restores underlying typing after the whole move, including failure or KO. No change against ??? or Stellar (no chart resistance), or while Terastallized. Ordinary Multi-Attack targets all opposing Pokémon at 1.2x power without a spread penalty; ???-type Multi-Attack receives another 1.5x (1.8x total). RKS System and Memory behavior remain separate.',
+		shortDesc: 'Once per switch-in, shifts type to resist one attack. Multi-Attack spreads at 1.1× (??? 1.5×).',
+		desc: 'Once per switch-in, temporarily takes the alphabetically first type that resists an incoming damaging move. The shift covers every hit of that move, then the original typing returns. The shift requires a chart resistance and is unavailable while Terastallized. Ordinary Multi-Attack hits all opposing Pokémon at 1.1× power, or 1.5× for ??? type, without a spread penalty.',
 	},
 };
 export function installAdaptiveArsenal(abilities: AbilityDataTable) {
@@ -25,7 +25,7 @@ export function installAdaptiveArsenal(abilities: AbilityDataTable) {
 		},
 		onBasePower(basePower, source, target, move) {
 			if (move.id === 'multiattack' && !move.isZ && !move.isMax)
-				return this.chainModify(move.type === '???' ? 1.8 : 1.2);
+				return this.chainModify(move.type === '???' ? 1.5 : 1.1);
 		},
 	};
 }

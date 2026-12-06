@@ -19,7 +19,7 @@ describe('Approved Corsola and Octillery refinements', () => {
 			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Withering Shell', 1: 'Perish Body', H: 'Lightning Rod' });
 		}
 		assert.deepEqual(Dex.species.get('corsolagalar').baseStats, { hp: 60, atk: 55, def: 100, spa: 65, spd: 100, spe: 30 });
-		assert.deepEqual(Dex.species.get('octillery').baseStats, { hp: 100, atk: 60, def: 110, spa: 125, spd: 105, spe: 40 });
+		assert.deepEqual(Dex.species.get('octillery').baseStats, { hp: 81, atk: 105, def: 88, spa: 111, spd: 85, spe: 45 });
 		assert.deepEqual(Dex.species.get('octillery').abilities, { 0: 'Anchored Battery', 1: 'Sniper', H: 'No Guard' });
 		assert(Dex.species.getLearnsetData('corsola').learnset.flipturn.length);
 		assert(Dex.species.getLearnsetData('octillery').learnset.trickroom.length);

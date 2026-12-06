@@ -338,6 +338,7 @@ export interface Move extends Readonly<BasicEffect & MoveData> {
 interface MoveHitData {
 	[targetSlotid: string]: {
 		auraRead?: boolean,
+		burnedBeforeVigilFlame?: boolean,
 		tomeRead?: boolean,
 		coldReserve?: boolean,
 		stoleBoosts?: boolean,
@@ -382,6 +383,7 @@ export interface ActiveMove extends MutableMove {
 	flameMarkSpent?: boolean;
 	signatureLearnedCategory?: 'Physical' | 'Special';
 	signatureLearnedPower?: number;
+	venamPoisonedTargets?: Pokemon[];
 	signaturePowerTotals?: { Physical: number, Special: number, defer?: boolean };
 	keenHuntAnnounced?: boolean;
 	relentlessHuntAnnounced?: boolean;

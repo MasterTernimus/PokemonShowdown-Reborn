@@ -119,13 +119,13 @@ describe('Skull Bash fresh-use cooldown', () => {
 	});
 });
 describe('Approved independent Ursaluna stats', () => {
-	it('sets both requested 600 BST spreads without changing their kits', () => {
+	it('sets both requested reviewed spreads without changing their kits', () => {
 		const regular = Dex.species.get('ursaluna'),
 			blood = Dex.species.get('ursalunabloodmoon');
-		assert.deepEqual(regular.baseStats, { hp: 140, atk: 150, def: 115, spa: 45, spd: 100, spe: 50 });
-		assert.deepEqual(blood.baseStats, { hp: 123, atk: 65, def: 130, spa: 135, spd: 95, spe: 52 });
-		assert.equal(regular.bst, 600);
-		assert.equal(blood.bst, 600);
+		assert.deepEqual(regular.baseStats, { hp: 130, atk: 140, def: 115, spa: 45, spd: 95, spe: 50 });
+		assert.deepEqual(blood.baseStats, { hp: 115, atk: 70, def: 124, spa: 135, spd: 84, spe: 52 });
+		assert.equal(regular.bst, 575);
+		assert.equal(blood.bst, 580);
 		assert.deepEqual(regular.abilities, { 0: 'Raging Beast', 1: 'Bulletproof', H: 'Territorial' });
 		assert.deepEqual(blood.abilities, { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Moonlit Hide' });
 		assert.deepEqual(regular.passives, ['unnerve']);

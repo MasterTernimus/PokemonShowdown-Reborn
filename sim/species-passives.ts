@@ -37,8 +37,6 @@ export function passiveEffect(battle: Battle, id: string): Condition {
 					delete (effect as any)[key];
 				}
 			}
-		// Preserve Sirius's first-tail toxic before the passive attempts regular poison.
-		if (id === 'venamskiss') Object.assign(effect, { onSourceDamagingHitPriority: -1 });
 		if (id === 'tempestfury') Object.assign(effect, MegaTempestFury);
 		// Selected Self Repair has an unordered residual heal. Check the shell after it,
 		// so crossing half HP restores Meteor during this same turn.

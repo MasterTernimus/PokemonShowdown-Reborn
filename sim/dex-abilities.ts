@@ -151,6 +151,7 @@ export class DexAbilities {
 	}
 
 	getByID(id: ID): Ability {
+		if (id === 'venamskiss') return this.get("Venam's Strike");
 		if (id === '' || id === 'constructor') return EMPTY_ABILITY;
 		let ability = this.abilityCache.get(id);
 		if (ability) return ability;

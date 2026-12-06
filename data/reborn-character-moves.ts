@@ -103,6 +103,7 @@ export const CharacterMoveProfiles: { [id: string]: Profile } = {
 		users: [
 			'electivire',
 			'raichu',
+			'raichualola',
 			'rotom',
 			'rotomheat',
 			'rotomwash',

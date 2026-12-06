@@ -384,6 +384,7 @@ Object.assign(ReviewedFieldGuide, {
 	underwaterterrain: {
 		'Boosts and general effects': [
 			'Non-Water Pokemon have half Speed unless Limber, Web Assassin, Spiral Evolution, Elevate, Swift Swim or Steelworker exempts them. Starting this field clears existing weather.',
+			'When a Z-created Water Surface shifts Underwater, the Underwater field keeps its remaining Z timer plus the usual 2-turn transition extension and can expire; natural Underwater remains permanent.',
 			'Primary Water attacks gain 1.5x power. Primary Electric attacks gain 2x power and numeric accuracy checks succeed. Physical non-Water moves have a 0.5x power modifier when the user is not Water-type and lacks Steelworker, Elevate, Schooling and Swift Swim. Named modifiers can stack, with adaptive field modifiers.',
 			'Water-weak Pokemon take base maximum HP/8 multiplied by Water effectiveness each turn, unless Dry Skin, Magic Guard, Protective Ward, Swift Swim, Storm Drain or Water Absorb exempts them. Flame Body and Magma Armor double eligible damage. Neutral or Water-resistant typing does not take this field damage.',
 			'Tar Shot is washed away. Pure Water attacks are neutral against Water typing; attacks with multiple types still combine their type matchups.',

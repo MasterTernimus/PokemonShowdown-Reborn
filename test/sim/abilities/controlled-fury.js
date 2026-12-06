@@ -121,7 +121,7 @@ describe('Controlled Fury approved scope and rampages', () => {
 		const [p] = setup('Hitmonlee');
 		assert.deepEqual(p.getPassives(), ['kickfiend']);
 		assert.deepEqual(p.species.abilities, { 0: 'Unburden', 1: 'Ultra Instinct', H: 'Springheel' });
-		assert.deepEqual(Object.values(p.species.baseStats), [80, 130, 73, 40, 100, 117]);
+		assert.deepEqual(Object.values(p.species.baseStats), [67, 120, 70, 39, 110, 104]);
 		assert(!p.hasAbilityOrPassive('bruteforce'));
 	});
 	it('Hitmonlee Limber blocks and cures paralysis through suppression', () => {

@@ -8,11 +8,11 @@ describe('Mega Noctowl and Sacred Power', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[{ species: 'Noctowl', item: 'Noctowlite', ability: 'Duskilate', moves: ['splash'] }], [{ species: 'Mew', ability: 'Synchronize', moves: ['splash'] }]]);
 		battle.makeChoices('team 1', 'team 1');
 		const mon = battle.p1.active[0], foe = battle.p2.active[0];
-		assert.deepEqual(mon.species.baseStats, { hp: 100, atk: 50, def: 78, spa: 96, spd: 106, spe: 80 });
+		assert.deepEqual(mon.species.baseStats, { hp: 100, atk: 50, def: 70, spa: 95, spd: 101, spe: 79 });
 		assert.equal(mon.canMegaEvo, 'Noctowl-Mega');
 		battle.makeChoices('move splash mega', 'move splash');
 		assert.equal(mon.ability, 'sacredpower');
-		assert.deepEqual(mon.species.baseStats, { hp: 100, atk: 65, def: 98, spa: 106, spd: 141, spe: 100 });
+		assert.deepEqual(mon.species.baseStats, { hp: 100, atk: 60, def: 76, spa: 126, spd: 133, spe: 100 });
 		assert.deepEqual(mon.getTypes(), ['Dark', 'Flying']);
 		assert.deepEqual(mon.getPassives(), ['insomnia']);
 		for (const id of ['duskilate', 'magicguard'])assert(mon.hasAbility(id));

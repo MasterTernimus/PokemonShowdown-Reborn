@@ -40,18 +40,6 @@ export interface AdaptiveMemory {
 export function adaptiveActive(p: Pokemon | null | undefined): p is Pokemon {
 	return !!(p?.hp && p.isActive && p.ability === 'adaptivecycle' && !p.ignoringAbility());
 }
-/** Damaging Z-Moves exploit the holder independently of its learned counters. */
-export function adaptiveZHit(
-	target: Pokemon | null | undefined,
-	move: Pick<ActiveMove, 'isZ' | 'category'>,
-) {
-	return (
-		!!move.isZ &&
-		move.category !== 'Status' &&
-		target?.species.id !== 'divineon' &&
-		adaptiveActive(target)
-	);
-}
 export function adaptiveMemory(p: Pokemon): AdaptiveMemory {
 	return (p.m.adaptiveCycle ||= {
 		types: {},
@@ -212,7 +200,7 @@ export function adaptiveHarmfulStatus(move: ActiveMove) {
 	return true;
 }
 export function adaptiveDamageMultiplier(p: Pokemon, foe: Pokemon, move: ActiveMove) {
-	if (adaptiveZHit(p, move) || !adaptiveFunctioningAgainst(p, foe) || p.isAlly(foe)) return 1;
+	if (!adaptiveFunctioningAgainst(p, foe) || p.isAlly(foe)) return 1;
 	const m = p.m.adaptiveCycle as AdaptiveMemory | undefined;
 	const stage = m?.activeTypes.includes(move.type) ? m.types[move.type].stage : 0;
 	return Math.min([1, 0.8, 0.65, 0.5][stage || 0], adaptiveAnalyzed(p, foe) ? 0.5 : 1);
@@ -248,7 +236,7 @@ export function adaptiveDamaged(p: Pokemon, source: Pokemon | null, effect: Effe
 	const m = adaptiveMemory(p);
 	if (effect.effectType === 'Move') {
 		const move = effect;
-		if (!source || p.isAlly(source) || move.category === 'Status') return;
+		if (!source || p.isAlly(source) || move.category === 'Status' || move.isZ) return;
 		if (!m.pendingTypes.includes(move.type)) m.pendingTypes.push(move.type);
 		if (move.ignoreAbility && !p.hasItem('abilityshield')) {
 			const record = opponent(p, source);
@@ -280,7 +268,7 @@ export function adaptiveAfterMove(
 			adaptiveDisplay(p);
 			continue;
 		}
-		if (succeeded && source.isActive && !p.isAlly(source)) {
+		if (succeeded && !move.isZ && source.isActive && !p.isAlly(source)) {
 			const record = opponent(p, source);
 			record.label = source.toString(); // respects Illusion; never serialize source.species or its team
 			if (!record.moves.includes(move.id)) record.moves.push(move.id);
@@ -467,7 +455,7 @@ export function adaptiveMoveView(move: ActiveMove, source: Pokemon, target: Poke
 			}
 		}
 	}
-	if (adaptiveZHit(target, move) || (move.category !== 'Status' && adaptiveAnalyzed(source, target))) {
+	if (move.category !== 'Status' && adaptiveAnalyzed(source, target)) {
 		if (view === move) view = { ...move, ...adaptiveMoveSnapshot(move) };
 		view.ignoreImmunity = true;
 	}

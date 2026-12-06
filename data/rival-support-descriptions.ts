@@ -22,10 +22,19 @@ export const RivalSupportDescriptions = {
 		desc: 'If a foe damages the user with a contact move, Crush Claw and Scar Claw gain one critical-hit stage against that foe for the rest of the turn. Repeated hits grant the same single bonus.',
 	},
 	rivalmalice: {
-		name: 'Rival Malice',
-		shortDesc:
-			'Bypasses boosted Defense and Sp. Def on poisoned foes. Damage scales up to 1.5x with target HP.',
-		desc: 'Against poisoned or badly poisoned foes, attacks ignore positive Defense and Sp. Def stages. Each ordinary calculated attack hit deals 1 + 0.5 times the target current HP fraction in damage. Recalculates each hit. Fixed damage, OHKO and indirect damage are not multiplied.',
+		name: "Rival Malice",
+		shortDesc: "Shed Skin. Speed is 1.5x while a poisoned foe is active.",
+		desc: "Has Shed Skin, including its field effects. Speed is multiplied by 1.5 while at least one active opponent is poisoned or badly poisoned.",
+	},
+	whiplash: {
+		name: "Whiplash",
+		shortDesc: "Tail moves have 1.5x power. Super Luck raises critical-hit rate.",
+		desc: "Tail moves have 1.5x power. Includes Super Luck, which raises the critical-hit rate by one stage.",
+	},
+	venamsstrike: {
+		name: "Venam's Strike",
+		shortDesc: "Corrosion. Poison moves and Drake Fang hit Steel super effectively and drain 1/3. Hits block poisoned foes from healing.",
+		desc: "Includes Corrosion. Poison attacks and Drake Fang treat Steel as weak and restore one-third of the HP damage dealt to foes. Moves with built-in draining use their own recovery. Any damaging move that hits a foe already poisoned or badly poisoned applies Heal Block for three turns.",
 	},
 	venomarmor: {
 		name: 'Venom Armor',
@@ -43,9 +52,9 @@ export const RivalSupportDescriptions = {
 		desc: 'Full Strong Jaw gives biting attacks 1.5x power. Poison Fang has no separate signature multiplier. Local Poison/Steel matchup overrides, bite protection bypass and toxic chance, and Shed Skin.',
 	},
 	sirius: {
-		name: 'Sirius',
-		shortDesc: 'Apex Venom + Whiplash + Venam’s Kiss; Poison Fang becomes Drake Fang.',
-		desc: 'Has full Apex Venom, Whiplash, Venam’s Kiss and local Shed Skin (50% end-turn ailment/low-HP recovery; Dragon’s Den guaranteed). Mega Seviper’s Poison Fang slot becomes Drake Fang: 100 BP adaptive Dragon, 100 accuracy, 15 PP, bite/contact and inherited poison effects. Current PP and slot persist through switching; actual form reversal restores Poison Fang. Strong Jaw gives Fang attacks 1.5x power before STAB, with no separate signature multiplier. Dragon Drake Fang uses ordinary Dragon effectiveness and does not trigger Poison-only Venam effects. Poison HP hits poison eligible Steel/Poison foes; all foes can be drained (one-third damage, capped at 1/4 base max HP per turn), while already-poisoned foes are heal-blocked and have 0.75x Speed. Cannot be suppressed, replaced or bypassed by Mold Breaker.',
+		name: "Sirius",
+		shortDesc: "Whiplash, Strong Jaw and Venam's Strike. Poison Fang becomes Drake Fang.",
+		desc: "Combines Whiplash, Strong Jaw and Venam's Strike. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gets Strong Jaw's boost and Venam's Strike's Steel matchup, healing and Heal Block.",
 	},
 	mycelialbond: {
 		name: 'Mycelial Bond',

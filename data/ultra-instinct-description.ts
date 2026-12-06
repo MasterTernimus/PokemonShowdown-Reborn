@@ -1,13 +1,13 @@
 export const UltraInstinctDescription = {
-	shortDesc: 'Inner Focus, accuracy protection, 1.3x timing power, first-attack protection and healing.',
+	shortDesc: 'Inner Focus, accuracy protection, 1.2x timing power, first-attack protection and healing.',
 	desc: "Inner Focus prevents flinching and Intimidate's Attack drop. Foes cannot lower this Pokémon's accuracy. " +
-		"Attacks gain 1.3x power against foes still queued to move or that switched in this turn, except foes with Battle Bond. " +
+		"Attacks gain 1.2x power against foes still queued to move or that switched in this turn. " +
 		"The first opposing attack to damage its HP each turn deals 30% less damage across all hits. " +
 		"After an attack damages a foe's HP, the user heals 1/16 max HP once per turn. " +
 		"On Ashen Beach, New World, Starlight Arena and Cold Eclipse, the reduction rises to 35% and healing rises to 1/8. " +
 		"The per-turn limits carry through switching, changing form or ability, and Transform. " +
 		"Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against Ultra Ego, the protected move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. " +
-		"Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. Predator bypasses the damage reduction. " +
+		"Ultra Ego ignores its own negative Attack or Sp. Atk stages against Ultra Instinct. " +
 		"Bewitched Woods, Haunted and Holy Field disable Ultra Instinct.",
 };
 export const BurningSpiritDescription = {

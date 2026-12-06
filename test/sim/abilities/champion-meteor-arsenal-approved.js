@@ -213,6 +213,25 @@ describe('Champion Meteor and Adaptive Arsenal approved', () => {
 		assert.equal(m.target, 'normal');
 		assert(!m.fullDamageSpread);
 	});
+	it('resists one move per switch-in, including all its hits', () => {
+		const [holder, foe] = setup('Silvally', 'Adaptive Arsenal');
+		const observed = [];
+		const damage = holder.damage.bind(holder);
+		holder.damage = function (amount, source, effect) {
+			if (effect?.effectType === 'Move') observed.push(holder.getTypes().slice());
+			return damage(amount, source, effect);
+		};
+		hit(foe, holder, 'tackle', { multihit: 3 });
+		assert.equal(observed.length, 3);
+		assert(observed.every(types => Dex.getEffectiveness('Normal', types) < 0));
+		hit(foe, holder, 'tackle');
+		assert.deepEqual(observed[3], ['Normal']);
+		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+		assert.equal(battle.p1.active[0], holder);
+		hit(foe, holder, 'tackle');
+		assert(Dex.getEffectiveness('Normal', observed[4]) < 0);
+	});
 	for (const type of ['Normal', '???'])
 		it('Multi-Attack spreads without penalty and has exact ' + type + ' multiplier', () => {
 			const [p, q] = setup('Silvally', 'Adaptive Arsenal');
@@ -225,6 +244,6 @@ describe('Champion Meteor and Adaptive Arsenal approved', () => {
 			assert(m.fullDamageSpread);
 			assert(battle.p2.active.every(x => x.hp < 10000));
 			assert.equal(battle.p1.active[1].hp, 10000);
-			assert.equal(battle.runEvent('BasePower', p, q, m, 100), type === '???' ? 180 : 120);
+			assert.equal(battle.runEvent('BasePower', p, q, m, 100), type === '???' ? 150 : 110);
 		});
 });

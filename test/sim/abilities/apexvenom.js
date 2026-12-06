@@ -18,7 +18,7 @@ describe('Apex Venom', () => {
 		battle.makeChoices('team 1', 'team 1');
 		const seviper = battle.p1.active[0];
 		assert(seviper.hasAbility('strongjaw'));
-		assert(seviper.hasAbility('shedskin'));
+		assert(seviper.hasAbilityOrPassive('shedskin'));
 		const poisonFang = battle.dex.getActiveMove('poisonfang');
 		battle.singleEvent('ModifyMove', seviper.getAbility(), seviper.abilityState, poisonFang, seviper, battle.p2.active[0]);
 		assert.equal(poisonFang.type, 'Poison');

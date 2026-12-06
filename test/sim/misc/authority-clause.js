@@ -48,35 +48,38 @@ describe('Authority Clause team-wide Ultra limits', () => {
 		assert(validate([set('Hitmonlee', 'Ultra Instinct'), set('Sawk', 'Ultra Instinct')])
 			.some(error => /only one Ultra Instinct/.test(error)));
 	});
-	it('rejects Mega Emboar plus Mega Hawlucha through equipped stones', () => {
-		assert(validate([emboar(), hawlucha()]).some(error => /only one Ultra Ego/.test(error)));
+	it('exempts Mega Emboar’s passive alongside Mega Hawlucha’s selected ability', () => {
+		const errors = validate([emboar(), hawlucha()]);
+		assert(errors.some(error => error.includes('Burning Ego, or Perfect Ego')));
+		assert(!errors.some(error => error.includes('only one Ultra Ego')));
 	});
-	it('counts Infernite’s mandatory Ultra Instinct against an ordinary Ultra Instinct teammate', () => {
-		const errors = validate([set('Mew', 'Synchronize'),
-			{ ...set('Infernape', 'Opportunist', 'Infernite'), name: 'Blaze' }, set('Sawk', 'Ultra Instinct')]);
-		assert(errors.some(error => /only one Ultra Instinct user\. Your team has 2\./.test(error)));
-		assert(errors.includes('Slot 2 · Blaze (Infernape) — Infernite enables Infernape-Mega (' +
-			Dex.species.get('Infernape-Mega').abilities[0] + ')'));
-		assert(errors.includes('Slot 3 · Sawk — selected ability Ultra Instinct'));
-		assert(errors.includes('To resolve this pair, remove Infernite from slot 2 or change slot 3’s ability.'));
+	it('exempts the Infernite passive alongside a selected Ultra Instinct user', () => {
+		assert.equal(validate([set('Infernape', 'Opportunist', 'Infernite'), set('Sawk', 'Ultra Instinct')]), null);
+	});
+	it('identifies the stone and selected ability behind a two-user Ultra Ego conflict', () => {
+		const errors = validate([set('Mew', 'Synchronize'), { ...hawlucha(), name: 'Hawk' }, set('Throh', 'Ultra Ego')]);
+		assert(errors.some(error => /only one Ultra Ego user. Your team has 2./.test(error)));
+		assert(errors.includes('Slot 2 · Hawk (Hawlucha) — Hawluchanite enables Hawlucha-Mega (Perfect Ego)'));
+		assert(errors.includes('Slot 3 · Throh — selected ability Ultra Ego'));
+		assert(errors.includes('To resolve this pair, remove Hawluchanite from slot 2 or change slot 3’s ability.'));
 		assert(!errors.some(error => error.includes('Slot 1')));
 	});
 	it('allows one of each Mega family without double-counting Infernape before and after evolution', () => {
 		assert.equal(validate([emboar(), infernape()]), null);
 	});
-	it('lists both sources on one slot and explains a three-user conflict', () => {
+	it('lists each selected user once in a three-user conflict', () => {
 		const errors = validate([infernape(), set('Sawk', 'Ultra Instinct'), set('Hitmonlee', 'Ultra Instinct')]);
 		assert(errors.some(error => error.includes('Your team has 3.')));
 		assert.equal(errors.filter(error => error.startsWith('Slot 1 ·')).length, 1);
-		assert(errors.some(error => /Slot 1 · Infernape — selected ability Ultra Instinct, Infernite enables/.test(error)));
+		assert(errors.some(error => /^Slot 1 · Infernape — selected ability Ultra Instinct$/.test(error)));
 		assert(errors.includes('Keep one of these 3 slots as the Ultra Instinct user.'));
 	});
 	it('does not allow an ordinary Ultra Ego user alongside an Ultra Ego Mega', () => {
-		assert(validate([emboar(), set('Throh', 'Ultra Ego')]).some(error => /only one Ultra Ego/.test(error)));
+		assert(validate([hawlucha(), set('Throh', 'Ultra Ego')]).some(error => /only one Ultra Ego/.test(error)));
 	});
 	it('counts nested Ultra Ego composites outside the old Authority list', () => {
 		const team = [set('Gyarados', 'Intimidate', 'Gyaradosite'),
-			set('Torterra', Dex.species.get('Torterra').abilities[0], 'Torterranite')];
+			hawlucha()];
 		assert(validate(team).some(error => /only one Ultra Ego/.test(error)));
 	});
 	for (const [stone, mega, forced] of [
@@ -119,7 +122,7 @@ describe('Authority Clause team-wide Ultra limits', () => {
 		assert.equal(check([set('Emboar', 'Reckless', 'Hawluchanite'), hawlucha()]), undefined);
 	});
 	it('rejects pasted and packed Mega teams after validation normalizes their forms', () => {
-		const text = 'Emboar-Mega @ Emboarite\nAbility: Burning Ego\n- Protect\n\n' +
+		const text = 'Gyarados-Mega @ Gyaradosite\nAbility: Unleashed Ego\n- Protect\n\n' +
 			'Hawlucha-Mega @ Hawluchanite\nAbility: Perfect Ego\n- Protect';
 		const team = Teams.unpack(Teams.pack(Teams.import(text)));
 		assert(validate(team).some(error => /only one Ultra Ego/.test(error)));
@@ -150,7 +153,7 @@ describe('Authority Clause team-wide Ultra limits', () => {
 	}
 	for (const flag of [false, true]) {
 		it(`counts reachable Gmax Ultra Ego with legacy gigantamax flag ${flag}`, () => {
-			const team = [{ ...set('Charizard', 'Blaze'), gigantamax: flag }, emboar()];
+			const team = [{ ...set('Charizard', 'Blaze'), gigantamax: flag }, hawlucha()];
 			const errors = check(team, gmaxDex('Ultra Ego'));
 			assert(errors.some(error => /only one Ultra Ego/.test(error)));
 			assert(errors.includes('Slot 1 · Charizard — Charizard-Gmax has Ultra Ego'));

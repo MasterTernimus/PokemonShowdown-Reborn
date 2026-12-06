@@ -272,7 +272,7 @@ for (const field of ['burningterrain', 'superheatedterrain', 'dragonsdenterrain'
 for (const field of relentlessHuntFields) {
 	const limit = field === 'coldeclipseterrain' ? 80 : 60;
 	(ConciseFieldAbilityNotes[field] ||= {}).relentlesshunt = [
-		`Attacks up to ${limit} base power gain +1 priority and 1.5× power.`,
+		`Attacks up to ${limit} base power gain +1 priority and 1.3× power.`,
 	];
 }
 for (const field of [

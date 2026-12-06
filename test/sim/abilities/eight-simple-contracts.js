@@ -91,9 +91,10 @@ describe('Eight approved simple ability contracts', () => {
 		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
 		assert.equal(p.hp, 2250);
 	});
-	it('Plush Whiplash retains entry accuracy, tail power and Technician without either Fluffy modifier', () => {
+	it('Plush Whiplash retains Super Luck, tail power and Technician without either Fluffy modifier', () => {
 		const [p, q] = setup('Plush Whiplash');
-		assert.equal(p.boosts.accuracy, 1);
+		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, q, battle.dex.getActiveMove('tackle'), 1), 2);
 		assert.equal(incoming(p, q), 100);
 		assert.equal(incoming(p, q, 0, 'Fire'), 100);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tailslap'), 25), 56);

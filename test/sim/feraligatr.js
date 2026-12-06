@@ -26,10 +26,10 @@ describe('Feraligatr custom data', () => {
 		assert.equal(gmax.abilities[0], 'Tidal Jaw');
 
 		const learnset = battle.dex.data.Learnsets.feraligatr.learnset;
-		for (const move of ['agility', 'chillingwater', 'breakingswipe', 'detect', 'flipturn', 'poisonfang', 'razorshell', 'sludgebomb', 'sludgewave', 'trailblaze']) {
+		for (const move of ['agility', 'chillingwater', 'breakingswipe', 'detect', 'flipturn', 'poisonfang', 'sludgebomb', 'sludgewave', 'trailblaze']) {
 			assert(move in learnset, `Feraligatr should learn ${move}`);
 		}
-		for (const move of ['firefang', 'thunderfang', 'fishiousrend']) {
+		for (const move of ['firefang', 'thunderfang', 'fishiousrend', 'razorshell']) {
 			assert(!(move in learnset), `Feraligatr should not learn ${move}`);
 		}
 		const inheritedLearnset = new Set();

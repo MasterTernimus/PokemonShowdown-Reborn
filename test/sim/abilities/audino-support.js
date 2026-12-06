@@ -44,17 +44,17 @@ describe('Approved Audino support rework', () => {
 		assert.deepEqual(Dex.species.get('Audino').baseStats, {
 			hp: 103,
 			atk: 60,
-			def: 96,
-			spa: 80,
-			spd: 96,
+			def: 91,
+			spa: 77,
+			spd: 91,
 			spe: 50,
 		});
 		assert.deepEqual(Dex.species.get('Audino-Mega').baseStats, {
 			hp: 103,
 			atk: 60,
-			def: 136,
-			spa: 100,
-			spd: 136,
+			def: 131,
+			spa: 97,
+			spd: 131,
 			spe: 50,
 		});
 		const validator = new TeamValidator('gen9nofieldsinglesgame');

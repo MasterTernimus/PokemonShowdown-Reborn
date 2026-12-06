@@ -99,4 +99,31 @@ describe('Soul Cremation with Soul Pyre', () => {
 		assert.equal(p.boosts.def, 1);
 		assert.equal(p.boosts.spd, 1);
 	});
+ for (const [species, ability, heals] of [
+  ['Chandelure', 'Malice Well', true],
+  ['Chandelure', 'Haunted Wick', false],
+  ['Chandelure', 'Soul Siphon', false],
+  ['Chandelure', 'Soul Fire', false],
+  ['Chandelure-Mega', 'Soul Cremation', true],
+ ]) it(species + ' with ' + ability + ' handles two burned foes in doubles', () => {
+  const set = (species, ability) => ({species, ability, moves: ['splash']});
+  const foe = set('Mew', 'No Ability');
+  b = common.createBattle({formatid: 'gen9nofielddoublesbattle'}, [[set(species, ability), foe], [foe, foe]]);
+  b.makeChoices('team 12', 'team 12');
+  const holder = b.p1.active[0];
+  if (holder.species.id !== b.dex.species.get(species).id) holder.formeChange(species, null, true);
+  assert.equal(holder.getAbility().name, ability);
+  const move = b.dex.getActiveMove('shadowball');
+  b.runEvent('ModifyMove', holder, b.p2.active[0], move, move);
+  assert.equal(move.infiltrates, true);
+  for (const target of b.p2.active) assert(target.setStatus('brn'));
+  holder.hp = 1;
+  b.makeChoices('move splash, move splash', 'move splash, move splash');
+  assert.equal(holder.hp, 1 + (heals ? Math.floor(holder.baseMaxhp / 8) : 0));
+  const boosted = ability === 'Haunted Wick' || ability === 'Soul Cremation';
+  holder.hp = holder.maxhp;
+  b.actions.runMove('watergun', b.p2.active[0], b.p2.active[0].getLocOf(holder), {externalMove: true});
+  assert(holder.hp > 0);
+  assert.equal(holder.boosts.spa, boosted ? 1 : 0);
+ });
 });

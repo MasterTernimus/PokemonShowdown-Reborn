@@ -37,12 +37,12 @@ describe('Agony Flame', () => {
 	}
 	it('uses approved base/Mega stats and separate abilities', () => {
 		const [p] = setup();
-		assert.deepEqual(p.species.baseStats, { hp: 75, atk: 110, def: 60, spa: 120, spd: 85, spe: 95 });
-		assert.equal(p.species.bst, 545);
+		assert.deepEqual(p.species.baseStats, { hp: 75, atk: 100, def: 60, spa: 115, spd: 85, spe: 100 });
+		assert.equal(p.species.bst, 535);
 		assert.deepEqual(p.species.abilities, { 0: 'Agony Flame', 1: 'Insomnia', H: 'Unnerve' });
 		const mega = b.dex.species.get('houndoommega');
-		assert.deepEqual(mega.baseStats, { hp: 75, atk: 110, def: 100, spa: 150, spd: 95, spe: 115 });
-		assert.equal(mega.bst, 645);
+		assert.deepEqual(mega.baseStats, { hp: 75, atk: 100, def: 100, spa: 145, spd: 95, spe: 120 });
+		assert.equal(mega.bst, 635);
 		assert.equal(mega.abilities[0], 'Hellfire Eclipse');
 	});
 	it('burns and Heal Blocks with a damaging Dark move', () => {
@@ -172,7 +172,7 @@ describe('Agony Flame', () => {
 		const [p, t] = setup();
 		assert(b.actions.runMegaEvo(p));
 		assert.equal(p.ability, 'hellfireeclipse');
-		assert.equal(p.species.bst, 645);
+		assert.equal(p.species.bst, 635);
 		use(p, t);
 		assert.equal(t.status, 'brn');
 		assert(t.volatiles.healblock);

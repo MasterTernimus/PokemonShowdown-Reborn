@@ -288,7 +288,6 @@ export const RagingCrownRemovals = {
 	venomarmor: ['battlearmor'],
 	spiralevolution: ['moldbreaker', 'dualwield'],
 	astralwitchcraft: ['magicbounce'],
-	wrathshield: ['dauntlessshield', 'selfrepair'],
 	lunardread: ['pressure'],
 	relentlesshunt: ['levitate'],
 	verdantdrake: ['limber', 'dualwield'],
@@ -370,7 +369,7 @@ export const RagingCrownDescriptions = {
 	},
 	relentlesshunt: {
 		shortDesc: 'Rough Skin; low-power moves gain +1 priority; field damage bonuses.',
-		desc: 'Contact attackers lose 1/8 of their maximum HP through Rough Skin. Moves with 60 or less Base Power gain +1 priority; Cold Eclipse raises the threshold to 80 without stacking another priority boost. Damaging moves deal 2x damage on Rocky, Fairy Tale, Big Top, Dragon Den, Mountain, Snowy Mountain or Cold Eclipse, applied once; 1.5x on Desert, Forest, Burning, Superheated, Ashen Beach, Water Surface, Cave, Starlight Arena or New World.',
+		desc: 'Contact attackers lose 1/8 of their maximum HP through Rough Skin. Moves with 60 or less Base Power gain +1 priority; Cold Eclipse raises the threshold to 80. Priority-boosted attacks gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon’s Den.',
 	},
 	pyrousdominion: {
 		shortDesc: November16BalanceDescriptions.pyrousdominion.shortDesc,

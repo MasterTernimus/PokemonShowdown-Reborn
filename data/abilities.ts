@@ -4098,7 +4098,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onBasePower(basePower, source, target, move) {
 			if (isUltraSuppressedTerrain(this)) return;
 			if (move.category === 'Status') return;
-			if (target?.hasAbility('battlebond')) return;
 			if (
 				!this.getAllActive().some(pokemon => pokemon.hasAbility('neutralization')) &&
 				this.getAllActive().some(pokemon => pokemon.hasAbility(['royaldecree', 'empress']))
@@ -8480,7 +8479,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 					'underwaterterrain',
 					'murkwatersurfaceterrain',
 					'shortcircuitterrain',
-				]),
+				]) || this.field.isAura('electricterrain'),
 				quickfeet: !!pokemon.status || this.field.isTerrain('electricterrain'),
 				speedboost: true,
 				telepathy: this.field.isTerrainOrAura('psychicterrain'),
@@ -16794,8 +16793,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidual(pokemon) {
 			return this.dex.abilities.get('selfsufficient').onResidual?.call(this, pokemon);
 		},
-		onStart(pokemon) {
-			this.dex.abilities.get('whiplash').onStart?.call(this, pokemon);
+		onModifyCritRatio(ratio, source, target, move) {
+			return this.dex.abilities.get('whiplash').onModifyCritRatio?.call(this, ratio, source, target, move);
 		},
 		onBasePower(basePower, source, target, move) {
 			return this.dex.abilities
@@ -18399,7 +18398,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidualOrder: 5,
 		onResidualSubOrder: 3,
 		onResidual(pokemon) {
-			if (!pokemon.hp) return;
+			if (!pokemon.hp || skipPassiveComponent(this, pokemon, 'shedskin')) return;
 			const removableVolatiles = [
 				'attract',
 				'confusion',
@@ -18416,17 +18415,18 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			];
 			const hasNegativeVolatile = removableVolatiles.some(volatile => pokemon.volatiles[volatile]);
 			const hasNegativeBoost = Object.values(pokemon.boosts).some(boost => boost < 0);
+			const inDragonsDen = this.field.isTerrain('dragonsdenterrain');
 			const canActivate =
 				pokemon.status ||
 				hasNegativeVolatile ||
-				hasNegativeBoost ||
+				(!inDragonsDen && hasNegativeBoost) ||
 				pokemon.hp <= pokemon.maxhp / 2;
 			if (!canActivate) return;
-			if (!this.field.isTerrain('dragonsdenterrain') && !this.randomChance(1, 2)) return;
+			if (!inDragonsDen && !this.randomChance(1, 2)) return;
 			this.debug('shed skin');
 			this.add('-activate', pokemon, 'ability: Shed Skin');
 			if (pokemon.status) pokemon.cureStatus();
-			if (this.field.isTerrain('dragonsdenterrain')) {
+			if (inDragonsDen) {
 				const atk = pokemon.getStat('atk', false, true);
 				const spa = pokemon.getStat('spa', false, true);
 				this.boost(
@@ -19140,147 +19140,31 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 4,
 		num: 11232,
 	},
-	malicewell: {
-		onStart(pokemon) {
-			return (this.dex.abilities.get('flamebody') as any).onStart?.call(this, pokemon);
-		},
-		onDamagingHit(damage, target, source, move) {
-			return (this.dex.abilities.get('flamebody') as any).onDamagingHit?.call(
-				this,
-				damage,
-				target,
-				source,
-				move,
-			);
-		},
+	malicewell: {flags: {}, name: 'Malice Well', rating: 3.5, num: 11209},
+	hauntedwick: {
 		onMoveTargeted(target, source, move) {
-			if (
-				target.m.maliceWellUsed ||
-				!target.hp ||
-				!target.isActive ||
-				source.isAlly(target) ||
-				move.category === 'Status'
-			)
-				return;
-			this.effectState.maliceWellPending = { source, move };
+			if (target.m.maliceWellUsed || !target.hp || !target.isActive || source.isAlly(target) || move.category === 'Status') return;
+			this.effectState.hauntedWickPending = {source, move};
 		},
 		onAnyAfterTargetedMove(source, target, move) {
-			return (this.dex.abilities.get('malicewell') as any).onAnyAfterMove?.call(
-				this,
-				source,
-				target,
-				move,
-			);
+			return (this.dex.abilities.get('hauntedwick') as any).onAnyAfterMove?.call(this, source, target, move);
 		},
 		onAnyAfterMove(source, target, move) {
 			const holder = this.effectState.target;
-			const pending = this.effectState.maliceWellPending;
+			const pending = this.effectState.hauntedWickPending;
 			if (!pending || pending.source !== source || pending.move !== move) return;
-			delete this.effectState.maliceWellPending;
+			delete this.effectState.hauntedWickPending;
 			if (!holder.hp || !holder.isActive || holder.m.maliceWellUsed) return;
 			holder.m.maliceWellUsed = true;
-			if (this.boost({ spa: 1 }, holder, holder, this.dex.abilities.get('malicewell'))) {
-				this.add(
-					'-message',
-					`Through its otherworldly eye, ${holder.species.baseSpecies} draws in hostility and turns it into power!`,
-				);
+			if (this.boost({spa: 1}, holder, holder, this.dex.abilities.get('hauntedwick'))) {
+				this.add('-message', `Through its otherworldly eye, ${holder.species.baseSpecies} draws in hostility and turns it into power!`);
 			}
 		},
-		flags: {},
-		name: 'Malice Well',
-		rating: 3.5,
-		num: 11209,
+		flags: {}, name: "Haunted Wick", rating: 3.5, num: 12861,
 	},
 	soulcremation: {
-		onTerrainChange(pokemon, source, effect) {
-			return Abilities.soulsiphon.onTerrainChange?.call(this, pokemon, source, effect);
-		},
-		onStart(pokemon) {
-			Abilities.soulsiphon.onStart?.call(this, pokemon);
-			Abilities.malicewell.onStart?.call(this, pokemon);
-		},
-		onTryHit(target, source, move) {
-			const hook = Abilities.soulsiphon.onTryHit;
-			if (typeof hook === 'function') return hook.call(this, target, source, move);
-		},
-		onEnd(pokemon) {
-			return Abilities.soulsiphon.onEnd?.call(this, pokemon);
-		},
-		onDamagingHit(damage, target, source, move) {
-			return (this.dex.abilities.get('malicewell') as any).onDamagingHit?.call(
-				this,
-				damage,
-				target,
-				source,
-				move,
-			);
-		},
-		onMoveTargeted(target, source, move) {
-			return (this.dex.abilities.get('malicewell') as any).onMoveTargeted?.call(
-				this,
-				target,
-				source,
-				move,
-			);
-		},
-		onAnyAfterTargetedMove(source, target, move) {
-			return (this.dex.abilities.get('malicewell') as any).onAnyAfterMove?.call(
-				this,
-				source,
-				target,
-				move,
-			);
-		},
-		onAnyAfterMove(source, target, move) {
-			return (this.dex.abilities.get('malicewell') as any).onAnyAfterMove?.call(
-				this,
-				source,
-				target,
-				move,
-			);
-		},
-		onAnyAfterDamageApplied(damage, target, source, effect) {
-			(this.dex.abilities.get('soulsiphon') as any).onAnyAfterDamageApplied?.call(
-				this,
-				damage,
-				target,
-				source,
-				effect,
-			);
-			(this.dex.abilities.get('soulpyre') as any).onAnyAfterDamageApplied?.call(
-				this,
-				damage,
-				target,
-				source,
-				effect,
-			);
-		},
-		onResidualOrder: 30,
-		onResidual(pokemon) {
-			Abilities.soulsiphon.onResidual?.call(this, pokemon, pokemon, this.effect);
-			return (this.dex.abilities.get('soulpyre') as any).onResidual?.call(this, pokemon);
-		},
-		onSourceDamagingHit(damage, target, source, move) {
-			return (this.dex.abilities.get('soulpyre') as any).onSourceDamagingHit?.call(
-				this,
-				damage,
-				target,
-				source,
-				move,
-			);
-		},
-		onTryHealPriority: -100,
-		onTryHeal(damage, target, source, effect) {
-			return (this.dex.abilities.get('soulsiphon') as any).onTryHeal?.call(
-				this,
-				damage,
-				target,
-				source,
-				effect,
-			);
-		},
 		flags: { breakable: 1 },
-		name: 'Soul Cremation',
+		name: "Soul Cremation",
 		rating: 5,
 		num: 11259,
 	},
@@ -21306,7 +21190,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 					'underwaterterrain',
 					'murkwatersurfaceterrain',
 					'shortcircuitterrain',
-				])
+				]) || this.field.isAura('electricterrain')
 			) {
 				return this.chainModify(2);
 			}
@@ -23513,8 +23397,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 73,
 	},
 	whiplash: {
-		onStart(pokemon) {
-			this.boost({ accuracy: 1 }, pokemon, pokemon);
+		onModifyCritRatio(ratio, source, target, move) {
+			return this.dex.abilities.get('superluck').onModifyCritRatio?.call(this, ratio, source, target, move);
 		},
 		onBasePowerPriority: 21,
 		onBasePower(basePower, attacker, defender, move) {
@@ -27465,7 +27349,7 @@ Abilities.venomarmor.onMaybeTrapPokemon = function (pokemon) {
 		return this.dex.abilities.get('runaway').onMaybeTrapPokemon?.call(this, pokemon);
 };
 
-import { AbilityDescriptionOverrides as GuardianCurrentDescriptions, AbilityDescriptionOverrides as NovemberFinalDescriptions } from './ability-descriptions';
+import { AbilityDescriptionOverrides as GuardianCurrentDescriptions, AbilityDescriptionOverrides as NovemberFinalDescriptions, StarterPackageTextIds } from './ability-descriptions';
 for (const id of ['knightsguard', 'dreamsickness', 'voidveil', 'insight']) {
 	Object.assign(Abilities[id as Lowercase<string>], GuardianCurrentDescriptions[id]);
 }
@@ -27759,13 +27643,165 @@ Abilities.fortressshell.onSourceModifyDamage = Abilities.waterbarrage.onSourceMo
 Abilities.fortressshell.onCriticalHit = Abilities.waterbarrage.onCriticalHit;
 Abilities.fortressshell.onAfterEachBoost = Abilities.waterbarrage.onAfterEachBoost;
 
+// Final passive migrations: keep moved effects out of selectable packages.
+composeSelectedAbility(Abilities, 'waterbarrage', ['shellarmor', 'raindish']);
+composeSelectedAbility(Abilities, 'siegelauncher', ['waterbarrage', 'stalwart']);
+composeSelectedAbility(Abilities, 'toxicbloom', ['pollenbloom', 'selfsufficient']);
+composeSelectedAbility(Abilities, 'draconicforce', ['strongjaw', 'roughskin']);
+composeSelectedAbility(Abilities, 'astralwitchcraft', ['magicguard', 'magician']);
+composeSelectedAbility(Abilities, 'primalego', ['hospitality', 'aromaveil']);
+composeSelectedAbility(Abilities, 'terraresolve', ['suctioncups', 'solidrock']);
+composeSelectedAbility(Abilities, 'burningspirit', ['magmaarmor', 'flamebody']);
+composeSelectedAbility(Abilities, 'monarchofice', ['competitive']);
+composeSelectedAbility(Abilities, 'emperorsresolve', ['competitive']);
+composeSelectedAbility(Abilities, 'burningego', ['flamebody', 'magmaarmor']);
+composeSelectedAbility(Abilities, 'queensguard', ['shedskin', 'intimidate']);
+composeSelectedAbility(Abilities, 'shadowcurrent', ['technician', 'anticipation', 'infiltrator']);
+composeSelectedAbility(Abilities, 'perfectstriker', ['striker', 'libero']);
+composeSelectedAbility(Abilities, 'wrathshield', ['dauntlessshield', 'selfrepair']);
+composeSelectedAbility(Abilities, 'atrocity', ['unboundblaze', 'fireward'], true);
+composeSelectedAbility(Abilities, 'sunsovereign', ['infernaldominion', 'whitesmoke'], true);
+
+Abilities.flyingstab = {
+	name: 'Flying STAB', num: 33320, rating: 2, flags: {},
+	shortDesc: 'Flying-type moves receive STAB.',
+	desc: 'Flying-type moves receive the standard 1.5× same-type attack bonus even when the user is not Flying-type.',
+	onModifySTAB(stab, source, target, move) {
+		if (move.type === 'Flying' && !source.hasType('Flying')) return 1.5;
+	},
+};
+composeSelectedAbility(Abilities, 'blazemastery', ['striker', 'flyingstab', 'flamebody']);
+Abilities.blazemastery.shortDesc = 'Striker + Flying STAB + Flame Body.';
+Abilities.blazemastery.desc = 'Includes Striker, grants Flying-type moves STAB, and burns an attacker that makes contact, subject to Flame Body’s usual immunities.';
+Abilities.sunsovereign.shortDesc = 'Infernal Dominion + White Smoke; Drought is its passive.';
+Abilities.sunsovereign.desc = 'Includes Infernal Dominion and White Smoke. Drought is supplied by its passive.';
+Abilities.plasmaeruption.shortDesc = 'Fire/Electric attacks charge its core; Galvanize is its passive.';
+Abilities.plasmaeruption.desc = Abilities.plasmaeruption.desc?.replace('Galvanize converts eligible Normal moves to Electric. These attacks can also change to Fire and keep the Galvanize power bonus either way. ', 'Galvanize is supplied by the passive; its power boost remains when Plasma Eruption changes the move to Fire. ');
+
+// Masquerade Bloom keeps its custom seed effect and gains Prankster priority.
+Abilities.falsebouquet.onModifyPriority = Abilities.prankster.onModifyPriority;
+Abilities.falsebouquet.shortDesc = 'Prankster; Flower Trick can seed a foe once per entry.';
+Abilities.falsebouquet.desc = 'Status moves gain Prankster priority. Flower Trick can Leech Seed a non-Grass foe once per entry.';
+
+// Funeral Choir gains a small sound-move bonus when a teammate has fallen.
+Abilities.funeralchoir.onBasePowerPriority = 8;
+Abilities.funeralchoir.onBasePower = function (power, source, target, move) {
+	if (move.flags.sound && source.side.pokemon.some(p => p !== source && p.fainted)) return this.chainModify(1.1);
+};
+// Festival Step's first successful dance hit each entry builds momentum.
+const festivalStepHit = Abilities.festivalstep.onSourceDamagingHit;
+Abilities.festivalstep.onSourceDamagingHit = function (damage, target, source, move) {
+	festivalStepHit?.call(this, damage, target, source, move);
+	if (damage <= 0 || source.isAlly(target) || !move.flags.dance || source.m.festivalStepSpeedEntry === source.m.ultraRivalryEntryToken) return;
+	source.m.festivalStepSpeedEntry = source.m.ultraRivalryEntryToken;
+	this.boost({ spe: 1 }, source, source, this.effect);
+};
+Abilities.funeralchoir.shortDesc = 'Sound attacks heal with fallen allies and gain 1.1× power.';
+Abilities.funeralchoir.desc = 'Damaging sound moves restore HP based on fainted teammates, up to 1/8 max HP once per turn. While a teammate is fainted, damaging Ghost moves become sound moves and sound attacks gain 1.1× power.';
+Abilities.festivalstep.shortDesc = 'Dance hits clear negative stages; first dance hit per entry raises Speed.';
+Abilities.festivalstep.desc = 'A damaging dance move clears the user’s negative stat stages. The first dance move to damage a foe each time it enters also raises Speed by 1.';
+
+// Mega Delphox builds Hex Pressure from afflictions or its signature offensive-stat drops.
+function buildDelphoxHexPressure(battle: Battle, source: Pokemon) {
+	if (source.m.delphoxHexPressureTurn === battle.turn) return;
+	source.m.delphoxHexPressureTurn = battle.turn;
+	const previous = source.m.delphoxHexPressure || 0;
+	if (previous >= 2) return;
+	source.m.delphoxHexPressure = previous + 1;
+	source.removeVolatile('hexpressure');
+	source.removeVolatile('hexpressureready');
+	source.addVolatile(
+		source.m.delphoxHexPressure >= 2 ? 'hexpressureready' : 'hexpressure',
+		source,
+		battle.dex.abilities.get('astralwitchcraft'),
+	);
+	const stat = previous === 0 ?
+		source.getStat('atk', false, true) > source.getStat('spa', false, true) ? 'atk' : 'spa' :
+		'spe';
+	const before = source.boosts[stat];
+	battle.boost({ [stat]: 1 }, source, source, battle.dex.abilities.get('astralwitchcraft'));
+	const credit = source.boosts[stat] - before;
+	const credits = source.m.delphoxHexPressureCredits || (source.m.delphoxHexPressureCredits = {});
+	credits[stat] = (credits[stat] || 0) + credit;
+	battle.heal(source.baseMaxhp / 16, source, source, battle.dex.abilities.get('astralwitchcraft'));
+	battle.add('-message', previous === 0 ?
+		`${source.name}'s Hex Pressure focused its ${stat === 'atk' ? 'Attack' : 'Sp. Atk'}!` :
+		`${source.name}'s Hex Pressure reached 2/2; its Speed rose and the hex is ready!`);
+}
+
+function clearDelphoxHexPressureBoosts(battle: Battle, source: Pokemon) {
+	const credits = source.m.delphoxHexPressureCredits as Partial<Record<'atk' | 'spa' | 'spe', number>> | undefined;
+	if (!credits) return;
+	for (const stat of ['atk', 'spa', 'spe'] as const) {
+		const credit = credits[stat] || 0;
+		if (!credit) continue;
+		source.setBoost({ [stat]: Math.max(-6, Math.min(6, source.boosts[stat] - credit)) });
+		battle.add('-setboost', source, stat, source.boosts[stat], '[from] ability: Astral Witchcraft');
+	}
+	delete source.m.delphoxHexPressureCredits;
+}
+
+Abilities.astralwitchcraft.onSourceDamagingHit = function (damage, target, source, move) {
+	if (damage <= 0 || source.isAlly(target) || move.category === 'Status') return;
+	if (!target.status && !target.volatiles.curse) return;
+	buildDelphoxHexPressure(this, source);
+};
+const astralWitchcraftStart = Abilities.astralwitchcraft.onStart;
+Abilities.astralwitchcraft.onStart = function (source) {
+	astralWitchcraftStart?.call(this, source);
+	const marker = source.m.delphoxHexPressure >= 2 ? 'hexpressureready' :
+		source.m.delphoxHexPressure === 1 ? 'hexpressure' : undefined;
+	if (marker) source.addVolatile(marker, source, this.effect);
+};
+Abilities.astralwitchcraft.onEnd = function (source) {
+	if (source.beingCalledBack) {
+		delete source.m.delphoxHexPressureCredits;
+	} else {
+		clearDelphoxHexPressureBoosts(this, source);
+		source.m.delphoxHexPressure = 0;
+		delete source.m.delphoxHexPressureTurn;
+		source.removeVolatile('hexpressure');
+		source.removeVolatile('hexpressureready');
+	}
+};
+Abilities.astralwitchcraft.onAnyAfterEachBoost = function (boost, target, source, effect) {
+	const holder = this.effectState.target;
+	const move = effect as ActiveMove;
+	if (
+		source !== holder || target.isAlly(holder) ||
+		(!(boost.atk && boost.atk < 0) && !(boost.spa && boost.spa < 0)) ||
+		effect.effectType !== 'Move' ||
+		(!['mysticalfire', 'hexfire'].includes(move.id) && move.name !== 'Hexfire')
+	) return;
+	buildDelphoxHexPressure(this, holder);
+};
+Abilities.astralwitchcraft.onModifyMove = function (move, source) {
+	if (source.m.delphoxHexPressure >= 2 && move.category === 'Special' && ['Fire', 'Psychic', 'Ghost'].includes(move.type)) {
+		(move as any).delphoxHexBurst = true;
+		this.add('-activate', source, 'ability: Astral Witchcraft', 'Hex Pressure');
+	}
+};
+Abilities.astralwitchcraft.onBasePowerPriority = 23;
+Abilities.astralwitchcraft.onBasePower = function (power, source, target, move) {
+	if ((move as any).delphoxHexBurst) return this.chainModify(1.3);
+};
+Abilities.astralwitchcraft.onSourceAfterDamageApplied = function (damage, target, source, move) {
+	if (damage <= 0 || !(move as any).delphoxHexBurst || (move as any).delphoxHexSpent) return;
+	(move as any).delphoxHexSpent = true;
+	source.m.delphoxHexPressure = 0;
+	source.removeVolatile('hexpressure');
+	source.removeVolatile('hexpressureready');
+	clearDelphoxHexPressureBoosts(this, source);
+	this.heal(source.baseMaxhp / 8, source, source, this.effect);
+	this.add('-message', `${source.name} released its Hex Pressure!`);
+};
+
+
 composeSelectedAbility(Abilities, 'pollenbloom', ['thickfat', 'aromaveil']);
 for (const id of ['toxicbloom', 'ancientbloom'] as const) {
 	Abilities[id].onAllyTryAddVolatile = Abilities.aromaveil.onAllyTryAddVolatile;
 }
-composeSelectedAbility(Abilities, 'atrocity', ['unboundblaze', 'fireward'], true);
 Abilities.atrocity = { ...Abilities.atrocity, flags: {} };
-composeSelectedAbility(Abilities, 'sunsovereign', ['drought', 'infernaldominion', 'whitesmoke'], true);
 Abilities.sunsovereign = { ...Abilities.sunsovereign, flags: {} };
 
 Abilities.soulpyre.onModifyMove = Abilities.infiltrator.onModifyMove;
@@ -27929,3 +27965,15 @@ import { installBankedPressure } from './banked-pressure';
 installBankedPressure(Abilities);
 import { LycanrocAbilities } from './lycanroc-abilities';
 Object.assign(Abilities, LycanrocAbilities);
+
+composeSelectedAbility(Abilities, 'malicewell', ['flamebody']);
+const pyre = Abilities.soulpyre;
+Object.assign(Abilities.malicewell, {
+	onAnyAfterDamageApplied: pyre.onAnyAfterDamageApplied,
+	onResidualOrder: pyre.onResidualOrder,
+	onResidual: pyre.onResidual,
+	onSourceDamagingHit: pyre.onSourceDamagingHit,
+});
+composeSelectedAbility(Abilities, 'soulcremation', ['soulsiphon', 'malicewell', 'hauntedwick']);
+
+for (const id of StarterPackageTextIds) Object.assign(Abilities[id as ID], NovemberFinalDescriptions[id]);

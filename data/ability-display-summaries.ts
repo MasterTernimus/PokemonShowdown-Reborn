@@ -1,4 +1,4 @@
-import { AbilityDescriptionOverrides } from './ability-descriptions';
+import { AbilityDescriptionOverrides, StarterPackageTextIds } from './ability-descriptions';
 /** Reviewed compact display text. Never used for battle identity or callback dispatch. */
 export const AbilityDisplaySummaries: Record<string, string> = {
 	dreaddominion: 'Hydra Bond, Moxie and Intimidate.',
@@ -178,7 +178,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	perfectforesight: 'Ability copy; Miracle Eye; stored attacks; once-per-battle Mega screens.',
 	doomwarning: 'Magic Bounce + Magic Guard; fainting sets Doom Desire against each foe.',
 	perfectego: November16BalanceDescriptions.perfectego.shortDesc,
-	heavenlychorus: 'Half contact damage, double Fire damage.',
+	heavenlychorus: 'Sound hits boost Attack/Sp. Atk then Speed, heal as charges build, and power a team-healing chorus.',
 	mourningsnow:
 		'8-turn Hail/Veil; frostbite and Disable; snow healing; FFA faint healing; two-turn faint Curse.',
 	venombastion:
@@ -275,7 +275,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	ironwill:
 		'20%/40% less attack damage; one survival roll; heals each turn; +1 accuracy; 1.5x tail power.',
 	breakwater: 'Water-field Speed boost; first qualifying physical Water hit clears own hazards.',
-	relentlesshunt: 'Moves <=60 BP gain +1 priority; boosted fields give 1.5x or 2x damage.',
+	relentlesshunt: 'Moves <=60 BP gain +1 priority; 1.3x power in 10 listed fields.',
 	solarrush: 'No sand damage; Double Speed in sun or Stage 4 Flower Garden.',
 	safeharbor: 'No hail damage; water-field healing; Cures status each turn in rain or water fields.',
 	seablessing: '1.5x Def/SpD; entry heals self/allies 1/4.',
@@ -326,7 +326,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	ragingcurrent: 'Combines the listed abilities.',
 	toxicbloom: 'Verdant Monarch; all moves have 1.1x accuracy.',
 	siegelauncher: November16BalanceDescriptions.siegelauncher.shortDesc,
-	calderacore: 'Nullifies the effects; Summons sun on entry; field defenses.',
+	calderacore: 'Surviving hits build Attack/Sp. Atk, Speed and healing; charged Fire/Ground move erupts.',
 	froststalker: 'Combines the listed abilities.',
 	perfectstriker:
 		'1.4x kicks and 1.3x same-type power; moves by/against it always hit; changes type before moves.',
@@ -339,7 +339,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	supersweetsyrup:
 		"On switch-in, lowers adjacent foes' evasiveness 1 stage; attackers are Embargoed for 5 turns.",
 	railguncircuit: 'Lightning Rod. Special Electric hits break Light Screen and Aurora Veil.',
-	razorcurrent: 'Summons rain on entry; Bites have 1.5x power; +1 Speed after each full active turn.',
+	razorcurrent: 'Drizzle, Strong Jaw and Speed Boost. Bloodwake charges build Attack, Speed and healing; the next bite gets 1.3x power.',
 	rainsovereign:
 		'Eight-turn Rain; Electric/Water/Flying STAB; matching hits heal an ally once per turn.',
 	toxicrenewal: 'Adaptability. The first eligible single-target Poison hit each entry poisons its foe.',
@@ -451,7 +451,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	livenet: 'Its Sticky Web also chips grounded entrants with Electric damage.',
 	barbharvest: 'Restores its used Berry after three opposing contact attacks, once per battle.',
 	currentcoil: 'Coil also raises Sp. Atk.',
-	blackviper: 'Entry gives +1 accuracy; 1.5x tail power; first tail hit each entry badly poisons.',
+	blackviper: '+1 critical-hit stage; 1.5x tail power; first tail hit each entry badly poisons.',
 	toxicserenity: 'Dragon moves cannot miss while poisoned.',
 	lockjaw: 'Bites have 1.5x power.',
 	rivershell: 'Shell Smash keeps Defense but still lowers Sp. Def.',
@@ -657,8 +657,6 @@ AbilityDisplaySummaries.nobledance =
 
 Object.assign(AbilityDisplaySummaries, {
 	deepchill: "Oblivious; surviving a foe's physical HP hit lowers its Speed once per turn.",
-	venamskiss:
-		'Poison attacks treat Steel typing as a weakness, with other typing counted normally, and actual opposing HP damage attempts regular poison even on Steel/Poison types.',
 	dredger:
 		"Once per turn after its Ground attack deals opposing HP damage, removes one layer of its side's Spikes, or one Toxic Spikes layer if no Spikes remain.",
 });
@@ -673,8 +671,6 @@ AbilityDisplaySummaries.grapplingclaws =
 	'Physical contact HP hits prevent switching/healing through next turn, once per foe per stay.';
 
 Object.assign(AbilityDisplaySummaries, {
-	venamskiss:
-		'Shed Skin; Poison hits drain any foe (up to 1/4 base HP/turn); pre-poisoned foes are heal-blocked. Poisoned foes are slower.',
 	dredger:
 		'First Ground HP hit each turn removes one own Spikes layer, then Toxic Spikes if none remain.',
 });
@@ -706,8 +702,8 @@ Object.assign(AbilityDisplaySummaries, {
 	hauntingveil: 'Cursed Body + Infiltrator.',
 	parentalbond: 'Mold Breaker; eligible attacks hit twice; stronger contact moves; hits Ghosts.',
 	ironwill: 'Prism Armor, Self-Sufficient and Whiplash.',
-	calderacore: 'Drought + Magma Armor.',
-	razorcurrent: 'Summons rain; gains Speed each full active turn.',
+	calderacore: 'Drought + Magma Armor; surviving hits build two-stage Caldera pressure.',
+	razorcurrent: 'Drizzle, Strong Jaw and Speed Boost. Bloodwake charges build Attack, Speed and healing; the next bite gets 1.3x power.',
 });
 
 AbilityDisplaySummaries.solartrap = 'Automatic Stockpiles/releases; draining moves hurt their user.';
@@ -1151,3 +1147,4 @@ import { starsCompositeIds } from './ability-components';
 for (const id of [...starsCompositeIds, 'keystoneseal']) {
 	AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
 }
+for (const id of StarterPackageTextIds) AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;

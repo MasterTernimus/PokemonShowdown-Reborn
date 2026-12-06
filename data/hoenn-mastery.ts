@@ -25,38 +25,21 @@ export function installHoennMastery(abilities: AbilityDataTable) {
 		...abilities.striker,
 		name: 'Blaze Mastery',
 		num: 12079,
-		shortDesc:
-			'Striker + 30% kick power; noncontact kicks clear lowered Attack/Speed on hit once per turn.',
-		desc: 'Full Striker plus 30% more kick power, for 1.82x total. Kicking moves do not make contact. Once per turn, after a kick damages a foe or Substitute, clears its negative Attack and Speed stages. Positive stages are preserved; crash damage still applies.',
+		shortDesc: 'Striker; Flying moves get STAB; contact hits may burn the attacker.',
+		desc: 'Includes Striker and grants STAB to Flying-type moves. Contact attacks have a 30% chance to burn the attacker, using Flame Body’s normal immunities.',
+		onModifySTAB(stab, source, target, move) {
+			if (move.type === 'Flying' && !source.hasType('Flying')) return 1.5;
+		},
+		onModifyMove(move, source, target) {
+			this.dex.abilities.get('striker').onModifyMove?.call(this, move, source, target);
+		},
 		onBasePower(power, source, target, move) {
-			this.dex.abilities.get('striker').onBasePower?.call(this, power, source, target, move);
-			if (move.flags.kick) return this.chainModify(1.3);
+			return this.dex.abilities.get('striker').onBasePower?.call(this, power, source, target, move);
 		},
-		onModifyMove(move) {
-			if (move.flags.kick) delete move.flags.contact;
-		},
-		onSourceDamagingHit(damage, target, source, move) {
-			if (damage > 0 && !source.isAlly(target) && move.flags.kick)
-				(move as any).blazeMasteryHit = source;
-		},
-		onSourceAfterSubDamage(damage, target, source, move) {
-			if (damage > 0 && !source.isAlly(target) && move.flags.kick)
-				(move as any).blazeMasteryHit = source;
-		},
-		onAfterMove(source, target, move) {
-			if (
-				(move as any).blazeMasteryHit !== source ||
-				!source.hp ||
-				!source.isActive ||
-				source.m.blazeMasteryTurn === this.turn
-			)
-				return;
-			source.m.blazeMasteryTurn = this.turn;
-			for (const stat of ['atk', 'spe'] as const)
-				if (source.boosts[stat] < 0) {
-					source.boosts[stat] = 0;
-					this.add('-setboost', source, stat, 0, '[from] ability: Blaze Mastery');
-				}
+		onAfterDamageApplied(damage, target, source, effect) {
+			if (damage > 0 && source && !target.isAlly(source) && effect?.effectType === 'Move' && effect.flags.contact) {
+				this.dex.abilities.get('flamebody').onDamagingHit?.call(this, damage, target, source, effect as ActiveMove);
+			}
 		},
 	};
 	abilities.tidalmastery = {

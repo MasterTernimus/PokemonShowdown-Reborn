@@ -162,17 +162,14 @@ describe('Sawsbuck seasonal coverage limits', () => {
 				'iceshard',
 				'iciclespear',
 				'tripleaxel',
-				'earthquake',
+				'earthquake', 'flareblitz', 'icespinner', 'iciclecrash',
 			])
 				assert(validator.checkCanLearn(Dex.moves.get(move), species), id + ': ' + move);
 			for (const move of [
 				'hornleech',
 				'liquidation',
 				'waterfall',
-				'flareblitz',
 				'highhorsepower',
-				'icespinner',
-				'iciclecrash',
 			])
 				assert.equal(validator.checkCanLearn(Dex.moves.get(move), species), null, id + ': ' + move);
 		});

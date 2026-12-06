@@ -148,7 +148,7 @@ describe('Malice Well', () => {
 	});
 	it('uses the copied holder species in its message', () => {
 		const [p, t] = setup();
-		t.setAbility('Malice Well');
+		t.setAbility('Haunted Wick');
 		p.moveSlots[0] = { ...p.moveSlots[0], id: 'watergun', move: 'Water Gun' };
 		hit(t, p);
 		assert.equal(t.boosts.spa, 1);

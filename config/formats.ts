@@ -2317,6 +2317,7 @@ const FORMAT_LIST: FormatList = [
 
 for (const format of FORMAT_LIST as any[]) {
 	if (!format.ruleset) continue;
+	format.ruleset.push('Reborn Movepool');
 	if (!format.ruleset.includes('+Custom')) format.ruleset.push('+Custom');
 	if (!format.ruleset.some((rule: string) => rule.startsWith('Item Clause = ')))
 		format.ruleset.push('Item Clause = 1');

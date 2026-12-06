@@ -14,7 +14,7 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		]);
 		battle.makeChoices('team 12', 'team 1');
 		const mon = battle.p1.active[0];
-		assert.deepEqual(mon.species.baseStats, { hp: 65, atk: 120, def: 135, spa: 70, spd: 135, spe: 45 });
+		assert.deepEqual(mon.species.baseStats, { hp: 58, atk: 113, def: 135, spa: 69, spd: 135, spe: 45 });
 		assert.deepEqual(mon.species.abilities, { 0: 'Requiem', 1: 'Misaligned Stars', H: 'Soul Reaver' });
 		assert.equal(mon.canMegaEvo, 'Dusknoir-Mega');
 		battle.makeChoices('move splash mega', 'move splash');
@@ -23,7 +23,7 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 	it('Mega Evolves with the approved stats, recovery and Haunted Aura', () => {
 		const mon = setup(), foe = battle.p2.active[0];
 		assert.equal(mon.ability, 'reapersgrip');
-		assert.deepEqual(mon.species.baseStats, { hp: 65, atk: 165, def: 145, spa: 90, spd: 150, spe: 55 });
+		assert.deepEqual(mon.species.baseStats, { hp: 58, atk: 143, def: 150, spa: 105, spd: 150, spe: 49 });
 		assert(!mon.hasAbility('selfsufficient'));
 		for (const id of ['unaware', 'darkaura', 'ironfist', 'pressure'])assert(!mon.hasAbility(id));
 		assert(battle.field.isAura('hauntedaura'));

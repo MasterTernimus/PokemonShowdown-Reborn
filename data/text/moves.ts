@@ -1,4 +1,19 @@
 export const MovesText: { [id: IDEntry]: MoveText } = {
+	quicksilverspear: {
+		name: "Quicksilver Spear",
+		desc: "Has a 20% chance to lower the target's Speed by 1 stage.",
+		shortDesc: "20% chance to lower the target's Speed by 1.",
+	},
+	solarflare: {
+		name: "Solar Flare",
+		desc: "Has a 30% chance to raise the user's Attack by 1 stage.",
+		shortDesc: "30% chance to raise the user's Attack by 1.",
+	},
+	hoarfrostmoon: {
+		name: "Hoarfrost Moon",
+		desc: "Has a 20% chance to raise the user's Special Attack by 1 stage.",
+		shortDesc: "20% chance to raise the user's Sp. Atk by 1.",
+	},
 	tailsmash: {
 		name: 'Tail Smash',
 		desc: 'Lowers the target’s Defense by 1 stage.',
@@ -1016,8 +1031,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 
 	coil: {
 		name: 'Coil',
-		desc: "Raises the user's Attack, Defense, and accuracy by 1 stage.",
-		shortDesc: "Raises user's Attack, Defense, accuracy by 1.",
+		desc: "Raises the user's Attack, Defense, and accuracy by 1 stage. On Grassy Terrain or with Grassy Aura, raises each by 2 stages instead. Dragon's Den also grants the 2-stage boost.",
+		shortDesc: "Raises Attack, Defense and accuracy; +2 each on Grassy Terrain/Aura or Dragon's Den.",
 	},
 	coldsnap: {
 		name: 'Cold Snap',
@@ -4852,8 +4867,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	poisontail: {
 		name: 'Poison Tail',
-		desc: 'Power doubles if the target has a non-volatile status condition, including frostbite. Confusion and other volatile conditions do not count. Has a 20% chance to badly poison the target.',
-		shortDesc: '20% chance to badly poison. Power doubles against statused targets.',
+		desc: 'High critical-hit ratio. Power doubles against a target with a major status. Has a 40% chance to badly poison.',
+		shortDesc: 'High crit. 2x power against statused targets. 40% bad poison.',
 	},
 	polarflare: {
 		name: 'Polar Flare',
@@ -7903,8 +7918,8 @@ delete MovesText.mudslap;
 
 MovesText.drakefang = {
 	name: 'Drake Fang',
-	shortDesc: '100-power adaptive Dragon bite. 50% chance to badly poison.',
-	desc: '100-power Dragon-type biting contact attack with 100% accuracy and 15 PP. Uses the higher of Attack and Sp. Atk, choosing Attack on ties. Has a 50% chance to badly poison the target. Fairy immunity and Steel resistance apply. Mega Seviper converts its Poison Fang slot into this move while preserving PP. Sirius supplies the normal Strong Jaw bite multiplier.',
+	shortDesc: '30% chance to badly poison. 10% chance to flinch.',
+	desc: "An 85-power physical Dragon bite. Rolls bad poison (30%) and flinching (10%) separately. Boosted by Strong Jaw and eligible for Venam's Strike.",
 };
 
 import { FinisherMoveDescriptions } from '../finisher-moves-approved';

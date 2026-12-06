@@ -181,7 +181,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	calderacore: ['magmaarmor', 'sheerforce', 'drought'],
 	doublestrike: ['ironfist', 'technician', 'skilllink'],
 	siegelauncher: ['stalwart', 'proficient'],
-	soulcremation: ['soulsiphon', 'soulpyre', 'malicewell'],
+	soulcremation: ['soulsiphon', 'malicewell', 'hauntedwick'],
 	malicewell: ['flamebody'],
 
 	deserttyrant: ['sandstream'],
@@ -795,7 +795,9 @@ AbilityComponents.taptempo = ['owntempo'];
 
 AbilityComponents.venomarmor = ['dualwield', 'battlearmor'];
 AbilityComponents.toxicarmor = ['toxicboost', 'battlearmor'];
-AbilityComponents.sirius = [...(AbilityComponents.sirius || []), 'venamskiss'];
+AbilityComponents.sirius = ['whiplash', 'strongjaw', 'venamsstrike'];
+AbilityComponents.whiplash = ['superluck'];
+AbilityComponents.rivalmalice = ['shedskin'];
 AbilityComponents.mycelialbond = ['dryskin'];
 AbilityComponents.scrapbreaker = [];
 
@@ -946,13 +948,29 @@ AbilityComponents.siegelauncher = ['megalauncher', 'waterbarrage', 'shellarmor']
 
 AbilityComponents.livinglegend = ['flashfire', 'download'];
 
-AbilityComponents.venamskiss = ['shedskin'];
+AbilityComponents.venamsstrike = ['corrosion'];
 
 // Explicit approved Gale Bloom Shield Dust and Twin Fang Rivalry additions.
 AbilityComponents.galebloom = ['shielddust'];
 AbilityComponents.twinfang = ['rivalry'];
 
 AbilityComponents.nightforager = [];
+AbilityComponents.blazemastery = ['striker', 'flyingstab', 'flamebody'];
+AbilityComponents.flyingstab = [];
+AbilityComponents.primalego = ['hospitality', 'aromaveil'];
+AbilityComponents.terraresolve = ['suctioncups', 'solidrock'];
+AbilityComponents.burningspirit = ['magmaarmor', 'flamebody'];
+AbilityComponents.burningego = ['flamebody', 'magmaarmor'];
+AbilityComponents.monarchofice = ['competitive'];
+AbilityComponents.emperorsresolve = ['competitive'];
+AbilityComponents.queensguard = ['shedskin', 'intimidate'];
+AbilityComponents.shadowcurrent = ['technician', 'anticipation', 'infiltrator'];
+AbilityComponents.perfectstriker = ['striker', 'libero'];
+AbilityComponents.falsebouquet = ['prankster'];
+AbilityComponents.plasmaeruption = [];
+AbilityComponents.atrocity = ['unboundblaze', 'fireward'];
+AbilityComponents.sunsovereign = ['infernaldominion', 'whitesmoke'];
+AbilityComponents.wrathshield = ['dauntlessshield', 'selfrepair'];
 
 AbilityComponents.mothborn = ['shielddust'];
 
@@ -967,7 +985,6 @@ AbilityComponents.coldexpertise = ['oblivious', 'thickfat'];
 AbilityComponents.oldnorth = ['icebody', 'icescales', 'technician'];
 AbilityComponents.glacialprime = ['slushrush', 'refrigerate'];
 
-AbilityComponents.atrocity = ['unboundblaze', 'fireward'];
 
 AbilityComponents.apexpredator = ['windrider', 'toughclaws'];
 
@@ -987,8 +1004,6 @@ Object.assign(AbilityComponents, HitmonComponents);
 
 AbilityComponents.oraclesrefrain = ['soundproof'];
 
-AbilityComponents.monarchofice = ['slushrush'];
-AbilityComponents.emperorsresolve = ['swiftswim', 'competitive'];
 
 AbilityComponents.imperialedge = AbilityComponents.exalt;
 delete AbilityComponents.exalt;
@@ -1012,7 +1027,6 @@ AbilityComponents.safeharbor = ['waterabsorb', 'hydration'];
 AbilityComponents.oceanlullaby = ['shellarmor', 'icebody'];
 AbilityComponents.auroraresonance = [];
 AbilityComponents.canopymastery = ['dualwield'];
-AbilityComponents.blazemastery = ['striker'];
 AbilityComponents.tidalmastery = ['damp'];
 
 AbilityComponents.gritandglory = ['guts'];
@@ -1072,7 +1086,7 @@ Object.assign(AbilityComponents, NovemberRosterComponents);
 AbilityComponents.ironmountain = ['stamina', 'bruteforce'];
 
 AbilityComponents.bewitchingmajesty = ['queenlymajesty'];
-AbilityComponents.solareruption = ['megasol', 'flamebody'];
+AbilityComponents.solareruption = ['flamebody'];
 
 AbilityComponents.convergence = ['keeneye'];
 AbilityComponents.misalignedstars = ['anticipation'];
@@ -1094,10 +1108,12 @@ AbilityComponents.siegegrip = ['moldbreaker'];
 AbilityComponents.voidpromise = AbilityComponents.moonveil;
 delete AbilityComponents.moonveil;
 
-AbilityComponents.primalego = ['ultraego', 'hospitality'];
 AbilityComponents.verdanthospitality = ['friendguard', 'naturalcure'];
-AbilityComponents.waterbarrage = ['dualwield', 'shellarmor'];
-AbilityComponents.siegelauncher = ['megalauncher', 'dualwield', 'stalwart'];
+AbilityComponents.waterbarrage = ['shellarmor', 'raindish'];
+AbilityComponents.siegelauncher = ['waterbarrage', 'stalwart'];
+AbilityComponents.toxicbloom = ['pollenbloom', 'selfsufficient'];
+AbilityComponents.draconicforce = ['strongjaw', 'roughskin'];
+AbilityComponents.astralwitchcraft = ['magicguard', 'magician'];
 AbilityComponents.fortressshell = ['waterbarrage', 'stalwart', 'guardianpresence'];
 
 AbilityComponents.cruelshell = [];

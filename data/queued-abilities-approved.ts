@@ -34,7 +34,7 @@ export const QueuedAbilityDescriptions = {
 	},
 	plushwhiplash: {
 		shortDesc: 'Whiplash + Technician + Fluffy.',
-		desc: 'Full local Whiplash, Technician and Fluffy: entry raises accuracy, tail attacks gain 1.5x power, Technician checks calculated power before the tail boost, contact damage is halved and Fire damage doubled.',
+		desc: 'Full local Whiplash, Technician and Fluffy: critical-hit rate rises one stage, tail attacks gain 1.5x power, Technician checks calculated power before the tail boost, contact damage is halved and Fire damage doubled.',
 	},
 	silkensalvo: {
 		shortDesc: 'Fluffy; eligible single-hit attacks hit 2–5 times at 40% power per hit.',
@@ -339,7 +339,7 @@ export function installQueuedAbilities(abilities: AbilityDataTable) {
 		name: 'Plush Whiplash',
 		num: 11464,
 		rating: 4,
-		onStart: abilities.whiplash.onStart,
+		onModifyCritRatio: abilities.whiplash.onModifyCritRatio,
 		onBasePowerPriority: 30,
 		onBasePower: abilities.technician.onBasePower,
 		onAnyBasePowerPriority: 21,

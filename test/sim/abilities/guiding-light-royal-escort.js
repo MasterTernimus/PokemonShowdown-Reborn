@@ -57,7 +57,7 @@ describe('Approved Guiding Light and Royal Escort', () => {
 			1: 'Drizzle',
 			H: 'Guiding Light',
 		});
-		assert.deepEqual(Object.values(Dex.species.get('lanturn').baseStats), [125, 58, 88, 106, 96, 67]);
+		assert.deepEqual(Object.values(Dex.species.get('lanturn').baseStats), [125, 58, 75, 100, 90, 67]);
 		assert.deepEqual(Dex.species.get('vespiquen').abilities, {
 			0: 'Royal Presence',
 			1: 'Queenly Majesty',
@@ -65,7 +65,7 @@ describe('Approved Guiding Light and Royal Escort', () => {
 		});
 		assert.deepEqual(
 			Object.values(Dex.species.get('vespiquen').baseStats),
-			[100, 100, 122, 40, 122, 30]
+			[78, 87, 107, 80, 107, 40]
 		);
 	});
 	it('Guiding Light retains all Dazzling and Healer hooks', () => {

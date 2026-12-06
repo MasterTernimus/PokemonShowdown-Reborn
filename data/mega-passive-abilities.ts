@@ -1,6 +1,5 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { skipPassiveComponent } from './passive-ability-cleanup';
-import { predatorUltraMatch } from '../sim/predator';
 
 /** Approved Mega splits: delegate original primitives, with recipient-specific deduplication. */
 export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
@@ -11,11 +10,6 @@ export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
 		delete table[id].onBasePower;
 		delete table[id].onSourceModifyDamage;
 	}
-	const predatorPower = abilities.predator.onBasePower!;
-	abilities.predator.onBasePower = function (power, source, target, move) {
-		if (move.category !== 'Status' && predatorUltraMatch(this, source, target)) return this.chainModify(1.5);
-		return predatorPower.call(this, power, source, target, move);
-	};
 	// Perfect Ego hand-codes Ultra Ego's reduction; other composites delegate the primitive.
 	// Only this contribution is skipped, leaving other component defenses and after-hit effects intact.
 	for (const id of ['ultraego', 'ultrainstinct', 'perfectego']) {
@@ -24,7 +18,6 @@ export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
 		table[id].onSourceModifyDamage = function (
 			this: Battle, damage: number, source: Pokemon, target: Pokemon, move: ActiveMove
 		) {
-			if (move.category !== 'Status' && predatorUltraMatch(this, source, target)) return;
 			return original.call(this, damage, source, target, move);
 		};
 	}
@@ -44,7 +37,7 @@ export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
 	// These newly extracted primitives have unrelated legacy exclusions. Deduplicate only
 	// against an actual species passive, preserving every nonrecipient's delegated callback.
 	for (const id of ['regenerator', 'shedskin', 'insomnia', 'selfsufficient', 'solarpower', 'stalwart',
-		'armorize', 'duskilate', 'technician', 'venamskiss', 'contrary', 'strongjaw', 'elevate',
+		'armorize', 'duskilate', 'technician', 'venamsstrike', 'contrary', 'strongjaw', 'elevate',
 		'mirrorarmor', 'stakeout', 'unaware', 'soulpyre', 'noguard', 'auraguard', 'fairyaura', 'drizzle',
 		'grassysurge', 'thermalexchange', 'zerotohero', 'supersweetsyrup', 'watercompaction']) {
 		for (const key of Object.keys(table[id])) {

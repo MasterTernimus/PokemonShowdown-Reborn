@@ -23,17 +23,10 @@ describe('Schooling custom effects', () => {
 		assert.equal(Dex.species.get('Beartic').abilities['0'], 'Raging Beast');
 		const learnset = Dex.species.getLearnsetData('wishiwashi').learnset;
 		for (const move of [
-			'acidarmor', 'amnesia', 'bulkup', 'bodypress', 'calmmind', 'flashcannon', 'haze', 'heavyslam',
-			'icespinner', 'iciclecrash', 'psychic', 'skullbash', 'waterspout', 'wideguard', 'earthquake',
-			'tripledive', 'wavecrash', 'dive', 'bounce', 'ironhead', 'icefang', 'psychicfangs', 'strength',
-		]) {
-			assert(learnset[move], `Wishiwashi should learn ${move}`);
-		}
-		for (const move of [
-			'astonish', 'destinybond', 'dragondance', 'dracometeor', 'dragonbreath', 'dragonhammer',
-			'dragonpulse', 'foulplay', 'hex', 'hiddenpower', 'mysticalfire', 'nastyplot', 'outrage',
-			'phantomforce', 'poltergeist', 'shadowball', 'shadowsneak', 'taunt', 'thunder',
-			'thunderbolt', 'trickroom', 'willowisp',
+			'acidarmor', 'amnesia', 'bulkup', 'bodypress', 'calmmind', 'heavyslam', 'skullbash', 'waterspout',
+			'wideguard', 'earthquake', 'wavecrash', 'dive', 'bounce', 'icefang', 'psychicfangs', 'strength',
+			'astonish', 'destinybond', 'dragondance', 'dracometeor', 'dragonbreath', 'dragonpulse', 'hiddenpower',
+			'outrage', 'phantomforce', 'poltergeist', 'shadowball', 'shadowsneak', 'taunt', 'trickroom',
 		]) {
 			assert(learnset[move], `Wishiwashi should learn ${move}`);
 		}

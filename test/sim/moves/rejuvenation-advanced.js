@@ -204,10 +204,10 @@ describe('Approved nine Rejuvenation moves', () => {
 				null
 			);
 		});
-	it('does not grant orphan Indeedee Stacking Shot or absent Aevian substitutes', () => {
+	it('keeps Indeedee and Musharna exclusions and the regional Breloom grant', () => {
 		assert(!Dex.species.getLearnsetData('indeedeef').learnset.stackingshot);
 		assert(!Dex.species.getLearnsetData('musharna').learnset.vorpalblade);
-		assert(!Dex.species.getLearnsetData('breloomrejuv').learnset.slashandburn);
+		assert.deepEqual(Dex.species.getLearnsetData('breloomrejuv').learnset.slashandburn, ['9M']);
 		for (const id of RejuvenationAdvancedLearnsets.stackingshot)
 			assert(Dex.species.getLearnsetData(id).learnset.furycutter, id);
 	});

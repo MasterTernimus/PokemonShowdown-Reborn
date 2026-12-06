@@ -18,7 +18,6 @@ export const SelectedComponentRemovals: { [id: string]: string[] } = {
 	unboundblaze: ['proficient'],
 	pollenbloom: ['proficient'],
 	waterbarrage: ['proficient'],
-	toxicbloom: ['selfsufficient'],
 	atrocity: ['moldbreaker', 'selfsufficient'],
 	sunsovereign: ['moldbreaker', 'selfsufficient'],
 	toxicevolution: ['moldbreaker', 'dualwield'],
@@ -47,7 +46,6 @@ export const SelectedComponentRemovals: { [id: string]: string[] } = {
 	nighthunt: ['frisk', 'infiltrator'],
 	uncheckedassault: ['striker'],
 	queensguard: ['infiltrator'],
-	shadowcurrent: ['infiltrator'],
 	heavyartillery: ['shellarmor'],
 };
 export const SelectedExactComponents: { [id: string]: string[] } = {
@@ -58,7 +56,7 @@ export const SelectedExactComponents: { [id: string]: string[] } = {
 	neurotoxin: ['hydrabond', 'regenerator'],
 	surgeconduit: ['lightningrod', 'rockhead'],
 	railguncircuit: ['lightningrod'],
-	enlightenment: ['innerfocus', 'technician'],
+	enlightenment: ['innerfocus', 'limber'],
 	stormfright: ['stormpower', 'lightningrod'],
 	apexcleave: ['dualwield', 'moxie'],
 	streettyrant: ['intimidate', 'moldbreaker'],
@@ -190,8 +188,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Takes 25% less damage from super-effective attacks. Once per turn, an opposing HP hit gives +1 Defense and heals 1/16 max HP.',
 	},
 	enlightenment: {
-		shortDesc: 'Inner Focus + Technician.',
-		desc: "Prevents flinching and Intimidate's Attack drop. Moves with effective power of 60 or less have 1.5x power; the threshold is 80 on Factory.",
+		shortDesc: 'Inner Focus + Limber.',
+		desc: "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed.",
 	},
 	stormfright: {
 		shortDesc: 'Storm Power + Lightning Rod.',

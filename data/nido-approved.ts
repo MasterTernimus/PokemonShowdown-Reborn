@@ -3,7 +3,7 @@ export const NidoDescriptions = {
 	patriarchswrath: {
 		shortDesc:
 			'Power Drill + Whiplash; adaptive Poison/Ground category; horn/tail +1 critical stage.',
-		desc: 'Full Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Full Whiplash grants +1 accuracy on entry and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.',
+		desc: 'Full Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Full Whiplash grants +1 critical-hit stage and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.',
 	},
 	matriarchsvigil: {
 		shortDesc:
@@ -18,7 +18,10 @@ export function installNidoApproved(abilities: AbilityDataTable) {
 		id: 'patriarchswrath' as ID,
 		name: 'Royal Onslaught',
 		num: 11444,
-		onStart: abilities.whiplash.onStart,
+		onModifyCritRatio(ratio, source, target, move) {
+			const base = original.onModifyCritRatio?.call(this, ratio, source, target, move) ?? ratio;
+			return abilities.whiplash.onModifyCritRatio!.call(this, base, source, target, move);
+		},
 		onModifyMove(move, source, target) {
 			original.onModifyMove!.call(this, move, source, target);
 			abilities.powerdrill.onModifyMove!.call(this, move, source, target);

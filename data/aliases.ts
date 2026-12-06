@@ -3114,3 +3114,5 @@ Object.assign(Aliases, {
 	futureecho: 'Voice of Tomorrow',
 	forestmemory: 'Time Slip',
 });
+
+Aliases.flyingstabs = 'Flying STAB';

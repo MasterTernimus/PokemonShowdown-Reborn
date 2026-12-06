@@ -338,7 +338,7 @@ export const RejuvenationSignatureLearnsets: { [id: string]: string[] } = {
 		'toxtricity',
 		'toxtricitylowkey',
 	],
-	desertsmark: ['torterra', 'sandaconda', 'palossand', 'gliscor', 'dugtrioalola', 'runerigus'],
+	desertsmark: ['torterra', 'sandaconda', 'palossand', 'dugtrioalola', 'runerigus'],
 	superumdmove: [
 		'metagross',
 		'duraludon',

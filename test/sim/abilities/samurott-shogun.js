@@ -69,14 +69,14 @@ describe('Shogun Stance', () => {
 				assert.equal(battle.runEvent(event, user, foe, cut, 100), 100);
 			}
 		});
-		it(species + ' can use Shell Smash in field and no-field formats', () => {
-			assert(Dex.species.getMovePool(Dex.toID(species), true).has('shellsmash'));
+		it(species + ' cannot select Shell Smash in field and no-field formats', () => {
+			assert(!Dex.species.getMovePool(Dex.toID(species), true).has('shellsmash'));
 			for (const format of ['gen9dragonsden', 'gen9doublesrockyfield', 'gen9nofieldsinglesgame']) {
 				const team = [{ ...set(species), moves: ['Shell Smash'] }, {
 					species: 'Magikarp', ability: 'Swift Swim', moves: ['Splash'],
 				}];
 				const problems = TeamValidator.get(format).validateTeam(team);
-				assert.equal(problems, null, format);
+				assert(problems?.some(problem => problem.includes('Shell Smash')), format);
 			}
 		});
 		it(species + ' cuts through positive stages and still rewards lowering the relevant defense', () => {

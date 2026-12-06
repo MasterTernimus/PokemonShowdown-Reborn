@@ -16,7 +16,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
 	for (const [ability, field, remaining] of [
 		['Ultra Instinct', '', 16], ['Ultra Instinct', 'newworldterrain', 22],
-		['Inferno Ascendant', '', 16], ['Ultra Instinct', 'holyterrain', 1],
+		['Aura Precision', '', 16], ['Ultra Instinct', 'holyterrain', 1],
 	]) {
 		it(ability + ' settles damage before Focus Sash on ' + (field || 'neutral ground'), () => {
 			const [holder, foe] = setup(ability, field);
@@ -54,27 +54,27 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		assert.equal(holder.item, 'focussash');
 	});
 	describe('Dusk Lycanroc contact power', () => {
-		it('uses one 1.3x boost per target, even when only one doubles foe is still queued', () => {
+		it('uses the 1.2x timing boost per eligible target, even when only one doubles foe is still queued', () => {
 			const [dusk, pending] = setup('Twilight Instinct', '', true, 'Lycanroc-Dusk');
 			const moved = battle.p2.active[1];
 			assert.deepEqual(dusk.getPassives(), ['toughclaws']);
 			battle.queue.addChoice({ choice: 'move', pokemon: pending, moveid: 'splash' });
-			assert.equal(power(dusk, pending), 130, 'contact with both conditions previously reached 169');
+			assert.equal(power(dusk, pending), 120, 'the timing boost takes priority over Tough Claws');
 			assert.equal(power(dusk, moved), 130, 'contact after the foe moved uses Tough Claws');
-			assert.equal(power(dusk, pending, 'watergun'), 130, 'timing applies to noncontact');
+			assert.equal(power(dusk, pending, 'watergun'), 120, 'timing applies to noncontact');
 			assert.equal(power(dusk, moved, 'watergun'), 100, 'neither bonus applies');
 
 			const incoming = battle.p2.pokemon[2];
 			battle.actions.switchIn(incoming, moved.position);
 			assert.equal(incoming.m.enteredBattleTurn, battle.turn);
-			assert.equal(power(dusk, incoming), 130);
-			assert.equal(power(dusk, incoming, 'watergun'), 130);
+			assert.equal(power(dusk, incoming), 120);
+			assert.equal(power(dusk, incoming, 'watergun'), 120);
 		});
-		it('keeps Tough Claws when Battle Bond, the field or suppression prevents the timing boost', () => {
+		it('keeps Tough Claws when Misaligned Stars, the field or suppression prevents the timing boost', () => {
 			const [dusk, foe] = setup('Twilight Instinct', '', false, 'Lycanroc-Dusk');
 			battle.queue.addChoice({ choice: 'move', pokemon: foe, moveid: 'splash' });
-			foe.setAbility('Battle Bond', null, null, true);
-			assert(foe.hasAbility('battlebond'));
+			foe.setAbility('Misaligned Stars', null, null, true);
+			assert(foe.hasAbility('misalignedstars'));
 			assert.equal(power(dusk, foe), 130);
 			assert.equal(power(dusk, foe, 'watergun'), 100);
 			foe.setAbility('No Ability', null, null, true);
@@ -94,11 +94,11 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 			dusk.setAbility('Ultra Instinct');
 			assert.deepEqual(dusk.getPassives(), ['toughclaws']);
 			battle.queue.addChoice({ choice: 'move', pokemon: foe, moveid: 'splash' });
-			assert.equal(power(dusk, foe), 169, 'the same two boosts on another species');
+			assert.equal(power(dusk, foe), 156, 'the same two boosts on another species');
 		});
 	});
-	for (const ability of ['Ultra Instinct', 'Inferno Ascendant']) it(ability + ' announces a rivalry once per actual encounter', () => {
-		const [p, q] = setup(ability); q.setAbility('Burning Ego');
+	for (const ability of ['Ultra Instinct', 'Aura Precision']) it(ability + ' announces a rivalry once per actual encounter', () => {
+		const [p, q] = setup(ability); q.setAbility('Dusk Ego');
 		const messages = () => battle.log.filter(line => line.startsWith('|-message|') && /Ego flares|Instinct sharpens/.test(line));
 		const update = () => battle.eachEvent('Update');
 		const before = messages().length; update(); assert.equal(messages().length, before + 2);
@@ -106,7 +106,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		assert.equal(messages().length, before + 2);
 		p.addVolatile('gastroacid'); update(); p.removeVolatile('gastroacid'); update();
 		assert.equal(messages().length, before + 2);
-		battle.actions.switchIn(battle.p2.pokemon[1], 0); battle.actions.switchIn(q, 0); q.setAbility('Burning Ego'); update();
+		battle.actions.switchIn(battle.p2.pokemon[1], 0); battle.actions.switchIn(q, 0); q.setAbility('Dusk Ego'); update();
 		assert.equal(messages().length, before + 4);
 		battle.actions.switchIn(battle.p1.pokemon[1], 0); battle.actions.switchIn(p, 0); update();
 		assert.equal(messages().length, before + 6);
@@ -120,8 +120,8 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		battle.p1.active[1].setAbility('Ultra Ego'); battle.eachEvent('Update'); assert.equal(messages().length, 2);
 	});
 
-	for (const instinct of ['Ultra Instinct', 'Inferno Ascendant']) {
-		for (const ego of ['Ultra Ego', 'Burning Ego', 'Perfect Ego', 'Unleashed Ego', 'Terra Ascendant']) {
+	for (const instinct of ['Ultra Instinct', 'Aura Precision']) {
+		for (const ego of ['Ultra Ego', 'Dusk Ego', 'Perfect Ego', 'Unleashed Ego']) {
 			it(instinct + ' and ' + ego + ' inherit the rivalry without doubling retaliation', () => {
 				const [p, q] = setup(instinct); q.setAbility(ego, null, null, true);
 				hit(q, p, { multihit: 3 }); assert.equal(p.hp, 3820);
@@ -167,9 +167,9 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		hit(q, p, { damage: undefined }); assert(boosted > (4000 - p.hp) * 4);
 	});
 
-	it('Predator bypasses the first reduction without reserving it for a later attack', () => {
-		const [p, q] = setup(); q.setAbility('Predator'); hit(q, p); assert.equal(p.hp, 3900);
-		q.setAbility('No Ability'); hit(q, p); assert.equal(p.hp, 3800);
+	it('Predator spends the ordinary first-attack guard', () => {
+		const [p, q] = setup(); q.setAbility('Predator'); hit(q, p); assert.equal(p.hp, 3930);
+		q.setAbility('No Ability'); hit(q, p); assert.equal(p.hp, 3830);
 	});
 	for (const species of ['Hitmonlee', 'Infernape', 'Sawk', 'Lycanroc']) it(species + ' receives Ultra Instinct through its assigned slot', () => {
 		const ability = species === 'Lycanroc' ? 'Daybreak Rush' : 'Ultra Instinct';
@@ -180,14 +180,14 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 	});
 	it('only true switching stamps this-turn entry, including foes who already acted', () => {
 		const [p, q] = setup(); battle.queue.willMove = () => null; q.newlySwitched = true; assert.equal(power(p, q), 100);
-		const replacement = battle.p2.pokemon[1]; battle.actions.switchIn(replacement, 0); assert.equal(replacement.m.enteredBattleTurn, battle.turn); assert.equal(power(p, replacement), 130);
-		replacement.newlySwitched = false; replacement.moveThisTurnResult = true; assert.equal(power(p, replacement), 130); battle.turn++; assert.equal(power(p, replacement), 100);
+		const replacement = battle.p2.pokemon[1]; battle.actions.switchIn(replacement, 0); assert.equal(replacement.m.enteredBattleTurn, battle.turn); assert.equal(power(p, replacement), 120);
+		replacement.newlySwitched = false; replacement.moveThisTurnResult = true; assert.equal(power(p, replacement), 120); battle.turn++; assert.equal(power(p, replacement), 100);
 	});
 	it('Mega Evolution and copying do not restore an already spent defensive or healing allowance', () => {
 		const [p, q] = setup('Ultra Instinct', '', false, 'Infernape'); hit(q, p); p.hp = 2000; hit(p, q); assert.equal(p.hp, 2250);
 		p.formeChange('Infernape-Mega', null, true); p.hp = 2250; p.maxhp = p.baseMaxhp = 4000; p.setAbility('Inferno Ascendant'); hit(q, p); assert.equal(p.hp, 2150); hit(p, q); assert.equal(p.hp, 2150);
 	});
-	for (const ability of ['Ultra Instinct', 'Inferno Ascendant', 'Twilight Instinct', 'Aura Precision', 'Insight']) it(ability + ' respects Levitate and retains Inner Focus', () => {
+	for (const ability of ['Ultra Instinct', 'Twilight Instinct', 'Aura Precision', 'Insight']) it(ability + ' respects Levitate and retains Inner Focus', () => {
 		const [p, q] = setup(ability);
 		assert(!p.hasAbility('moldbreaker'));
 		q.setAbility('Levitate');
@@ -199,7 +199,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		assert(!p.addVolatile('flinch', q)); q.setAbility('Intimidate'); assert.equal(p.boosts.atk, 0);
 		battle.field.terrain = 'newworldterrain'; battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.accuracy, 0); assert.equal(p.boosts.evasion, 0);
 	});
-	for (const ability of ['Ultra Instinct', 'Inferno Ascendant']) it(ability + ' blocks only opponents’ accuracy drops', () => {
+	for (const ability of ['Ultra Instinct', 'Twilight Instinct']) it(ability + ' blocks only opponents’ accuracy drops', () => {
 		const [p, q] = setup(ability, '', true);
 		q.setAbility('Ultra Ego');
 		battle.actions.useMove('sandattack', q, { target: p });
@@ -224,12 +224,12 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		assert(p.hp < p.maxhp);
 	});
 	for (const item of ['', 'Ability Shield']) it('Inferno Ascendant protects Magma Armor from bypass with ' + (item || 'no item'), () => {
-		const [p, q] = setup('Inferno Ascendant'); p.setItem(item); q.setAbility('Mold Breaker'); const move = Dex.getActiveMove('watergun'); move.ignoreAbility = true; battle.setActiveMove(move, q, p);
+		const [p, q] = setup('Inferno Ascendant', '', false, 'Infernape-Mega'); p.setItem(item); q.setAbility('Mold Breaker'); const move = Dex.getActiveMove('watergun'); move.ignoreAbility = true; battle.setActiveMove(move, q, p);
 		assert.equal(battle.runEvent('ModifySpA', q, p, move, 100), 50);
 		battle.clearActiveMove(); hit(q, p); assert.equal(p.hp, 3930); // Ultra Instinct itself is not a breakable component.
 	});
-	for (const ability of ['Ultra Instinct', 'Aura Precision', 'Inferno Ascendant', 'Twilight Instinct', 'Insight']) {
-		for (const attacker of ['Mold Breaker', 'Teravolt', 'Turboblaze', 'Ultra Ego', 'Burning Ego']) {
+	for (const ability of ['Ultra Instinct', 'Aura Precision', 'Twilight Instinct', 'Insight']) {
+		for (const attacker of ['Mold Breaker', 'Teravolt', 'Turboblaze', 'Ultra Ego', 'Dusk Ego']) {
 			it(ability + ' protects components and passives against ' + attacker, () => {
 				const [p, q] = setup(ability); q.setAbility(attacker);
 				const move = Dex.getActiveMove('tackle');
@@ -282,7 +282,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 	});
 	it('preserves callbacks outside the later approved Ego hit rework', () => {
 		const before = require('../../../artifacts/ultra-instinct-before.json');
-		for (const id of ['ultraego', 'burningego', 'opportunist']) {
+		for (const id of ['ultraego', 'opportunist']) {
 			// The terrain check now comes from a shared module; its coverage stays the same.
 			const current = Object.fromEntries(Object.entries(Dex.abilities.get(id))
 				.filter(([, value]) => typeof value === 'function')
@@ -305,7 +305,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 			assert.deepEqual(current, expected, id);
 		}
 	});
-	for (const ability of ['Ultra Ego', 'Burning Ego']) it(ability + ' boosts on alternate qualifying turns, including multihit attacks', () => {
+	for (const ability of ['Ultra Ego', 'Dusk Ego']) it(ability + ' boosts on alternate qualifying turns, including multihit attacks', () => {
 		const [p, q] = setup(ability);
 		for (const stage of [1, 1, 2, 2]) {
 			hit(q, p, { multihit: 3 });
@@ -315,13 +315,13 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 			assert.equal(p.boosts.spa, stage);
 		}
 	});
-	for (const ability of ['Ultra Instinct', 'Inferno Ascendant']) {
+	for (const ability of ['Ultra Instinct', 'Aura Precision']) {
 		it(ability + ' has target-specific queued/new-entry power, no screen punishment or stale newlySwitched bonus', () => {
 			const [p, q] = setup(ability, '', true), other = battle.p2.active[1]; const original = battle.queue.willMove; battle.queue.willMove = target => target === q ? {} : null;
-			assert.equal(power(p, q), 130); assert.equal(power(p, other), 100); battle.queue.willMove = () => null; q.newlySwitched = true; assert.equal(power(p, q), 100);
-			q.m.enteredBattleTurn = battle.turn; assert.equal(power(p, q), 130); battle.turn++; assert.equal(power(p, q), 100);
+			assert.equal(power(p, q), 120); assert.equal(power(p, other), 100); battle.queue.willMove = () => null; q.newlySwitched = true; assert.equal(power(p, q), 100);
+			q.m.enteredBattleTurn = battle.turn; assert.equal(power(p, q), 120); battle.turn++; assert.equal(power(p, q), 100);
 			for (const screen of ['reflect', 'lightscreen', 'auroraveil']) { q.side.addSideCondition(screen, q); assert.equal(power(p, q), 100); }
-			q.ability = 'battlebond'; q.abilityState = battle.initEffectState({ id: 'battlebond', target: q }); q.m.enteredBattleTurn = battle.turn; assert.equal(power(p, q), 100); battle.queue.willMove = original;
+			q.ability = 'misalignedstars'; q.abilityState = battle.initEffectState({ id: 'misalignedstars', target: q }); q.m.enteredBattleTurn = battle.turn; assert.equal(power(p, q), 100); battle.queue.willMove = original;
 		});
 		for (const [field, damage, heal] of [['', 70, 250], ['ashenbeachterrain', 65, 500], ['newworldterrain', 65, 500], ['starlightarenaterrain', 65, 500], ['coldeclipseterrain', 65, 500], ['fairytaleterrain', 70, 250]])it(ability + ' exact damage/heal limits on ' + (field || 'no field'), () => {
 			const [p, q] = setup(ability, field); hit(q, p, { multihit: 3 }); assert.equal(p.hp, 4000 - 3 * damage); hit(q, p); assert.equal(p.hp, 4000 - 3 * damage - 100);
@@ -331,7 +331,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		for (const field of ['bewitchedwoodsterrain', 'hauntedterrain', 'holyterrain'])it(ability + ' disables only Ultra Instinct on ' + field, () => {
 			const [p, q] = setup(ability, field); q.m.enteredBattleTurn = battle.turn; assert.equal(power(p, q), 100); hit(q, p); assert.equal(p.hp, 3900); p.hp = 2000; hit(p, q); assert.equal(p.hp, 2000);
 			const move = Dex.getActiveMove('tackle'); battle.runEvent('ModifyMove', p, q, move, move); assert(!move.ignoreAbility);
-			battle.boost({ accuracy: -1 }, p, q, Dex.moves.get('sandattack')); assert.equal(p.boosts.accuracy, -1);
+			battle.boost({ accuracy: -1 }, p, q, Dex.moves.get('sandattack')); assert.equal(p.boosts.accuracy, ability === 'Aura Precision' ? 0 : -1);
 		});
 		it(ability + ' excludes Substitute-only and allied damage, hazards and residual damage from defensive budget', () => {
 			const [p, q] = setup(ability, '', true); p.addVolatile('substitute'); p.volatiles.substitute.hp = 1000; hit(q, p); assert.equal(p.volatiles.substitute.hp, 900); assert.equal(p.m.ultraInstinctGuardTurn, undefined);
@@ -374,13 +374,14 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		battle.runEvent('AfterMove', q, p, Dex.getActiveMove('splash'));
 		assert.equal(p.boosts.atk, 1); assert.equal(p.boosts.accuracy, 1);
 	});
-	it('Mega Infernape gains only the revised package and keeps Proficient separate', () => {
-		const [p, q] = setup('Inferno Ascendant', '', false, 'Infernape-Mega'); assert.deepEqual(p.getPassives(), ['proficient']); for (const id of ['ultrainstinct', 'innerfocus', 'magmaarmor'])assert(p.hasAbility(id), id);
-		for (const id of ['moldbreaker', 'opportunist', 'selfsufficient', 'proficient', 'flamebody', 'ironfist', 'battlefervor', 'perfectego'])assert(!p.hasAbility(id), id);
-		p.hp = 2000; battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(p.hp, 2000); const move = Dex.getActiveMove('flamethrower'); assert.equal(battle.runEvent('BasePower', p, q, move, 100), 130);
+	it('Mega Infernape gains Ultra Instinct from its passive and Magma Armor and Flame Body from Inferno Ascendant', () => {
+		const [p, q] = setup('Inferno Ascendant', '', false, 'Infernape-Mega'); assert.deepEqual(p.getPassives(), ['ultrainstinct']); for (const id of ['ultrainstinct', 'magmaarmor', 'flamebody'])assert(p.hasAbilityOrPassive(id), id);
+		assert(!p.addVolatile('flinch', q));
+		for (const id of ['moldbreaker', 'opportunist', 'selfsufficient', 'proficient', 'ironfist', 'battlefervor', 'perfectego'])assert(!p.hasAbility(id), id);
+		p.hp = 2000; battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(p.hp, 2000); const move = Dex.getActiveMove('flamethrower'); assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100);
 	});
 	it('Inferno Ascendant keeps Magma Armor field entry without copying queued boosts at Mega events', () => {
-		const [p, q] = setup('Inferno Ascendant', 'infernaleclipseterrain'); p.boosts.def = p.boosts.spd = 0; battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.def, 1); assert.equal(p.boosts.spd, 1); assert.equal(p.boosts.accuracy, 0);
+		const [p, q] = setup('Inferno Ascendant', 'infernaleclipseterrain'); p.boosts.def = p.boosts.spd = 0; battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.def, 2); assert.equal(p.boosts.spd, 2); assert.equal(p.boosts.accuracy, 0);
 		battle.boost({ atk: 2, accuracy: 1 }, q, q); battle.runEvent('AfterMega', q); assert.equal(p.boosts.atk, 0); assert.equal(p.boosts.accuracy, 0); battle.runEvent('AfterMega', q); assert.equal(p.boosts.atk, 0);
 	});
 });

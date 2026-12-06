@@ -1,5 +1,4 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
-import { predatorUltraMatch } from '../sim/predator';
 import { ultraRivalry, announceUltraRivalry } from '../sim/ultra-rivalry';
 
 const favored = ['ashenbeachterrain', 'newworldterrain', 'starlightarenaterrain', 'coldeclipseterrain'];
@@ -7,7 +6,7 @@ function disabled(battle: Battle) {
 	return battle.field.isTerrain(['bewitchedwoodsterrain', 'hauntedterrain', 'holyterrain']);
 }
 export function ultraInstinctBoostsPower(battle: Battle, source: Pokemon, target?: Pokemon) {
-	return !!target && !source.isAlly(target) && !disabled(battle) && !target.hasAbility('battlebond') &&
+	return !!target && !source.isAlly(target) && !disabled(battle) &&
 		!target.hasAbilityOrPassive('misalignedstars') &&
 		(!!battle.queue.willMove(target) || target.m.enteredBattleTurn === battle.turn);
 }
@@ -30,14 +29,14 @@ export function installUltraInstinctRework(abilities: AbilityDataTable) {
 		if (!disabled(this)) this.add('-ability', pokemon, 'Ultra Instinct');
 	};
 	instinct.onBasePower = function (this: Battle, power: number, source: Pokemon, target: Pokemon) {
-		if (ultraInstinctBoostsPower(this, source, target)) return this.chainModify(1.3);
+		if (ultraInstinctBoostsPower(this, source, target)) return this.chainModify(1.2);
 	};
 	delete instinct.onSourceModifyDamage;
 	// Endure, Sturdy and Focus Sash must see the reduced damage before deciding whether to act.
 	instinct.onDamagePriority = -5;
 	instinct.onDamage = function (this: Battle, damage: number, target: Pokemon, source: Pokemon, effect: ActiveMove) {
 		if (disabled(this) || !opposingMove(source, target, effect) ||
-			source.hasAbilityOrPassive('misalignedstars') || predatorUltraMatch(this, source, target)) return;
+			source.hasAbilityOrPassive('misalignedstars')) return;
 		const token = moveToken(this, source, effect);
 		if (target.m.ultraInstinctGuardTurn === this.turn && target.m.ultraInstinctGuardMove !== token) return;
 		const fraction = ultraRivalry(this, source, target) ? 0.60 : this.field.isTerrain(favored) ? 0.65 : 0.70;

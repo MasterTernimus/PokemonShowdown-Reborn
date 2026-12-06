@@ -1,3 +1,4 @@
+import { composeSelectedAbility } from './selected-mega-simplifications';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { skipPassiveComponent, SignaturePassiveComponents } from './passive-ability-cleanup';
 
@@ -9,6 +10,9 @@ function rivalHeal(battle: Battle, pokemon: Pokemon) {
 		battle.add('-heal', pokemon, pokemon.getHealth, '[from] ability: Rival Resolve');
 		battle.runEvent('Heal', pokemon, pokemon, effect, healed);
 	}
+}
+function hasPoisonedFoe(pokemon: Pokemon) {
+	return pokemon.foes().some(foe => foe.hp > 0 && (foe.status === 'psn' || foe.status === 'tox'));
 }
 function ordinary(move: ActiveMove) {
 	return !move.sourceEffect && !move.isZ && !move.isMax;
@@ -31,6 +35,7 @@ function bondEligible(move: ActiveMove) {
 	);
 }
 export function installRivalSupport(a: AbilityDataTable) {
+	SignaturePassiveComponents.rivalmalice = ['shedskin'];
 	SignaturePassiveComponents.rivalresolve = ['poisonheal'];
 	for (const key of Object.keys(a.poisonheal)) {
 		const fn = (a.poisonheal as any)[key];
@@ -49,14 +54,6 @@ export function installRivalSupport(a: AbilityDataTable) {
 		onBasePowerPriority: 20,
 		onBasePower(power, source, target, move) {
 			return a.strongjaw.onBasePower!.call(this, power, source, target, move);
-		},
-	};
-	const siriusStart = a.sirius.onStart;
-	a.sirius = {
-		...a.sirius,
-		onStart(p) {
-			p.syncDrakeFang();
-			siriusStart?.call(this, p);
 		},
 	};
 	a.rivalresolve = {
@@ -94,10 +91,17 @@ export function installRivalSupport(a: AbilityDataTable) {
 		num: 11480,
 		rating: 5,
 		flags: {},
-		onModifyDamage(damage, source, target, move) {
-			if (move.category !== 'Status' && !move.damage && !move.damageCallback && !move.ohko)
-				return this.chainModify(1 + (0.5 * target.hp) / target.maxhp);
+		onResidualOrder: a.shedskin.onResidualOrder,
+		onResidualSubOrder: a.shedskin.onResidualSubOrder,
+		onResidual(p) { return this.dex.abilities.get('shedskin').onResidual?.call(this, p); },
+		onUpdate(p) {
+			if (hasPoisonedFoe(p)) {
+				if (!p.volatiles.rivalmaliceactive) p.addVolatile('rivalmaliceactive', p);
+			} else if (p.volatiles.rivalmaliceactive) {
+				p.removeVolatile('rivalmaliceactive');
+			}
 		},
+		onModifySpe(spe, p) { if (hasPoisonedFoe(p)) return this.chainModify(1.5); },
 	};
 	const venom = a.venomarmor;
 	a.venomarmor = {
@@ -122,29 +126,11 @@ export function installRivalSupport(a: AbilityDataTable) {
 		onBasePowerPriority: a.toxicboost.onBasePowerPriority,
 		onBasePower: a.toxicboost.onBasePower,
 	};
-	// Merge every Venam callback, retaining Sirius callbacks on overlapping events.
-	for (const [key, value] of Object.entries(a.venamskiss)) {
-		if (!key.startsWith('on')) continue;
-		const old = (a.sirius as any)[key];
-		(a.sirius as any)[key] =
-			typeof value === 'function' && typeof old === 'function' ?
-				function (this: Battle, ...args: any[]) {
-					const first = old.apply(this, args),
-						second = value.apply(this, args);
-					return second === undefined ? first : second;
-				} :
-				value;
-	}
+	composeSelectedAbility(a, 'sirius', ['whiplash', 'strongjaw', 'venamsstrike']);
 	a.sirius = {
 		...a.sirius,
-		flags: {
-			cantsuppress: 1, failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1,
-		},
-		onResidualOrder: a.shedskin.onResidualOrder,
-		onResidualSubOrder: a.shedskin.onResidualSubOrder,
-		onResidual(pokemon) {
-			return this.dex.abilities.get('shedskin').onResidual?.call(this, pokemon);
-		},
+		flags: { cantsuppress: 1, failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },
+		onStart(pokemon) { pokemon.syncDrakeFang(); },
 	};
 
 	SignaturePassiveComponents.mycelialbond = ['dryskin'];
