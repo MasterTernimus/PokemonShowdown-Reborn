@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "c5bab8ca2cf8f5886ed3302b171e033463e749fad6796ffa5054dcc9abe88af4",
-  "packageManifestSHA256": "95ff4a5875e7c57bf3b11c22dbd196d719b27e7d344675b06dda658cee36248d",
-  "mechanicsSHA256": "cf6ba82547838ac8ecf033b28846d6caaf9e1440e20750951093f790b5b60211",
+  "packageEngineRevision": "f0e512c21b712bbe14e19bc86036f6c32d902cd8a393345dff1d458f267216bd",
+  "packageManifestSHA256": "a958b46d8ebf6824027e2f481223908b07dd122f3dccb136b770f27d80e9310b",
+  "mechanicsSHA256": "348f969c1605e48cbfbed3b77f1ee784cb68e37250fe425481c508eb10fba56b",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -87,7 +87,7 @@
     },
     {
       "file": "dist/data/approved-movepool-cuts.js",
-      "sha256": "56c9949bb40fbf16e87f4a3ddf1ba70a9ae8a87c74fcc02d84854586859a9aa8"
+      "sha256": "7b3866578d1852a4b36afdda4f008ea382a4b379e42adc7dcb9a6fdb4d62f286"
     },
     {
       "file": "dist/data/approved-signatures.js",
@@ -431,7 +431,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "cb4def1df88969ab4219a074e27adfc6afe2a85a4f9e3e9349beb6d0d56f9a41"
+      "sha256": "3402e76cbf8f352b580be90b78feb2f87c5787ff82e69db452b9865615c40fd2"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
