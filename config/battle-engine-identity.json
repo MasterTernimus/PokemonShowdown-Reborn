@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "f0e512c21b712bbe14e19bc86036f6c32d902cd8a393345dff1d458f267216bd",
-  "packageManifestSHA256": "a958b46d8ebf6824027e2f481223908b07dd122f3dccb136b770f27d80e9310b",
-  "mechanicsSHA256": "348f969c1605e48cbfbed3b77f1ee784cb68e37250fe425481c508eb10fba56b",
+  "packageEngineRevision": "38c46b4757650f006a4da4f0bc67a654ac19821229640f4334d8a750e96979a9",
+  "packageManifestSHA256": "56adc732ee1c36b983aaf7b3728cbbfefba52e8bf6c77d98037f56e8a74fa388",
+  "mechanicsSHA256": "1bf911f0bc2784de8802f995021f90ffca81784afbb3625e96d0fffe2040f1fb",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "d546c2449b1b26b8f843036a0c47f28222a966e6bd1cbafd5e3775787e232a28"
+      "sha256": "d27d3debe1d95bc072e09e9b20fc35daa182f6d9243036aeeb1576ca59765066"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "f9db09a5705038a6b3913ac16c89989914851d3579bac524fdabe8ae981bdea4"
+      "sha256": "86f6661f591cb5de7b97bc6261b8ff0c26f39023ee70ec8164253323be6556d4"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "d8dfc2a1a669b61410117ba9b4bcaa59f4a9233856f0601fc92989a1c1489e95"
+      "sha256": "edcd20d6c30b8230c562538d4f69fb4f32a8333b1d8af9f9546be209f30dd4de"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -87,7 +87,7 @@
     },
     {
       "file": "dist/data/approved-movepool-cuts.js",
-      "sha256": "7b3866578d1852a4b36afdda4f008ea382a4b379e42adc7dcb9a6fdb4d62f286"
+      "sha256": "3b3de5f02fca96291d30608a26c12d0a6fb46281f25116b915b922b2a81df284"
     },
     {
       "file": "dist/data/approved-signatures.js",
@@ -159,7 +159,7 @@
     },
     {
       "file": "dist/data/caldera-pressure.js",
-      "sha256": "3dfbdf8e903230645f5a3218eaf1817b614f41fb8e090696fd428f871f8aebfe"
+      "sha256": "6c59c5385fa57389c4aeca2ecf09c851e802283418bd6da2c880aabfabc3b50f"
     },
     {
       "file": "dist/data/carry-on.js",
@@ -703,7 +703,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "04549d846c41400218d6abd00b7e2bacafd7d52f72c5b1a35a28829fac6e4029"
+      "sha256": "358241c2c48d6587050d9fef381cc64e54a6c09c8eab8e507e8b74a19ed562ad"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -1067,7 +1067,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "590520b4844911eab8516201195aabf071ba1b271bb1e8d375a3d406a5625ea1"
+      "sha256": "1b31dc1d19f382a977dfa97a617d36588afa016486c12d3aae8c271d254aab20"
     },
     {
       "file": "dist/data/text/pokedex.js",
