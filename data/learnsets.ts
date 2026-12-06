@@ -1,4 +1,4 @@
-import { ApprovedFormMoveExclusions, ApprovedMoveGrants } from './approved-movepool-cuts';
+import { ApprovedFormMoveExclusions, ApprovedMoveGrants, SawsbuckSeasonalMoves } from './approved-movepool-cuts';
 import { PULSE_FIXED_MOVES } from './pulse-fixed-moves';
 import {Gen8Gen9NatDexLearnsets} from './natdex-gen8-gen9-learnsets';
 import {Pokedex} from './pokedex';
@@ -113446,6 +113446,12 @@ for (const [id, moves] of Object.entries(ApprovedMoveGrants)) {
 		const sources = learnset[move as ID] ||= [];
 		if (!sources.includes('9M')) sources.unshift('9M');
 	}
+}
+
+// Each season starts with the same common moves, including Stomping Tantrum.
+const sharedSawsbuck = Learnsets.sawsbuck;
+for (const [id, move] of Object.entries(SawsbuckSeasonalMoves)) {
+	Learnsets[id as ID] = {...sharedSawsbuck, learnset: {...sharedSawsbuck.learnset, [move]: ['9M']}};
 }
 
 // Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.

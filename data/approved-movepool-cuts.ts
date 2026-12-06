@@ -3,6 +3,11 @@ import { Aliases } from './aliases';
 import { FormatsData } from './formats-data';
 import { CosmeticBattleCounterparts } from './cosmetic-counterparts';
 
+export const SawsbuckSeasonalMoves: Record<string, string> = {
+	sawsbuck: 'aquastep', sawsbuckspring: 'aquastep', sawsbucksummer: 'blazekick',
+	sawsbuckautumn: 'earthquake', sawsbuckwinter: 'tripleaxel',
+};
+
 export const ApprovedMovepoolCuts: Record<string, readonly string[]> = {
 	abomasnow: ['glaciallance'],
 	absol: ['aurasphere', 'mysticalfire', 'psyblade', 'tachyoncutter', 'doomdesire'],
@@ -178,6 +183,11 @@ for (const id of formIDs) {
 			((species?.isCosmeticForme || /(^|-)Mega($|-)|^(Gmax|Totem)$/.test(species?.forme || '')) && species.baseSpecies) ||
 			(!species && Aliases[form as ID]);
 		form = parent ? speciesID(parent) : '';
+	}
+	if (SawsbuckSeasonalMoves[id]) {
+		for (const move of Object.values(SawsbuckSeasonalMoves)) {
+			if (move !== SawsbuckSeasonalMoves[id]) excluded.add(move);
+		}
 	}
 	ApprovedFormMoveExclusions[id] = [...excluded];
 }
