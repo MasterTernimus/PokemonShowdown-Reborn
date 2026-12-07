@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "38c46b4757650f006a4da4f0bc67a654ac19821229640f4334d8a750e96979a9",
-  "packageManifestSHA256": "56adc732ee1c36b983aaf7b3728cbbfefba52e8bf6c77d98037f56e8a74fa388",
-  "mechanicsSHA256": "1bf911f0bc2784de8802f995021f90ffca81784afbb3625e96d0fffe2040f1fb",
+  "packageEngineRevision": "a5c5bc67ace9ac4147e0682e6a904c8c6eb73510d2f4ab25ebbe99164e834441",
+  "packageManifestSHA256": "aa8ac1dabcfb3722d557c3d9874fc6f2cbd463109de97afcfb55912e44555146",
+  "mechanicsSHA256": "c6325e83850538ec9de4b89fcc88ac674304c047154a215709a1d8054dd4041d",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -19,7 +19,7 @@
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "edcd20d6c30b8230c562538d4f69fb4f32a8333b1d8af9f9546be209f30dd4de"
+      "sha256": "b8f850b8c786dcab63b7092d44d59ac04eb3e4cfaae8c56d5cc69fb870e51dcc"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -87,7 +87,7 @@
     },
     {
       "file": "dist/data/approved-movepool-cuts.js",
-      "sha256": "3b3de5f02fca96291d30608a26c12d0a6fb46281f25116b915b922b2a81df284"
+      "sha256": "6f51dcfbd1724652aa71b4982bc23edf057942f910a710def55aed5e64466f38"
     },
     {
       "file": "dist/data/approved-signatures.js",
@@ -531,7 +531,7 @@
     },
     {
       "file": "dist/data/mega-signatures-wave-three.js",
-      "sha256": "b480e7e1c18c58a0b891f52c0ab13a86aa7a97287c70be0505e4201f26ce6c7f"
+      "sha256": "d8a26eb6bbd02e6d1d95727c39318dae385debdc33a6004de01e7fa202b106ce"
     },
     {
       "file": "dist/data/mega-signatures-wave-two.js",
@@ -771,7 +771,7 @@
     },
     {
       "file": "dist/data/plasma-eruption.js",
-      "sha256": "8b9d619c8a1c6508b360c82fffd1156ec749052d2a40d03de2c6174c096c2d41"
+      "sha256": "69576a2d108cba74ba07c7ce5dee2b4eb7a00d185b6bd90b4993af88cc52c9f4"
     },
     {
       "file": "dist/data/pokedex.js",
@@ -1023,7 +1023,7 @@
     },
     {
       "file": "dist/data/stat-balance-approved.js",
-      "sha256": "01538c98971310e796b5876fdfbd88722034475c0b4da27772e01613facbf265"
+      "sha256": "66539aaef6bc3e5a8b8a5b4a0d13849e7cce71ca38a1642edcef457776714501"
     },
     {
       "file": "dist/data/stone-signatures.js",
@@ -1428,7 +1428,7 @@
     },
     {
       "file": "dist/data/short-description-audit.js",
-      "sha256": "279ffa5c3796e82f647213643a613da67ee65eea51480de036ededf16f051d7c",
+      "sha256": "a344fec617076a8c9c27f0c40315a1761e22cb3c8b04edf3fd5f12dbde9df4ee",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
