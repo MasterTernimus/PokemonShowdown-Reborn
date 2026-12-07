@@ -34,9 +34,17 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 		changes: { basePower: 130 },
 	},
 	typhlosionmega: {
-		base: 'eruption', name: 'Flashpoint Burst', num: 32922,
-		desc: 'Hits adjacent foes. Power falls with the user’s HP, from 150 down to a minimum of 90.',
-		changes: { basePowerCallback: minimumPower('eruption', 90) },
+		base: 'lavaplume', name: 'Flashpoint Burst', num: 32922,
+		desc: '85 power. Hits all adjacent Pokémon, including allies. Has a 30% chance to burn as Fire or paralyze as Electric. Its Plasma Eruption discharge uses the same status.',
+		changes: {
+			basePower: 85,
+			onTryMove(source, target, move) {
+				if (move.type !== 'Electric') return;
+				for (const secondary of move.secondaries || []) {
+					if (secondary.status === 'brn') secondary.status = 'par';
+				}
+			},
+		},
 	},
 	torterramegax: {
 		base: 'headlongrush', name: 'Fault Rush', num: 32937,

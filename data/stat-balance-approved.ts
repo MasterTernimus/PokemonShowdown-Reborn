@@ -196,5 +196,5 @@ export const ApprovedStatRebalances: Record<string, StatsTable> = {
 	whiscash: { hp: 110, atk: 94, def: 90, spa: 90, spd: 71, spe: 60 },
 	xatu: { hp: 65, atk: 75, def: 85, spa: 100, spd: 85, spe: 95 },
 	zangoose: { hp: 83, atk: 115, def: 75, spa: 60, spd: 68, spe: 94 },
-	zangoosemega: { hp: 83, atk: 125, def: 115, spa: 70, spd: 102, spe: 100 },
+	zangoosemega: { hp: 83, atk: 120, def: 117, spa: 70, spd: 105, spe: 100 },
 };

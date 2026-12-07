@@ -50,15 +50,27 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		});
 	}
 
-	it('Flashpoint Burst preserves the full-health maximum and uses the 90-power floor', () => {
-		const { user, target } = start('typhlosionmega');
-		const move = hit('eruption', user, target);
-		user.hp = user.maxhp;
-		assert.equal(move.basePowerCallback.call(battle, user, target, move), 150);
-		user.hp = 1;
-		assert.equal(move.basePowerCallback.call(battle, user, target, move), 90);
-		assert(Dex.moves.get('eruption').basePowerCallback.call(battle, user, target, move) < 1);
-	});
+	for (const [foe, ability, type, status] of [
+		['Groudon', 'No Ability', 'Fire', 'brn'], ['Mew', 'Flash Fire', 'Electric', 'par'],
+	]) {
+		it('Flashpoint Burst uses one ' + status + ' roll when its final type is ' + type, () => {
+			const { user, target } = start('typhlosionmega', foe);
+			target.setAbility(ability);
+			user.hp = 1;
+			const move = hit('lavaplume', user, target);
+			assert.equal(move.name, 'Flashpoint Burst');
+			assert.equal(move.basePower, 85);
+			assert.equal(move.basePowerCallback, undefined);
+			assert.equal(move.target, 'allAdjacent');
+			assert.equal(move.type, type);
+			assert.deepEqual(move.secondaries.map(s => [s.chance, s.status]), [[30, status]]);
+			target.cureStatus();
+			user.volatiles.plasmacore.pressure = 2;
+			hit('lavaplume', user, target);
+			assert.equal(target.status, status);
+			assert.equal(hit('eruption', user, target).name, 'Eruption');
+		});
+	}
 
 	it('Furnace Crash keeps Heat Crash’s weight calculation above the 70-power minimum', () => {
 		const { user, target } = start('emboarmega');

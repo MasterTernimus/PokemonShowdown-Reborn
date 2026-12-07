@@ -83,10 +83,10 @@ function removePressure(battle: Battle, pokemon: Pokemon) {
 	}
 }
 
-function crossStatus(battle: Battle, target: Pokemon, source: Pokemon, type: string) {
+function dischargeStatus(battle: Battle, target: Pokemon, source: Pokemon, status: 'brn' | 'par') {
 	if (target.hp && !target.volatiles.substitute)
 		target.trySetStatus(
-			type === 'Electric' ? 'brn' : 'par',
+			status,
 			source,
 			battle.dex.abilities.get('plasmaeruption'),
 		);
@@ -135,7 +135,7 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 			if (move.type !== original)
 				this.add('-message', `Plasma Eruption changed ${move.name} to ${move.type}!`);
 			const core = source.volatiles.plasmacore;
-			if (!core || core.pressure < 2) {
+			if (move.name !== 'Flashpoint Burst' && (!core || core.pressure < 2)) {
 				move.secondaries ||= [];
 				move.secondaries.push({ chance: 30, status: move.type === 'Electric' ? 'brn' : 'par' });
 				// Type selection runs after Grace. Bring only the new effect up to its
@@ -238,7 +238,9 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 			}
 			removePressure(this, source);
 			if (data.primary && data.primaryDamage > 0) {
-				crossStatus(this, data.primary, source, data.type);
+				const burns = move.name === 'Flashpoint Burst' ? data.type === 'Fire' : data.type === 'Electric';
+				const status = burns ? 'brn' : 'par';
+				dischargeStatus(this, data.primary, source, status);
 				for (const foe of source.foes()) {
 					if (!foe.hp || foe === data.primary) continue;
 					this.damage(
@@ -247,7 +249,7 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 						source,
 						this.dex.abilities.get('plasmaeruption'),
 					);
-					crossStatus(this, foe, source, data.type);
+					dischargeStatus(this, foe, source, status);
 				}
 			}
 			if (source.hp && source.isActive) {

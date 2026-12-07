@@ -199,6 +199,7 @@ const restoredBronzongMoves = [
 ];
 
 export const ApprovedMoveGrants: Record<string, readonly string[]> = {
+	typhlosion: ['voltswitch'],
 	haxorus: ['sacredsword'], bronzong: restoredBronzongMoves, bronzongrejuv: restoredBronzongMoves,
 	beedrill: ['quicksilverspear'], empoleon: ['quicksilverspear'], excadrill: ['quicksilverspear'],
 	escavalier: ['quicksilverspear'], sirfetchd: ['quicksilverspear'], skarmory: ['quicksilverspear'],
