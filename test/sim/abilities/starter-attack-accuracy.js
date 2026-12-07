@@ -20,7 +20,7 @@ describe('Starter chip replaced by move accuracy', () => {
 		'Sun Sovereign', 'Blazing Crown', 'Water Barrage', 'Bombardment', 'Tidal Crown',
 	];
 	for (const ability of abilities) {
-		const hasAccuracyBonus = !['Pollen Bloom', 'Sun Sovereign'].includes(ability);
+		const hasAccuracyBonus = !['Pollen Bloom', 'Sun Sovereign', 'Unbound Blaze', 'Atrocity'].includes(ability);
 		it(ability + ' applies its current accuracy to damaging and status moves', () => {
 			const [p, q] = setup(ability);
 			for (const id of ['tackle', 'hydropump', 'hypnosis', 'sleeppowder']) {

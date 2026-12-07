@@ -1492,7 +1492,7 @@ export const ReviewedReferenceDetails = {
 				"Dragon’s Den adds 1.2× move power. This does not change native multi-hit counts or add another follow-up sequence; its usual format-specific targeting and extra-hit exclusions still apply.",
 			],
 			"unboundblaze": [
-				"On Dragon’s Den and Fairy Tale, eligible Normal-to-Dragon conversion gains 1.5× power instead of 1.2×. Dragon’s Den also grants +1 Defense and Special Defense on entry and blocks incoming Fire moves via Magma Armor. Volcanic and Cold Eclipse grant the entry defenses too; Cold Eclipse does not prevent new frostbite. Its Fire residual damage rules remain unchanged.",
+				"Eligible Normal moves become Dragon with 1.5× power on Dragon’s Den and Fairy Tale.",
 			],
 			"marvelscale": [
 				"Defense is 1.5× on Dragon’s Den, Fairy Tale, Rainbow, Starlight Arena and Misty without requiring a status condition. Having both a status and one of these fields does not stack the bonus.",
@@ -1507,7 +1507,7 @@ export const ReviewedReferenceDetails = {
 				"Against newly switched or still-pending-action targets, Predator gives 1.5× power on Mountain, Snowy Mountain and Rocky, or 1.3× on other fields including Fairy Tale, Dragon’s Den and Big Top. Its 1.5× authority/Ultra matchup bonus replaces this timing bonus; Predator bonuses never stack or exceed 1.5×. Ultra matchups are disabled on Bewitched Woods, Haunted and Holy.",
 			],
 			"atrocity": [
-				"Its converted Dragon attacks gain a 1.5x conversion modifier on Dragon Den and Fairy Tale instead of 1.2x. Cold Eclipse adds a 1.3x power modifier and raises its defensive multiplier to 1.5x instead of 1.3x. Its inherited Magma Armor field behavior remains: entry defenses on Dragon Den, Volcanic Summit and Infernal Eclipse, with Dragon Den and Infernal Eclipse Fire protection and Cold Eclipse’s freeze exception. Dragon Rush additionally receives its existing 1.5x modifier. Royal Decree/Empress adds the existing authority bonus only while Neutralization is absent.",
+				"Dragonize grants 1.5× conversion power on Dragon’s Den and Fairy Tale. Magma Armor raises both defenses on entry in Dragon’s Den, Volcanic and Infernal Eclipse. It blocks Fire attacks in Dragon’s Den and Infernal Eclipse.",
 			],
 		},
 		"moves": {
@@ -1590,7 +1590,7 @@ export const ReviewedReferenceDetails = {
 				"On Dragon’s Den and Fairy Tale, Dragon attacks use 2× Attack or Special Attack instead of 1.5×. The holder’s defensive Fairy-type effectiveness contribution is set to a resistance on these fields, rather than preserving its usual Fairy-type matchup.",
 			],
 			"unboundblaze": [
-				"On Dragon’s Den and Fairy Tale, eligible Normal-to-Dragon conversion gains 1.5× power instead of 1.2×. Dragon’s Den also grants +1 Defense and Special Defense on entry and blocks incoming Fire moves via Magma Armor. Volcanic and Cold Eclipse grant the entry defenses too; Cold Eclipse does not prevent new frostbite. Its Fire residual damage rules remain unchanged.",
+				"Eligible Normal moves become Dragon with 1.5× power on Dragon’s Den and Fairy Tale.",
 			],
 			"marvelscale": [
 				"Defense is 1.5× on Dragon’s Den, Fairy Tale, Rainbow, Starlight Arena and Misty without requiring a status condition. Having both a status and one of these fields does not stack the bonus.",
@@ -1671,7 +1671,7 @@ export const ReviewedReferenceDetails = {
 				"Fairy Tale grants one Defense and Special Defense stage on entry; Mirror Arena grants one evasion stage. Royal Decree preserves existing matching field boosts during its entry reset. Starlight Arena protects against opposing priority attacks. Ordinary reflected stat drops still follow Mirror Armor’s targeting and reflection rules.",
 			],
 			"atrocity": [
-				"Its converted Dragon attacks gain a 1.5x conversion modifier on Dragon Den and Fairy Tale instead of 1.2x. Cold Eclipse adds a 1.3x power modifier and raises its defensive multiplier to 1.5x instead of 1.3x. Its inherited Magma Armor field behavior remains: entry defenses on Dragon Den, Volcanic Summit and Infernal Eclipse, with Dragon Den and Infernal Eclipse Fire protection and Cold Eclipse’s freeze exception. Dragon Rush additionally receives its existing 1.5x modifier. Royal Decree/Empress adds the existing authority bonus only while Neutralization is absent.",
+				"Dragonize grants 1.5× conversion power on Dragon’s Den and Fairy Tale. Magma Armor raises both defenses on entry in Dragon’s Den, Volcanic and Infernal Eclipse. It blocks Fire attacks in Dragon’s Den and Infernal Eclipse.",
 			],
 			"irondominion": [
 				"Fairy Tale increases its adjacent-ally entry healing from one quarter to one third maximum HP; the shared-mead message accompanies each attempted ally heal. This healing is skipped when Sworn Duty is already the species passive. Fairy Tale also grants one Defense and Special Defense stage once per ability activation; Mirror Arena grants one evasion stage. Cold Eclipse changes its Pressure drops to two stages in both defenses, retaining the per-target attempt memory and Substitute check. Starlight Arena blocks opposing positive-priority moves aimed at its protected side, with the usual targeting exceptions.",
@@ -1812,7 +1812,7 @@ export const ReviewedReferenceDetails = {
 				"On Fairy Tale, Chessboard, New World, Starlight Arena and Cold Eclipse, half HP or more grants one tracked Defense and Special Defense stage instead of its ordinary 2× attack power. Below half HP, those granted stages are removed and it receives 1.5× attack power plus double Speed. Leaving the favored fields removes the tracked defenses. “fortifies its defenses” announces the high-HP field mode; “quickens its command” announces low-HP mode; “empowers its attacks” announces ordinary high-HP mode.",
 			],
 			"burningcrown": [
-				"New World, Cold Eclipse and Starlight Arena grant 1.5× move power. Its Blazing Monarch component additionally gives +1 Defense/Special Defense on Infernal Eclipse, Volcanic or Dragon’s Den entry; Dragon’s Den and Infernal Eclipse block Fire attacks, and Dragon’s Den/Fairy Tale improve the Normal-to-Dragon conversion bonus to 1.5×. Cold Eclipse allows new frostbite through the Magma Armor component.",
+				"New World, Cold Eclipse and Starlight Arena grant 1.5× move power. Dragon’s Den and Fairy Tale improve the Normal-to-Dragon conversion bonus to 1.5×.",
 			],
 			"royaldecree": [
 				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
@@ -1935,7 +1935,7 @@ export const ReviewedReferenceDetails = {
 				"On Fairy Tale, Chessboard, New World, Starlight Arena and Cold Eclipse, half HP or more grants one tracked Defense and Special Defense stage instead of its ordinary 2× attack power. Below half HP, those granted stages are removed and it receives 1.5× attack power plus double Speed. Leaving the favored fields removes the tracked defenses. “fortifies its defenses” announces the high-HP field mode; “quickens its command” announces low-HP mode; “empowers its attacks” announces ordinary high-HP mode.",
 			],
 			"burningcrown": [
-				"New World, Cold Eclipse and Starlight Arena grant 1.5× move power. Its Blazing Monarch component additionally gives +1 Defense/Special Defense on Infernal Eclipse, Volcanic or Dragon’s Den entry; Dragon’s Den and Infernal Eclipse block Fire attacks, and Dragon’s Den/Fairy Tale improve the Normal-to-Dragon conversion bonus to 1.5×. Cold Eclipse allows new frostbite through the Magma Armor component.",
+				"New World, Cold Eclipse and Starlight Arena grant 1.5× move power. Dragon’s Den and Fairy Tale improve the Normal-to-Dragon conversion bonus to 1.5×.",
 			],
 			"royaldecree": [
 				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",

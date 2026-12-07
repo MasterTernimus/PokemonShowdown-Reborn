@@ -25098,10 +25098,6 @@ Abilities.eldritchremedy = {
 	num: 11246,
 };
 Abilities.infernaldominion = {
-	...Abilities.intimidate,
-	onStart(pokemon) {
-		this.singleEvent('Start', this.dex.abilities.get('intimidate'), pokemon.abilityState, pokemon);
-	},
 	flags: {},
 	name: 'Infernal Dominion',
 	rating: 4,
@@ -27662,7 +27658,8 @@ composeSelectedAbility(Abilities, 'queensguard', ['shedskin', 'intimidate']);
 composeSelectedAbility(Abilities, 'shadowcurrent', ['technician', 'anticipation', 'infiltrator']);
 composeSelectedAbility(Abilities, 'perfectstriker', ['striker', 'libero']);
 composeSelectedAbility(Abilities, 'wrathshield', ['dauntlessshield', 'selfrepair']);
-composeSelectedAbility(Abilities, 'atrocity', ['unboundblaze', 'fireward'], true);
+composeSelectedAbility(Abilities, 'unboundblaze', ['dragonize', 'keeneye'], true);
+composeSelectedAbility(Abilities, 'atrocity', ['unboundblaze', 'magmaarmor'], true);
 composeSelectedAbility(Abilities, 'sunsovereign', ['infernaldominion', 'whitesmoke'], true);
 
 Abilities.flyingstab = {

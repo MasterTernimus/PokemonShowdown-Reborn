@@ -164,7 +164,7 @@ for (let stage = 1; stage <= 5; stage++)
 export const FieldAbilityComponents: Record<string, Record<string, string[]>> = {
 	dragonsdenterrain: {
 		atrocity: ['magmaarmor', 'dragonize'],
-		unboundblaze: ['magmaarmor', 'dragonize'],
+		unboundblaze: ['dragonize'],
 		draconicforce: ['dragonize'],
 		smolderingshroud: ['whitesmoke'],
 		constrictingheat: ['whitesmoke'],

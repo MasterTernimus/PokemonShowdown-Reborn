@@ -9,8 +9,8 @@ describe('Atrocity without Tough Claws', () => {
 	let battle;
 	afterEach(() => battle?.destroy());
 	it('retains its other components without a contact power bonus', () => {
-		assert.deepEqual(AbilityComponents.atrocity, ['unboundblaze', 'fireward']);
-		assert.deepEqual(getAbilityDisplayComponents('atrocity'), ['unboundblaze', 'fireward']);
+		assert.deepEqual(AbilityComponents.atrocity, ['unboundblaze', 'magmaarmor']);
+		assert.deepEqual(getAbilityDisplayComponents('atrocity'), ['unboundblaze', 'magmaarmor']);
 		assert(!/Tough Claws|Contact moves have/.test(Dex.abilities.get('atrocity').desc));
 		battle = common.createBattle({}, [[{ species: 'Mew', ability: 'Atrocity', moves: ['splash'] }],
 			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);

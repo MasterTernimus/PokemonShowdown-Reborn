@@ -135,7 +135,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	abysssniper: 'Critical hits deal 2.25x damage; +1 Sp. Atk on specified fields.',
 	grandstrategy:
 		'While active, team HP hits prepare foes; earned marks survive its switches. Physical HP hits consume marks to bypass screens and positive defensive stages.',
-	atrocity: 'Blazing Monarch + Fire Ward.',
+	atrocity: 'Blazing Monarch + Magma Armor.',
 	wickedsnare: 'Combines the listed abilities.',
 	voidcommand:
 		'20% less attack damage; KOs boost higher offense. First successful Z-Move also boosts it, without doubling a KO reward.',
@@ -252,7 +252,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	orchardbond:
 		'FFA singles hit all foes at 1.3x; 50% chance to restore a consumed Berry/seed each turn.',
 	burningcrown: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
-	unboundblaze: 'Dragon conversion, Magma Armor; all moves have 1.1x accuracy.',
+	unboundblaze: 'Dragonize + Keen Eye.',
 	frightfulwings: 'Water attacks receive at least 1.5x STAB without stacking.',
 	argentdevotion: 'Combines the listed abilities.',
 	lancepoint: 'Accuracy protection; drill moves gain +1 critical-hit stage and make no contact.',
@@ -598,7 +598,7 @@ Object.assign(AbilityDisplaySummaries, {
 	wrathshield:
 		'Blocks bullet/pulse moves; entry Defense boost; end-turn healing; switching cures status.',
 	forestsurge: 'Sets Forest and Grassy Aura for 5 turns, or 8 with Amplifield Rock.',
-	atrocity: 'Blazing Monarch + Fire Ward.',
+	atrocity: 'Blazing Monarch + Magma Armor.',
 	sunsovereign: 'Eight-turn sun + Blazing Monarch; all moves have 1.1x accuracy.',
 	burningcrown: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 
@@ -1049,7 +1049,7 @@ for (const id of [
 	AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
 
 Object.assign(AbilityDisplaySummaries, {
-	atrocity: 'Blazing Monarch + Fire Ward.',
+	atrocity: 'Blazing Monarch + Magma Armor.',
 	fireward: 'Defense and Sp. Def 1.3x; 1.5x on Cold Eclipse or Dragon’s Den.',
 	witheringshell: 'Crumbling Shell + Rain Dish + Sticky Hold.',
 	apexpredator: 'Wind Rider + Tough Claws.',

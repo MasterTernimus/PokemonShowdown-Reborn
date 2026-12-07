@@ -54,7 +54,7 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 	},
 	sunsovereign: {
 		shortDesc: "Drought + Infernal Dominion + White Smoke.",
-		desc: "Summons sun and lowers opposing Attack on entry. White Smoke blocks opposing stat drops. On Volcanic Field or Dragon's Den, entry raises Attack and Sp. Atk by 1. Rock attacks are capped at neutral effectiveness, and Stealth Rock deals no damage to the holder. A direct Fire hit clears sand and grants Molten Guard once per turn against the next opposing Rock attack.",
+		desc: "White Smoke and Infernal Dominion work alongside its Drought passive. White Smoke blocks opposing stat drops. On Volcanic Field or Dragon's Den, entry raises Attack and Sp. Atk by 1. Stealth Rock deals no damage to the holder. A direct Fire hit clears sand and grants Molten Guard once per turn to cap the next opposing Rock hit at neutral effectiveness.",
 	},
 	stormpower: {
 		shortDesc: "Rain boosts Attack and Sp. Atk by 1.5×. Costs 1/8 max HP each rain turn.",
@@ -82,8 +82,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		"name": "Void Promise",
 	},
 	"infernaldominion": {
-		"desc": "Has Intimidate. Incoming Rock attack effectiveness is capped at neutral, preserving stronger resistance or immunity. Prevents only this holder's Stealth Rock damage without removing the hazard. A direct Fire attack dealing opposing HP damage clears Sandstorm and, once per turn regardless of weather, grants Molten Guard until turn end. The guard blocks the next opposing Rock attack against this holder, including all hits, without shielding other spread targets. Generated attacks do not arm it. Leaving, ability loss and Mega Evolution clear the guard.",
-		"shortDesc": "Intimidate; Molten Guard; Rock hits capped at neutral; ignores Stealth Rock damage.",
+		"desc": "Ignores Stealth Rock damage. A direct Fire attack that damages a foe clears sand and readies Molten Guard once per turn. Until used or the holder leaves, the guard caps the next opposing Rock hit at neutral effectiveness. Later hits of the same move use normal effectiveness.",
+		"shortDesc": "A Fire hit readies protection against the next Rock hit. Ignores Stealth Rock.",
 	},
 	"shadowshield": {
 		"desc": "Takes half attack damage at full HP. Ability-ignoring moves cannot bypass this protection; suppression disables it. Immune to hail damage on Cold Eclipse.",

@@ -35,7 +35,7 @@ describe('Final approved starter selected abilities', () => {
 		const [holder, target] = setup('Mew', 'No Ability');
 		assert.equal(Dex.abilities.get('flyingstabs').id, Dex.abilities.get('Flying STAB').id);
 		for (const [id, expected] of Object.entries({
-			atrocity: ['unboundblaze', 'fireward'],
+			atrocity: ['unboundblaze', 'magmaarmor'],
 			sunsovereign: ['infernaldominion', 'whitesmoke'],
 			toxicbloom: ['pollenbloom', 'selfsufficient'],
 			blazemastery: ['striker', 'flyingstab', 'flamebody'],
@@ -53,17 +53,20 @@ describe('Final approved starter selected abilities', () => {
 			}
 		}
 	});
-	it('applies Fire Ward once on Mega Charizard X and preserves Blazing Monarch’s field immunity', () => {
+	it('applies Magma Armor only on Mega Charizard X and grants Keen Eye to both forms', () => {
 		const [holder, foe] = setup('Charizard-Mega-X', 'Atrocity');
-		assert(holder.hasAbility('fireward'));
+		assert(!holder.hasAbility('fireward'));
+		assert(holder.hasAbility('magmaarmor'));
 		assert.deepEqual(holder.getPassives(), ['toughclaws']);
-		for (const [field, multiplier] of [['', 1.3], ['dragonsdenterrain', 1.5]]) {
+		for (const field of ['', 'dragonsdenterrain']) {
 			battle.field.terrain = field;
 			for (const event of ['ModifyDef', 'ModifySpD']) {
 				holder.setAbility('Blazing Monarch');
+				assert(!holder.hasAbility('magmaarmor'));
+				assert(holder.hasAbility('keeneye'));
 				const base = battle.runEvent(event, holder, foe, Dex.getActiveMove('ember'), 100);
 				holder.setAbility('Atrocity');
-				assert.equal(battle.runEvent(event, holder, foe, Dex.getActiveMove('ember'), 100), Math.round(base * multiplier));
+				assert.equal(battle.runEvent(event, holder, foe, Dex.getActiveMove('ember'), 100), base);
 			}
 			const before = holder.hp;
 			use(foe, holder, 'ember');

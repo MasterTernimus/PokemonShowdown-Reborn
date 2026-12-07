@@ -474,17 +474,16 @@ describe('Approved ordinary species reductions', () => {
 			ranged = Object.assign(Dex.getActiveMove('swift'), { type: 'Bug' });
 		assert.equal(battle.runEvent('BasePower', p, q, contact, 100), 100);
 		assert.equal(battle.runEvent('BasePower', p, q, ranged, 100), 100);
-		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 130);
+		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 100);
 		battle.field.setTerrain('coldeclipseterrain', p);
 		assert.equal(battle.runEvent('BasePower', p, q, contact, 100), 100);
-		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 130);
+		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 100);
 		assert(!p.hasAbility('toughclaws'));
 	});
-	it('Sun Sovereign applies Drought and Infernal Dominion field entry', () => {
+	it('Sun Sovereign has White Smoke field entry and leaves Drought to the passive', () => {
 		const [p, q] = setup('Sun Sovereign');
-		assert.equal(q.boosts.atk, -1);
-		assert.equal(battle.field.weather, 'sunnyday');
-		assert.equal(battle.field.weatherState.duration, 5);
+		assert.equal(q.boosts.atk, 0);
+		assert.equal(battle.field.weather, '');
 		battle.field.terrain = 'volcanicterrain';
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		assert.equal(p.boosts.atk, 1);

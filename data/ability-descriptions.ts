@@ -699,8 +699,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Summons sun on entry.',
 	},
 	unboundblaze: {
-		desc: "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy.",
-		shortDesc: 'Dragon conversion, Magma Armor; all moves have 1.1x accuracy.',
+		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Keen Eye protects accuracy, ignores evasion boosts and reveals opposing Illusions.",
+		shortDesc: 'Dragonize + Keen Eye.',
 	},
 	sunsovereign: {
 		desc: "Summons sun for 8 turns on entry. Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy.",
@@ -807,8 +807,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Mold Breaker; Powder/weather/flinch immunity; accuracy/power 1.3x; status Atk 1.5x; attacks deal 25% less; stage/bypass effects.',
 	},
 	atrocity: {
-		desc: 'Blazing Monarch + Fire Ward. All moves have 1.1x accuracy.',
-		shortDesc: 'Blazing Monarch + Fire Ward; all moves have 1.1x accuracy.',
+		desc: 'Blazing Monarch + Magma Armor.',
+		shortDesc: 'Blazing Monarch + Magma Armor.',
 	},
 	wickedsnare: {
 		desc: 'Attacks use double the offensive stat against targets that entered this turn. Contact attackers lose 1 Speed stage. Status moves gain +1 priority. Opposing Dark types block these moves except on Bewitched Woods.',
@@ -1444,7 +1444,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Moves bypass Substitute and opposing screens.',
 	},
 	burningcrown: {
-		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze; incoming Water and Ice attacks use half the offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. Dragon's Den, Volcanic and Infernal Eclipse entry give +1 Defense and Sp. Def. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 		shortDesc: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 	},
 	innerfocus: {
@@ -3781,15 +3781,15 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Sets Forest and Grassy Aura for 5 turns, or 8 with Amplifield Rock.',
 	},
 	atrocity: {
-		desc: 'Blazing Monarch + Fire Ward. All moves have 1.1x accuracy.',
-		shortDesc: 'Blazing Monarch + Fire Ward; all moves have 1.1x accuracy.',
+		desc: 'Blazing Monarch + Magma Armor.',
+		shortDesc: 'Blazing Monarch + Magma Armor.',
 	},
 	sunsovereign: {
 		desc: "Summons sun for 8 turns on entry. Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy.",
 		shortDesc: 'Eight-turn sun + Blazing Monarch; all moves have 1.1x accuracy.',
 	},
 	burningcrown: {
-		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze; incoming Water and Ice attacks use half the offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. Dragon's Den, Volcanic and Infernal Eclipse entry give +1 Defense and Sp. Def. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 		shortDesc: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 	},
 
@@ -4824,8 +4824,8 @@ AbilityDescriptionOverrides.glacialprime = {
 
 Object.assign(AbilityDescriptionOverrides, {
 	atrocity: {
-		shortDesc: 'Blazing Monarch + Fire Ward; all moves have 1.1x accuracy.',
-		desc: 'Blazing Monarch + Fire Ward. All moves have 1.1x accuracy.',
+		shortDesc: 'Blazing Monarch + Magma Armor.',
+		desc: 'Blazing Monarch + Magma Armor.',
 	},
 	fireward: {
 		shortDesc: 'Defense and Sp. Def 1.3x; 1.5x on Cold Eclipse or Dragon’s Den.',
@@ -5201,9 +5201,13 @@ AbilityDescriptionOverrides.festivalstep = {
 	shortDesc: 'Dance hits clear negative stages; first dance hit per entry raises Speed.',
 	desc: 'A damaging dance move clears the user’s negative stat stages. The first dance move to damage a foe each time it enters also raises Speed by 1.',
 };
+AbilityDescriptionOverrides.unboundblaze = {
+	shortDesc: 'Dragonize + Keen Eye.',
+	desc: "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. " + AbilityDescriptionOverrides.keeneye.desc,
+};
 const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
 	toxicbloom: ['Verdant Monarch + Self Sufficient.', 'pollenbloom', 'selfsufficient'],
-	atrocity: ['Blazing Monarch + Fire Ward.', 'unboundblaze', 'fireward'],
+	atrocity: ['Blazing Monarch + Magma Armor.', 'unboundblaze', 'magmaarmor'],
 	draconicforce: ['Bites have 1.5x power. Contact attackers lose 1/8 max HP.', 'strongjaw', 'roughskin'],
 	primalego: ['Heals adjacent allies on entry and protects the team from move restrictions.', 'hospitality', 'aromaveil'],
 	terraresolve: ['Prevents forced switching and reduces attack damage.', 'suctioncups', 'solidrock'],
@@ -5225,6 +5229,6 @@ for (const [id, [shortDesc, ...parts]] of Object.entries(starterPackageDescripti
 }
 
 export const StarterPackageTextIds = [
-	...Object.keys(starterPackageDescriptions), 'waterbarrage', 'siegelauncher', 'astralwitchcraft',
+	...Object.keys(starterPackageDescriptions), 'unboundblaze', 'waterbarrage', 'siegelauncher', 'astralwitchcraft',
 	'blazemastery', 'flyingstab', 'falsebouquet', 'funeralchoir', 'festivalstep',
 ];

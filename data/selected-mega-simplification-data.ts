@@ -76,8 +76,8 @@ export const SelectedPassiveSwaps: { [id: string]: string } = {
 };
 export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, desc: string }> = {
 	unboundblaze: {
-		shortDesc: 'Dragon conversion, Magma Armor; all moves have 1.1x accuracy.',
-		desc: "Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy.",
+		shortDesc: 'Dragonize + Keen Eye.',
+		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Keen Eye protects accuracy, ignores evasion boosts and reveals opposing Illusions.",
 	},
 	pollenbloom: {
 		shortDesc: 'Thick Fat, Unaware; all moves have 1.1x accuracy.',
@@ -92,8 +92,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: "Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. All moves have 1.1x accuracy.",
 	},
 	atrocity: {
-		shortDesc: 'Blazing Monarch + Fire Ward; all moves have 1.1x accuracy.',
-		desc: 'Blazing Monarch + Fire Ward. All moves have 1.1x accuracy.',
+		shortDesc: 'Blazing Monarch + Magma Armor.',
+		desc: 'Blazing Monarch + Magma Armor.',
 	},
 	sunsovereign: {
 		shortDesc: 'Eight-turn sun + Blazing Monarch; all moves have 1.1x accuracy.',

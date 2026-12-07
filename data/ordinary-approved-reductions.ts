@@ -43,8 +43,8 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 	delete a.fortressshell.onAnyCriticalHit;
 	a.fortressshell.onAllyBasePower = a.guardianpresence.onAllyBasePower;
 	a.fortressshell.onAnyModifyDamage = a.guardianpresence.onAnyModifyDamage;
-	delete a.burningcrown.onTryBoost;
-	delete a.burningcrown.onModifyMove;
+	a.burningcrown.onTryBoost = a.keeneye.onTryBoost;
+	a.burningcrown.onModifyMove = a.keeneye.onModifyMove;
 	a.burningcrown.onStart = function (pokemon) {
 		this.dex.abilities.get('intimidate').onStart?.call(this, pokemon);
 		this.dex.abilities.get('unboundblaze').onStart?.call(this, pokemon);
@@ -181,7 +181,7 @@ export const OrdinaryComponents: { [id: string]: string[] } = {
 	burningcrown: ['intimidate', 'unboundblaze', 'levitate'],
 	toxicbloom: ['pollenbloom'],
 	ancientbloom: ['pollenbloom', 'friendguard'],
-	atrocity: ['unboundblaze', 'fireward'],
+	atrocity: ['unboundblaze', 'magmaarmor'],
 	sunsovereign: ['drought', 'infernaldominion', 'whitesmoke'],
 	toxicevolution: ['corrosion', 'shielddust'],
 	spiralevolution: ['moldbreaker', 'adaptability'],
@@ -227,7 +227,7 @@ export const OrdinaryDescriptions: { [id: string]: { shortDesc: string, desc: st
 	},
 	burningcrown: {
 		shortDesc: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
-		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze; incoming Water and Ice attacks use half the offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. Dragon's Den, Volcanic and Infernal Eclipse entry give +1 Defense and Sp. Def. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 	},
 
 	toxicbloom: {
@@ -239,8 +239,8 @@ export const OrdinaryDescriptions: { [id: string]: { shortDesc: string, desc: st
 		desc: 'Verdant Monarch supplies Thick Fat and Unaware: Fire and Ice attacks use half the attacking stat; ignores opposing stat stages through local Unaware and reveals Illusions on entry. Friend Guard reduces attack damage to allies by 25%, without protecting the holder. Fairy Tale, New World, Cold Eclipse and Starlight Arena entry grant +1 Defense and Sp. Def; the latter three give 1.5x move power. All moves have 1.1x accuracy.',
 	},
 	atrocity: {
-		shortDesc: 'Blazing Monarch + Fire Ward; all moves have 1.1x accuracy.',
-		desc: 'Blazing Monarch + Fire Ward. All moves have 1.1x accuracy.',
+		shortDesc: 'Blazing Monarch + Magma Armor.',
+		desc: 'Blazing Monarch + Magma Armor.',
 	},
 	sunsovereign: {
 		shortDesc: 'Eight-turn sun + Blazing Monarch; all moves have 1.1x accuracy.',

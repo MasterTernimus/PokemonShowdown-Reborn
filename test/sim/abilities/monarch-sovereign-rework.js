@@ -32,7 +32,23 @@ describe('Monarch names and Sovereign chip replacements', () => {
 		const [p, q] = setup(name);
 		assert(p.hasAbility(old));
 		assert(p.hasAbility(name));
-		assert.equal(battle.runEvent('ModifyAccuracy', q, p, Dex.getActiveMove('hypnosis'), 60), id === 'pollenbloom' ? 60 : 66);
+		assert.equal(battle.runEvent('ModifyAccuracy', q, p, Dex.getActiveMove('hypnosis'), 60), 60);
+	});
+	for (const name of ['Blazing Monarch', 'Atrocity']) it(name + ' protects accuracy and boosts converted moves once', () => {
+		const [p, q] = setup(name);
+		battle.boost({accuracy: -1}, p, q, Dex.moves.get('sandattack'));
+		assert.equal(p.boosts.accuracy, 0);
+		for (const [field, conversion] of [['', 1.2], ['dragonsdenterrain', 1.5]]) {
+			battle.field.terrain = field;
+			const move = Dex.getActiveMove('tackle');
+			battle.runEvent('ModifyType', p, q, move, move);
+			battle.runEvent('ModifyMove', p, q, move, move);
+			assert.equal(move.type, 'Dragon');
+			assert(move.ignoreEvasion);
+			const native = Object.assign(Dex.getActiveMove('tackle'), {type: 'Dragon'});
+			const fieldPower = battle.runEvent('BasePower', p, q, native, 100);
+			assert.equal(battle.runEvent('BasePower', p, q, move, 100), Math.round(fieldPower * conversion));
+		}
 	});
 	for (const name of ['Verdant Monarch', 'Virulence', 'Verdant Crown']) {
 		it(name + ' protects the holder and ally from Taunt', () => {

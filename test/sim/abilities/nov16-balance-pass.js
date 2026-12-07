@@ -119,9 +119,9 @@ describe('November 16 approved balance changes', () => {
 		battle.makeChoices('move splash', 'move splash');
 		assert.equal(p.boosts.atk, -1);
 	});
-	it('Infernal Dominion loses Fire Ward while keeping Intimidate and Molten Guard hooks', () => {
+	it('Infernal Dominion keeps Molten Guard without an entry Attack drop', () => {
 		const [p, q] = setup('Infernal Dominion');
-		assert.equal(q.boosts.atk, -1);
+		assert.equal(q.boosts.atk, 0);
 		assert(!p.hasAbility('fireward'));
 		for (const field of ['', 'dragonsdenterrain']) {
 			battle.field.terrain = field;

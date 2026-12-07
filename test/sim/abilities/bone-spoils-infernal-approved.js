@@ -82,8 +82,13 @@ describe('Bone Warrior, Battle Spoils and Infernal Dominion approved', () => {
 		hit(p, q, 'tackle');
 		assert.equal(p.hp, 600);
 	});
-	it('Rock final effectiveness is capped at neutral while resistance stays', () => {
-		const [p, q] = setup('Charizard', 'Infernal Dominion');
+	for (const ability of ['Infernal Dominion', 'Sun Sovereign']) it(ability + ' requires a Fire hit to cap Rock weakness and preserves resistance', () => {
+		const [p, q] = setup('Charizard', ability);
+		assert.equal(q.boosts.atk, 0);
+		const initial = Dex.getActiveMove('rockslide');
+		battle.actions.getDamage(q, p, initial);
+		assert.equal(p.getMoveHitData(initial).typeMod, 2);
+		hit(p, q, 'flamethrower');
 		const move = Dex.getActiveMove('rockslide');
 		battle.actions.getDamage(q, p, move);
 		assert.equal(p.getMoveHitData(move).typeMod, 0);
@@ -104,13 +109,14 @@ describe('Bone Warrior, Battle Spoils and Infernal Dominion approved', () => {
 		assert(p.side.sideConditions.stealthrock);
 		assert(battle.log.some(x => x.includes('melted the pointed stones')));
 	});
-	it('arms without sandstorm and blocks the whole next Rock multihit only once', () => {
+	it('neutralizes only the first hit of Rock Blast', () => {
 		const [p, q] = setup('Charizard', 'Infernal Dominion');
 		hit(p, q, 'flamethrower');
 		assert(p.volatiles.moltenguard);
 		const hp = p.hp;
 		hit(q, p, 'rockblast', { multihit: 5 });
-		assert.equal(p.hp, hp);
+		assert(p.hp < hp);
+		assert.equal(battle.log.filter(line => line.includes('|-supereffective|p1a:')).length, 4);
 		assert(!p.volatiles.moltenguard);
 		hit(p, q, 'flamethrower');
 		assert(!p.volatiles.moltenguard);
@@ -130,7 +136,7 @@ describe('Bone Warrior, Battle Spoils and Infernal Dominion approved', () => {
 		const [p, q] = setup('Charizard', 'Infernal Dominion');
 		hit(p, q, 'flamethrower');
 		hit(q, p, 'rockslide');
-		assert.equal(p.hp, 1600);
+		assert(p.hp < 1600);
 		assert(p.side.active[1].hp < 1600);
 	});
 	for (const kind of ['generated', 'substitute', 'ally'])
@@ -145,7 +151,7 @@ describe('Bone Warrior, Battle Spoils and Infernal Dominion approved', () => {
 			);
 			assert(!p.volatiles.moltenguard);
 		});
-	it('guard expires at turn end and clears on ability loss', () => {
+	it('guard survives turn end and clears on ability loss', () => {
 		const [p, q] = setup('Charizard', 'Infernal Dominion');
 		hit(p, q, 'flamethrower');
 		p.setAbility('No Ability');
@@ -155,6 +161,12 @@ describe('Bone Warrior, Battle Spoils and Infernal Dominion approved', () => {
 		hit(p, q, 'flamethrower');
 		assert(p.volatiles.moltenguard);
 		battle.fieldEvent('Residual');
+		assert(p.volatiles.moltenguard);
+		p.addVolatile('protect');
+		hit(q, p, 'rockblast');
+		assert(p.volatiles.moltenguard);
+		p.removeVolatile('protect');
+		hit(q, p, 'rockblast');
 		assert(!p.volatiles.moltenguard);
 	});
 });

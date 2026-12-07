@@ -572,7 +572,7 @@ AbilityComponents.falsebouquet = ['magician'];
 
 AbilityComponents.eldritchremedy = ['owntempo', 'curiousmedicine'];
 
-AbilityComponents.infernaldominion = ['intimidate'];
+AbilityComponents.infernaldominion = [];
 
 AbilityComponents.hydraulicarmor = ['stamina'];
 
@@ -968,7 +968,8 @@ AbilityComponents.shadowcurrent = ['technician', 'anticipation', 'infiltrator'];
 AbilityComponents.perfectstriker = ['striker', 'libero'];
 AbilityComponents.falsebouquet = ['prankster'];
 AbilityComponents.plasmaeruption = [];
-AbilityComponents.atrocity = ['unboundblaze', 'fireward'];
+AbilityComponents.unboundblaze = ['dragonize', 'keeneye'];
+AbilityComponents.atrocity = ['unboundblaze', 'magmaarmor'];
 AbilityComponents.sunsovereign = ['infernaldominion', 'whitesmoke'];
 AbilityComponents.wrathshield = ['dauntlessshield', 'selfrepair'];
 

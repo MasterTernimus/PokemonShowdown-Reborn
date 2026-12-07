@@ -258,7 +258,7 @@ CheckedFieldReferences.coldeclipseterrain = {
 			'Cold Eclipse grants 1.5x move power without the former field-entry Defense and Special Defense boosts. Its ordinary components still apply.',
 		],
 		atrocity: [
-			'Its converted Dragon attacks gain a 1.5x conversion modifier on Dragon Den and Fairy Tale instead of 1.2x. Cold Eclipse adds a 1.3x power modifier and raises its defensive multiplier to 1.5x instead of 1.3x. Its inherited Magma Armor field behavior remains: entry defenses on Dragon Den, Volcanic Summit and Infernal Eclipse, with Dragon Den and Infernal Eclipse Fire protection and Cold Eclipse’s freeze exception. Dragon Rush additionally receives its existing 1.5x modifier. Royal Decree/Empress adds the existing authority bonus only while Neutralization is absent.',
+			'Dragonize grants 1.5× conversion power on Dragon’s Den and Fairy Tale. Magma Armor raises both defenses on entry in Dragon’s Den, Volcanic and Infernal Eclipse. It blocks Fire attacks in Dragon’s Den and Infernal Eclipse.',
 		],
 		irondominion: [
 			'Fairy Tale increases its adjacent-ally entry healing from one quarter to one third maximum HP; the shared-mead message accompanies each attempted ally heal. This healing is skipped when Sworn Duty is already the species passive. Fairy Tale also grants one Defense and Special Defense stage once per ability activation; Mirror Arena grants one evasion stage. Cold Eclipse changes its Pressure drops to two stages in both defenses, retaining the per-target attempt memory and Substitute check. Starlight Arena blocks opposing positive-priority moves aimed at its protected side, with the usual targeting exceptions.',

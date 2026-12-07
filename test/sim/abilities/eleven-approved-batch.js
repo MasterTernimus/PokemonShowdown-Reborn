@@ -210,15 +210,15 @@ describe('Approved eleven-species batch', () => {
 				assert.equal(p.status, mode === 'suppressed' ? '' : 'brn');
 			}
 		);
-	it('Infernal Dominion retains Intimidate and grants Molten Guard instead of trapping', () => {
+	it('Infernal Dominion grants Molten Guard without Intimidate or trapping', () => {
 		const [p, t] = start('infernaldominion');
-		assert.equal(t.boosts.atk, -1);
+		assert.equal(t.boosts.atk, 0);
 		hit(p, t, 'ember', { basePower: 1 });
 		assert(p.volatiles.moltenguard);
 		assert(!t.volatiles.partiallytrapped);
 		const hp = p.hp;
 		hit(t, p, 'rockblast', { basePower: 1, multihit: 3 });
-		assert.equal(p.hp, hp);
+		assert(p.hp < hp);
 		assert(!p.volatiles.moltenguard);
 	});
 	it('Infernal Dominion preserves existing traps and clears sand without stacking guards', () => {

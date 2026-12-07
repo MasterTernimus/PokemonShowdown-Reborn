@@ -138,7 +138,7 @@ describe('Approved healing, PP and Atrocity components', () => {
 			if (terrain) battle.field.setTerrain(terrain, p);
 			assert.equal(
 				p.getStat('def'),
-				battle.modify(p.getStat('def', false, true), terrain === 'dragonsdenterrain' ? 1.5 : 1.3)
+				p.getStat('def', false, true)
 			);
 		}
 	});

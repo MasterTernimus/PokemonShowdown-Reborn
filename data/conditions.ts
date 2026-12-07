@@ -82,23 +82,24 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 	},
 	moltenguard: {
 		name: 'Molten Guard',
-		duration: 1,
 		noCopy: true,
 		onStart(pokemon) {
 			this.add('-start', pokemon, 'Molten Guard');
 		},
-		onTryHit(target, source, move) {
+		onDamagingHit(damage, target, source, move) {
 			if (
-				!target.hasAbility('infernaldominion') ||
+				damage <= 0 || !target.hasAbility('infernaldominion') ||
 				target.isAlly(source) ||
 				move.category === 'Status' ||
 				!this.movehasType(move, 'Rock')
 			)
 				return;
 			target.removeVolatile('moltenguard');
-			this.add('-message', target.name + "'s heat melted the incoming rocks completely!");
-			this.add('-activate', target, 'Molten Guard');
-			return null;
+		},
+		onAfterSubDamage(damage, target, source, move) {
+			if (damage > 0 && target.hasAbility('infernaldominion') && !target.isAlly(source) && this.movehasType(move, 'Rock')) {
+				target.removeVolatile('moltenguard');
+			}
 		},
 		onEnd(pokemon) {
 			this.add('-end', pokemon, 'Molten Guard');
@@ -2023,7 +2024,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 						'thickfat',
 						'execution',
 						'argentdevotion',
-						'unboundblaze',
 						'waterbarrage',
 						'atrocity',
 						'siegelauncher',

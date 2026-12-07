@@ -1544,7 +1544,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	atrocity: {
 		name: 'Atrocity',
-		desc: 'Blazing Monarch + Fire Ward',
+		desc: 'Blazing Monarch + Magma Armor',
 		shortDesc: 'Mold Breaker; stronger attacks and defenses; healing and Fire chip.',
 	},
 	wickedsnare: {

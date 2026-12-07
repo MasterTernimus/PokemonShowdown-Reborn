@@ -3101,7 +3101,7 @@ export class BattleActions {
 			}
 			if (
 				this.battle.movehasType(move, 'Rock') &&
-				target.hasAbility('infernaldominion') &&
+				target.volatiles['moltenguard'] && !target.isAlly(source) && target.hasAbility('infernaldominion') &&
 				previewType > 0
 			)
 				previewType = 0;
@@ -3454,7 +3454,7 @@ export class BattleActions {
 			typeMod = Math.min(typeMod, -1);
 		if (
 			this.battle.movehasType(move, 'Rock') &&
-			target.hasAbility('infernaldominion') &&
+			target.volatiles['moltenguard'] && !target.isAlly(pokemon) && target.hasAbility('infernaldominion') &&
 			typeMod > 0
 		) {
 			if (!suppressMessages)
