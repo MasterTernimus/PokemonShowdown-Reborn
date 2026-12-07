@@ -1,6 +1,7 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "pidgeot": { "0": "Updraft", "1": "Infiltrator", "H": "Wind Power" },
     "delcatty": { "0": "Prankster" },
     "crabominable": { "S": "Hot Streak" },
     "scrafty": { "S": "Hot Streak" },
@@ -638,6 +639,7 @@
     }
   },
   "passives": {
+    "pidgeot": ["galewings"],
     "zangoosemega": ["counterclaw"],
     "lycanroc": ["ultrainstinct"],
     "lycanrocmidnight": ["ultraego"],

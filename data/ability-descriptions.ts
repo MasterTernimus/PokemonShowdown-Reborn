@@ -699,8 +699,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Summons sun on entry.',
 	},
 	unboundblaze: {
-		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Keen Eye protects accuracy, ignores evasion boosts and reveals opposing Illusions.",
-		shortDesc: 'Dragonize + Keen Eye.',
+		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds.",
+		shortDesc: 'Dragonize + Unnerve.',
 	},
 	sunsovereign: {
 		desc: "Summons sun for 8 turns on entry. Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy.",
@@ -1444,7 +1444,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Moves bypass Substitute and opposing screens.',
 	},
 	burningcrown: {
-		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 		shortDesc: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 	},
 	innerfocus: {
@@ -3789,7 +3789,7 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Eight-turn sun + Blazing Monarch; all moves have 1.1x accuracy.',
 	},
 	burningcrown: {
-		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 		shortDesc: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 	},
 
@@ -5202,8 +5202,8 @@ AbilityDescriptionOverrides.festivalstep = {
 	desc: 'A damaging dance move clears the user’s negative stat stages. The first dance move to damage a foe each time it enters also raises Speed by 1.',
 };
 AbilityDescriptionOverrides.unboundblaze = {
-	shortDesc: 'Dragonize + Keen Eye.',
-	desc: "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. " + AbilityDescriptionOverrides.keeneye.desc,
+	shortDesc: 'Dragonize + Unnerve.',
+	desc: "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. On Cold Eclipse entry it lowers opposing Speed by one stage.",
 };
 const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
 	toxicbloom: ['Verdant Monarch + Self Sufficient.', 'pollenbloom', 'selfsufficient'],

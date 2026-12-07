@@ -147,7 +147,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "This Pokemon is immune to Ice and heals 1/4 when hit by Ice.",
 	},
 	"burningcrown": {
-		"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals Illusions. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		"desc": "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 		"shortDesc": "Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.",
 	},
 	"inversion": {

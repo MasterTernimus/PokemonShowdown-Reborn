@@ -438,7 +438,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Pidgeot',
 		types: ['Normal', 'Flying'],
 		baseStats: { hp: 83, atk: 55, def: 75, spa: 100, spd: 80, spe: 101 },
-		abilities: { '0': 'Updraft', '1': 'Gale Wings', H: 'Wind Power' },
+		abilities: { '0': 'Updraft', '1': 'Infiltrator', H: 'Wind Power' },
 		heightm: 1.5,
 		weightkg: 39.5,
 		color: 'Brown',

@@ -1082,7 +1082,7 @@ SpeciesPassives.skarmory = Object.freeze(['thorntempered']);
 ThematicPassiveIds.add('thorntempered');
 SpeciesPassives.houndoommega = Object.freeze(['solarpower']);
 SpeciesPassives.pelipper = Object.freeze(['drizzle']);
-SpeciesPassives.pidgeot = Object.freeze(['keeneye']);
+SpeciesPassives.pidgeot = Object.freeze(['galewings']);
 for (const id of [
 	'tauros',
 	'taurospaldeacombat',

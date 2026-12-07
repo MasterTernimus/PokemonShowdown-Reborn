@@ -27658,7 +27658,7 @@ composeSelectedAbility(Abilities, 'queensguard', ['shedskin', 'intimidate']);
 composeSelectedAbility(Abilities, 'shadowcurrent', ['technician', 'anticipation', 'infiltrator']);
 composeSelectedAbility(Abilities, 'perfectstriker', ['striker', 'libero']);
 composeSelectedAbility(Abilities, 'wrathshield', ['dauntlessshield', 'selfrepair']);
-composeSelectedAbility(Abilities, 'unboundblaze', ['dragonize', 'keeneye'], true);
+composeSelectedAbility(Abilities, 'unboundblaze', ['dragonize', 'unnerve'], true);
 composeSelectedAbility(Abilities, 'atrocity', ['unboundblaze', 'magmaarmor'], true);
 composeSelectedAbility(Abilities, 'sunsovereign', ['infernaldominion', 'whitesmoke'], true);
 

@@ -19,26 +19,21 @@ describe('Approved birds, Solar Power, Iron Mountain and Mega Banette', () => {
 		b.randomChance = (n, d) => n >= d;
 		return [b.p1.active[0], b.p2.active[0]];
 	}
-	it('Pidgeot passive Keen Eye reveals an opposing disguise on entry', () => {
-		const [p, q] = setup('Pidgeot', 'Gale Wings', 'Zoroark', 'Illusion');
-		assert.deepEqual(p.getPassives(), ['keeneye']);
-		assert.deepEqual(p.species.abilities, { 0: 'Updraft', 1: 'Gale Wings', H: 'Wind Power' });
-		assert(!p.illusion);
-		b.makeChoices('switch 2', 'move splash');
-		q.illusion = q.side.pokemon[1];
-		b.makeChoices('switch 2', 'move splash');
-		assert(!q.illusion);
-		assert(b.log.some(l => l.includes('|-end|') && l.includes('|Illusion')));
+	for (const ability of ['Updraft', 'Infiltrator', 'Wind Power']) it('Pidgeot pairs passive Gale Wings with ' + ability, () => {
+		const [p, q] = setup('Pidgeot', ability);
+		assert.deepEqual(p.getPassives(), ['galewings']);
+		assert.deepEqual(p.species.abilities, {0: 'Updraft', 1: 'Infiltrator', H: 'Wind Power'});
 		assert.deepEqual(Dex.species.get('pidgeotmega').passives, ['noguard']);
-	});
-	it('Keen Eye retains accuracy protection and ignores evasion under suppression', () => {
-		const [p, q] = setup('Pidgeot', 'Gale Wings');
-		p.addVolatile('gastroacid');
-		b.boost({ accuracy: -1 }, p, q, Dex.getActiveMove('sandattack'));
-		assert.equal(p.boosts.accuracy, 0);
-		const move = Dex.getActiveMove('tackle');
-		b.runEvent('ModifyMove', p, q, move, move);
-		assert(move.ignoreEvasion);
+		const priority = () => b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('airslash'), 0);
+		p.hp = p.maxhp * 0.75;
+		assert.equal(priority(), 1);
+		p.hp--;
+		assert.equal(priority(), 0);
+		p.hp = p.maxhp;
+		q.addVolatile('substitute');
+		const hp = q.hp;
+		b.actions.useMove(Object.assign(Dex.getActiveMove('airslash'), {accuracy: true}), p, {target: q});
+		assert.equal(q.hp < hp, ability === 'Infiltrator');
 	});
 	it('Pelipper has Hydration, Drizzle passive and retains Rain Courier', () => {
 		const [p] = setup('Pelipper', 'Hydration');

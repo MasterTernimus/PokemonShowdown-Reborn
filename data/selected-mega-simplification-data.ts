@@ -76,8 +76,8 @@ export const SelectedPassiveSwaps: { [id: string]: string } = {
 };
 export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, desc: string }> = {
 	unboundblaze: {
-		shortDesc: 'Dragonize + Keen Eye.',
-		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Keen Eye protects accuracy, ignores evasion boosts and reveals opposing Illusions.",
+		shortDesc: 'Dragonize + Unnerve.',
+		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds.",
 	},
 	pollenbloom: {
 		shortDesc: 'Thick Fat, Unaware; all moves have 1.1x accuracy.',
