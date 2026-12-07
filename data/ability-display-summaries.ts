@@ -252,7 +252,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	orchardbond:
 		'FFA singles hit all foes at 1.3x; 50% chance to restore a consumed Berry/seed each turn.',
 	burningcrown: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
-	unboundblaze: 'Dragonize + Unnerve.',
+	unboundblaze: 'Dragonize + Berserk.',
 	frightfulwings: 'Water attacks receive at least 1.5x STAB without stacking.',
 	argentdevotion: 'Combines the listed abilities.',
 	lancepoint: 'Accuracy protection; drill moves gain +1 critical-hit stage and make no contact.',

@@ -163,8 +163,8 @@ for (let stage = 1; stage <= 5; stage++)
 /** Only aliases whose field hooks delegate to these components. Unique custom effects stay named. */
 export const FieldAbilityComponents: Record<string, Record<string, string[]>> = {
 	dragonsdenterrain: {
-		atrocity: ['magmaarmor', 'dragonize'],
-		unboundblaze: ['dragonize'],
+		atrocity: ['magmaarmor', 'dragonize', 'berserk'],
+		unboundblaze: ['dragonize', 'berserk'],
 		draconicforce: ['dragonize'],
 		smolderingshroud: ['whitesmoke'],
 		constrictingheat: ['whitesmoke'],
@@ -219,7 +219,7 @@ export const ConciseFieldAbilityNotes: Record<string, Record<string, string[]>> 
 	dragonsdenterrain: {
 		magmaarmor: ['On entry: +1 Defense and Sp. Def.', 'Immune to incoming Fire moves.'],
 		dragonize: ['Converted Normal → Dragon moves: 1.5× power instead of 1.2×.'],
-		berserk: ['On entry: +1 Sp. Atk.', 'Surviving a hit that crosses half HP: +2 Sp. Atk.'],
+		berserk: ['Raises the higher of Attack and Sp. Atk: +1 on entry, +2 when an attack crosses half HP. Ties favor Sp. Atk.'],
 		dragonsmaw: [
 			'Dragon attacks use 2× Attack or Sp. Atk instead of 1.5×.',
 			'Fairy typing on the holder contributes a resistance instead of its normal matchup.',

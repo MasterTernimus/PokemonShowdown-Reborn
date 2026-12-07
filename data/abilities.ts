@@ -70,6 +70,10 @@ Ratings and how they work:
 
 */
 
+function berserkOffense(pokemon: Pokemon): 'atk' | 'spa' {
+	return pokemon.getStat('atk') > pokemon.getStat('spa') ? 'atk' : 'spa';
+}
+
 function hasZenField(battle: Battle, pokemon: Pokemon) {
 	if (pokemon.baseSpecies.id === 'darmanitangalar') {
 		return battle.field.isTerrain(['icyterrain', 'snowymountainterrain', 'coldeclipseterrain']);
@@ -4489,7 +4493,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				(this.event.id === 'SwitchIn' || this.effectState.startingFromFormeChange) &&
 				this.field.isTerrain('dragonsdenterrain')
 			) {
-				this.boost({ spa: 1 }, pokemon, pokemon);
+				this.boost({ [berserkOffense(pokemon)]: 1 }, pokemon, pokemon);
 			}
 		},
 		onDamage(damage, target, source, effect) {
@@ -4532,7 +4536,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				hpBeforeDamage > target.maxhp / 2
 			) {
 				this.boost(
-					this.field.isTerrain('dragonsdenterrain') ? { spa: 2 } : { atk: 1, spa: 1 },
+					this.field.isTerrain('dragonsdenterrain') ? { [berserkOffense(target)]: 2 } : { atk: 1, spa: 1 },
 					target,
 					target,
 				);
@@ -27658,7 +27662,7 @@ composeSelectedAbility(Abilities, 'queensguard', ['shedskin', 'intimidate']);
 composeSelectedAbility(Abilities, 'shadowcurrent', ['technician', 'anticipation', 'infiltrator']);
 composeSelectedAbility(Abilities, 'perfectstriker', ['striker', 'libero']);
 composeSelectedAbility(Abilities, 'wrathshield', ['dauntlessshield', 'selfrepair']);
-composeSelectedAbility(Abilities, 'unboundblaze', ['dragonize', 'unnerve'], true);
+composeSelectedAbility(Abilities, 'unboundblaze', ['dragonize', 'berserk'], true);
 composeSelectedAbility(Abilities, 'atrocity', ['unboundblaze', 'magmaarmor'], true);
 composeSelectedAbility(Abilities, 'sunsovereign', ['infernaldominion', 'whitesmoke'], true);
 

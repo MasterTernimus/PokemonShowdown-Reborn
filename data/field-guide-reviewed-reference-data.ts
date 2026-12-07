@@ -1471,7 +1471,7 @@ export const ReviewedReferenceDetails = {
 				"On Dragon’s Den, Volcanic or Cold Eclipse entry, gains +1 Defense and Special Defense. Dragon’s Den also blocks incoming Fire moves from other Pokémon. Cold Eclipse removes its prevention of new frostbite, while its existing-status cure and halving of incoming Water/Ice offensive stats remain.",
 			],
 			"berserk": [
-				"On Dragon’s Den, entering grants +1 Special Attack. Surviving an attack that takes the holder from above half HP to half HP or less grants another +2 Special Attack.",
+				"On Dragon’s Den, the higher of Attack and Sp. Atk rises by 1 on entry and by 2 when an attack takes the holder from above half HP to half HP or less. Ties favor Sp. Atk.",
 			],
 			"dragonize": [
 				"On Dragon’s Den and Fairy Tale, eligible Normal moves converted to Dragon have 1.5× power instead of 1.2×. Moves with their own excluded type-setting effects are not converted.",

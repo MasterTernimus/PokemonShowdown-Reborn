@@ -53,7 +53,7 @@ describe('Final approved starter selected abilities', () => {
 			}
 		}
 	});
-	it('applies Magma Armor only on Mega Charizard X and grants Unnerve to both forms', () => {
+	it('applies Magma Armor only on Mega Charizard X and grants Berserk to both forms', () => {
 		const [holder, foe] = setup('Charizard-Mega-X', 'Atrocity');
 		assert(!holder.hasAbility('fireward'));
 		assert(holder.hasAbility('magmaarmor'));
@@ -63,7 +63,7 @@ describe('Final approved starter selected abilities', () => {
 			for (const event of ['ModifyDef', 'ModifySpD']) {
 				holder.setAbility('Blazing Monarch');
 				assert(!holder.hasAbility('magmaarmor'));
-				assert(holder.hasAbility('unnerve'));
+				assert(holder.hasAbility('berserk'));
 				assert(!holder.hasAbility('keeneye'));
 				const base = battle.runEvent(event, holder, foe, Dex.getActiveMove('ember'), 100);
 				holder.setAbility('Atrocity');

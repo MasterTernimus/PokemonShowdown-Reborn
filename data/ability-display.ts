@@ -80,7 +80,7 @@ const DisplayComponentOverrides: { [id: string]: string[] } = {
 	blazingmane: ['flashfire'],
 	cruelshell: [],
 	pollenbloom: ['thickfat', 'aromaveil'],
-	unboundblaze: ['dragonize', 'unnerve'],
+	unboundblaze: ['dragonize', 'berserk'],
 	soulcremation: ['soulsiphon', 'malicewell', 'hauntedwick'],
 	burningcrown: [
 		'intimidate',

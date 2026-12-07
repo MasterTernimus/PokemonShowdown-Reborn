@@ -45,9 +45,9 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 	a.fortressshell.onAnyModifyDamage = a.guardianpresence.onAnyModifyDamage;
 	delete a.burningcrown.onTryBoost;
 	delete a.burningcrown.onModifyMove;
-	a.burningcrown.onEnd = a.unnerve.onEnd;
-	a.burningcrown.onFoeTryEatItem = a.unnerve.onFoeTryEatItem;
-	a.burningcrown.onFoeUseItem = a.unnerve.onFoeUseItem;
+	a.burningcrown.onDamage = a.berserk.onDamage;
+	a.burningcrown.onTryEatItem = a.berserk.onTryEatItem;
+	a.burningcrown.onAfterMoveSecondary = a.berserk.onAfterMoveSecondary;
 	a.burningcrown.onStart = function (pokemon) {
 		this.dex.abilities.get('intimidate').onStart?.call(this, pokemon);
 		this.dex.abilities.get('unboundblaze').onStart?.call(this, pokemon);
@@ -230,7 +230,7 @@ export const OrdinaryDescriptions: { [id: string]: { shortDesc: string, desc: st
 	},
 	burningcrown: {
 		shortDesc: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
-		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Crossing half HP from an attack raises Attack and Sp. Atk by one stage. On Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 	},
 
 	toxicbloom: {

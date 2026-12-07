@@ -76,8 +76,8 @@ export const SelectedPassiveSwaps: { [id: string]: string } = {
 };
 export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, desc: string }> = {
 	unboundblaze: {
-		shortDesc: 'Dragonize + Unnerve.',
-		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds.",
+		shortDesc: 'Dragonize + Berserk.',
+		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Crossing half HP from an attack raises Attack and Sp. Atk by one stage. On Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP.",
 	},
 	pollenbloom: {
 		shortDesc: 'Thick Fat, Unaware; all moves have 1.1x accuracy.',

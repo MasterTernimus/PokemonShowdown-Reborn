@@ -34,12 +34,14 @@ describe('Monarch names and Sovereign chip replacements', () => {
 		assert(p.hasAbility(name));
 		assert.equal(battle.runEvent('ModifyAccuracy', q, p, Dex.getActiveMove('hypnosis'), 60), 60);
 	});
-	for (const name of ['Blazing Monarch', 'Atrocity', 'Blazing Crown']) it(name + ' blocks opposing Berries and boosts converted moves once', () => {
+	for (const name of ['Blazing Monarch', 'Atrocity', 'Blazing Crown']) it(name + ' allows opposing Berries and boosts converted moves once', () => {
 		const [p, q] = setup(name);
 		q.setItem('sitrusberry');
 		q.hp = q.maxhp / 4;
 		battle.runEvent('Update', q);
-		assert.equal(q.item, 'sitrusberry');
+		assert.equal(q.item, '');
+		assert(p.hasAbility('berserk'));
+		assert(!p.hasAbility('unnerve'));
 		assert(!p.hasAbility('keeneye'));
 		for (const [field, conversion] of [['', 1.2], ['dragonsdenterrain', 1.5]]) {
 			battle.field.terrain = field;
@@ -52,9 +54,11 @@ describe('Monarch names and Sovereign chip replacements', () => {
 			const fieldPower = battle.runEvent('BasePower', p, q, native, 100);
 			assert.equal(battle.runEvent('BasePower', p, q, move, 100), Math.round(fieldPower * conversion));
 		}
-		p.setAbility('No Ability');
-		battle.runEvent('Update', q);
-		assert.equal(q.item, '');
+		battle.field.terrain = '';
+		p.hp = 900;
+		hit(q, p, 'tackle', {damage: 120});
+		assert.equal(p.boosts.atk, 1);
+		assert.equal(p.boosts.spa, 1);
 	});
 	for (const name of ['Verdant Monarch', 'Virulence', 'Verdant Crown']) {
 		it(name + ' protects the holder and ally from Taunt', () => {

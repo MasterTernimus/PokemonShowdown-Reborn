@@ -666,7 +666,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	helios: {
 		name: 'Helios',
-		desc: "On switch-in, this Pokemon summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, it instead gains +1 Sp. Atk on entry and +2 Sp. Atk on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone.",
+		desc: "On switch-in, this Pokemon summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone.",
 		shortDesc: 'Drought + Mold Breaker + Berserk + Swift Swim.',
 	},
 	glacialheart: {
@@ -1128,7 +1128,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	berserk: {
 		name: 'Berserk',
-		desc: "When this Pokemon has more than 1/2 its maximum HP and takes damage from an attack bringing it to 1/2 or less of its maximum HP, its Attack and Special Attack are raised by 1 stage. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability. On Dragon's Den, it gains +1 Special Attack on entry and +2 Special Attack instead when crossing half HP.",
+		desc: "When this Pokemon has more than 1/2 its maximum HP and takes damage from an attack bringing it to 1/2 or less of its maximum HP, its Attack and Special Attack are raised by 1 stage. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability. On Dragon's Den, its higher Attack or Special Attack rises by 1 on entry and by 2 on crossing half HP. Ties favor Special Attack.",
 		shortDesc: 'Attack and Sp. Atk rise by 1 when it falls to 1/2 HP or less.',
 	},
 	bigpecks: {

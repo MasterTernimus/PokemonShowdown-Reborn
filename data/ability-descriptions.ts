@@ -576,8 +576,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Extreme Speed always critically hits.',
 	},
 	berserk: {
-		desc: "When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, entering grants +1 Sp. Atk, and the half-HP trigger gives +2 Sp. Atk instead.",
-		shortDesc: 'Crossing half HP: +1 Atk/Sp. Atk. Dragon’s Den: +1 Sp. Atk on entry, +2 at half HP.',
+		desc: "When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 when an attack crosses half HP. Ties favor Sp. Atk.",
+		shortDesc: 'Crossing half HP: +1 Atk/Sp. Atk. Dragon’s Den: +1 higher offense on entry, +2 on crossing half HP.',
 	},
 	bigpecks: {
 		desc: 'Other Pokemon cannot lower its Defense.',
@@ -699,8 +699,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Summons sun on entry.',
 	},
 	unboundblaze: {
-		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds.",
-		shortDesc: 'Dragonize + Unnerve.',
+		desc: "Eligible Normal moves become Dragon with 1.2× power, or 1.5× on Dragon’s Den and Fairy Tale. Crossing half HP from an attack raises Attack and Sp. Atk by one stage. On Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP.",
+		shortDesc: 'Dragonize + Berserk.',
 	},
 	sunsovereign: {
 		desc: "Summons sun for 8 turns on entry. Eligible Normal moves become Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Immune to hail damage. All moves have 1.1x accuracy.",
@@ -1410,7 +1410,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Maximum multi-hit count; 1.5x multi-hit power; Half Fire attacking stats and burn damage; Summons sandstorm on entry.',
 	},
 	voidtyrant: {
-		desc: "Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, this trigger gives +2 Sp. Atk instead. Once per battle, after Draco Meteor applies its Sp. Atk drops, restores all negative stat stages to zero after the entire attack finishes. Positive stages remain.",
+		desc: "Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. When an attack takes it from above half HP to half or less, gains +1 Attack and Sp. Atk after the move. On Dragon's Den, this trigger raises the higher of Attack and Sp. Atk by 2. Once per battle, after Draco Meteor applies its Sp. Atk drops, restores all negative stat stages to zero after the entire attack finishes. Positive stages remain.",
 		shortDesc:
 			'Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; Crossing half HP from an attack gives +1 Attack/Sp. Atk — once per battle, Draco Meteor clears its negative stat stages.',
 	},
@@ -1444,7 +1444,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Moves bypass Substitute and opposing screens.',
 	},
 	burningcrown: {
-		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Crossing half HP from an attack raises Attack and Sp. Atk by one stage. On Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 		shortDesc: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 	},
 	innerfocus: {
@@ -2530,7 +2530,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Physical hits set Toxic Spikes; contact attackers lose 1/6 HP; Poison bypasses type immunity; poisoned foes lose defenses; Critical hits against poisoned foes or on corrosive fields.',
 	},
 	helios: {
-		desc: "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, it instead gains +1 Sp. Atk on entry and +2 Sp. Atk on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone.",
+		desc: "On entry, it summons harsh sunlight. Its moves ignore opposing Abilities. Berserk raises Attack and Sp. Atk by 1 when an attack crosses half HP. On Dragon's Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Swift Swim doubles its Speed in rain, Water Surface, Murkwater Surface, Underwater, or Midnight Zone.",
 		shortDesc: 'On entry, it summons harsh sunlight. Its moves ignore opposing Abilities.',
 	},
 	corneredfang: {
@@ -3789,7 +3789,7 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Eight-turn sun + Blazing Monarch; all moves have 1.1x accuracy.',
 	},
 	burningcrown: {
-		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
+		desc: "On entry, lowers adjacent foes Attack by 1 under normal Intimidate rules. Blazing Monarch converts eligible Normal moves to Dragon with 1.2x power, or 1.5x on Dragon's Den and Fairy Tale. Crossing half HP from an attack raises Attack and Sp. Atk by one stage. On Dragon’s Den, its higher Attack or Sp. Atk rises by 1 on entry and by 2 on crossing half HP. Levitate grants normal airborne Ground and grounded-hazard protection. Has one 20% attack-damage reduction. New World, Cold Eclipse and Starlight Arena retain 1.5x move power. All moves have 1.1x accuracy.",
 		shortDesc: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 	},
 
@@ -5202,8 +5202,8 @@ AbilityDescriptionOverrides.festivalstep = {
 	desc: 'A damaging dance move clears the user’s negative stat stages. The first dance move to damage a foe each time it enters also raises Speed by 1.',
 };
 AbilityDescriptionOverrides.unboundblaze = {
-	shortDesc: 'Dragonize + Unnerve.',
-	desc: "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. Unnerve prevents opposing Berries and field Seeds. On Cold Eclipse entry it lowers opposing Speed by one stage.",
+	shortDesc: 'Dragonize + Berserk.',
+	desc: "Eligible Normal moves become Dragon and gain 1.2× power, or 1.5× on Dragon's Den and Fairy Tale. " + AbilityDescriptionOverrides.berserk.desc,
 };
 const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
 	toxicbloom: ['Verdant Monarch + Self Sufficient.', 'pollenbloom', 'selfsufficient'],
