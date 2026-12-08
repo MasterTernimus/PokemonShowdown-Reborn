@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "fae541eff19eca9e674f42756d709afedca4fbe776c5f8d6841162ad8622019e",
-  "packageManifestSHA256": "6d97f40394e589cbc6e42a8628a902446f32e838ad6f653f4e5a19ad23a4e2fd",
-  "mechanicsSHA256": "f2d5d7dd286dbd5a49566d9e82dcc17598c2ad28854a958ea044a35bddfc02a9",
+  "packageEngineRevision": "17f8c7b0fdbcf912e558992f96d4a20996028e946d5d5756f05d3cf94d7dc6b9",
+  "packageManifestSHA256": "5bc676d805769702f19125242e0a7ee705f03d787fb545196605c71b8fbca39f",
+  "mechanicsSHA256": "57a01fab57f823452194014016b6f1d4f88cb344ad83508da825ce212f04b927",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "31b47c979ce3290932d6f2ce2382bbac748af2b431b43dc8a19dbcff036408a1"
+      "sha256": "561bd6869373edf881a6cede7506baf8f42dc030c4c0e69047d844c172ba41f4"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "01b68b44f59de3293d8807249a6b71e366dfede9d2599c4224060059ebf2ff73"
+      "sha256": "4dfb7b5d022980ffa03606d0523077263eb6adb796494a8651d3a5a6f3746eea"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -783,7 +783,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "7987d8cee56fd2dd35d0906557b0fd91b5a6f9850cd37b40ce22b05c3c1569b0"
+      "sha256": "a4e86ab868b49e6b29e77ed028a9db00a9b3f9ca2ded7d344b4796f8f15e71a2"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -911,7 +911,7 @@
     },
     {
       "file": "dist/data/roster-expansion-text.js",
-      "sha256": "3e6ad42723431b91a2a18201414a60a18b2418f13161ec34a0ab8ec10eecd77c"
+      "sha256": "db3c5d8ff07e87f47cadc4383018e5974bf2e2257394d89f400813b9020c9177"
     },
     {
       "file": "dist/data/roster-expansion-wave2.js",
@@ -923,7 +923,7 @@
     },
     {
       "file": "dist/data/roster-expansion-wave4.js",
-      "sha256": "8c0a01a8167f75723460c880e2b767d7ef838ef0c458a97d8ad44fdee2d81826"
+      "sha256": "9a434b8bcaa9132ec468bcc340e754d1f071652c490103420400da42009b8ea0"
     },
     {
       "file": "dist/data/roster-expansion.js",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "061f063f2a0d6cb5d4299d967b841a660f5067f63b3d336fc97a6df09cd99c66"
+      "sha256": "79ac823a454124c35dfc7ddd3b265aa10db21012397076d5e9a0bc8bfb2d5b7c"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",
