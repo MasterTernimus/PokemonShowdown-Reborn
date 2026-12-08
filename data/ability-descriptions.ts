@@ -2823,8 +2823,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Water hits ground surviving foes.',
 	},
 	deadwater: {
-		desc: "Halves foes' passive end-of-turn healing. Absorbs the HP prevented, up to 1/8 of its max HP per turn. At full HP, passes this healing to the adjacent ally with the lowest HP percentage.",
-		shortDesc: "Halves passive foe healing. Absorbs up to 1/8 HP or shares it while full.",
+		desc: "Water and Ghost attacks have 1.25x power against foes with a major status condition. Halves foes' passive end-of-turn healing and absorbs the HP prevented, up to 1/8 of its max HP per turn. At full HP, passes this healing to the adjacent ally with the lowest HP percentage.",
+		shortDesc: "1.25x Water/Ghost power vs. statused foes. Halves passive foe healing and siphons up to 1/8 HP.",
 	},
 	vitalcircuit: {
 		desc: "Electric attacks without an existing drain effect restore 25% of damage dealt to foes, capped at 1/8 max HP per turn, including Big Root. Respects Liquid Ooze and Heal Block. Does not add to or cap a move's drain effect.",

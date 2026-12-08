@@ -42,13 +42,13 @@ describe('Approved fourth roster pass', () => {
 	it('keeps the approved slots and searchable components after later roster revisions', () => {
 		for (const [species, ability, component] of [
 			['Seviper-Mega', 'Sirius', "Venam's Strike"], ['Rhyperior', 'Quarry Cannon', 'Mega Launcher'],
-			['Mamoswine', 'Old North', 'Ice Body'], ['Jellicent', 'Unnerve', 'Unnerve'],
+			['Mamoswine', 'Old North', 'Ice Body'], ['Jellicent', 'Water Absorb', 'Water Absorb'],
 			['Incineroar', 'Ring Performer', 'Tough Claws'], ['Mudsdale', 'Unyielding', 'Inner Focus'],
 		]) {
 			assert(Object.values(Dex.species.get(species).abilities).includes(ability));
 			assert(abilityIncludesComponent(ability, component));
 		}
-		assert.deepEqual(Dex.species.get('Jellicent').passives, ['undertow']);
+		assert.deepEqual(Dex.species.get('Jellicent').passives, ['regenerator']);
 		assert.deepEqual(Dex.species.get('Mudsdale').passives, ['stamina']);
 		assert(!abilityIncludesComponent('Unyielding', 'Stamina'));
 		assert(!abilityIncludesComponent('Void Tyrant', 'Self Sufficient'));

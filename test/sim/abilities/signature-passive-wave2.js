@@ -2,7 +2,7 @@
 'use strict';
 const assert = require('assert').strict, common = require('../../common');
 const { Dex } = require('../../../dist/sim');
-const grants = { vikavolt: 'rechargerelay', jellicent: 'undertow', jellicentazzy: 'undertow', pinsir: 'hypercutter', hariyama: 'thickfat', drednaw: 'lockjaw', mudsdale: 'stamina', seismitoad: 'mirechorus' };
+const grants = { vikavolt: 'rechargerelay', jellicent: 'regenerator', jellicentazzy: 'regenerator', pinsir: 'hypercutter', hariyama: 'thickfat', drednaw: 'lockjaw', mudsdale: 'stamina', seismitoad: 'mirechorus' };
 let battle;
 function setup(species, ability = 'No Ability', doubles = false) {
 	const mon = (species = 'Mew', ability = 'No Ability') => ({ species, ability, moves: ['splash', 'voltswitch', 'uturn', 'forcepalm'] });
@@ -32,12 +32,32 @@ describe('Approved custom-only signature passives', () => {
 		for (const field of ['', 'electricterrain']) { battle.field.terrain = field; const move = Dex.getActiveMove('darkpulse'); assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100); assert.equal(battle.runEvent('BasePower', ally, q, move, 100), 100); }
 		battle.field.terrain = ''; const incoming = battle.p1.pokemon[2]; incoming.hp = 1000; battle.makeChoices('switch 3, move 1', 'move 1, move 1'); assert.equal(incoming.hp, 1000);
 	});
-	for (const species of ['Jellicent', 'Jellicent-Azzy']) for (const ability of ['No Ability', 'Undertow', 'Water Absorb'])it(species + ' Undertow grounds HP hits once with ' + ability, () => {
-		const [p, q] = setup(species, ability); p.addVolatile('gastroacid'); q.setType('Flying'); hit(p, q, 'watergun', { damage: 100 }); assert(q.volatiles.smackdown); assert(!q.volatiles.trapped); assert.equal(q.isGrounded(), true);
-		p.hp = 1000; hit(q, p, 'watergun', { damage: 100 }); assert.equal(p.hp, 900); battle.field.terrain = 'underwaterterrain'; battle.runEvent('Residual', p); assert.equal(p.hp, 900);
-	});
+	for (const species of ['Jellicent', 'Jellicent-Azzy']) {
+		for (const ability of ['Water Absorb', 'Cursed Body', 'Deadwater', 'Regenerator']) {
+			it(species + ' heals once when switching with ' + ability, () => {
+				const [p] = setup(species, ability);
+				p.hp = 1000;
+				battle.makeChoices('switch 2', 'move 1');
+				assert.equal(p.hp, 1000 + Math.floor(p.baseMaxhp / 3));
+			});
+		}
+		it(species + ' Deadwater boosts Water and Ghost only against statused foes', () => {
+			const [p, q] = setup(species, 'Deadwater', true);
+			const ally = battle.p1.active[1];
+			const power = (id, target = q) => battle.runEvent('BasePower', p, target, Dex.getActiveMove(id), 100);
+			assert.equal(power('watergun'), 100);
+			q.setStatus('brn', p);
+			ally.setStatus('brn', p);
+			assert.equal(power('watergun'), 125);
+			assert.equal(power('shadowball'), 125);
+			assert.equal(power('icebeam'), 100);
+			assert.equal(power('watergun', ally), 100);
+			p.addVolatile('gastroacid');
+			assert.equal(power('shadowball'), 100);
+		});
+	}
 	for (const kind of ['protect', 'substitute', 'immune', 'ko'])it('Undertow does not ground through ' + kind, () => {
-		const [p, q] = setup('Jellicent'); q.setType('Flying'); if (kind === 'protect')q.addVolatile('protect'); if (kind === 'substitute') { q.addVolatile('substitute'); q.volatiles.substitute.hp = 1000; } if (kind === 'immune')q.setAbility('Water Absorb');
+		const [p, q] = setup('Mew', 'Undertow'); q.setType('Flying'); if (kind === 'protect')q.addVolatile('protect'); if (kind === 'substitute') { q.addVolatile('substitute'); q.volatiles.substitute.hp = 1000; } if (kind === 'immune')q.setAbility('Water Absorb');
 		hit(p, q, 'watergun', { damage: kind === 'ko' ? 5000 : 100 }); assert(!q.volatiles.smackdown);
 	});
 	it('Legacy selected Locking Grip spends one allowance across hits and ability replacement', () => {

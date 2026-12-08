@@ -57,10 +57,10 @@
       "H": "Swarm"
     },
     "jellicent": {
-      "0": "Unnerve"
+      "0": "Water Absorb"
     },
     "jellicentazzy": {
-      "0": "Unnerve"
+      "0": "Water Absorb"
     },
     "seismitoad": {
       "1": "Sticky Hold"
@@ -666,6 +666,8 @@
     }
   },
   "passives": {
+    "jellicent": ["regenerator"],
+    "jellicentazzy": ["regenerator"],
     "arctibax": ["icebody"],
     "frigibax": ["icebody"],
     "drakloak": ["infiltrator"],

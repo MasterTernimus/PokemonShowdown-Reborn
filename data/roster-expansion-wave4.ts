@@ -45,6 +45,11 @@ export function applyRosterWave4(base: AbilityDataTable) {
 		},
 	});
 	add('deadwater', 'Deadwater', {
+		onBasePower(power, source, target, move) {
+			if (target?.status && !source.isAlly(target) && this.movehasType(move, ['Water', 'Ghost'])) {
+				return this.chainModify(1.25);
+			}
+		},
 		onAnyResidualHeal(amount, target, source, effect) {
 			const holder: Pokemon = this.effectState.target;
 			if (typeof amount !== 'number' || target.isAlly(holder) || !holder.hp ||
