@@ -151,7 +151,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	hellfireeclipse: November16BalanceDescriptions.hellfireeclipse.shortDesc,
 	sacrededge: 'Combines the listed abilities.',
 	omenedge:
-		'Sharpness + Beast Fang. Two bites or slices ready an Embargo on the next hit.',
+		'Sharpness + Beast Fang. Bites and slices ready Embargo and a delayed Steel hit.',
 	dreadmaw: 'Doubles Attack; 30% chance of 5-turn Embargo; 50% to cure ally status each turn.',
 	cursedkeepsake: 'Curses attackers; cursed foes deal 0.5x; heals 1/2 Curse damage.',
 	curseddoll: November16BalanceDescriptions.curseddoll.shortDesc,
@@ -178,7 +178,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	desertrift: '5-turn Desert Field; fixed four-move set.',
 	adaptivepower: 'Double Attack; heals 1/3 HP on switching; no indirect damage.',
 	perfectforesight: 'Ability copy; Miracle Eye; stored attacks; once-per-battle Mega screens.',
-	doomwarning: 'Magic Bounce + Magic Guard; fainting sets Doom Desire against each foe.',
+	doomwarning: 'Magic Bounce + Magic Guard. Bites and slices foretell a delayed Steel hit.',
 	perfectego: November16BalanceDescriptions.perfectego.shortDesc,
 	heavenlychorus: 'Sound hits clear Taunt and confusion, then guard against special attacks and ready a team heal.',
 	mourningsnow:

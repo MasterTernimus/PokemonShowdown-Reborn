@@ -860,8 +860,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Stronger slicing moves; eligible moves hit twice; entry heals allies by 1/4 HP, or 1/3 on Fairy Tale.',
 	},
 	omenedge: {
-		desc: 'Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Beast Fang makes physical bites and slices target the weaker defense and deal super-effective damage with a 1.3x bonus against Dragons. Two physical bite or slicing moves that damage opposing HP ready Ill Omen. The next such hit on a surviving foe places it under Embargo for two turns. Progress carries through switching. An existing Embargo preserves the charge. On fainting, schedules a physical, 140-power Steel Doom Desire against each foe. An existing delayed attack is delayed by another two turns.',
-		shortDesc: 'Sharpness + Beast Fang. Two bites or slices ready an Embargo on the next hit.',
+		desc: 'Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Beast Fang makes physical bites and slices target the weaker defense and deal super-effective damage with a 1.3x bonus against Dragons. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, its own pending omen becomes a 140-power physical Doom Desire with the same deadline. Other opposing slots receive its usual Doom Desire or delay an existing future attack by two turns.',
+		shortDesc: 'Sharpness + Beast Fang. Bites and slices ready Embargo and a delayed Steel hit.',
 	},
 	invigorate: {
 		desc: "Healing received by it and its allies is multiplied by 1.3. At turn end, it has a 50% chance to cure each adjacent ally's status condition.",
@@ -988,8 +988,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Insomnia + ability copy; Miracle Eye; stored attacks; once-per-battle Mega screens.',
 	},
 	doomwarning: {
-		desc: "Magic Bounce + Magic Guard. On fainting, sets a special, 140-power Steel Doom Desire against each foe; an existing delayed attack is delayed by 2 turns instead. On Mirror Arena, reflecting a targeted move raises its original user's evasion by 1.",
-		shortDesc: 'Magic Bounce + Magic Guard; fainting sets Doom Desire against each foe.',
+		desc: "Magic Bounce + Magic Guard. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, its own pending omen becomes a 140-power special Doom Desire at the same time. Other opposing slots receive its usual special Doom Desire or delay an existing future attack by two turns. On Mirror Arena, reflecting a targeted move raises its original user's evasion by 1.",
+		shortDesc: 'Magic Bounce + Magic Guard. Bites and slices foretell a delayed Steel hit.',
 	},
 	perfectego: {
 		desc: November16BalanceDescriptions.perfectego.desc,

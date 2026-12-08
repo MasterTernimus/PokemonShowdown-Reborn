@@ -3,8 +3,8 @@ import { composeSelectedAbility } from './selected-mega-simplifications';
 
 export const AwakeningDragonDescriptions = {
 	exaltedaether: {
-		shortDesc: 'Inner Focus. Flying then Dragon hits ready a two-turn Tailwind.',
-		desc: 'Inner Focus prevents flinching and Intimidate’s Attack drop. Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Jetstream Pressure builds once per move that damages opposing HP. Land a Flying attack, then a Dragon attack, then either to start Tailwind for two turns. Aerilate-converted attacks count. Switching banks progress. While Tailwind is active, the ready charge waits.',
+		shortDesc: 'Intimidate. Flying then Dragon hits ready a two-turn Tailwind.',
+		desc: 'On entry, Intimidate lowers adjacent foes’ Attack by one stage. Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Jetstream Pressure builds once per move that damages opposing HP. Land a Flying attack, then a Dragon attack, then either to start Tailwind for two turns. Aerilate-converted attacks count. Switching banks progress. While Tailwind is active, the ready charge waits.',
 	},
 	rightfulexalt: {
 		shortDesc: 'Serene Grace + Inner Focus.',
@@ -17,7 +17,7 @@ export function installAwakeningDragons(abilities: AbilityDataTable) {
 		name: 'Exalted Aether', num: 11986, rating: 3, flags: {},
 		...AwakeningDragonDescriptions.exaltedaether,
 	};
-	composeSelectedAbility(abilities, 'exaltedaether', ['innerfocus'], true);
+	composeSelectedAbility(abilities, 'exaltedaether', ['intimidate'], true);
 	abilities.exaltedaether.onSourceDamagingHit = function (damage, target, source, move) {
 		if (!damage || !target.hp || source.isAlly(target) || move.category === 'Status' ||
 			!this.movehasType(move, ['Dragon', 'Flying']) ||

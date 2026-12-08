@@ -10,7 +10,7 @@ describe('Signature pressure and roster updates', () => {
 		const species = Dex.species.get(form);
 		const filler = {species: 'Mew', ability: 'No Ability', moves: ['swordsdance']};
 		battle = common.createBattle({gameType: 'doubles'}, [
-			[{species: species.battleOnly || species.baseSpecies, moves: ['swordsdance']}, filler, filler], [filler, filler],
+			[{species: species.battleOnly || species.baseSpecies, moves: ['swordsdance']}, filler, filler], [filler, filler, filler],
 		]);
 		const [p, ally] = battle.p1.active;
 		p.formeChange(form, Dex.items.get(species.requiredItem), true);
@@ -35,9 +35,12 @@ describe('Signature pressure and roster updates', () => {
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 		assert.equal(p.getSwitchRequestData().bankedPressure, 2);
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
-		t.addVolatile('embargo'); hit(p, t, 'bite');
-		assert.equal(t.volatiles.embargo.duration, 5); assert(p.volatiles.illomenready);
-		t.removeVolatile('embargo'); hit(p, t, 'bite');
+		t.side.addSlotCondition(t, 'futuremove', p);
+		const slot = t.side.slotConditions[t.position];
+		const occupied = slot.futuremove;
+		hit(p, t, 'bite'); assert.equal(slot.futuremove, occupied); assert(p.volatiles.illomenready);
+		delete slot.futuremove;
+		hit(p, t, 'bite');
 		assert(t.ignoringItem()); assert.equal(t.volatiles.embargo.duration, 2);
 		assert(!p.volatiles.illomenready); assert(!other.ignoringItem());
 		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
@@ -45,6 +48,37 @@ describe('Signature pressure and roster updates', () => {
 		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
 		assert(!t.ignoringItem()); hit(p, t, 'bite'); assert(p.volatiles.illomencharge);
 	});
+	for (const [form, category] of [['absolmega', 'Special'], ['absolmegaz', 'Physical']]) {
+		it(form + ' foretells one physical strike against the next occupant, even with no item', () => {
+			const [p, t] = setup(form);
+			const slot = t.side.slotConditions[t.position];
+			hit(p, t, 'bite'); hit(p, t, 'slash'); hit(p, t, 'bite');
+			assert.equal(slot.futuremove.moveData.basePower, 60);
+			assert.equal(slot.futuremove.moveData.category, 'Physical');
+			assert.equal(slot.futuremove.endingTurn, battle.turn + 1);
+			assert.equal(t.item, '');
+			const bench = t.side.pokemon[2];
+			battle.makeChoices('move swordsdance, move swordsdance', 'switch 3, move swordsdance');
+			assert.equal(bench.hp, bench.maxhp);
+			battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
+			assert(bench.hp < bench.maxhp, battle.log.slice(-35).join("\n")); assert(!slot.futuremove);
+		});
+		it(form + ' upgrades its own existing disaster on fainting at the original deadline', () => {
+			const [p, t] = setup(form);
+			t.addVolatile('embargo');
+			for (let i = 0; i < 3; i++) hit(p, t, 'bite');
+			assert.equal(t.volatiles.embargo.duration, 5);
+			const slot = t.side.slotConditions[t.position], pending = slot.futuremove;
+			const turn = pending.endingTurn;
+			p.faint(t); battle.faintMessages();
+			assert.equal(slot.futuremove, pending); assert.equal(pending.endingTurn, turn);
+			assert.equal(pending.moveData.basePower, 140); assert.equal(pending.moveData.category, category);
+			const hp = t.hp;
+			battle.turn = turn;
+			battle.singleEvent('Residual', Dex.conditions.get('futuremove'), pending, t);
+			assert(t.hp < hp); assert(!slot.futuremove);
+		});
+	}
 	it('Omen Edge uses Beast Fang’s defense choice and Dragon matchup for physical bites and slices', () => {
 		const [p, t] = setup('absolmegaz');
 		t.setType('Dragon'); t.boosts.def = 4; t.boosts.spd = -2;
@@ -132,9 +166,12 @@ describe('Signature pressure and roster updates', () => {
 	}
 	it('Salamence banks its Flying then Dragon sequence and starts two turns of Tailwind', () => {
 		const [p, t, ally] = setup('salamencemega');
-		assert(p.hasAbility('innerfocus'));
+		assert(p.hasAbility('intimidate'));
+		assert(!p.hasAbility('innerfocus'));
+		assert.equal(t.boosts.atk, -1);
 		assert.deepEqual(p.getPassives(), ['aerilate']);
-		assert(!p.addVolatile('flinch', t));
+		assert(p.addVolatile('flinch', t));
+		p.removeVolatile('flinch');
 		hit(p, t, 'dragonclaw');
 		assert.equal(t.boosts.spe, -1);
 		assert(!p.volatiles.jetstreamcharge);

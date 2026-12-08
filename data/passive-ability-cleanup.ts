@@ -302,9 +302,9 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	doomwarning: {
 		passive: 'anticipation',
-		desc: 'Reflects eligible status moves and hazards once. On Mirror Arena, reflecting a directly targeted move gives its original user +1 evasion. Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. On fainting, schedules a special, 140-power Steel Doom Desire against each foe. An existing delayed attack is delayed by another 2 turns instead.',
+		desc: 'Reflects eligible status moves and hazards once. On Mirror Arena, reflecting a directly targeted move gives its original user +1 evasion. Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, schedules a special, 140-power Steel Doom Desire against each foe. Its own pending Ill Omen is strengthened on schedule; another delayed attack is postponed two turns.',
 		shortDesc:
-			'Reflects status moves; no indirect damage; reveals threats; Doom Desire against foes on fainting.',
+			'Magic Bounce + Magic Guard. Bites and slices foretell a delayed Steel hit.',
 	},
 	palmmastery: {
 		passive: 'thickfat',

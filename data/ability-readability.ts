@@ -17,7 +17,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	fallenstar: 'Arrows gain priority at 1/4 HP. Takes 25% less after an arrow or 20% less at half HP.',
 	voidcommand: 'Insomnia + Super Luck; first successful Z-Move gives +1 higher offense.',
 	bewitchingmajesty: 'Sets Bewitched Woods; reflects targeted status moves; blocks foe priority for its side.',
-	omenedge: 'Sharpness + Beast Fang. Two bites or slices ready an Embargo on the next hit.',
+	omenedge: 'Sharpness + Beast Fang. Bites and slices ready Embargo and a delayed Steel hit.',
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',
 	sacredpower: 'Normal becomes Dark (1.3x power); Dark/Ghost power 1.3x; Fairy Tale entry: +1 Sp. Def.',
@@ -55,7 +55,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	crescentrend: 'Flying attacks: no contact, ignore screens; excess Substitute damage reaches its owner.',
 	familyguardian: 'Friend Guard + Healer; once/entry heals self or a nearby ally 1/4 HP after crossing half HP.',
 	revealinggaze: 'Entry uses Miracle Eye; Psychic ignores marked foes’ positive Sp. Def. Keeps Miracle Eye bonuses.',
-	exaltedaether: 'Inner Focus. Flying then Dragon hits ready a two-turn Tailwind.',
+	exaltedaether: 'Intimidate. Flying then Dragon hits ready a two-turn Tailwind.',
 };
 
 /** Plain-language explanations, shared by battle data, reference text and client exports. */

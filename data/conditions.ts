@@ -1497,10 +1497,11 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 	futuremove: {
 		// this is a slot condition
 		name: 'futuremove',
-		onStart(target) {
+		onStart(target, source, effect) {
+			this.effectState.illOmen = effect?.id === 'illomenready';
 			this.effectState.targetSlot = target.getSlot();
 			this.effectState.endingTurn = this.turn - 1 + 2;
-			if (this.effectState.endingTurn >= 254) {
+			if (!this.effectState.illOmen && this.effectState.endingTurn >= 254) {
 				this.hint(
 					`In Gen 8+, Future attacks will never resolve when used on the 255th turn or later.`,
 				);
@@ -1508,7 +1509,8 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		},
 		onResidualOrder: 3,
 		onResidual(target: Pokemon) {
-			if (this.getOverflowedTurnCount() < this.effectState.endingTurn) return;
+			const turn = this.effectState.illOmen ? this.turn : this.getOverflowedTurnCount();
+			if (turn < this.effectState.endingTurn) return;
 			const slotTarget = this.getAtSlot(this.effectState.targetSlot);
 			if (
 				slotTarget.fainted &&

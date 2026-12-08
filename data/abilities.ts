@@ -7272,47 +7272,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	omenedge: {
 		onFaint(pokemon) {
-			for (const target of pokemon.foes()) {
-				if (!target || target.fainted) continue;
-				const slotCondition = target.side.slotConditions[target.position]['futuremove'];
-				if (slotCondition) {
-					slotCondition.endingTurn = (slotCondition.endingTurn || this.turn) + 2;
-					this.add(
-						'-message',
-						`Omen Edge delayed Doom Desire to turn ${slotCondition.endingTurn}.`,
-					);
-					continue;
-				}
-				if (
-					!target.side.addSlotCondition(
-						target,
-						'futuremove',
-						pokemon,
-						this.dex.abilities.get('omenedge'),
-					)
-				)
-					continue;
-				Object.assign(target.side.slotConditions[target.position]['futuremove'], {
-					move: 'doomdesire',
-					source: pokemon,
-					moveData: {
-						id: 'doomdesire',
-						name: 'Doom Desire',
-						accuracy: 100,
-						basePower: 140,
-						category: 'Physical',
-						priority: 0,
-						flags: { metronome: 1, futuremove: 1 },
-						effectType: 'Move',
-						type: 'Steel',
-					},
-				});
-				this.add('-start', pokemon, 'Doom Desire', '[from] ability: Omen Edge');
-				this.add(
-					'-message',
-					`Omen Edge's Doom Desire will strike on turn ${target.side.slotConditions[target.position]['futuremove'].endingTurn}.`,
-				);
-			}
+			resolveAbsolDoom(this, pokemon, 'omenedge');
 		},
 		flags: { breakable: 1 },
 		name: 'Omen Edge',
@@ -8567,48 +8527,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			return result;
 		},
 		onFaint(pokemon) {
-			this.add('-message', `${pokemon.name} has warned you of doom.`);
-			for (const target of pokemon.foes()) {
-				if (!target || target.fainted) continue;
-				const slotCondition = target.side.slotConditions[target.position]['futuremove'];
-				if (slotCondition) {
-					slotCondition.endingTurn = (slotCondition.endingTurn || this.turn) + 2;
-					this.add(
-						'-message',
-						`Doom Warning delayed Doom Desire to turn ${slotCondition.endingTurn}.`,
-					);
-					continue;
-				}
-				if (
-					!target.side.addSlotCondition(
-						target,
-						'futuremove',
-						pokemon,
-						this.dex.abilities.get('doomwarning'),
-					)
-				)
-					continue;
-				Object.assign(target.side.slotConditions[target.position]['futuremove'], {
-					move: 'doomdesire',
-					source: pokemon,
-					moveData: {
-						id: 'doomdesire',
-						name: 'Doom Desire',
-						accuracy: 100,
-						basePower: 140,
-						category: 'Special',
-						priority: 0,
-						flags: { metronome: 1, futuremove: 1 },
-						effectType: 'Move',
-						type: 'Steel',
-					},
-				});
-				this.add('-start', pokemon, 'Doom Desire', '[from] ability: Doom Warning');
-				this.add(
-					'-message',
-					`Doom Warning's Doom Desire will strike on turn ${target.side.slotConditions[target.position]['futuremove'].endingTurn}.`,
-				);
-			}
+			resolveAbsolDoom(this, pokemon, 'doomwarning');
 		},
 		flags: { breakable: 1 },
 		name: 'Doom Warning',
@@ -27825,5 +27744,5 @@ const omenOnFaint = Abilities.omenedge.onFaint;
 composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'beastfang'], true);
 Abilities.omenedge.onFaint = omenOnFaint;
 
-import { installSignaturePressure } from './signature-pressure';
+import { installSignaturePressure, resolveAbsolDoom } from './signature-pressure';
 installSignaturePressure(Abilities);
