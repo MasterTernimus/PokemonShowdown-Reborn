@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "0135f45f66813f741d03821e4f05359ff1ed306aab4e818f468f88da99974e7b",
-  "packageManifestSHA256": "39838a1628e882223d6fde2671151a53c8ce8c388e637f3333f252ee6187f55a",
-  "mechanicsSHA256": "8b654189aed08453325087cb7215fd9eed3f4280c3cf84f085c798c75d6593e5",
+  "packageEngineRevision": "2ab700098ce06e71cd2a22c1648697f73817e395f7ed3fc163c840ba84a74fff",
+  "packageManifestSHA256": "b2ba98cd4430a2d4edecd11cd67acb5bdcd27e14ced42789e9c04a1b32230ad0",
+  "mechanicsSHA256": "cc4bd0944cca64c6e481f3c1fae2bdc37415359050d6367ba27b5664e58e873a",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -783,7 +783,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "b7f056514241bd229738d168339479441e0c5fca3929b4e680ae9371236a8177"
+      "sha256": "4390e0b4ba1fe99a32671f356caf51c5f3bdb68488fa491398b601d4d373e8ad"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -911,7 +911,7 @@
     },
     {
       "file": "dist/data/roster-expansion-text.js",
-      "sha256": "44d4b042fa48eceda3e72a8bfdf420c6c4dcbd49ffd4f8104ef8d54ac5931b79"
+      "sha256": "2d658266a8697836b7fbc03f2870972cc562c846ff671afd7a28752c9eba4def"
     },
     {
       "file": "dist/data/roster-expansion-wave2.js",
@@ -923,7 +923,7 @@
     },
     {
       "file": "dist/data/roster-expansion-wave4.js",
-      "sha256": "019425831b9e1a7dc987ab89216f0f96b8336012e04260111a70a6b75286327d"
+      "sha256": "9fd6ee49d74fa3315ba4e76b711ee10b58f9277e45bca12c0c6a897b95285b0f"
     },
     {
       "file": "dist/data/roster-expansion.js",
@@ -987,7 +987,7 @@
     },
     {
       "file": "dist/data/signature-passive-data.js",
-      "sha256": "43399df9cb4895a37584a4aa380f1ec94ffefddf6fceb0948bd209057278bfe5"
+      "sha256": "7de205f4ea6cfc69848577a801b54de683a4f4abc98d51186dbe5fa18b47dbac"
     },
     {
       "file": "dist/data/signature-pressure.js",
@@ -1430,7 +1430,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "092a286851590604b8d654b5623ca21f9aaef647a6a7ea88f747c0217b8e1aa8",
+      "sha256": "939de9e7b7dbd5c626a4c12a7c32dc9cfaa4c5467de650abbfaaf760e603e84b",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
