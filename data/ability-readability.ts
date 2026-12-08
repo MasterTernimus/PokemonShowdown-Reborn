@@ -1,3 +1,4 @@
+import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import { November16BalanceDescriptions } from './nov16-balance-descriptions';
 import { UltraInstinctDescription } from './ultra-instinct-description';
 
@@ -8,7 +9,8 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	bruteforce: 'Reckless + Rock Head.',
 	ascendance: 'All attacks gain STAB and bypass type immunities. Starter Eevee and Umbreon become Divineon.',
 	crueltag: 'Traps foes; 20% less damage; Infiltrator + Bad Dreams. Cannot be suppressed.',
-	alchemistsurge: 'Sets Psychic Terrain on entry; Prankster.',
+	alchemistsurge: FlygonMeowsticText.alchemistsurge.shortDesc,
+	alchemistsight: FlygonMeowsticText.alchemistsight.shortDesc,
 	anticipation: 'Reveals dangerous moves; takes 25% less damage from the latest warning.',
 	apexarmor: 'Blocks bullets, pulses and Mega Launcher-boosted moves; 20% less attack damage.',
 	fossilfrenzy: 'Surviving each opposing attack gives +1 Attack/Speed and confusion. Confusion still hurts.',
@@ -30,7 +32,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	neutralization: 'Hits lower higher offense by 1; clears Rooms on entry; locks base fields, not Auras.',
 	blademastery: 'Sharpness; low-HP slicing priority; first selected slicing HP hit each entry lowers foe Attack.',
 	malicewell: 'Contact may burn; first survived opposing attack each entry: +1 Sp. Atk, even after Protect.',
-	soulcremation: 'Soul Siphon + Malice Well + Haunted Wick.',
+	soulcremation: 'Soul Siphon + Malice Well + Berserk.',
 	riftdancer: 'Sun Speed, copied dances, Grass power; once-battle half-HP guard; grows Flower Garden.',
 	royaldecree: 'Resets/locks foe stats/screens; Safeguard guards stats; skips charges. Neutralization stops it.',
 	strikersmomentum: 'Stronger kicks; foe stat drops boost Attack; never misses; changes type; first KO boosts Speed.',
@@ -60,8 +62,8 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 export const PlainLanguageAbilityDescriptions: Record<string, { shortDesc: string, desc: string }> = {
 	malicewell: {shortDesc: "Contact can burn. Heals after foe burn damage. Ghost hits lower burned foes' Sp. Def.", desc: "Has Flame Body. Heals 1/8 max HP at turn end if any foe took burn damage. Once per turn, a damaging Ghost hit lowers an already-burned foe's Sp. Def by 1."},
 	soulcremation: {
-		shortDesc: "Soul Siphon + Malice Well + Haunted Wick.",
-		desc: "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Once per entry, surviving the first opposing attack aimed at it grants +1 Sp. Atk, including after Protect, misses or immunity. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption.",
+		shortDesc: "Soul Siphon + Malice Well + Berserk.",
+		desc: "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Crossing half HP from an attack raises Attack and Sp. Atk by 1. On Dragon’s Den, Berserk raises the higher offense by 1 on entry and by 2 when crossing half HP. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption.",
 	},
 	hauntedwick: {shortDesc: "Surviving the first opposing attack each entry gives +1 Sp. Atk.", desc: "Once per switch-in, gains +1 Sp. Atk after the first opposing damaging move aimed at it finishes, if it survives. A miss, immunity or Protect still counts."},
 	undertow: {

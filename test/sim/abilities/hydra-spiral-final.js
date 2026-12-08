@@ -32,7 +32,7 @@ describe('Hydreigon final ability split and Spiral Power Drill', () => {
 	});
 	for (const providers of [[], ['voidomen'], ['lunarorbit'], ['voidomen', 'lunarorbit']])
 		it('Fickle Beam rolls only once per head with ' + providers.join('+'), () => {
-			const [p, q] = setup('Hydreigon', 'Strings of Ruin'),
+			const [p, q] = setup('Hydreigon', 'Hydra Bond'),
 				rolls = [];
 			b.randomChance = (n, d) => {
 				if (d === 10) {

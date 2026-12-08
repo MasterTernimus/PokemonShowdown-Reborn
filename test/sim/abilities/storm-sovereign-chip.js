@@ -72,16 +72,17 @@ describe('Storm Sovereign piercing attacks', () => {
 		b.actions.useMove(Object.assign(Dex.getActiveMove(block === 'non-Flying' ? 'tackle' : 'airslash'),
 			{ accuracy: true, willCrit: false, damage: 100 }), p, { target: q });
 		b.clearActiveMove();
-		assert.equal(q.hp, hp);
+		assert.equal(q.hp, block === 'non-Flying' ? hp - 100 : hp);
 		assert(!p.m.updraftUsed);
 	});
 	for (const [id, screen] of [['wingattack', 'reflect'], ['airslash', 'lightscreen']]) {
-		it('preserves ' + screen + ' damage reduction through Substitute', () => {
+		it('pierces ' + screen + ' and Substitute together', () => {
 			function damage(withScreen) {
 				const [p, q] = setup();
 				q.addVolatile('substitute');
 				if (withScreen) q.side.addSideCondition(screen, q);
 				const hp = q.hp;
+				b.randomizer = damage => damage;
 				b.actions.useMove(Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false }), p, { target: q });
 				const loss = hp - q.hp;
 				b.destroy();
@@ -89,16 +90,16 @@ describe('Storm Sovereign piercing attacks', () => {
 				return loss;
 			}
 			const normal = damage(false), reduced = damage(true);
-			assert(normal > 0 && reduced > 0 && reduced < normal);
+			assert(normal > 0);
+			assert.equal(reduced, normal);
 		});
 	}
-	it('does not grant status or screen bypass', () => {
+	it('applies Infiltrator to status and damaging moves', () => {
 		const [p, q] = setup();
 		for (const id of ['featherdance', 'airslash']) {
 			const move = Dex.getActiveMove(id);
 			b.runEvent('ModifyMove', p, q, move, move);
-			assert.equal(!!move.flags.bypasssub, id === 'airslash');
-			assert(!move.infiltrates);
+			assert(move.infiltrates);
 		}
 	});
 	it('preserves Updraft and the native No Guard passive description', () => {
@@ -106,7 +107,7 @@ describe('Storm Sovereign piercing attacks', () => {
 		assert(a.onAfterEachBoost);
 		assert(a.onSourceDamagingHit);
 		assert(!a.onTryBoost);
-		assert.match(a.desc, /bypass Substitute/);
+		assert.match(a.desc, /pierce Substitute/);
 		assert.match(a.desc, /Updraft/);
 		assert.deepEqual(Dex.species.get('Pidgeot-Mega').passives, ['noguard']);
 	});

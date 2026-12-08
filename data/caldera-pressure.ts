@@ -1,6 +1,5 @@
 import type { AbilityData } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
-import { AbilityDescriptionOverrides } from './ability-descriptions';
 
 type CalderaMove = ActiveMove & {
 	calderaStruck?: Set<Pokemon>,
@@ -8,9 +7,8 @@ type CalderaMove = ActiveMove & {
 	calderaLanded?: boolean,
 };
 
-export const calderaSummary = 'Drought, Magma Armor and Solid Rock. Surviving hits charge a Fire/Ground eruption.';
-export const calderaDescription = AbilityDescriptionOverrides.calderacore.desc +
-	' Solid Rock reduces attack damage by 10%, or 32.5% against super-effective hits, on fields that allow its protection. Surviving an opposing attack that damages its HP builds one Caldera charge, once per move. The first charge raises the higher of Attack or Sp. Atk by 1 stage and heals 1/16 max HP; the second raises Speed by 1 stage, heals another 1/16, and readies the eruption. Its next damaging Fire or Ground move has 1.35× power and heals 1/8 max HP if it damages a foe or its Substitute. Using that move spends both charges and removes the stat stages Caldera granted, even if it misses or is blocked. Switching banks the charges but stat boosts reset normally. Losing the ability clears active charges.';
+export const calderaSummary = 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.';
+export const calderaDescription = 'Solid Rock + Magma Armor. Surviving an opposing attack that damages the holder grants one charge per move. Each charge heals 1/16 max HP. The first raises its higher attacking stat by 1 and the second raises Speed by 1. At full charge, its next damaging Fire or Ground move spends both charges and ends their stat boosts. If it hits a foe or its Substitute, it summons sunlight for 5 turns and heals 1/8 max HP. Switching banks charges. After spending them, the holder vents through the next two turns, even on the bench.';
 
 function landed(damage: number, target: Pokemon, source: Pokemon, move: CalderaMove) {
 	if (damage > 0 && move?.calderaRelease === source && !source.isAlly(target)) move.calderaLanded = true;
@@ -28,10 +26,30 @@ function clearCalderaBoosts(battle: Battle, holder: Pokemon) {
 	delete holder.m.calderaPressureCredits;
 }
 
-export function installCalderaPressure(ability: AbilityData) {
-	const originalStart = ability.onStart;
+export function pressureRecovery(name: string, key: string): ConditionDataTable[ID] {
+	return {
+		name, noCopy: true,
+		durationCallback(holder) { return holder.m[key] - this.turn + 1; },
+		onResidualOrder: 28,
+		onStart(holder) { this.add('-start', holder, name); },
+		onEnd(holder) {
+			if (this.effectState.duration === 0) this.add('-end', holder, name);
+			else this.add('-end', holder, name, '[silent]');
+		},
+	};
+}
+
+export function installCalderaPressure(ability: AbilityData, armor: AbilityData) {
+	ability.onUpdate = armor.onUpdate;
+	ability.onTryHit = armor.onTryHit;
+	ability.onImmunity = armor.onImmunity;
+	ability.onSourceModifyAtkPriority = armor.onSourceModifyAtkPriority;
+	ability.onSourceModifyAtk = armor.onSourceModifyAtk;
+	ability.onSourceModifySpAPriority = armor.onSourceModifySpAPriority;
+	ability.onSourceModifySpA = armor.onSourceModifySpA;
 	ability.onStart = function (holder) {
-		originalStart?.call(this, holder);
+		armor.onStart?.call(this, holder);
+		if (this.turn <= holder.m.calderaRestUntil) holder.addVolatile('calderaventing');
 		if (holder.m.bankedCaldera) holder.addVolatile(holder.m.bankedCaldera);
 		delete holder.m.bankedCaldera;
 		delete holder.m.calderaPressureCredits;
@@ -47,10 +65,9 @@ export function installCalderaPressure(ability: AbilityData) {
 		if (move.category === 'Status' || !['Fire', 'Ground'].includes(move.type) || !source.volatiles.calderaready) return;
 		source.removeVolatile('calderaready');
 		move.calderaRelease = source;
+		source.m.calderaRestUntil = this.turn + 2;
+		source.addVolatile('calderaventing');
 		this.add('-activate', source, 'ability: Caldera Core');
-	};
-	ability.onBasePower = function (power, source, target, move: CalderaMove) {
-		if (move.calderaRelease === source) return this.chainModify(1.35);
 	};
 	ability.onSourceAfterDamageApplied = landed;
 	ability.onSourceAfterSubDamage = landed;
@@ -60,9 +77,10 @@ export function installCalderaPressure(ability: AbilityData) {
 		if (!holder.hp || !holder.isActive) return;
 		if (move.calderaRelease === holder && move.calderaLanded) {
 			move.calderaLanded = false;
+			this.field.setWeather('sunnyday', holder, this.effect);
 			this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
 		}
-		if (!move.calderaStruck?.delete(holder) || holder.volatiles.calderaready) return;
+		if (!move.calderaStruck?.delete(holder) || holder.volatiles.calderaready || this.turn <= holder.m.calderaRestUntil) return;
 		const second = holder.removeVolatile('calderacharge');
 		holder.addVolatile(second ? 'calderaready' : 'calderacharge');
 		const stat = second ? 'spe' :
@@ -85,10 +103,12 @@ export function installCalderaPressure(ability: AbilityData) {
 		delete holder.m.calderaPressureCredits;
 		holder.removeVolatile('calderacharge');
 		holder.removeVolatile('calderaready');
+		holder.removeVolatile('calderaventing');
 	};
 }
 
 export const CalderaConditions: ConditionDataTable = {
+	calderaventing: pressureRecovery('Caldera Venting', 'calderaRestUntil'),
 	calderacharge: {
 		name: 'Caldera Charge', noCopy: true,
 		onStart(pokemon) { this.add('-start', pokemon, 'Caldera Charge'); },

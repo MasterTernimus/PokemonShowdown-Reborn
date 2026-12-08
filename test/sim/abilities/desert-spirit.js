@@ -57,192 +57,77 @@ describe('Flygonite and Desert Spirit', () => {
 		assert.equal(battle.field.weather, '');
 		const flygon = battle.p1.active[0];
 		const foe = battle.p2.active[0];
-		for (const component of ['levitate', 'resonanceforce', 'sandforce']) {
-			assert(flygon.hasAbilityOrPassive(component), `Missing ${component}`);
-		}
-		assert.equal(flygon.isGrounded(), null);
+		assert.deepEqual(flygon.getPassives(), ['levitate']);
+		assert(flygon.hasAbility('resonanceforce'));
+		assert(!flygon.hasAbility('sandforce'));
 		assert.equal(flygon.runImmunity('Ground'), false);
-		assert.equal(flygon.runStatusImmunity('sandstorm'), false);
-		assert.equal(
-			battle.runEvent('ModifySTAB', flygon, foe, battle.dex.getActiveMove('bugbuzz'), 1),
-			1.5
-		);
-		const soundMove = battle.dex.getActiveMove('bugbuzz');
-		battle.singleEvent(
-			'ModifyMove',
-			flygon.getAbility(),
-			flygon.abilityState,
-			soundMove,
-			flygon,
-			foe
-		);
-		assert.equal(soundMove.category, 'Special');
-		assert.equal(soundMove.ignoreAbility, false);
-		assert.equal(
-			soundMove.overrideOffensiveStat,
-			flygon.getStat('atk') >= flygon.getStat('spa') ? 'atk' : 'spa'
-		);
-		assert.equal(battle.runEvent('BasePower', flygon, foe, soundMove, 100), 150);
-		assert.equal(
-			battle.runEvent('BasePower', flygon, foe, battle.dex.getActiveMove('earthquake'), 100),
-			100
-		);
-		battle.field.setWeather('sandstorm');
-		assert.equal(
-			battle.runEvent('BasePower', flygon, foe, battle.dex.getActiveMove('earthquake'), 100),
-			130
-		);
-		assert.equal(
-			battle.runEvent('BasePower', flygon, foe, battle.dex.getActiveMove('hypervoice'), 100),
-			150
-		);
+		const sound = Dex.getActiveMove('hypervoice');
+		battle.runEvent('ModifyMove', flygon, foe, sound, sound);
+		assert(sound.ignoreScreens);
+		assert.equal(sound.overrideOffensiveStat, 'atk');
+		assert.equal(sound.category, 'Special');
+		assert.equal(battle.runEvent('BasePower', flygon, foe, sound, 100), 150);
 	});
 
-	it("boosts allied sound moves without doubling the holder's boost", () => {
-		battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [
-			[
-				{ species: 'Flygon', item: 'Flygonite', moves: ['splash'] },
-				{ species: 'Mew', moves: ['hypervoice'] },
-			],
-			[
-				{ species: 'Mew', moves: ['splash'] },
-				{ species: 'Mew', moves: ['splash'] },
-			],
-		]);
-		battle.makeChoices('team 1, 2', 'team 1, 2');
-		battle.makeChoices('move splash megax, move hypervoice', 'move splash, move splash');
-		const flygon = battle.p1.active[0];
-		const ally = battle.p1.active[1];
-		const foe = battle.p2.active[0];
-		assert.equal(flygon.ability, 'tremor');
-		assert.equal(
-			battle.runEvent('BasePower', ally, foe, battle.dex.getActiveMove('hypervoice'), 100),
-			150
-		);
-		assert.equal(
-			battle.runEvent('BasePower', flygon, foe, battle.dex.getActiveMove('hypervoice'), 100),
-			150
-		);
-		assert.equal(
-			battle.singleEvent(
-				'AnyTryHit',
-				flygon.getAbility(),
-				flygon.abilityState,
-				ally,
-				flygon,
-				battle.dex.getActiveMove('hypervoice')
-			),
-			null
-		);
-	});
-
-	it('grants Levitate, Ground STAB, and Overcoat', () => {
-		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Flygon', item: 'Flygonite', moves: ['splash', 'earthquake'] }],
-			[{ species: 'Mew', moves: ['splash'] }],
-		]);
-		battle.makeChoices('team 1', 'team 1');
+	function startPivot(team = true) {
+		const flygon = {species: 'Flygon', item: 'Flygonite', moves: ['bugbuzz', 'uturn', 'batonpass', 'splash']};
+		const filler = {species: 'Mew', ability: 'No Ability', moves: ['splash', 'protect']};
+		battle = common.createBattle({formatid: 'gen9nofieldsinglesgame'}, [[flygon, ...(team ? [filler] : [])], [filler]]);
+		battle.makeChoices(team ? 'team 12' : 'team 1', 'team 1');
 		battle.makeChoices('move splash mega', 'move splash');
-		const flygon = battle.p1.active[0];
-		const foe = battle.p2.active[0];
-		for (const component of ['sandstream', 'overcoat']) {
-			assert(flygon.hasAbility(component), `Missing ${component}`);
-		}
-		assert.equal(flygon.isGrounded(), null);
-		assert.equal(flygon.runImmunity('Ground'), false);
-		const groundMove = battle.dex.getActiveMove('earthquake');
-		battle.singleEvent(
-			'ModifyMove',
-			flygon.getAbility(),
-			flygon.abilityState,
-			groundMove,
-			flygon,
-			foe
-		);
-		assert.equal(groundMove.forceSTAB, true);
-		foe.getMoveHitData(groundMove).typeMod = -1;
-		assert.equal(battle.runEvent('ModifyDamage', flygon, foe, groundMove, 100), 200);
-	});
-});
-
-describe('Desert Spirit Overcoat and restored Tinted Lens', () => {
-	afterEach(() => {
-		battle?.destroy();
-		battle = null;
-	});
-	function setup(ability = 'Desert Spirit') {
-		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Mew', ability, moves: ['splash'] }],
-			[{ species: 'Mew', ability: 'No Ability', moves: ['spore', 'tackle'] }],
-		]);
-		battle.makeChoices('team 1', 'team 1');
-		battle.field.terrain = '';
-		return [battle.p1.active[0], battle.p2.active[0]];
+		const user = battle.p1.active[0];
+		user.maxhp = user.baseMaxhp = 400;
+		user.hp = 200;
+		return user;
 	}
-	it('keeps exactly the existing Mega Flygon holder and Levitate passive', () => {
-		assert.deepEqual(
-			Dex.species
-				.all()
-				.filter(s => Object.values(s.abilities).includes('Desert Spirit'))
-				.map(s => s.id),
-			['flygonmega']
-		);
-		assert.deepEqual(Dex.species.get('flygonmega').passives, ['levitate']);
-		assert.equal(Dex.species.get('flygonmegaz').abilities[0], 'Tremor');
-	});
-	for (const ability of ['Desert Spirit', 'Overcoat'])
-		it(ability + ' protects against powder and both damaging weathers', () => {
-			const [p, q] = setup(ability);
-			assert.equal(p.runStatusImmunity('sandstorm'), false);
-			assert.equal(p.runStatusImmunity('hail'), false);
-			assert.equal(p.runStatusImmunity('powder'), false);
-			battle.actions.useMove('spore', q, { target: p });
-			assert.equal(p.status, '');
-			assert.equal(battle.log.filter(x => x.includes('|-immune|')).length, 1);
+
+	for (const move of ['bugbuzz', 'uturn']) {
+		it('heals when ' + move + ' actually pivots out in sand', () => {
+			const p = startPivot();
+			battle.makeChoices('move ' + move, 'move splash');
+			assert.equal(p.hp, 200);
+			battle.makeChoices('switch 2', '');
+			assert.equal(battle.p1.active[0].species.id, 'mew');
+			assert.equal(p.hp, 250);
 		});
-	it('suppression removes selected Overcoat defenses', () => {
-		const [p, q] = setup();
-		p.addVolatile('gastroacid');
-		assert.equal(p.runStatusImmunity('sandstorm'), true);
-		battle.actions.useMove('spore', q, { target: p });
-		assert.equal(p.status, 'slp');
+	}
+	it('manual and status switches give no recovery', () => {
+		const p = startPivot();
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(p.hp, 200);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('move batonpass', 'move splash');
+		battle.makeChoices('switch 2', '');
+		assert.equal(p.hp, 200);
 	});
-	it('Mold Breaker bypasses powder-move protection', () => {
-		const [p, q] = setup();
-		q.setAbility('Mold Breaker');
-		battle.actions.useMove('spore', q, { target: p });
-		assert.equal(p.status, 'slp');
+	it('requires a successful exit and effective sand', () => {
+		const p = startPivot();
+		battle.makeChoices('move bugbuzz', 'move protect');
+		assert.equal(p.hp, 200);
+		assert.equal(battle.p1.active[0], p);
+		battle.field.setWeather('raindance', p);
+		battle.makeChoices('move bugbuzz', 'move splash');
+		battle.makeChoices('switch 2', '');
+		assert.equal(p.hp, 200);
 	});
-	it('restores Tinted Lens for resisted hits only and respects suppression', () => {
-		const [p, q] = setup();
-		const m = Dex.getActiveMove('tackle');
-		assert(p.hasAbility('tintedlens'));
-		for (const [typeMod, expected] of [
-			[-2, 200],
-			[-1, 200],
-			[0, 100],
-			[1, 100],
-		]) {
-			q.getMoveHitData(m).typeMod = typeMod;
-			assert.equal(battle.runEvent('ModifyDamage', p, q, m, 100), expected);
-		}
-		q.getMoveHitData(m).typeMod = -1;
-		p.addVolatile('gastroacid');
-		assert.equal(battle.runEvent('ModifyDamage', p, q, m, 100), 100);
-		p.removeVolatile('gastroacid');
-		p.setAbility('Tinted Lens');
-		assert.equal(battle.runEvent('ModifyDamage', p, q, m, 100), 200);
+	it('cannot heal from Wing Echo if there is no available teammate', () => {
+		const p = startPivot(false);
+		battle.makeChoices('move bugbuzz', 'move splash');
+		assert.equal(p.hp, 200);
 	});
-	it('skips duplicate Overcoat callbacks supplied by a passive', () => {
-		const [p, q] = setup();
-		p.getPassives = () => ['overcoat'];
-		const m = Dex.getActiveMove('spore');
-		assert.equal(battle.singleEvent('TryHit', p.getAbility(), p.abilityState, p, q, m), true);
-	});
-	it('calculator metadata includes Overcoat and restored Tinted Lens', () => {
-		const m = require('../../../dist/sim/custom-calculator').calculatorMetadata();
-		assert(m.abilityComponents.desertspirit.includes('Overcoat'));
-		assert(m.abilityComponents.desertspirit.includes('Tinted Lens'));
-		assert(Dex.abilities.get('desertspirit').desc.includes('Tinted Lens'));
+	it('takes no sand chip and has ordinary damage against resistant targets', () => {
+		const p = startPivot(), foe = battle.p2.active[0];
+		assert(p.hasAbility('sandstream'));
+		assert(p.hasAbility('overcoat'));
+		assert(!p.hasAbility('tintedlens'));
+		assert.equal(p.runStatusImmunity('sandstorm'), false);
+		assert.equal(p.runStatusImmunity('hail'), false);
+		assert.equal(p.runStatusImmunity('powder'), false);
+		const move = Dex.getActiveMove('earthquake');
+		battle.runEvent('ModifyMove', p, foe, move, move);
+		assert(move.forceSTAB);
+		foe.getMoveHitData(move).typeMod = -1;
+		assert.equal(battle.runEvent('ModifyDamage', p, foe, move, 100), 100);
+		assert.deepEqual(Dex.species.get('flygonmega').passives, ['levitate']);
 	});
 });

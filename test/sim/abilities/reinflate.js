@@ -38,8 +38,8 @@ describe('Reinflate', () => {
 		assert.deepEqual(p.species.baseStats, { hp: 150, atk: 50, def: 70, spa: 110, spd: 80, spe: 45 });
 		assert.equal(p.species.bst, 505);
 		assert.deepEqual(p.species.abilities, {
-			0: 'Cushion Chorus',
-			1: 'Reinflate',
+			0: 'Fluffy',
+			1: 'Punk Rock',
 			H: 'Perfect Apple',
 		});
 		assert(battle.dex.species.getLearnsetData('wigglytuff').learnset.roar.length);

@@ -306,6 +306,9 @@ export interface MoveData extends EffectData, MoveEventMethods, HitEffect {
 	heavyArtilleryPrimary?: PokemonSlot;
 	hydraBondSingleTargetSpread?: boolean;
 	hydraBondSpread?: boolean;
+	expirationCharged?: boolean;
+	puppetStringsRoll?: number;
+	puppetStringsActivated?: boolean;
 	parentalBondSpread?: boolean;
 	pendingZTerrain?: [string, number];
 	shadowCurrentExtraHit?: boolean;

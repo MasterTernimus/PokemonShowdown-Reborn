@@ -40,15 +40,15 @@ describe('Hydreigon Hydra Flight and legacy Dread Wings', () => {
 		const { AbilityComponents } = require('../../../dist/data/ability-components');
 		assert.deepEqual(AbilityComponents.dreadwings, ['intimidate', 'unnerve']);
 		assert.deepEqual(Object.values(Dex.species.get('hydreigon').abilities), [
+			'Intimidate',
+			'Puppet Strings',
 			'Dark Aura',
-			'Strings of Ruin',
-			'Mold Breaker',
 		]);
-		assert.deepEqual(Dex.species.get('hydreigon').passives, ['hydraflight']);
+		assert.deepEqual(Dex.species.get('hydreigon').passives, ['levitate']);
 		for (const s of Dex.species
 			.all()
 			.filter(s => s.id.startsWith('hydreigon') && s.id !== 'hydreigon'))
-			assert.deepEqual(s.passives, s.id === 'hydreigonmega' ? ['hydraflight'] : [], s.id);
+			assert.deepEqual(s.passives, s.id === 'hydreigonmega' ? ['levitate'] : [], s.id);
 	});
 	it('runs Intimidate and full Unnerve once each per entry, without overwriting the selected ability in protocol', () => {
 		const [p, t] = setup();
@@ -111,13 +111,13 @@ describe('Hydreigon Hydra Flight and legacy Dread Wings', () => {
 		battle.actions.useMove('skillswap', p, { target: t });
 		assert.equal(t.ability, 'dreadwings');
 		assert.equal(p.ability, 'pressure');
-		assert.deepEqual(p.getPassives(), ['hydraflight']);
+		assert.deepEqual(p.getPassives(), ['levitate']);
 		assert.deepEqual(t.getPassives(), ['synchronize']);
 		assert(t.isGrounded());
 		assert.equal(p.boosts.atk, -1);
 		battle.actions.useMove('roleplay', p, { target: t });
 		assert.equal(p.ability, 'dreadwings');
-		assert.deepEqual(p.getPassives(), ['hydraflight']);
+		assert.deepEqual(p.getPassives(), ['levitate']);
 		fixtures.push({ name: 'dread-wings-swapped', log: battle.log.slice() });
 	});
 	it('copied Dread Wings has no copied Levitate and respects suppression', () => {

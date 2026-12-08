@@ -13,19 +13,30 @@ function setup(species, ability, doubles = false) {
 function hit(p, q, id, extra = {}) { const move = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false }, extra); battle.actions.useMove(move, p, { target: q }); battle.clearActiveMove(); return move; }
 describe('Four approved Sovereign additions', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
-	it('preserves existing Sovereign weather and mitigation callbacks', () => {
-		const before = require('../../../artifacts/sovereign-before.json');
-		for (const [id, events] of Object.entries({ rainsovereign: Object.keys(before.rainsovereign).filter(k => k !== 'onResidual'), sandsovereign: ['onStart', 'onSourceModifyDamage'], frostsovereign: ['onStart', 'onWeather', 'onDamagingHit', 'onImmunity', 'onSourceModifyDamage'] })) for (const event of events)assert.equal(Dex.abilities.get(id)[event].toString(), before[id][event], id + '/' + event);
+	for (const [species, ability, weather] of [
+		['Charizard-Mega-Y', 'Sun Sovereign', 'sunnyday'], ['Drampa-Mega', 'Rain Sovereign', 'raindance'], ['Tyranitar-Mega', 'Sand Sovereign', 'sandstorm'],
+		['Abomasnow-Mega', 'Frost Sovereign', 'hail'], ['Pidgeot-Mega', 'Storm Sovereign', 'deltastream'],
+	]) it(ability + ' sets its eight-turn timer even under Cloud Nine', () => {
+		const [p, q] = setup(species, ability);
+		battle.field.weatherState.duration = 5;
+		q.setAbility('Cloud Nine');
+		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
+		assert.equal(battle.field.weather, weather);
+		assert.equal(battle.field.effectiveWeather(), '');
+		assert.equal(battle.field.weatherState.duration, 8);
+		q.setAbility('No Ability');
+		assert.equal(battle.field.effectiveWeather(), weather);
+		assert(battle.log.some(line => line.includes('|-weather|' + weather + '|[silent]|[turns] 8')));
+		for (let turn = 1; turn <= 8; turn++) {
+			battle.makeChoices('move splash', 'move splash');
+			assert.equal(battle.field.weather, turn < 8 ? weather : '', 'turn ' + turn);
+		}
 	});
-	for (const species of ['Charizard-Mega-Y', 'Mew'])it('Sun Sovereign summons Drought sun with Intimidate with ' + species, () => {
-		const [p, q] = setup(species, 'Sun Sovereign', true); const foe = battle.p2.active[1]; q.boosts.atk = foe.boosts.atk = 0; delete p.abilityState.intimidateActivated;
-		battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(q.boosts.atk, -1); assert.equal(foe.boosts.atk, -1); assert.equal(battle.field.weather, 'sunnyday'); assert.equal(battle.field.weatherState.duration, 5);
-		battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(q.boosts.atk, -1); hit(p, q, 'flamethrower', { damage: 100 }); assert(!q.volatiles.partiallytrapped);
-	});
-	for (const protection of ['Inner Focus', 'Substitute', 'Gastro Acid'])it('Sun Sovereign Intimidate respects ' + protection, () => {
-		const [p, q] = setup('Charizard-Mega-Y', 'Sun Sovereign'); q.boosts.atk = 0; delete p.abilityState.intimidateActivated;
-		if (protection === 'Substitute')q.addVolatile('substitute'); else if (protection === 'Gastro Acid')p.addVolatile('gastroacid'); else q.setAbility(protection);
-		battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(q.boosts.atk, 0);
+	for (const species of ['Charizard-Mega-Y', 'Mew']) it('Sun Sovereign leaves weather to the passive on ' + species, () => {
+		const [p, q] = setup(species, 'Sun Sovereign');
+		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
+		assert.equal(q.boosts.atk, 0);
+		assert.equal(battle.field.weather, species === 'Mew' ? '' : 'sunnyday');
 	});
 	for (const terrain of ['volcanicterrain', 'dragonsdenterrain']) {
 		it('applies White Smoke once when Charizard Mega Evolves on ' + terrain, () => {
@@ -46,8 +57,8 @@ describe('Four approved Sovereign additions', () => {
 			assert.equal(holder.boosts.spa, -1);
 		});
 	}
-	it('Sun grants Infernal Dominion and keeps Proficient as its separate passive', () => {
-		const [p, q] = setup('Charizard-Mega-Y', 'Sun Sovereign'); assert.deepEqual(p.getPassives(), ['proficient']); assert(!p.hasAbility('unboundblaze')); assert(p.hasAbility('infernaldominion')); assert(!p.hasAbility('proficient')); assert(!p.hasAbility('moldbreaker'));
+	it('Sun grants Infernal Dominion with Drought as the Mega passive', () => {
+		const [p, q] = setup('Charizard-Mega-Y', 'Sun Sovereign'); assert.deepEqual(p.getPassives(), ['drought']); assert(!p.hasAbility('unboundblaze')); assert(p.hasAbility('infernaldominion')); assert(!p.hasAbility('proficient')); assert(!p.hasAbility('moldbreaker'));
 		const move = Dex.getActiveMove('tackle'); battle.runEvent('ModifyType', p, q, move, move); assert.equal(move.type, 'Normal');
 		battle.field.terrain = 'volcanicterrain'; p.boosts.def = p.boosts.spd = 0; battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.def, 0); assert.equal(p.boosts.spd, 0); hit(p, q, 'flamethrower'); assert(p.volatiles.moltenguard);
 	});
@@ -72,19 +83,29 @@ describe('Four approved Sovereign additions', () => {
 		const move = Dex.getActiveMove('airslash'); assert.equal(battle.runEvent('ModifyPriority', p, q, move, 0), 0); assert.equal(battle.runEvent('Accuracy', q, p, move, 1), true);
 		battle.field.setWeather('raindance', q, Dex.abilities.get('drizzle')); assert.equal(battle.field.weather, 'raindance');
 	});
-	for (const types of [['Electric'], ['Fire', 'Flying'], ['Grass', 'Steel'], ['Rock'], ['Steel']])it('Sand Sovereign keeps its independent Rock/Ground chart and uses the better chart against ' + types.join('/'), () => {
-		const [p, q] = setup('Tyranitar-Mega', 'Sand Sovereign'); q.setType(types); const move = Dex.getActiveMove('rockslide'); battle.runEvent('ModifyMove', p, q, move, move); assert.equal(move.type, 'Rock');
-		const rock = Dex.getEffectiveness('Rock', q), ground = Dex.getEffectiveness('Ground', q); assert.equal(q.runEffectiveness(move), Dex.getImmunity('Ground', q) ? Math.max(rock, ground) : rock); assert(p.hasAbility('solidrock')); assert(!p.hasAbility('mountainbreaker')); assert(!p.hasAbility('moldbreaker')); assert.deepEqual(p.getPassives(), ['sandstream']);
+	it('Sand combines Battle Armor, Dark Aura and Unnerve', () => {
+		const [p, q] = setup('Tyranitar-Mega', 'Sand Sovereign');
+		assert.equal(battle.runEvent('CriticalHit', p, q, Dex.getActiveMove('slash')), false);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('crunch'), 100), 133);
+		q.setItem('sitrusberry');
+		q.hp = q.maxhp / 4;
+		battle.runEvent('Update', q);
+		assert.equal(q.item, 'sitrusberry');
+		battle.boost({ spe: -1 }, p, q, Dex.moves.get('scaryface'));
+		assert.equal(p.boosts.def, 2);
 	});
 	it('Sand retains eight-turn manual Arenite Wall without Rock chip', () => {
 		const [p, q] = setup('Tyranitar-Mega', 'Sand Sovereign'); assert.equal(battle.field.weatherState.duration, 8); hit(p, p, 'arenitewall'); assert.equal(p.side.sideConditions.arenitewall.duration, 8); const hp = q.hp; battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(hp - q.hp, 0);
 	});
-	for (const blocker of ['normal', 'Gastro Acid', 'Mold Breaker', 'Ability Shield'])it('Frost Soundproof retains normal bypass semantics under ' + blocker, () => {
-		const [p, q] = setup('Abomasnow-Mega', 'Frost Sovereign'); if (blocker === 'Gastro Acid')p.addVolatile('gastroacid'); if (['Mold Breaker', 'Ability Shield'].includes(blocker))q.setAbility('Mold Breaker'); if (blocker === 'Ability Shield')p.setItem('Ability Shield');
-		hit(q, p, 'hypervoice', { damage: 100 }); assert.equal(p.hp, ['Gastro Acid', 'Mold Breaker'].includes(blocker) ? 3900 : 4000); assert(p.getPassives().includes('snowwarning'));
+	it('Frost halves incoming Fire attacking stats and shares one slow across Grass and Ice', () => {
+		const [p, q] = setup('Abomasnow-Mega', 'Frost Sovereign');
+		assert.equal(battle.runEvent('ModifySpA', q, p, Dex.getActiveMove('flamethrower'), 100), 50);
+		hit(p, q, 'energyball');
+		hit(p, q, 'icebeam');
+		assert.equal(q.boosts.spe, -1);
 	});
 	it('Frost retains Ice Body, Filter, eight-turn Aurora Veil without Ice chip', () => {
-		const [p, q] = setup('Abomasnow-Mega', 'Frost Sovereign'); for (const id of ['icebody', 'filter', 'soundproof'])assert(p.hasAbility(id), id); assert.equal(battle.field.weatherState.duration, 8); hit(p, p, 'auroraveil'); assert.equal(p.side.sideConditions.auroraveil.duration, 8);
+		const [p, q] = setup('Abomasnow-Mega', 'Frost Sovereign'); for (const id of ['rimebark', 'icebody', 'thickfat', 'filter'])assert(p.hasAbility(id), id); assert.equal(battle.field.weatherState.duration, 8); hit(p, p, 'auroraveil'); assert.equal(p.side.sideConditions.auroraveil.duration, 8);
 		const hp = q.hp; battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(hp - q.hp, 0);
 	});
 	it('Rain remains without Berserk and retains its original component registry', () => {

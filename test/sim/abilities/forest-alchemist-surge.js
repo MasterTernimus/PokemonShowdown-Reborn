@@ -28,7 +28,7 @@ describe('Forest Surge and Alchemist Surge', () => {
 		battle.makeChoices('team 1', 'team 1');
 		const user = battle.p1.active[0];
 		assert(user.hasAbility('prankster'));
-		assert.equal(battle.field.terrain, 'psychicterrain');
+		assert.equal(battle.field.terrain, '');
 		battle.makeChoices('move taunt', 'move tackle');
 		const tauntIndex = battle.log.findIndex(line => line.includes('|move|') && line.includes('|Taunt|'));
 		const tackleIndex = battle.log.findIndex(line => line.includes('|move|') && line.includes('|Tackle|'));

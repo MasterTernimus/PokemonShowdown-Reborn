@@ -2769,3 +2769,6 @@ import { StarterLinkConditions } from './starter-family-links';
 Object.assign(Conditions, StarterLinkConditions);
 
 Conditions.greedgospelmemory = { name: 'Greed Gospel memory', noCopy: true };
+
+import { megaChargeMarkers } from './mega-charge-perks';
+Object.assign(Conditions, megaChargeMarkers);

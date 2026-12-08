@@ -91,6 +91,53 @@ describe('Champion Meteor and Adaptive Arsenal approved', () => {
 		for (const side of battle.sides.slice(1)) assert(side.active[0].hp < 10000);
 		assert.equal(p.hp, 10000);
 	});
+	it('shows the attacking form, replaces it on the next attack, and resets after an enemy hit', () => {
+		const [p, q] = setup('Silvally', 'Adaptive Arsenal');
+		hit(p, q, 'thunderbolt');
+		assert.equal(p.species.id, 'silvallyelectric');
+		assert.deepEqual(p.getTypes(), ['Electric']);
+		hit(p, q, 'splash');
+		assert.equal(p.species.id, 'silvallyelectric');
+		hit(p, q, 'icebeam');
+		assert.equal(p.species.id, 'silvallyice');
+		p.addVolatile('protect');
+		hit(q, p, 'tackle');
+		assert.equal(p.species.id, 'silvallyice');
+		p.removeVolatile('protect');
+		hit(q, p, 'tackle', {multihit: 3});
+		assert.equal(p.species.id, 'silvally');
+		assert.deepEqual(p.getTypes(), ['Normal']);
+		hit(p, q, 'surf');
+		hit(q, p, 'tackle');
+		assert.equal(p.species.id, 'silvally');
+		assert(battle.log.some(line => line.includes('-formechange') && line.includes('Silvally-Electric')));
+	});
+	it('uses Multi-Attack’s Memory type, keeps the form behind a Substitute, and clears it on switch', () => {
+		const [p, q] = setup('Silvally', 'Adaptive Arsenal');
+		p.setItem('Fire Memory');
+		hit(p, q, 'multiattack');
+		assert.equal(p.species.id, 'silvallyfire');
+		assert.deepEqual(p.getPassives(), []);
+		p.addVolatile('substitute', p);
+		hit(q, p, 'tackle');
+		assert.equal(p.species.id, 'silvallyfire');
+		assert.deepEqual(p.getTypes(), ['Fire']);
+		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+		assert.equal(p.species.id, 'silvally');
+		assert.deepEqual(p.getTypes(), ['Normal']);
+	});
+	it('keeps Tera typing and suppresses the offensive form shift with Gastro Acid', () => {
+		const [p, q] = setup('Silvally', 'Adaptive Arsenal');
+		p.addVolatile('gastroacid');
+		hit(p, q, 'thunderbolt');
+		assert.equal(p.species.id, 'silvally');
+		p.removeVolatile('gastroacid');
+		p.terastallized = 'Fairy';
+		hit(p, q, 'icebeam');
+		assert.equal(p.species.id, 'silvally');
+		assert.deepEqual(p.getTypes(), ['Fairy']);
+	});
 	it('memory passive remains on all forms and temporary typing does not rewrite stored types', () => {
 		const [p, q] = setup('Silvally', 'Adaptive Arsenal');
 		assert.deepEqual(p.getPassives(), []);

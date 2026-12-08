@@ -8,7 +8,7 @@ describe('Vigil Flame', () => {
 
 	it('turns Shadow Ball into the signature on Mega Evolution and rewards hitting a burned foe', () => {
 		battle = common.createBattle({formatid: 'gen9nofieldsinglesgame'}, [
-			[{species: 'Chandelure', ability: 'Haunted Wick', item: 'Chandelurite', moves: ['shadowball']}],
+			[{species: 'Chandelure', ability: 'Berserk', item: 'Chandelurite', moves: ['shadowball']}],
 			[{species: 'Blissey', ability: 'No Ability', moves: ['splash']}],
 		]);
 		battle.makeChoices('team 1', 'team 1');

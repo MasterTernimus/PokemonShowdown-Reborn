@@ -175,9 +175,6 @@ export const ReviewedReferenceDetails = {
 			"sandspit": [
 				"After a damaging hit, attempts to start sandstorm. On Desert or Ashen Beach, it also attempts −1 accuracy on Pokémon on the holder’s own side, not its opponents, and prints the Sand Spit activation for each attempt. It does not lower opposing accuracy.",
 			],
-			"tremor": [
-				"On Desert or Ashen Beach, Rock, Ground and Steel attacks receive the Sand Force-style 1.3× modifier without weather. Its separate 1.5× sound modifier can combine with that bonus when the attack qualifies for both. Ground immunity, Bug STAB and the ordinary allied sound protection remain.",
-			],
 			"watercompaction": [
 				"Entry on Misty, Corrosive Mist or Murkwater grants +2 Defense. Midnight Zone entry changes its type to Water when type changes are allowed. Water-damage activation on Ashen Beach gives +2 Sp. Def in addition to its normal +2 Defense. At each turn end, Water Surface, Underwater, Murkwater and Swamp grant +2 Defense. The “sharply raised its defense” message accompanies Water hits and the listed water-field activations; stat caps and prevention still apply.",
 			],
@@ -255,9 +252,6 @@ export const ReviewedReferenceDetails = {
 			],
 			"sandspit": [
 				"After a damaging hit, attempts to start sandstorm. On Desert or Ashen Beach, it also attempts −1 accuracy on Pokémon on the holder’s own side, not its opponents, and prints the Sand Spit activation for each attempt. It does not lower opposing accuracy.",
-			],
-			"tremor": [
-				"On Desert or Ashen Beach, Rock, Ground and Steel attacks receive the Sand Force-style 1.3× modifier without weather. Its separate 1.5× sound modifier can combine with that bonus when the attack qualifies for both. Ground immunity, Bug STAB and the ordinary allied sound protection remain.",
 			],
 			"auroracurrent": [
 				"Entry on Holy, Crystal Cavern, Dark Crystal Cavern, New World, Starlight Arena, Cave, Volcanic or Desert grants +1 Defense and Sp. Def. Its weather-setting call uses Hail, despite older prose calling it Snow. Effective Hail or Snow enables its ordinary never-miss Electric attacks and weather-based defenses; the field bonus itself does not require weather.",

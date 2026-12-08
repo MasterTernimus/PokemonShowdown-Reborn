@@ -30,8 +30,8 @@ describe('Individually verified unused ability retirement', () => {
 	it('preserves the current dragon kits and engine dependencies', () => {
 		assert.equal(Dex.species.get('salamence').abilities.H, 'Rightful Exalt');
 		assert.equal(Dex.species.get('salamencemega').abilities[0], 'Exalted Aether');
-		assert.deepEqual(Dex.species.get('hydreigon').passives, ['hydraflight']);
-		assert.deepEqual(Dex.species.get('hydreigonmega').passives, ['hydraflight']);
+		assert.deepEqual(Dex.species.get('hydreigon').passives, ['levitate']);
+		assert.deepEqual(Dex.species.get('hydreigonmega').passives, ['levitate']);
 		for (const id of ['precision', 'sovereignarsenal', 'meridianseal', 'dreadwings', 'auraconvergence', 'crescentrend']) {
 			assert(Dex.abilities.get(id).exists, id);
 		}

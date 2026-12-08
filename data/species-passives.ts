@@ -572,7 +572,8 @@ export const LatestPassiveGroups = {
 	keeneye: ['krookodile'],
 	overcoat: ['escavalier'],
 	steadyaim: ['clawitzer', 'clawitzermega'],
-	friendguard: ['meowstic', 'meowsticmmega'],
+	friendguard: ['meowstic'],
+	psychicsurge: ['meowsticmmega', 'meowsticfmega'],
 	steadfast: ['kommoo'],
 	unnerve: ['corviknight'],
 	flamebody: ['armarouge'],
@@ -592,7 +593,7 @@ export const SettledPassiveGroups = {
 	solidrock: ['rhyperior'],
 	rockypayload: ['conkeldurr'],
 	overcoat: ['excadrill'],
-	superluck: ['meowsticf', 'meowsticfmega'],
+	superluck: ['meowsticf'],
 	entrenched: ['kingambit', 'baxcalibur'],
 	liquidooze: ['glimmora', 'glimmoramega'],
 	levitate: ['probopass'],
@@ -609,7 +610,7 @@ export const MegaMigrationPassives: { [id: string]: readonly string[] } = {
 	steelix: ['sandforce'],
 	steelixmega: ['sandforce'],
 	cameruptmega: ['sheerforce'],
-	sharpedomega: ['strongjaw'],
+	sharpedomega: ['speedboost'],
 	froslass: ['levitate'],
 	froslassmega: ['levitate'],
 };
@@ -855,7 +856,7 @@ SpeciesPassives.beartic = Object.freeze(['thickfat']);
 SpeciesPassives.overqwil = Object.freeze(['aftermath']);
 SpeciesPassives.rapidashgalar = Object.freeze(['pastelveil']);
 ThematicPassiveIds.add('pastelveil');
-SpeciesPassives.clefable = Object.freeze(['magicguard']);
+SpeciesPassives.clefable = Object.freeze(['friendguard']);
 ThematicPassiveIds.add('magicguard');
 SpeciesPassives.hitmonlee = Object.freeze(['bruteforce']);
 SpeciesPassives.hitmonchan = Object.freeze(['ironfist']);
@@ -943,7 +944,7 @@ for (const id of ['cramorant', 'cramorantgulping', 'cramorantgorging'])
 ThematicPassiveIds.add('gulpmissile');
 SpeciesPassives.goodra = Object.freeze(['thickfat']);
 SpeciesPassives.kommoo = Object.freeze(['overcoat']);
-SpeciesPassives.wigglytuff = Object.freeze(['fluffy']);
+SpeciesPassives.wigglytuff = Object.freeze(['friendguard']);
 SpeciesPassives.lurantis = Object.freeze(['solarmimicry']);
 SpeciesPassives.spiritomb = Object.freeze(['mourningvessel']);
 ThematicPassiveIds.add('fluffy');
@@ -1021,9 +1022,9 @@ for (const [id, passive] of Object.entries(StanceDisguisePassives)) {
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);
 }
-SpeciesPassives.hydreigon = Object.freeze(['hydraflight']);
+SpeciesPassives.hydreigon = Object.freeze(['levitate']);
 ThematicPassiveIds.add('hydraflight');
-SpeciesPassives.hydreigonmega = Object.freeze(['hydraflight']);
+SpeciesPassives.hydreigonmega = Object.freeze(['levitate']);
 ThematicPassiveIds.add('abyssalrebirth');
 for (const id of ['meloetta', 'meloettapirouette', 'meloettaencore'])
 	SpeciesPassives[id] = Object.freeze(['serenegrace']);

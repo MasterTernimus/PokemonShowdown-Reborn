@@ -1,27 +1,30 @@
-import { SelectedAbilityDescriptions } from './selected-mega-simplification-data';
-
-const updraft = "Full Updraft: Full Competitive: opposing stat drops raise Special Attack by 2 outside Chessboard; on Chessboard, instead boosts damage with missing HP up to 2x at 20% HP. Flying moves ignore evasion boosts. Once per switch-in, the first Flying attack dealing opposing HP damage raises the living adjacent ally with the lowest HP percentage by 1 Speed stage, or the holder if no such ally exists. Only one recipient is boosted; ability restarts and Mega Evolution do not reset the entry allowance.";
+const updraft = "Opposing stat drops raise Sp. Atk by 2. On Chessboard, missing HP powers up attacks instead. Flying moves ignore evasion boosts. Each entry, the first Flying attack to damage a foe raises the lowest-HP adjacent ally's Speed by one stage, or the user's Speed in singles or without an ally.";
 export const SovereignDescriptions: { [id: string]: { shortDesc: string, desc: string } } = {
 	updraft: { shortDesc: "Competitive; Flying ignores evasion; one ally Speed boost per entry.", desc: updraft },
-	sunsovereign: {
-		shortDesc: "Eight-turn sun + Blazing Monarch; all moves have 1.1x accuracy.",
-		desc: SelectedAbilityDescriptions.sunsovereign.desc +
-			"Full local Intimidate lowers adjacent foes' Attack by 1 on entry, respecting Substitute and normal Intimidate protections.",
-	},
 	stormsovereign: {
-		shortDesc: 'Updraft (Competitive); eight-turn Strong Winds; Flying attacks bypass Substitute.',
-		desc: 'Summons replaceable Strong Winds for 8 turns on entry. Damaging Flying moves bypass Substitute. ' + updraft + "Mega Pidgeot receives No Guard from its species passive and has no Gale Wings priority. Other holders retain their existing full-HP Flying priority and never-miss effect when no No Guard passive is present.",
+		shortDesc: 'Eight turns of Strong Winds. Includes Updraft and Infiltrator.',
+		desc: 'Sets replaceable Strong Winds for 8 turns. Includes Updraft and Infiltrator. ' + updraft + ' Its moves pierce Substitute and opposing screens.',
 	},
 	sandsovereign: {
-		shortDesc: "Solid Rock; eight-turn sand; Rock/Ground matchup; Rock/Dark hits break screens.",
-		desc: "Sets or refreshes Sandstorm for 8 turns. Includes Solid Rock. Damaging Rock moves use the better Rock or Ground type-chart matchup while remaining Rock-type; Ground-immune typings do not replace the Rock matchup. Manually used Arenite Wall lasts 8 turns. After a Rock or Dark attack damages opposing HP, removes Reflect and Light Screen from that side.",
+		shortDesc: 'Eight turns of sand. Battle Armor + Dread Presence. Rock/Dark hits break screens.',
+		desc: 'Sets sand for 8 turns. Includes Battle Armor and Dread Presence (Dark Aura and Unnerve). A Rock or Dark attack that damages a foe clears Reflect and Light Screen from its side after damage. Arenite Wall lasts 8 turns.',
 	},
 	frostsovereign: {
-		shortDesc: "Ice Body + Filter + Soundproof; eight-turn hail; first Ice attack lowers foe Speed.",
-		desc: "Sets Hail for 8 turns on entry. Includes Ice Body, Filter and Soundproof. Manually used Aurora Veil lasts 8 turns. Once per switch-in, its first Ice attack to damage opposing HP lowers each damaged foe's Speed by 1 stage, once per target. Normal stat-drop protections apply.",
+		shortDesc: 'Eight turns of hail. Rimebark + Filter. First Grass/Ice hit lowers Speed.',
+		desc: "Sets hail for 8 turns. Includes Rimebark (Thick Fat and Ice Body) and Filter. Each entry, the first Grass or Ice attack that damages opposing HP lowers each foe it hits by one Speed stage. Aurora Veil lasts 8 turns.",
 	},
 };
-export const NativeStormDescription = {
-	passive: 'noguard', shortDesc: 'Updraft (Competitive); eight-turn Strong Winds; Flying attacks bypass Substitute.',
-	desc: 'Summons replaceable Strong Winds for 8 turns on entry. Damaging Flying moves bypass Substitute. ' + updraft + "",
+export const NativeStormDescription = { passive: 'noguard', ...SovereignDescriptions.stormsovereign };
+export const SovereignPairs = {
+	sandsovereign: ['battlearmor', 'dreadpresence'],
+	frostsovereign: ['rimebark', 'filter'],
+	stormsovereign: ['updraft', 'infiltrator'],
 };
+
+export function setSovereignDuration(battle: Battle) {
+	const state = battle.field.weatherState;
+	if (state.duration === 8 && state.sovereignTimerTurn === battle.turn) return;
+	state.duration = 8;
+	state.sovereignTimerTurn = battle.turn;
+	battle.add('-weather', battle.field.weather, '[silent]', '[turns] 8');
+}

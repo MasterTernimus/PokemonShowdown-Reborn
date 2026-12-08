@@ -78,7 +78,6 @@ export function installAuditCleanup(abilities: AbilityDataTable) {
 	// Preserve the existing delegates of composites outside this approved recipient list.
 	abilities.nightmarepulse.onSourceModifyDamage = abilities.pendulumswing.onSourceModifyDamage;
 	abilities.riotamp.onModifyMove = abilities.resonanceforce.onModifyMove;
-	abilities.tremor.onModifyMove = abilities.resonanceforce.onModifyMove;
 	delete abilities.webassassin.onModifyDamage;
 	delete abilities.webassassin.onTryBoost;
 	delete abilities.pendulumswing.onSourceModifyDamage;

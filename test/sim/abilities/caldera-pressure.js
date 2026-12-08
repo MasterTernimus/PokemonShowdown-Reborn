@@ -15,7 +15,8 @@ describe('Caldera Core pressure and Dune Echo', () => {
 		const holder = battle.p1.active[0];
 		assert(battle.actions.runMegaEvo(holder));
 		assert.equal(holder.getAbility().id, 'calderacore');
-		assert.equal(battle.field.weather, 'sunnyday');
+		assert.equal(battle.field.weather, '');
+		assert.deepEqual(holder.getPassives(), ['sheerforce']);
 		for (const p of [...battle.p1.active, ...battle.p2.active]) p.maxhp = p.baseMaxhp = p.hp = 16000;
 		holder.hp = 5000;
 		return [holder, ...battle.p2.active];
@@ -48,12 +49,15 @@ describe('Caldera Core pressure and Dune Echo', () => {
 		assert.equal(p.hp, 6920);
 		hit(other, p, 'swift', { damage: 20 });
 		assert.equal(p.hp, 6900);
+		assert.equal(battle.field.weather, '');
 		const move = hit(p, foe, 'lavaplume');
 		assert.equal(move.name, 'Crater Burst');
 		assert.equal(move.calderaRelease, p);
 		assert.equal(battle.runEvent('BasePower', p, foe, move, 1000),
-			Math.round(1.35 * battle.runEvent('BasePower', p, foe, { ...move, calderaRelease: undefined }, 1000)));
+			battle.runEvent('BasePower', p, foe, { ...move, calderaRelease: undefined }, 1000));
 		assert.equal(p.hp, 8900);
+		assert.equal(battle.field.weather, 'sunnyday');
+		assert.equal(battle.field.weatherState.duration, 5);
 		assert(!p.volatiles.calderaready);
 	});
 	it('requires direct enemy HP damage and spends a charge on a fully blocked counter', () => {
@@ -71,6 +75,7 @@ describe('Caldera Core pressure and Dune Echo', () => {
 		foe.addVolatile('protect');
 		hit(p, foe, 'earthpower');
 		assert.equal(p.hp, before);
+		assert.equal(battle.field.weather, '');
 		assert(!p.volatiles.calderaready);
 		hit(foe, p, 'tackle', { damage: 20 });
 		p.setAbility('No Ability');

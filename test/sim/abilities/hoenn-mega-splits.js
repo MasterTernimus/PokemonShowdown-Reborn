@@ -107,40 +107,42 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		assert(p.hasAbility('poisontouch'));
 		assert(!p.hasAbility('corrosion'));
 	});
-	it('Desert Spirit retains sandstorm, Overcoat, Ground STAB and Tinted Lens', () => {
-		const [p, q] = setup('Flygon-Mega');
-		assert.equal(battle.field.weather, 'sandstorm');
-		const move = Dex.getActiveMove('earthquake');
-		battle.runEvent('ModifyMove', p, q, move, move);
-		assert(move.forceSTAB);
-		q.getMoveHitData(move).typeMod = -1;
-		assert.equal(battle.runEvent('ModifyDamage', p, q, move, 100), 200);
-	});
-	it('Tremor retains higher-stat sound attacks without category changes or Soundproof bypass', () => {
+	it('Tremor uses the higher attacking stat on sound moves and respects Soundproof', () => {
 		const [p, q] = setup('Flygon-Mega-Z');
-		p.storedStats.atk = 400;
-		p.storedStats.spa = 100;
-		const move = Dex.getActiveMove('hypervoice');
-		battle.runEvent('ModifyMove', p, q, move, move);
-		assert.equal(move.overrideOffensiveStat, 'atk');
-		assert.equal(move.category, 'Special');
-		assert(!move.ignoreAbility);
-		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 150);
-		battle.field.terrain = 'desertterrain';
-		move.type = 'Ground';
-		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 195);
-		assert.equal(battle.runEvent('ModifySTAB', p, q, Dex.getActiveMove('bugbuzz'), 1), 1.5);
-		battle.field.terrain = '';
+		for (const [atk, spa, expected] of [[400, 100, 'atk'], [100, 400, 'spa']]) {
+			p.storedStats.atk = atk;
+			p.storedStats.spa = spa;
+			const move = Dex.getActiveMove('hypervoice');
+			battle.runEvent('ModifyMove', p, q, move, move);
+			assert.equal(move.overrideOffensiveStat, expected);
+			assert.equal(move.category, 'Special');
+			assert(move.ignoreScreens);
+			assert(!move.ignoreAbility);
+		}
 		q.setAbility('Soundproof');
-		battle.actions.useMove('hypervoice', p, { target: q });
+		battle.actions.useMove('hypervoice', p, {target: q});
 		assert.equal(q.hp, 1200);
 	});
-	it('Tremor retains allied sound power and friendly sound protection', () => {
+	it('Tremor pierces screens with sound, boosts allied sound once and blocks secondary effects', () => {
 		const [p, q] = setup('Flygon-Mega-Z', undefined, true), ally = battle.p1.active[1];
-		assert.equal(battle.runEvent('BasePower', ally, q, Dex.getActiveMove('hypervoice'), 100), 150);
-		battle.actions.useMove('boomburst', p);
-		assert.equal(ally.hp, 1200);
-		assert(q.hp < 1200);
+		q.side.addSideCondition('lightscreen', q);
+		for (const [attacker, id, bypass] of [[p, 'hypervoice', true], [ally, 'hypervoice', false], [p, 'dragonpulse', false]]) {
+			const move = Dex.getActiveMove(id);
+			battle.runEvent('ModifyMove', attacker, q, move, move);
+			assert.equal(!!(move.ignoreScreens || move.infiltrates), bypass);
+			assert.equal(battle.runEvent('BasePower', attacker, q, move, 100), move.flags.sound ? 150 : 100);
+			const screened = battle.runEvent('ModifyDamage', attacker, q, move, 100);
+			assert(bypass ? screened === 100 : screened < 100);
+		}
+		assert(q.side.sideConditions.lightscreen);
+		battle.actions.useMove('boomburst', ally, {target: p});
+		assert.equal(p.hp, 1200);
+		battle.actions.useMove('hypervoice', q, {target: p});
+		assert(p.hp < 1200);
+		const hp = p.hp;
+		battle.actions.useMove('lowsweep', q, {target: p});
+		assert(p.hp < hp);
+		assert.equal(p.boosts.spe, 0);
 	});
 	it("Sirius boosts Drake Fang once and applies Venam's Steel matchup", () => {
 		const [p, q] = setup('Seviper-Mega');
@@ -201,11 +203,9 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 	it('nonrecipient Sirius and direct Ground-immunity packages preserve their original behavior', () => {
 		const [p, q] = setup('Mew', 'Sirius');
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('poisonfang'), 100), 150);
-		for (const ability of ['Tremor', 'Wind Chime']) {
-			battle.destroy();
-			const [holder] = setup('Mew', ability);
-			assert(!holder.runImmunity('Ground'));
-		}
+		battle.destroy();
+		const [holder] = setup('Mew', 'Wind Chime');
+		assert(!holder.runImmunity('Ground'));
 	});
 	it('calculator resolves the approved Seviper passive without replacing Sirius', () => {
 		const { calculateScenario } = require('../../../dist/sim/custom-calculator');

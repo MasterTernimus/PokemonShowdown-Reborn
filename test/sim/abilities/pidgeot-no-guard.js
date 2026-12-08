@@ -82,13 +82,14 @@ describe('Mega Pidgeot No Guard replacement', () => {
 		assert(!p.volatiles.laserfocus);
 		assert(battle.field.setWeather('raindance', p));
 	});
-	it('copied Storm Sovereign retains outgoing accuracy and Gale Wings, without incoming No Guard', () => {
+	it('copied Storm Sovereign grants Updraft and Infiltrator', () => {
 		const [p, q] = setup('Mew');
 		assert.deepEqual(p.getPassives(), ['synchronize']);
 		const move = Dex.getActiveMove('airslash');
 		battle.runEvent('ModifyMove', p, q, move, move);
-		assert.equal(move.accuracy, true);
-		assert.equal(battle.runEvent('ModifyPriority', p, q, move, 0), 1);
+		assert.equal(move.accuracy, 95);
+		assert(move.infiltrates);
+		assert.equal(battle.runEvent('ModifyPriority', p, q, move, 0), 0);
 		assert.equal(battle.runEvent('Accuracy', p, q, move, 1), 1);
 		q.addVolatile('fly');
 		assert.equal(battle.runEvent('Invulnerability', q, p, Dex.getActiveMove('swift')), false);
@@ -106,15 +107,15 @@ describe('Mega Pidgeot No Guard replacement', () => {
 		assert.deepEqual(q.getPassives(), ['noguard']);
 		assert.equal(battle.runEvent('ModifyPriority', q, p, Dex.getActiveMove('airslash'), 0), 0);
 	});
-	it('other No Guard species retain copied Gale Wings priority and component identity', () => {
+	it('other No Guard species get the same Storm Sovereign components', () => {
 		const [p, q] = setup('Raichu-Mega-Y');
 		p.setAbility('Storm Sovereign');
 		assert.deepEqual(p.getPassives(), ['noguard']);
-		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('airslash'), 0), 1);
-		assert(p.hasAbility('galewings'));
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('airslash'), 0), 0);
+		assert(!p.hasAbility('galewings'));
 		const { getAbilityDisplayComponents } = require('../../../dist/data/ability-display');
-		assert.deepEqual(getAbilityDisplayComponents('stormsovereign', ['noguard'], 'pidgeotmega'), ['updraft']);
-		assert(getAbilityDisplayComponents('stormsovereign', ['noguard'], 'raichumegay').includes('galewings'));
+		assert.deepEqual(getAbilityDisplayComponents('stormsovereign', ['noguard'], 'pidgeotmega'), ['updraft', 'infiltrator']);
+		assert(getAbilityDisplayComponents('stormsovereign', ['noguard'], 'raichumegay').includes('infiltrator'));
 	});
 	it('calculator keeps No Guard metadata and matches damage when Strong Winds is controlled', () => {
 		const { calculateScenario, calculatorMetadata } = require('../../../dist/sim/custom-calculator');

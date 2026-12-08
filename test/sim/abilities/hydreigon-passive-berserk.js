@@ -24,7 +24,7 @@ describe('Hydreigon selected Berserk ownership', () => {
 			it(`${ability}, suppressed=${suppressed}: boosts only through unsuppressed selected Berserk`, () => {
 				const [p, q] = setup(ability);
 				if (suppressed) p.addVolatile('gastroacid', q);
-				assert.deepEqual(p.getPassives(), ['hydraflight']);
+				assert.deepEqual(p.getPassives(), ['levitate']);
 				const expected = !suppressed && ['Strings of Ruin', 'Berserk'].includes(ability) ? 1 : 0;
 				assert.equal(p.hasAbilityOrPassive('berserk'), !!expected);
 				hit(p, q);

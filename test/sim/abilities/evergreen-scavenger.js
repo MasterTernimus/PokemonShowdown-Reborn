@@ -13,15 +13,23 @@ describe('Evergreen and Scavenger reworks', () => {
 		return [battle.p1.active[0], battle.p1.active[1], battle.p2.active[0], battle.p2.active[1]];
 	}
 	function residual(p) { battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); }
-	for (const weather of ['hail', 'snow'])it('Evergreen always restores consumed Berries in ' + weather, () => {
+	for (const weather of ['hail', 'snow', 'sunnyday', 'desolateland'])it('Evergreen always restores consumed Berries in ' + weather, () => {
 		const [p] = setup('Evergreen', 'Abomasnow');
 		battle.field.setWeather(weather, p); battle.randomChance = () => false;
 		p.lastItem = 'sitrusberry'; residual(p);
 		assert.equal(p.item, 'sitrusberry'); assert.equal(p.lastItem, '');
 		assert(battle.log.some(line => line.includes('[from] ability: Evergreen')));
 	});
-	it('uses a 50% roll outside cold weather, including sun and Grassy Field', () => {
-		const [p] = setup('Evergreen'); battle.field.setWeather('sunnyday', p); battle.field.setTerrain('grassyterrain', p);
+	for (const terrain of ['grassyterrain', 'flowergarden2']) it('Evergreen guarantees recovery in ' + terrain, () => {
+		const [p] = setup('Evergreen');
+		battle.field.setTerrain(terrain, p);
+		battle.randomChance = () => false;
+		p.lastItem = 'sitrusberry';
+		residual(p);
+		assert.equal(p.item, 'sitrusberry');
+	});
+	it('uses one 50% roll in neutral conditions', () => {
+		const [p] = setup('Evergreen');
 		let rolls = 0;
 		battle.randomChance = (n, d) => {
 			assert.equal(n, 1);
@@ -49,7 +57,7 @@ describe('Evergreen and Scavenger reworks', () => {
 		const [p] = setup('Evergreen');
 		assert(!p.hasAbility('ripen'));
 		assert(!p.hasAbility('overcoat'));
-		assert(!p.hasAbility('harvest'));
+		assert(p.hasAbility('harvest'));
 		p.hp = Math.floor(p.maxhp / 2);
 		p.setItem('Sitrus Berry');
 		const hp = p.hp;

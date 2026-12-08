@@ -1,3 +1,4 @@
+import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import {
 	AuraPrecisionDescription, BurningSpiritDescription, UltraInstinctDescription,
 } from './ultra-instinct-description';
@@ -431,11 +432,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc:
 			'Stronger STAB; airborne; eligible moves hit twice; bypasses screens/Substitute; 20% less attack damage.',
 	},
-	alchemistsurge: {
-		desc: "On entry, creates Psychic Terrain for 5 turns, or 8 with Amplifield Rock, subject to field and Aura rules. Foe stat drops give +2 Sp. Atk, except on Chessboard. On Chessboard, move power instead rises with missing HP, from 1x at full HP to 2x at 20% HP or less. Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. Status moves gain +1 priority. Opposing Dark types block these moves except on Bewitched Woods. Psychic Surge follows the field/Aura rules: it can create Psychic Terrain on an empty field or Psychic Aura over a compatible field.",
-		shortDesc:
-			'Creates Psychic Terrain on entry; Foe stat drops give +2 Sp. Atk; Chessboard boosts power instead; Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; Status moves gain +1 priority.',
-	},
+	alchemistsurge: FlygonMeowsticText.alchemistsurge,
+	alchemistsight: FlygonMeowsticText.alchemistsight,
 	voidomen: {
 		desc: 'Mold Breaker: moves ignore bypassable opposing abilities. Allies take 25% less attack damage; this does not protect the holder. Doubles move secondary-effect chances and removes charging turns. Once per switch-in, successfully applying a move secondary effect creates a ward that blocks the next opposing stat-drop event against an adjacent ally.',
 		shortDesc:
@@ -1399,11 +1397,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc:
 			"Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; Heals 1/3 HP on switching out; 50% end-turn cure/reset and 1/4 heal; Dragon's Den changes the effect; Heals 1/16 HP each turn.",
 	},
-	desertspirit: {
-		desc: 'On entry, summons sandstorm for 5 turns, or 8 with Smooth Rock. Immune to powder effects and sandstorm/hail damage. Ground-type attacks receive STAB. Tinted Lens doubles damage from resisted attacks. Levitate provides airborne protection unless grounded.',
-		shortDesc:
-			'Sand Stream + Overcoat + Tinted Lens; Ground STAB; Levitate unless supplied by its passive.',
-	},
+	desertspirit: FlygonMeowsticText.desertspirit,
 	desertshell: {
 		desc: "Multi-hit moves always use their maximum hit count and have 1.5x power. Moves that normally check accuracy per hit check only once. Incoming Fire attacks use half the attacker's offensive stat. Burn damage is halved. On entry, summons sandstorm for 5 turns, or 8 with Smooth Rock. Multi-hit moves always hit the maximum number of times and have 1.5x power. Damage from Fire-type moves and burns is halved. Summons sandstorm on entry.",
 		shortDesc:
@@ -2036,11 +2030,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc:
 			'Summons sun on entry; Fallen allies add 10% damage each; 2+ Infiltrator, 4+ Inner Focus; While it is active, it prevents opposing Pokemon from using their Berries; 30% contact burn (60% Volcanic).',
 	},
-	tremor: {
-		desc: 'Immune to Ground moves. Its Bug-type attacks receive STAB. Damaging sound moves used by it or its allies have 1.5x power; its sound moves use its higher offensive stat, and allies are protected from allied sound moves. In Sandstorm, Desert Terrain, or Ashen Beach Terrain, its Rock-, Ground-, and Steel-type attacks have 1.3x power. It is immune to sandstorm damage.',
-		shortDesc:
-			'Airborne; Bug STAB; stronger allied sound moves; stronger Rock/Ground/Steel moves in sand fields.',
-	},
+	tremor: FlygonMeowsticText.tremor,
 	resonanceforce: {
 		desc: 'Sound-based moves used by its side deal 1.5x damage. Its side is immune to its own damaging sound-based moves. Sound-based moves used by it use its higher offensive stat.',
 		shortDesc: 'Side sound moves 1.5x; allies avoid own sound damage; sound uses higher offense.',
@@ -2092,9 +2082,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Its attacks with secondary effects have 1.3x power; nullifies the effects.',
 	},
 	calderacore: {
-		desc: "Its attacks with secondary effects have their power multiplied by 1.3, but the secondary effects are removed. If a secondary effect was removed, it also removes the user's Life Orb recoil and Shell Bell recovery, and prevents the target's Anger Shell, Berserk, Color Change, Emergency Exit, Pickpocket, Wimp Out, Red Card, Eject Button, Kee Berry, and Maranga Berry from activating. On entry, summons sun for 5 turns, or 8 with Heat Rock. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
-		shortDesc:
-			'Its attacks with secondary effects have 1.3x power; nullifies the effects; Summons sun on entry; Halves Water/Ice attacking stats; prevents freeze; field defenses.',
+		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
+		shortDesc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
 	},
 	speedboost: {
 		desc: 'Gains +1 Speed at the end of each full turn it spends active.',
@@ -2239,8 +2228,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Lightning Rod. Special Electric hits break Light Screen and Aurora Veil.',
 	},
 	razorcurrent: {
-		desc: 'Drizzle, Strong Jaw and Speed Boost. Summons rain on entry, biting moves have 1.5x power, and Speed rises each full active turn.',
-		shortDesc: 'Rain, stronger bites and end-of-turn Speed boosts.',
+		desc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
 	},
 	rainsovereign: {
 		desc: 'Sets Rain for 8 turns on entry. Electric, Water and Flying moves receive STAB. Once per turn, after one of those moves damages opposing HP, heals the living active ally with the lowest HP percentage by 1/16 max HP. Heals itself when no living active ally exists.',
@@ -4226,12 +4215,12 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Prism Armor, Self-Sufficient and Whiplash.',
 	},
 	calderacore: {
-		desc: "Full Drought and Magma Armor. On entry, summons sun for 5 turns, or 8 with Heat Rock. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
-		shortDesc: 'Drought + Magma Armor.',
+		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
+		shortDesc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
 	},
 	razorcurrent: {
-		desc: 'Drizzle, Strong Jaw and Speed Boost. Summons rain on entry, biting moves have 1.5x power, and Speed rises each full active turn.',
-		shortDesc: 'Rain, stronger bites and end-of-turn Speed boosts.',
+		desc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
 	},
 });
 // Full local behavior, including field and fainting effects, is retained by this composite.
@@ -5042,8 +5031,8 @@ AbilityDescriptionOverrides.cosmicanalysis = {
 };
 
 AbilityDescriptionOverrides.evergreen = {
-	shortDesc: 'Restores a consumed Berry or field Seed: 50% each turn, guaranteed in hail/snow.',
-	desc: 'At turn end with an empty item slot, has a 50% chance to restore its last consumed Berry or field Seed. Guaranteed in hail or snow instead of sun.',
+	shortDesc: 'Harvest also guarantees recovery in hail or snow.',
+	desc: 'At turn end, restores its last consumed Berry or field Seed if its item slot is empty. The chance is 50%, or 100% in sun, harsh sun, hail, snow, Grassy Field or Flower Garden stage 2.',
 };
 AbilityDescriptionOverrides.scavenger = {
 	shortDesc: 'Another active Pokemon faints: heals 1/4 max HP, once per turn.',
@@ -5216,10 +5205,10 @@ const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
 	emperorsresolve: ['Competitive.', 'competitive'],
 	burningego: ['Flame Body + Magma Armor.', 'flamebody', 'magmaarmor'],
 	queensguard: ['Shed Skin + Intimidate.', 'shedskin', 'intimidate'],
-	shadowcurrent: ['Technician + Anticipation + Infiltrator.', 'technician', 'anticipation', 'infiltrator'],
+	shadowcurrent: ['Anticipation + Infiltrator.', 'anticipation', 'infiltrator'],
 	perfectstriker: ['Kicks have 1.4x power. Libero changes its type before it moves.', 'striker', 'libero'],
 	wrathshield: ['Dauntless Shield + Self Repair.', 'dauntlessshield', 'selfrepair'],
-	sunsovereign: ['Infernal Dominion + White Smoke.', 'infernaldominion', 'whitesmoke'],
+	sunsovereign: ['Infernal Dominion + White Smoke. Drought lasts 8 turns.', 'infernaldominion', 'whitesmoke'],
 };
 for (const [id, [shortDesc, ...parts]] of Object.entries(starterPackageDescriptions)) {
 	AbilityDescriptionOverrides[id] = {
@@ -5232,3 +5221,16 @@ export const StarterPackageTextIds = [
 	...Object.keys(starterPackageDescriptions), 'unboundblaze', 'waterbarrage', 'siegelauncher', 'astralwitchcraft',
 	'blazemastery', 'flyingstab', 'falsebouquet', 'funeralchoir', 'festivalstep',
 ];
+
+AbilityDescriptionOverrides.sunsovereign.desc += ' Its Drought passive sets sun for 8 turns.';
+for (const id of ['sandsovereign', 'frostsovereign', 'stormsovereign']) AbilityDescriptionOverrides[id] = SovereignDescriptions[id];
+
+import { megaChargePerks } from './mega-charge-perks';
+for (const [id, perk] of Object.entries(megaChargePerks)) {
+	AbilityDescriptionOverrides[id] = {shortDesc: perk.shortDesc, desc: AbilityDescriptionOverrides[id].desc + ' ' + perk.detail};
+}
+
+AbilityDescriptionOverrides.shadowcurrent.shortDesc += ' Water/Dark hits build Mist Pressure.';
+AbilityDescriptionOverrides.shadowcurrent.desc += ' Mist Pressure counts Water or Dark attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the mist, and the third clears the user’s negative stat stages. Switching banks charges.';
+AbilityDescriptionOverrides.wrathshield.shortDesc += ' Block twice to ready a team Reflect.';
+AbilityDescriptionOverrides.wrathshield.desc += ' Bastion Pressure builds when Protect or Bramble Guard fully blocks a damaging enemy attack. The first block heals 1/16 max HP. After two blocks, the next Grass or Fighting attack that damages opposing HP sets Reflect for 3 turns if absent. Switching banks charges.';

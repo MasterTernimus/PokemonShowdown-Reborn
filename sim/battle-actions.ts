@@ -277,6 +277,7 @@ export class BattleActions {
 		pokemon.activeTurns = 0;
 		pokemon.m.cursedArmamentEntryTurn = this.battle.turn;
 		// These entry budgets belong to the Pokemon, not its replaceable AbilityState.
+		delete pokemon.m.fieldArmorBoostUsed;
 		delete pokemon.m.skywardenDefogUsed;
 		delete pokemon.m.seaRescuerUsed;
 		delete pokemon.m.dreamRescueUsed;
@@ -3352,7 +3353,7 @@ export class BattleActions {
 			const bondModifier =
 				(move as any).spilloverDamageModifier || (move.multihitType === 'hydrabond' ? 0.3 : 0.8);
 			this.battle.debug(`${move.multihitType} modifier: ${bondModifier}`);
-			baseDamage = this.battle.modify(baseDamage, bondModifier);
+			baseDamage = this.battle.modify(baseDamage, move.expirationCharged && bondModifier === 0.3 ? 0.5 : bondModifier);
 			ffaFollowUpAttack = this.battle.gameType === 'freeforall';
 		} else if ((move as any).spilloverDamageModifier) {
 			this.battle.debug(`Spillover modifier: ${(move as any).spilloverDamageModifier}`);

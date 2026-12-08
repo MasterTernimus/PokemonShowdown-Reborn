@@ -30,9 +30,9 @@ describe('Hydreigon Dread Wings', () => {
 	});
 	it('preserves the approved Hydreigon roster and Tyranitar Dread Presence', () => {
 		assert.deepEqual(Dex.species.get('hydreigon').abilities, {
-			0: 'Dark Aura',
-			1: 'Strings of Ruin',
-			H: 'Mold Breaker',
+			0: 'Intimidate',
+			1: 'Puppet Strings',
+			H: 'Dark Aura',
 		});
 		assert.equal(Dex.species.get('tyranitar').abilities.H, 'Dread Presence');
 		assert.notEqual(
@@ -44,7 +44,7 @@ describe('Hydreigon Dread Wings', () => {
 		const [p, t] = start();
 		assert(!p.hasAbility('levitate'));
 		assert(p.hasAbility('intimidate'));
-		assert.deepEqual(p.getPassives(), ['hydraflight']);
+		assert.deepEqual(p.getPassives(), ['levitate']);
 		assert.equal(t.boosts.atk, -1);
 		assert(p.hasAbility('unnerve'));
 		for (const k of ['onEnd', 'onFoeUseItem', 'onFoeTryEatItem', 'onSwitchInPriority'])
@@ -117,7 +117,7 @@ describe('Hydreigon Dread Wings', () => {
 	it('calculator metadata exposes the same slot and both components', () => {
 		const { calculatorMetadata } = require('../../../dist/sim/custom-calculator');
 		const m = calculatorMetadata();
-		assert.equal(m.species.find(p => p.name === 'Hydreigon').abilities[0], 'Dark Aura');
+		assert.equal(m.species.find(p => p.name === 'Hydreigon').abilities[0], 'Intimidate');
 		assert.deepEqual(m.abilityComponents.dreadwings, ['Intimidate', 'Unnerve']);
 	});
 	it('Mold Breaker bypasses Hydra Flight grounding protection', () => {

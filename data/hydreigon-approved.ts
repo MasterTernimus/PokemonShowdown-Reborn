@@ -10,6 +10,11 @@ export function allOutChance(move: ActiveMove, field: Battle['field']) {
 		3;
 }
 export const HydreigonDescriptions = {
+	puppetstrings: {
+		name: 'Puppet Strings',
+		shortDesc: 'Dark/Dragon attacks can deal 1.5× power. The chance builds after ordinary hits.',
+		desc: 'Dark and Dragon attacks have a 25% chance of 1.5× power. Add 25 percentage points if the target last used a successful status move, and 25 for each qualifying attack that landed without activating since entry or the last activation. Spread and multihit attacks share one roll. Fickle Beam uses its own effect.',
+	},
 	hydraflight: {
 		name: 'Hydra Flight',
 		shortDesc: 'Levitate + Hydra Bond.',
@@ -27,6 +32,26 @@ export const HydreigonDescriptions = {
 	},
 };
 export function installHydreigon(abilities: AbilityDataTable) {
+	abilities.puppetstrings = {
+		...HydreigonDescriptions.puppetstrings,
+		num: 33970, rating: 3.5, flags: {},
+		onBasePower(power, source, target, move) {
+			if (source.isAlly(target) || move.id === 'ficklebeam' || move.category === 'Status' ||
+				!(this.movehasType(move, 'Dark') || this.movehasType(move, 'Dragon'))) return;
+			move.puppetStringsRoll ??= this.random(4);
+			const lastMove = target.m.lastSuccessfulMove;
+			const statusBonus = lastMove && this.dex.moves.get(lastMove).category === 'Status' ? 1 : 0;
+			if (move.puppetStringsRoll >= 1 + (this.effectState.ordinaryHits || 0) + statusBonus) return;
+			if (!move.puppetStringsActivated) this.add('-message', source.name + '’s three heads moved as one!');
+			move.puppetStringsActivated = true;
+			return this.chainModify(1.5);
+		},
+		onAfterMoveSecondarySelf(source, target, move) {
+			if (move.puppetStringsRoll === undefined) return;
+			this.effectState.ordinaryHits = move.puppetStringsActivated ? 0 :
+				Math.min(3, (this.effectState.ordinaryHits || 0) + 1);
+		},
+	};
 	const a = abilities as any;
 	for (const id of ['hydrabond', 'berserk'])
 		for (const [key, callback] of Object.entries(a[id]))

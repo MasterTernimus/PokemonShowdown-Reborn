@@ -37,7 +37,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 	}
 	for (const [species, slot] of [
 		['Typhlosion-Hisui', 'H'], ['Gengar-Mega', '0'], ['Banette-Mega', '0'], ['Banette-Mega-Z', '0'],
-		['Froslass-Mega', '0'], ['Dragapult', '1'], ['Wishiwashi-Sevii', '0'], ['Chandelure', '0'],
+		['Froslass-Mega', '0'], ['Dragapult', '1'], ['Wishiwashi-Sevii', '0'], ['Starmie-Mega', '0'],
 		['Spiritomb', 'H'], ['Aegislash', 'H'], ['Mimikyu', '1'],
 	]) {
 		it(species + ' announces the stars on entry and blocks repeated opposing moves', () => {
@@ -50,7 +50,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 				battle.turn++;
 				hit(foe, holder, 'growl');
 			}
-			assert.equal(battle.log.filter(line => line.includes('The stars were bad for that outcome')).length, 2);
+			assert.equal(battle.log.filter(line => line.includes('The stars were bad for that outcome')).length, 3);
 			assert.equal(announcements(), 1);
 			battle.makeChoices('switch 2', 'move splash');
 			battle.makeChoices('switch 2', 'move splash');
@@ -122,7 +122,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		stars.hp = 1000;
 		assert.equal(attack(), 10);
 		assert.equal(attack(), 5 - 2500);
-		assert.equal(attack(), 10);
+		assert.equal(attack(), 5 - 2500);
 		assert.equal(attack(), 5 - 2500);
 	});
 	it('Ultra Instinct’s first-hit guard remains available for another foe after a Stars attack', () => {
@@ -305,7 +305,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		battle.turn++;
 		assert.equal(hit(foe, p, 'watergun', { damage: 10 }), -10);
 	});
-	it('continues cushioning every other Water Gun from the same foe across battle turns', () => {
+	it('continues cushioning every repeat of Water Gun from the same foe across battle turns', () => {
 		const [holder] = start('Misaligned Stars');
 		holder.hp = 500;
 		for (let use = 1; use <= 6; use++) {
@@ -313,8 +313,8 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 			const logStart = battle.log.length;
 			battle.makeChoices('move splash', 'move watergun');
 			const blocks = battle.log.slice(logStart).filter(line => line.includes('|-activate|') && line.includes('Misaligned Stars'));
-			assert.equal(blocks.length, use % 2 === 0 ? 1 : 0, 'Water Gun use ' + use);
-			if (use % 2 === 0) {
+			assert.equal(blocks.length, use > 1 ? 1 : 0, 'Water Gun use ' + use);
+			if (use > 1) {
 				const taken = battle.log.slice(logStart).find(line => line.includes('|-damage|p1'));
 				const afterHit = Number(taken.split('|')[3].split('/')[0]);
 				assert(afterHit < before);
@@ -324,20 +324,18 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 			}
 		}
 	});
-	it('repeatedly cushions every other five-hit Double Slap after Knock Off', () => {
+	it('remembers two different attacks and heals only once per multihit use', () => {
 		const [p, foe] = start('Misaligned Stars', false, 'Dusknoir');
-		p.hp = p.maxhp / 4;
-		assert(hit(foe, p, 'knockoff') > 0);
-		const slap = () => { battle.turn++; return hit(foe, p, 'doubleslap', { damage: 10, multihit: 5 }); };
+		const slap = () => hit(foe, p, 'doubleslap', {damage: 10, multihit: 5});
+		const knock = () => hit(foe, p, 'knockoff', {damage: 20});
+		assert.equal(knock(), 20);
 		assert.equal(slap(), 50);
-		assert.equal(slap(), 25 - Math.floor(p.maxhp / 4));
-		assert.equal(slap(), 50);
-		assert.equal(hit(foe, p, 'knockoff', { damage: 20 }), 10 - Math.floor(p.maxhp / 4));
-		const missingHP = p.maxhp - p.hp;
-		assert.equal(slap(), 25 - Math.min(Math.floor(p.maxhp / 4), missingHP + 25));
-		assert.equal(slap(), 50);
-		const beforeRepeat = p.hp;
-		assert.equal(slap(), 25 - Math.min(Math.floor(p.maxhp / 4), p.maxhp - beforeRepeat + 25));
+		for (const attack of [slap, slap, knock, slap]) {
+			battle.turn++;
+			p.hp = 1000;
+			assert.equal(attack(), (attack === slap ? 25 : 10) - 2500);
+			assert.equal(slap(), 50, 'shared once-per-turn budget');
+		}
 	});
 	it('records successful targeted status moves and ignores misses', () => {
 		const [p, foe] = start('Misaligned Stars');
@@ -487,7 +485,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		assert(!p.m.framePerfect);
 	});
-	it('alternates each Stars record and cushions one previously blocked volley on re-entry', () => {
+	it('retains both Stars records and gives the smaller first heal on re-entry', () => {
 		const [p, foe] = start('Misaligned Stars');
 		const reenter = () => {
 			battle.makeChoices('switch 2', 'move splash');

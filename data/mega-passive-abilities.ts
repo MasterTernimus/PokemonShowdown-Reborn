@@ -1,3 +1,4 @@
+import { setSovereignDuration } from './sovereign-approved-data';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { skipPassiveComponent } from './passive-ability-cleanup';
 
@@ -79,15 +80,10 @@ export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
 			};
 		}
 	}
-	const tremorImmunity = abilities.tremor.onImmunity!;
 	const phantomMove = abilities.phantomfist.onModifyMove!;
 	abilities.phantomfist.onModifyMove = function (move, pokemon, target) {
 		if (!pokemon.getPassives().includes('noguard')) return phantomMove.call(this, move, pokemon, target);
 		return abilities.unseenfist.onModifyMove?.call(this, move, pokemon, target);
-	};
-	abilities.tremor.onImmunity = function (type, pokemon) {
-		if (!pokemon.getPassives().includes('levitate')) return tremorImmunity.call(this, type, pokemon);
-		return abilities.sandforce.onImmunity?.call(this, type, pokemon);
 	};
 	// The converted move now belongs to the passive; keep Execution's independent finisher.
 	const executionPower = abilities.execution.onBasePower!;
@@ -110,22 +106,17 @@ export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
 	const rainStart = abilities.rainsovereign.onStart!;
 	abilities.rainsovereign.onStart = function (pokemon) {
 		if (!pokemon.getPassives().includes('drizzle')) return rainStart.call(this, pokemon);
-		if (this.field.isWeather('raindance')) this.field.weatherState.duration = 8;
-	};
-	const frostStart = abilities.frostsovereign.onStart!;
-	abilities.frostsovereign.onStart = function (pokemon) {
-		if (!pokemon.getPassives().includes('snowwarning')) return frostStart.call(this, pokemon);
-		if (this.field.isWeather(['hail', 'snow'])) this.field.weatherState.duration = 8;
+		if (this.field.weather === 'raindance') setSovereignDuration(this);
 	};
 	for (const [id, packageId, weather] of [
 		['sandstream', 'sandsovereign', 'sandstorm'], ['snowwarning', 'frostsovereign', 'hail'],
-		['drizzle', 'rainsovereign', 'raindance'],
+		['drizzle', 'rainsovereign', 'raindance'], ['drought', 'sunsovereign', 'sunnyday'],
 	]) {
 		const original = table[id].onStart;
 		table[id].onStart = function (this: Battle, pokemon: Pokemon) {
 			const result = original.call(this, pokemon);
 			if (this.effectState.speciesPassive === id && pokemon.hasAbility(packageId) &&
-				this.field.isWeather(weather === 'hail' ? ['hail', 'snow'] : weather)) this.field.weatherState.duration = 8;
+				(this.field.weather === weather || (weather === 'hail' && this.field.weather === 'snow'))) setSovereignDuration(this);
 			return result;
 		};
 	}

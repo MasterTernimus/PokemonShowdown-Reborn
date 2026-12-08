@@ -11,25 +11,28 @@ describe('Clefable and Galarian Rapidash passive updates', () => {
 	it('preserves exact form scope and other slots', () => {
 		assert.deepEqual(Dex.species.get('clefable').abilities, {
 			0: 'Void Promise',
-			1: 'Friend Guard',
+			1: 'Magic Guard',
 			H: 'Unaware',
 		});
-		assert.deepEqual(Dex.species.get('clefable').passives, ['magicguard']);
+		assert.deepEqual(Dex.species.get('clefable').passives, ['friendguard']);
 		assert.deepEqual(Dex.species.get('clefablemega').passives, ['magicbounce']);
 		assert.deepEqual(Dex.species.get('rapidash').passives, ['racingspirit']);
 		assert.deepEqual(Dex.species.get('rapidashgalar').passives, ['guidinggallop']);
 	});
-	it('Magic Guard passive prevents indirect damage under suppression', () => {
+	it('Magic Guard protects only while selected and active', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Clefable', ability: 'Friend Guard', moves: ['splash'] }],
+			[{ species: 'Clefable', ability: 'Magic Guard', moves: ['splash'] }],
 			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
 		]);
 		battle.makeChoices('team 1', 'team 1');
 		const p = battle.p1.active[0],
 			hp = p.hp;
-		p.addVolatile('gastroacid');
 		battle.damage(20, p, p, Dex.conditions.get('psn'));
 		assert.equal(p.hp, hp);
+		p.setAbility('Unaware');
+		assert(!p.hasAbilityOrPassive('magicguard'));
+		battle.damage(20, p, p, Dex.conditions.get('psn'));
+		assert.equal(p.hp, hp - 20);
 	});
 	for (const ability of ['Speed Boost', 'Pastel Veil'])
 		it('Guiding Gallop passive retains Pastel Veil with ' + ability + ' applies once', () => {

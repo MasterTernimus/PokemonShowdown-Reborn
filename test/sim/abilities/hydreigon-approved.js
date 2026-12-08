@@ -31,34 +31,38 @@ describe('Approved Hydreigon', () => {
 		b.actions.runMove(m, p, p.getLocOf(q));
 		return m;
 	}
-	it('has exact base-only lineup and composite passive', () => {
+	it('lowers the foe’s Attack on entry with Intimidate and keeps Levitate', () => {
 		assert.deepEqual(Dex.species.get('Hydreigon').abilities, {
-			0: 'Dark Aura',
-			1: 'Strings of Ruin',
-			H: 'Mold Breaker',
+			0: 'Intimidate',
+			1: 'Puppet Strings',
+			H: 'Dark Aura',
 		});
-		assert.deepEqual(Dex.species.get('Hydreigon').passives, ['hydraflight']);
-		const [p] = setup();
-		assert(p.hasAbilityOrPassive('hydrabond'));
+		assert.deepEqual(Dex.species.get('Hydreigon').passives, ['levitate']);
+		const [p, q] = setup('Intimidate');
+		assert(!p.hasAbilityOrPassive('hydrabond'));
 		assert(p.hasAbilityOrPassive('levitate'));
 		assert.equal(p.isGrounded(), null);
+		assert.equal(q.boosts.atk, -1);
+		b.makeChoices('switch 2', 'move splash');
+		b.makeChoices('switch 2', 'move splash');
+		assert.equal(q.boosts.atk, -2);
 	});
-	it('passive stays under suppression and copied Hydra Bond is deduplicated', () => {
+	it('Levitate persists when selected Hydra Bond is suppressed', () => {
 		const [p, q] = setup('Hydra Bond');
 		p.addVolatile('gastroacid');
 		use(p, q, 'darkpulse');
-		assert(b.log.some(l => l.includes('|-hitcount|') && l.endsWith('|3')));
+		assert(!b.log.some(l => l.includes('|-hitcount|') && l.endsWith('|3')));
 		assert.equal(p.isGrounded(), null);
 	});
 	it('Mold Breaker bypasses flight without disabling Hydra Bond', () => {
-		const [p, q] = setup('Dark Aura', 'Mold Breaker');
+		const [p, q] = setup('Hydra Bond', 'Mold Breaker');
 		const hp = p.hp;
 		use(q, p, 'earthpower');
 		assert(p.hp < hp);
 		use(p, q, 'darkpulse');
 		assert(b.log.some(l => l.includes('|-hitcount|') && l.endsWith('|3')));
 	});
-	it('Strings of Ruin rolls separately per head without power accumulation', () => {
+	it('Strings of Ruin rolls separately on native multihits without power accumulation', () => {
 		const [p, q] = setup();
 		const original = b.actions.getDamage,
 			damage = [],
@@ -73,17 +77,17 @@ describe('Approved Hydreigon', () => {
 		};
 		b.actions.getDamage = function (source, target, move, ...args) {
 			const d = original.call(this, source, target, move, ...args);
-			if (source === p) damage.push({ d, power: move.basePower, hit: move.hit });
+			if (source === p && move.id === 'darkpulse') damage.push({ d, power: move.basePower, hit: move.hit });
 			return d;
 		};
-		use(p, q, 'darkpulse');
+		use(p, q, 'darkpulse', { multihit: 3 });
 		assert.equal(rolls.length, 3);
 		assert.deepEqual(
 			damage.map(x => x.power),
 			[20, 20, 20]
 		);
 		assert(damage[2].d > damage[1].d * 1.5, JSON.stringify(damage));
-		assert(damage[0].d > damage[2].d * 2, JSON.stringify(damage));
+		assert(damage[0].d === damage[2].d, JSON.stringify(damage));
 	});
 	for (const providers of [[], ['voidomen'], ['lunarorbit'], ['voidomen', 'lunarorbit']])
 		it('final all-out chance for ' + providers.join('+'), () => {
@@ -93,23 +97,87 @@ describe('Approved Hydreigon', () => {
 				if (y === 10 && (x === 3 || x === 5)) rolls.push(x);
 				return false;
 			};
-			use(p, q, 'darkpulse', { sereneGraceProviders: providers });
+			use(p, q, 'darkpulse', { sereneGraceProviders: providers, multihit: 3 });
 			assert.deepEqual(rolls, [
 				providers.length ? 5 : 3,
 				providers.length ? 5 : 3,
 				providers.length ? 5 : 3,
 			]);
 		});
-	it('Gilded Helix keeps three full-power hits with independent rolls', () => {
-		const [p, q] = setup();
+	it('Hydra Bond retains three Gilded Helix hits', () => {
+		const [p, q] = setup('Hydra Bond');
 		let rolls = 0;
 		b.randomChance = (x, y) => {
 			if (y === 10 && (x === 3 || x === 5)) rolls++;
 			return false;
 		};
 		use(p, q, 'gildedhelix');
-		assert.equal(rolls, 3);
+		assert.equal(rolls, 0);
 		assert(b.log.some(l => l.includes('|-hitcount|') && l.endsWith('|3')));
+	});
+	it('Puppet Strings banks ordinary hits, checks the last successful move and rolls once per attack', () => {
+		const [p, q] = setup('Puppet Strings');
+		q.hp = q.maxhp = 10000;
+		const random = b.random.bind(b);
+		let roll = 3, rolls = 0;
+		b.random = (m, n) => {
+			if (m !== 4 || n !== undefined) return random(m, n);
+			rolls++;
+			return roll;
+		};
+		const attack = (extra = {}) => use(p, q, 'darkpulse', { secondaries: null, ...extra });
+		const messages = () => b.log.filter(line => line.includes('three heads moved as one!')).length;
+		attack({ multihit: 3 });
+		assert.equal(rolls, 1);
+		assert.equal(p.abilityState.ordinaryHits, 1);
+		q.addVolatile('protect');
+		attack();
+		assert.equal(rolls, 1);
+		q.removeVolatile('protect');
+		attack();
+		assert.equal(messages(), 0);
+		attack();
+		assert.equal(messages(), 0);
+		attack();
+		assert.equal(messages(), 1);
+		assert.equal(p.abilityState.ordinaryHits, 0);
+		roll = 1;
+		use(q, q, 'splash');
+		attack({ multihit: 3 });
+		assert.equal(messages(), 2);
+		assert.equal(p.abilityState.ordinaryHits, 0);
+		use(q, p, 'tackle');
+		attack();
+		assert.equal(p.abilityState.ordinaryHits, 1);
+		use(p, q, 'ficklebeam');
+		assert.equal(p.abilityState.ordinaryHits, 1);
+		b.makeChoices('switch 2', 'move splash');
+		b.makeChoices('switch 2', 'move splash');
+		assert(!p.abilityState.ordinaryHits);
+	});
+	it('rolls once for Snarl in doubles and checks each defender’s last move', () => {
+		const set = (species, ability) => ({ species, ability, moves: ['snarl', 'splash', 'tackle'] });
+		b = common.createBattle({ gameType: 'doubles' }, [
+			[set('Hydreigon', 'Puppet Strings'), set('Mew', 'No Ability')],
+			[set('Blissey', 'No Ability'), set('Blissey', 'No Ability')],
+		]);
+		const p = b.p1.active[0], [a, c] = b.p2.active;
+		use(a, a, 'splash');
+		use(c, p, 'tackle');
+		const random = b.random.bind(b);
+		let rolls = 0;
+		b.random = (m, n) => {
+			if (m !== 4 || n !== undefined) return random(m, n);
+			rolls++;
+			return 1;
+		};
+		b.randomizer = x => x;
+		const hp = [a.hp, c.hp];
+		use(p, a, 'snarl', { basePower: 80, secondaries: null });
+		assert.equal(rolls, 1);
+		assert(hp[0] - a.hp > (hp[1] - c.hp) * 1.3);
+		assert.equal(b.log.filter(l => l.includes('three heads moved as one!')).length, 1);
+		assert.equal(p.abilityState.ordinaryHits, 0);
 	});
 	it('False Liberation applies Torment once, persists through ability restart, resets on entry', () => {
 		const [p, q] = setup('False Liberation');
@@ -147,7 +215,7 @@ describe('Approved Hydreigon', () => {
 		assert(!/Void Omen|Lunar Orbit/.test(Dex.abilities.get('stringsofruin').desc));
 	});
 	it('Fickle Beam retains callback-level rolls with the supported final chance', () => {
-		const [p, q] = setup('Dark Aura');
+		const [p, q] = setup('Hydra Bond');
 		const rolls = [];
 		b.randomChance = (x, y) => {
 			if (y === 10) rolls.push(x);

@@ -190,6 +190,9 @@ for (const field of [
 	(FieldAbilityComponents[field] ||= {}).argentdevotion =
 		field === 'fairytaleterrain' ? ['armorize', 'swornduty'] : ['armorize'];
 }
+for (const field of ['dragonsdenterrain', 'volcanicterrain', 'infernaleclipseterrain', 'coldeclipseterrain']) {
+	(FieldAbilityComponents[field] ||= {}).calderacore = ['magmaarmor'];
+}
 for (const field of ['icyterrain', 'snowymountainterrain', 'coldeclipseterrain']) {
 	(FieldAbilityComponents[field] ||= {}).mindfreeze = ['icebody'];
 }
@@ -217,7 +220,7 @@ export const ConciseFieldAbilityNotes: Record<string, Record<string, string[]>> 
 		telepathy: ['Speed: 2× on Psychic Field or Psychic Aura.'],
 	},
 	dragonsdenterrain: {
-		magmaarmor: ['On entry: +1 Defense and Sp. Def.', 'Immune to incoming Fire moves.'],
+		magmaarmor: ['Once per switch-in: +1 Defense and Sp. Def.', 'Immune to incoming Fire moves.'],
 		dragonize: ['Converted Normal → Dragon moves: 1.5× power instead of 1.2×.'],
 		berserk: ['Raises the higher of Attack and Sp. Atk: +1 on entry, +2 when an attack crosses half HP. Ties favor Sp. Atk.'],
 		dragonsmaw: [
@@ -234,9 +237,9 @@ export const ConciseFieldAbilityNotes: Record<string, Record<string, string[]>> 
 		],
 	},
 	fairytaleterrain: { dragonize: ['Converted Normal → Dragon moves: 1.5× power instead of 1.2×.'] },
-	volcanicterrain: { magmaarmor: ['On entry: +1 Defense and Sp. Def.'] },
+	volcanicterrain: { magmaarmor: ['Once per switch-in: +1 Defense and Sp. Def.'] },
 	infernaleclipseterrain: {
-		magmaarmor: ['On entry: +1 Defense and Sp. Def.', 'Immune to incoming Fire moves.'],
+		magmaarmor: ['Once per switch-in: +1 Defense and Sp. Def.', 'Immune to incoming Fire moves.'],
 	},
 	coldeclipseterrain: { magmaarmor: ['Can receive frostbite; still cures it afterward.'] },
 };

@@ -70,6 +70,12 @@ Ratings and how they work:
 
 */
 
+function boostFieldArmor(battle: Battle, pokemon: Pokemon) {
+	if (pokemon.m.fieldArmorBoostUsed) return;
+	pokemon.m.fieldArmorBoostUsed = true;
+	battle.boost({ def: 1, spd: 1 }, pokemon, pokemon);
+}
+
 function berserkOffense(pokemon: Pokemon): 'atk' | 'spa' {
 	return pokemon.getStat('atk') > pokemon.getStat('spa') ? 'atk' : 'spa';
 }
@@ -456,6 +462,21 @@ function consumeAccumulationStockpileLayer(battle: Battle, pokemon: Pokemon) {
 }
 
 import { adaptiveMemory, adaptiveDisplay } from '../sim/adaptive-cycle';
+
+function markDesertPivot(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: ActiveMove) {
+	if (damage > 0 && move.selfSwitch && !source.isAlly(target)) {
+		this.effectState.pivot = move.id;
+		this.effectState.pivotTurn = this.turn;
+	}
+}
+
+function flareStep(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: ActiveMove) {
+	if (damage <= 0 || source.isAlly(target) || !move.flags.kick || !source.side.getSideCondition('spikes') ||
+		source.m.flareStepEntry === source.m.ultraRivalryEntryToken) return;
+	source.m.flareStepEntry = source.m.ultraRivalryEntryToken;
+	this.add('-activate', source, 'ability: Raging Flame');
+	removeSpikesLayer(this, source.side);
+}
 
 export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	sushisavvy: {
@@ -2990,48 +3011,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10206,
 	},
 	alchemistsurge: {
-		onNegateImmunity(pokemon, type) {
-			return this.dex.abilities
-				.getHandler('prankster', 'onNegateImmunity')
-				?.call(this, pokemon, type);
-		},
-		onModifyPriority(priority, pokemon, target, move) {
-			return this.dex.abilities
-				.get('prankster')
-				.onModifyPriority?.call(this, priority, pokemon, target, move);
-		},
-		onStart(pokemon) {
-			this.dex.abilities.get('psychicsurge').onStart?.call(this, pokemon);
-		},
-		onSwitchIn(pokemon) {
-			this.dex.abilities.get('psychicsurge').onStart?.call(this, pokemon);
-		},
-		onAfterEachBoost(boost, target, source, effect) {
-			return this.dex.abilities
-				.get('competitive')
-				.onAfterEachBoost?.call(this, boost, target, source, effect);
-		},
-		onModifyMove(move, source, target) {
-			this.dex.abilities.get('hydrabond').onModifyMove?.call(this, move, source, target);
-		},
-		onSourceModifySecondaries(secondaries, target, source, move) {
-			return this.dex.abilities
-				.get('hydrabond')
-				.onSourceModifySecondaries?.call(this, secondaries, target, source, move);
-		},
-		onBasePower(basePower, source, target, move) {
-			const competitiveMod = this.dex.abilities
-				.get('competitive')
-				.onBasePower?.call(this, basePower, source, target, move);
-			const hydraMod = this.dex.abilities
-				.get('hydrabond')
-				.onBasePower?.call(this, basePower, source, target, move);
-			return hydraMod || competitiveMod;
-		},
-		flags: {},
-		name: 'Alchemist Surge',
-		rating: 5,
-		num: 10255,
+		name: 'Alchemist Surge', num: 10255, rating: 4, flags: {},
+	},
+	alchemistsight: {
+		name: 'Alchemist Sight', num: 34171, rating: 4, flags: {},
 	},
 	voidomen: {
 		onStart(pokemon) {
@@ -4494,6 +4477,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.field.isTerrain('dragonsdenterrain')
 			) {
 				this.boost({ [berserkOffense(pokemon)]: 1 }, pokemon, pokemon);
+				if (this.effect.id === 'expiration') this.effectState.berserkCharge = true;
 			}
 		},
 		onDamage(damage, target, source, effect) {
@@ -4540,6 +4524,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 					target,
 					target,
 				);
+				if (this.effect.id === 'expiration') this.effectState.berserkCharge = true;
 			}
 		},
 		flags: {},
@@ -5703,7 +5688,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	desolateland: {
 		onStart(source) {
 			if (this.field.isTerrain('infernaleclipseterrain'))
-				this.boost({ def: 1, spd: 1 }, source, source);
+				boostFieldArmor(this, source);
 			this.field.setWeather('desolateland');
 		},
 		onAnySetWeather(target, source, weather) {
@@ -7545,7 +7530,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	sandsovereign: {
 		onStart(source) {
 			this.dex.abilities.get('sandstream').onStart?.call(this, source);
-			if (this.field.isWeather('sandstorm')) this.field.weatherState.duration = 8;
+			if (this.field.weather === 'sandstorm') this.field.weatherState.duration = 8;
 
 			this.dex.abilities.get('solidrock').onStart?.call(this, source);
 		},
@@ -7594,7 +7579,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	frostsovereign: {
 		onStart(source) {
 			this.field.setWeather('hail', source, this.dex.abilities.get('snowwarning'));
-			if (this.field.isWeather(['hail', 'snow'])) this.field.weatherState.duration = 8;
+			if (['hail', 'snow'].includes(this.field.weather)) this.field.weatherState.duration = 8;
 		},
 		onWeather(target, source, effect) {
 			return this.dex.abilities.get('icebody').onWeather?.call(this, target, source, effect);
@@ -7616,7 +7601,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			this.dex.abilities.get('icebody').onResidual?.call(this, pokemon);
 		},
 		onSourceDamagingHit(damage, target, source, move) {
-			if (damage <= 0 || target.isAlly(source) || !this.movehasType(move, 'Ice')) return;
+			if (damage <= 0 || target.isAlly(source) || !this.movehasType(move, ['Grass', 'Ice'])) return;
 			// Remember the active move: spread targets qualify together, repeat hits do not.
 			const state = source.m;
 			if (state.frostSovereignSpent && state.frostSovereignMove !== move) return;
@@ -10782,7 +10767,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onStart(pokemon) {
 			if (skipPassiveComponent(this, this.effectState.target, 'flamebody')) return;
 			if (this.field.isTerrain('infernaleclipseterrain'))
-				this.boost({ def: 1, spd: 1 }, pokemon, pokemon);
+				boostFieldArmor(this, pokemon);
 		},
 		onDamagingHit(damage, target, source, move) {
 			if (skipPassiveComponent(this, this.effectState.target, 'flamebody')) return;
@@ -12437,6 +12422,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (skipPassiveComponent(this, this.effectState.target, 'harvest')) return;
 			if (
 				this.field.isWeather(['sunnyday', 'desolateland']) ||
+				(this.effect.id === 'evergreen' && this.field.isWeather(['hail', 'snow'])) ||
 				this.field.isTerrain(['grassyterrain', 'flowergarden2']) ||
 				this.randomChance(1, 2)
 			) {
@@ -12450,7 +12436,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				) {
 					pokemon.setItem(pokemon.lastItem);
 					pokemon.lastItem = '';
-					this.add('-item', pokemon, pokemon.getItem(), '[from] ability: Harvest');
+					this.add('-item', pokemon, pokemon.getItem(), this.effect.id === 'evergreen' ? '[from] ability: Evergreen' : '[from] ability: Harvest');
 				}
 			}
 		},
@@ -12980,27 +12966,18 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10413,
 	},
 	desertspirit: {
-		onModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('tintedlens')
-				.onModifyDamage?.call(this, damage, source, target, move);
-		},
-		onStart(pokemon) {
-			this.dex.abilities.get('sandstream').onStart?.call(this, pokemon);
-		},
-		onModifyMove(move) {
-			if (move.category !== 'Status' && this.movehasType(move, 'Ground')) move.forceSTAB = true;
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('overcoat').onImmunity?.call(this, type, pokemon);
-		},
-		onTryHitPriority: 1,
-		onTryHit(target, source, move) {
-			return this.dex.abilities.getHandler('overcoat', 'onTryHit')?.call(this, target, source, move);
+		onSourceDamagingHit: markDesertPivot,
+		onSourceAfterSubDamage: markDesertPivot,
+		onAfterSwitchOut(source, replacement, effect) {
+			if (effect?.effectType === 'Move' && effect.id === this.effectState.pivot &&
+				this.turn === this.effectState.pivotTurn && source.hasAbility('desertspirit') &&
+				source.effectiveWeather() === 'sandstorm') {
+				this.heal(source.baseMaxhp / 8, source, source, this.effect);
+			}
 		},
 		flags: { breakable: 1 },
 		name: 'Desert Spirit',
-		rating: 5,
+		rating: 4,
 		num: 10148,
 	},
 	desertshell: {
@@ -14477,7 +14454,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onStart(pokemon) {
 			if (skipPassiveComponent(this, pokemon, 'magmaarmor')) return;
 			if (this.field.isTerrain(['dragonsdenterrain', 'volcanicterrain', 'infernaleclipseterrain'])) {
-				this.boost({ def: 1, spd: 1 }, pokemon, pokemon);
+				boostFieldArmor(this, pokemon);
 			}
 		},
 		onTryHit(target, source, move) {
@@ -19942,46 +19919,16 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10142,
 	},
 	tremor: {
-		onBasePowerPriority: 21,
-		onBasePower(basePower, attacker, defender, move) {
-			let modifier = move.flags['sound'] ? 1.5 : 1;
-			if (
-				(this.field.isWeather('sandstorm') ||
-					this.field.isTerrain('desertterrain') ||
-					this.field.isTerrain('ashenbeachterrain')) &&
-					(this.movehasType(move, 'Rock') ||
-						this.movehasType(move, 'Ground') ||
-						this.movehasType(move, 'Steel'))
-			) {
-				modifier *= 1.3;
+		onModifyMove(move, pokemon) {
+			if (!move.flags.sound || move.category === 'Status') return;
+			move.ignoreScreens = true;
+			if (!move.flags.megasignature) {
+				move.overrideOffensiveStat = pokemon.getStat('atk') >= pokemon.getStat('spa') ? 'atk' : 'spa';
 			}
-			if (modifier !== 1) return this.chainModify(modifier);
-		},
-		onAllyBasePowerPriority: 8,
-		onAllyBasePower(basePower, attacker, defender, move) {
-			if (attacker === this.effectState.target) return;
-			return this.dex.abilities
-				.get('resonanceforce')
-				.onAllyBasePower?.call(this, basePower, attacker, defender, move);
-		},
-		onModifyMove(move, pokemon, target) {
-			this.dex.abilities.get('resonanceforce').onModifyMove?.call(this, move, pokemon, target);
-		},
-		onModifySTAB(stab, source, target, move) {
-			if (move.type === 'Bug') return Math.max(stab, 1.5);
-		},
-		onAnyTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('resonanceforce', 'onAnyTryHit')
-				?.call(this, target, source, move);
-		},
-		onImmunity(type, pokemon) {
-			if (type === 'Ground') return false;
-			return this.dex.abilities.get('sandforce').onImmunity?.call(this, type, pokemon);
 		},
 		flags: {},
 		name: 'Tremor',
-		rating: 4,
+		rating: 3.5,
 		num: 10017,
 	},
 	resonanceforce: {
@@ -20173,53 +20120,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10034,
 	},
 	blazingtempo: {
-		onStart(pokemon) {
-			this.dex.abilities.get('magmaarmor').onStart?.call(this, pokemon);
-			this.dex.abilities.get('keeneye').onStart?.call(this, pokemon);
-		},
-		onUpdate(pokemon) {
-			return this.dex.abilities.get('magmaarmor').onUpdate?.call(this, pokemon);
-		},
-		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('magmaarmor', 'onTryHit')
-				?.call(this, target, source, move);
-		},
-		onSourceModifyAtkPriority: 6,
-		onSourceModifyAtk(atk, attacker, defender, move) {
-			return this.dex.abilities
-				.get('magmaarmor')
-				.onSourceModifyAtk?.call(this, atk, attacker, defender, move);
-		},
-		onSourceModifySpAPriority: 5,
-		onSourceModifySpA(spa, attacker, defender, move) {
-			return this.dex.abilities
-				.get('magmaarmor')
-				.onSourceModifySpA?.call(this, spa, attacker, defender, move);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('magmaarmor').onImmunity?.call(this, type, pokemon);
-		},
-		onTryBoost(boost, target, source, effect) {
-			return this.dex.abilities.get('keeneye').onTryBoost?.call(this, boost, target, source, effect);
-		},
-		onModifyMove(move, pokemon, target) {
-			return this.dex.abilities.get('keeneye').onModifyMove?.call(this, move, pokemon, target);
-		},
-		onResidual(pokemon) {
-			return this.dex.abilities.get('speedboost').onResidual?.call(this, pokemon);
-		},
-		onBasePower(basePower, attacker, defender, move) {
-			// Nested composite calls must not apply Proficient twice.
-			if (this.effect.id === 'blazingtempo')
-				this.dex.abilities
-					.get('proficient')
-					.onBasePower?.call(this, basePower, attacker, defender, move);
-		},
-		flags: {},
-		name: 'Blazing Tempo',
-		rating: 4.5,
+		name: 'Raging Flame',
 		num: 10035,
+		rating: 2.5,
+		flags: {},
+		onSourceDamagingHit: flareStep,
+		onSourceAfterSubDamage: flareStep,
 	},
 	ragingcurrent: {
 		onBasePowerPriority: 22,
@@ -20339,43 +20245,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10038,
 	},
 	calderacore: {
-		onModifyMovePriority: 1,
-		onModifyMove(move, pokemon, target) {
-			return this.dex.abilities.get('sheerforce').onModifyMove?.call(this, move, pokemon, target);
-		},
-		onBasePowerPriority: 21,
-		onBasePower(basePower, pokemon, target, move) {
-			return this.dex.abilities
-				.get('sheerforce')
-				.onBasePower?.call(this, basePower, pokemon, target, move);
-		},
-		onStart(pokemon) {
-			this.dex.abilities.get('drought').onStart?.call(this, pokemon);
-			this.dex.abilities.get('magmaarmor').onStart?.call(this, pokemon);
-		},
-		onUpdate(pokemon) {
-			return this.dex.abilities.get('magmaarmor').onUpdate?.call(this, pokemon);
-		},
-		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('magmaarmor', 'onTryHit')
-				?.call(this, target, source, move);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('magmaarmor').onImmunity?.call(this, type, pokemon);
-		},
-		onSourceModifyAtkPriority: 6,
-		onSourceModifyAtk(atk, attacker, defender, move) {
-			return this.dex.abilities
-				.get('magmaarmor')
-				.onSourceModifyAtk?.call(this, atk, attacker, defender, move);
-		},
-		onSourceModifySpAPriority: 5,
-		onSourceModifySpA(spa, attacker, defender, move) {
-			return this.dex.abilities
-				.get('magmaarmor')
-				.onSourceModifySpA?.call(this, spa, attacker, defender, move);
-		},
 		onSourceModifyDamage(damage, source, target, move) {
 			return this.dex.abilities.get('solidrock').onSourceModifyDamage?.call(this, damage, source, target, move);
 		},
@@ -21857,16 +21726,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10141,
 	},
 	razorcurrent: {
-		onStart(pokemon) {
-			this.dex.abilities.get('drizzle').onStart?.call(this, pokemon);
-		},
 		onBasePower(basePower, source, target, move) {
 			return this.dex.abilities
 				.get('strongjaw')
 				.onBasePower?.call(this, basePower, source, target, move);
-		},
-		onResidual(pokemon) {
-			return this.dex.abilities.get('speedboost').onResidual?.call(this, pokemon);
 		},
 		flags: {},
 		name: 'Razor Current',
@@ -21876,7 +21739,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	rainsovereign: {
 		onStart(pokemon) {
 			this.field.setWeather('raindance', pokemon, this.dex.abilities.get('rainsovereign'));
-			if (this.field.isWeather('raindance')) this.field.weatherState.duration = 8;
+			if (this.field.weather === 'raindance') setSovereignDuration(this);
 		},
 		onModifyMove(move) {
 			if (['Electric', 'Water', 'Flying'].includes(move.type)) move.forceSTAB = true;
@@ -23318,7 +23181,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onStart(pokemon) {
 			this.field.setWeather('deltastream', pokemon, this.dex.abilities.get('stormsovereign'));
-			if (this.field.isWeather('deltastream')) this.field.weatherState.duration = 8;
+			if (this.field.weather === 'deltastream') this.field.weatherState.duration = 8;
 			this.dex.abilities.get('keeneye').onStart?.call(this, pokemon);
 		},
 		flags: { breakable: 1 },
@@ -25756,28 +25619,10 @@ Abilities.fossilfrenzy.onUpdate = function (pokemon) {
 };
 
 Abilities.evergreen = {
+	...Abilities.harvest,
 	name: 'Evergreen',
 	num: 11285,
 	rating: 3,
-	flags: {},
-	onResidualOrder: 28,
-	onResidualSubOrder: 2,
-	onResidual(pokemon) {
-		if (this.field.isWeather(['hail', 'snow']) || this.randomChance(1, 2)) {
-			if (
-				pokemon.hp &&
-				!pokemon.item &&
-				(this.dex.items.get(pokemon.lastItem).isBerry ||
-					['telluricseed', 'syntheticseed', 'elementalseed', 'magicalseed'].includes(
-						pokemon.lastItem,
-					))
-			) {
-				pokemon.setItem(pokemon.lastItem);
-				pokemon.lastItem = '' as ID;
-				this.add('-item', pokemon, pokemon.getItem(), '[from] ability: Evergreen');
-			}
-		}
-	},
 };
 Abilities.battlegrip = {
 	...Abilities.moxie,
@@ -26749,9 +26594,6 @@ for (const id of ['spiralevolution', 'toxicevolution', 'mythicscale'] as const) 
 // Explicit exclusive Mega package extraction; primitives remain available to other holders.
 delete Abilities.parentalbond.onAnyModifyDamage;
 delete Abilities.ironwill.onDamage;
-delete Abilities.calderacore.onModifyMove;
-delete Abilities.calderacore.onBasePower;
-delete Abilities.razorcurrent.onBasePower;
 Abilities.hauntingveil = {
 	...Abilities.cursedbody,
 	onModifyMove: Abilities.infiltrator.onModifyMove,
@@ -26804,7 +26646,8 @@ installShelterAuditReworks(Abilities);
 
 import { installSignaturePassiveAbilities } from './signature-passive-abilities';
 installSignaturePassiveAbilities(Abilities);
-import { installApprovedSovereigns } from './sovereign-approved';
+import { setSovereignDuration } from './sovereign-approved-data';
+import { installApprovedSovereigns, installSovereignKits } from './sovereign-approved';
 installApprovedSovereigns(Abilities);
 
 import { installUltraInstinctRework, ultraInstinctBoostsPower } from './ultra-instinct-rework';
@@ -27659,7 +27502,7 @@ composeSelectedAbility(Abilities, 'monarchofice', ['competitive']);
 composeSelectedAbility(Abilities, 'emperorsresolve', ['competitive']);
 composeSelectedAbility(Abilities, 'burningego', ['flamebody', 'magmaarmor']);
 composeSelectedAbility(Abilities, 'queensguard', ['shedskin', 'intimidate']);
-composeSelectedAbility(Abilities, 'shadowcurrent', ['technician', 'anticipation', 'infiltrator']);
+composeSelectedAbility(Abilities, 'shadowcurrent', ['anticipation', 'infiltrator']);
 composeSelectedAbility(Abilities, 'perfectstriker', ['striker', 'libero']);
 composeSelectedAbility(Abilities, 'wrathshield', ['dauntlessshield', 'selfrepair']);
 composeSelectedAbility(Abilities, 'unboundblaze', ['dragonize', 'berserk'], true);
@@ -27964,8 +27807,10 @@ installReserveAbilities(Abilities);
 import { installLegendaryAbilities } from './legendary-abilities';
 installLegendaryAbilities(Abilities);
 import { installCalderaPressure } from './caldera-pressure';
-installCalderaPressure(Abilities.calderacore);
+installCalderaPressure(Abilities.calderacore, Abilities.magmaarmor);
 import { installBankedPressure } from './banked-pressure';
+Abilities.razorcurrent.onDamagingHitOrder = Abilities.roughskin.onDamagingHitOrder;
+Abilities.razorcurrent.onDamagingHit = Abilities.roughskin.onDamagingHit;
 installBankedPressure(Abilities);
 import { LycanrocAbilities } from './lycanroc-abilities';
 Object.assign(Abilities, LycanrocAbilities);
@@ -27978,6 +27823,39 @@ Object.assign(Abilities.malicewell, {
 	onResidual: pyre.onResidual,
 	onSourceDamagingHit: pyre.onSourceDamagingHit,
 });
-composeSelectedAbility(Abilities, 'soulcremation', ['soulsiphon', 'malicewell', 'hauntedwick']);
+composeSelectedAbility(Abilities, 'soulcremation', ['soulsiphon', 'malicewell', 'berserk']);
 
 for (const id of StarterPackageTextIds) Object.assign(Abilities[id as ID], NovemberFinalDescriptions[id]);
+
+installSovereignKits(Abilities);
+for (const id of ['evergreen', 'sandsovereign', 'frostsovereign', 'stormsovereign']) {
+	Object.assign(Abilities[id as ID], NovemberFinalDescriptions[id]);
+}
+
+import { installMegaChargePerks, megaChargePerks } from './mega-charge-perks';
+installMegaChargePerks(Abilities);
+for (const id of Object.keys(megaChargePerks)) Object.assign(Abilities[id as ID], NovemberFinalDescriptions[id]);
+
+composeSelectedAbility(Abilities, 'alchemistsurge', ['prankster', 'friendguard'], true);
+composeSelectedAbility(Abilities, 'alchemistsight', ['competitive', 'superluck'], true);
+
+const desertPivot = Abilities.desertspirit.onAfterSwitchOut;
+composeSelectedAbility(Abilities, 'desertspirit', ['sandstream', 'overcoat'], true);
+Object.assign(Abilities.desertspirit, {
+	onSourceDamagingHit: markDesertPivot, onSourceAfterSubDamage: markDesertPivot, onAfterSwitchOut: desertPivot,
+});
+
+Abilities.desertspirit.onModifyMove = function (move) {
+	if (move.category !== 'Status' && this.movehasType(move, 'Ground')) move.forceSTAB = true;
+};
+
+const modifyTremorSound = Abilities.tremor.onModifyMove;
+composeSelectedAbility(Abilities, 'tremor', ['resonanceforce', 'shielddust'], true);
+Abilities.tremor.onModifyMove = modifyTremorSound;
+const alliedResonance = Abilities.tremor.onAllyBasePower!;
+Abilities.tremor.onAllyBasePower = function (power, source, target, move) {
+	if (source !== this.effectState.target) return alliedResonance.call(this, power, source, target, move);
+};
+
+import { installSignaturePressure } from './signature-pressure';
+installSignaturePressure(Abilities);

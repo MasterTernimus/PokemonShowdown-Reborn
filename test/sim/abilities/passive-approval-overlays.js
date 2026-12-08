@@ -670,7 +670,7 @@ exports.passives = expected =>
 		cinderacegmax: { 0: 'Grand Striker' },
 		rillaboomgmax: { 0: 'Grand Rhythm' },
 		inteleongmax: { 0: 'Grand Marksman' },
-		hydreigon: { 1: 'Strings of Ruin' },
+		hydreigon: { 1: 'Puppet Strings' },
 		slowkinggalar: { 1: 'Own Tempo' },
 		conkeldurr: { 0: 'Guts', 1: 'Stamina' },
 		farigiraf: { 1: 'Twin Focus' },

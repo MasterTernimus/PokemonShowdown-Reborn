@@ -127,8 +127,8 @@ describe('Approved Mega component/passive splits', () => {
 		assert.equal(p.status, ''); battle.destroy(); battle = null;
 		const [g] = setup('Glalie-Mega', 'Freezer Burn'); assert.equal(g.isGrounded(), null);
 	});
-	it('keeps Sheer Force secondary removal and Life Orb recoil suppression as passive mechanics', () => {
-		const [p, q] = setup('Camerupt-Mega', 'Caldera Core'); p.setItem('lifeorb'); p.addVolatile('gastroacid');
+	it('keeps Sheer Force secondary removal and Life Orb recoil suppression through Caldera Core', () => {
+		const [p, q] = setup('Camerupt-Mega', 'Caldera Core'); p.setItem('lifeorb');
 		p.hp = p.maxhp = p.baseMaxhp = 10000; q.hp = q.maxhp = q.baseMaxhp = 10000;
 		const move = Dex.getActiveMove('flamethrower'); battle.runEvent('ModifyMove', p, q, move, move);
 		assert.equal(move.secondaries, undefined); assert(move.hasSheerForce);
@@ -149,7 +149,7 @@ describe('Approved Mega component/passive splits', () => {
 	});
 	for (const [species, ability, move] of [
 		['Mawile-Mega', 'Huge Power', 'Crunch'], ['Starmie-Mega', 'Pure Power', 'Tackle'],
-		['Sharpedo-Mega', 'Strong Jaw', 'Crunch'], ['Camerupt-Mega', 'Sheer Force', 'Flamethrower'],
+		['Sharpedo-Mega', 'Speed Boost', 'Crunch'], ['Camerupt-Mega', 'Sheer Force', 'Flamethrower'],
 		['Gallade-Mega', 'Sharpness', 'Psycho Cut'], ['Pinsir-Mega', 'Aerilate', 'Tackle'],
 		['Altaria-Mega', 'Pixilate', 'Tackle'], ['Glalie-Mega', 'Refrigerate', 'Tackle'],
 		['Lucario-Mega', 'Adaptability', 'Aura Sphere'], ['Metagross-Mega', 'Tough Claws', 'Tackle'],

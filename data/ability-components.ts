@@ -26,7 +26,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	// Brute Force delegates power/recoil callbacks; it does not grant full Reckless/Rock Head field identities.
 	burningrage: ['bruteforce', 'ironfist'],
 	terragift: ['hospitality', 'unaware', 'proficient'],
-	blazingtempo: ['proficient', 'speedboost', 'striker', 'magmaarmor', 'keeneye'],
+	blazingtempo: ['earlybird'],
 	verdantdrake: ['proficient', 'dualwield', 'regenerator', 'lightningrod', 'limber'],
 	mightyjaw: ['proficient'],
 	blazingmane: ['flashfire'],
@@ -98,7 +98,8 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	soulstrike: [],
 	mountainhunger: ['sapsipper', 'thickfat', 'earlybird'],
 	astralwatcher: ['prankster', 'defragment', 'frisk'],
-	alchemistsurge: ['psychicsurge', 'competitive', 'hydrabond', 'prankster'],
+	alchemistsurge: ['prankster', 'friendguard'],
+	alchemistsight: ['competitive', 'superluck'],
 	lunarorbit: ['magicbounce', 'serenegrace', 'triage', 'magicguard'],
 	territorial: ['unnerve', 'stamina', 'guarddog'],
 	treasuretitan: ['filter', 'eartheater', 'heavymetal', 'intimidate'],
@@ -124,7 +125,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	bullrush: ['violentrush', 'intimidate'],
 	safeharbor: ['icebody', 'waterabsorb', 'hydration'],
 	ironvise: ['toughclaws', 'decoypincers'],
-	razorcurrent: ['drizzle', 'strongjaw', 'speedboost'],
+	razorcurrent: ['strongjaw', 'roughskin'],
 	longreach: [],
 	paradoxengine: [],
 	greatmarsh: ['dryskin', 'adaptability', 'toxicchain'],
@@ -175,18 +176,18 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	mythicscale: ['marvelscale', 'levitate', 'compoundeyes', 'shielddust'],
 	aurainstinct: ['adaptability', 'dualwield', 'secondwind'],
 	wrathshield: ['bulletproof', 'dauntlessshield', 'selfrepair', 'proficient'],
-	shadowcurrent: ['protean', 'technician', 'anticipation', 'infiltrator', 'proficient'],
+	shadowcurrent: ['anticipation', 'infiltrator'],
 	astralwitchcraft: ['levitate', 'magicguard', 'serenegrace'],
 	ragingcurrent: ['swiftswim', 'dryskin', 'stamina', 'proficient'],
-	calderacore: ['magmaarmor', 'sheerforce', 'drought', 'solidrock'],
+	calderacore: ['solidrock', 'magmaarmor'],
 	doublestrike: ['ironfist', 'technician', 'skilllink'],
 	siegelauncher: ['stalwart', 'proficient'],
-	soulcremation: ['soulsiphon', 'malicewell', 'hauntedwick'],
+	soulcremation: ['soulsiphon', 'malicewell', 'berserk'],
 	malicewell: ['flamebody'],
 
 	deserttyrant: ['sandstream'],
-	desertspirit: ['levitate', 'sandstream', 'overcoat', 'tintedlens'],
-	tremor: ['levitate', 'resonanceforce', 'sandforce'],
+	desertspirit: ['sandstream', 'overcoat'],
+	tremor: ['resonanceforce', 'shielddust'],
 	desertshell: ['skilllink', 'sandstream'],
 	riptideclaws: ['swiftswim', 'toughclaws', 'shellarmor', 'moldbreaker'],
 	fossilfrenzy: ['klutz'],
@@ -724,13 +725,10 @@ AbilityComponents.grapplingclaws = ['toughclaws'];
 
 AbilityComponents.baitedbloom = ['gluttony', 'regenerator'];
 AbilityComponents.sunsovereign = [...AbilityComponents.sunsovereign, 'intimidate'];
-AbilityComponents.stormsovereign = AbilityComponents.stormsovereign
-	.filter(id => id !== 'keeneye')
-	.concat('updraft');
-AbilityComponents.sandsovereign = AbilityComponents.sandsovereign.filter(
-	id => id !== 'mountainbreaker',
-);
-AbilityComponents.frostsovereign = [...AbilityComponents.frostsovereign, 'soundproof'];
+import { SovereignPairs } from './sovereign-approved-data';
+AbilityComponents.stormsovereign = SovereignPairs.stormsovereign;
+AbilityComponents.sandsovereign = ['sandstream', ...SovereignPairs.sandsovereign];
+AbilityComponents.frostsovereign = ['snowwarning', ...SovereignPairs.frostsovereign];
 
 AbilityComponents.burningspirit = ['ultrainstinct', 'magmaarmor'];
 AbilityComponents.venompincer = ['poisontouch'];
@@ -825,7 +823,7 @@ AbilityComponents.scatterbrain = ['oblivious', 'unaware'];
 
 AbilityComponents.reinflate = ['punkrock'];
 AbilityComponents.cushionchorus = ['friendguard', 'aromaveil'];
-AbilityComponents.perfectapple = ['purepower', 'selfsufficient', 'angershell'];
+AbilityComponents.perfectapple = ['purepower', 'angershell'];
 AbilityComponents.boundspirits = ['prankster', 'magicguard'];
 AbilityComponents.keystoneseal = ['cursedbody', 'pressure'];
 
@@ -964,7 +962,7 @@ AbilityComponents.burningego = ['flamebody', 'magmaarmor'];
 AbilityComponents.monarchofice = ['competitive'];
 AbilityComponents.emperorsresolve = ['competitive'];
 AbilityComponents.queensguard = ['shedskin', 'intimidate'];
-AbilityComponents.shadowcurrent = ['technician', 'anticipation', 'infiltrator'];
+AbilityComponents.shadowcurrent = ['anticipation', 'infiltrator'];
 AbilityComponents.perfectstriker = ['striker', 'libero'];
 AbilityComponents.falsebouquet = ['prankster'];
 AbilityComponents.plasmaeruption = [];
@@ -990,7 +988,7 @@ AbilityComponents.glacialprime = ['slushrush', 'refrigerate'];
 AbilityComponents.apexpredator = ['windrider', 'toughclaws'];
 
 AbilityComponents.carryon = ['innerfocus', 'healer'];
-AbilityComponents.expiration = ['stringsofruin'];
+AbilityComponents.expiration = ['hydrabond', 'berserk'];
 AbilityComponents.abyssalrebirth = ['hydrabond', 'levitate'];
 AbilityComponents.primevalskull = ['rockhead'];
 AbilityComponents.primevalshield = [];
@@ -1061,7 +1059,7 @@ if (!AbilityComponents.lunarorbit.includes('serenegrace'))
 
 AbilityComponents.cosmicanalysis = ['analytic', 'naturalcure'];
 
-AbilityComponents.evergreen = [];
+AbilityComponents.evergreen = ['harvest'];
 AbilityComponents.scavenger = [];
 
 Object.assign(AbilityComponents, {

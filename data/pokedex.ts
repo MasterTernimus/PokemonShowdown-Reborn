@@ -1833,7 +1833,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 	alakazam: {
 		num: 65,
 		name: 'Alakazam',
-		types: ['Psychic', 'Dark'],
+		types: ['Psychic'],
 		genderRatio: { M: 0.75, F: 0.25 },
 		baseStats: { hp: 80, atk: 50, def: 50, spa: 135, spd: 95, spe: 120 },
 		abilities: { 0: 'Insomnia', 1: 'Grandmaster', H: 'Magic Guard', S: 'Aevian Discipline' },
@@ -1852,7 +1852,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Alakazam-Mega',
 		baseSpecies: 'Alakazam',
 		forme: 'Mega',
-		types: ['Psychic', 'Dark'],
+		types: ['Psychic'],
 		genderRatio: { M: 0.75, F: 0.25 },
 		baseStats: { hp: 80, atk: 55, def: 60, spa: 175, spd: 105, spe: 155 },
 		abilities: { 0: 'Perfect Foresight' },
@@ -4108,7 +4108,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Mega',
 		types: ['Fire', 'Electric'],
 		genderRatio: { M: 0.875, F: 0.125 },
-		baseStats: { hp: 78, atk: 127, def: 78, spa: 137, spd: 85, spe: 130 },
+		baseStats: { hp: 78, atk: 127, def: 83, spa: 137, spd: 90, spe: 120 },
 		abilities: { 0: 'Plasma Eruption' },
 		heightm: 1.7,
 		weightkg: 79.5,
@@ -9547,7 +9547,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel', 'Psychic'],
 		gender: 'N',
 		baseStats: { hp: 67, atk: 89, def: 116, spa: 89, spd: 116, spe: 33 },
-		abilities: { 0: 'Elevate', 1: 'Defragment', H: 'Reflector' },
+		abilities: { 0: 'Elevate', 1: 'Heavy Metal', H: 'Misaligned Stars', S: 'Reflector' },
 		heightm: 1.3,
 		weightkg: 187,
 		color: 'Green',
@@ -10432,7 +10432,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Dusknoir',
 		types: ['Ghost', 'Dark'],
 		baseStats: { hp: 65, atk: 120, def: 135, spa: 70, spd: 135, spe: 45 },
-		abilities: { 0: 'Requiem', 1: 'Pressure', H: 'Soul Reaver' },
+		abilities: { 0: 'Requiem', 1: 'Pressure', H: 'Iron Fist' },
 		heightm: 2.2,
 		weightkg: 106.6,
 		color: 'Black',
@@ -13852,7 +13852,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		baseSpecies: 'Hydreigon',
 		forme: 'Mega',
 		types: ['Dark', 'Dragon'],
-		baseStats: { hp: 92, atk: 110, def: 125, spa: 130, spd: 125, spe: 118 },
+		baseStats: { hp: 92, atk: 130, def: 100, spa: 130, spd: 130, spe: 118 },
 		abilities: { 0: 'Expiration' },
 		heightm: 1.8,
 		weightkg: 160,
@@ -15208,7 +15208,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Psychic', 'Dark'],
 		gender: 'F',
 		baseStats: { hp: 74, atk: 48, def: 76, spa: 143, spd: 101, spe: 124 },
-		abilities: { 0: 'Alchemist Surge' },
+		abilities: { 0: 'Alchemist Sight' },
 		heightm: 0.8,
 		weightkg: 10.1,
 		color: 'White',
@@ -24793,7 +24793,7 @@ Pokedex.cradily.abilities!.H = 'Primeval Hunger';
 Pokedex.skarmory.abilities![0] = 'Fresh Plumage';
 
 // Regular components of Soul Cremation; Soul Fire remains a special event ability.
-Pokedex.chandelure.abilities = { 0: 'Soul Siphon', 1: 'Malice Well', H: 'Haunted Wick', S: 'Soul Fire' };
+Pokedex.chandelure.abilities = { 0: 'Soul Siphon', 1: 'Malice Well', H: 'Berserk', S: 'Soul Fire' };
 
 Pokedex.noctowl.abilities![1] = 'Night Watch';
 Pokedex.tropius.abilities![0] = 'Fruitful Bough';
@@ -25275,7 +25275,7 @@ for (const id of ['cramorant', 'cramorantgulping', 'cramorantgorging'] as const)
 	Pokedex[id].abilities = { 0: 'Bottomless Gullet', 1: 'Dive Fisher', H: 'Scatterbrain' };
 Pokedex.kommoo.abilities!.H = 'Scale Rhythm';
 
-Pokedex.wigglytuff.abilities = { 0: 'Cushion Chorus', 1: 'Reinflate', H: 'Perfect Apple' };
+Pokedex.wigglytuff.abilities = { 0: 'Fluffy', 1: 'Punk Rock', H: 'Perfect Apple' };
 Pokedex.decidueye.abilities!.H = 'Canopy Archer';
 Pokedex.spiritomb.abilities = { 0: 'Keystone Seal', 1: 'Bound Spirits', H: 'Misaligned Stars' };
 
@@ -25352,7 +25352,7 @@ for (const id of ['mimikyu', 'mimikyubusted', 'mimikyutotem', 'mimikyubustedtote
 for (const id of ['aegislash', 'aegislashblade'] as const)
 	Pokedex[id].abilities = { 0: 'Stalwart', 1: 'Cursed Body', H: 'Misaligned Stars' };
 
-Pokedex.hydreigon.abilities = { 0: 'Dark Aura', 1: 'Strings of Ruin', H: 'False Liberation' };
+Pokedex.hydreigon.abilities = { 0: 'Intimidate', 1: 'Puppet Strings', H: 'Dark Aura' };
 
 Pokedex.meloetta.abilities = { 0: 'Songstress' };
 Pokedex.meloettapirouette.abilities = { 0: 'Dancer' };
@@ -25693,8 +25693,8 @@ for (const [skinId, counterpartId] of Object.entries(CosmeticBattleCounterparts)
 // Approved combat-sequence ability slots.
 Pokedex.lucario.abilities[1] = 'Convergence';
 Pokedex.metagross.abilities![0] = 'Convergence';
-Pokedex.bronzong.abilities!.H = 'Misaligned Stars';
 Pokedex.bronzong.abilities!.S = 'Reflector';
+Pokedex.bronzongrejuv.abilities = { ...Pokedex.bronzong.abilities! };
 Pokedex.claydol.abilities![0] = 'Misaligned Stars';
 Pokedex.dusknoir.abilities![1] = 'Misaligned Stars';
 Pokedex.mienshao.abilities![0] = 'Frame Perfect';
@@ -25708,10 +25708,9 @@ Pokedex.pinsir.abilities![1] = 'Iron Maiden';
 // November 16 approved slots and typing; preserve each unrelated form's choices.
 Pokedex.beedrill.abilities![0] = 'Swarm';
 Pokedex.arbokmegay.types = ['Poison'];
-Pokedex.clefable.abilities = { 0: 'Void Promise', 1: 'Friend Guard', H: 'Unaware' };
+Pokedex.clefable.abilities = { 0: 'Void Promise', 1: 'Magic Guard', H: 'Unaware' };
 Pokedex.venomoth.abilities = { 0: 'Prism Wings', 1: 'Psychic Surge', H: 'Corrosion' };
 Pokedex.gengar.abilities!.H = 'Bad Dreams';
-Pokedex.hydreigon.abilities.H = 'Mold Breaker';
 for (const [skin, base] of Object.entries(CosmeticBattleCounterparts)) {
 	if (['beedrill', 'arbokmegay', 'clefable', 'venomoth', 'gengar', 'hydreigon'].includes(base)) {
 		Pokedex[skin as ID].abilities = { ...Pokedex[base as ID].abilities! };

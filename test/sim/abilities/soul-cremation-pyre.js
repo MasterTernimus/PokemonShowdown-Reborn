@@ -101,7 +101,7 @@ describe('Soul Cremation with Soul Pyre', () => {
 	});
  for (const [species, ability, heals] of [
   ['Chandelure', 'Malice Well', true],
-  ['Chandelure', 'Haunted Wick', false],
+  ['Chandelure', 'Berserk', false],
   ['Chandelure', 'Soul Siphon', false],
   ['Chandelure', 'Soul Fire', false],
   ['Chandelure-Mega', 'Soul Cremation', true],
@@ -120,8 +120,8 @@ describe('Soul Cremation with Soul Pyre', () => {
   holder.hp = 1;
   b.makeChoices('move splash, move splash', 'move splash, move splash');
   assert.equal(holder.hp, 1 + (heals ? Math.floor(holder.baseMaxhp / 8) : 0));
-  const boosted = ability === 'Haunted Wick' || ability === 'Soul Cremation';
-  holder.hp = holder.maxhp;
+  const boosted = ability === 'Berserk' || ability === 'Soul Cremation';
+  holder.hp = Math.floor(holder.maxhp / 2) + 1;
   b.actions.runMove('watergun', b.p2.active[0], b.p2.active[0].getLocOf(holder), {externalMove: true});
   assert(holder.hp > 0);
   assert.equal(holder.boosts.spa, boosted ? 1 : 0);

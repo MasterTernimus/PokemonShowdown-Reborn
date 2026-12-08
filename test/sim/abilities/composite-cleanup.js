@@ -409,7 +409,8 @@ describe('Composite ability cleanup', () => {
 		battle.makeChoices('team 1', 'team 1');
 		const pokemon = battle.p1.active[0];
 		const composites = {
-			alchemistsurge: ['psychicsurge', 'competitive', 'hydrabond', 'prankster'],
+			alchemistsurge: ['prankster', 'friendguard'],
+			alchemistsight: ['competitive', 'superluck'],
 			apexpredator: ['windrider', 'toughclaws'],
 			alloycore: ['magicguard', 'selfsufficient', 'stalwart'],
 			ancientbloom: ['pollenbloom', 'friendguard'],
@@ -433,8 +434,8 @@ describe('Composite ability cleanup', () => {
 			relentlesshunt: ['roughskin'],
 			omenedge: ['sharpness', 'pressure'],
 			ragingcurrent: ['swiftswim', 'dryskin', 'stamina'],
-			shadowcurrent: ['protean', 'technician', 'anticipation', 'infiltrator'],
-			calderacore: ['magmaarmor', 'drought', 'solidrock'],
+			shadowcurrent: ['anticipation', 'infiltrator'],
+			calderacore: ['magmaarmor', 'solidrock'],
 			doublestrike: ['technician', 'skilllink'],
 			ragingoverlord: ['ragingstorm', 'supremeoverlord', 'moldbreaker'],
 			riotamp: ['galvanize', 'resonanceforce', 'voltabsorb'],
@@ -470,8 +471,8 @@ describe('Composite ability cleanup', () => {
 		pokemon.setAbility('calderacore', pokemon, battle.dex.abilities.get('noability'), true);
 		const calderaMove = battle.dex.getActiveMove('flamethrower');
 		battle.singleEvent('ModifyMove', pokemon.getAbility(), pokemon.abilityState, calderaMove, pokemon);
-		assert.equal(calderaMove.hasSheerForce, undefined);
-		assert(!pokemon.hasAbility('sheerforce'));
+		assert(!calderaMove.hasSheerForce);
+		assert(pokemon.hasAbility('magmaarmor'));
 		assert.deepEqual(battle.dex.species.get('Coalossal-Gmax').passives, ['flashfire']);
 	});
 

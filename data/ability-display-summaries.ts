@@ -1,3 +1,4 @@
+import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import { AbilityDescriptionOverrides, StarterPackageTextIds } from './ability-descriptions';
 /** Reviewed compact display text. Never used for battle identity or callback dispatch. */
 export const AbilityDisplaySummaries: Record<string, string> = {
@@ -77,7 +78,8 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	crueltag: 'Combines the listed abilities.',
 	cruelshell: 'Combines the listed abilities.',
 	spiralevolution: 'Combines the listed abilities.',
-	alchemistsurge: 'Combines the listed abilities.',
+	alchemistsurge: FlygonMeowsticText.alchemistsurge.shortDesc,
+	alchemistsight: FlygonMeowsticText.alchemistsight.shortDesc,
 	voidomen:
 		'First applied secondary each entry wards the holder or an ally against one opposing stat-drop event.',
 	greatmarsh: 'Reveals threats; rain/field healing; stronger STAB; hits may badly poison.',
@@ -178,7 +180,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	perfectforesight: 'Ability copy; Miracle Eye; stored attacks; once-per-battle Mega screens.',
 	doomwarning: 'Magic Bounce + Magic Guard; fainting sets Doom Desire against each foe.',
 	perfectego: November16BalanceDescriptions.perfectego.shortDesc,
-	heavenlychorus: 'Sound hits boost Attack/Sp. Atk then Speed, heal as charges build, and power a team-healing chorus.',
+	heavenlychorus: 'Sound hits clear Taunt and confusion, then guard against special attacks and ready a team heal.',
 	mourningsnow:
 		'8-turn Hail/Veil; frostbite and Disable; snow healing; FFA faint healing; two-turn faint Curse.',
 	venombastion:
@@ -245,7 +247,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'Blocks foe stat drops; bypasses screens/Substitute; extra hits, or 1.2x power for signature moves.',
 	divinemockery: 'Water STAB.',
 	truehydra: 'Combines the listed abilities.',
-	desertspirit: 'Ground moves get STAB.',
+	desertspirit: FlygonMeowsticText.desertspirit.shortDesc,
 	desertshell:
 		'1.5x multi-hit power; Half Fire attacking stats and burn damage; Summons sandstorm on entry.',
 	voidtyrant: 'Once per battle, Draco Meteor clears its negative stages before White Herb is needed.',
@@ -314,7 +316,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	riftdancer:
 		'Sun Speed boost; copies dances; stronger Grass moves; once-battle half-HP guard and growing Flower Garden.',
 	royalsun: 'Summons sun and gains fallen-ally effects up to the five-faint cap.',
-	tremor: 'Bug STAB; stronger allied sound moves; stronger Rock/Ground/Steel moves in sand fields.',
+	tremor: FlygonMeowsticText.tremor.shortDesc,
 	verdantdrake: 'Combines the listed abilities.',
 	wrathshield:
 		'Blocks bullet/pulse moves; entry Defense boost; end-turn healing; switching cures status.',
@@ -326,7 +328,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	ragingcurrent: 'Combines the listed abilities.',
 	toxicbloom: 'Verdant Monarch; all moves have 1.1x accuracy.',
 	siegelauncher: November16BalanceDescriptions.siegelauncher.shortDesc,
-	calderacore: 'Surviving hits build Attack/Sp. Atk, Speed and healing; charged Fire/Ground move erupts.',
+	calderacore: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
 	froststalker: 'Combines the listed abilities.',
 	perfectstriker:
 		'1.4x kicks and 1.3x same-type power; moves by/against it always hit; changes type before moves.',
@@ -339,7 +341,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	supersweetsyrup:
 		"On switch-in, lowers adjacent foes' evasiveness 1 stage; attackers are Embargoed for 5 turns.",
 	railguncircuit: 'Lightning Rod. Special Electric hits break Light Screen and Aurora Veil.',
-	razorcurrent: 'Drizzle, Strong Jaw and Speed Boost. Bloodwake charges build Attack, Speed and healing; the next bite gets 1.3x power.',
+	razorcurrent: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
 	rainsovereign:
 		'Eight-turn Rain; Electric/Water/Flying STAB; matching hits heal an ally once per turn.',
 	toxicrenewal: 'Adaptability. The first eligible single-target Poison hit each entry poisons its foe.',
@@ -702,8 +704,8 @@ Object.assign(AbilityDisplaySummaries, {
 	hauntingveil: 'Cursed Body + Infiltrator.',
 	parentalbond: 'Mold Breaker; eligible attacks hit twice; stronger contact moves; hits Ghosts.',
 	ironwill: 'Prism Armor, Self-Sufficient and Whiplash.',
-	calderacore: 'Drought, Magma Armor and Solid Rock. Surviving hits build Caldera pressure.',
-	razorcurrent: 'Drizzle, Strong Jaw and Speed Boost. Bloodwake charges build Attack, Speed and healing; the next bite gets 1.3x power.',
+	calderacore: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
+	razorcurrent: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
 });
 
 AbilityDisplaySummaries.solartrap = 'Automatic Stockpiles/releases; draining moves hurt their user.';
@@ -1148,3 +1150,5 @@ for (const id of [...starsCompositeIds, 'keystoneseal']) {
 	AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
 }
 for (const id of StarterPackageTextIds) AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
+
+for (const id of ['lunarorbit', 'stormbell', 'ironwill']) AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;

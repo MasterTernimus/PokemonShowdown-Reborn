@@ -147,21 +147,56 @@ describe('Approved Breakwater, Meowstic, Heavy Artillery and Mythic Scale', () =
 		assert(!p.side.getSideCondition('spikes'));
 		for (const side of battle.sides.slice(1)) assert(side.getSideCondition('spikes'));
 	});
-	it('Meowstic retains its other named components but no Neuroforce hook or identity', () => {
-		const [p] = setup('Alchemist Surge', false, 'Meowstic-M-Mega');
-		for (const id of ['psychicsurge', 'competitive', 'hydrabond', 'prankster'])
-			assert(p.hasAbility(id));
-		assert(!p.hasAbility('neuroforce'));
-		assert(!p.getAbility().onModifyDamage);
-		assert.equal(Dex.species.get('Meowstic-F-Mega').abilities[0], 'Alchemist Surge');
+	it('splits the selected abilities of Mega Meowstic and keeps Psychic Surge on both passives', () => {
+		for (const [id, ability, parts] of [
+			['meowsticmmega', 'Alchemist Surge', ['prankster', 'friendguard']],
+			['meowsticfmega', 'Alchemist Sight', ['competitive', 'superluck']],
+		]) {
+			const [p] = setup(ability, false, id);
+			assert.equal(Dex.species.get(id).abilities[0], ability);
+			assert.deepEqual(p.getPassives(), ['psychicsurge']);
+			for (const part of parts) assert(p.hasAbility(part), part);
+			assert(!p.hasAbility('hydrabond'));
+			battle.destroy();
+			battle = null;
+		}
 	});
+	for (const [species, ability] of [['Meowstic', 'Alchemist Surge'], ['Meowstic-F', 'Alchemist Sight']]) {
+		it(species + ' starts Psychic Terrain once on actual Mega Evolution and uses its own component pair', () => {
+			const mew = {species: 'Mew', ability: 'No Ability', moves: ['splash']};
+			battle = common.createBattle({gameType: 'doubles'}, [
+				[{species, item: 'Meowsticite', moves: ['reflect']}, mew],
+				[mew, mew],
+			]);
+			const [p, ally] = battle.p1.active, foe = battle.p2.active[0];
+			assert.equal(battle.field.terrain, '');
+			const setTerrain = battle.field.setTerrain.bind(battle.field);
+			let activations = 0;
+			battle.field.setTerrain = function (terrain, ...args) {
+				if (terrain === 'psychicterrain') activations++;
+				return setTerrain(terrain, ...args);
+			};
+			assert(battle.actions.runMegaEvo(p));
+			assert.equal(p.getAbility().name, ability);
+			assert.equal(activations, 1);
+			assert.equal(battle.field.terrain, 'psychicterrain');
+			const move = Dex.getActiveMove('tackle');
+			const male = species === 'Meowstic';
+			assert.equal(battle.runEvent('ModifyDamage', foe, ally, move, 100), male ? 75 : 100);
+			assert.equal(battle.runEvent('ModifyDamage', foe, p, move, 100), 100);
+			assert.equal(battle.runEvent('ModifyPriority', p, p, Dex.getActiveMove('reflect'), 0), male ? 1 : 0);
+			assert.equal(battle.runEvent('ModifyCritRatio', p, foe, move, 1), male ? 1 : 2);
+			battle.boost({atk: -1}, p, foe, Dex.moves.get('growl'));
+			assert.equal(p.boosts.spa, male ? 0 : 2);
+		});
+	}
 	it('Meowstic still creates full terrain when no field exists', () => {
 		setup('Alchemist Surge', false, 'Meowstic-M-Mega');
 		assert.equal(battle.field.terrain, 'psychicterrain');
 		assert.equal(battle.field.auraField, '');
 	});
 	it('Meowstic still overlays an Aura on a compatible existing field', () => {
-		setup('Alchemist Surge', true, 'Meowstic-F-Mega');
+		setup('Alchemist Sight', true, 'Meowstic-F-Mega');
 		assert.equal(battle.field.terrain, 'mistyterrain');
 		assert.equal(battle.field.auraField, 'psychicterrain');
 	});

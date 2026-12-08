@@ -111861,7 +111861,6 @@ const latestLearnsetAdditions: {[id: string]: string[]} = {
 	gligar: ['barbbarrage'],
 	gliscor: ['barbbarrage', 'poisonfang', 'toxicthread', 'sludgewave', 'clearsmog', 'poisonjab', 'poisontail', 'venomdrench'],
 	ursalunabloodmoon: ['moongeistbeam'],
-	alakazam: ['darkpulse', 'snarl'],
 	misdreavus: ['drainingkiss'],
 	granbull: ['highhorsepower', 'spiritbreak', 'stompingtantrum', 'suckerpunch', 'partingshot', 'closecombat', 'smellingsalts', 'brickbreak', 'leechlife', 'poweruppunch', 'wideguard'],
 	furfrou: [

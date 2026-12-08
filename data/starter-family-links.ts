@@ -1,3 +1,4 @@
+import { recordBastionBlock } from './signature-pressure';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { MoveDataTable } from '../sim/dex-moves';
 import type { ConditionDataTable } from '../sim/dex-conditions';
@@ -120,6 +121,7 @@ export function installStarterLinkMoves(moves: MoveDataTable) {
 					this.boost({ spe: -1 }, source, target, this.dex.getActiveMove('brambleguard'));
 				}
 			}
+			recordBastionBlock(this, target, move);
 			if (target.hasAbility(Object.keys(KalosElements))) {
 				target.addVolatile('guardiancounter', target, target.getAbility());
 			}

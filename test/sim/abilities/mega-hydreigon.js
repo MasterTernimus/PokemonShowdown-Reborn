@@ -4,7 +4,7 @@ const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 const { DisabledSpecies } = require('../../../dist/data/disabled-species');
 
-describe('Mega Hydreigon: Expiration and Hydra Flight', () => {
+describe('Mega Hydreigon: Expiration and Levitate', () => {
 	let battle;
 	// Exercise retained historical mechanics only. Public availability is tested separately.
 	let wasDisabled;
@@ -25,7 +25,7 @@ describe('Mega Hydreigon: Expiration and Hydra Flight', () => {
 	});
 	function setup(gameType = 'singles', foeAbility = 'No Ability') {
 		const teams = [
-			[set('Hydreigon', 'Strings of Ruin', 'Hydreigonite'), set()],
+			[set('Hydreigon', 'Puppet Strings', 'Hydreigonite'), set()],
 			[set('Mew', foeAbility), set()],
 		];
 		if (gameType === 'freeforall') teams.push([set()], [set()]);
@@ -48,13 +48,13 @@ describe('Mega Hydreigon: Expiration and Hydra Flight', () => {
 		battle.actions.runMove(move, source, source.getLocOf(target));
 	}
 
-	it('uses Hydra Flight and Strings of Ruin without Controlled Fury', () => {
+	it('uses Levitate, Hydra Bond and Berserk', () => {
 		const [p] = setup();
-		assert.deepEqual(p.getPassives(), ['hydraflight']);
+		assert.deepEqual(p.getPassives(), ['levitate']);
 		assert.equal(p.ability, 'expiration');
-		for (const id of ['stringsofruin', 'berserk', 'duskilate', 'hydrabond', 'levitate'])
+		for (const id of ['berserk', 'hydrabond', 'levitate'])
 			assert(p.hasAbilityOrPassive(id), id);
-		for (const id of ['controlledfury', 'angerpoint', 'abyssalrebirth'])
+		for (const id of ['stringsofruin', 'duskilate', 'controlledfury', 'angerpoint', 'abyssalrebirth'])
 			assert(!p.hasAbilityOrPassive(id), id);
 		assert.equal(p.species.bst, 700);
 	});
@@ -72,10 +72,40 @@ describe('Mega Hydreigon: Expiration and Hydra Flight', () => {
 		use(q, p, { multihit: 3 });
 		assert.equal(p.hp, 150);
 	});
-	it('Fairy damage is neutral and suppression restores the normal weakness', () => {
+	it('Berserk charges one successful standard Hydra Bond attack at 100/50/50 instead of 100/30/30', () => {
+		const [p, q] = setup();
+		q.hp = q.maxhp = 20000;
+		const damage = [], original = battle.actions.getDamage;
+		battle.actions.getDamage = function (source, target, move, ...args) {
+			const value = original.call(this, source, target, move, ...args);
+			if (source === p && move.id === 'tackle') damage.push(value);
+			return value;
+		};
+		use(q, p);
+		assert(p.abilityState.berserkCharge);
+		const attack = (extra = {}) => use(p, q, { damage: undefined, basePower: 100, ...extra });
+		q.addVolatile('protect');
+		attack();
+		q.removeVolatile('protect');
+		attack({ accuracy: 0 });
+		assert(p.abilityState.berserkCharge);
+		attack({ multihit: 2 });
+		assert(p.abilityState.berserkCharge);
+		damage.length = 0;
+		attack();
+		assert(!p.abilityState.berserkCharge);
+		attack();
+		assert.equal(damage.length, 6);
+		assert.equal(damage[0], damage[3]);
+		assert.equal(damage[1], damage[2]);
+		assert.equal(damage[4], damage[5]);
+		assert(Math.abs(damage[1] - damage[0] * 0.5) <= 2, String(damage));
+		assert(Math.abs(damage[4] - damage[0] * 0.3) <= 2, String(damage));
+	});
+	it('Fairy damage is doubled and suppression restores the normal weakness', () => {
 		const [p] = setup();
 		const move = Dex.getActiveMove('moonblast');
-		assert.equal(p.runEffectiveness(move), 0);
+		assert.equal(p.runEffectiveness(move), 1);
 		p.addVolatile('gastroacid');
 		assert.equal(p.runEffectiveness(move), 2);
 	});
@@ -84,19 +114,19 @@ describe('Mega Hydreigon: Expiration and Hydra Flight', () => {
 		for (const key of ['onAfterDamageApplied', 'onAnyAfterAttackResolved', 'onAfterMoveSecondary'])
 			assert.equal(a[key], undefined);
 	});
-	it('calculator metadata uses Hydra Flight', () => {
+	it('calculator metadata uses Levitate', () => {
 		const s = require('../../../dist/sim/custom-calculator')
 			.calculatorMetadata()
 			.species.find(s => s.name === 'Hydreigon-Mega');
-		assert.deepEqual(s.passives, ['hydraflight']);
+		assert.deepEqual(s.passives, ['levitate']);
 	});
-	it('retains passive flight and three hits under Gastro Acid, without duplicate copied Hydra Bond', () => {
+	it('retains passive flight while Gastro Acid suppresses the extra hits', () => {
 		const [p, q] = setup();
 		p.setAbility('Hydra Bond');
 		p.addVolatile('gastroacid');
 		assert.equal(p.isGrounded(), null);
 		use(p, q, { damage: 10 });
-		assert(battle.log.some(line => line.includes('|-hitcount|') && line.endsWith('|3')));
+		assert(!battle.log.some(line => line.includes('|-hitcount|') && line.endsWith('|3')));
 	});
 	it('Mold Breaker bypasses Levitate and gravity grounds the Mega', () => {
 		const [p, q] = setup('singles', 'Mold Breaker');
@@ -106,7 +136,7 @@ describe('Mega Hydreigon: Expiration and Hydra Flight', () => {
 		battle.field.addPseudoWeather('gravity', q);
 		assert.equal(p.isGrounded(), true);
 	});
-	it('Expiration keeps independent per-head rolls and Duskilate conversion', () => {
+	it('Expiration uses three heads without extra rolls or type conversion', () => {
 		const [p, q] = setup();
 		q.hp = q.maxhp = 10000;
 		const rolls = [];
@@ -121,7 +151,7 @@ describe('Mega Hydreigon: Expiration and Hydra Flight', () => {
 			return original.call(this, source, target, move, ...args);
 		};
 		use(p, q, { damage: undefined, basePower: 20 });
-		assert.deepEqual(rolls, [3, 3, 3]);
-		assert.deepEqual(types, ['Dark', 'Dark', 'Dark']);
+		assert.deepEqual(rolls, []);
+		assert.deepEqual(types, ['Normal', 'Normal', 'Normal']);
 	});
 });

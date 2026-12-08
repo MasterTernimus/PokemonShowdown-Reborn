@@ -128,12 +128,12 @@
   },
   "hydreigon": {
     "abilities": {
-      "0": "Dark Aura",
-      "1": "Worldbreaker",
-      "H": "False Liberation"
+      "0": "Intimidate",
+      "1": "Puppet Strings",
+      "H": "Dark Aura"
     },
     "passives": [
-      "hydraflight"
+      "levitate"
     ]
   },
   "meloetta": {

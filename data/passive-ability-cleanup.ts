@@ -1,3 +1,4 @@
+import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import { November16BalanceDescriptions } from './nov16-balance-descriptions';
 import { getShogunRoute } from './samurott-shogun';
 import {
@@ -426,8 +427,6 @@ SharedPassiveAbilityDescriptions.voidomen.desc = SharedPassiveAbilityDescription
 
 AbilityComponentExclusions.parentalbond = ['friendguard'];
 AbilityComponentExclusions.ironwill = ['secondwind'];
-AbilityComponentExclusions.calderacore = ['sheerforce'];
-AbilityComponentExclusions.razorcurrent = ['strongjaw'];
 
 // Contextual Mega extraction leaves copied/shared packages intact on nonrecipients.
 SharedPassiveComponents.slowclamp = [...(SharedPassiveComponents.slowclamp || []), 'shellarmor'];
@@ -678,16 +677,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 		shortDesc: 'Poison Touch, Corrosion and extra Grass STAB.',
 		desc: 'Poison Touch and full local Corrosion remain selected, including their field effects. Grass attacks retain STAB. Technician is supplied by the species passive: 1.5x power at effective base power 60 or less, or 80 or less on Factory Terrain.',
 	},
-	desertspirit: {
-		passive: 'levitate',
-		shortDesc: 'Sand Stream + Overcoat + Tinted Lens; Ground STAB.',
-		desc: 'Summons sandstorm on entry for 5 turns, or 8 with Smooth Rock. Overcoat protects against powder effects and sandstorm/hail damage. Ground attacks receive STAB despite its Dragon/Bug typing. Tinted Lens doubles damage from resisted attacks.',
-	},
-	tremor: {
-		passive: 'levitate',
-		shortDesc: 'Resonance Force, Sand Force and extra Bug STAB.',
-		desc: 'Own and allied damaging sound moves have 1.5x power. Its sound moves use its higher offensive stat without changing category; allied sound attacks do not damage allies. Does not bypass Soundproof. Rock, Ground and Steel attacks have 1.3x power in sandstorm or on Desert/Ashen Beach Terrain, and sandstorm damage is blocked. Bug attacks receive STAB.',
-	},
+	desertspirit: { passive: 'levitate', ...FlygonMeowsticText.desertspirit },
+	tremor: { passive: 'levitate', ...FlygonMeowsticText.tremor },
 	windchime: {
 		passive: 'levitate',
 		shortDesc: 'Armorize and Punk Rock.',
@@ -765,8 +756,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	soulcremation: {
 		passive: 'infiltrator',
-		shortDesc: 'Soul Siphon + Malice Well + Haunted Wick.',
-		desc: 'Combines Soul Siphon, Malice Well and Haunted Wick.',
+		shortDesc: 'Soul Siphon + Malice Well + Berserk.',
+		desc: 'Combines Soul Siphon, Malice Well and Berserk.',
 	},
 	phantomfist: {
 		passive: 'noguard',
@@ -872,7 +863,7 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 // Individually approved package cuts. These do not remove any species passive.
 import {
 	SelectedComponentRemovals,
-	SelectedAbilityDescriptions,
+	SelectedAbilityDescriptions, chorusChargeDetails,
 	SelectedPassiveSwaps,
 } from './selected-mega-simplification-data';
 for (const [id, removed] of Object.entries(SelectedComponentRemovals)) {
@@ -1028,4 +1019,17 @@ delete SharedPassiveAbilityDescriptions.cursedmarionette;
 for (const id of ['evergreen', 'scavenger']) {
 	delete SharedPassiveAbilityDescriptions[id];
 	delete SharedPassiveComponents[id];
+}
+
+SharedPassiveAbilityDescriptions.heavenlychorus = {
+	passive: 'pixilate',
+	shortDesc: 'Sound hits cleanse the team, then guard Altaria and ready a team heal.',
+	desc: 'Includes Cloud Nine, Fluffy and Natural Cure. ' + chorusChargeDetails + ' Using the charged attack spends both notes even if it misses or is blocked.',
+};
+
+import { megaChargePerks } from './mega-charge-perks';
+for (const id of ['lunarorbit', 'stormbell'] as const) {
+	const text = SharedPassiveAbilityDescriptions[id];
+	text.shortDesc = megaChargePerks[id].shortDesc;
+	text.desc += ' ' + megaChargePerks[id].detail;
 }

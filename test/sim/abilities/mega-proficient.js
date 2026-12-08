@@ -11,7 +11,7 @@ describe('Mega Proficient and Illusion audit', () => {
 		'ragingcurrent',
 		'shadowcurrent',
 	]) {
-		it(`${ability} boosts STAB once and preserves Technician`, () => {
+		it(`${ability} applies its expected base-power modifiers`, () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame', preview: false }, [
 				[{ species: 'Mew', ability, moves: ['psychic'] }],
 				[{ species: 'Blissey', ability: 'noability', moves: ['splash'] }],
@@ -30,9 +30,9 @@ describe('Mega Proficient and Illusion audit', () => {
 			assert.equal(calc(100, 'Dragon'), 100);
 			assert.equal(
 				calc(60, 'Psychic'),
-				ability === 'shadowcurrent' ? 90 : ability === 'proficient' ? 78 : 60
+				ability === 'proficient' ? 78 : 60
 			);
-			assert.equal(calc(60, 'Dragon'), ability === 'shadowcurrent' ? 90 : 60);
+			assert.equal(calc(60, 'Dragon'), 60);
 		});
 	}
 	for (const disguise of ['illusion', 'perfectillusion'])

@@ -69,7 +69,7 @@ export function finishDualWieldPower(battle: Battle) {
 
 /** Pure eligibility conditions; actual final-damage callbacks execute once at their normal phase. */
 export const DualWieldFinalDamageHooks = new Set([
-	'voidpromise', 'corrosiveburn', 'abysssniper', 'freezerburn', 'voidvoice', 'eternalflower', 'desertspirit', 'neuroforce',
+	'voidpromise', 'corrosiveburn', 'abysssniper', 'freezerburn', 'voidvoice', 'eternalflower', 'neuroforce',
 	'pastelveil', 'queenlymajesty', 'rkssystem', 'sniper', 'tintedlens', 'empress', 'prismwings', 'spentforce', 'venomignition',
 	'patientmarksman', 'guidinggallop', 'crushingdepths', 'ruinedsky', 'pastelsanctuary',
 	'beastfang', 'apocalypticflame', 'burningquake',
@@ -105,7 +105,7 @@ export function dualWieldFinalDamageBoost(
 			battle.field.isTerrain('chessboardterrain') && source.Role !== 'Queen';
 	case 'sniper': case 'abysssniper': case 'patientmarksman': return !!target.getMoveHitData(move).crit;
 	case 'neuroforce': return target.getMoveHitData(move).typeMod > 0;
-	case 'tintedlens': case 'desertspirit': case 'prismwings': return target.getMoveHitData(move).typeMod < 0;
+	case 'tintedlens': case 'prismwings': return target.getMoveHitData(move).typeMod < 0;
 
 	case 'crushingdepths':
 		return move.category === 'Physical' && battle.movehasType(move, 'Steel') && target.boosts.def < 0;

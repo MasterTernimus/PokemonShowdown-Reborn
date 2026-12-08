@@ -1,0 +1,116 @@
+import type { AbilityDataTable } from '../sim/dex-abilities';
+import type { ConditionDataTable } from '../sim/dex-conditions';
+
+export const megaChargePerks = {
+	stormbell: {
+		shortDesc: 'Rain and Levitate. Surviving a weakness primes a Steel/Psychic hit to lower Sp. Atk.',
+		detail: "Once per entry, surviving a super-effective attack from a foe primes the bell. The next Steel or Psychic attack that damages a foe lowers that foe’s Sp. Atk by one stage.",
+	},
+	lunarorbit: {
+		shortDesc: 'Gravity, Magic Guard, Serene Grace and charge skips. A Fairy hit can ready a shared Meteor Beam.',
+		detail: 'Once per entry, damaging a foe with a Fairy move under Gravity stores one instant Meteor Beam for the holder or an active ally. The normal charge-turn skip is used first. Leaving the field clears the stored beam.',
+	},
+	ironwill: {
+		shortDesc: 'Iron Pressure anchors Steelix after one hit. At full pressure, a Steel hit or surviving at 1/4 HP heals 1/8.',
+		detail: 'Surviving an opposing attack that damages its HP adds one Iron Pressure charge per move. A super-effective attack fills both charges. Gaining the first charge heals 1/16 max HP and anchors the holder against forced switching. Once full, damaging a foe with a Steel move or surviving another opposing attack at 1/4 max HP or less spends both charges to heal 1/8 max HP. Switching banks the charges.',
+	},
+};
+
+export const megaChargeMarkers: ConditionDataTable = {};
+for (const [id, name] of Object.entries({
+	mistcharge: 'Mist Charge', mistready: 'Mist Ready', bastioncharge: 'Bastion Charge', bastionready: 'Bastion Ready',
+	wardcharge: 'Ward Charge', wardready: 'Ward Ready', fracturecharge: 'Fracture Charge', fractureready: 'Fracture Ready',
+	seismiccharge: 'Seismic Charge', seismicready: 'Seismic Ready', aftershockguard: 'Aftershock Guard',
+	bellprimed: 'Bell Primed', orbitbeam: 'Orbit Beam', ironpressure: 'Iron Pressure', ironpressureready: 'Iron Pressure Ready',
+})) {
+	megaChargeMarkers[id as ID] = {
+		name, noCopy: true,
+		onStart(holder) { this.add('-start', holder, name); },
+		onEnd(holder) { this.add('-end', holder, name, '[silent]'); },
+	};
+}
+
+type ImpactMove = ActiveMove & { ironImpacts?: Map<Pokemon, number> };
+
+export function installMegaChargePerks(abilities: AbilityDataTable) {
+	const bell = abilities.stormbell;
+	bell.onDamagingHit = function (damage, holder, attacker, move) {
+		if (!holder.hp || damage <= 0 || holder.isAlly(attacker) || holder.getMoveHitData(move).typeMod <= 0 ||
+			holder.m.bellPrimedEntry === holder.m.ultraRivalryEntryToken) return;
+		holder.m.bellPrimedEntry = holder.m.ultraRivalryEntryToken;
+		holder.addVolatile('bellprimed');
+	};
+	bell.onSourceDamagingHit = function (damage, target, holder, move) {
+		if (damage <= 0 || target.isAlly(holder) || !this.movehasType(move, ['Steel', 'Psychic']) ||
+			!holder.removeVolatile('bellprimed')) return;
+		if (target.hp) this.boost({spa: -1}, target, holder, this.effect);
+	};
+	bell.onEnd = function (holder) { holder.removeVolatile('bellprimed'); };
+
+	const orbit = abilities.lunarorbit;
+	orbit.onSourceDamagingHit = function (damage, target, holder, move) {
+		if (damage <= 0 || target.isAlly(holder) || !this.movehasType(move, 'Fairy') ||
+			!this.field.getPseudoWeather('gravity') || holder.m.orbitBeamEntry === holder.m.ultraRivalryEntryToken) return;
+		holder.m.orbitBeamEntry = holder.m.ultraRivalryEntryToken;
+		holder.addVolatile('orbitbeam');
+	};
+	const entrySkip = orbit.onAllyChargeMove!;
+	orbit.onAllyChargeMove = function (user, target, move) {
+		const result = entrySkip.call(this, user, target, move);
+		if (result !== undefined) return result;
+		const holder: Pokemon = this.effectState.target;
+		if (move.id === 'meteorbeam' && holder.hp && holder.isActive && holder.isAlly(user) && holder.removeVolatile('orbitbeam')) {
+			this.add('-activate', holder, 'ability: Lunar Orbit');
+			return false;
+		}
+	};
+	orbit.onEnd = function (holder) { holder.removeVolatile('orbitbeam'); };
+
+	const iron = abilities.ironwill;
+	iron.onAfterDamageApplied = function (damage, holder, attacker, effect) {
+		if (!holder.hp || damage <= 0 || effect?.effectType !== 'Move' || !attacker || holder.isAlly(attacker)) return;
+		const move: ImpactMove = effect;
+		const impacts = move.ironImpacts ||= new Map();
+		const levels = holder.getMoveHitData(move).typeMod > 0 ? 2 : 1;
+		impacts.set(holder, Math.max(impacts.get(holder) || 0, levels));
+	};
+	iron.onAnyAfterAttackResolved = function (user, target, move: ImpactMove) {
+		const holder: Pokemon = this.effectState.target;
+		const levels = move.ironImpacts?.get(holder);
+		if (!levels || !holder.hp || !holder.isActive) return;
+		move.ironImpacts!.delete(holder);
+		if (holder.volatiles.ironpressureready) {
+			if (holder.hp <= holder.maxhp / 4) {
+				holder.removeVolatile('ironpressureready');
+				this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
+			}
+			return;
+		}
+		const partial = holder.removeVolatile('ironpressure');
+		if (!partial) this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
+		holder.addVolatile(partial || levels === 2 ? 'ironpressureready' : 'ironpressure');
+	};
+	iron.onDragOutPriority = 1;
+	iron.onDragOut = function (holder) {
+		if (!holder.volatiles.ironpressure && !holder.volatiles.ironpressureready) return;
+		this.add('-activate', holder, 'ability: Iron Will');
+		return null;
+	};
+	iron.onSourceDamagingHit = function (damage, target, holder, move) {
+		if (damage <= 0 || holder.isAlly(target) || !this.movehasType(move, 'Steel') ||
+			!holder.removeVolatile('ironpressureready')) return;
+		this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
+	};
+	iron.onStart = function (holder) {
+		if (holder.m.bankedIronPressure) holder.addVolatile(holder.m.bankedIronPressure);
+		delete holder.m.bankedIronPressure;
+	};
+	iron.onEnd = function (holder) {
+		if (holder.beingCalledBack && holder.hp) {
+			holder.m.bankedIronPressure = holder.volatiles.ironpressureready ? 'ironpressureready' :
+				holder.volatiles.ironpressure ? 'ironpressure' : undefined;
+		}
+		holder.removeVolatile('ironpressure');
+		holder.removeVolatile('ironpressureready');
+	};
+}

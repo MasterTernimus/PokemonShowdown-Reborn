@@ -40,12 +40,12 @@ export const LostFourDescriptions = {
 	cushionchorus: {
 		name: 'Cushion Chorus',
 		shortDesc: 'Full Friend Guard + Aroma Veil.',
-		desc: 'Full local Friend Guard and Aroma Veil. Allies take 25% less attack damage; protects the holder and allies from the mental effects covered by Aroma Veil. Fluffy is supplied separately as the species passive.',
+		desc: 'Full local Friend Guard and Aroma Veil. Allies take 25% less attack damage; protects the holder and allies from the mental effects covered by Aroma Veil.',
 	},
 	perfectapple: {
 		name: 'Perfect Apple',
-		shortDesc: 'Full Pure Power + Self Sufficient + Anger Shell.',
-		desc: 'Full local Pure Power, Self Sufficient and Anger Shell: doubles Attack (Sp. Atk instead on Psychic Terrain), heals 1/16 maximum HP per turn and prevents sand/hail damage. Crossing from above half HP to half HP or below through qualifying attack damage triggers normal Anger Shell: +1 Attack, Sp. Atk and Speed; -1 Defense and Sp. Def.',
+		shortDesc: 'Full Pure Power + Anger Shell.',
+		desc: 'Full local Pure Power and Anger Shell: doubles Attack (Sp. Atk instead on Psychic Terrain). Crossing from above half HP to half HP or below through qualifying attack damage triggers normal Anger Shell: +1 Attack, Sp. Atk and Speed; -1 Defense and Sp. Def.',
 	},
 	solarmimicry: {
 		name: 'Solar Mimicry',
@@ -201,7 +201,6 @@ export function installLostFour(abilities: AbilityDataTable) {
 	};
 	abilities.perfectapple = {
 		...abilities.purepower,
-		...abilities.selfsufficient,
 		...abilities.angershell,
 		name: 'Perfect Apple',
 		num: 11509,

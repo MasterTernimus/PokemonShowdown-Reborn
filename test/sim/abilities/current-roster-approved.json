@@ -1,6 +1,9 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "meowsticfmega": {"0": "Alchemist Sight"},
+    "bronzongrejuv": {"0": "Elevate", "1": "Heavy Metal", "H": "Misaligned Stars", "S": "Reflector"},
+    "wigglytuff": {"0": "Fluffy", "1": "Punk Rock", "H": "Perfect Apple"},
     "pidgeot": { "0": "Updraft", "1": "Infiltrator", "H": "Wind Power" },
     "delcatty": { "0": "Prankster" },
     "crabominable": { "S": "Hot Streak" },
@@ -72,7 +75,7 @@
       "0": "Agony Flame",
       "H": "Unnerve"
     },
-    "chandelure": {"0":"Soul Siphon","1":"Malice Well","H":"Haunted Wick"},
+    "chandelure": {"0":"Soul Siphon","1":"Malice Well","H":"Berserk"},
     "donphan": {
       "0": "Sturdy",
       "S": "Aevian Frost"
@@ -112,6 +115,7 @@
       "0": "Convergence"
     },
     "bronzong": {
+      "1": "Heavy Metal",
       "H": "Misaligned Stars",
       "S": "Reflector"
     },
@@ -119,6 +123,7 @@
       "0": "Misaligned Stars"
     },
     "dusknoir": {
+      "H": "Iron Fist",
       "1": "Misaligned Stars"
     },
     "mienshao": {
@@ -145,7 +150,7 @@
     },
     "clefable": {
       "0": "Void Promise",
-      "1": "Friend Guard",
+      "1": "Magic Guard",
       "H": "Unaware"
     },
     "venomoth": {
@@ -157,7 +162,9 @@
       "H": "Bad Dreams"
     },
     "hydreigon": {
-      "H": "Mold Breaker"
+      "0": "Intimidate",
+      "1": "Puppet Strings",
+      "H": "Dark Aura"
     },
     "meganium": {
       "0": "Hospitality",
@@ -639,6 +646,12 @@
     }
   },
   "passives": {
+    "meowsticmmega": ["psychicsurge"],
+    "meowsticfmega": ["psychicsurge"],
+    "clefable": ["friendguard"],
+    "wigglytuff": ["friendguard"],
+    "cameruptmega": ["sheerforce"],
+    "sharpedomega": ["speedboost"],
     "pidgeot": ["galewings"],
     "zangoosemega": ["counterclaw"],
     "lycanroc": ["ultrainstinct"],
@@ -819,7 +832,7 @@
       "friendguard"
     ],
     "hydreigonmega": [
-      "hydraflight"
+      "levitate"
     ],
     "froslassaevianmega": [
       "hydration"

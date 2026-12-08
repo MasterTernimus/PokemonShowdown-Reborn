@@ -432,9 +432,10 @@ describe('Mega signature support moves', () => {
 		assert(!p.switchFlag);
 	});
 	it('Anchor Slam grounds a Flying target and receives Whiplash', () => {
-		const [p,,t] = start('Steelix', 'irontail'); t.setType('Flying'); p.boosts.accuracy = 6;
+		const [p,,t] = start('Steelix', 'irontail'); t.setType('Flying');
 		const m = hit(p, t, 'irontail');
 		assert.equal(m.name, 'Anchor Slam');
+		assert.equal(m.accuracy, 100);
 		assert(m.flags.tail);
 		assert.equal(m.basePower, 85);
 		assert(t.isGrounded());

@@ -65,7 +65,7 @@ describe('Approved rampage secondaries and Raging Storm', () => {
 		for (const [ability, species] of [
 			['Sheer Force', 'Mew'],
 			['Unbridled Wrath', 'Gyarados'],
-			['No Ability', 'Camerupt-Mega'],
+			['Caldera Core', 'Camerupt-Mega'],
 			['Sheer Force', 'Camerupt-Mega'],
 		])
 			it(id + ' Sheer Force once via ' + species + '/' + ability, () => {

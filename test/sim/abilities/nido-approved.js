@@ -136,7 +136,7 @@ describe('Approved Nido pair and defensive passive swaps', () => {
 			cinccinodeso: { hp: 75, atk: 105, def: 75, spa: 70, spd: 75, spe: 120 },
 		};
 		const approvedPassives = {
-			clefable: ['magicguard'],
+			clefable: ['friendguard'],
 			rapidashgalar: ['guidinggallop'],
 			hitmonlee: ['bruteforce'],
 			hitmonchan: ['ironfist'],
@@ -154,7 +154,7 @@ describe('Approved Nido pair and defensive passive swaps', () => {
 		};
 		const approvedSlots = {
 			nidoking: { H: 'Royal Onslaught' },
-			clefable: { 1: 'Friend Guard' },
+			clefable: { 1: 'Magic Guard' },
 			rapidashgalar: { 0: 'Psychic Surge' },
 			kecleon: { 1: 'Pickpocket' },
 			drifblim: { H: 'Aftermath' },

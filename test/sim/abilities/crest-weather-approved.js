@@ -122,16 +122,12 @@ describe('Crest Cleave / Sharpness Dual Wield / base weather approval', () => {
 				const flags = { ...Dex.moves.get('psychocut').flags, [flag]: 1 };
 				assert.deepEqual(power(p, q, 'psychocut', { flags }).values, [225, 15]);
 			});
-	it('retains a composite launcher multiplier alongside passive Sharpness', () => {
+	for (const mode of ['singles', 'freeforall']) it('Bombardment leaves Mega Launcher to the passive in ' + mode, () => {
 		const [p, q] = setup('Mew', 'Siege Launcher', ['sharpness']);
+		battle.gameType = mode;
 		const flags = { ...Dex.moves.get('psychocut').flags, pulse: 1 };
-		assert.deepEqual(power(p, q, 'psychocut', { flags }).values, [225, 15]);
-	});
-	it('Siege Launcher alone retains full boosted FFA hits with passive Sharpness', () => {
-		const [p, q] = setup('Mew', 'Siege Launcher', ['sharpness']);
-		battle.gameType = 'freeforall';
-		const flags = { ...Dex.moves.get('psychocut').flags, pulse: 1 };
-		assert.deepEqual(power(p, q, 'psychocut', { flags }).values, [225, 225]);
+		assert.deepEqual(power(p, q, 'psychocut', { flags }).values, [150, 150]);
+		assert(!p.hasAbility('megalauncher'));
 	});
 	it('does not duplicate Sharpness on native multihit slicing moves', () => {
 		const [p, q] = setup('Gallade-Mega', 'Sacred Edge');

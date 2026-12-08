@@ -72,7 +72,7 @@ describe('November 16 approved balance changes', () => {
 			H: 'Corrosion',
 		});
 		assert.equal(Dex.species.get('gengar').abilities.H, 'Bad Dreams');
-		assert.equal(Dex.species.get('hydreigon').abilities.H, 'Mold Breaker');
+		assert.equal(Dex.species.get('hydreigon').abilities.H, 'Dark Aura');
 	});
 	it('Prism Scale keeps Friend Guard and Swift Swim but permits Taunt and Intimidate', () => {
 		const [p, q] = setup('Prism Scale');

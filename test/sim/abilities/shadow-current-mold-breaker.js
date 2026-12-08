@@ -29,12 +29,12 @@ describe('Aegis Tide Mold Breaker component', () => {
 
 	it('does not expose Mold Breaker while retaining its other components', () => {
 		const [user, target] = start();
-		for (const component of ['protean', 'technician', 'anticipation']) {
+		for (const component of ['infiltrator', 'anticipation']) {
 			assert(user.hasAbility(component), `Aegis Tide should include ${component}`);
 		}
 		const move = battle.dex.getActiveMove('watergun');
 		battle.singleEvent('ModifyMove', user.getAbility(), user.abilityState, move, user, target);
-		assert(!move.ignoreAbility); assert(!user.hasAbility('infiltrator'));
+		assert(!move.ignoreAbility); assert(!user.hasAbility('technician'));
 		assert.doesNotMatch(user.getAbility().desc, /Mold Breaker|bypass breakable abilities/);
 		assert(!require('../../../dist/data/ability-display').getAbilityDisplayComponents(user.ability).includes('moldbreaker'));
 		assert(!require('../../../dist/sim/custom-calculator').calculatorMetadata().abilityComponents.shadowcurrent.includes('Mold Breaker'));

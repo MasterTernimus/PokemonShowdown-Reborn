@@ -39,6 +39,6 @@ describe('Ability descriptions and full command lookup', function () {
 	it('exposes Soul Cremation timing and separate caps plus the new component', () => {
 		const a = Dex.abilities.get('soulcremation'), html = getAbilityMechanicsHTML(a, Dex);
 		assert(a.desc.includes('1/6 max HP'));
-		for (const s of ['Soul Siphon', 'Malice Well', 'Haunted Wick', 'separate', 'following turn', 'Volcanic', 'Cold Eclipse'])assert(html.includes(s), s);
+		for (const s of ['Soul Siphon', 'Malice Well', 'Berserk', 'separate', 'following turn', 'Volcanic', 'Cold Eclipse'])assert(html.includes(s), s);
 	});
 });

@@ -47,20 +47,35 @@ describe('Pressure across switches', () => {
 		assert.equal(p.hp, before);
 		attack(foe, p, 'tackle');
 		swapAndReturn(p, 'calderaready');
+		assert.equal(battle.field.weather, '');
 		assert.equal(attack(p, foe, 'earthpower').calderaRelease, p);
+		assert.equal(battle.field.weather, 'sunnyday');
 	});
 	it('Sharpedo banks partial and ready charges, then spends them once on a bite', () => {
 		const [p, foe] = setup('Sharpedo', 'Sharpedonite');
+		const beforeContact = foe.hp;
+		attack(foe, p, 'tackle');
+		assert.equal(beforeContact - foe.hp, foe.baseMaxhp / 8);
+		attack(foe, p, 'waterpulse');
+		assert.equal(beforeContact - foe.hp, foe.baseMaxhp / 8);
+		assert.deepEqual(p.getPassives(), ['speedboost']);
+		assert.equal(battle.field.weather, '');
 		attack(p, foe, 'waterpulse');
 		swapAndReturn(p, 'bloodwakecharge');
 		attack(p, foe, 'darkpulse');
 		swapAndReturn(p, 'bloodwakeready');
 		attack(p, foe, 'waterpulse');
 		assert(p.volatiles.bloodwakeready);
+		assert.equal(battle.field.weather, '');
 		const move = attack(p, foe, 'crunch');
+		assert.equal(battle.field.weather, 'raindance');
+		assert.equal(battle.field.weatherState.duration, 5);
 		assert.equal(move.pressureRelease, p);
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.spa, 0);
+		assert.equal(p.boosts.spe, 0);
 		assert.equal(battle.runEvent('BasePower', p, foe, move, 1000),
-			Math.round(1.3 * battle.runEvent('BasePower', p, foe, { ...move, pressureRelease: undefined }, 1000)));
+			battle.runEvent('BasePower', p, foe, { ...move, pressureRelease: undefined }, 1000));
 		assert(!p.volatiles.bloodwakecharge && !p.volatiles.bloodwakeready);
 	});
 	it('a blocked sound attack cannot build Pressure, and a blocked release spends it without healing', () => {
@@ -82,6 +97,45 @@ describe('Pressure across switches', () => {
 		assert.equal(p.hp, 5000);
 		assert.equal(ally.hp, 5000);
 	});
+	for (const reset of ['drop', 'haze', 'copy', 'switch']) it('release preserves other Speed stages after ' + reset, () => {
+		const [holder, foe] = setup('Camerupt', 'Cameruptite');
+		attack(foe, holder, 'tackle');
+		attack(foe, holder, 'tackle');
+		assert.equal(holder.boosts.spe, 1);
+		if (reset === 'drop') battle.boost({spe: -2}, holder, foe);
+		if (reset === 'haze') attack(foe, holder, 'haze');
+		if (reset === 'copy') attack(holder, foe, 'psychup');
+		if (reset === 'switch') swapAndReturn(holder, 'calderaready');
+		battle.boost({spe: 2}, holder, holder);
+		const earned = holder.boosts.spe;
+		attack(holder, foe, 'earthpower');
+		assert.equal(holder.boosts.spe, earned);
+	});
+	it('Chorus cleanses each active teammate, then guards Altaria against opposing special moves until release', () => {
+		const [p, foe, ally] = setup('Altaria', 'Altarianite');
+		for (const mon of [p, ally]) {
+			mon.addVolatile('taunt', foe);
+			mon.addVolatile('confusion', foe);
+		}
+		p.hp = 5000;
+		p.removeVolatile('confusion'); // Let the first sound attack execute deterministically.
+		attack(p, foe, 'hypervoice');
+		assert.equal(p.hp, 6000);
+		assert(!p.volatiles.taunt && !ally.volatiles.taunt && !ally.volatiles.confusion);
+		// Use the full damage event so chainModify and ordinary components are applied.
+		const incoming = (user, move) => battle.runEvent('ModifyDamage', user, p, Dex.getActiveMove(move), 100);
+		const normal = incoming(foe, 'psychic');
+		attack(p, foe, 'hypervoice');
+		assert.equal(p.hp, 7000);
+		assert.deepEqual([p.boosts.atk, p.boosts.spa, p.boosts.spe], [0, 0, 0]);
+		assert.equal(incoming(foe, 'psychic'), Math.round(normal * 0.8));
+		assert.equal(incoming(ally, 'psychic'), normal);
+		swapAndReturn(p, 'chorusready');
+		assert.equal(incoming(foe, 'psychic'), Math.round(normal * 0.8));
+		foe.addVolatile('protect');
+		attack(p, foe, 'hypervoice');
+		assert.equal(incoming(foe, 'psychic'), normal);
+	});
 	it('Altaria banks once per spread sound attack and heals each active ally once on release', () => {
 		const [p, foe, ally] = setup('Altaria', 'Altarianite');
 		attack(p, foe, 'hypervoice');
@@ -97,4 +151,79 @@ describe('Pressure across switches', () => {
 		assert.equal(p.hp, 7000);
 		assert(!p.volatiles.choruscharge && !p.volatiles.chorusready);
 	});
+	for (const field of ['dragonsdenterrain', 'volcanicterrain', 'infernaleclipseterrain']) {
+		it('grants Magma Armor once across entry and Mega Evolution on ' + field, () => {
+			battle = common.createBattle({gameType: 'singles'}, [
+				[partner,
+					{species: 'Camerupt', ability: 'Magma Armor', item: 'Cameruptite', moves: ['splash']}],
+				[partner],
+			]);
+			battle.field.startTerrain(field);
+			battle.makeChoices('switch 2', 'move splash');
+			const p = battle.p1.active[0];
+			assert.deepEqual([p.boosts.def, p.boosts.spd], [1, 1]);
+			assert(battle.actions.runMegaEvo(p));
+			assert.deepEqual([p.boosts.def, p.boosts.spd], [1, 1]);
+			// Replacing an active Magma Armor composite must not award its entry boost again.
+			p.setAbility('Atrocity');
+			assert.deepEqual([p.boosts.def, p.boosts.spd], [1, 1]);
+			battle.makeChoices('switch 2', 'move splash');
+			battle.makeChoices('switch 2', 'move splash');
+			assert.deepEqual([p.boosts.def, p.boosts.spd], [1, 1]);
+		});
+	}
+	it('a blocked Bloodwake release spends the charges without calling rain', () => {
+		const [p, foe] = setup('Sharpedo', 'Sharpedonite');
+		attack(p, foe, 'waterpulse');
+		attack(p, foe, 'crunch');
+		foe.addVolatile('protect');
+		attack(p, foe, 'crunch');
+		assert(!p.volatiles.bloodwakeready);
+		assert.equal(battle.field.weather, '');
+	});
+	for (const [species, stone, release, weather] of [
+		['Sharpedo', 'Sharpedonite', 'crunch', 'raindance'],
+		['Camerupt', 'Cameruptite', 'earthpower', 'sunnyday'],
+	]) {
+		it(species + ' pauses through the next two turns, including time on the bench', () => {
+			const [p, foe] = setup(species, stone);
+			const sharpedo = species === 'Sharpedo';
+			const charge = sharpedo ? 'bloodwakecharge' : 'calderacharge';
+			const rest = sharpedo ? 'bloodwakecircling' : 'calderaventing';
+			const build = () => sharpedo ? attack(p, foe, 'waterpulse') : attack(foe, p, 'doubleslap');
+			build();
+			build();
+			foe.addVolatile('protect');
+			attack(p, foe, release);
+			foe.removeVolatile('protect');
+			assert(p.volatiles[rest]);
+			assert.equal(battle.field.weather, '');
+			build();
+			assert(!p.volatiles[charge]);
+			battle.makeChoices('move splash, move splash', 'move splash, move splash');
+			build();
+			assert(!p.volatiles[charge]);
+			battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+			assert.notEqual(battle.p1.active[0], p);
+			battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+			assert.equal(battle.p1.active[0], p);
+			assert(!p.volatiles[rest]);
+			assert(!p.volatiles[charge]);
+			build();
+			assert(p.volatiles[charge]);
+		});
+		it(species + ' summons weather after damaging a Substitute', () => {
+			const [p, foe] = setup(species, stone);
+			for (let i = 0; i < 2; i++) {
+				if (species === 'Sharpedo') attack(p, foe, 'waterpulse');
+				else attack(foe, p, 'tackle');
+			}
+			assert.equal(battle.field.weather, '');
+			foe.addVolatile('substitute', foe);
+			const before = foe.hp;
+			attack(p, foe, release);
+			assert.equal(foe.hp, before);
+			assert.equal(battle.field.weather, weather);
+		});
+	}
 });

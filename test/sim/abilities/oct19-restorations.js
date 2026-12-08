@@ -300,18 +300,15 @@ describe('October 19 approved restorations', () => {
 		battle.runEvent('SwitchOut', p);
 		assert.equal(p.hp, 2600);
 	});
-	it('Raging Flame retains one Speed Boost and Magma Armor with Inner Focus', () => {
+	it('Raging Flame has Early Bird and grants no independent Speed Boost or field defenses', () => {
 		const [p, q] = setup('Mew', 'Raging Flame');
-		assert(!p.addVolatile('flinch', q));
-		assert(!p.hasAbility('keeneye'));
-		p.activeTurns = 1;
-		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
-		assert.equal(p.boosts.spe, 1);
-		assert.equal(battle.runEvent('ModifyAtk', q, p, Dex.getActiveMove('waterfall'), 100), 50);
+		assert(p.hasAbility('earlybird'));
+		for (const id of ['magmaarmor', 'innerfocus', 'speedboost', 'proficient', 'striker']) assert(!p.hasAbility(id), id);
 		battle.field.terrain = 'volcanicterrain';
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
-		assert.equal(p.boosts.def, 1);
-		assert.equal(p.boosts.spd, 1);
+		assert.equal(p.boosts.def, 0);
+		assert.equal(p.boosts.spd, 0);
+		assert.equal(battle.runEvent('ModifyAtk', q, p, Dex.getActiveMove('waterfall'), 100), 100);
 	});
 	it('Raging Current combines Damp Fire reduction with Dry Skin exactly once', () => {
 		const [p, q] = setup('Mew', 'Raging Current');

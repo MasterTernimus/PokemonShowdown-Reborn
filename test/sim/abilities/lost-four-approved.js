@@ -24,7 +24,7 @@ describe('Approved six species reworks', () => {
 		setup('Wigglytuff', 'Cushion Chorus');
 		const d = battle.dex;
 		for (const [id, passive] of [
-			['wigglytuff', 'fluffy'],
+			['wigglytuff', 'friendguard'],
 			['lurantis', 'solarmimicry'],
 			['spiritomb', 'mourningvessel'],
 			['dewgong', 'polarrest'],
@@ -41,14 +41,17 @@ describe('Approved six species reworks', () => {
 					.passives?.some(p => ['polarrest', 'glacierbreaker', 'solarmimicry'].includes(p))
 			);
 	});
-	it('keeps Fluffy passive when selected abilities are suppressed', () => {
+	it('keeps Friend Guard passive when selected abilities are suppressed', () => {
 		const [p] = setup('Wigglytuff', 'Perfect Apple');
 		p.addVolatile('gastroacid');
-		assert(p.hasAbilityOrPassive('fluffy'));
+		assert(p.hasAbilityOrPassive('friendguard'));
+		assert(!p.hasAbilityOrPassive('fluffy'));
 		assert(!p.hasAbility('purepower'));
 	});
 	it('preserves Perfect Apple Pure Power Psychic Terrain behavior', () => {
 		const [p] = setup('Wigglytuff', 'Perfect Apple');
+		assert(!p.hasAbilityOrPassive('selfsufficient'));
+		assert(!p.getAbility().onResidual);
 		assert.equal(battle.runEvent('ModifyAtk', p, null, null, 100), 200);
 		battle.field.setTerrain('psychicterrain', p);
 		assert.equal(battle.runEvent('ModifyAtk', p, null, null, 100), 100);

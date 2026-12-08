@@ -1,3 +1,4 @@
+import { FlygonMeowsticText } from '../flygon-meowstic-abilities';
 import { UltraInstinctDescription, BurningSpiritDescription } from '../ultra-instinct-description';
 import { AbilityDescriptionOverrides, StarterPackageTextIds } from '../ability-descriptions';
 import { getAbilitySelectorSummary } from '../ability-display';
@@ -867,11 +868,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		shortDesc:
 			'Mold Breaker; stronger STAB; airborne; Dual Wield; bypasses screens/Substitute; 20% less damage.',
 	},
-	alchemistsurge: {
-		name: 'Alchemist Surge',
-		desc: 'Psychic Surge + Competitive + Hydra Bond + Prankster. Psychic Surge follows the field/Aura rules: it can create Psychic Terrain on an empty field or Psychic Aura over a compatible field.',
-		shortDesc: 'Psychic Surge + Competitive + Hydra Bond + Prankster.',
-	},
+	alchemistsurge: { name: 'Alchemist Surge', ...FlygonMeowsticText.alchemistsurge },
+	alchemistsight: { name: 'Alchemist Sight', ...FlygonMeowsticText.alchemistsight },
 	voidomen: {
 		name: 'Void Omen',
 		desc: "This Pokemon has Friend Guard and Serene Grace's effects.",
@@ -1754,8 +1752,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	razorcurrent: {
 		name: 'Razor Current',
-		desc: 'Drizzle + Strong Jaw + Speed Boost. Summons rain, strengthens biting moves, and raises Speed each turn. Steelworker is removed.',
-		shortDesc: 'Drizzle + Strong Jaw + Speed Boost.',
+		desc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
 	},
 	rainsovereign: {
 		name: 'Rain Sovereign',
@@ -3825,11 +3823,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: 'Hydra Bond + Shed Skin + Regenerator. Biting moves do not gain Strong Jaw power.',
 		shortDesc: 'Hydra Bond + Shed Skin + Regenerator.',
 	},
-	tremor: {
-		name: 'Tremor',
-		desc: "Levitate + Resonance Force + Sand Force. This Pokemon's Bug-type attacks receive STAB. Damaging sound moves used by this Pokemon or its allies have 1.5x power; this Pokemon's sound moves use its higher offensive stat, and allies are protected from allied sound moves. In Sandstorm, Desert Terrain, or Ashen Beach Terrain, this Pokemon's Rock-, Ground-, and Steel-type attacks have 1.3x power. This Pokemon is immune to sandstorm damage.",
-		shortDesc: 'Levitate + Resonance Force + Sand Force; Bug attacks receive STAB.',
-	},
+	tremor: { name: 'Tremor', ...FlygonMeowsticText.tremor },
 	resonanceforce: {
 		name: 'Resonance Force',
 		desc: "Sound-based moves used by this Pokemon's side deal 1.5x damage. This Pokemon's side is immune to its own damaging sound-based moves. Sound-based moves used by this Pokemon use its higher offensive stat.",
@@ -3883,8 +3877,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	calderacore: {
 		name: 'Caldera Core',
-		desc: 'Sheer Force + Drought + Magma Armor. Solid Rock damage reduction is removed.',
-		shortDesc: 'Sheer Force + Drought + Magma Armor.',
+		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
+		shortDesc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
 	},
 	soulsiphon: {
 		name: 'Soul Siphon',
@@ -4590,12 +4584,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "This Pokemon has Hydra Bond, Regenerator, Shed Skin, and Self Sufficient's effects. Eligible damaging moves hit three times, with the second and third hits at 30% damage. It heals 1/3 of its maximum HP on switching out, may shed status and other ailments at the end of a turn, heals 1/16 of its maximum HP each turn, and is immune to Sandstorm and Hail damage.",
 		shortDesc: 'Hydra Bond + Regenerator + Shed Skin + Self Sufficient.',
 	},
-	desertspirit: {
-		name: 'Desert Spirit',
-		desc: 'On entry, summons sandstorm for 5 turns, or 8 with Smooth Rock. Immune to powder effects and sandstorm/hail damage. Ground-type attacks receive STAB. Tinted Lens doubles damage from resisted attacks. Levitate provides airborne protection unless grounded.',
-		shortDesc:
-			'Sand Stream + Overcoat + Tinted Lens; Ground STAB; Levitate unless supplied by its passive.',
-	},
+	desertspirit: { name: 'Desert Spirit', ...FlygonMeowsticText.desertspirit },
 	desertshell: {
 		name: 'Desert Shell',
 		desc: "This Pokemon has Skill Link, Heatproof, and Sand Stream's effects. Multi-hit moves always hit the maximum number of times and have 1.5x power. Damage from Fire-type moves and burns is halved. Summons sandstorm on entry.",
@@ -5360,12 +5349,12 @@ Object.assign(AbilitiesText, {
 		shortDesc: 'Prism Armor, Self-Sufficient and Whiplash.',
 	},
 	calderacore: {
-		desc: "Full Drought and Magma Armor. On entry, summons sun for 5 turns, or 8 with Heat Rock. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
-		shortDesc: 'Drought + Magma Armor.',
+		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
+		shortDesc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
 	},
 	razorcurrent: {
-		desc: 'On entry, summons rain for 5 turns, or 8 with Damp Rock. Gains +1 Speed at the end of each full turn it spends active.',
-		shortDesc: 'Summons rain; gains Speed each full active turn.',
+		desc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
 	},
 });
 
@@ -6010,6 +5999,12 @@ for (const [id, { name, desc, shortDesc }] of Object.entries(LycanrocAbilities))
 }
 import { bankedPressureText } from '../banked-pressure';
 AbilitiesText.bloodwakecharge = { name: 'Bloodwake Charge', start: '  [POKEMON] gathered a blood-red wake!' };
+AbilitiesText.bloodwakecircling = {
+	name: 'Bloodwake Circling', start: '  [POKEMON] is circling after its strike!', end: '  [POKEMON] is ready to build Bloodwake again!',
+};
+AbilitiesText.calderaventing = {
+	name: 'Caldera Venting', start: '  [POKEMON] is venting its caldera!', end: '  [POKEMON] is ready to build Caldera again!',
+};
 AbilitiesText.bloodwakeready = { name: 'Bloodwake Ready', start: '  [POKEMON] is ready to strike through the wake!' };
 AbilitiesText.choruscharge = { name: 'Chorus Charge', start: '  [POKEMON] found its harmony!' };
 AbilitiesText.chorusready = { name: 'Chorus Ready', start: '  [POKEMON] is ready for its final chorus!' };
@@ -6031,3 +6026,5 @@ for (const id of [
 ]) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
 
 for (const id of StarterPackageTextIds) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
+
+for (const id of ['lunarorbit', 'stormbell', 'ironwill']) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);

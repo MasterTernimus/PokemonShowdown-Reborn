@@ -33,7 +33,6 @@ function blockRecordedMove(this: Battle, target: Pokemon, move: ActiveMove, sour
 	if (hit.starsBlocked) return null;
 	if (state.lastTriggerTurn === this.turn || !state.recorded[move.id] || hit.starsFirstUse) return;
 	state.lastTriggerTurn = this.turn;
-	state.recorded[move.id] = null; // The next successful use re-arms this move.
 	source.m.starsBlockedBy = target;
 	source.m.starsBlockedTurn = this.turn;
 	state.spentEntry ||= {};
@@ -176,7 +175,6 @@ export function installCombatSequences(
 			if (!returning && !state.recorded[effect.id]) return;
 			hit.starsHealDivisor = returning ? 8 : 4;
 			state.lastTriggerTurn = this.turn;
-			state.recorded[effect.id] = null;
 		}
 		return Math.max(1, this.modify(damage, 0.5));
 	};

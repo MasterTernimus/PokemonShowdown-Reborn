@@ -237,12 +237,6 @@ export function installRagingCrowns(a: AbilityDataTable) {
 	delete a.verdantdrake.onTryBoost;
 	a.verdantdrake.onSwitchOut = a.regenerator.onSwitchOut;
 	a.verdantdrake.onModifyMove = a.infiltrator.onModifyMove;
-	a.blazingtempo.onStart = function (pokemon) {
-		this.dex.abilities.get('magmaarmor').onStart?.call(this, pokemon);
-	};
-	delete a.blazingtempo.onModifyMove;
-	a.blazingtempo.onTryBoost = a.innerfocus.onTryBoost;
-	a.blazingtempo.onTryAddVolatile = a.innerfocus.onTryAddVolatile;
 	a.ragingcurrent.onAnyTryMove = a.damp.onAnyTryMove;
 	a.ragingcurrent.onAnyDamage = a.damp.onAnyDamage;
 	a.ragingcurrent.onSourceModifyAtkPriority = a.damp.onSourceModifyAtkPriority;
@@ -276,7 +270,7 @@ export const RagingCrownComponents = {
 
 	crosswire: ['ironfist', 'innerfocus'],
 	verdantdrake: ['lightningrod', 'regenerator', 'infiltrator'],
-	blazingtempo: ['speedboost', 'magmaarmor', 'innerfocus'],
+	blazingtempo: ['earlybird'],
 	ragingcurrent: ['swiftswim', 'dryskin', 'damp'],
 	wisecounsel: ['innerfocus', 'guardianpresence'],
 };
@@ -291,7 +285,7 @@ export const RagingCrownRemovals = {
 	lunardread: ['pressure'],
 	relentlesshunt: ['levitate'],
 	verdantdrake: ['limber', 'dualwield'],
-	blazingtempo: ['keeneye', 'striker'],
+	blazingtempo: ['proficient', 'speedboost', 'striker', 'magmaarmor', 'keeneye', 'innerfocus'],
 };
 export const RagingCrownDescriptions = {
 	shieldsdown: {
@@ -401,8 +395,8 @@ export const RagingCrownDescriptions = {
 		desc: 'Redirects single-target Electric moves and absorbs other Pokemon Electric moves for +1 Attack and Sp. Atk. Electric Terrain entry also grants both boosts. Switching heals 1/3 max HP. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist.',
 	},
 	blazingtempo: {
-		shortDesc: 'Speed Boost + Magma Armor + Inner Focus.',
-		desc: 'Gains +1 Speed after each full active turn. Prevents flinching and Intimidate Attack drops. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the offensive stat. Dragon Den and Infernal Eclipse block Fire moves; Dragon Den, Volcanic and Infernal Eclipse entry give +1 Defense and Sp. Def.',
+		shortDesc: 'Early Bird. Once per entry, a kick can clear one layer of Spikes from its side.',
+		desc: 'Early Bird halves sleep duration. Once per entry, when a kicking move damages a foe or its Substitute, Flare Step clears one layer of Spikes from the user’s side.',
 	},
 	ragingcurrent: {
 		shortDesc: 'Swift Swim + Dry Skin + Damp.',

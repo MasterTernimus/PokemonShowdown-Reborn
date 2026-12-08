@@ -1,3 +1,4 @@
+import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import { BurningSpiritDescription, UltraInstinctDescription } from './ultra-instinct-description';
 /** Display-only audit; callbacks and component metadata remain unchanged. */
 export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDesc: string }> = {
@@ -211,8 +212,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": November16BalanceDescriptions.siegelauncher.shortDesc,
 	},
 	"calderacore": {
-		"desc": "Drought and Magma Armor. On entry, summons sun for 5 turns, or 8 with Heat Rock. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
-		"shortDesc": "Drought + Magma Armor.",
+		"desc": "Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.",
+		"shortDesc": "Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.",
 	},
 	"torrent": {
 		"desc": "When this Pokemon has 1/3 or less of its max HP, rounded down, its offensive stat is multiplied by 1.5 while using a Water-type attack.",
@@ -752,8 +753,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Friend Guard + Aroma Veil.",
 	},
 	"perfectapple": {
-		"desc": "Pure Power, Self Sufficient and Anger Shell: doubles Attack (Sp. Atk instead on Psychic Terrain), heals 1/16 max HP per turn and prevents sand/hail damage. Crossing from above half HP to half HP or below through qualifying attack damage triggers normal Anger Shell: +1 Attack, Sp. Atk and Speed; -1 Defense and Sp. Def.",
-		"shortDesc": "Pure Power + Self Sufficient + Anger Shell.",
+		"desc": "Pure Power and Anger Shell: doubles Attack (Sp. Atk instead on Psychic Terrain). Crossing from above half HP to half HP or below through qualifying attack damage triggers normal Anger Shell: +1 Attack, Sp. Atk and Speed; -1 Defense and Sp. Def.",
+		"shortDesc": "Pure Power + Anger Shell.",
 	},
 	"solarmimicry": {
 		"desc": "Bug STAB and resistances to Fighting, Grass and Ground. Personal sunlight without changing field weather; Utility Umbrella and weather suppression apply. After ordinary Solar Blade, lowers own Speed by 1 once per use; Contrary applies.",
@@ -783,10 +784,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Same-type moves have 1.3x power.",
 		"shortDesc": "Same-type moves gain 1.3x power.",
 	},
-	"alchemistsurge": {
-		"desc": "On entry, creates Psychic Terrain for 5 turns, or 8 with Amplifield Rock, subject to field and Aura rules. Foe stat drops give +2 Sp. Atk, except on Chessboard. On Chessboard, move power instead rises with missing HP, from 1x at full HP to 2x at 20% HP or less. Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Status moves gain +1 priority. Opposing Dark types block these moves except on Bewitched Woods. Psychic Surge follows the field/Aura rules: it can create Psychic Terrain on an empty field or Psychic Aura over a compatible field.",
-		"shortDesc": "Combines the listed abilities.",
-	},
+	alchemistsurge: FlygonMeowsticText.alchemistsurge,
+	alchemistsight: FlygonMeowsticText.alchemistsight,
 	"phalanxform": {
 		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats.Cannot be trapped.",
 		"shortDesc": "Hydra Bond, Friend Guard, Battle Armor and trap escape.",

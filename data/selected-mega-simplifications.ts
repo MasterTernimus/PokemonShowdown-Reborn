@@ -91,7 +91,7 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 	compose('emperorsresolve', ['competitive']);
 	compose('burningego', ['flamebody', 'magmaarmor']);
 	compose('queensguard', ['shedskin', 'intimidate']);
-	compose('shadowcurrent', ['technician', 'anticipation', 'infiltrator']);
+	compose('shadowcurrent', ['anticipation', 'infiltrator']);
 	compose('perfectstriker', ['striker', 'libero']);
 	// Eternal Flower already supplies move-level Mold Breaker; only its entry is additional.
 	compose('ange', ['eternalflower']);

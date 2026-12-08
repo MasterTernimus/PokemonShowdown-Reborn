@@ -71,8 +71,8 @@ describe('Mega composite ability components', () => {
 	it('Raging Current retains Swift Swim, Dry Skin and restored Damp without Water Veil', () => {
 		const [swampert, foe] = mega('Swampert', 'Swampertite', ['splash', 'explosion']);
 		assert.equal(swampert.ability, 'ragingcurrent');
-		assert.deepEqual(swampert.getPassives(), ['proficient']);
-		for (const component of ['swiftswim', 'dryskin', 'damp']) assert(swampert.hasAbility(component));
+		assert.deepEqual(swampert.getPassives(), ['swiftswim']);
+		for (const component of ['swiftswim', 'dryskin', 'damp']) assert(swampert.hasAbilityOrPassive(component));
 		assert(!swampert.hasAbility('waterveil'));
 		assert(!swampert.volatiles.aquaring);
 		assert.equal(swampert.trySetStatus('brn', foe), true);
@@ -167,8 +167,8 @@ describe('Mega composite ability components', () => {
 	it('Sand Sovereign only advertises its implemented components', () => {
 		const [tyranitar] = mega('Tyranitar', 'Tyranitarite');
 		assert.equal(tyranitar.ability, 'sandsovereign');
-		for (const component of ['sandstream', 'solidrock']) assert(tyranitar.hasAbilityOrPassive(component));
-		assert.equal(tyranitar.hasAbility('battlearmor'), false);
+		for (const component of ['sandstream', 'battlearmor', 'dreadpresence']) assert(tyranitar.hasAbilityOrPassive(component));
+		assert.equal(tyranitar.hasAbility('solidrock'), false);
 	});
 
 	it('Solar Trap no longer retaliates when Mega Victreebel faints', () => {

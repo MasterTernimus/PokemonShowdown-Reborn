@@ -65,16 +65,14 @@ describe('Tyranitar approved exact composites', () => {
 		assert.equal(power(p, q, 'crunch'), 100);
 		assert(q.eatItem());
 	});
-	it('Mega retains only old matchup, not new base components', () => {
+	it('Mega gains Battle Armor and Dread Presence with a regular Rock matchup', () => {
 		const [p, q] = setup('Sand Sovereign', 'Tyranitar-Mega');
 		assert(!p.hasAbility('eartheater'));
-		assert(!p.hasAbility('battlearmor'));
-		const m = Dex.getActiveMove('stoneedge');
-		b.singleEvent('ModifyMove', p.getAbility(), p.abilityState, m, p, q);
-		assert.equal(typeof m.onEffectiveness, 'function');
+		assert(p.hasAbility('battlearmor'));
+		assert(p.hasAbility('dreadpresence'));
+		const move = Dex.getActiveMove('stoneedge');
+		b.runEvent('ModifyMove', p, q, move, move);
 		q.setType('Steel');
-		assert.equal(m.onEffectiveness.call(b, -1, q, 'Steel', m), 1);
-		assert(!p.hasAbility('mountainbreaker'));
-		assert.equal(p.species.abilities[0], 'Sand Sovereign');
+		assert.equal(q.runEffectiveness(move), -1);
 	});
 });

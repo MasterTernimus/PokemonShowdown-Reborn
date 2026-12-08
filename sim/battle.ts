@@ -17,6 +17,7 @@ import { passiveEffect, passiveState, thematicPassives } from './species-passive
 import { resolveBurrowAmbush } from '../data/queued-abilities-approved';
 import { updateStarterBoostIndicators } from './starter-boost-indicators';
 import { updateCocoonIndicator } from './cocoon-indicator';
+import { arsenalHit } from './adaptive-arsenal';
 import { takeCrescentSubDamage } from './crescent-rend';
 import {
 	adaptiveMoveView,
@@ -3077,6 +3078,7 @@ export class Battle {
 			retVals[i] = targetDamage = target.damage(targetDamage, source, effect);
 			recordFinisherKO(this, source, target, effect, targetDamage);
 			recordRechargeKO(this, source, target, effect, targetDamage);
+			arsenalHit(target, source, effect, targetDamage);
 			adaptiveDamaged(
 				target,
 				source,

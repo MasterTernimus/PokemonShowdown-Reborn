@@ -16263,6 +16263,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			let i: BoostID;
 			delete source.m.ultraStages;
 			for (i in target.boosts) {
+				source.updatePressureCredits(i);
 				source.boosts[i] = target.boosts[i];
 			}
 			const volatilesToCopy = ['focusenergy', 'gmaxchistrike', 'laserfocus'];
@@ -23148,6 +23149,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			for (i in target.boosts) {
 				if (target.boosts[i] === 0) continue;
 				if (target.m.ultraStages) delete target.m.ultraStages[i];
+				target.updatePressureCredits(i);
 				target.boosts[i] = -target.boosts[i];
 			}
 			this.add('-invertboost', target, '[from] move: Topsy-Turvy');
@@ -25484,7 +25486,7 @@ const signatureVariants = {
 	lavaplume: { name: 'Crater Burst', target: 'allAdjacentFoes' },
 	heavyslam: { name: 'Armor Slam', overrideOffensiveStat: 'def' },
 	healbell: { name: 'Pulse Chime' },
-	irontail: { name: 'Anchor Slam', basePower: 85, volatileStatus: 'smackdown' },
+	irontail: { name: 'Anchor Slam', basePower: 85, accuracy: 100, volatileStatus: 'smackdown' },
 	twineedle: { name: 'Triple Sting', basePower: 50, multihit: 3, accuracy: 100, flags: { ...Moves.twineedle.flags, drill: 1 } },
 	stoneedge: { name: 'Talon Dive', volatileStatus: 'smackdown', target: 'normal', basePower: 85, accuracy: 100, flags: { ...Moves.stoneedge.flags, contact: 1 }, secondary: null },
 	darkpulse: { name: 'Dread Howl', basePower: 85, flags: { ...Moves.darkpulse.flags, sound: 1, bypasssub: 1 }, secondary: null },
