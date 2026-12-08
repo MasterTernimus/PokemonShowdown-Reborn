@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "77f35fcee2bbc134fed8a2588c32f8de3fccf46e5d57db722c73c120503e1cbb",
-  "packageManifestSHA256": "aaed3e3fbfdd55324ad15a5c6da185b27fd0c60805772a5885004925c9588eee",
-  "mechanicsSHA256": "02460799c7efca9aae5b53995d4943b0ad56e0eca7ffd240578017806eb72b72",
+  "packageEngineRevision": "6541195a396b4dce022312372035fb5606a067cb50307f55c3e5e967ed903732",
+  "packageManifestSHA256": "976c9c5af4b896ada59651435dac9f51e860985d8a90aff06c7720d71714bb29",
+  "mechanicsSHA256": "6e4798cde9526d94686dd32c62f5f339d8193bd4dc5edd1d741c91350fe7df55",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -783,7 +783,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "a4e86ab868b49e6b29e77ed028a9db00a9b3f9ca2ded7d344b4796f8f15e71a2"
+      "sha256": "4935fa7aaa09ccbccd6b4a25f4374bb1a9f8d8e47e365f51b0542104dc849547"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -911,7 +911,7 @@
     },
     {
       "file": "dist/data/roster-expansion-text.js",
-      "sha256": "b4996b0cf4ac9bcb79bcc0daa58ec98e37da499e12e8da3bd2fa882868a502a5"
+      "sha256": "18fc0021b53420422b33447b389bece7a421d08183169f742502ad58b2301206"
     },
     {
       "file": "dist/data/roster-expansion-wave2.js",
@@ -923,7 +923,7 @@
     },
     {
       "file": "dist/data/roster-expansion-wave4.js",
-      "sha256": "f5052c5b2f9d4a5d40a2dfc2b1390fea1ac0eea1d55bd9c445b796532d3f6bc1"
+      "sha256": "51c0eac0b09a69d231cdeaf78623d28e26ab34b9aece5417875cad1944d79f4b"
     },
     {
       "file": "dist/data/roster-expansion.js",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "e07958151d5bb42096b3ca64ab165208562bbb5bff0d7ac460cf426513f51144"
+      "sha256": "8fad190e82b1474b4f1471696146183842f1d5d32591e95c29743ae9a370a5be"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",
