@@ -41,8 +41,8 @@ describe('Gyarados approved selected/passive reversal', () => {
 			H: 'Intimidate',
 		});
 		assert.deepEqual(Dex.species.get('gyaradosaevianmega').abilities, { 0: 'Helios' });
-		for (const id of ['gyaradosaevian', 'gyaradosaevianmega'])
-			assert.deepEqual(Dex.species.get(id).passives, ['owntempo']);
+		assert.deepEqual(Dex.species.get('gyaradosaevian').passives, ['ashenwake']);
+		assert.deepEqual(Dex.species.get('gyaradosaevianmega').passives, ['afterglow']);
 	});
 	for (const ability of ['Unbridled Wrath', 'Moxie', 'Intimidate'])
 		it(ability + ' gets Intimidate only when selected, with Storm Scales passive', () => {

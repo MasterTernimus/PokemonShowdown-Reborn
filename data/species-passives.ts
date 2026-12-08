@@ -1370,6 +1370,7 @@ for (const [id, passive] of Object.entries({
 	ThematicPassiveIds.add(passive);
 }
 for (const [id, passive] of Object.entries({
+	magikarp: 'leapoffaith', gyaradosaevian: 'ashenwake', gyaradosaevianmega: 'afterglow',
 	gyarados: 'stormscales', gyaradosmega: 'dreadwake',
 	elekid: 'static', electabuzz: 'static', electivire: 'static',
 	magby: 'flamebody', magmar: 'flamebody', magmortar: 'flamebody',

@@ -47,9 +47,9 @@ describe('Gyarados and Honchkrow approved passive swaps', () => {
 			1: 'Competitive',
 			H: 'Intimidate',
 		});
-		assert.deepEqual(Dex.species.get('gyaradosaevian').passives, ['owntempo']);
+		assert.deepEqual(Dex.species.get('gyaradosaevian').passives, ['ashenwake']);
 		assert.deepEqual(Dex.species.get('gyaradosaevianmega').abilities, { 0: 'Helios' });
-		assert.deepEqual(Dex.species.get('gyaradosaevianmega').passives, ['owntempo']);
+		assert.deepEqual(Dex.species.get('gyaradosaevianmega').passives, ['afterglow']);
 		assert.deepEqual(Dex.species.get('murkrow').passives, ['infiltrator']);
 	});
 	for (const ability of ['Moxie', 'Tempest Fury', 'Intimidate'])

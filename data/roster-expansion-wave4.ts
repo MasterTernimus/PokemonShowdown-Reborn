@@ -289,4 +289,40 @@ export function applyRosterWave4(base: AbilityDataTable) {
 			},
 		});
 	}
+	add('leapoffaith', 'Leap of Faith', {
+		onAfterMoveSecondarySelf(source, target, move) {
+			if (move.id !== 'splash' || !source.hp || source.trapped || source.volatiles.commanded ||
+				source.volatiles.puppetsnare || !this.canSwitch(source.side) ||
+				source.m.leapOfFaithEntry === source.previouslySwitchedIn) return;
+			source.m.leapOfFaithEntry = source.previouslySwitchedIn;
+			source.switchFlag = true;
+			this.add('-activate', source, 'ability: Leap of Faith');
+		},
+	});
+	add('ashenwake', 'Ashen Wake', {
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!foeHit(damage, target, source) || move.category !== 'Special' ||
+				source.m.ashenWakeEntry === source.previouslySwitchedIn) return;
+			for (const id of ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge', 'dragonrend']) {
+				if (!source.side.removeSideCondition(id)) continue;
+				source.m.ashenWakeEntry = source.previouslySwitchedIn;
+				this.add('-sideend', source.side, 'move: ' + this.dex.conditions.get(id).name, '[from] ability: Ashen Wake');
+				break;
+			}
+		},
+	});
+	add('afterglow', 'Afterglow', {
+		onStart() {
+			this.effectState.hadSun = ['sunnyday', 'desolateland'].includes(this.field.weather);
+		},
+		onWeatherChange(holder) {
+			const hadSun = this.effectState.hadSun;
+			this.effectState.hadSun = ['sunnyday', 'desolateland'].includes(this.field.weather);
+			if (!hadSun || this.effectState.hadSun || !holder.hp || holder.beingCalledBack ||
+				holder.m.afterglowEntry === holder.previouslySwitchedIn) return;
+			if (this.heal(holder.baseMaxhp / 6, holder, holder, this.effect)) {
+				holder.m.afterglowEntry = holder.previouslySwitchedIn;
+			}
+		},
+	});
 }

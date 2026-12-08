@@ -666,6 +666,9 @@
     }
   },
   "passives": {
+    "magikarp": ["leapoffaith"],
+    "gyaradosaevian": ["ashenwake"],
+    "gyaradosaevianmega": ["afterglow"],
     "magby": ["flamebody"],
     "elekid": ["static"],
     "magmortar": ["flamebody"],
