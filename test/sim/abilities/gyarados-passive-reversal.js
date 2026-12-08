@@ -31,10 +31,10 @@ describe('Gyarados approved selected/passive reversal', () => {
 		);
 		const s = Dex.species.get('gyarados');
 		assert.deepEqual(s.abilities, { 0: 'Unbridled Wrath', 1: 'Intimidate', H: 'Moxie' });
-		assert.deepEqual(s.passives, ['stormscales']);
+		assert.deepEqual(s.passives, ['stormcall']);
 		assert(!s.cosmeticFormes?.length);
 		assert.deepEqual(Dex.species.get('gyaradosmega').abilities, { 0: 'Unleashed Ego' });
-		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['dreadwake']);
+		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['shipwreck']);
 		assert.deepEqual(Dex.species.get('gyaradosaevian').abilities, {
 			0: 'Multiscale',
 			1: 'Competitive',
@@ -45,23 +45,23 @@ describe('Gyarados approved selected/passive reversal', () => {
 		assert.deepEqual(Dex.species.get('gyaradosaevianmega').passives, ['afterglow']);
 	});
 	for (const ability of ['Unbridled Wrath', 'Moxie', 'Intimidate'])
-		it(ability + ' gets Intimidate only when selected, with Storm Scales passive', () => {
+		it(ability + ' gets Intimidate only when selected, with Stormcall passive', () => {
 			const [p, q] = setup(ability);
 			assert.equal(q.boosts.atk, ability === 'Intimidate' ? -1 : 0);
 			assert.equal(
 				battle.log.filter(l => l.includes('|-unboost|p2a:') && l.includes('|atk|1')).length,
 				ability === 'Intimidate' ? 1 : 0
 			);
-			assert.deepEqual(p.getPassives(), ['stormscales']);
+			assert.deepEqual(p.getPassives(), ['stormcall']);
 		});
-	it('Neutralizing Gas suppresses selected Intimidate while preserving Storm Scales', () => {
+	it('Neutralizing Gas suppresses selected Intimidate while preserving Stormcall', () => {
 		const [p, q] = setup('Intimidate', 'Neutralizing Gas');
 		assert(p.ignoringAbility());
 		assert.equal(q.boosts.atk, 0);
-		assert.deepEqual(p.getPassives(), ['stormscales']);
+		assert.deepEqual(p.getPassives(), ['stormcall']);
 	});
 	for (const ability of ['Unbridled Wrath', 'Intimidate', 'Moxie'])
-		it(ability + ' Mega transition gains Dread Wake without extra Intimidate', () => {
+		it(ability + ' Mega transition gains Shipwreck without extra Intimidate', () => {
 			const [p, q] = setup(ability);
 			const before = battle.log.filter(
 				l => l.includes('|-unboost|p2a:') && l.includes('|atk|1')
@@ -69,7 +69,7 @@ describe('Gyarados approved selected/passive reversal', () => {
 			assert(battle.actions.runMegaEvo(p));
 			assert.equal(p.species.id, 'gyaradosmega');
 			assert.equal(p.ability, 'unleashedego');
-			assert.deepEqual(p.getPassives(), ['dreadwake']);
+			assert.deepEqual(p.getPassives(), ['shipwreck']);
 			assert.equal(q.boosts.atk, ability === 'Intimidate' ? -1 : 0);
 			assert.equal(
 				battle.log.filter(l => l.includes('|-unboost|p2a:') && l.includes('|atk|1')).length,
@@ -86,7 +86,7 @@ describe('Gyarados approved selected/passive reversal', () => {
 			battle.runEvent('ModifyMove', p, q, m, m);
 			assert.equal(!!m.hasSheerForce, !suppressed);
 			assert.equal(battle.runEvent('BasePower', p, q, m, 100), suppressed ? 100 : 130);
-			assert.deepEqual(p.getPassives(), ['stormscales']);
+			assert.deepEqual(p.getPassives(), ['stormcall']);
 		});
 	it('Moxie has no inherited Wrath components', () => {
 		const [p, q] = setup('Moxie');

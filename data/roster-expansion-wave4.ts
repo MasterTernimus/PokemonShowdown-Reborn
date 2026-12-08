@@ -325,4 +325,33 @@ export function applyRosterWave4(base: AbilityDataTable) {
 			}
 		},
 	});
+	add('stormcall', 'Stormcall', {
+		onAfterMoveSecondarySelf(source, target, move) {
+			if (move.id !== 'dragondance' || source.m.stormcallEntry === source.previouslySwitchedIn) return;
+			source.m.stormcallEntry = source.previouslySwitchedIn;
+			source.side.addSideCondition('mist', source, this.dex.abilities.get('stormcall'));
+		},
+	});
+	add('shipwreck', 'Shipwreck', {
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!foeHit(damage, target, source) || (move.type !== 'Water' && move.type !== 'Dark') ||
+				source.m.shipwreckUsedEntry === source.previouslySwitchedIn) return;
+			if (source.m.shipwreckEntry !== source.previouslySwitchedIn) {
+				source.m.shipwreckEntry = source.previouslySwitchedIn;
+				source.m.shipwreckHits = [];
+			}
+			const hits: { target: Pokemon, type: string }[] = source.m.shipwreckHits;
+			const previous = hits.find(hit => hit.target === target);
+			if (!previous) {
+				hits.push({ target, type: move.type });
+				return;
+			}
+			if (previous.type === move.type) return;
+			previous.type = move.type;
+			const item = target.takeItem(source);
+			if (!item) return;
+			source.m.shipwreckUsedEntry = source.previouslySwitchedIn;
+			this.add('-enditem', target, item.name, '[from] ability: Shipwreck', `[of] ${source}`);
+		},
+	});
 }

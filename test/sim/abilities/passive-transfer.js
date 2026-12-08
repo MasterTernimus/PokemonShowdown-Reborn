@@ -62,11 +62,10 @@ describe('Trace and Skill Swap passive transfers', () => {
 		assert.equal(p.ability, 'hydration'); assert.deepEqual(p.getPassives(), ['marvelscale']);
 	});
 	it('Storm Scales protects the first super-effective HP hit of each entry', () => {
-		const [p, q] = setup(mon('Gyarados', 'Moxie'), mon('Mew', 'Own Tempo'));
+		const [p, q] = setup(mon('Gyarados', 'Storm Scales'), mon('Mew', 'Own Tempo'));
 		const rock = Dex.getActiveMove('rockthrow');
 		p.getMoveHitData(rock).typeMod = 1;
 		const incoming = () => battle.runEvent('Damage', p, q, rock, 100);
-		p.setAbility('Storm Scales');
 		battle.actions.useMove('tackle', q, {target: p});
 		assert.equal(incoming(), 75);
 		p.addVolatile('substitute');
@@ -89,20 +88,17 @@ describe('Trace and Skill Swap passive transfers', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		assert.equal(incoming(), 75);
 	});
-	it('Mega Gyarados spends Dread Wake on direct contact once per entry', () => {
+	it('Mega Gyarados gains Shipwreck and keeps its own Water and Dark hit history', () => {
 		const [p, q] = setup({...mon('Gyarados', 'Moxie'), item: 'Gyaradosite'}, mon('Mew', 'Own Tempo'));
 		battle.makeChoices('move splash mega', 'move splash');
-		assert.deepEqual(p.getPassives(), ['dreadwake']);
+		assert.deepEqual(p.getPassives(), ['shipwreck']);
+		q.setItem('leftovers');
 		q.hp = q.maxhp = q.baseMaxhp = 5000;
 		const hit = name => battle.actions.useMove(Dex.getActiveMove(name), p, {target: q});
 		hit('watergun');
-		assert.equal(q.boosts.spa, 0);
-		hit('bite'); hit('bite');
-		assert.equal(q.boosts.spa, -1);
-		battle.makeChoices('switch 2', 'move splash');
-		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(q.item, 'leftovers');
 		hit('bite');
-		assert.equal(q.boosts.spa, -2);
+		assert.equal(q.item, '');
 	});
 	it('Pupitar absorbs a Ground hit and recovers one quarter HP with every selectable ability', () => {
 		for (const ability of Object.values(Dex.species.get('pupitar').abilities)) {
