@@ -2901,11 +2901,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onFoeMaybeTrapPokemon(pokemon, source) {
 			return this.dex.abilities.get('shadowtag').onFoeMaybeTrapPokemon?.call(this, pokemon, source);
 		},
-		onSourceModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('shadowtag')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
-		},
 		onModifyMove(move, source, target) {
 			this.dex.abilities.get('infiltrator').onModifyMove?.call(this, move, source, target);
 		},
@@ -7276,10 +7271,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10101,
 	},
 	omenedge: {
-		onBasePowerPriority: 19,
-		onBasePower(power, source, target, move) {
-			return this.dex.abilities.get('sharpness').onBasePower?.call(this, power, source, target, move);
-		},
 		onFaint(pokemon) {
 			for (const target of pokemon.foes()) {
 				if (!target || target.fainted) continue;
@@ -7322,12 +7313,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 					`Omen Edge's Doom Desire will strike on turn ${target.side.slotConditions[target.position]['futuremove'].endingTurn}.`,
 				);
 			}
-		},
-		onStart(pokemon) {
-			this.dex.abilities.get('pressure').onStart?.call(this, pokemon);
-		},
-		onDeductPP(target, source) {
-			return this.dex.abilities.get('pressure').onDeductPP?.call(this, target, source);
 		},
 		flags: { breakable: 1 },
 		name: 'Omen Edge',
@@ -18091,10 +18076,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				pokemon.maybeTrapped = true;
 			}
 		},
-		onSourceModifyDamage(damage, source, target, move) {
-			if (target === source || move.category === 'Status') return;
-			return this.chainModify(0.8);
-		},
 		flags: { cantsuppress: 1 },
 		name: 'Shadow Tag',
 		rating: 5,
@@ -27840,6 +27821,10 @@ const alliedResonance = Abilities.tremor.onAllyBasePower!;
 Abilities.tremor.onAllyBasePower = function (power, source, target, move) {
 	if (source !== this.effectState.target) return alliedResonance.call(this, power, source, target, move);
 };
+
+const omenOnFaint = Abilities.omenedge.onFaint;
+composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'beastfang'], true);
+Abilities.omenedge.onFaint = omenOnFaint;
 
 import { installSignaturePressure } from './signature-pressure';
 installSignaturePressure(Abilities);

@@ -43,15 +43,17 @@ describe('Omen Sight', () => {
 		const p = start([[mon('Absol-Mega-Z', ['nightslash'], 'Omen Edge')], [mon('Mew', ['watergun'])]], 'gen9nofieldsinglesgame');
 		const foe = battle.p2.active[0];
 		assert(p.hasAbilityOrPassive('misalignedstars'));
-		assert(p.hasAbility('sharpness') && p.hasAbility('pressure'));
+		assert(p.hasAbility('sharpness') && p.hasAbility('beastfang'));
+		assert(!p.hasAbility('pressure'));
 		assert(!p.hasAbilityOrPassive('dualwield'));
 		assert.equal(battle.log.filter(line => line.includes('the stars traced')).length, 1);
 		p.hp = Math.floor(p.maxhp / 2);
 		for (let i = 0; i < 4; i++) {
+			p.hp = Math.floor(p.maxhp / 2);
 			const before = p.hp;
 			battle.turn++;
 			battle.actions.useMove('watergun', foe, { target: p });
-			assert(i % 2 ? p.hp > before : p.hp < before);
+			assert(i > 0 ? p.hp > before : p.hp < before);
 		}
 	});
 	it('checks each opponent once, deduplicates matching reveals, and remembers each foe separately', () => {

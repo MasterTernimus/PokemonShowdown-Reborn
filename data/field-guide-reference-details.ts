@@ -252,7 +252,7 @@ CheckedFieldReferences.coldeclipseterrain = {
 			'Cold Eclipse retains its 1.5x move power and Magma Armor frostbite exception; its components no longer grant entry defensive stages here.',
 		],
 		omenedge: [
-			'Its Sharpness component does not grant the slicing multiplier on Cold Eclipse. Pressure lowers opposing Defense and Special Defense by two on entry there, with Substitute blocking the drops; Cold Eclipse permits repeated entry activation. Pressure changes Underwater into Midnight Zone and applies the Midnight Zone extra PP cost.',
+			'Sharpness gives no slicing bonus on Cold Eclipse.',
 		],
 		fortressshell: [
 			'Cold Eclipse grants 1.5x move power without the former field-entry Defense and Special Defense boosts. Its ordinary components still apply.',

@@ -54,8 +54,8 @@ export const FairyEclipseDescriptions = {
 	},
 	shadowtag: {
 		name: 'Shadow Tag',
-		shortDesc: 'Traps foes; takes 0.8x damage from attacks.',
-		desc: 'Prevents adjacent opposing Pokemon from choosing to switch out, except Ghost types, Shed Shell holders and other Shadow Tag users. Takes 0.8x incoming attack damage. On Haunted Field, reveals opposing held items on entry. Cannot be suppressed. Other trapping and pivot rules remain unchanged.',
+		shortDesc: 'Traps adjacent foes.',
+		desc: 'Prevents adjacent opposing Pokemon from choosing to switch out, except Ghost types, Shed Shell holders and other Shadow Tag users. On Haunted Field, reveals opposing held items on entry. Cannot be suppressed.',
 	},
 };
 

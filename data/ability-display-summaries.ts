@@ -151,7 +151,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	hellfireeclipse: November16BalanceDescriptions.hellfireeclipse.shortDesc,
 	sacrededge: 'Combines the listed abilities.',
 	omenedge:
-		'Boosts slicing moves. Pressure drains extra PP. Calls a physical Doom Desire on fainting.',
+		'Sharpness + Beast Fang. Two bites or slices ready an Embargo on the next hit.',
 	dreadmaw: 'Doubles Attack; 30% chance of 5-turn Embargo; 50% to cure ally status each turn.',
 	cursedkeepsake: 'Curses attackers; cursed foes deal 0.5x; heals 1/2 Curse damage.',
 	curseddoll: November16BalanceDescriptions.curseddoll.shortDesc,

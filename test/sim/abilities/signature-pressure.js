@@ -22,6 +22,41 @@ describe('Signature pressure and roster updates', () => {
 		battle.actions.useMove(move, p, {target: t});
 		battle.clearActiveMove();
 	}
+	it('Mega Absol Z banks Ill Omen and disables one surviving foe’s item for two turns', () => {
+		const [p, t, ally] = setup('absolmegaz');
+		const other = battle.p2.active[1];
+		assert(p.hasAbility('beastfang')); assert(p.hasAbility('sharpness')); assert(!p.hasAbility('pressure'));
+		t.setItem('leftovers'); other.setItem('leftovers');
+		hit(p, ally, 'bite'); hit(p, t, 'tackle'); hit(p, t, 'darkpulse');
+		t.addVolatile('protect'); hit(p, t, 'bite'); t.removeVolatile('protect');
+		assert(!p.volatiles.illomencharge);
+		hit(p, t, 'bite', {multihit: 3}); assert(p.volatiles.illomencharge); assert(!p.volatiles.illomenready);
+		hit(p, t, 'slash'); assert(p.volatiles.illomenready);
+		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
+		assert.equal(p.getSwitchRequestData().bankedPressure, 2);
+		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
+		t.addVolatile('embargo'); hit(p, t, 'bite');
+		assert.equal(t.volatiles.embargo.duration, 5); assert(p.volatiles.illomenready);
+		t.removeVolatile('embargo'); hit(p, t, 'bite');
+		assert(t.ignoringItem()); assert.equal(t.volatiles.embargo.duration, 2);
+		assert(!p.volatiles.illomenready); assert(!other.ignoringItem());
+		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
+		assert.equal(t.volatiles.embargo.duration, 1);
+		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
+		assert(!t.ignoringItem()); hit(p, t, 'bite'); assert(p.volatiles.illomencharge);
+	});
+	it('Omen Edge uses Beast Fang’s defense choice and Dragon matchup for physical bites and slices', () => {
+		const [p, t] = setup('absolmegaz');
+		t.setType('Dragon'); t.boosts.def = 4; t.boosts.spd = -2;
+		for (const id of ['bite', 'slash', 'darkpulse']) {
+			const move = Dex.getActiveMove(id);
+			battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, p, t, move, move);
+			if (id === 'darkpulse') { assert(!move.overrideDefensiveStat); continue; }
+			assert.equal(move.overrideDefensiveStat, 'spd');
+			assert.equal(t.runEffectiveness(move), 1);
+			assert.equal(battle.runEvent('ModifyDamage', p, t, move, 1000), 1300);
+		}
+	});
 	for (const [form, move, charge, ready] of [
 		['meowsticmmega', 'psychic', 'wardcharge', 'wardready'],
 		['meowsticfmega', 'psyshock', 'fracturecharge', 'fractureready'],

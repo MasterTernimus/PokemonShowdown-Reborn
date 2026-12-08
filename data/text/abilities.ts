@@ -3463,8 +3463,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	shadowtag: {
 		name: 'Shadow Tag',
-		desc: "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability. This Pokemon takes 0.75x damage from attacks. On Haunted Field, it reveals foes' held items on entry. This Ability cannot be suppressed.",
-		shortDesc: 'Traps foes; takes 0.75x damage from attacks.',
+		desc: "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability. On Haunted Field, it reveals foes' held items on entry. This Ability cannot be suppressed.",
+		shortDesc: 'Traps adjacent foes.',
 		gen6: {
 			desc: 'Prevents adjacent opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability.',
 			shortDesc:
@@ -5390,7 +5390,6 @@ for (const id of [
 	'pressure',
 	'lunardread',
 	'moonlightvigil',
-	'omenedge',
 	'royalescort',
 	'irondominion',
 ] as const) {

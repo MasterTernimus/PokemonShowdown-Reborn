@@ -17,7 +17,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	fallenstar: 'Arrows gain priority at 1/4 HP. Takes 25% less after an arrow or 20% less at half HP.',
 	voidcommand: 'Insomnia + Super Luck; first successful Z-Move gives +1 higher offense.',
 	bewitchingmajesty: 'Sets Bewitched Woods; reflects targeted status moves; blocks foe priority for its side.',
-	omenedge: 'Sharpness and Pressure. Calls a physical Doom Desire on fainting.',
+	omenedge: 'Sharpness + Beast Fang. Two bites or slices ready an Embargo on the next hit.',
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',
 	sacredpower: 'Normal becomes Dark (1.3x power); Dark/Ghost power 1.3x; Fairy Tale entry: +1 Sp. Def.',

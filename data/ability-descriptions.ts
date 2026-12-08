@@ -406,13 +406,13 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Faints give +1 Sp. Atk; Misty/Rainbow also give +2 Sp. Def; Allies take 25% less attack damage; Double secondary-effect chances; no charging turns.',
 	},
 	shadowtag: {
-		desc: "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability. It takes 0.75x damage from attacks. On Haunted Field, it reveals foes' held items on entry. This Ability cannot be suppressed.",
-		shortDesc: 'Traps foes; takes 0.75x damage from attacks.',
+		desc: "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability. On Haunted Field, it reveals foes' held items on entry. This Ability cannot be suppressed.",
+		shortDesc: 'Traps adjacent foes.',
 	},
 	crueltag: {
-		desc: "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability. It takes 0.8x damage from attacks. On Haunted Field, it reveals foes' held items on entry. This Ability cannot be suppressed. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Sleeping foes, including Comatose users, lose 1/8 max HP each turn. Disabled on Rainbow Field.",
+		desc: "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability. On Haunted Field, it reveals foes' held items on entry. This Ability cannot be suppressed. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Sleeping foes, including Comatose users, lose 1/8 max HP each turn. Disabled on Rainbow Field.",
 		shortDesc:
-			'Traps foes; takes 0.8x damage from attacks; Moves bypass Substitute and opposing screens; Sleeping foes lose 1/8 HP per turn, except on Rainbow.',
+			'Traps foes; moves bypass Substitute and opposing screens; Sleeping foes lose 1/8 HP per turn, except on Rainbow.',
 	},
 	angershell: {
 		desc: 'When it has more than 1/2 its max HP and takes damage from an attack bringing it to 1/2 or less of its max HP, its Attack, Special Attack, and Speed are raised by 1 stage, and its Defense and Special Defense are lowered by 1 stage. This effect applies after all hits from a multi-hit move. This effect is prevented if the move had a secondary effect removed by the Sheer Force Ability.',
@@ -860,9 +860,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Stronger slicing moves; eligible moves hit twice; entry heals allies by 1/4 HP, or 1/3 on Fairy Tale.',
 	},
 	omenedge: {
-		desc: "Slicing moves have 1.5x power, except on Cold Eclipse. On entry, lowers foes' Defense and Sp. Def by 1 (2 on Cold Eclipse) and changes Underwater to Midnight Zone. Foes targeting it spend 1 extra PP, or 2 on Midnight Zone. On fainting, schedules a physical, 140-power Steel Doom Desire against each foe. An existing delayed attack is delayed by another 2 turns instead.",
-		shortDesc:
-			'Boosts slicing moves. Pressure drains extra PP. Calls a physical Doom Desire on fainting.',
+		desc: 'Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Beast Fang makes physical bites and slices target the weaker defense and deal super-effective damage with a 1.3x bonus against Dragons. Two physical bite or slicing moves that damage opposing HP ready Ill Omen. The next such hit on a surviving foe places it under Embargo for two turns. Progress carries through switching. An existing Embargo preserves the charge. On fainting, schedules a physical, 140-power Steel Doom Desire against each foe. An existing delayed attack is delayed by another two turns.',
+		shortDesc: 'Sharpness + Beast Fang. Two bites or slices ready an Embargo on the next hit.',
 	},
 	invigorate: {
 		desc: "Healing received by it and its allies is multiplied by 1.3. At turn end, it has a 50% chance to cure each adjacent ally's status condition.",
@@ -4294,7 +4293,6 @@ for (const id of [
 	'pressure',
 	'lunardread',
 	'moonlightvigil',
-	'omenedge',
 	'royalescort',
 	'irondominion',
 ]) {

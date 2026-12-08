@@ -70,7 +70,13 @@ describe('Pressure per-user battle limit and Skull Bash power', () => {
 		battle.field.terrain = ''; assert.equal(battle.singleEvent('DeductPP', p.getAbility(), p.abilityState, p, q), 1);
 		const pp = q.moveSlots[1].pp; battle.makeChoices('move 1', 'move 2'); assert.equal(q.moveSlots[1].pp, pp - 2);
 	});
-	for (const ability of ['Royal Escort', 'Omen Edge', 'Moonlight Vigil', 'Iron Dominion']) it(ability + ' shares the same Pressure budget', () => {
+	it('Omen Edge spends ordinary PP and leaves opposing defenses alone on Underwater', () => {
+		const [p, q] = setup(); battle.field.terrain = 'underwaterterrain'; p.setAbility('Omen Edge');
+		assert.equal(battle.field.terrain, 'underwaterterrain');
+		assert.equal(q.boosts.def, 0); assert.equal(q.boosts.spd, 0);
+		const pp = q.moveSlots[1].pp; battle.makeChoices('move 1', 'move 2'); assert.equal(q.moveSlots[1].pp, pp - 1);
+	});
+	for (const ability of ['Royal Escort', 'Moonlight Vigil', 'Iron Dominion']) it(ability + ' shares the same Pressure budget', () => {
 		const [p, q] = setup(); p.setAbility(ability); assert.equal(q.boosts.def, -1);
 		p.setAbility('Pressure'); assert.equal(q.boosts.def, -1); entry(p); assert.equal(q.boosts.spd, -1);
 	});

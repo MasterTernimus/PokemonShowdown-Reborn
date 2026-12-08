@@ -195,7 +195,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	alloycore: ['magicguard', 'selfsufficient', 'stalwart'],
 	hellfireeclipse: ['solarpower', 'darkaura'],
 	sacrededge: ['sharpness', 'swornduty'],
-	omenedge: ['sharpness', 'pressure'],
+	omenedge: ['sharpness', 'beastfang'],
 	dreadmaw: ['hugepower', 'frisk', 'invigorate'],
 	cursedkeepsake: ['frisk'],
 	cursedmarionette: ['prankster', 'frisk'],

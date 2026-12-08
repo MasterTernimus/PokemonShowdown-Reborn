@@ -154,10 +154,10 @@ describe('Approved Eclipse and Shadow Tag numeric/passive changes', () => {
 		assert(p.hasType('Psychic'));
 	});
 	for (const ability of ['Shadow Tag', 'Cruel Tag'])
-		it(ability + ' retains the shared 0.8 attack multiplier', () => {
+		it(ability + ' takes full attack damage', () => {
 			const [p, q] = setup('Mew', ability);
 			assert(p.hasAbility('shadowtag'), ability);
-			assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 80);
+			assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
 		});
 	it('Shadow Tag trapping and unsuppressibility remain', () => {
 		const [p, q] = setup('Mew', 'Shadow Tag');

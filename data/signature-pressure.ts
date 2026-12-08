@@ -27,6 +27,21 @@ export function recordBastionBlock(battle: Battle, holder: Pokemon, move: Pressu
 }
 
 export function installSignaturePressure(abilities: AbilityDataTable) {
+	const omen = abilities.omenedge;
+	installPressureBank(omen, 'illomencharge', 'illomenready');
+	omen.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
+		if (!damage || !holder.hp || holder.isAlly(target) || move.category !== 'Physical' ||
+			!(move.flags.bite || move.flags.slicing) || move.signaturePressureUser === holder) return;
+		if (holder.volatiles.illomenready) {
+			if (!target.hp || !target.addVolatile('embargo', holder, this.effect)) return;
+			target.volatiles.embargo.duration = 2;
+			this.add('-message', 'An ill omen fell over ' + target.name + '!');
+			holder.removeVolatile('illomenready');
+		} else {
+			holder.addVolatile(holder.removeVolatile('illomencharge') ? 'illomenready' : 'illomencharge');
+		}
+		move.signaturePressureUser = holder;
+	};
 	installAttackSequence(abilities.burningego, 'forgecharge', 'forgeready', 'forge');
 	installAttackSequence(abilities.exaltedaether, 'jetstreamcharge', 'jetstreamready', 'flight');
 	for (const [id, [charge, ready]] of Object.entries(pressureCycles)) {

@@ -430,7 +430,7 @@ describe('Composite ability cleanup', () => {
 			lunarorbit: ['magicbounce', 'serenegrace', 'triage'],
 			stillwaters: ['cloudnine', 'unaware'],
 			relentlesshunt: ['roughskin'],
-			omenedge: ['sharpness', 'pressure'],
+			omenedge: ['sharpness', 'beastfang'],
 			ragingcurrent: ['dryskin', 'damp'],
 			shadowcurrent: ['anticipation', 'infiltrator'],
 			calderacore: ['magmaarmor', 'solidrock'],
