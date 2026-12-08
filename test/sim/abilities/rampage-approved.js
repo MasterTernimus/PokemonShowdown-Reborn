@@ -163,7 +163,7 @@ describe('Approved rampage secondaries and Raging Storm', () => {
 			1: 'Intimidate',
 			H: 'Moxie',
 		});
-		assert.deepEqual(Dex.species.get('gyarados').passives, ['rattled']);
+		assert.deepEqual(Dex.species.get('gyarados').passives, ['torrent']);
 		const [p, q] = setup('Unbridled Wrath', 'Gyarados');
 		assert(!p.addVolatile('flinch', q));
 		p.boosts.atk = 0;
