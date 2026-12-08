@@ -3,7 +3,7 @@ export const ApprovedMoveAdditions: { [move: string]: readonly string[] } = {
 	crestcleave: ['haxorus'],
 	beasthunter: ['haxorus'],
 	spectralscream: ['spiritomb', 'banette', 'cursola'],
-	spiritmend: ['spiritomb'],
+	spiritmend: ['spiritomb', 'chandelure'],
 	stackingshot: ['hitmonchan', 'ledian', 'pangoro', 'hariyama', 'crabominable', 'hitmontop'],
 	magmadrift: ['magmortar', 'heatmor'],
 	poisonsweep: ['arbok', 'skuntank', 'salazzle'],
