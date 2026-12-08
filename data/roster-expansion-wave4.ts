@@ -354,4 +354,31 @@ export function applyRosterWave4(base: AbilityDataTable) {
 			this.add('-enditem', target, item.name, '[from] ability: Shipwreck', `[of] ${source}`);
 		},
 	});
+	add('crossguard', 'Crossguard', {
+		flags: { breakable: 1 },
+		onSourceDamagingHit(damage, target, source, move) {
+			if (source.hp && foeHit(damage, target, source) && move.flags['slicing']) {
+				source.addVolatile('crossguard', source, this.effect);
+			}
+		},
+		onDamagePriority: -5,
+		onDamage(damage, target, source, effect) {
+			const guard = target.volatiles['crossguard'];
+			if (!guard || damage <= 0 || !source || target.isAlly(source) ||
+				effect?.effectType !== 'Move' || effect.category === 'Status') return;
+			guard.guardedHit = effect;
+			return this.modifyAbilityGuard(damage, 0.75);
+		},
+		onEnd(holder) {
+			holder.removeVolatile('crossguard');
+		},
+		condition: {
+			noCopy: true,
+			onStart(holder) { this.add('-start', holder, 'Crossguard'); },
+			onAfterDamageApplied(damage, target, source, effect) {
+				if (damage > 0 && this.effectState.guardedHit === effect) target.removeVolatile('crossguard');
+			},
+			onEnd(holder) { this.add('-end', holder, 'Crossguard'); },
+		},
+	});
 }

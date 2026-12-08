@@ -1,6 +1,7 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "doublade": {"0": "No Guard", "1": "Sharpness", "H": "Dual Wield", "S": "Crossguard"},
     "magby": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
     "elekid": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
     "magmortar": {"0": "Magma Armor", "1": "Mega Launcher", "H": "Furnace Heart"},
@@ -666,6 +667,7 @@
     }
   },
   "passives": {
+    "doublade": ["hypercutter"],
     "magikarp": ["leapoffaith"],
     "gyaradosaevian": ["ashenwake"],
     "gyaradosaevianmega": ["afterglow"],
