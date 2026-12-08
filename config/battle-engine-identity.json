@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "206cf687c3f2ec5a2881802309cbb80dd1633a64f9e687c8037a564dcdb1a340",
-  "packageManifestSHA256": "2bff2b56c8211d32d31576aa258b00f64d457c43e4f734c3dea08f7c88ef7c11",
-  "mechanicsSHA256": "fd50db3d1706ae6a116e57334be821588613585db9739a97e9426bcde22de429",
+  "packageEngineRevision": "fce0e25342cc71fa8fe40238e0554e7342ee2f3836ce477fda833558931f60b3",
+  "packageManifestSHA256": "363e94114f9ec3905d700562642f3fa012e4e25f49e9b9800fb634dc53344a4f",
+  "mechanicsSHA256": "aac1f42a4b974d6464dbe939ae89bec7efda7cbca234c57c95c06cadfc7ad276",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "2102fd523913d6171d02ab7a70853b8482fc6650a1ac992bc990889a4ea53973"
+      "sha256": "f6e838a6fc84e80c9c3e6acdfa96096f4b3c1895ccc6d5ec1232628c6ab4f4ec"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "29cf45a9d0fa652642b15978a2c9353e74ccd467633da38ab0b14037f44b0eb3"
+      "sha256": "dad3ffd81cf518382feea824a565e50e4054adc8937326d3fade3a6df0410079"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "6f3d2e92b3c5725f19d9d7791a2c7eda938d8ead12326013571d67f7d3a1df3a"
+      "sha256": "52c5eaa12998c89fc34f03e75d421776d70f2b0d6ae21bd55a0fc76f71bbcd55"
     },
     {
       "file": "dist/data/absorption.js",
@@ -131,7 +131,7 @@
     },
     {
       "file": "dist/data/awakening-dragons.js",
-      "sha256": "ca41f21c1caf3ebbf68bd15811a6e640df28a5c9fae8b69017d74914923a7afb"
+      "sha256": "76b4ba2ea19befeeab6a29321843b064315b409689ac7e9f285b588d4159bb9f"
     },
     {
       "file": "dist/data/banked-pressure.js",
@@ -271,11 +271,11 @@
     },
     {
       "file": "dist/data/field-guide-reference-details.js",
-      "sha256": "5c8b44b74e63c0420e2f8e7737a2c164670943381a0dc6706c23a8874adf4f29"
+      "sha256": "f3a9a60e4b8a40d815904566a6367b587f46acc5fa6ed6f03b43e9c1566f6c54"
     },
     {
       "file": "dist/data/field-guide-reviewed-reference-data.js",
-      "sha256": "a94d40af384cfa62271770ce6993ee65a6bef872b3f59b3c3656d9439f4c1ebf"
+      "sha256": "049f42be26eac2a4d4c20a2a25c815ea55d178df209a0f29639bee1032516e96"
     },
     {
       "file": "dist/data/field-guide.js",
@@ -503,7 +503,7 @@
     },
     {
       "file": "dist/data/mega-charge-perks.js",
-      "sha256": "986abebbc5507d80a15d2021dea3047ba33db12b2d46c9d1b657741e49651dc5"
+      "sha256": "2e8adc0a55807d430342822d6c99f94415f57bafd3c893f8847d37e2b7d42d11"
     },
     {
       "file": "dist/data/mega-hydreigon.js",
@@ -971,7 +971,7 @@
     },
     {
       "file": "dist/data/selected-mega-simplifications.js",
-      "sha256": "dab8d1cfc5bd6370ac90bd041a78af2ca3cab83293239d367055fdd9cd71545b"
+      "sha256": "31ffa7e4b5bfbecbf863ae00fb0eddf12fd5a52a9f0769f706113f25ed54cc81"
     },
     {
       "file": "dist/data/shelter-audit-reworks.js",
@@ -991,7 +991,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "9b8e877dbaceebb6c327b3b2ea57113fe4936e80687e4725c52232cb514f3e3c"
+      "sha256": "55da151a93ed31cf8a91ffb6c90e271a20aef2e32b5751dc89623ecdb4f33a7c"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
@@ -1430,7 +1430,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "992cab4b4dee787fb44d974662db1428c6994ddd2470bfd9c6f13bf2bd080a4d",
+      "sha256": "b36356ee23fabb8a21e9ee9305c3af7ad5a9275faceb8f35c2db0a86b8be0895",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
