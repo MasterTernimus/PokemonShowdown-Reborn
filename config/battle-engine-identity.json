@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "5c5009c889b50ae4e50fcc3830ae98a5322e124d6e0270c1dfb1ae3b64fe4dd3",
-  "packageManifestSHA256": "3bc36b1a3ada544b9100c9dba1bb8b44b079e277ee03416e8765d6d4bac49bf8",
-  "mechanicsSHA256": "31271d48081d7dab0d5a4cdcee4b031b21a9319ed6563cac508b0328d9d01ab6",
+  "packageEngineRevision": "c44e567f7a0513e2150070d7a36469767ff3d5b1d3a33a01013b01ef5a6f41b2",
+  "packageManifestSHA256": "fe229678fb8961600d2efcf31fef85fec2640a1a648fedac564c727075184aaf",
+  "mechanicsSHA256": "0830d26ba7f5d6103b8cd534cb0bed7fb35b683e85e65e3c51deb5a08c978dfa",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -707,7 +707,7 @@
     },
     {
       "file": "dist/data/move-distribution-approved.js",
-      "sha256": "a27782326b0f465f3eac5c7a2ab65520332b017ff175fbc6f2d3771354f1abd1"
+      "sha256": "40f8435abe3e4c9b99c362f3e266e196cd1a9b37af6862051457e5642cc219a9"
     },
     {
       "file": "dist/data/moves.js",
