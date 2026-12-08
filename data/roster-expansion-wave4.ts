@@ -279,6 +279,7 @@ export function applyRosterWave4(base: AbilityDataTable) {
 		['furnaceheart', 'Furnace Heart', 'Fire'],
 	] as const) {
 		add(id, name, {
+			...base.vitalspirit,
 			onSourceDamagingHit(damage, target, source, move) {
 				if (move.type !== type || !source.hp || !foeHit(damage, target, source) ||
 					source.m.elementalHeartEntry === source.previouslySwitchedIn) return;

@@ -333,20 +333,39 @@ describe('October 19 approved restorations', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 100);
 		assert(String(p.getAbility().onModifyMove).includes('instruct'));
 	});
-	it('the Electric and Fire families retain their absorption passives under ability suppression', () => {
-		for (const [species, passive, move] of [
-			['Electabuzz', 'motordrive', 'thunderbolt'], ['Electivire', 'motordrive', 'thunderbolt'],
-			['Magmar', 'flashfire', 'flamethrower'], ['Magmortar', 'flashfire', 'flamethrower'],
-		]) {
+	it('both complete families keep their contact passives through ability suppression', () => {
+		for (const species of ['Elekid', 'Electabuzz', 'Electivire', 'Magby', 'Magmar', 'Magmortar']) {
 			if (battle) battle.destroy();
-			const [p, q] = setup(species, 'No Ability');
-			assert.deepEqual(p.getPassives(), [passive]);
+			const electric = species.startsWith('Ele');
+			const [p, q] = setup(species, electric ? 'Dynamo Heart' : 'Furnace Heart');
+			assert.deepEqual(p.getPassives(), [electric ? 'static' : 'flamebody']);
 			p.addVolatile('gastroacid');
-			const hp = p.hp;
-			battle.actions.runMove(move, q, q.getLocOf(p));
-			assert.equal(p.hp, hp);
-			if (passive === 'motordrive') assert.equal(p.boosts.spe, 1);
+			battle.randomChance = () => true;
+			battle.actions.runMove('tackle', q, q.getLocOf(p));
+			assert.equal(q.status, electric ? 'par' : 'brn', species);
 		}
+	});
+	for (const [species, heart] of [['Elekid', 'Dynamo Heart'], ['Magby', 'Furnace Heart']]) {
+		it(heart + ' includes sleep protection and one boost to physical and special Fighting attacks', () => {
+			const [p, q] = setup(species, 'No Ability');
+			p.setStatus('slp', q);
+			assert.equal(p.status, 'slp');
+			p.setAbility(heart);
+			battle.runEvent('Update', p);
+			assert.equal(p.status, '');
+			assert(p.hasAbility('vitalspirit'));
+			assert(!p.setStatus('slp', q, Dex.moves.get('spore')));
+			assert(!p.addVolatile('yawn', q));
+			assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('brickbreak'), 100), 130);
+			assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('aurasphere'), 100), 130);
+			assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('megapunch'), 100), 100);
+		});
+	}
+	it('a Heart copied onto a Vital Spirit passive holder boosts Fighting attacks once', () => {
+		const [p, q] = setup('Vigoroth', 'Furnace Heart');
+		assert.deepEqual(p.getPassives(), ['vitalspirit']);
+		assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('brickbreak'), 100), 130);
+		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('aurasphere'), 100), 130);
 	});
 	for (const [species, ability, attack] of [
 		['Electabuzz','Dynamo Heart','thunderbolt'], ['Electivire','Dynamo Heart','thunderpunch'],

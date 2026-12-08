@@ -22684,12 +22684,14 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	vitalspirit: {
 		onUpdate(pokemon) {
+			if (skipPassiveComponent(this, pokemon, 'vitalspirit')) return;
 			if (pokemon.status === 'slp') {
 				this.add('-activate', pokemon, 'ability: Vital Spirit');
 				pokemon.cureStatus();
 			}
 		},
 		onSetStatus(status, target, source, effect) {
+			if (skipPassiveComponent(this, target, 'vitalspirit')) return;
 			if (status.id !== 'slp') return;
 			if ((effect as Move)?.status) {
 				this.add('-immune', target, '[from] ability: Vital Spirit');
@@ -22697,6 +22699,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			return false;
 		},
 		onTryAddVolatile(status, target) {
+			if (skipPassiveComponent(this, target, 'vitalspirit')) return;
 			if (status.id === 'yawn') {
 				this.add('-immune', target, '[from] ability: Vital Spirit');
 				return null;
@@ -22704,6 +22707,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onModifyAtkPriority: 5,
 		onModifyAtk(atk, attacker, defender, move) {
+			if (skipPassiveComponent(this, attacker, 'vitalspirit')) return;
 			if (move && this.movehasType(move, 'Fighting')) {
 				this.debug('Vital Spirit boost');
 				return this.chainModify(1.3);
@@ -22711,6 +22715,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onModifySpAPriority: 5,
 		onModifySpA(atk, attacker, defender, move) {
+			if (skipPassiveComponent(this, attacker, 'vitalspirit')) return;
 			if (move && this.movehasType(move, 'Fighting')) {
 				this.debug('Vital Spirit boost');
 				return this.chainModify(1.3);

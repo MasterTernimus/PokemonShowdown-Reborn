@@ -434,6 +434,8 @@ Object.assign(AbilityComponents, {
 	mountainbreaker: [],
 	dreadpresence: [],
 	palmmastery: ['thickfat'],
+	dynamoheart: ['vitalspirit'],
+	furnaceheart: ['vitalspirit'],
 	galvanicspirit: ['vitalspirit'],
 	blastchamber: ['vitalspirit'],
 	venomspurs: [],

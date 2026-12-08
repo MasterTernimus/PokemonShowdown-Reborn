@@ -60,7 +60,7 @@ describe('Twenty-three selected families', () => {
 			crabominable: { 0: 'Icebreaker', 1: 'Iron Fist', H: 'Controlled Fury', S: 'Hot Streak' },
 			maractus: { 0: 'Chlorophyll', 1: 'Iron Barbs', H: 'Storm Drain' },
 			drapion: { 0: 'Battle Armor', 1: 'Sniper', H: 'Crushing Venom', S: 'Aevian Toxin' },
-			electivire: { 0: 'Static', 1: 'Iron Fist', H: 'Dynamo Heart' },
+			electivire: { 0: 'Motor Drive', 1: 'Iron Fist', H: 'Dynamo Heart' },
 			walrein: { 0: 'Rimebreaker', 1: 'Deep Chill', H: 'Accumulation' },
 			excadrill: { 0: 'Sand Rush', 1: 'Tunnel Clearance', H: 'Mold Breaker' },
 			gigalith: { 0: 'Crystal Bastion', 1: 'Sand Stream', H: 'Dune Chorus' },
