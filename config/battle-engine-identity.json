@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "ad5dbc1d4a8d03eeade6a8dcfeedfcd3babc260bfd26bfe214d53326369de74e",
-  "packageManifestSHA256": "e44a71975be76ce33361e38c218746ab4f2893191cab5fc0b8660e54753d32ff",
-  "mechanicsSHA256": "777496439c4eefad552932c990a04c98ef916da218e149ff9f3243b8cba271a2",
+  "packageEngineRevision": "77f35fcee2bbc134fed8a2588c32f8de3fccf46e5d57db722c73c120503e1cbb",
+  "packageManifestSHA256": "aaed3e3fbfdd55324ad15a5c6da185b27fd0c60805772a5885004925c9588eee",
+  "mechanicsSHA256": "02460799c7efca9aae5b53995d4943b0ad56e0eca7ffd240578017806eb72b72",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -711,7 +711,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "e5b00b56a1d46714860f71e22536478b02e35382eeab1859813b79f889a17f3f"
+      "sha256": "ef61fec2d15a22b3af6bb51649570df599d57b699d985e7725dab2482801224b"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -911,7 +911,7 @@
     },
     {
       "file": "dist/data/roster-expansion-text.js",
-      "sha256": "ba691424026e2f78f0107c776b097e9dabb86e4b0de3826defea27fe339066b4"
+      "sha256": "b4996b0cf4ac9bcb79bcc0daa58ec98e37da499e12e8da3bd2fa882868a502a5"
     },
     {
       "file": "dist/data/roster-expansion-wave2.js",
@@ -923,7 +923,7 @@
     },
     {
       "file": "dist/data/roster-expansion-wave4.js",
-      "sha256": "eba856da701e9bd5a5372a045dd029e0ed0f3bf879acb81a0df275e4926bf68f"
+      "sha256": "f5052c5b2f9d4a5d40a2dfc2b1390fea1ac0eea1d55bd9c445b796532d3f6bc1"
     },
     {
       "file": "dist/data/roster-expansion.js",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "7441fb1437d7f17c44d05d652e5ef0be874b81e14636d64285bc1b727f7083f9"
+      "sha256": "e07958151d5bb42096b3ca64ab165208562bbb5bff0d7ac460cf426513f51144"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",
