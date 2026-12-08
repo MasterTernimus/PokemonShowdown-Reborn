@@ -1370,7 +1370,7 @@ for (const [id, passive] of Object.entries({
 	ThematicPassiveIds.add(passive);
 }
 for (const [id, passive] of Object.entries({
-	gyarados: 'damp', gyaradosmega: 'unnerve',
+	gyarados: 'rattled', gyaradosmega: 'roughskin',
 	dratini: 'marvelscale', dragonair: 'marvelscale', larvitar: 'rockhead',
 	bagon: 'rockhead', beldum: 'clearbody', metang: 'clearbody',
 	gible: 'roughskin', gabite: 'roughskin', deino: 'keeneye',

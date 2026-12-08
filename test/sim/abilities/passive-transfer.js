@@ -61,21 +61,31 @@ describe('Trace and Skill Swap passive transfers', () => {
 		assert.equal(q.ability, 'analytic'); assert.deepEqual(q.getPassives(), ['clearbody']);
 		assert.equal(p.ability, 'hydration'); assert.deepEqual(p.getPassives(), ['marvelscale']);
 	});
-	it('Gyarados stops Explosion, then its Mega passive prevents berry consumption', () => {
+	it('Gyarados gains Speed from a Dark hit and its Mega punishes contact instead', () => {
 		const [p, q] = setup({...mon('Gyarados', 'Moxie'), item: 'Gyaradosite'}, {
-			species: 'Mew', ability: 'Own Tempo', item: 'Lum Berry', moves: ['explosion', 'splash'],
+			species: 'Mew', ability: 'Own Tempo', moves: ['bite', 'darkpulse'],
 		});
-		battle.makeChoices('move splash', 'move explosion');
+		battle.makeChoices('move splash', 'move bite');
+		assert.equal(p.boosts.spe, 1);
 		assert.equal(q.hp, q.maxhp);
-		battle.makeChoices('move splash mega', 'move splash');
+		battle.makeChoices('move splash mega', 'move bite');
 		assert.equal(p.species.id, 'gyaradosmega');
-		assert.deepEqual(p.getPassives(), ['unnerve']);
-		q.setStatus('brn');
-		battle.makeChoices('move splash', 'move splash');
-		assert.equal(q.item, 'lumberry');
-		assert.equal(q.status, 'brn');
-		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(q.status, '');
+		assert.equal(p.boosts.spe, 1);
+		assert.equal(q.hp, q.maxhp - Math.floor(q.maxhp / 8));
+		const before = q.hp;
+		battle.makeChoices('move splash', 'move darkpulse');
+		assert.equal(q.hp, before);
+	});
+	it('Pupitar absorbs a Ground hit and recovers one quarter HP with every selectable ability', () => {
+		for (const ability of Object.values(Dex.species.get('pupitar').abilities)) {
+			const [p] = setup(mon('Pupitar', ability), {species: 'Mew', ability: 'Own Tempo', moves: ['earthpower']});
+			p.hp = Math.floor(p.maxhp / 2);
+			const before = p.hp;
+			battle.makeChoices('move splash', 'move earthpower');
+			assert.equal(p.hp, before + Math.floor(p.maxhp / 4), ability);
+			battle.destroy();
+			battle = null;
+		}
 	});
 	it('rejects a protected passive before transferring either ability', () => {
 		const [p, q] = setup(mon('Dragonair', 'Hydration'), mon('Metang', 'Analytic'));

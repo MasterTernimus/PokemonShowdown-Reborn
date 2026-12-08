@@ -31,10 +31,10 @@ describe('Gyarados approved selected/passive reversal', () => {
 		);
 		const s = Dex.species.get('gyarados');
 		assert.deepEqual(s.abilities, { 0: 'Unbridled Wrath', 1: 'Intimidate', H: 'Moxie' });
-		assert.deepEqual(s.passives, ['damp']);
+		assert.deepEqual(s.passives, ['rattled']);
 		assert(!s.cosmeticFormes?.length);
 		assert.deepEqual(Dex.species.get('gyaradosmega').abilities, { 0: 'Unleashed Ego' });
-		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['unnerve']);
+		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['roughskin']);
 		assert.deepEqual(Dex.species.get('gyaradosaevian').abilities, {
 			0: 'Multiscale',
 			1: 'Competitive',
@@ -45,23 +45,23 @@ describe('Gyarados approved selected/passive reversal', () => {
 			assert.deepEqual(Dex.species.get(id).passives, ['owntempo']);
 	});
 	for (const ability of ['Unbridled Wrath', 'Moxie', 'Intimidate'])
-		it(ability + ' gets Intimidate only when selected, with Damp passive', () => {
+		it(ability + ' gets Intimidate only when selected, with Rattled passive', () => {
 			const [p, q] = setup(ability);
 			assert.equal(q.boosts.atk, ability === 'Intimidate' ? -1 : 0);
 			assert.equal(
 				battle.log.filter(l => l.includes('|-unboost|p2a:') && l.includes('|atk|1')).length,
 				ability === 'Intimidate' ? 1 : 0
 			);
-			assert.deepEqual(p.getPassives(), ['damp']);
+			assert.deepEqual(p.getPassives(), ['rattled']);
 		});
-	it('Neutralizing Gas suppresses selected Intimidate while preserving Damp', () => {
+	it('Neutralizing Gas suppresses selected Intimidate while preserving Rattled', () => {
 		const [p, q] = setup('Intimidate', 'Neutralizing Gas');
 		assert(p.ignoringAbility());
 		assert.equal(q.boosts.atk, 0);
-		assert.deepEqual(p.getPassives(), ['damp']);
+		assert.deepEqual(p.getPassives(), ['rattled']);
 	});
 	for (const ability of ['Unbridled Wrath', 'Intimidate', 'Moxie'])
-		it(ability + ' Mega transition gains Unnerve without extra Intimidate', () => {
+		it(ability + ' Mega transition gains Rough Skin without extra Intimidate', () => {
 			const [p, q] = setup(ability);
 			const before = battle.log.filter(
 				l => l.includes('|-unboost|p2a:') && l.includes('|atk|1')
@@ -69,7 +69,7 @@ describe('Gyarados approved selected/passive reversal', () => {
 			assert(battle.actions.runMegaEvo(p));
 			assert.equal(p.species.id, 'gyaradosmega');
 			assert.equal(p.ability, 'unleashedego');
-			assert.deepEqual(p.getPassives(), ['unnerve']);
+			assert.deepEqual(p.getPassives(), ['roughskin']);
 			assert.equal(q.boosts.atk, ability === 'Intimidate' ? -1 : 0);
 			assert.equal(
 				battle.log.filter(l => l.includes('|-unboost|p2a:') && l.includes('|atk|1')).length,
@@ -86,7 +86,7 @@ describe('Gyarados approved selected/passive reversal', () => {
 			battle.runEvent('ModifyMove', p, q, m, m);
 			assert.equal(!!m.hasSheerForce, !suppressed);
 			assert.equal(battle.runEvent('BasePower', p, q, m, 100), suppressed ? 100 : 130);
-			assert.deepEqual(p.getPassives(), ['damp']);
+			assert.deepEqual(p.getPassives(), ['rattled']);
 		});
 	it('Moxie has no inherited Wrath components', () => {
 		const [p, q] = setup('Moxie');

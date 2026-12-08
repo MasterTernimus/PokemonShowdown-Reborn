@@ -88,8 +88,8 @@ describe('Tempest Fury local Anger Point and Gyarados distribution', () => {
 		assert.equal(p.boosts.atk, 6);
 	});
 	it('keeps selectable Intimidate with separate regular and Mega passives', () => {
-		assert.deepEqual(Dex.species.get('gyarados').passives, ['damp']);
-		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['unnerve']);
+		assert.deepEqual(Dex.species.get('gyarados').passives, ['rattled']);
+		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['roughskin']);
 		assert.deepEqual(Dex.species.get('gyarados').abilities, {
 			0: 'Unbridled Wrath',
 			1: 'Intimidate',
@@ -97,10 +97,10 @@ describe('Tempest Fury local Anger Point and Gyarados distribution', () => {
 		});
 		assert.deepEqual(Dex.species.get('gyaradosmega').abilities, { 0: 'Unleashed Ego' });
 	});
-	it('selected Intimidate triggers once alongside Damp', () => {
+	it('selected Intimidate triggers once alongside Rattled', () => {
 		const [p, q] = setup('Gyarados', 'Intimidate');
 		assert.equal(q.boosts.atk, -1);
-		assert.deepEqual(p.getPassives(), ['damp']);
+		assert.deepEqual(p.getPassives(), ['rattled']);
 	});
 	it('preserves transferred passive charge and Anger Point across the regular-to-Mega transition', () => {
 		const [p, q] = setup('Gyarados', 'Intimidate');
