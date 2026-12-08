@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "a62d2af343c880c777687112fe7d053d135a2c754db6b582ba579bd1a3c4315e",
-  "packageManifestSHA256": "e1da95c3f680a32a812526ef3bc22a621f00d7dc5f431d9cb52395048ac01965",
-  "mechanicsSHA256": "7405372ee6c6b5f86c7a2f65a3946c4a1c9a2b3008dac175531549d5195a61ae",
+  "packageEngineRevision": "5de645b8c009b27f05cb13c2c92aecd650a2a3299c4b96e1a941a112dc3a4d4d",
+  "packageManifestSHA256": "06742d2528fe671c1afaea9b83c275d00dab849517916d991c7c20a95c3e5963",
+  "mechanicsSHA256": "7ce7d333ea72d535cca73317fad8d5199cb7f82151effd3c4611fcb6468cecab",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "adebc68f47e1f258186f21df01c809036c8a2440df8f4a17cf5db12cabf19ae0"
+      "sha256": "ac331be6f629c268296a56b1abe69f1118bdbea95b857e5dfa8ad4085c439bc0"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",
