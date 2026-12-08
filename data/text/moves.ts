@@ -1085,8 +1085,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	constrict: {
 		name: 'Constrict',
-		desc: "Has a 10% chance to lower the target's Speed by 1 stage.",
-		shortDesc: "10% chance to lower the target's Speed by 1.",
+		desc: "Lowers the target's Speed by 1 stage.",
+		shortDesc: "Lowers the target's Speed by 1.",
 		gen1: {
 			desc: "Has a 33% chance to lower the target's Speed by 1 stage.",
 			shortDesc: "33% chance to lower the target's Speed by 1.",
@@ -4109,7 +4109,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	megapunch: {
 		name: 'Mega Punch',
-		shortDesc: 'No additional effect.',
+		shortDesc: 'High critical-hit ratio.',
 	},
 	memento: {
 		name: 'Memento',

@@ -274,4 +274,19 @@ export function applyRosterWave4(base: AbilityDataTable) {
 			this.boost({ spa: -1 }, target, source, this.effect);
 		},
 	});
+	for (const [id, name, type] of [
+		['dynamostrike', 'Dynamo Strike', 'Electric'],
+		['furnacestrike', 'Furnace Strike', 'Fire'],
+	] as const) {
+		add(id, name, {
+			onModifyTypePriority: -1,
+			onModifyType(move, source) {
+				if (move.type !== 'Normal' || move.category === 'Status' || move.isZ || move.isMax ||
+					!(move.flags.punch || move.flags.kick)) return;
+				move.type = type;
+				move.category = source.getStat('atk', false, true) >= source.getStat('spa', false, true) ?
+					'Physical' : 'Special';
+			},
+		});
+	}
 }

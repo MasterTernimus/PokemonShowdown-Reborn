@@ -1,6 +1,8 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "magmortar": {"0": "Flame Body", "1": "Mega Launcher", "H": "Furnace Strike"},
+    "electivire": {"0": "Static", "1": "Iron Fist", "H": "Dynamo Strike"},
     "arctibax": {"H": "Oblivious"},
     "frigibax": {"H": "Oblivious"},
     "drakloak": {"1": "Quick Feet"},
@@ -215,12 +217,8 @@
       "1": "Technician",
       "H": "Filter"
     },
-    "electabuzz": {
-      "0": "Motor Drive"
-    },
-    "magmar": {
-      "0": "White Smoke"
-    },
+    "electabuzz": {"0": "Static", "1": "Vital Spirit", "H": "Dynamo Strike"},
+    "magmar": {"0": "Flame Body", "1": "Vital Spirit", "H": "Furnace Strike"},
     "marowak": {
       "H": "Misaligned Stars"
     },
@@ -666,6 +664,8 @@
     }
   },
   "passives": {
+    "magmortar": ["flashfire"],
+    "electivire": ["motordrive"],
     "jellicent": ["regenerator"],
     "jellicentazzy": ["regenerator"],
     "arctibax": ["icebody"],
@@ -909,12 +909,8 @@
     "machampalt": [
       "noguard"
     ],
-    "electabuzz": [
-      "static"
-    ],
-    "magmar": [
-      "flamebody"
-    ],
+    "electabuzz": ["motordrive"],
+    "magmar": ["flashfire"],
     "dialga": [
       "oblivious"
     ],

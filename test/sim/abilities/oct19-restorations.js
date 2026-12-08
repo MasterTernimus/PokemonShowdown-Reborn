@@ -333,19 +333,62 @@ describe('October 19 approved restorations', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 100);
 		assert(String(p.getAbility().onModifyMove).includes('instruct'));
 	});
-	it('Electivire Static and Magmortar Flame Body are base-only species passives and survive active suppression', () => {
-		for (const [species, ability, passive, status] of [
-			['Electivire', 'Motor Drive', 'static', 'par'],
-			['Magmortar', 'Magma Armor', 'flamebody', 'brn'],
+	it('the Electric and Fire families retain their absorption passives under ability suppression', () => {
+		for (const [species, passive, move] of [
+			['Electabuzz', 'motordrive', 'thunderbolt'], ['Electivire', 'motordrive', 'thunderbolt'],
+			['Magmar', 'flashfire', 'flamethrower'], ['Magmortar', 'flashfire', 'flamethrower'],
 		]) {
 			if (battle) battle.destroy();
-			const [p, q] = setup(species, ability);
+			const [p, q] = setup(species, 'No Ability');
 			assert.deepEqual(p.getPassives(), [passive]);
 			p.addVolatile('gastroacid');
-			battle.randomChance = () => true;
-			battle.actions.runMove('tackle', q, q.getLocOf(p));
-			assert.equal(q.status, status);
+			const hp = p.hp;
+			battle.actions.runMove(move, q, q.getLocOf(p));
+			assert.equal(p.hp, hp);
+			if (passive === 'motordrive') assert.equal(p.boosts.spe, 1);
 		}
+	});
+	for (const [species, ability, type] of [
+		['Electabuzz','Dynamo Strike','Electric'], ['Electivire','Dynamo Strike','Electric'],
+		['Magmar','Furnace Strike','Fire'], ['Magmortar','Furnace Strike','Fire'],
+	]) it(species + ' converts Normal punches and kicks using the current offensive stats', () => {
+		const [p, q] = setup(species, ability);
+		const use = id => {
+			battle.actions.useMove({...Dex.getActiveMove(id), accuracy: true}, p, {target: q});
+			const attack = battle.activeMove;
+			battle.clearActiveMove();
+			return attack;
+		};
+		p.boosts.spa = 6;
+		const punch = use('megapunch');
+		assert.equal(punch.type, type);
+		assert.equal(punch.category, 'Special');
+		assert.equal(punch.critRatio, 2);
+		assert(punch.flags.punch);
+		p.boosts.spa = 0;
+		p.boosts.atk = 6;
+		const kick = use('megakick');
+		assert.equal(kick.type, type);
+		assert.equal(kick.category, 'Physical');
+		assert(kick.flags.kick);
+		assert.equal(use('icepunch').type, 'Ice');
+		assert.equal(use('tackle').type, 'Normal');
+		p.addVolatile('gastroacid');
+		assert.equal(use('megapunch').type, 'Normal');
+	});
+	it('keeps the updated move accuracy, power and secondary effects', () => {
+		for (const [id, power, accuracy] of [
+			['megapunch',90,100], ['megakick',120,90], ['rollingkick',60,100], ['smog',50,95], ['constrict',55,100],
+		]) {
+			const move = Dex.moves.get(id);
+			assert.equal(move.basePower, power, id);
+			assert.equal(move.accuracy, accuracy, id);
+		}
+		assert.equal(Dex.moves.get('rollingkick').secondary.chance, 30);
+		assert.equal(Dex.moves.get('smog').secondary.chance, 40);
+		const [p, q] = setup('Mew', 'No Ability');
+		battle.actions.useMove('constrict', p, {target: q});
+		assert.equal(q.boosts.spe, -1);
 	});
 	it('Crosswire is Iron Fist plus Inner Focus without storing punch charges', () => {
 		const [p, q] = setup('Electivire', 'Crosswire');

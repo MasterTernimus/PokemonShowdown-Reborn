@@ -3306,7 +3306,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	constrict: {
 		num: 132,
 		accuracy: 100,
-		basePower: 30,
+		basePower: 55,
 		category: "Physical",
 		isNonstandard: "Past",
 		name: "Constrict",
@@ -3314,7 +3314,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		secondary: {
-			chance: 10,
+			chance: 100,
 			boosts: {
 				spe: -1,
 			},
@@ -13345,7 +13345,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	megakick: {
 		num: 25,
-		accuracy: 85,
+		accuracy: 90,
 		basePower: 120,
 		category: "Physical",
 		name: "Mega Kick",
@@ -13360,6 +13360,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		num: 5,
 		accuracy: 100,
 		basePower: 90,
+		critRatio: 2,
 		category: "Physical",
 		name: "Mega Punch",
 		pp: 20,
@@ -17840,7 +17841,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	rollingkick: {
 		num: 27,
-		accuracy: 85,
+		accuracy: 100,
 		basePower: 60,
 		category: "Physical",
 		isNonstandard: "Past",
@@ -19994,8 +19995,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	smog: {
 		num: 123,
-		accuracy: 70,
-		basePower: 30,
+		accuracy: 95,
+		basePower: 50,
 		category: "Special",
 		name: "Smog",
 		pp: 20,

@@ -1371,6 +1371,7 @@ for (const [id, passive] of Object.entries({
 }
 for (const [id, passive] of Object.entries({
 	gyarados: 'stormscales', gyaradosmega: 'dreadwake',
+	electabuzz: 'motordrive', electivire: 'motordrive', magmar: 'flashfire', magmortar: 'flashfire',
 	dratini: 'marvelscale', dragonair: 'marvelscale', larvitar: 'rockhead',
 	bagon: 'rockhead', beldum: 'clearbody', metang: 'clearbody',
 	gible: 'roughskin', gabite: 'roughskin', deino: 'keeneye',
