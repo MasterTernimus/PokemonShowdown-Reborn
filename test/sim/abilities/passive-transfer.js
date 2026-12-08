@@ -61,38 +61,48 @@ describe('Trace and Skill Swap passive transfers', () => {
 		assert.equal(q.ability, 'analytic'); assert.deepEqual(q.getPassives(), ['clearbody']);
 		assert.equal(p.ability, 'hydration'); assert.deepEqual(p.getPassives(), ['marvelscale']);
 	});
-	it('Gyarados gains Torrent at one third HP, then Mega Evolves and avoids Wave Crash recoil', () => {
-		const [p, q] = setup({
-			species: 'Gyarados', ability: 'Moxie', item: 'Gyaradosite', moves: ['wavecrash', 'doubleedge'],
-		}, mon('Mew', 'Own Tempo'));
-		const water = Dex.getActiveMove('waterfall');
-		const special = Dex.getActiveMove('hydropump');
-		const threshold = Math.floor(p.maxhp / 3);
-		p.hp = threshold + 1;
-		assert.equal(battle.runEvent('ModifyAtk', p, q, water, 100), 100);
-		p.hp = threshold;
-		assert.equal(battle.runEvent('ModifyAtk', p, q, water, 100), 150);
-		assert.equal(battle.runEvent('ModifySpA', p, q, special, 100), 150);
-		assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('crunch'), 100), 100);
-		p.hp = p.maxhp;
-		for (const field of ['watersurfaceterrain', 'underwaterterrain', 'midnightzoneterrain']) {
-			battle.field.terrain = field;
-			assert.equal(battle.runEvent('ModifyAtk', p, q, water, 100), 150, field);
-		}
-		battle.field.terrain = '';
+	it('Storm Scales protects the first super-effective HP hit of each entry', () => {
+		const [p, q] = setup(mon('Gyarados', 'Moxie'), mon('Mew', 'Own Tempo'));
+		const rock = Dex.getActiveMove('rockthrow');
+		p.getMoveHitData(rock).typeMod = 1;
+		const incoming = () => battle.runEvent('Damage', p, q, rock, 100);
+		p.setAbility('Storm Scales');
+		battle.actions.useMove('tackle', q, {target: p});
+		assert.equal(incoming(), 75);
+		p.addVolatile('substitute');
+		p.volatiles.substitute.hp = 500;
+		battle.actions.useMove({...rock, accuracy: true}, q, {target: p});
+		assert.equal(incoming(), 75);
+		p.removeVolatile('substitute');
+		battle.randomizer = value => value;
+		const rockHit = () => {
+			const hp = p.hp;
+			battle.actions.useMove({...rock, accuracy: true, willCrit: false}, q, {target: p});
+			return hp - p.hp;
+		};
+		p.hp = p.baseMaxhp = p.maxhp = 4000;
+		const guarded = rockHit();
+		assert.equal(incoming(), 100);
+		const unguarded = rockHit();
+		assert(guarded > 0 && Math.abs(guarded - unguarded * 0.75) <= 1);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(incoming(), 75);
+	});
+	it('Mega Gyarados spends Dread Wake on direct contact once per entry', () => {
+		const [p, q] = setup({...mon('Gyarados', 'Moxie'), item: 'Gyaradosite'}, mon('Mew', 'Own Tempo'));
+		battle.makeChoices('move splash mega', 'move splash');
+		assert.deepEqual(p.getPassives(), ['dreadwake']);
 		q.hp = q.maxhp = q.baseMaxhp = 5000;
-		battle.makeChoices('move wavecrash', 'move splash');
-		assert(p.hp < p.maxhp);
-		p.hp = p.maxhp;
-		for (const move of ['wavecrash mega', 'doubleedge']) {
-			const before = q.hp;
-			const logStart = battle.log.length;
-			battle.makeChoices('move ' + move, 'move splash');
-			assert.equal(p.species.id, 'gyaradosmega');
-			assert(q.hp < before);
-			assert.equal(p.hp, p.maxhp);
-			assert(!battle.log.slice(logStart).some(line => line.includes('[from] Recoil')));
-		}
+		const hit = name => battle.actions.useMove(Dex.getActiveMove(name), p, {target: q});
+		hit('watergun');
+		assert.equal(q.boosts.spa, 0);
+		hit('bite'); hit('bite');
+		assert.equal(q.boosts.spa, -1);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		hit('bite');
+		assert.equal(q.boosts.spa, -2);
 	});
 	it('Pupitar absorbs a Ground hit and recovers one quarter HP with every selectable ability', () => {
 		for (const ability of Object.values(Dex.species.get('pupitar').abilities)) {

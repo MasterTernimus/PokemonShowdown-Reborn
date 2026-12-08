@@ -18,8 +18,8 @@ describe('Initial rampage targeting and Mega Gyarados passive removal', () => {
 		b = null;
 	});
 	it('keeps Tempest Fury passive on both forms and Intimidate selectable on the base', () => {
-		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['rockhead']);
-		assert.deepEqual(Dex.species.get('gyarados').passives, ['torrent']);
+		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['dreadwake']);
+		assert.deepEqual(Dex.species.get('gyarados').passives, ['stormscales']);
 		assert.equal(Dex.species.get('gyarados').abilities[1], 'Intimidate');
 		assert.equal(Dex.species.get('gyaradosmega').abilities[0], 'Unleashed Ego');
 	});

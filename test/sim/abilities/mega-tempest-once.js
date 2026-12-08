@@ -34,9 +34,9 @@ describe('Transferred Tempest Fury', () => {
 		b?.destroy();
 		b = null;
 	});
-	it('assigns Torrent to Gyarados and Rock Head to Mega Gyarados; Intimidate remains selectable', () => {
-		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['rockhead']);
-		assert.deepEqual(Dex.species.get('gyarados').passives, ['torrent']);
+	it('assigns Storm Scales to Gyarados and Dread Wake to Mega Gyarados; Intimidate remains selectable', () => {
+		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['dreadwake']);
+		assert.deepEqual(Dex.species.get('gyarados').passives, ['stormscales']);
 		assert.equal(Dex.species.get('gyarados').abilities[1], 'Intimidate');
 	});
 	it('acquires once, does not stack, consumes and cannot recharge with Unleashed Ego', () => {
@@ -109,7 +109,7 @@ describe('Transferred Tempest Fury', () => {
 		b.makeChoices('switch 2', 'move splash');
 		b.makeChoices('switch 2', 'move splash');
 		assert.equal(b.p1.active[0], p);
-		assert.deepEqual(p.getPassives(), ['rockhead']);
+		assert.deepEqual(p.getPassives(), ['dreadwake']);
 		p.swappedPassives = ['tempestfury'];
 		assert(move(p, q).willCrit);
 		spend(p, q);

@@ -1,4 +1,5 @@
 import type { AbilityData, AbilityDataTable } from '../sim/dex-abilities';
+import { skipPassiveComponent } from './passive-ability-cleanup';
 
 const foeHit = (damage: number, target: Pokemon, source: Pokemon) => damage > 0 && !target.isAlly(source);
 
@@ -248,6 +249,29 @@ export function applyRosterWave4(base: AbilityDataTable) {
 			} else if (target.addVolatile('healblock', source, this.effect)) {
 				target.volatiles['healblock'].duration = 2;
 			}
+		},
+	});
+	add('stormscales', 'Storm Scales', {
+		flags: { breakable: 1 },
+		onDamage(damage, target, source, effect) {
+			if (skipPassiveComponent(this, target, 'stormscales')) return;
+			if (damage > 0 && source && !target.isAlly(source) && effect?.effectType === 'Move' &&
+				target.m.stormScalesEntry !== target.previouslySwitchedIn && target.getMoveHitData(effect).typeMod > 0) {
+				return this.chainModify(0.75);
+			}
+		},
+		onDamagingHit(damage, target, source, move) {
+			if (foeHit(damage, target, source) && target.getMoveHitData(move).typeMod > 0) {
+				target.m.stormScalesEntry = target.previouslySwitchedIn;
+			}
+		},
+	});
+	add('dreadwake', 'Dread Wake', {
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!foeHit(damage, target, source) || !target.hp || source.m.dreadWakeEntry === source.previouslySwitchedIn ||
+				!this.checkMoveMakesContact(move, source, target)) return;
+			source.m.dreadWakeEntry = source.previouslySwitchedIn;
+			this.boost({ spa: -1 }, target, source, this.effect);
 		},
 	});
 }

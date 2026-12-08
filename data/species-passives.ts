@@ -1370,7 +1370,7 @@ for (const [id, passive] of Object.entries({
 	ThematicPassiveIds.add(passive);
 }
 for (const [id, passive] of Object.entries({
-	gyaradosmega: 'rockhead',
+	gyarados: 'stormscales', gyaradosmega: 'dreadwake',
 	dratini: 'marvelscale', dragonair: 'marvelscale', larvitar: 'rockhead',
 	bagon: 'rockhead', beldum: 'clearbody', metang: 'clearbody',
 	gible: 'roughskin', gabite: 'roughskin', deino: 'keeneye',
@@ -1381,6 +1381,4 @@ for (const [id, passive] of Object.entries({
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);
 }
-// Torrent already runs through the starter passive dispatcher.
-SpeciesPassives.gyarados = Object.freeze(['torrent']);
 Object.freeze(SpeciesPassives);

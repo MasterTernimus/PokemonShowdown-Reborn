@@ -33,7 +33,7 @@ describe('Gyarados and Honchkrow approved passive swaps', () => {
 			1: 'Intimidate',
 			H: 'Moxie',
 		});
-		assert.deepEqual(Dex.species.get('gyarados').passives, ['torrent']);
+		assert.deepEqual(Dex.species.get('gyarados').passives, ['stormscales']);
 		assert.deepEqual(Dex.species.get('honchkrow').abilities, {
 			0: 'Pressure',
 			1: 'Void Command',
@@ -41,7 +41,7 @@ describe('Gyarados and Honchkrow approved passive swaps', () => {
 		});
 		assert.deepEqual(Dex.species.get('honchkrow').passives, ['moxie']);
 		assert.deepEqual(Dex.species.get('gyaradosmega').abilities, { 0: 'Unleashed Ego' });
-		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['rockhead']);
+		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['dreadwake']);
 		assert.deepEqual(Dex.species.get('gyaradosaevian').abilities, {
 			0: 'Multiscale',
 			1: 'Competitive',
@@ -56,7 +56,7 @@ describe('Gyarados and Honchkrow approved passive swaps', () => {
 		it('only selected Intimidate lowers Attack once: ' + ability, () => {
 			const [p, q] = setup('Gyarados', ability);
 			assert.equal(q.boosts.atk, ability === 'Intimidate' ? -1 : 0);
-			assert.deepEqual(p.getPassives(), ['torrent']);
+			assert.deepEqual(p.getPassives(), ['stormscales']);
 		});
 	for (const ability of ['Sheer Force', 'Unbridled Wrath'])
 		for (const suppression of ['', 'gastroacid', 'gas'])
@@ -90,11 +90,11 @@ describe('Gyarados and Honchkrow approved passive swaps', () => {
 		use(p, q, 'outrage');
 		assert(p.volatiles.lockedmove);
 	});
-	it('Mega evolution switches to the Mega Rock Head passive', () => {
+	it('Mega evolution switches to the Mega Dread Wake passive', () => {
 		const [p] = setup('Gyarados', 'Intimidate', 'Gyaradosite');
 		assert(battle.actions.runMegaEvo(p));
 		assert.equal(p.species.id, 'gyaradosmega');
-		assert.deepEqual(p.getPassives(), ['rockhead']);
+		assert.deepEqual(p.getPassives(), ['dreadwake']);
 		assert.equal(p.ability, 'unleashedego');
 	});
 	for (const ability of ['Pressure', 'Stakeout'])
