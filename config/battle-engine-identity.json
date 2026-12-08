@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "c44e567f7a0513e2150070d7a36469767ff3d5b1d3a33a01013b01ef5a6f41b2",
-  "packageManifestSHA256": "fe229678fb8961600d2efcf31fef85fec2640a1a648fedac564c727075184aaf",
-  "mechanicsSHA256": "0830d26ba7f5d6103b8cd534cb0bed7fb35b683e85e65e3c51deb5a08c978dfa",
+  "packageEngineRevision": "2cbf8e797dc4cbeaee3952470bc18a991cb95bea9499a1b365d7bb4a3bf926a4",
+  "packageManifestSHA256": "e6da74a95cbd859c03311356effd07cebebe5b3d99bee43da53a0999a438be21",
+  "mechanicsSHA256": "225a2e651b7c056d87a243538adc13135b726ef522ea8e6eadd2ecaf07aeca99",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "ad5c63ab8c92673c1aac63016391dee7b2f2abe9c34ba343d0fb791de83800d0"
+      "sha256": "08bc53ebc8ee37ab5700f6d19e6e66162c24101f780ba18b46367f711f378dd2"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "ca3591a9e1d734ca164bd7fb481c3750355d219547af348b369a66b81e096f63"
+      "sha256": "1b4f2dd0036290afce10cf21b9ca0eaffd1cced91dc863d818a7b44ae0064aaa"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "4af48ca77e8a1924b6552c44c7e5b613010cbb006c70267a72ded17a508a1347"
+      "sha256": "f0af4013b44805eeccfa711001777c4abe8d241a5efa7398fb85b5981f4c8398"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "d52a939330584f01e5b1928678c2531b5caf5753300cafe0a6addf1f80942730"
+      "sha256": "3be770425aaf1e5f4af82d3dc193cdae44438c8f5624a68997ecca9c7f5b76f2"
     },
     {
       "file": "dist/data/absorption.js",
@@ -131,7 +131,7 @@
     },
     {
       "file": "dist/data/awakening-dragons.js",
-      "sha256": "76b4ba2ea19befeeab6a29321843b064315b409689ac7e9f285b588d4159bb9f"
+      "sha256": "d1624ebda9344210d8bd3619c5f8722a24b88f9ae8b991f1946153a6a1a63a56"
     },
     {
       "file": "dist/data/banked-pressure.js",
@@ -191,7 +191,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "4a7cf6ca5098b6a62005fb7695ff23f171f359a867f3bf4a6edb5ec610482ec9"
+      "sha256": "beb975dde94a41dce87b0bb27d16ce1b82e2a0119d6845cfb721c3619d2f5032"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -767,7 +767,7 @@
     },
     {
       "file": "dist/data/passive-ability-cleanup.js",
-      "sha256": "4954db79705fffd14d4ee5a90088abc08c7e8a5b5bee27ae8b81c712f810fb1c"
+      "sha256": "004fb49f2d178688b396bb00a8bf06c3f6d0ad8bffa9354a277fdf75dcf0fd6c"
     },
     {
       "file": "dist/data/passive-cleanup-approved.js",
@@ -991,7 +991,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "3e7bb27196fb239513dda2b28c64ab92bde2582a2bd15d29a1dcd1cd271dafc7"
+      "sha256": "e5adf981073b0c2ce8da9ac1dcfeffd78a57a01d4d8a350bb39a43e92179f469"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
@@ -1430,7 +1430,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "672da6e3ac4ac5ff4526a04f87bba2a1de2bfe8b9084a604265e1abf3de35aac",
+      "sha256": "27d2dfa1a4e943138bc955ad33e79ed1f96ac49ace949efd87fcbf6a22a4ad02",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
