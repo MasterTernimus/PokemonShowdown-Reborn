@@ -275,17 +275,16 @@ export function applyRosterWave4(base: AbilityDataTable) {
 		},
 	});
 	for (const [id, name, type] of [
-		['dynamostrike', 'Dynamo Strike', 'Electric'],
-		['furnacestrike', 'Furnace Strike', 'Fire'],
+		['dynamoheart', 'Dynamo Heart', 'Electric'],
+		['furnaceheart', 'Furnace Heart', 'Fire'],
 	] as const) {
 		add(id, name, {
-			onModifyTypePriority: -1,
-			onModifyType(move, source) {
-				if (move.type !== 'Normal' || move.category === 'Status' || move.isZ || move.isMax ||
-					!(move.flags.punch || move.flags.kick)) return;
-				move.type = type;
-				move.category = source.getStat('atk', false, true) >= source.getStat('spa', false, true) ?
-					'Physical' : 'Special';
+			onSourceDamagingHit(damage, target, source, move) {
+				if (move.type !== type || !source.hp || !foeHit(damage, target, source) ||
+					source.m.elementalHeartEntry === source.previouslySwitchedIn) return;
+				source.m.elementalHeartEntry = source.previouslySwitchedIn;
+				const stat = source.getStat('atk', false, true) >= source.getStat('spa', false, true) ? 'atk' : 'spa';
+				this.boost({ [stat]: 1 }, source, source, this.effect);
 			},
 		});
 	}

@@ -1,8 +1,8 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
-    "magmortar": {"0": "Flame Body", "1": "Mega Launcher", "H": "Furnace Strike"},
-    "electivire": {"0": "Static", "1": "Iron Fist", "H": "Dynamo Strike"},
+    "magmortar": {"0": "Flame Body", "1": "Mega Launcher", "H": "Furnace Heart"},
+    "electivire": {"0": "Static", "1": "Iron Fist", "H": "Dynamo Heart"},
     "arctibax": {"H": "Oblivious"},
     "frigibax": {"H": "Oblivious"},
     "drakloak": {"1": "Quick Feet"},
@@ -217,8 +217,8 @@
       "1": "Technician",
       "H": "Filter"
     },
-    "electabuzz": {"0": "Static", "1": "Vital Spirit", "H": "Dynamo Strike"},
-    "magmar": {"0": "Flame Body", "1": "Vital Spirit", "H": "Furnace Strike"},
+    "electabuzz": {"0": "Static", "1": "Vital Spirit", "H": "Dynamo Heart"},
+    "magmar": {"0": "Flame Body", "1": "Vital Spirit", "H": "Furnace Heart"},
     "marowak": {
       "H": "Misaligned Stars"
     },

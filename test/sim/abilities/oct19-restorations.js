@@ -348,33 +348,36 @@ describe('October 19 approved restorations', () => {
 			if (passive === 'motordrive') assert.equal(p.boosts.spe, 1);
 		}
 	});
-	for (const [species, ability, type] of [
-		['Electabuzz','Dynamo Strike','Electric'], ['Electivire','Dynamo Strike','Electric'],
-		['Magmar','Furnace Strike','Fire'], ['Magmortar','Furnace Strike','Fire'],
-	]) it(species + ' converts Normal punches and kicks using the current offensive stats', () => {
+	for (const [species, ability, attack] of [
+		['Electabuzz','Dynamo Heart','thunderbolt'], ['Electivire','Dynamo Heart','thunderpunch'],
+		['Magmar','Furnace Heart','firepunch'], ['Magmortar','Furnace Heart','flamethrower'],
+	]) it(species + ' powers up on its elemental hit once per entry, independently of Mega Punch and Mega Kick', () => {
 		const [p, q] = setup(species, ability);
-		const use = id => {
-			battle.actions.useMove({...Dex.getActiveMove(id), accuracy: true}, p, {target: q});
-			const attack = battle.activeMove;
+		q.hp = q.maxhp = q.baseMaxhp = 5000;
+		const use = (id, target = q) => {
+			battle.actions.useMove({...Dex.getActiveMove(id), accuracy: true}, p, {target});
+			const used = battle.activeMove;
 			battle.clearActiveMove();
-			return attack;
+			return used;
 		};
-		p.boosts.spa = 6;
-		const punch = use('megapunch');
-		assert.equal(punch.type, type);
-		assert.equal(punch.category, 'Special');
-		assert.equal(punch.critRatio, 2);
-		assert(punch.flags.punch);
-		p.boosts.spa = 0;
-		p.boosts.atk = 6;
-		const kick = use('megakick');
-		assert.equal(kick.type, type);
-		assert.equal(kick.category, 'Physical');
-		assert(kick.flags.kick);
-		assert.equal(use('icepunch').type, 'Ice');
-		assert.equal(use('tackle').type, 'Normal');
-		p.addVolatile('gastroacid');
-		assert.equal(use('megapunch').type, 'Normal');
+		p.boosts.spa = 2;
+		for (const move of ['megapunch', 'megakick']) {
+			const used = use(move);
+			assert.equal(used.type, 'Normal');
+			assert.equal(used.category, 'Physical');
+		}
+		assert.equal(p.boosts.spa, 2);
+		q.addVolatile('protect');
+		use(attack);
+		assert.equal(p.boosts.spa, 2);
+		q.removeVolatile('protect');
+		use(attack); use(attack);
+		assert.equal(p.boosts.spa, 3);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		p.boosts.atk = 2;
+		use(attack);
+		assert.equal(p.boosts.atk, 3);
 	});
 	it('keeps the updated move accuracy, power and secondary effects', () => {
 		for (const [id, power, accuracy] of [

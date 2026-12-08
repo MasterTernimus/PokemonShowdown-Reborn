@@ -25784,7 +25784,7 @@ for (const [id, slot, ability] of [
 	['frigibax', 'H', 'Oblivious'], ['arctibax', 'H', 'Oblivious'],
 ] as const) Pokedex[id as ID].abilities![slot] = ability;
 
-Pokedex.electabuzz.abilities = { 0: 'Static', 1: 'Vital Spirit', H: 'Dynamo Strike' };
-Pokedex.electivire.abilities = { 0: 'Static', 1: 'Iron Fist', H: 'Dynamo Strike' };
-Pokedex.magmar.abilities = { 0: 'Flame Body', 1: 'Vital Spirit', H: 'Furnace Strike' };
-Pokedex.magmortar.abilities = { 0: 'Flame Body', 1: 'Mega Launcher', H: 'Furnace Strike' };
+Pokedex.electabuzz.abilities = { 0: 'Static', 1: 'Vital Spirit', H: 'Dynamo Heart' };
+Pokedex.electivire.abilities = { 0: 'Static', 1: 'Iron Fist', H: 'Dynamo Heart' };
+Pokedex.magmar.abilities = { 0: 'Flame Body', 1: 'Vital Spirit', H: 'Furnace Heart' };
+Pokedex.magmortar.abilities = { 0: 'Flame Body', 1: 'Mega Launcher', H: 'Furnace Heart' };
