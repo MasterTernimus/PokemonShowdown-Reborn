@@ -163,7 +163,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	stormbell: ['mirrorarmor', 'drizzle', 'elevate'],
 	apexarmor: ['bulletproof', 'roughskin', 'stalwart', 'selfsufficient'],
 	burningcrown: ['filter', 'selfsufficient', 'whitesmoke', 'moldbreaker', 'proficient'],
-	burningego: ['proficient', 'ultraego', 'flamebody', 'magmaarmor'],
+	burningego: ['magmaarmor'],
 	burningspirit: ['selfsufficient', 'opportunist', 'magmaarmor', 'proficient'],
 	crueltag: ['shadowtag', 'infiltrator', 'baddreams'],
 	emperorsresolve: ['competitive', 'slushrush', 'swiftswim', 'proficient'],
@@ -958,7 +958,7 @@ AbilityComponents.flyingstab = [];
 AbilityComponents.primalego = ['hospitality', 'aromaveil'];
 AbilityComponents.terraresolve = ['suctioncups', 'solidrock'];
 AbilityComponents.burningspirit = ['magmaarmor', 'flamebody'];
-AbilityComponents.burningego = ['flamebody', 'magmaarmor'];
+AbilityComponents.exaltedaether = ['innerfocus'];
 AbilityComponents.monarchofice = ['competitive'];
 AbilityComponents.emperorsresolve = ['competitive'];
 AbilityComponents.queensguard = ['shedskin', 'intimidate'];

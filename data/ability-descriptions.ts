@@ -5203,7 +5203,7 @@ const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
 	burningspirit: ['Magma Armor + Flame Body.', 'magmaarmor', 'flamebody'],
 	monarchofice: ['Competitive.', 'competitive'],
 	emperorsresolve: ['Competitive.', 'competitive'],
-	burningego: ['Flame Body + Magma Armor.', 'flamebody', 'magmaarmor'],
+	burningego: ['Magma Armor. Fire/Fighting hits ready a recovery of lost defenses.', 'magmaarmor'],
 	queensguard: ['Shed Skin + Intimidate.', 'shedskin', 'intimidate'],
 	shadowcurrent: ['Anticipation + Infiltrator.', 'anticipation', 'infiltrator'],
 	perfectstriker: ['Kicks have 1.4x power. Libero changes its type before it moves.', 'striker', 'libero'],
@@ -5234,3 +5234,5 @@ AbilityDescriptionOverrides.shadowcurrent.shortDesc += ' Water/Dark hits build M
 AbilityDescriptionOverrides.shadowcurrent.desc += ' Mist Pressure counts Water or Dark attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the mist, and the third clears the user’s negative stat stages. Switching banks charges.';
 AbilityDescriptionOverrides.wrathshield.shortDesc += ' Block twice to ready a team Reflect.';
 AbilityDescriptionOverrides.wrathshield.desc += ' Bastion Pressure builds when Protect or Bramble Guard fully blocks a damaging enemy attack. The first block heals 1/16 max HP. After two blocks, the next Grass or Fighting attack that damages opposing HP sets Reflect for 3 turns if absent. Switching banks charges.';
+
+AbilityDescriptionOverrides.burningego.desc += ' Forge Pressure builds once per Fire or Fighting move that damages opposing HP. After two such moves, the next qualifying attack restores one lost Defense and Sp. Def stage after the move resolves. Each stat can recover up to neutral. Switching banks progress, and the charge waits if neither defense is lowered.';

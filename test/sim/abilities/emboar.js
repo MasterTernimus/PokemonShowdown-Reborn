@@ -53,17 +53,11 @@ describe('Emboar abilities and Mega Evolution', () => {
 		battle.makeChoices('move flareblitz mega', 'move splash');
 		assert.equal(emboar.species.name, 'Emboar-Mega');
 		assert.equal(emboar.ability, 'burningego');
-		for (const component of ['ultraego', 'flamebody', 'magmaarmor']) assert(emboar.hasAbility(component));
-		assert(!emboar.hasAbility('proficient'));
-		assert(emboar.hasAbilityOrPassive('proficient'));
-		assert.deepEqual(emboar.getPassives(), ['proficient']);
-		const fireMove = battle.dex.getActiveMove('firepunch');
-		const neutralMove = battle.dex.getActiveMove('tackle');
-		assert.equal(battle.runEvent('BasePower', emboar, foe, fireMove, 100), 130,
-			'Proficient should strengthen a same-type move once');
-		assert.equal(battle.runEvent('BasePower', emboar, foe, neutralMove, 100), 100);
-		battle.singleEvent('ModifyMove', emboar.getAbility(), emboar.abilityState, fireMove, emboar, foe);
-		assert.equal(fireMove.ignoreAbility, true, 'Ultra Ego should bypass abilities');
+		assert(emboar.hasAbility('magmaarmor'));
+		assert(!emboar.hasAbility('flamebody'));
+		assert.deepEqual(emboar.getPassives(), ['ultraego']);
+		const move = battle.dex.getActiveMove('firepunch');
+		assert.equal(battle.runEvent('BasePower', emboar, foe, move, 100), 100);
 	});
 
 	it('Emboarite keeps Reborn Emboar on its own Mega route', () => {

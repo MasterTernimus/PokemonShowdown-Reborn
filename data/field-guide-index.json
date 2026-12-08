@@ -76,7 +76,6 @@
         "tremor",
         "ultraego",
         "ultrainstinct",
-        "burningego",
         "watercompaction",
         "zenmode"
       ],
@@ -679,8 +678,7 @@
         "stalwart",
         "stancechange",
         "steelyspirit",
-        "ultraego",
-        "burningego"
+        "ultraego"
       ],
       "moves": [
         "acidarmor",

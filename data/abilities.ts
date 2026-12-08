@@ -27484,7 +27484,7 @@ composeSelectedAbility(Abilities, 'terraresolve', ['suctioncups', 'solidrock']);
 composeSelectedAbility(Abilities, 'burningspirit', ['magmaarmor', 'flamebody']);
 composeSelectedAbility(Abilities, 'monarchofice', ['competitive']);
 composeSelectedAbility(Abilities, 'emperorsresolve', ['competitive']);
-composeSelectedAbility(Abilities, 'burningego', ['flamebody', 'magmaarmor']);
+composeSelectedAbility(Abilities, 'burningego', ['magmaarmor']);
 composeSelectedAbility(Abilities, 'queensguard', ['shedskin', 'intimidate']);
 composeSelectedAbility(Abilities, 'shadowcurrent', ['anticipation', 'infiltrator']);
 composeSelectedAbility(Abilities, 'perfectstriker', ['striker', 'libero']);

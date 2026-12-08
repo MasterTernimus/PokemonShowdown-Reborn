@@ -27,6 +27,8 @@ export function recordBastionBlock(battle: Battle, holder: Pokemon, move: Pressu
 }
 
 export function installSignaturePressure(abilities: AbilityDataTable) {
+	installAttackSequence(abilities.burningego, 'forgecharge', 'forgeready', 'forge');
+	installAttackSequence(abilities.exaltedaether, 'jetstreamcharge', 'jetstreamready', 'flight');
 	for (const [id, [charge, ready]] of Object.entries(pressureCycles)) {
 		const ability = abilities[id as ID];
 		if (id === 'tremor') {
@@ -85,22 +87,66 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 				buildPressure(this, holder, charge, ready);
 			}
 		};
-		ability.onEnd = function (holder) {
-			if (id === 'tremor') holder.removeVolatile('aftershockguard');
-			if (holder.beingCalledBack && holder.hp) {
-				holder.m.bankedSignaturePressure = holder.volatiles[ready] ? ready : holder.volatiles[charge] ? charge : undefined;
-			} else {
-				delete holder.m.bankedSignaturePressure;
-			}
-			holder.removeVolatile(ready);
-			holder.removeVolatile(charge);
-		};
-		const start = ability.onStart;
-		ability.onStart = function (holder) {
-			start?.call(this, holder);
-			const bank = holder.m.bankedSignaturePressure;
-			if (bank === charge || bank === ready) holder.addVolatile(bank);
-			delete holder.m.bankedSignaturePressure;
-		};
+		installPressureBank(ability, charge, ready);
 	}
+}
+
+function installPressureBank(ability: AbilityDataTable[ID], charge: string, ready: string) {
+	ability.onEnd = function (holder) {
+		if (ready === 'seismicready') holder.removeVolatile('aftershockguard');
+		if (holder.beingCalledBack && holder.hp) {
+			holder.m.bankedSignaturePressure = holder.volatiles[ready] ? ready : holder.volatiles[charge] ? charge : undefined;
+		} else {
+			delete holder.m.bankedSignaturePressure;
+		}
+		holder.removeVolatile(ready);
+		holder.removeVolatile(charge);
+	};
+	const start = ability.onStart;
+	ability.onStart = function (holder) {
+		start?.call(this, holder);
+		const bank = holder.m.bankedSignaturePressure;
+		if (bank === charge || bank === ready) holder.addVolatile(bank);
+		delete holder.m.bankedSignaturePressure;
+	};
+}
+
+function installAttackSequence(ability: AbilityDataTable[ID], charge: string, ready: string, cycle: 'forge' | 'flight') {
+	installPressureBank(ability, charge, ready);
+	ability.onSourceAfterDamageApplied = function (damage, target, holder, move) {
+		if (damage > 0 && move.effectType === 'Move' && !holder.isAlly(target) && move.category !== 'Status') {
+			(move as PressureAttack).signaturePressureUser = holder;
+		}
+	};
+	ability.onAnyAfterAttackResolved = function (holder, target, move) {
+		if (holder !== this.effectState.target || (move as PressureAttack).signaturePressureUser !== holder) return;
+		delete (move as PressureAttack).signaturePressureUser;
+		if (!holder.hp || !holder.isActive) return;
+		const primed = !!holder.volatiles[ready];
+		const partial = !!holder.volatiles[charge];
+		if (cycle === 'forge') {
+			if (!this.movehasType(move, ['Fire', 'Fighting'])) return;
+		} else {
+			const required = primed ? ['Flying', 'Dragon'] : partial ? 'Dragon' : 'Flying';
+			if (!this.movehasType(move, required)) return;
+		}
+		if (!primed) {
+			if (partial) holder.removeVolatile(charge);
+			holder.addVolatile(partial ? ready : charge);
+			return;
+		}
+		if (cycle === 'forge') {
+			if (holder.boosts.def >= 0 && holder.boosts.spd >= 0) return;
+			for (const stat of ['def', 'spd'] as const) {
+				if (holder.boosts[stat] >= 0) continue;
+				holder.setBoost({[stat]: holder.boosts[stat] + 1});
+				this.add('-setboost', holder, stat, holder.boosts[stat], '[from] ability: Burning Ego');
+			}
+		} else {
+			if (holder.side.getSideCondition('tailwind') ||
+				!holder.side.addSideCondition('tailwind', holder, this.effect)) return;
+			holder.side.sideConditions.tailwind.duration = 2;
+		}
+		holder.removeVolatile(ready);
+	};
 }

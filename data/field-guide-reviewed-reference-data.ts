@@ -193,9 +193,6 @@ export const ReviewedReferenceDetails = {
 			"perfectego": [
 				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.",
 			],
-			"burningego": [
-				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its Flame Body and Magma Armor components give a combined +2 Defense and Special Defense on Infernal Eclipse entry. Cold Eclipse disables contact burns and allows new frostbite. Volcanic gives a 60% contact burn chance and +1 Defense/Special Defense on entry; Dragon’s Den grants those entry defenses and Fire immunity.",
-			],
 			"ultrainstinct": [
 				"Ashen Beach, New World, Starlight Arena and Cold Eclipse increase its first opposing HP-damaging move reduction each turn from 30% to 35%, covering that move’s multiple hits, and increase its once-per-turn healing after its own completed damaging attack from 1/16 to 1/8 base max HP. Ultra Ego rivalry instead uses 40% reduction. Bewitched Woods, Haunted and Holy disable these effects. Substitute-only damage does not spend its guard.",
 			],
@@ -1640,9 +1637,6 @@ export const ReviewedReferenceDetails = {
 			"perfectego": [
 				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.",
 			],
-			"burningego": [
-				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its Flame Body and Magma Armor components give a combined +2 Defense and Special Defense on Infernal Eclipse entry. Cold Eclipse disables contact burns and allows new frostbite. Volcanic gives a 60% contact burn chance and +1 Defense/Special Defense on entry; Dragon’s Den grants those entry defenses and Fire immunity.",
-			],
 			"predator": [
 				"Against newly switched or still-pending-action targets, Predator gives 1.5× power on Mountain, Snowy Mountain and Rocky, or 1.3× on other fields including Fairy Tale, Dragon’s Den and Big Top. Its 1.5× authority/Ultra matchup bonus replaces this timing bonus; Predator bonuses never stack or exceed 1.5×. Ultra matchups are disabled on Bewitched Woods, Haunted and Holy.",
 			],
@@ -1787,9 +1781,6 @@ export const ReviewedReferenceDetails = {
 			"perfectego": [
 				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.",
 			],
-			"burningego": [
-				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its Flame Body and Magma Armor components give a combined +2 Defense and Special Defense on Infernal Eclipse entry. Cold Eclipse disables contact burns and allows new frostbite. Volcanic gives a 60% contact burn chance and +1 Defense/Special Defense on entry; Dragon’s Den grants those entry defenses and Fire immunity.",
-			],
 			"ultrainstinct": [
 				"Ashen Beach, New World, Starlight Arena and Cold Eclipse increase its first opposing HP-damaging move reduction each turn from 30% to 35%, covering that move’s multiple hits, and increase its once-per-turn healing after its own completed damaging attack from 1/16 to 1/8 base max HP. Ultra Ego rivalry instead uses 40% reduction. Bewitched Woods, Haunted and Holy disable these effects. Substitute-only damage does not spend its guard.",
 			],
@@ -1912,9 +1903,6 @@ export const ReviewedReferenceDetails = {
 			],
 			"perfectego": [
 				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.",
-			],
-			"burningego": [
-				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its Flame Body and Magma Armor components give a combined +2 Defense and Special Defense on Infernal Eclipse entry. Cold Eclipse disables contact burns and allows new frostbite. Volcanic gives a 60% contact burn chance and +1 Defense/Special Defense on entry; Dragon’s Den grants those entry defenses and Fire immunity.",
 			],
 			"ultrainstinct": [
 				"Ashen Beach, New World, Starlight Arena and Cold Eclipse increase its first opposing HP-damaging move reduction each turn from 30% to 35%, covering that move’s multiple hits, and increase its once-per-turn healing after its own completed damaging attack from 1/16 to 1/8 base max HP. Ultra Ego rivalry instead uses 40% reduction. Bewitched Woods, Haunted and Holy disable these effects. Substitute-only damage does not spend its guard.",
@@ -2176,9 +2164,6 @@ export const ReviewedReferenceDetails = {
 			],
 			"perfectego": [
 				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.",
-			],
-			"burningego": [
-				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its Flame Body and Magma Armor components give a combined +2 Defense and Special Defense on Infernal Eclipse entry. Cold Eclipse disables contact burns and allows new frostbite. Volcanic gives a 60% contact burn chance and +1 Defense/Special Defense on entry; Dragon’s Den grants those entry defenses and Fire immunity.",
 			],
 			"ultrainstinct": [
 				"Ashen Beach, New World, Starlight Arena and Cold Eclipse increase its first opposing HP-damaging move reduction each turn from 30% to 35%, covering that move’s multiple hits, and increase its once-per-turn healing after its own completed damaging attack from 1/16 to 1/8 base max HP. Ultra Ego rivalry instead uses 40% reduction. Bewitched Woods, Haunted and Holy disable these effects. Substitute-only damage does not spend its guard.",

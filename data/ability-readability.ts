@@ -55,7 +55,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	crescentrend: 'Flying attacks: no contact, ignore screens; excess Substitute damage reaches its owner.',
 	familyguardian: 'Friend Guard + Healer; once/entry heals self or a nearby ally 1/4 HP after crossing half HP.',
 	revealinggaze: 'Entry uses Miracle Eye; Psychic ignores marked foes’ positive Sp. Def. Keeps Miracle Eye bonuses.',
-	exaltedaether: 'Once per switch-in, a single-target Dragon or Flying hit lowers the foe’s Speed by 1.',
+	exaltedaether: 'Inner Focus. Flying then Dragon hits ready a two-turn Tailwind.',
 };
 
 /** Plain-language explanations, shared by battle data, reference text and client exports. */

@@ -219,7 +219,7 @@ CheckedFieldReferences.coldeclipseterrain = {
 			'On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.',
 		],
 		burningego: [
-			'Its Flame Body and Magma Armor components no longer grant Cold Eclipse entry defenses. Contact burns remain disabled and new frostbite is permitted. Its independent Ultra Ego mechanics remain.',
+			'Magma Armor allows frostbite on Cold Eclipse.',
 		],
 		ultrainstinct: [
 			'Ashen Beach, New World, Starlight Arena and Cold Eclipse increase its first opposing HP-damaging move reduction each turn from 30% to 35%, covering that move’s multiple hits, and increase its once-per-turn healing after its own completed damaging attack from 1/16 to 1/8 base max HP. Ultra Ego rivalry instead uses 40% reduction. Bewitched Woods, Haunted and Holy disable these effects. Substitute-only damage does not spend its guard.',

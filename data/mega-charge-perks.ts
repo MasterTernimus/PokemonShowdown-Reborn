@@ -18,6 +18,7 @@ export const megaChargePerks = {
 
 export const megaChargeMarkers: ConditionDataTable = {};
 for (const [id, name] of Object.entries({
+	forgecharge: 'Forge Charge', forgeready: 'Forge Ready', jetstreamcharge: 'Jetstream Charge', jetstreamready: 'Jetstream Ready',
 	mistcharge: 'Mist Charge', mistready: 'Mist Ready', bastioncharge: 'Bastion Charge', bastionready: 'Bastion Ready',
 	wardcharge: 'Ward Charge', wardready: 'Ward Ready', fracturecharge: 'Fracture Charge', fractureready: 'Fracture Ready',
 	seismiccharge: 'Seismic Charge', seismicready: 'Seismic Ready', aftershockguard: 'Aftershock Guard',

@@ -66,6 +66,73 @@ describe('Signature pressure and roster updates', () => {
 			}
 		});
 	}
+	for (const form of ['emboarmega', 'emboarmegareborn', 'emboarmegaego']) {
+		it(form + ' banks Forge Pressure and repairs only lost defenses after Close Combat', () => {
+			const [p, t] = setup(form);
+			assert(p.hasAbility('magmaarmor'));
+			assert(!p.hasAbility('flamebody'));
+			assert.deepEqual(p.getPassives(), ['ultraego']);
+			t.addVolatile('protect');
+			hit(p, t, 'ember');
+			t.removeVolatile('protect');
+			assert(!p.volatiles.forgecharge);
+			hit(p, t, 'ember', {multihit: 3});
+			assert(p.volatiles.forgecharge);
+			hit(p, t, 'ember');
+			hit(p, t, 'ember');
+			assert(p.volatiles.forgeready);
+			battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
+			battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
+			assert(p.volatiles.forgeready);
+			p.boosts.def = -1;
+			p.boosts.spd = 2;
+			const {atk, spa} = p.boosts;
+			hit(p, t, 'closecombat');
+			assert.equal(p.boosts.def, -1);
+			assert.equal(p.boosts.spd, 1);
+			assert.equal(p.boosts.atk, atk);
+			assert.equal(p.boosts.spa, spa);
+			assert(!p.volatiles.forgeready && !p.volatiles.forgecharge);
+		});
+	}
+	it('Salamence banks its Flying then Dragon sequence and starts two turns of Tailwind', () => {
+		const [p, t, ally] = setup('salamencemega');
+		assert(p.hasAbility('innerfocus'));
+		assert.deepEqual(p.getPassives(), ['aerilate']);
+		assert(!p.addVolatile('flinch', t));
+		hit(p, t, 'dragonclaw');
+		assert.equal(t.boosts.spe, -1);
+		assert(!p.volatiles.jetstreamcharge);
+		hit(p, ally, 'tackle');
+		assert(!p.volatiles.jetstreamcharge);
+		hit(p, t, 'tackle', {multihit: 2});
+		assert(p.volatiles.jetstreamcharge);
+		hit(p, t, 'airslash');
+		assert(!p.volatiles.jetstreamready);
+		assert.equal(t.boosts.spe, -1);
+		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
+		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
+		assert(p.volatiles.jetstreamcharge);
+		t.addVolatile('substitute');
+		hit(p, t, 'dragonclaw', {damage: 10});
+		assert(!p.volatiles.jetstreamready);
+		t.removeVolatile('substitute');
+		hit(p, t, 'dragonclaw');
+		assert(p.volatiles.jetstreamready);
+		p.side.addSideCondition('tailwind', p);
+		const duration = p.side.sideConditions.tailwind.duration;
+		hit(p, t, 'airslash');
+		assert.equal(p.side.sideConditions.tailwind.duration, duration);
+		assert(p.volatiles.jetstreamready);
+		p.side.removeSideCondition('tailwind');
+		hit(p, t, 'airslash');
+		assert.equal(p.side.sideConditions.tailwind.duration, 2);
+		assert(!p.volatiles.jetstreamready);
+		for (let turn = 0; turn < 2; turn++) {
+			battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
+		}
+		assert(!p.side.getSideCondition('tailwind'));
+	});
 	it('Aftershock Guard works without screens, covers a whole move, and is cleared on exit', () => {
 		const [p, t, ally] = setup('flygonmegaz');
 		function charge() {
