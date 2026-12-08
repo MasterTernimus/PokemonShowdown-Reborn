@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "2ab700098ce06e71cd2a22c1648697f73817e395f7ed3fc163c840ba84a74fff",
-  "packageManifestSHA256": "b2ba98cd4430a2d4edecd11cd67acb5bdcd27e14ced42789e9c04a1b32230ad0",
-  "mechanicsSHA256": "cc4bd0944cca64c6e481f3c1fae2bdc37415359050d6367ba27b5664e58e873a",
+  "packageEngineRevision": "fae541eff19eca9e674f42756d709afedca4fbe776c5f8d6841162ad8622019e",
+  "packageManifestSHA256": "6d97f40394e589cbc6e42a8628a902446f32e838ad6f653f4e5a19ad23a4e2fd",
+  "mechanicsSHA256": "f2d5d7dd286dbd5a49566d9e82dcc17598c2ad28854a958ea044a35bddfc02a9",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -711,7 +711,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "bfdc1c18917e96d633bbbff8e3d98c7d97f24c36b91640edd878a99c4143961a"
+      "sha256": "e5b00b56a1d46714860f71e22536478b02e35382eeab1859813b79f889a17f3f"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -783,7 +783,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "4390e0b4ba1fe99a32671f356caf51c5f3bdb68488fa491398b601d4d373e8ad"
+      "sha256": "7987d8cee56fd2dd35d0906557b0fd91b5a6f9850cd37b40ce22b05c3c1569b0"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -911,7 +911,7 @@
     },
     {
       "file": "dist/data/roster-expansion-text.js",
-      "sha256": "2d658266a8697836b7fbc03f2870972cc562c846ff671afd7a28752c9eba4def"
+      "sha256": "3e6ad42723431b91a2a18201414a60a18b2418f13161ec34a0ab8ec10eecd77c"
     },
     {
       "file": "dist/data/roster-expansion-wave2.js",
@@ -923,7 +923,7 @@
     },
     {
       "file": "dist/data/roster-expansion-wave4.js",
-      "sha256": "9fd6ee49d74fa3315ba4e76b711ee10b58f9277e45bca12c0c6a897b95285b0f"
+      "sha256": "8c0a01a8167f75723460c880e2b767d7ef838ef0c458a97d8ad44fdee2d81826"
     },
     {
       "file": "dist/data/roster-expansion.js",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "3f16f856bb4cbccfe08d3865fb94e4ebe13d0f626b8a7515030c2129204533de"
+      "sha256": "061f063f2a0d6cb5d4299d967b841a660f5067f63b3d336fc97a6df09cd99c66"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",
@@ -1079,7 +1079,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "e1c920bf193bf3024beb72a124d4a33e337ca6cef8dfb18ae5e4ff551b25d50e"
+      "sha256": "f3c4702f000d33d82a9c7a0ebfe222a07d8330b88425cb8785a32167875ac416"
     },
     {
       "file": "dist/data/text/pokedex.js",
