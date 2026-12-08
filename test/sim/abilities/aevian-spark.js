@@ -4,7 +4,7 @@ const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 
-const requestedMoves = `Thunder Punch|Absorb|Tackle|Stun Spore|Leech Seed|Bullet Seed|Headbutt|Sucker Punch|Mirror Coat|Fake Out|Spotlight|Wake-Up Shock|Seed Bomb|Zing Zap|Aerial Ace|Assurance|Brick Break|Brutal Swing|Bulk Up|Charm|Cut|Drain Punch|Dream Eater|Eerie Impulse|Electric Terrain|Electro Ball|Electroweb|Endeavor|Energy Ball|Flash|Fling|Focus Energy|Giga Drain|Giga Impact|Grass Knot|Grassy Glide|Grassy Terrain|Hone Claws|Hyper Beam|Infestation|Iron Head|Knock Off|Laser Focus|Magical Leaf|Magnet Rise|Mega Punch|Metronome|Nature Power|Payback|Poison Jab|Pollen Puff|Power Whip|Power-Up Punch|Rain Dance|Reversal|Rock Slide|Rock Smash|Rock Tomb|Shadow Claw|Shock Wave|Skitter Smack|Smack Down|Solar Beam|Solar Blade|Strength|Sunny Day|Swords Dance|Synthesis|Taunt|Thief|Throat Chop|Thunder|Thunder Wave|Thunderbolt|Volt Switch|Wild Charge|Work Up|Worry Seed|Zap Cannon|Zen Headbutt`.split('|').map(name => Dex.toID(name));
+const requestedMoves = `Thunder Punch|Absorb|Tackle|Stun Spore|Leech Seed|Bullet Seed|Headbutt|Sucker Punch|Mirror Coat|Fake Out|Spotlight|Wake-Up Shock|Seed Bomb|Zing Zap|Aerial Ace|Assurance|Brick Break|Brutal Swing|Bulk Up|Charm|Cut|Drain Punch|Dream Eater|Eerie Impulse|Electric Terrain|Electro Ball|Electroweb|Endeavor|Energy Ball|Flash|Fling|Focus Energy|Giga Drain|Giga Impact|Grass Knot|Grassy Glide|Grassy Terrain|Hone Claws|Hyper Beam|Infestation|Knock Off|Laser Focus|Magical Leaf|Magnet Rise|Mega Punch|Metronome|Nature Power|Payback|Poison Jab|Pollen Puff|Power Whip|Power-Up Punch|Rain Dance|Reversal|Rock Slide|Rock Smash|Rock Tomb|Shadow Claw|Shock Wave|Skitter Smack|Smack Down|Solar Beam|Solar Blade|Strength|Sunny Day|Swords Dance|Synthesis|Taunt|Thief|Throat Chop|Thunder|Thunder Wave|Thunderbolt|Volt Switch|Wild Charge|Work Up|Worry Seed|Zap Cannon|Zen Headbutt`.split('|').map(name => Dex.toID(name));
 
 let battle;
 describe('Breloom-Rejuv, Aevian Spark, and Wake-Up Shock', () => {
@@ -25,6 +25,7 @@ describe('Breloom-Rejuv, Aevian Spark, and Wake-Up Shock', () => {
 		assert.equal(new Set(requestedMoves).size, requestedMoves.length, 'Requested list contains duplicate IDs');
 		for (const species of ['breloom', 'breloomrejuv']) {
 			const learnset = Dex.species.getLearnsetData(species).learnset;
+			assert(!learnset.ironhead, species);
 			for (const move of requestedMoves) assert(learnset[move]?.length, `${species} lacks ${move}`);
 		}
 	});

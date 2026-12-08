@@ -129,11 +129,11 @@ describe('Approved eleven-species batch', () => {
 		for (const [id, slot, name] of [
 			['slowkinggalar', '1', 'Own Tempo'],
 			['charizard', '1', 'Rivalry'],
-			['blastoise', 'H', 'Rain Dish'],
+			['blastoise', 'H', 'Hydration'],
 			['gengar', '1', 'Haunting Presence'],
 			['snorlax', '1', 'Slumbering Giant'],
 			['lapras', '1', 'Ocean Lullaby'],
-			['greninja', 'H', 'Shadow Screen'],
+			['greninja', 'H', 'Infiltrator'],
 			['clefable', 'H', 'Unaware'],
 			['flygon', '0', 'Mirage Drift'],
 			['delphox', 'H', 'Void Guile'],
@@ -142,7 +142,7 @@ describe('Approved eleven-species batch', () => {
 		assert.deepEqual(Dex.species.get('greninja').abilities, {
 			0: 'Guardian Tide',
 			1: 'Protean',
-			H: 'Shadow Screen',
+			H: 'Infiltrator',
 			S: 'Battle Bond',
 		});
 		assert.equal(Dex.species.get('garchomp').abilities.H, 'Void Wrath');

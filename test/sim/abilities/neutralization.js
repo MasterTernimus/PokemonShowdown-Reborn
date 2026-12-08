@@ -30,7 +30,7 @@ describe('Neutralization rooms', () => {
 
 	it('should end active rooms when Neutralization enters battle', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
-			{ species: 'Magikarp', ability: 'swiftswim', moves: ['splash'] },
+			{ species: 'Goldeen', ability: 'swiftswim', moves: ['splash'] },
 			{ species: 'Quagsire', ability: 'neutralization', moves: ['splash'] },
 		], [
 			{ species: 'Mew', ability: 'synchronize', moves: ['trickroom', 'splash'] },

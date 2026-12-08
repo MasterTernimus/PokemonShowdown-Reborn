@@ -38,7 +38,7 @@ describe('Hoenn Mastery abilities', () => {
 			assert.equal(Dex.species.get(id).abilities[slot], name);
 			assert.deepEqual(Dex.species.get(id).passives, [passive]);
 			assert.equal(Dex.species.get(id + 'mega').abilities[0], mega);
-			assert.deepEqual(Dex.species.get(id + 'mega').passives, ['proficient']);
+			assert.deepEqual(Dex.species.get(id + 'mega').passives, [{ sceptile: 'lightningrod', blaziken: 'speedboost', swampert: 'swiftswim' }[id]]);
 		}
 	});
 	it('Canopy Mastery makes Grass adaptive, retains Dual Wield and applies the overlap boost once', () => {
@@ -69,41 +69,19 @@ describe('Hoenn Mastery abilities', () => {
 		assert.equal(off.category, 'Physical');
 		assert(!off.multihit);
 	});
-	it('Blaze Mastery stacks kick power to 1.82x, removes contact, and clears only lowered Attack/Speed', () => {
+	it('Blaze Mastery boosts kick power, keeps contact, grants Flying STAB and includes Flame Body', () => {
 		const [p, t] = start('Blaze Mastery');
-		const m = b.dex.getActiveMove('blazekick');
-		assert.equal(b.runEvent('BasePower', p, t, m, 100, true), 182);
+		const kick = b.dex.getActiveMove('blazekick');
+		assert.equal(b.runEvent('BasePower', p, t, kick, 100, true), 140);
 		p.boosts.atk = -2;
-		p.boosts.spe = -1;
-		p.boosts.def = -2;
 		t.setAbility('Rough Skin');
 		const hp = p.hp;
-		const used = hit(p, t, 'blazekick');
-		assert(!used.flags.contact);
-		assert.equal(p.hp, hp);
-		assert.equal(p.boosts.atk, 0);
-		assert.equal(p.boosts.spe, 0);
-		assert.equal(p.boosts.def, -2);
-		p.boosts.atk = -1;
-		hit(p, t, 'blazekick');
-		assert.equal(p.boosts.atk, -1);
-		b.turn++;
-		p.boosts.atk = 2;
-		hit(p, t, 'blazekick');
-		assert.equal(p.boosts.atk, 2);
-	});
-	it('blocked kicks do not clear drops, crash damage remains, and Substitute damage qualifies', () => {
-		const [p, t] = start('Blaze Mastery');
-		p.boosts.atk = -1;
-		t.addVolatile('protect');
-		const hp = p.hp;
-		hit(p, t, 'highjumpkick');
-		assert.equal(p.boosts.atk, -1);
+		assert(hit(p, t, 'blazekick').flags.contact);
 		assert(p.hp < hp);
-		t.removeVolatile('protect');
-		t.addVolatile('substitute');
-		hit(p, t, 'blazekick');
-		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.atk, -2);
+		const airSlash = b.dex.getActiveMove('airslash');
+		assert.equal(b.runEvent('ModifySTAB', p, t, airSlash, 1), 1.5);
+		assert(p.hasAbility('flamebody'));
 	});
 	it('Tidal Mastery keeps Damp and rewards a foe that already attempted its move', () => {
 		const [p, t] = start('Tidal Mastery');

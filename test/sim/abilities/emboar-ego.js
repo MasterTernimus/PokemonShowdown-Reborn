@@ -51,7 +51,7 @@ describe('Emboar Ego cosmetic variants', () => {
 			);
 			assert.deepEqual(s.baseStats, { ...old.stats, spa: old.stats.spa + 7 });
 			assert.deepEqual(s.types, old.types);
-			assert.deepEqual(s.passives, old.passives);
+			assert.deepEqual(s.passives, require('./passive-approval-overlays').current(old.id, old.passives));
 			const expected = old.learnset && { ...old.learnset };
 			if (expected?.mudslap) {
 				expected.mudbarrage = expected.mudslap;

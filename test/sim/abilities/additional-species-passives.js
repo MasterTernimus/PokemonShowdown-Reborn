@@ -61,7 +61,9 @@ describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', (
 			const s = Dex.species.get(old.id), abilities = { ...old.abilities };
 			for (const [id, slot, name] of before.replacement) if (id === old.id) abilities[slot] = name;
 			assert.deepEqual(s.abilities, require('./passive-approval-overlays').abilities(old.id, abilities), old.id);
-			for (const k of ['baseStats', 'types', 'weightkg']) assert.deepEqual(s[k], old[k], old.id + '/' + k);
+			assert.deepEqual(s.baseStats, require('./passive-approval-overlays').stats(old.id, old.baseStats), old.id);
+			assert.deepEqual(s.types, require('./passive-approval-overlays').types(old.id, old.types), old.id);
+			assert.equal(s.weightkg, old.weightkg, old.id);
 			const expectedLearnset = { ...old.learnset };
 			if (old.id === 'exploud') delete expectedLearnset.risingvoltage;
 			if (old.id === 'grapploct') delete expectedLearnset.surgingstrikes;

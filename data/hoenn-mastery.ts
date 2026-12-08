@@ -38,7 +38,7 @@ export function installHoennMastery(abilities: AbilityDataTable) {
 		},
 		onAfterDamageApplied(damage, target, source, effect) {
 			if (damage > 0 && source && !target.isAlly(source) && effect?.effectType === 'Move' && effect.flags.contact) {
-				this.dex.abilities.get('flamebody').onDamagingHit?.call(this, damage, target, source, effect as ActiveMove);
+				this.dex.abilities.get('flamebody').onDamagingHit?.call(this, damage, target, source, effect);
 			}
 		},
 	};

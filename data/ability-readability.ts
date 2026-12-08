@@ -60,12 +60,15 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 
 /** Plain-language explanations, shared by battle data, reference text and client exports. */
 export const PlainLanguageAbilityDescriptions: Record<string, { shortDesc: string, desc: string }> = {
-	malicewell: {shortDesc: 'Has Flame Body.', desc: 'Uses Flame Body, including its field effects.'},
+	malicewell: { shortDesc: 'Has Flame Body.', desc: 'Uses Flame Body, including its field effects.' },
 	soulcremation: {
 		shortDesc: "Soul Siphon + Flame Body + Berserk.",
 		desc: "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Crossing half HP from an attack raises Attack and Sp. Atk by 1. On Dragon’s Den, Berserk raises the higher offense by 1 on entry and by 2 when crossing half HP. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption.",
 	},
-	hauntedwick: {shortDesc: "Surviving the first opposing attack each entry gives +1 Sp. Atk.", desc: "Once per switch-in, gains +1 Sp. Atk after the first opposing damaging move aimed at it finishes, if it survives. A miss, immunity or Protect still counts."},
+	hauntedwick: {
+		shortDesc: "Surviving the first opposing attack each entry gives +1 Sp. Atk.",
+		desc: "Once per switch-in, gains +1 Sp. Atk after the first opposing damaging move aimed at it finishes, if it survives. A miss, immunity or Protect still counts.",
+	},
 	undertow: {
 		shortDesc: "Water attacks gain Smack Down's grounding effect. Water Absorb.",
 		desc: "Water attacks gain Smack Down's grounding effect when they damage a foe directly. A surviving airborne foe is grounded until it switches out, allowing Ground moves to hit it. Substitute and Water immunities still block this effect. Also has Water Absorb, including its field healing.",

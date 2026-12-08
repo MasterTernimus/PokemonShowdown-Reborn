@@ -95,6 +95,16 @@ describe('Dual Wield actual offensive ability boost family', () => {
 	it('lists every current final-damage ability hook for explicit pure eligibility coverage', () => {
 		for (const ability of Dex.abilities.all()) if (ability.onModifyDamage) assert(DualWieldFinalDamageHooks.has(ability.id), ability.id);
 	});
+	it('recognizes Omen Edge’s Beast Fang bonus for physical bites against Dragons', () => {
+		const [p, q] = setup('Omen Edge', ['dualwield'], 'bite');
+		const { dualWieldFinalDamageBoost } = require('../../../dist/sim/dual-wield-power');
+		const qualifies = id => dualWieldFinalDamageBoost(battle, 'omenedge', p, q, Dex.getActiveMove(id));
+		q.setType('Dragon');
+		assert(qualifies('bite'));
+		assert(!qualifies('dragonpulse'));
+		q.setType('Normal');
+		assert(!qualifies('bite'));
+	});
 	it('counts Signature Drive only for Techno Blast matching an active Drive', () => {
 		const [p, q] = setup('Signature Drive', ['dualwield']);
 		const { dualWieldFinalDamageBoost } = require('../../../dist/sim/dual-wield-power');

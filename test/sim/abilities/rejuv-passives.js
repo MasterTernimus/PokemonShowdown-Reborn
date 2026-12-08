@@ -54,7 +54,7 @@ describe('Approved Rejuv passives', () => {
 		return [p, q];
 	}
 	it('keeps Reflector as the event route to Bronzong-Rejuv', () => {
-		const slots = {0: 'Elevate', 1: 'Heavy Metal', H: 'Misaligned Stars', S: 'Reflector'};
+		const slots = { 0: 'Elevate', 1: 'Heavy Metal', H: 'Misaligned Stars', S: 'Reflector' };
 		for (const id of ['bronzong', 'bronzongrejuv']) assert.deepEqual(Dex.species.get(id).abilities, slots);
 		const [holder] = setup('bronzongrejuv', 'singles', slots.S);
 		assert.equal(holder.species.id, 'bronzongrejuv');

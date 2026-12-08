@@ -14,6 +14,8 @@ approved.exact.ange = ['fairyaura'];
 approved.removed.ange = ['eternalflower', 'moldbreaker', 'magicguard'];
 approved.removed.lunarorbit = approved.removed.lunarorbit.filter(id => id !== 'serenegrace');
 approved.removed.ragingcurrent = approved.removed.ragingcurrent.filter(id => id !== 'stamina');
+approved.removed.toxicbloom = approved.removed.toxicbloom.filter(id => id !== 'selfsufficient');
+approved.removed.shadowcurrent = approved.removed.shadowcurrent.filter(id => id !== 'infiltrator');
 let battle;
 function setup(species = 'Mew', ability = 'No Ability', doubles = false) {
 	const set = (species, ability) => ({ species, ability, moves: ['splash', 'tackle', 'protect', 'curse'] });

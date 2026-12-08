@@ -120,7 +120,7 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 			assert(!move.ignoreAbility);
 		}
 		q.setAbility('Soundproof');
-		battle.actions.useMove('hypervoice', p, {target: q});
+		battle.actions.useMove('hypervoice', p, { target: q });
 		assert.equal(q.hp, 1200);
 	});
 	it('Tremor pierces screens with sound, boosts allied sound once and blocks secondary effects', () => {
@@ -135,12 +135,12 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 			assert(bypass ? screened === 100 : screened < 100);
 		}
 		assert(q.side.sideConditions.lightscreen);
-		battle.actions.useMove('boomburst', ally, {target: p});
+		battle.actions.useMove('boomburst', ally, { target: p });
 		assert.equal(p.hp, 1200);
-		battle.actions.useMove('hypervoice', q, {target: p});
+		battle.actions.useMove('hypervoice', q, { target: p });
 		assert(p.hp < 1200);
 		const hp = p.hp;
-		battle.actions.useMove('lowsweep', q, {target: p});
+		battle.actions.useMove('lowsweep', q, { target: p });
 		assert(p.hp < hp);
 		assert.equal(p.boosts.spe, 0);
 	});

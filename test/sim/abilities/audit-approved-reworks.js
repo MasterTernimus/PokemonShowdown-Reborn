@@ -64,11 +64,11 @@ describe('Approved balance audit reworks', () => {
 		assert.equal(q.hp, 450);
 	});
 	for (const [field, factor] of [
-		['dragonsdenterrain', 1.5],
-		['fairytaleterrain', 1.5],
-		['rockyterrain', 1.5],
-		['coldeclipseterrain', 1.5],
-		['desertterrain', 1.5],
+		['dragonsdenterrain', 1.3],
+		['fairytaleterrain', 1.3],
+		['rockyterrain', 1.3],
+		['coldeclipseterrain', undefined],
+		['desertterrain', undefined],
 	])
 		it('Relentless Hunt uses ' + factor + ' on ' + field, () => {
 			const [p, q] = setup('Relentless Hunt', field);

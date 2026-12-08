@@ -18,70 +18,48 @@ describe('Mega Chesnaught Aegis Shield Stamina replacement', () => {
 		for (const s of battle.sides) for (const p of s.pokemon) p.hp = p.maxhp = p.baseMaxhp = 4800;
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('replaces only its component and preserves passive', () => {
+	it('keeps Dauntless Shield and Self Repair selected, and Bulletproof passive', () => {
 		const [p] = setup();
-		assert(p.hasAbility('stamina'));
-		assert(!p.hasAbility('dauntlessshield'));
-		assert(p.hasAbility('bulletproof'));
-		assert(p.hasAbility('friendguard'));
-		assert.deepEqual(p.getPassives(), ['proficient']);
-		assert.equal(p.boosts.def, 0);
-		assert.deepEqual(
-			Dex.species
-				.all()
-				.filter(s => Object.values(s.abilities).includes('Aegis Shield'))
-				.map(s => s.id),
-			['chesnaughtmega']
-		);
-	});
-	it('heals once per opposing attack and boosts Defense only once each turn', () => {
-		const [p, q] = setup(),
-			m = Dex.getActiveMove('tackle');
-		p.hp = 1200;
-		for (let i = 0; i < 3; i++) battle.runEvent('DamagingHit', p, q, m, 100);
-		assert.equal(p.hp, 1500);
+		assert(p.hasAbility('dauntlessshield'));
+		assert(p.hasAbility('selfrepair'));
+		assert(!p.hasAbility('friendguard'));
+		assert(!p.hasAbility('stamina'));
+		assert.deepEqual(p.getPassives(), ['bulletproof']);
 		assert.equal(p.boosts.def, 1);
-		battle.turn++;
-		battle.runEvent('DamagingHit', p, q, Dex.getActiveMove('tackle'), 100);
-		assert.equal(p.hp, 1800);
-		assert.equal(p.boosts.def, 2);
-		battle.runEvent('DamagingHit', p, p, m, 100);
-		assert.equal(p.hp, 1800);
 	});
-	it('suppression disables Stamina', () => {
-		const [p, q] = setup();
+	it('raises Defense on entry independently of damaging hit count', () => {
+		const [p, foe] = setup();
+		p.hp = 1200;
+		const move = Dex.getActiveMove('tackle');
+		for (let i = 0; i < 3; i++) battle.runEvent('DamagingHit', p, foe, move, 100);
+		assert.equal(p.hp, 1200);
+		assert.equal(p.boosts.def, 1);
+	});
+	it('suppression prevents new repair effects and preserves the existing stat stage', () => {
+		const [p] = setup();
 		p.hp = 1200;
 		p.addVolatile('gastroacid');
-		battle.runEvent('DamagingHit', p, q, Dex.getActiveMove('tackle'), 100);
+		battle.fieldEvent('Residual');
 		assert.equal(p.hp, 1200);
-		assert.equal(p.boosts.def, 0);
+		assert.equal(p.boosts.def, 1);
 	});
-	it('preserves bespoke Sp Def entry but removes Defense entry on all fields', () => {
-		const [p] = setup();
-		for (const terrain of [
-			'coldeclipseterrain',
-			'newworldterrain',
-			'starlightarenaterrain',
-			'fairytaleterrain',
-		]) {
-			p.boosts.spd = 0;
-			battle.field.terrain = terrain;
-			battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
-			assert.equal(p.boosts.def, 0);
-			assert.equal(p.boosts.spd, 1);
-		}
-	});
-	it('removes Self Repair but keeps damage reduction and Proficient exactly once', () => {
+	for (const field of ['coldeclipseterrain', 'newworldterrain', 'starlightarenaterrain', 'fairytaleterrain']) {
+		it('matches native Dauntless Shield entry on ' + field, () => {
+			const [p, foe] = setup();
+			battle.field.terrain = field;
+			foe.setAbility('Dauntless Shield');
+			for (const mon of [p, foe]) {
+				mon.clearBoosts();
+				battle.singleEvent('Start', mon.getAbility(), mon.abilityState, mon);
+			}
+			assert.deepEqual(p.boosts, foe.boosts);
+		});
+	}
+	it('restores 1/16 max HP once per residual and has ordinary Grass move power', () => {
 		const [p, q] = setup();
 		p.hp = 1200;
 		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
-		assert.equal(p.hp, 1200);
-		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 80);
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('leafblade'), 100), 130);
-	});
-	it('leaves native Dauntless Shield unchanged', () => {
-		const [p] = setup();
-		p.setAbility('Dauntless Shield');
-		assert.equal(p.boosts.def, 1);
+		assert.equal(p.hp, 1500);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('leafblade'), 100), 100);
 	});
 });

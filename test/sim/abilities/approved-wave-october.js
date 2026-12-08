@@ -163,9 +163,9 @@ describe('Approved Breakwater, Meowstic, Heavy Artillery and Mythic Scale', () =
 	});
 	for (const [species, ability] of [['Meowstic', 'Alchemist Surge'], ['Meowstic-F', 'Alchemist Sight']]) {
 		it(species + ' starts Psychic Terrain once on actual Mega Evolution and uses its own component pair', () => {
-			const mew = {species: 'Mew', ability: 'No Ability', moves: ['splash']};
-			battle = common.createBattle({gameType: 'doubles'}, [
-				[{species, item: 'Meowsticite', moves: ['reflect']}, mew],
+			const mew = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+			battle = common.createBattle({ gameType: 'doubles' }, [
+				[{ species, item: 'Meowsticite', moves: ['reflect'] }, mew],
 				[mew, mew],
 			]);
 			const [p, ally] = battle.p1.active, foe = battle.p2.active[0];
@@ -186,7 +186,7 @@ describe('Approved Breakwater, Meowstic, Heavy Artillery and Mythic Scale', () =
 			assert.equal(battle.runEvent('ModifyDamage', foe, p, move, 100), 100);
 			assert.equal(battle.runEvent('ModifyPriority', p, p, Dex.getActiveMove('reflect'), 0), male ? 1 : 0);
 			assert.equal(battle.runEvent('ModifyCritRatio', p, foe, move, 1), male ? 1 : 2);
-			battle.boost({atk: -1}, p, foe, Dex.moves.get('growl'));
+			battle.boost({ atk: -1 }, p, foe, Dex.moves.get('growl'));
 			assert.equal(p.boosts.spa, male ? 0 : 2);
 		});
 	}

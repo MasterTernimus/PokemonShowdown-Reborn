@@ -41,7 +41,7 @@ describe('Final approved starter selected abilities', () => {
 			blazemastery: ['striker', 'flyingstab', 'flamebody'],
 			monarchofice: ['competitive'],
 			emperorsresolve: ['competitive'],
-			shadowcurrent: ['technician', 'anticipation', 'infiltrator'],
+			shadowcurrent: ['anticipation', 'infiltrator'],
 			wrathshield: ['dauntlessshield', 'selfrepair'],
 		})) {
 			holder.setAbility(id);

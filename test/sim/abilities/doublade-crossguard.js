@@ -1,23 +1,23 @@
 'use strict';
 const assert = require('node:assert/strict');
 const common = require('../../common');
-const {Dex, TeamValidator} = require('../../../dist/sim');
+const { Dex, TeamValidator } = require('../../../dist/sim');
 
 describe('Doublade’s paired blades', () => {
 	let battle, blade, foe;
-	const set = ability => ({species: 'Doublade', ability, moves: ['sacredsword', 'shadowclaw', 'ironhead'], nature: 'Adamant', evs: {hp: 252, atk: 252, spd: 4}});
+	const set = ability => ({ species: 'Doublade', ability, moves: ['sacredsword', 'shadowclaw', 'ironhead'], nature: 'Adamant', evs: { hp: 252, atk: 252, spd: 4 } });
 	function start(ability = 'Crossguard') {
-		const partner = {species: 'Mew', ability: 'No Ability', moves: ['splash']};
+		const partner = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 		battle = common.createBattle([[set(ability), partner], [partner]]);
 		blade = battle.p1.active[0];
 		foe = battle.p2.active[0];
 		for (const p of [blade, foe]) p.hp = p.maxhp = p.baseMaxhp = 3000;
 	}
-	const attack = (move, source = blade, target = foe) => battle.actions.useMove(move, source, {target});
+	const attack = (move, source = blade, target = foe) => battle.actions.useMove(move, source, { target });
 	afterEach(() => battle?.destroy());
 
 	it('offers a legal Crossguard set and gives Doublade passive Dual Wield', () => {
-		assert.deepEqual(Dex.species.get('doublade').abilities, {0: 'No Guard', 1: 'Sharpness', H: 'Crossguard'});
+		assert.deepEqual(Dex.species.get('doublade').abilities, { 0: 'No Guard', 1: 'Sharpness', H: 'Crossguard' });
 		assert.deepEqual(Dex.species.get('doublade').passives, ['dualwield']);
 		assert.deepEqual(Dex.species.get('honedge').passives, []);
 		assert.deepEqual(Dex.species.get('aegislash').passives, ['stancechange']);
@@ -27,7 +27,7 @@ describe('Doublade’s paired blades', () => {
 	for (const ability of ['No Guard', 'Sharpness', 'Crossguard']) {
 		it('lands two slicing hits with ' + ability, () => {
 			start(ability);
-			battle.boost({atk: -1}, blade, foe, Dex.abilities.get('intimidate'));
+			battle.boost({ atk: -1 }, blade, foe, Dex.abilities.get('intimidate'));
 			assert.equal(blade.boosts.atk, -1);
 			attack('sacredsword');
 			assert(battle.log.some(line => line.startsWith('|-hitcount|') && line.endsWith('|2')));
@@ -40,7 +40,7 @@ describe('Doublade’s paired blades', () => {
 		attack('shadowclaw');
 		assert(blade.volatiles.crossguard);
 		assert.equal(battle.log.filter(l => l.includes('|-start|') && l.includes('Crossguard')).length, 1);
-		const move = {...Dex.getActiveMove('watergun'), accuracy: true, damage: 40, multihit: 3};
+		const move = { ...Dex.getActiveMove('watergun'), accuracy: true, damage: 40, multihit: 3 };
 		const before = blade.hp;
 		attack(move, foe, blade);
 		assert.equal(before - blade.hp, 30 + 40 + 40);

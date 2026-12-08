@@ -1,3 +1,4 @@
+import { SovereignDescriptions } from './sovereign-approved-data';
 import { November16BalanceDescriptions } from './nov16-balance-descriptions';
 /** Reviewed presentation-only cleanup; no callbacks or components changed. */
 export const CurrentAbilityDescriptionCleanup = {
@@ -21,10 +22,7 @@ export const CurrentAbilityDescriptionCleanup = {
 		"desc": "Suppresses weather effects. On Rainbow Field, gains a random eligible stat stage each turn. Ignores opposing stat changes through local Unaware and reveals Illusions on entry. Fairy Tale entry has +1 Sp. Def.",
 		"shortDesc": "Cloud Nine + Unaware; Fairy Tale entry grants +1 Sp. Def.",
 	},
-	"stormsovereign": {
-		"desc": "Summons replaceable Strong Winds for 8 turns on entry. Damaging Flying moves bypass Substitute. Updraft: Competitive: opposing stat drops raise Special Attack by 2 outside Chessboard; on Chessboard, instead boosts damage with missing HP up to 2x at 20% HP. Flying moves ignore evasion boosts. Once per switch-in, the first Flying attack dealing opposing HP damage raises the living adjacent ally with the lowest HP percentage by 1 Speed stage, or the holder if no such ally exists. Only one recipient is boosted; ability restarts and Mega Evolution do not reset the entry allowance. Mega Pidgeot receives No Guard from its species passive and has no Gale Wings priority. Other holders retain their full-HP Flying priority and never-miss effect when no No Guard passive is present.",
-		"shortDesc": "Updraft (Competitive); eight-turn Strong Winds; Flying attacks bypass Substitute.",
-	},
+	stormsovereign: SovereignDescriptions.stormsovereign,
 	"abysslure": {
 		"desc": "It absorbs Electric- and Water-type moves that hit it, restoring 1/4 of its max HP and raising its Attack and Special Attack by 1 stage. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Heals 1/16 max HP each turn on Underwater, grounded on Water Surface, or grounded and Poison-type on Murkwater Surface. Heals 1/16 max HP each turn on Electric Terrain and Short-Circuit.",
 		"shortDesc": "Absorbs Electric/Water for 1/4 HP and +1 Attack/Sp. Atk; accuracy protection and field healing.",

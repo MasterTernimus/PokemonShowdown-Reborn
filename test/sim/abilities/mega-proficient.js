@@ -50,7 +50,7 @@ describe('Mega Proficient and Illusion audit', () => {
 			assert.equal(user.illusion, ally);
 			assert.equal(user.ability, disguise === 'perfectillusion' ? 'ragingcurrent' : 'illusion');
 			ally.formeChange('Swampert-Mega', null, true);
-			assert.equal(user.getPassives().includes('proficient'), disguise === 'perfectillusion');
+			assert.equal(user.getPassives().includes('swiftswim'), disguise === 'perfectillusion');
 			const hp = user.hp,
 				allyHp = ally.hp;
 			battle.makeChoices('move splash', 'move tackle');
@@ -59,7 +59,7 @@ describe('Mega Proficient and Illusion audit', () => {
 			assert.equal(user.illusion, null);
 			assert.equal(user.ability, disguise);
 			assert(!user.volatiles.illusioncopy);
-			assert(!user.hasAbility('proficient'));
+			assert(!user.hasAbilityOrPassive('swiftswim'));
 		});
 	it('keeps an Illusion user selectable after its former disguise faints', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [

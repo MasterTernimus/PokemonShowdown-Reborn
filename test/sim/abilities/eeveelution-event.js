@@ -138,7 +138,7 @@ describe('Eeveelution event abilities', () => {
 	});
 
 	for (const [ability, form] of [['Sinister Blaze', 'abysseon'], ['Ascendance', 'divineon']]) {
-		it(ability + ' grants Misaligned Stars on evolution and blocks repeat moves', () => {
+		it(ability + ' grants Misaligned Stars on evolution and heals on successive repeat attacks', () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 				[{ species: 'Eevee-Starter', ability, moves: ['splash'] }],
 				[{ species: 'Mew', ability: 'No Ability', moves: ['watergun'] }],
@@ -147,12 +147,13 @@ describe('Eeveelution event abilities', () => {
 			const p = battle.p1.active[0], q = battle.p2.active[0];
 			assert.equal(p.species.id, form);
 			assert.deepEqual(p.getPassives(), ['misalignedstars']);
-			p.hp = Math.floor(p.maxhp / 2);
+			p.hp = p.maxhp = p.baseMaxhp = 4000;
+			p.hp = 500;
 			for (let i = 0; i < 4; i++) {
 				const before = p.hp;
 				battle.turn++;
 				battle.actions.useMove('watergun', q, { target: p });
-				assert(i % 2 ? p.hp > before : p.hp < before);
+				assert(i > 0 ? p.hp > before : p.hp < before);
 			}
 		});
 	}

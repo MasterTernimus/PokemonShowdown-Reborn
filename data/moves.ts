@@ -34,7 +34,7 @@ function useLowerDefense(target: Pokemon, move: ActiveMove) {
 	move.overrideDefensiveStat = target.getStat('def', false, true) <= target.getStat('spd', false, true) ? 'def' : 'spd';
 }
 
-function flattenSpikes(battle: Battle, damage: number, source: Pokemon, move: ActiveMove & {flattenedSpikes?: boolean}) {
+function flattenSpikes(battle: Battle, damage: number, source: Pokemon, move: ActiveMove & { flattenedSpikes?: boolean }) {
 	if (damage <= 0 || move.flattenedSpikes) return;
 	move.flattenedSpikes = true;
 	removeSpikesLayer(battle, source.side);

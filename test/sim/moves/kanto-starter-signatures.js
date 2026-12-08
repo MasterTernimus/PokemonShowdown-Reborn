@@ -47,7 +47,7 @@ describe('Kanto starter Mega signatures', () => {
 			} else if (base === 'waterpulse') {
 				assert.equal(move.basePower, 75);
 				assert.equal(move.type, 'Water');
-				assert.equal(move.hit, 2);
+				assert.equal(move.hit, 1);
 				assert(move.flags.pulse);
 				assert(!move.ignorePositiveEvasion);
 				assert.deepEqual(move.secondary, Dex.moves.get('waterpulse').secondary);
@@ -64,7 +64,7 @@ describe('Kanto starter Mega signatures', () => {
 		});
 	}
 
-	it('Broadside keeps Water Pulse’s Underwater boost, adaptive category and both Bombardment accuracy checks', () => {
+	it('Broadside keeps Water Pulse’s Underwater boost, adaptive category and the ordinary accuracy check', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 			[{ species: 'Blastoise', item: 'Blastoisinite', moves: ['waterpulse', 'flashcannon'] }],
 			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
@@ -92,7 +92,7 @@ describe('Kanto starter Mega signatures', () => {
 		foe.boosts.evasion = 0;
 		const move = use('waterpulse');
 		assert.equal(move.category, 'Physical');
-		assert.equal(move.hit, 2);
+		assert.equal(move.hit, 1);
 		assert.equal(user.side.sideConditions.spikes.layers, 2);
 		assert(foe.hp < 10000);
 		foe.hp = 10000;
@@ -101,7 +101,7 @@ describe('Kanto starter Mega signatures', () => {
 		assert.equal(foe.hp, 10000);
 		assert.equal(user.side.sideConditions.spikes.layers, 2);
 		foe.boosts.evasion = -2;
-		assert.equal(use('waterpulse').hit, 2);
+		assert.equal(use('waterpulse').hit, 1);
 		assert(foe.hp < 10000);
 		user.storedStats.spa = 400;
 		battle.randomizer = damage => damage;

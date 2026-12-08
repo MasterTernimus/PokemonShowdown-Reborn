@@ -54,8 +54,8 @@ describe('Approved Fire Emblem signatures', () => {
 				}[old.id] || old.passives,
 				old.id
 			);
-			assert.deepEqual(s.baseStats, old.stats);
-			assert.deepEqual(s.types, old.types);
+			assert.deepEqual(s.baseStats, require('./passive-approval-overlays').stats(old.id, old.stats), old.id);
+			assert.deepEqual(s.types, require('./passive-approval-overlays').types(old.id, old.types), old.id);
 		}
 	});
 	for (const [species, ability] of [

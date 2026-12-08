@@ -11,7 +11,7 @@ export const megaChargePerks = {
 		detail: 'Once per entry, damaging a foe with a Fairy move under Gravity stores one instant Meteor Beam for the holder or an active ally. The normal charge-turn skip is used first. Leaving the field clears the stored beam.',
 	},
 	ironwill: {
-		shortDesc: 'Iron Pressure anchors Steelix after one hit. At full pressure, a Steel hit or surviving at 1/4 HP heals 1/8.',
+		shortDesc: 'One hit anchors Steelix. At full pressure, a Steel hit or surviving at 1/4 HP heals 1/8 HP.',
 		detail: 'Surviving an opposing attack that damages its HP adds one Iron Pressure charge per move. A super-effective attack fills both charges. Gaining the first charge heals 1/16 max HP and anchors the holder against forced switching. Once full, damaging a foe with a Steel move or surviving another opposing attack at 1/4 max HP or less spends both charges to heal 1/8 max HP. Switching banks the charges.',
 	},
 };
@@ -45,7 +45,7 @@ export function installMegaChargePerks(abilities: AbilityDataTable) {
 	bell.onSourceDamagingHit = function (damage, target, holder, move) {
 		if (damage <= 0 || target.isAlly(holder) || !this.movehasType(move, ['Steel', 'Psychic']) ||
 			!holder.removeVolatile('bellprimed')) return;
-		if (target.hp) this.boost({spa: -1}, target, holder, this.effect);
+		if (target.hp) this.boost({ spa: -1 }, target, holder, this.effect);
 	};
 	bell.onEnd = function (holder) { holder.removeVolatile('bellprimed'); };
 
@@ -61,7 +61,8 @@ export function installMegaChargePerks(abilities: AbilityDataTable) {
 		const result = entrySkip.call(this, user, target, move);
 		if (result !== undefined) return result;
 		const holder: Pokemon = this.effectState.target;
-		if (move.id === 'meteorbeam' && holder.hp && holder.isActive && holder.isAlly(user) && holder.removeVolatile('orbitbeam')) {
+		if (move.id === 'meteorbeam' && holder.hp && holder.isActive && holder.isAlly(user) &&
+			holder.removeVolatile('orbitbeam')) {
 			this.add('-activate', holder, 'ability: Lunar Orbit');
 			return false;
 		}

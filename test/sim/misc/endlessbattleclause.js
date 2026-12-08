@@ -47,10 +47,10 @@ describe('Endless Battle Clause (slow)', () => {
 		battle = common.createBattle({ endlessBattleClause: true });
 		battle.setPlayer('p1', { team: [
 			{ species: "Blissey", level: 1, item: 'leppaberry', moves: ['recycle', 'extremespeed', 'floralhealing', 'block'] },
-			{ species: "Magikarp", moves: ['splash'] },
+			{ species: "Feebas", moves: ['splash'] },
 		] });
 		battle.setPlayer('p2', { team: [
-			{ species: "Magikarp", moves: ['splash'] },
+			{ species: "Feebas", moves: ['splash'] },
 			{ species: "Sunkern", item: 'leppaberry', moves: ['synthesis'] },
 		] });
 		skipTurns(battle, 100);
@@ -66,12 +66,12 @@ describe('Endless Battle Clause (slow)', () => {
 		}
 		// Blissey consumes a Leppa Berry which was cycled = internal staleness.
 		assert.false(battle.ended);
-		// Blissey inflicts external staleness on Magikarp.
+		// Blissey inflicts external staleness on Feebas.
 		battle.makeChoices('move floralhealing', 'move splash');
-		// Magikarp can still be switched out to Sunkern at this point, so EBC still shouldn't trigger
+		// Feebas can still be switched out to Sunkern at this point, so EBC still shouldn't trigger
 		assert.false(battle.ended);
 		battle.makeChoices('move block', 'move splash');
-		// Now that Magikarp is trapped, the termination condition should occur.
+		// Now that Feebas is trapped, the termination condition should occur.
 		assert(battle.ended);
 		assert.equal(battle.winner, 'Player 2');
 	});
@@ -80,14 +80,14 @@ describe('Endless Battle Clause (slow)', () => {
 		battle = common.createBattle({ endlessBattleClause: true });
 		battle.setPlayer('p1', { team: [
 			{ species: "Blissey", level: 1, item: 'leppaberry', moves: ['recycle', 'extremespeed', 'fling', 'block'] },
-			{ species: "Magikarp", moves: ['splash'] },
+			{ species: "Feebas", moves: ['splash'] },
 		] });
 		battle.setPlayer('p2', { team: [
-			{ species: "Magikarp", moves: ['splash'] },
+			{ species: "Feebas", moves: ['splash'] },
 			{ species: "Sunkern", item: 'leppaberry', moves: ['synthesis'] },
 		] });
 		skipTurns(battle, 100);
-		// Blissey inflicts external staleness on Magikarp.
+		// Blissey inflicts external staleness on Feebas.
 		battle.makeChoices('move fling', 'move splash');
 		assert.false(battle.ended);
 
@@ -98,7 +98,7 @@ describe('Endless Battle Clause (slow)', () => {
 		assert.false(battle.ended);
 
 		battle.makeChoices('move block', 'move splash');
-		// Now that Magikarp is trapped, the termination condition should occur.
+		// Now that Feebas is trapped, the termination condition should occur.
 		assert(battle.ended);
 		assert.equal(battle.winner, 'Player 2');
 	});
@@ -107,14 +107,14 @@ describe('Endless Battle Clause (slow)', () => {
 		battle = common.createBattle({ endlessBattleClause: true });
 		battle.setPlayer('p1', { team: [
 			{ species: "Blissey", ability: 'Levitate', level: 1, item: 'leppaberry', moves: ['recycle', 'extremespeed', 'entrainment', 'block'] },
-			{ species: "Magikarp", moves: ['splash'] },
+			{ species: "Feebas", moves: ['splash'] },
 		] });
 		battle.setPlayer('p2', { team: [
-			{ species: "Magikarp", ability: 'Illuminate', moves: ['splash'] },
+			{ species: "Feebas", ability: 'Illuminate', moves: ['splash'] },
 			{ species: "Sunkern", item: 'leppaberry', moves: ['synthesis'] },
 		] });
 		skipTurns(battle, 100);
-		// Blissey inflicts external staleness on Magikarp.
+		// Blissey inflicts external staleness on Feebas.
 		battle.makeChoices('move entrainment', 'move splash');
 		assert.false(battle.ended);
 
@@ -132,7 +132,7 @@ describe('Endless Battle Clause (slow)', () => {
 		assert.false(battle.ended);
 
 		battle.makeChoices('move block', 'move splash');
-		// Now that Magikarp is trapped, the termination condition should occur.
+		// Now that Feebas is trapped, the termination condition should occur.
 		assert(battle.ended);
 		assert.equal(battle.winner, 'Player 2');
 	});
@@ -141,14 +141,14 @@ describe('Endless Battle Clause (slow)', () => {
 		battle = common.createBattle({ endlessBattleClause: true });
 		battle.setPlayer('p1', { team: [
 			{ species: "Blissey", ability: 'Levitate', level: 1, item: 'leppaberry', moves: ['recycle', 'extremespeed', 'entrainment', 'block'] },
-			{ species: "Magikarp", moves: ['splash'] },
+			{ species: "Feebas", moves: ['splash'] },
 		] });
 		battle.setPlayer('p2', { team: [
-			{ species: "Magikarp", ability: 'Illuminate', moves: ['splash'] },
+			{ species: "Feebas", ability: 'Illuminate', moves: ['splash'] },
 			{ species: "Sunkern", item: 'leppaberry', moves: ['synthesis'] },
 		] });
 		skipTurns(battle, 100);
-		// Blissey inflicts external staleness on Magikarp.
+		// Blissey inflicts external staleness on Feebas.
 		battle.makeChoices('move entrainment', 'move splash');
 		assert.false(battle.ended);
 

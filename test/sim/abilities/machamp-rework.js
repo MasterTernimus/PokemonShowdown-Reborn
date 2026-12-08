@@ -36,14 +36,14 @@ describe('Machamp rework', () => {
 			const s = Dex.species.get(id),
 				g = id.includes('gmax');
 			assert.deepEqual(s.passives, [g ? 'innerfocus' : 'noguard']);
-			assert.deepEqual(s.baseStats, {
+			assert.deepEqual(s.baseStats, require('./passive-approval-overlays').stats(id, {
 				hp: g ? 150 : 100,
 				atk: 130,
 				def: 90,
 				spa: 70,
 				spd: 85,
 				spe: 75,
-			});
+			}));
 			assert.deepEqual(
 				s.abilities,
 				g ? { 0: "Titan's Knuckles" } : { 0: 'Guts', 1: 'Inner Focus', H: 'Perfect Form' }

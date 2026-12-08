@@ -89,7 +89,8 @@ describe('Kalos Mega Ripostes', () => {
 		assert(!foe.side.sideConditions.lightscreen);
 		assert(user.side.sideConditions.lightscreen);
 		assert(foe.side.sideConditions.reflect);
-		assert.equal(foe.boosts.spa, -2);
+		assert.equal(foe.boosts.spa, -1);
+		assert.equal(foe.boosts.atk, -1);
 		assert(!user.volatiles.guardiancounter);
 	});
 
@@ -216,8 +217,8 @@ describe('Kalos Mega Ripostes', () => {
 			else foe.setAbility(reason);
 			battle.makeChoices('move watershuriken', 'move splash');
 			assert(!user.volatiles.guardiancounter);
-			assert.equal(foe.boosts.spe, 0);
-			if (reason === 'Clear Body') assert(foe.hp < foe.maxhp);
+			assert.equal(foe.boosts.spe, reason === 'Substitute' ? -1 : 0);
+			if (reason === 'Clear Body' || reason === 'Substitute') assert(foe.hp < foe.maxhp);
 			else assert.equal(foe.hp, foe.maxhp);
 		});
 	}

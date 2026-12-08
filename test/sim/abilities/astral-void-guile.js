@@ -2,7 +2,7 @@
 const assert = require('assert').strict,
 	common = require('../../common'),
 	{ Dex } = require('../../../dist/sim');
-describe('Aegis Flame Serene Grace replacement', () => {
+describe('Aegis Flame selected abilities and native passive', () => {
 	let battle;
 	afterEach(() => {
 		battle?.destroy();
@@ -24,10 +24,10 @@ describe('Aegis Flame Serene Grace replacement', () => {
 	}
 	it('has only Mega Delphox holder and preserves its passive and other components', () => {
 		const [p] = setup();
-		for (const id of ['levitate', 'magicguard', 'serenegrace']) assert(p.hasAbility(id));
-		for (const id of ['magicbounce', 'voidguile', 'magician', 'infiltrator'])
+		for (const id of ['magicguard', 'magician']) assert(p.hasAbility(id));
+		for (const id of ['magicbounce', 'voidguile', 'serenegrace', 'infiltrator'])
 			assert(!p.hasAbility(id));
-		assert.deepEqual(p.getPassives(), ['proficient']);
+		assert.deepEqual(p.getPassives(), ['levitate']);
 		assert.deepEqual(
 			Dex.species
 				.all()
@@ -45,7 +45,7 @@ describe('Aegis Flame Serene Grace replacement', () => {
 		assert(p.side.sideConditions.spikes);
 		assert(!q.side.sideConditions.spikes);
 	});
-	it('respects Substitute and does not steal items', () => {
+	it('leaves the target behind Substitute unharmed while applying the existing Magician theft', () => {
 		const [p, q] = setup();
 		q.setItem('Leftovers');
 		q.addVolatile('substitute');
@@ -54,8 +54,8 @@ describe('Aegis Flame Serene Grace replacement', () => {
 		battle.actions.runMove('tackle', p, p.getLocOf(q));
 		assert.equal(q.hp, hp);
 		assert(q.volatiles.substitute.hp < sub);
-		assert.equal(p.item, '');
-		assert.equal(q.item, 'leftovers');
+		assert.equal(p.item, 'leftovers');
+		assert.equal(q.item, '');
 	});
 	it('respects normal theft eligibility', () => {
 		const [p, q] = setup();
@@ -65,12 +65,12 @@ describe('Aegis Flame Serene Grace replacement', () => {
 		assert.equal(q.item, 'leftovers');
 		assert.equal(p.item, 'sitrusberry');
 	});
-	it('uses only Magic Guard entry bonuses', () => {
+	it('uses Magic Guard and Magician terrain entry bonuses', () => {
 		const [p] = setup();
 		for (const [terrain, spa, spd] of [
-			['fairytaleterrain', 0, 1],
-			['newworldterrain', 0, 0],
-			['hauntedterrain', 0, 0],
+			['fairytaleterrain', 1, 1],
+			['newworldterrain', 1, 0],
+			['hauntedterrain', 1, 0],
 			['mirrorarenaterrain', 0, 0],
 		]) {
 			p.clearBoosts();
@@ -81,17 +81,17 @@ describe('Aegis Flame Serene Grace replacement', () => {
 			assert.equal(p.boosts.evasion, 0);
 		}
 	});
-	it('does not retain Void Guile accuracy effects', () => {
+	it('uses Magician’s Psychic Terrain status accuracy', () => {
 		const [p, q] = setup();
 		battle.field.terrain = 'psychicterrain';
-		assert.equal(battle.runEvent('ModifyAccuracy', p, q, Dex.getActiveMove('thunderwave'), 90), 90);
+		assert.equal(battle.runEvent('ModifyAccuracy', p, q, Dex.getActiveMove('thunderwave'), 90), 50);
 	});
-	it('doubles secondary chances exactly once and blocks indirect damage', () => {
+	it('retains the original secondary chance and blocks indirect damage', () => {
 		const [p, q] = setup();
 		const move = Dex.getActiveMove('flamethrower');
 		const base = move.secondaries[0].chance;
 		battle.runEvent('ModifyMove', p, q, move, move);
-		assert.equal(move.secondaries[0].chance, base * 2);
+		assert.equal(move.secondaries[0].chance, base);
 		const hp = p.hp;
 		assert(!battle.damage(100, p, q, 'brn'));
 		assert.equal(p.hp, hp);

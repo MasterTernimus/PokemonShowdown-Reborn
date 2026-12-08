@@ -17,12 +17,12 @@ describe('Torterra-Mega-X and Terra Ascendant', () => {
 		assert.equal(mega.abilities[0], 'Terra Ascendant');
 		assert.equal(mega.requiredItem, 'Torterranite');
 		assert.equal(Dex.items.get('Torterranite').megaStone.Torterra, mega.name);
-		for (const move of ['powergem', 'ancientpower', 'rockwrecker']) {
+		for (const move of ['powergem', 'ancientpower']) {
 			assert(Dex.species.getLearnsetData('torterra').learnset[move]?.includes('9M'), move);
 		}
 	});
 
-	it('offers both Mega choices and activates Ultra Ego, Hospitality, and Proficient', () => {
+	it('offers both Mega choices and activates Ultra Ego, Hospitality, and Aroma Veil', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Torterra', item: 'Torterranite', moves: ['splash', 'rockslide', 'energyball'] },
 		], [{ species: 'Mew', moves: ['tackle'] }]]);
@@ -33,22 +33,22 @@ describe('Torterra-Mega-X and Terra Ascendant', () => {
 		const torterra = battle.p1.active[0];
 		const foe = battle.p2.active[0];
 		assert.equal(torterra.species.name, 'Torterra-Mega-X');
-		assert(torterra.getPassives().includes('proficient'));
-		assert(torterra.hasAbilityOrPassive('proficient'));
-		for (const ability of ['hospitality', 'ultraego']) {
+		assert(torterra.getPassives().includes('ultraego'));
+		assert(!torterra.hasAbilityOrPassive('proficient'));
+		for (const ability of ['hospitality', 'aromaveil']) {
 			assert(torterra.hasAbility(ability), ability);
 		}
 		assert(!torterra.hasAbility('unaware'));
 		assert.equal(torterra.boosts.atk, 1);
 		assert.equal(torterra.boosts.spa, 1);
 		const rockMove = battle.dex.getActiveMove('rockslide');
-		battle.singleEvent('ModifyMove', torterra.getAbility(), torterra.abilityState, rockMove, torterra, foe);
+		battle.runEvent('ModifyMove', torterra, foe, rockMove, rockMove);
 		assert.equal(rockMove.ignoreAbility, true);
 		const grassMove = battle.dex.getActiveMove('energyball');
 		const withStab = battle.runEvent('BasePower', torterra, foe, grassMove, 100);
 		torterra.setType('Water');
 		const withoutStab = battle.runEvent('BasePower', torterra, foe, grassMove, 100);
-		assert(Math.abs(withStab - withoutStab * 1.3) <= 1, 'Proficient boosts matching-type moves');
+		assert.equal(withStab, withoutStab);
 	});
 
 	it('lets regular Torterra retain its Rock coverage and Precipice Blades', () => {

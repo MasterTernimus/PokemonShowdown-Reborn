@@ -14,12 +14,14 @@ describe('Type cleanup runtime regressions', () => {
 		try {
 			const pokemon = battle.p1.active[0];
 			assert.equal(pokemon.baseAbility, 'unboundblaze');
-			assert.equal(battle.runEvent('Immunity', pokemon, null, null, 'hail'), false);
+			assert(pokemon.hasAbility('dragonize'));
+			assert(pokemon.hasAbility('berserk'));
 			assert(!pokemon.hasAbility('proficient'));
 			battle.makeChoices('switch 2', 'move splash');
 			battle.makeChoices('switch 2', 'move splash');
 			assert.equal(pokemon.ability, 'unboundblaze');
-			assert.equal(battle.runEvent('Immunity', pokemon, null, null, 'hail'), false);
+			assert(pokemon.hasAbility('dragonize'));
+			assert(pokemon.hasAbility('berserk'));
 			assert(!pokemon.hasAbility('proficient'));
 		} finally {
 			battle.destroy();

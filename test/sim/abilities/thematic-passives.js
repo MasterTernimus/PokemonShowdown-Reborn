@@ -128,7 +128,7 @@ describe('Approved thematic species passives', () => {
 	for (const [passive, ids] of Object.entries(ThematicPassiveGroups))
 		for (const id of ids)
 			it(
-				id + ' keeps ' + passive + ' through suppression, selected-ability replacement and swaps',
+				id + ' keeps ' + passive + ' through suppression and transfers it through Skill Swap',
 				() => {
 					const [p, t] = setup(id);
 					assert.deepEqual(p.getPassives(), expected(id, passive));
@@ -136,8 +136,8 @@ describe('Approved thematic species passives', () => {
 					p.setAbility('Water Absorb');
 					t.setAbility('Pressure');
 					battle.actions.useMove('skillswap', p, { target: t });
-					assert.deepEqual(p.getPassives(), expected(id, passive));
-					assert.deepEqual(t.getPassives(), ['synchronize']);
+					assert.deepEqual(p.getPassives(), ['synchronize']);
+					assert.deepEqual(t.getPassives(), expected(id, passive));
 					assert(!p.hasAbility(passive));
 				}
 			);
@@ -418,12 +418,12 @@ describe('Approved thematic species passives', () => {
 		battle.actions.useMove(sleep, t, { target: p });
 		assert.equal(p.status, 'slp');
 		p.cureStatus();
-		p.formeChange('Charizard-Mega-X', null, true);
+		p.formeChange('Greninja-Bond', null, true);
 		p.setAbility('Pressure');
 		battle.field.terrain = '';
 		p.hp = 1;
 		t.setAbility('Mold Breaker');
-		const move = battle.dex.getActiveMove('flamethrower');
+		const move = battle.dex.getActiveMove('surf');
 		move.ignoreAbility = true;
 		battle.setActiveMove(move, p, t);
 		assert.equal(battle.runEvent('ModifySpA', p, t, move, 100), 100);

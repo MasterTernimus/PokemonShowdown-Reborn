@@ -1,15 +1,15 @@
 'use strict';
 const assert = require('node:assert/strict');
 const common = require('../../common');
-const {Dex} = require('../../../dist/sim');
+const { Dex } = require('../../../dist/sim');
 
 describe('Storm Bell, Lunar Orbit and Iron Pressure', () => {
 	let battle;
 	afterEach(() => battle?.destroy());
 	function setup(species, item) {
-		const mew = {species: 'Mew', ability: 'No Ability', moves: ['swordsdance']};
-		battle = common.createBattle({gameType: 'doubles'}, [
-			[{species, item, moves: ['swordsdance']}, mew, mew], [mew, mew, mew],
+		const mew = { species: 'Mew', ability: 'No Ability', moves: ['swordsdance'] };
+		battle = common.createBattle({ gameType: 'doubles' }, [
+			[{ species, item, moves: ['swordsdance'] }, mew, mew], [mew, mew, mew],
 		]);
 		const user = battle.p1.active[0];
 		assert(battle.actions.runMegaEvo(user));
@@ -17,8 +17,8 @@ describe('Storm Bell, Lunar Orbit and Iron Pressure', () => {
 		return [user, battle.p2.active[0], battle.p1.active[1]];
 	}
 	function hit(source, target, id, extra) {
-		const move = Object.assign(Dex.getActiveMove(id), {accuracy: true, willCrit: false, secondary: null, secondaries: null}, extra);
-		battle.actions.useMove(move, source, {target});
+		const move = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false, secondary: null, secondaries: null }, extra);
+		battle.actions.useMove(move, source, { target });
 		battle.clearActiveMove();
 	}
 	function switchBack() {
@@ -66,7 +66,7 @@ describe('Storm Bell, Lunar Orbit and Iron Pressure', () => {
 	it('banks one charge per move, heals once, anchors, then spends both with Anchor Slam', () => {
 		const [p, foe] = setup('Steelix', 'Steelixite');
 		p.hp = 8000;
-		hit(foe, p, 'doubleslap', {multihit: 3, damage: 20});
+		hit(foe, p, 'doubleslap', { multihit: 3, damage: 20 });
 		assert.equal(p.hp, 8940);
 		assert(p.volatiles.ironpressure && !p.volatiles.ironpressureready);
 		assert(!battle.actions.dragIn(p.side, p.position));
@@ -116,7 +116,7 @@ describe('Storm Bell, Lunar Orbit and Iron Pressure', () => {
 		hit(foe, p, 'flamethrower');
 		assert(p.volatiles.ironpressureready);
 		p.hp = 4001;
-		hit(foe, p, 'tackle', {damage: 1});
+		hit(foe, p, 'tackle', { damage: 1 });
 		assert.equal(p.hp, 6000);
 		assert(!p.volatiles.ironpressureready && !p.volatiles.ironpressure);
 		hit(foe, p, 'flamethrower');

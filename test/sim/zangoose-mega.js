@@ -10,10 +10,10 @@ describe('Zangoose-Mega', () => {
 	it('rejects Extreme Speed on ordinary and Mega Stone sets while allowing Crush Claw', () => {
 		const validator = TeamValidator.get(officialMovesValidationFormat('gen9dragonsden', 'challengeofficial'));
 		for (const item of ['Toxic Orb', 'Zangoosite']) {
-			const set = {species: 'Zangoose', ability: 'Toxic Boost', item};
-			const problems = validator.validateTeam([{...set, moves: ['Extreme Speed']}]);
+			const set = { species: 'Zangoose', ability: 'Toxic Boost', item };
+			const problems = validator.validateTeam([{ ...set, moves: ['Extreme Speed'] }]);
 			assert(problems?.some(problem => problem.includes('Extreme Speed')));
-			assert.equal(validator.validateTeam([{...set, moves: ['Crush Claw']}]), null);
+			assert.equal(validator.validateTeam([{ ...set, moves: ['Crush Claw'] }]), null);
 		}
 	});
 	for (const ability of ['Quick Feet', 'Toxic Boost', 'Scrappy']) {
@@ -39,15 +39,15 @@ describe('Zangoose-Mega', () => {
 	}
 
 	it('raises Scar Claw crit chance only against the foe that made contact this turn', () => {
-		const partner = {species: 'Magikarp', ability: 'No Ability', moves: ['splash']};
-		battle = common.createBattle({gameType: 'doubles'}, [[
-			{species: 'Zangoose-Mega', ability: 'Toxic Armor', moves: ['crushclaw', 'splash']}, partner,
+		const partner = { species: 'Magikarp', ability: 'No Ability', moves: ['splash'] };
+		battle = common.createBattle({ gameType: 'doubles' }, [[
+			{ species: 'Zangoose-Mega', ability: 'Toxic Armor', moves: ['crushclaw', 'splash'] }, partner,
 		], [partner, partner]]);
 		const user = battle.p1.active[0];
 		const [foe, other] = battle.p2.active;
 		const ratio = (target, move = 'crushclaw') =>
 			battle.runEvent('ModifyCritRatio', user, target, battle.dex.getActiveMove(move), 1);
-		const hit = move => battle.actions.useMove(move, foe, {target: user});
+		const hit = move => battle.actions.useMove(move, foe, { target: user });
 		assert.equal(ratio(foe), 1);
 		hit('watergun');
 		assert.equal(ratio(foe), 1);

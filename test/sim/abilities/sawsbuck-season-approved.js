@@ -152,8 +152,8 @@ describe('Sawsbuck seasonal coverage limits', () => {
 	for (const id of names)
 		it(id + ' cannot regain removed coverage through shared learnsets', () => {
 			const species = Dex.species.get(id);
-			const ownMove = {sawsbuck: 'aquastep', sawsbuckspring: 'aquastep', sawsbucksummer: 'blazekick',
-				sawsbuckautumn: 'earthquake', sawsbuckwinter: 'tripleaxel'}[id];
+			const ownMove = { sawsbuck: 'aquastep', sawsbuckspring: 'aquastep', sawsbucksummer: 'blazekick',
+				sawsbuckautumn: 'earthquake', sawsbuckwinter: 'tripleaxel' }[id];
 			for (const move of ['aquastep', 'blazekick', 'earthquake', 'tripleaxel']) {
 				assert.equal(Dex.species.getMovePool(species.id, true).has(move), move === ownMove, id + ': ' + move);
 				assert.equal(!validator.checkCanLearn(Dex.moves.get(move), species), move === ownMove, id + ': ' + move);

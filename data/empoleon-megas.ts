@@ -4,12 +4,12 @@ import { applyMegaSignatureCategory } from './form-signatures';
 export const EmpoleonDescriptions = {
 	monarchofice: {
 		shortDesc:
-			'Ice STAB/field benefits + Slush Rush. 30% frostbite; crits frostbitten foes, then thaws.',
-		desc: 'Gains Ice STAB, Ice-type field and weather benefits, and Slush Rush. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness, always super effective against Fire or Steel targets, 10% recoil, and ignores target abilities. Remains Water/Steel.',
+			'Competitive + Ice STAB/field benefits. 30% frostbite; crits frostbitten foes, then thaws.',
+		desc: 'Includes Competitive. Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness, always super effective against Fire or Steel targets, 10% recoil, and ignores target abilities. Remains Water/Steel.',
 	},
 	emperorsresolve: {
-		shortDesc: 'Swift Swim + Flying STAB + Competitive.',
-		desc: 'Includes full local Swift Swim and Competitive. Flying moves receive STAB.',
+		shortDesc: 'Flying STAB + Competitive.',
+		desc: 'Includes Competitive. Flying moves receive STAB.',
 	},
 };
 type MonarchMove = ActiveMove & {
@@ -21,7 +21,7 @@ export function installEmpoleonMegas(abilities: AbilityDataTable) {
 	abilities.imperialedge = { ...abilities.exalt, name: 'Imperial Edge' };
 	delete abilities.exalt;
 	Object.assign(abilities.emperorsresolve, EmpoleonDescriptions.emperorsresolve);
-	composeSelectedAbility(abilities, 'emperorsresolve', ['swiftswim', 'competitive'], true);
+	composeSelectedAbility(abilities, 'emperorsresolve', ['competitive'], true);
 	abilities.emperorsresolve.onModifyMove = function (move) {
 		if (move.category !== 'Status' && move.type === 'Flying') move.forceSTAB = true;
 	};
@@ -32,11 +32,7 @@ export function installEmpoleonMegas(abilities: AbilityDataTable) {
 		flags: {},
 		...EmpoleonDescriptions.monarchofice,
 	};
-	composeSelectedAbility(abilities, 'monarchofice', ['slushrush'], true);
-	abilities.monarchofice.onModifySpe = function (spe, pokemon) {
-		if (this.field.isWeather('snowscape')) return this.chainModify(2);
-		return this.dex.abilities.get('slushrush').onModifySpe?.call(this, spe, pokemon);
-	};
+	composeSelectedAbility(abilities, 'monarchofice', ['competitive'], true);
 	abilities.monarchofice.onImmunity = function (type) {
 		if (type === 'hail') return false;
 		if (

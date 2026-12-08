@@ -544,7 +544,7 @@ describe('Approved signature batch', () => {
 		assert(source.hasAbility('opportunist'));
 		const move = battle.dex.getActiveMove('tackle');
 		battle.queue.willMove = pokemon => (pokemon === target ? { choice: 'move' } : null);
-		assert.equal(battle.runEvent('BasePower', source, target, move, 100), 130);
+		assert.equal(battle.runEvent('BasePower', source, target, move, 100), 120);
 		battle.boost({ def: 2 }, target, target);
 		battle.fieldEvent('Residual');
 		assert.equal(source.boosts.def, 2);
@@ -621,7 +621,9 @@ describe('Approved signature batch', () => {
 			battle.dex.getActiveMove('swift'),
 			100
 		);
-		assert.equal(contact, noncontact);
+		assert.deepEqual(source.getPassives(), ['toughclaws']);
+		assert.equal(contact, 130);
+		assert.equal(noncontact, 100);
 		source.addVolatile('magnetrise');
 		assert(!source.isGrounded());
 	});

@@ -6,12 +6,14 @@ describe("Queen's Guard", () => {
 	afterEach(() => battle?.destroy());
 	it('combines Contrary, Shed Skin and Intimidate without the removed offensive components', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
-			{ species: 'Mew', ability: 'Queens Guard', moves: ['psychic'] },
+			{ species: 'Serperior-Mega', ability: 'Queens Guard', moves: ['psychic'] },
 		], [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
 		battle.makeChoices('team 1', 'team 1');
 		const holder = battle.p1.active[0];
 		const foe = battle.p2.active[0];
-		for (const id of ['contrary', 'shedskin', 'intimidate']) assert(holder.hasAbility(id));
+		if (holder.species.id !== 'serperiormega') holder.formeChange('Serperior-Mega', null, true);
+		assert.deepEqual(holder.getPassives(), ['contrary']);
+		for (const id of ['shedskin', 'intimidate']) assert(holder.hasAbility(id), id);
 		assert.equal(foe.boosts.atk, -1);
 		const psychic = battle.dex.getActiveMove('psychic');
 		battle.runEvent('ModifyMove', holder, foe, psychic, psychic);

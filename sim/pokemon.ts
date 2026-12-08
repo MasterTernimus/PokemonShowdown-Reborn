@@ -1564,7 +1564,8 @@ export class Pokemon {
 			pokeball: this.pokeball,
 		};
 		if (!forAlly && !this.isActive && this.hp > 0) {
-			const bank = this.m.bankedSignaturePressure || this.m.bankedIronPressure || this.m.bankedCaldera || this.m.razorcurrentBanked || this.m.heavenlychorusBanked;
+			const bank = this.m.bankedSignaturePressure || this.m.bankedIronPressure ||
+				this.m.bankedCaldera || this.m.razorcurrentBanked || this.m.heavenlychorusBanked;
 			const pressure = this.m.bankedPlasma || (bank ? (bank.endsWith('ready') ? 2 : 1) : 0);
 			if (pressure === 1 || pressure === 2) entry.bankedPressure = pressure;
 		}
@@ -2453,7 +2454,7 @@ export class Pokemon {
 			status.id &&
 			!(
 				source?.hasAbility(['corrosion', 'ancientbloom', 'toxicspines']) &&
-						['tox', 'psn'].includes(status.id)
+				['tox', 'psn'].includes(status.id)
 			)
 		) {
 			// the game currently never ignores immunities

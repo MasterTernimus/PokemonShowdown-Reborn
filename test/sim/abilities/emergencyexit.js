@@ -99,7 +99,7 @@ describe(`Emergency Exit`, () => {
 
 	it(`should request switch-out after taking hazard damage`, () => {
 		battle = common.createBattle([
-			[{ species: "Golisopod", ability: 'emergencyexit', moves: ['uturn', 'sleeptalk'] }, { species: "Magikarp", ability: 'swiftswim', moves: ['splash'] }],
+			[{ species: "Golisopod", ability: 'emergencyexit', moves: ['uturn', 'sleeptalk'] }, { species: "Feebas", ability: 'swiftswim', moves: ['splash'] }],
 			[{ species: "Arceus-Flying", ability: 'ironbarbs', moves: ['stealthrock', 'spikes', 'dragonascent'] }],
 		]);
 		battle.makeChoices('move uturn', 'move stealthrock');
@@ -152,7 +152,7 @@ describe(`Emergency Exit`, () => {
 
 	it(`should not request switch-out after taking entry hazard damage and getting healed by berry`, () => {
 		battle = common.createBattle([
-			[{ species: "Golisopod", ability: 'emergencyexit', moves: ['uturn', 'sleeptalk'], item: 'sitrusberry' }, { species: "Magikarp", ability: 'swiftswim', moves: ['splash'] }],
+			[{ species: "Golisopod", ability: 'emergencyexit', moves: ['uturn', 'sleeptalk'], item: 'sitrusberry' }, { species: "Feebas", ability: 'swiftswim', moves: ['splash'] }],
 			[{ species: "Ferrothorn", ability: 'ironbarbs', moves: ['stealthrock', 'spikes', 'protect'] }],
 		]);
 		battle.makeChoices('move uturn', 'move stealthrock');

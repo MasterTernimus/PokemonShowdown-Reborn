@@ -27,12 +27,13 @@ describe('Beartic approved Thick Fat and Floe Hunter', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('changes only the passive; all stats, types, selected slots and moves stay unchanged', () => {
+	it('retains Thick Fat, the later bulk rebalance, and selectable slots', () => {
 		const s = Dex.species.get('beartic'),
 			old = require('../../../artifacts/beartic/before.json');
 		assert.deepEqual(s.passives, ['thickfat']);
-		for (const k of ['abilities', 'types', 'baseStats']) assert.deepEqual(s[k], old[k]);
-		assert.equal(s.bst, 545);
+		for (const k of ['abilities', 'types']) assert.deepEqual(s[k], old[k]);
+		assert.deepEqual(s.baseStats, require('./passive-approval-overlays').stats('beartic', old.baseStats));
+		assert.equal(s.bst, 530);
 	});
 	for (const weather of ['hail', 'snow', ''])
 		for (const types of [['Water'], ['Water', 'Dragon'], ['Normal']])

@@ -44,7 +44,7 @@ describe('Battle Bond custom Greninja behavior', () => {
 
 	it('gives regular Greninja only the requested normal ability slots', () => {
 		assert.deepEqual(Dex.species.get('Greninja').abilities, {
-			0: 'Guardian Tide', 1: 'Protean', H: 'Shadow Screen', S: 'Battle Bond',
+			0: 'Guardian Tide', 1: 'Protean', H: 'Infiltrator', S: 'Battle Bond',
 		});
 	});
 

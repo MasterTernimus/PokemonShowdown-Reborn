@@ -4,7 +4,7 @@ const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 const { legendarySlots, legendaryPassiveGroups } = require('../../../dist/data/legendary-roster');
 const mon = (species, ability, ...moves) => ({ species, ability, moves });
-const spare = () => mon('Magikarp', 'No Ability', 'splash', 'watergun', 'tackle');
+const spare = () => mon('Feebas', 'No Ability', 'splash', 'watergun', 'tackle');
 describe('Legendary and mythical roster', () => {
 	let b;
 	afterEach(() => b?.destroy());
@@ -265,7 +265,7 @@ describe('Legendary and mythical roster', () => {
 	});
 	it('Binding Chain uses the last successful move and recognizes poison from this attack', () => {
 		const [p, q] = start(mon('Pecharunt', 'Binding Chain', 'malignantchain'), null, [
-			mon('Magikarp', 'No Ability', 'tackle', 'rest'),
+			mon('Feebas', 'No Ability', 'tackle', 'rest'),
 		]);
 		q.hp = q.maxhp = 5000;
 		use('tackle', q, p); // Ghost immunity means this failed.

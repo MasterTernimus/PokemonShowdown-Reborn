@@ -2,12 +2,12 @@
 
 const assert = require('node:assert/strict');
 const common = require('../../common');
-const {Dex} = require('../../../dist/sim');
+const { Dex } = require('../../../dist/sim');
 
 describe('Trace and Skill Swap passive transfers', () => {
 	let battle;
 	afterEach(() => { battle?.destroy(); battle = null; });
-	const mon = (species, ability) => ({species, ability, moves: ['skillswap', 'splash']});
+	const mon = (species, ability) => ({ species, ability, moves: ['skillswap', 'splash'] });
 	function setup(left, right) {
 		const bench = mon('Mew', 'No Ability');
 		battle = common.createBattle([[left, bench], [right, bench]]);
@@ -18,7 +18,7 @@ describe('Trace and Skill Swap passive transfers', () => {
 		assert.equal(holder.ability, 'analytic');
 		assert.deepEqual(holder.getPassives(), ['marvelscale', 'clearbody']);
 		assert.deepEqual(foe.getPassives(), ['clearbody']);
-		battle.boost({atk: -1}, holder, foe, Dex.moves.get('growl'));
+		battle.boost({ atk: -1 }, holder, foe, Dex.moves.get('growl'));
 		assert.equal(holder.boosts.atk, 0);
 		battle.makeChoices('switch 2', 'move splash');
 		assert.equal(holder.ability, 'trace');
@@ -48,8 +48,8 @@ describe('Trace and Skill Swap passive transfers', () => {
 		assert.equal(q.getPassives().length, 0);
 		battle.makeChoices('move skillswap', 'move splash');
 		assert.equal(p.getPassives().length, 0); assert.deepEqual(q.getPassives(), ['clearbody']);
-		battle.boost({def: -1}, p, q, Dex.moves.get('leer'));
-		battle.boost({def: -1}, q, p, Dex.moves.get('leer'));
+		battle.boost({ def: -1 }, p, q, Dex.moves.get('leer'));
+		battle.boost({ def: -1 }, q, p, Dex.moves.get('leer'));
 		assert.equal(p.boosts.def, -1); assert.equal(q.boosts.def, 0);
 		battle.makeChoices('move skillswap', 'move splash');
 		assert.deepEqual(p.getPassives(), ['clearbody']); assert.equal(q.getPassives().length, 0);
@@ -66,17 +66,17 @@ describe('Trace and Skill Swap passive transfers', () => {
 		const rock = Dex.getActiveMove('rockthrow');
 		p.getMoveHitData(rock).typeMod = 1;
 		const incoming = () => battle.runEvent('Damage', p, q, rock, 100);
-		battle.actions.useMove('tackle', q, {target: p});
+		battle.actions.useMove('tackle', q, { target: p });
 		assert.equal(incoming(), 75);
 		p.addVolatile('substitute');
 		p.volatiles.substitute.hp = 500;
-		battle.actions.useMove({...rock, accuracy: true}, q, {target: p});
+		battle.actions.useMove({ ...rock, accuracy: true }, q, { target: p });
 		assert.equal(incoming(), 75);
 		p.removeVolatile('substitute');
 		battle.randomizer = value => value;
 		const rockHit = () => {
 			const hp = p.hp;
-			battle.actions.useMove({...rock, accuracy: true, willCrit: false}, q, {target: p});
+			battle.actions.useMove({ ...rock, accuracy: true, willCrit: false }, q, { target: p });
 			return hp - p.hp;
 		};
 		p.hp = p.baseMaxhp = p.maxhp = 4000;
@@ -89,12 +89,12 @@ describe('Trace and Skill Swap passive transfers', () => {
 		assert.equal(incoming(), 75);
 	});
 	it('Mega Gyarados gains Shipwreck and keeps its own Water and Dark hit history', () => {
-		const [p, q] = setup({...mon('Gyarados', 'Moxie'), item: 'Gyaradosite'}, mon('Mew', 'Own Tempo'));
+		const [p, q] = setup({ ...mon('Gyarados', 'Moxie'), item: 'Gyaradosite' }, mon('Mew', 'Own Tempo'));
 		battle.makeChoices('move splash mega', 'move splash');
 		assert.deepEqual(p.getPassives(), ['shipwreck']);
 		q.setItem('leftovers');
 		q.hp = q.maxhp = q.baseMaxhp = 5000;
-		const hit = name => battle.actions.useMove(Dex.getActiveMove(name), p, {target: q});
+		const hit = name => battle.actions.useMove(Dex.getActiveMove(name), p, { target: q });
 		hit('watergun');
 		assert.equal(q.item, 'leftovers');
 		hit('bite');
@@ -102,7 +102,7 @@ describe('Trace and Skill Swap passive transfers', () => {
 	});
 	it('Pupitar absorbs a Ground hit and recovers one quarter HP with every selectable ability', () => {
 		for (const ability of Object.values(Dex.species.get('pupitar').abilities)) {
-			const [p] = setup(mon('Pupitar', ability), {species: 'Mew', ability: 'Own Tempo', moves: ['earthpower']});
+			const [p] = setup(mon('Pupitar', ability), { species: 'Mew', ability: 'Own Tempo', moves: ['earthpower'] });
 			p.hp = Math.floor(p.maxhp / 2);
 			const before = p.hp;
 			battle.makeChoices('move splash', 'move earthpower');

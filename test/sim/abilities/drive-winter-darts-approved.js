@@ -70,7 +70,7 @@ describe('Approved Darts, Drive and Mamoswine packages', () => {
 		const [p, q] = start('Twilight Instinct');
 		p.storedStats.spe = 500; q.storedStats.spe = 100;
 		battle.queue.insertChoice({ choice: 'move', pokemon: q, moveid: 'splash' });
-		assert.equal(power(p, q, 'tackle', 100), 130);
+		assert.equal(power(p, q, 'tackle', 100), 120);
 	});
 	it('uses only the final Mamoswine slot layout and passive', () => {
 		assert.deepEqual(Dex.species.get('mamoswine').abilities, { 0: 'Forsaken Sleeper', 1: 'Old North', H: 'Glacial Prime' });

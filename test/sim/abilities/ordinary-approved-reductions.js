@@ -446,7 +446,7 @@ describe('Approved ordinary species reductions', () => {
 		assert(!p.addVolatile('yawn', q));
 	});
 
-	it('Toxic Bloom loses Poison attack healing but no longer chips or drains at turn end', () => {
+	it('Virulence restores 1/16 at turn end without draining the foe', () => {
 		const [p, q] = setup('Toxic Bloom');
 		p.hp = 2000;
 		act(p, q, 'sludgebomb', { damage: 400 });
@@ -454,7 +454,7 @@ describe('Approved ordinary species reductions', () => {
 		const hp = q.hp;
 		residual(p);
 		assert.equal(q.hp, hp);
-		assert.equal(p.hp, 2000);
+		assert.equal(p.hp, 2000 + p.baseMaxhp / 16);
 	});
 	it('Ancient Bloom loses retaliation while shared Effect Spore remains functional', () => {
 		const [p, q] = setup('Ancient Bloom');

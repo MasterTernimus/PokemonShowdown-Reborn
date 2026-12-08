@@ -47,7 +47,7 @@ describe('Current Typhlosionite forms', () => {
 		assert.deepEqual(Dex.species.get('typhlosionhisui').types, ['Fire', 'Ghost']);
 		const mega = Dex.species.get('Typhlosion-Mega');
 		assert.deepEqual(mega.types, ['Fire', 'Electric']);
-		assert.deepEqual(mega.baseStats, { hp: 78, atk: 127, def: 78, spa: 137, spd: 85, spe: 130 });
+		assert.deepEqual(mega.baseStats, { hp: 78, atk: 127, def: 83, spa: 137, spd: 90, spe: 120 });
 		assert.equal(Object.values(mega.baseStats).reduce((sum, stat) => sum + stat, 0), 635);
 		assert.equal(mega.abilities[0], 'Plasma Eruption');
 		assert.equal(mega.requiredItem, 'Typhlosionite');

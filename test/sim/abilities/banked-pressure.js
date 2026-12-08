@@ -102,11 +102,11 @@ describe('Pressure across switches', () => {
 		attack(foe, holder, 'tackle');
 		attack(foe, holder, 'tackle');
 		assert.equal(holder.boosts.spe, 1);
-		if (reset === 'drop') battle.boost({spe: -2}, holder, foe);
+		if (reset === 'drop') battle.boost({ spe: -2 }, holder, foe);
 		if (reset === 'haze') attack(foe, holder, 'haze');
 		if (reset === 'copy') attack(holder, foe, 'psychup');
 		if (reset === 'switch') swapAndReturn(holder, 'calderaready');
-		battle.boost({spe: 2}, holder, holder);
+		battle.boost({ spe: 2 }, holder, holder);
 		const earned = holder.boosts.spe;
 		attack(holder, foe, 'earthpower');
 		assert.equal(holder.boosts.spe, earned);
@@ -153,9 +153,9 @@ describe('Pressure across switches', () => {
 	});
 	for (const field of ['dragonsdenterrain', 'volcanicterrain', 'infernaleclipseterrain']) {
 		it('grants Magma Armor once across entry and Mega Evolution on ' + field, () => {
-			battle = common.createBattle({gameType: 'singles'}, [
+			battle = common.createBattle({ gameType: 'singles' }, [
 				[partner,
-					{species: 'Camerupt', ability: 'Magma Armor', item: 'Cameruptite', moves: ['splash']}],
+					{ species: 'Camerupt', ability: 'Magma Armor', item: 'Cameruptite', moves: ['splash'] }],
 				[partner],
 			]);
 			battle.field.startTerrain(field);

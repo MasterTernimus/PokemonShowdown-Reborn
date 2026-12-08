@@ -47,7 +47,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 			assert.equal(battle.runEvent('CriticalHit', p, t, battle.dex.getActiveMove('tackle')), true);
 			if (ability === 'Raging Overlord') assert(p.hasAbility('supremeoverlord'));
 		});
-	for (const ability of ['Dragonize', 'Draconic Force', 'Royal Scales', 'Unbound Blaze']) {
+	for (const ability of ['Dragonize', 'Royal Scales', 'Unbound Blaze']) {
 		it(ability + ' converts Normal moves without adding Dragon STAB', () => {
 			const [p, t] = setup(ability);
 			const move = battle.dex.getActiveMove('tackle');
@@ -58,6 +58,14 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 			assert.equal(battle.runEvent('ModifySTAB', p, t, move, 1.5), 1.5);
 		});
 	}
+	it('Mega Feraligatr gets Dragonize from its passive alongside Strong Jaw and Rough Skin', () => {
+		const [p, q] = setup('Draconic Force', 'Feraligatr-Mega');
+		const move = battle.dex.getActiveMove('tackle');
+		battle.runEvent('ModifyType', p, q, move, move);
+		assert.equal(move.type, 'Dragon');
+		assert(p.hasAbility('strongjaw'));
+		assert(p.hasAbility('roughskin'));
+	});
 	it('keeps natural Dragon STAB but gives a non-Dragon no extra damage on Dragon Pulse', () => {
 		const [p, t] = setup('Dragonize');
 		const damage = () =>

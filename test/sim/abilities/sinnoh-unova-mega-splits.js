@@ -2,7 +2,7 @@
 const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
-const approved = { ...require('./sinnoh-unova-mega-approved.json'), haxorusmega: 'twinfang' };
+const approved = { ...require('./sinnoh-unova-mega-approved.json'), haxorusmega: 'twinfang', chandeluremega: 'infiltrator' };
 let battle;
 function setup(species, ability) {
 	const set = (species = 'Mew', ability = 'No Ability') => ({ species, ability, moves: ['splash', 'tackle', 'protect', 'coil'] });
@@ -46,7 +46,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 			const [p, q] = setup(id);
 			if (id === 'mismagiusmega') assert(!p.hasAbility('elevate'));
 			else if (id === 'dusknoirmega') assert(!p.hasAbility('unaware'));
-			else if (!['lucariomegaz', 'haxorusmega'].includes(id)) assert(p.getAbilityComponentExclusions().includes(passive));
+			else if (!['lucariomegaz', 'haxorusmega', 'chandeluremega'].includes(id)) assert(p.getAbilityComponentExclusions().includes(passive));
 			const ability = p.ability;
 			q.setAbility(ability);
 			assert.equal(q.getAbilityComponentExclusions().includes(passive), !!require('./selected-simplifications-approved.json').removed[p.ability]?.includes(passive));

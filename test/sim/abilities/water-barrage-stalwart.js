@@ -11,10 +11,10 @@ function setup(species = 'Blastoise', ability = 'Water Barrage', doubles = false
 }
 describe('Tidal Monarch armor and separate Bombardment Stalwart', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
-	it('Tidal Crown retains Stalwart and adds Tidal Monarch’s Dual Wield', () => {
+	it('Tidal Crown retains Stalwart and adds Tidal Monarch’s Shell Armor and Rain Dish', () => {
 		const [p, q] = setup('Mew', 'Tidal Crown'); battle.field.terrain = 'newworldterrain'; p.boosts.spa = 0;
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.spa, 1);
-		const move = Dex.getActiveMove('waterpulse'); battle.runEvent('ModifyMove', p, q, move, move); assert.equal(move.multihit, 2); assert(move.tracksTarget); assert(p.hasAbility('stalwart'));
+		const move = Dex.getActiveMove('waterpulse'); battle.runEvent('ModifyMove', p, q, move, move); assert(!move.multihit); assert(move.tracksTarget); assert(p.hasAbility('stalwart'));
 	});
 	it('gains the full Monarch package once when Blastoise Gigantamaxes from Rain Dish', () => {
 		battle = common.createBattle({ formatid: 'gen9factoryfield' }, [[
@@ -25,10 +25,10 @@ describe('Tidal Monarch armor and separate Bombardment Stalwart', () => {
 		battle.makeChoices('move darkpulse dynamax', 'move splash');
 		assert.equal(p.species.id, 'blastoisegmax');
 		assert.equal(p.ability, 'fortressshell');
-		for (const component of ['waterbarrage', 'dualwield', 'shellarmor', 'guardianpresence', 'stalwart']) {
+		for (const component of ['waterbarrage', 'raindish', 'shellarmor', 'guardianpresence', 'stalwart']) {
 			assert(p.hasAbility(component), component);
 		}
-		assert(battle.log.some(line => line === '|-hitcount|p2a: Blissey|2'), battle.log.join('\n'));
+		assert(!battle.log.some(line => line.startsWith('|-hitcount|')));
 		const tackle = Dex.getActiveMove('tackle');
 		assert.equal(battle.runEvent('CriticalHit', p, q, tackle), false);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, tackle, 100), 80);
@@ -45,12 +45,20 @@ describe('Tidal Monarch armor and separate Bombardment Stalwart', () => {
 			const [p] = setup(species, ability); battle.field.terrain = field; p.boosts.spa = 0; battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.spa, ability === 'Siege Launcher' ? 1 : 0); assert.equal(p.hasAbility('stalwart'), ability === 'Siege Launcher');
 			p.boosts.spa = 0; p.addVolatile('gastroacid'); battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.spa, 0);
 		});
-		it(species + '/' + ability + ' owns one Dual Wield pair and preserves singles/FFA modifiers', () => {
-			const [p, q] = setup(species, ability); for (const game of ['singles', 'freeforall']) {
-				battle.gameType = game; const m = Dex.getActiveMove('darkpulse'); battle.runEvent('ModifyMove', p, q, m, m); assert.equal(m.multihit, 2); assert.equal(m.multihitType, 'dualwield'); assert.equal(!!m.tracksTarget, ability === 'Siege Launcher');
-				for (const hit of [1, 2]) { m.hit = hit; assert.equal(battle.runEvent('BasePower', p, q, m, 100), ability === 'Siege Launcher' ? (game === 'freeforall' || hit === 1 ? 150 : 15) : 60); }
+		it(species + '/' + ability + ' uses ordinary hit counts and its species passive in singles and FFA', () => {
+			const [p, q] = setup(species, ability);
+			for (const game of ['singles', 'freeforall']) {
+				battle.gameType = game;
+				const move = Dex.getActiveMove('darkpulse');
+				battle.runEvent('ModifyMove', p, q, move, move);
+				assert(!move.multihit);
+				assert.equal(!!move.tracksTarget, ability === 'Siege Launcher');
+				assert.equal(battle.runEvent('BasePower', p, q, move, 100), species === 'Blastoise-Mega' ? 150 : 100);
 			}
-			for (const id of ['selfsufficient', 'proficient', 'moldbreaker'])assert(!p.hasAbility(id), id); assert.equal(p.hasAbility('shellarmor'), ability === 'Water Barrage'); if (species === 'Blastoise-Mega')assert(p.getPassives().includes('proficient'));
+			assert(p.hasAbility('shellarmor'));
+			assert(p.hasAbility('raindish'));
+			assert(!p.hasAbility('dualwield'));
+			if (species === 'Blastoise-Mega') assert(p.getPassives().includes('megalauncher'));
 		});
 		it(species + '/' + ability + ' has no chip across consecutive residuals', () => {
 			const [p, q] = setup(species, ability); p.hp = 800; for (const damage of [0, 0, 0, 0]) { const hp = q.hp; battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(hp - q.hp, damage); assert.equal(p.hp, 800); }

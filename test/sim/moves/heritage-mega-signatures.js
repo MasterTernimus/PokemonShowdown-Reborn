@@ -105,7 +105,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		assert(target.hp < hp);
 		assert.equal(target.volatiles.substitute.hp, doll);
 		assert.equal(move.accuracy, true);
-		assert.equal(move.self.boosts.spa, -1);
+		assert.deepEqual(Object.values(move.self.boosts), [-1]);
 	});
 
 	it('Rescue Gale retains perfect rain accuracy and the sun penalty', () => {
@@ -174,6 +174,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 			if (type === 'Fire') assert.equal(user.boosts.spa, 1);
 			assert.equal(Dex.moves.get('solarbeam').type, 'Grass');
 			user.setAbility('No Ability');
+			user.getPassives = () => [];
 			battle.field.setWeather('raindance', target);
 			const beforeCharge = target.hp, pp = user.moveSlots[0].pp;
 			battle.makeChoices('move 1', 'move 1');

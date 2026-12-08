@@ -35,7 +35,7 @@ describe('Silent Hunter and Aevian Froslass selected slots', () => {
 				for (const [id, expected] of [
 					['crunch', 3],
 					['poisonjab', 2],
-					['poisontail', 2],
+					['poisontail', 3],
 				]) {
 					const m = Dex.getActiveMove(id);
 					assert.equal(battle.runEvent('ModifyCritRatio', p, q, m, m.critRatio), expected + bonus);

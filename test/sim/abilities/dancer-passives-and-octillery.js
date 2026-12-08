@@ -37,7 +37,7 @@ describe('Approved eleven dancer passives and Anchored Battery extension', () =>
 			if (old.id === 'ludicolo') old.abilities.H = 'Rain Dish';
 			assert.deepEqual(s.abilities, approved.abilities(old.id, old.abilities), old.id + '/abilities');
 			assert.deepEqual(s.baseStats, approved.stats(old.id, old.baseStats), old.id + '/stats');
-			assert.deepEqual(s.types, old.types, old.id + '/types');
+			assert.deepEqual(s.types, approved.types(old.id, old.types), old.id + '/types');
 			let expectedLearnset = old.learnset && { ...old.learnset };
 			// Seed Flare is now exclusive to Shaymin, including these reviewed dancers.
 			if (expectedLearnset) delete expectedLearnset.seedflare;
@@ -92,7 +92,7 @@ describe('Approved eleven dancer passives and Anchored Battery extension', () =>
 		battle.makeChoices('move dragondance', 'move splash');
 		assert.equal(p.hp, 5000);
 	});
-	for (const id of before.forms.filter(id => !['quaquaval', 'meloetta', 'meloettapirouette', 'ludicolo', 'bellossom'].includes(id))) it(id + ' blocks confusion and Intimidate through suppression and copying only the active ability', () => {
+	for (const id of before.forms.filter(id => !['quaquaval', 'meloetta', 'meloettapirouette', 'ludicolo', 'bellossom'].includes(id))) it(id + ' blocks confusion and Intimidate through suppression and transfers the passive through Skill Swap', () => {
 		const [p, t] = setup(id);
 		for (const state of ['normal', 'gastroacid', 'meridianseal', 'gas', 'replacement']) {
 			if (state === 'gas') t.setAbility('Neutralizing Gas'); else if (state === 'replacement') {
@@ -107,8 +107,8 @@ describe('Approved eleven dancer passives and Anchored Battery extension', () =>
 		}
 		t.setAbility('Pressure');
 		use('skillswap', p, t);
-		assert(p.getPassives().includes('owntempo'));
-		assert.deepEqual(t.getPassives(), ['synchronize']);
+		assert(t.getPassives().includes('owntempo'));
+		assert.deepEqual(p.getPassives(), ['synchronize']);
 	});
 	for (const shield of [false, true]) it('Own Tempo respects attack-scoped bypass with Ability Shield = ' + shield, () => {
 		const [p, t] = setup('Lilligant', 'Pressure', false, 'Mold Breaker');

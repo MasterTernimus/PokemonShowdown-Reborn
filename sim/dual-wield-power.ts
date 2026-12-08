@@ -72,7 +72,7 @@ export const DualWieldFinalDamageHooks = new Set([
 	'voidpromise', 'corrosiveburn', 'abysssniper', 'freezerburn', 'voidvoice', 'eternalflower', 'neuroforce',
 	'pastelveil', 'queenlymajesty', 'rkssystem', 'sniper', 'tintedlens', 'empress', 'prismwings', 'spentforce', 'venomignition',
 	'patientmarksman', 'guidinggallop', 'crushingdepths', 'ruinedsky', 'pastelsanctuary',
-	'beastfang', 'apocalypticflame', 'burningquake',
+	'beastfang', 'omenedge', 'apocalypticflame', 'burningquake',
 	'convergence', 'insight', 'coldlogic', 'frameperfect', 'signaturedrive',
 ]);
 export function dualWieldFinalDamageBoost(
@@ -85,7 +85,7 @@ export function dualWieldFinalDamageBoost(
 		return !!(move as ActiveMove & { convergenceAttack?: boolean }).convergenceAttack;
 	case 'frameperfect':
 		return ((move as ActiveMove & { frameMomentum?: number }).frameMomentum ?? 0) > 0;
-	case 'beastfang':
+	case 'beastfang': case 'omenedge':
 		return move.category === 'Physical' && !!(move.flags.bite || move.flags.slicing) && target.hasType('Dragon');
 	case 'apocalypticflame':
 		return battle.movehasType(move, 'Steel') && target.hasType(['Flying', 'Dragon']);

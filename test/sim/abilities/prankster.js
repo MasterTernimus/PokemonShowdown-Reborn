@@ -47,7 +47,7 @@ describe('Prankster', () => {
 		] });
 		const darkPokemon = battle.p2.active[1];
 		battle.makeChoices('move skillswap -2, move magiccoat', 'move curse, move confide 2');
-		assert.statStage(darkPokemon, 'spa', species === 'Sableye' ? 0 : -1);
+		assert.statStage(darkPokemon, 'spa', -1);
 	});
 
 	it('should not cause Status moves forced by Encore to fail against Dark Pokémon', () => {

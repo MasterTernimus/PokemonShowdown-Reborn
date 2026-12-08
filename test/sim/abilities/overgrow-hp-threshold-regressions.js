@@ -43,7 +43,7 @@ describe('Overgrow and per-target HP threshold regressions', () => {
 				battle.randomChance = (n, d) => n >= d;
 				const [source, holder] = battle.getAllActive();
 				holder.hp = Math.floor(holder.maxhp * fraction);
-				const move = Object.assign(battle.dex.getActiveMove('surf'), { accuracy: true, willCrit: false });
+				const move = Object.assign(battle.dex.getActiveMove('surf'), { accuracy: true, willCrit: false, damage: Math.ceil(holder.maxhp * 0.12), multihit: 2 });
 				battle.actions.useMove(move, source, { target: holder });
 				assert(holder.hp > 0 && holder.hp <= holder.maxhp / 2);
 				const expected = fraction > 0.5 ? 1 : 0;

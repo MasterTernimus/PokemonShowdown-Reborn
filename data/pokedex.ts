@@ -25724,7 +25724,6 @@ Pokedex.arcaninehisui.abilities![1] = 'Sturdy';
 Pokedex.houndoom.abilities![0] = 'Agony Flame';
 Pokedex.houndoom.abilities!.H = 'Unnerve';
 
-
 Pokedex.meganium.abilities![0] = 'Hospitality';
 Pokedex.meganium.abilities![1] = 'Bloom Shelter';
 for (const [id, species] of Object.entries(Pokedex)) {

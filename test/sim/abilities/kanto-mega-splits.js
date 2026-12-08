@@ -6,7 +6,7 @@ const approved = { arbokmegax: 'regenerator', arbokmegay: 'shedskin', raichumega
 let battle;
 Object.assign(approved, { arbokmegax: 'shedskin', sunfloramega: 'solarbud' });
 Object.assign(approved, require('./hoenn-mega-approved.json'), require('./sinnoh-unova-mega-approved.json'));
-Object.assign(approved, { parasectmega: 'mycelialbond', ariadosmega: 'venomthread', sevipermega: 'rivalmalice', haxorusmega: 'twinfang' });
+Object.assign(approved, { parasectmega: 'mycelialbond', ariadosmega: 'venomthread', sevipermega: 'rivalmalice', haxorusmega: 'twinfang', chandeluremega: 'infiltrator' });
 function setup(species, ability, doubles = false) {
 	const set = (species = 'Mew', ability = 'No Ability') => ({ species, ability, moves: ['splash', 'protect', 'thunderbolt', 'sludgebomb'] });
 	battle = common.createBattle({ formatid: doubles ? 'gen9nofielddoublesbattle' : 'gen9nofieldsinglesgame' }, [[set(species, ability || Dex.species.get(species).abilities[0]), set()], [set(), set()]]);

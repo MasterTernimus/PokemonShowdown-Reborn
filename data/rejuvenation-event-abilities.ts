@@ -38,7 +38,9 @@ export function installRejuvenationEvents(abilities: AbilityDataTable) {
 			};
 		},
 		onPrepareHit(source, target, move) {
-			if (move.category !== 'Status') move.venamPoisonedTargets = source.foes().filter(p => p.status === 'psn' || p.status === 'tox');
+			if (move.category !== 'Status') {
+				move.venamPoisonedTargets = source.foes().filter(p => p.status === 'psn' || p.status === 'tox');
+			}
 		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (!damage || source.isAlly(target)) return;

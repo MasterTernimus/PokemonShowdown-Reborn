@@ -7,7 +7,7 @@ type CalderaMove = ActiveMove & {
 	calderaLanded?: boolean,
 };
 
-export const calderaSummary = 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.';
+export const calderaSummary = 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.';
 export const calderaDescription = 'Solid Rock + Magma Armor. Surviving an opposing attack that damages the holder grants one charge per move. Each charge heals 1/16 max HP. The first raises its higher attacking stat by 1 and the second raises Speed by 1. At full charge, its next damaging Fire or Ground move spends both charges and ends their stat boosts. If it hits a foe or its Substitute, it summons sunlight for 5 turns and heals 1/8 max HP. Switching banks charges. After spending them, the holder vents through the next two turns, even on the bench.';
 
 function landed(damage: number, target: Pokemon, source: Pokemon, move: CalderaMove) {
@@ -80,7 +80,8 @@ export function installCalderaPressure(ability: AbilityData, armor: AbilityData)
 			this.field.setWeather('sunnyday', holder, this.effect);
 			this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
 		}
-		if (!move.calderaStruck?.delete(holder) || holder.volatiles.calderaready || this.turn <= holder.m.calderaRestUntil) return;
+		if (!move.calderaStruck?.delete(holder) || holder.volatiles.calderaready ||
+			this.turn <= holder.m.calderaRestUntil) return;
 		const second = holder.removeVolatile('calderacharge');
 		holder.addVolatile(second ? 'calderaready' : 'calderacharge');
 		const stat = second ? 'spe' :

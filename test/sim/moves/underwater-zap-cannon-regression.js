@@ -25,21 +25,21 @@ describe('Underwater independent Zap Cannon accuracy', () => {
 		return { source: battle.p1.active[0], target: battle.p2.active[0], checks };
 	}
 	for (const ability of ['Dual Wield', 'Tidal Monarch']) {
-		it(ability + ': both hits bypass their accuracy rolls Underwater', () => {
+		const hitCount = ability === 'Dual Wield' ? 2 : 1;
+		it(ability + ': bypasses accuracy rolls Underwater', () => {
 			const { source, target, checks } = setup(ability, 'underwaterterrain');
 			battle.actions.useMove('zapcannon', source, { target });
-			assert.deepEqual(checks, [true, true]);
-			assert(battle.log.some(line => line.startsWith('|-hitcount|') && line.endsWith('|2')));
+			assert.deepEqual(checks, Array(hitCount).fill(true));
+			assert.equal(battle.log.some(line => line.startsWith('|-hitcount|') && line.endsWith('|2')), hitCount === 2);
 			assert(!battle.log.some(line => line.startsWith('|-miss|')));
 		});
-		it(ability + ': Water Surface keeps two independent numeric rolls', () => {
+		it(ability + ': Water Surface keeps ordinary numeric accuracy for each attempt', () => {
 			const { source, target, checks } = setup(ability, 'watersurfaceterrain');
 			const before = target.hp;
 			battle.actions.useMove('zapcannon', source, { target });
-			const accuracy = ability === 'Tidal Monarch' ? 55 : 50;
-			assert.deepEqual(checks, [accuracy, accuracy]);
+			assert.deepEqual(checks, Array(hitCount).fill(50));
 			assert.equal(target.hp, before);
-			assert.equal(battle.log.filter(line => line.startsWith('|-miss|')).length, 2);
+			assert.equal(battle.log.filter(line => line.startsWith('|-miss|')).length, hitCount);
 		});
 		for (const protection of ['Protect', 'Ground immunity']) it(ability + ': still respects ' + protection, () => {
 			const { source, target, checks } = setup(ability, 'underwaterterrain');

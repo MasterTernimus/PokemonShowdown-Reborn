@@ -8,13 +8,16 @@ describe('Bombardment Shell Armor replacement', () => {
 		b = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[{ species: 'Mew', ability: 'Bombardment', moves: ['tackle', 'aurasphere'] }], [{ species: 'Mew', ability: 'Effect Spore', moves: ['spore', 'splash'] }]]);
 		b.makeChoices('team 1', 'team 1');
 		return [b.p1.active[0], b.p2.active[0]];
-	}it('removes Shell Armor while retaining Stalwart once', () => {
+	}it('includes Tidal Monarch and Stalwart once', () => {
 		const [p] = setup();
-		assert(!p.hasAbility('shellarmor')); assert(!p.hasAbility('overcoat')); assert(!p.hasAbility('bulletproof'));
+		assert(p.hasAbility('shellarmor'));
+		assert(p.hasAbility('raindish'));
+		assert(!p.hasAbility('overcoat'));
+		assert(!p.hasAbility('bulletproof'));
 		assert(p.hasAbility('stalwart'));
-		assert(p.hasAbility('megalauncher'));
-		assert(p.hasAbility('dualwield'));
-		assert.equal(b.runEvent('CriticalHit', p, null, Dex.getActiveMove('tackle')), true);
+		assert(!p.hasAbility('megalauncher'));
+		assert(!p.hasAbility('dualwield'));
+		assert.equal(b.runEvent('CriticalHit', p, null, Dex.getActiveMove('tackle')), false);
 		b.field.changeTerrain('newworldterrain', p);
 		p.boosts.spa = 0;
 		b.singleEvent('Start', p.getAbility(), p.abilityState, p);
@@ -31,6 +34,6 @@ describe('Bombardment Shell Armor replacement', () => {
 		assert(!p.hasAbility('stalwart'));
 		assert(p.hasAbility('shellarmor'));
 		assert(!p.hasAbility('overcoat'));
-		assert.deepEqual(Dex.species.get('blastoisemega').passives, ['proficient']);
+		assert.deepEqual(Dex.species.get('blastoisemega').passives, ['megalauncher']);
 	});
 });

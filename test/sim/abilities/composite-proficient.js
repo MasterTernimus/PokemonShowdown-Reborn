@@ -55,12 +55,12 @@ describe('Starter composites after the Proficient/passive split', () => {
 		assert.equal(move.multihit, undefined);
 	});
 	for (const ability of ['Water Barrage', 'Fortress Shell']) {
-		it(`preserves reduced Dual Wield hits in ${ability}`, () => {
+		it(`uses the ordinary single hit in ${ability}`, () => {
 			const [user, foe] = setup(ability);
 			const move = battle.dex.getActiveMove('waterpulse');
 			battle.singleEvent('ModifyMove', user.getAbility(), user.abilityState, move, user, foe);
-			assert.equal(move.multihit, 2);
-			assert.equal(battle.runEvent('BasePower', user, foe, move, 100), 60);
+			assert.equal(move.multihit, undefined);
+			assert.equal(battle.runEvent('BasePower', user, foe, move, 100), 100);
 		});
 	}
 });

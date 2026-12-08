@@ -33,7 +33,7 @@ export const RivalSupportDescriptions = {
 	},
 	venamsstrike: {
 		name: "Venam's Strike",
-		shortDesc: "Corrosion. Poison moves and Drake Fang hit Steel super effectively and drain 1/3. Hits block poisoned foes from healing.",
+		shortDesc: "Corrosion. Poison and Drake Fang drain 1/3 and beat Steel. Hits block healing on poisoned foes.",
 		desc: "Includes Corrosion. Poison attacks and Drake Fang treat Steel as weak and restore one-third of the HP damage dealt to foes. Moves with built-in draining use their own recovery. Any damaging move that hits a foe already poisoned or badly poisoned applies Heal Block for three turns.",
 	},
 	venomarmor: {

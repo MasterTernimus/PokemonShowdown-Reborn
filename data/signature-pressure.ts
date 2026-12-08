@@ -8,7 +8,11 @@ const pressureCycles = {
 	wrathshield: ['bastioncharge', 'bastionready'],
 } as const;
 
-type PressureAttack = ActiveMove & { signaturePressureUser?: Pokemon, bastionBlocks?: Set<Pokemon>, aftershockTargets?: Set<Pokemon> };
+type PressureAttack = ActiveMove & {
+	signaturePressureUser?: Pokemon,
+	bastionBlocks?: Set<Pokemon>,
+	aftershockTargets?: Set<Pokemon>,
+};
 
 function buildPressure(battle: Battle, holder: Pokemon, charge: string, ready: string) {
 	if (holder.volatiles[ready]) return;
@@ -26,7 +30,9 @@ export function recordBastionBlock(battle: Battle, holder: Pokemon, move: Pressu
 	buildPressure(battle, holder, ...pressureCycles.wrathshield);
 }
 
-function queueAbsolDoom(battle: Battle, holder: Pokemon, target: Pokemon, category: 'Physical' | 'Special', power: 60 | 140) {
+function queueAbsolDoom(
+	battle: Battle, holder: Pokemon, target: Pokemon, category: 'Physical' | 'Special', power: 60 | 140
+) {
 	const slot = target.side.slotConditions[target.position];
 	const cause = power === 60 ? battle.dex.conditions.get('illomenready') : battle.effect;
 	if (slot.futuremove || !target.side.addSlotCondition(target, 'futuremove', holder, cause)) return false;
@@ -34,7 +40,7 @@ function queueAbsolDoom(battle: Battle, holder: Pokemon, target: Pokemon, catego
 		move: 'doomdesire', source: holder,
 		moveData: {
 			id: 'doomdesire', name: 'Doom Desire', type: 'Steel', category, basePower: power,
-			accuracy: 100, priority: 0, flags: {metronome: 1, futuremove: 1}, effectType: 'Move',
+			accuracy: 100, priority: 0, flags: { metronome: 1, futuremove: 1 }, effectType: 'Move',
 		},
 	});
 	return true;
@@ -120,7 +126,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 						if (ally.hp) this.heal(ally.baseMaxhp / 8, ally, holder, this.effect);
 					}
 				} else if (id === 'alchemistsight') {
-					if (target.hp) this.boost({def: -1}, target, holder, this.effect);
+					if (target.hp) this.boost({ def: -1 }, target, holder, this.effect);
 				} else if (id === 'wrathshield') {
 					if (!holder.side.getSideCondition('reflect') && holder.side.addSideCondition('reflect', holder, this.effect)) {
 						holder.side.sideConditions.reflect.duration = 3;
@@ -168,7 +174,9 @@ function installPressureBank(ability: AbilityDataTable[ID], charge: string, read
 	};
 }
 
-function installAttackSequence(ability: AbilityDataTable[ID], charge: string, ready: string, cycle: 'forge' | 'flight') {
+function installAttackSequence(
+	ability: AbilityDataTable[ID], charge: string, ready: string, cycle: 'forge' | 'flight'
+) {
 	installPressureBank(ability, charge, ready);
 	ability.onSourceAfterDamageApplied = function (damage, target, holder, move) {
 		if (damage > 0 && move.effectType === 'Move' && !holder.isAlly(target) && move.category !== 'Status') {
@@ -196,7 +204,7 @@ function installAttackSequence(ability: AbilityDataTable[ID], charge: string, re
 			if (holder.boosts.def >= 0 && holder.boosts.spd >= 0) return;
 			for (const stat of ['def', 'spd'] as const) {
 				if (holder.boosts[stat] >= 0) continue;
-				holder.setBoost({[stat]: holder.boosts[stat] + 1});
+				holder.setBoost({ [stat]: holder.boosts[stat] + 1 });
 				this.add('-setboost', holder, stat, holder.boosts[stat], '[from] ability: Burning Ego');
 			}
 		} else {

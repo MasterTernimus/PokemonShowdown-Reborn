@@ -213,7 +213,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 	},
 	"calderacore": {
 		"desc": "Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.",
-		"shortDesc": "Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.",
+		"shortDesc": "Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.",
 	},
 	"torrent": {
 		"desc": "When this Pokemon has 1/3 or less of its max HP, rounded down, its offensive stat is multiplied by 1.5 while using a Water-type attack.",

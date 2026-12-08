@@ -16,7 +16,7 @@ describe('Burning Ego Magma Armor replacement', () => {
 		for (const [id, n] of [['waterfall', 50], ['icepunch', 50], ['firepunch', 100]])assert.equal(battle.runEvent('SourceModifyAtk', p, foe, battle.dex.getActiveMove(id), 100), n);
 		assert.notEqual(battle.runEvent('Immunity', p, null, null, 'hail'), false);
 	});
-	for (const [field, n] of [['dragonsdenterrain', 1], ['volcanicterrain', 1], ['coldeclipseterrain', 0], ['infernaleclipseterrain', 2]])it(field + ' applies the current component entry boosts', () => {
+	for (const [field, n] of [['dragonsdenterrain', 1], ['volcanicterrain', 1], ['coldeclipseterrain', 0], ['infernaleclipseterrain', 1]])it(field + ' applies the current component entry boosts', () => {
 		const [p] = start(); battle.field.changeTerrain(field, p);
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		assert.equal(p.boosts.def, n); assert.equal(p.boosts.spd, n);
@@ -36,14 +36,14 @@ describe('Burning Ego Magma Armor replacement', () => {
 		assert.equal(battle.runEvent('ModifySpD', p, null, null, 100), 80);
 		p.setType('Normal'); assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 100);
 	});
-	it('retains one Flame Body roll, Ultra Ego hit healing/boosts and Proficient', () => {
+	it('uses passive Ultra Ego hit healing and boosts without Flame Body or Proficient', () => {
 		const [p, foe] = start(); p.hp = 100; const rolls = [];
 		battle.randomChance = (a, b) => { rolls.push([a, b]); return true; };
 		const move = Object.assign(battle.dex.getActiveMove('tackle'), { damage: 10, accuracy: true, willCrit: false });
 		battle.actions.useMove(move, foe, { target: p });
-		assert.deepEqual(rolls.filter(([n, d]) => n === 3 && d === 10), [[3, 10]]); assert.equal(foe.status, 'brn');
+		assert.deepEqual(rolls.filter(([n, d]) => n === 3 && d === 10), []); assert.equal(foe.status, '');
 		assert.equal(p.boosts.atk, 1); assert.equal(p.boosts.spa, 1);
-		assert.equal(battle.runEvent('BasePower', p, foe, battle.dex.getActiveMove('firepunch'), 100), 130);
+		assert.equal(battle.runEvent('BasePower', p, foe, battle.dex.getActiveMove('firepunch'), 100), 100);
 		assert.equal(p.hp, 90 + Math.floor(p.baseMaxhp / 16));
 	});
 });

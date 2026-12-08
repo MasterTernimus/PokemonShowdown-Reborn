@@ -381,7 +381,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		p.hp = 2000; battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(p.hp, 2000); const move = Dex.getActiveMove('flamethrower'); assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100);
 	});
 	it('Inferno Ascendant keeps Magma Armor field entry without copying queued boosts at Mega events', () => {
-		const [p, q] = setup('Inferno Ascendant', 'infernaleclipseterrain'); p.boosts.def = p.boosts.spd = 0; battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.def, 2); assert.equal(p.boosts.spd, 2); assert.equal(p.boosts.accuracy, 0);
+		const [p, q] = setup('Inferno Ascendant', 'infernaleclipseterrain'); p.boosts.def = p.boosts.spd = 0; battle.singleEvent('Start', p.getAbility(), p.abilityState, p); assert.equal(p.boosts.def, 1); assert.equal(p.boosts.spd, 1); assert.equal(p.boosts.accuracy, 0);
 		battle.boost({ atk: 2, accuracy: 1 }, q, q); battle.runEvent('AfterMega', q); assert.equal(p.boosts.atk, 0); assert.equal(p.boosts.accuracy, 0); battle.runEvent('AfterMega', q); assert.equal(p.boosts.atk, 0);
 	});
 });

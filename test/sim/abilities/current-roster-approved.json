@@ -100,7 +100,7 @@
       "0": "Agony Flame",
       "H": "Unnerve"
     },
-    "chandelure": {"0":"Soul Siphon","1":"Malice Well","H":"Berserk"},
+    "chandelure": {"0":"Soul Siphon","1":"Flame Body","H":"Berserk"},
     "donphan": {
       "0": "Sturdy",
       "S": "Aevian Frost"
@@ -1678,10 +1678,10 @@
     "typhlosionmega": {
       "hp": 78,
       "atk": 127,
-      "def": 78,
+      "def": 83,
       "spa": 137,
-      "spd": 85,
-      "spe": 130
+      "spd": 90,
+      "spe": 120
     },
     "feraligatr": {
       "hp": 100,

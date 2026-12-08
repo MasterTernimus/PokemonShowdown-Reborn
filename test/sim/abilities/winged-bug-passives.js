@@ -35,6 +35,8 @@ describe('Exact five winged bug passive forms', () => {
 			assert.deepEqual(s.baseStats, reviewed.stats(old.id, old.baseStats));
 			assert.equal(s.weightkg, old.weightkg);
 			const expectedLearnset = old.learnset ? { ...old.learnset } : undefined;
+			if (expectedLearnset) delete expectedLearnset.naturalgift;
+			if (old.id === 'beedrill') expectedLearnset.quicksilverspear = ['9M'];
 			if (old.id === 'butterfree') for (const move of ['flutterscales', 'swarmsnare', 'irritation']) expectedLearnset[move] = ['9L1'];
 			assert.deepEqual(Dex.species.getLearnsetData(old.id).learnset, expectedLearnset);
 		}
@@ -58,7 +60,8 @@ describe('Exact five winged bug passive forms', () => {
 				if (state === 'gastroacid' || state === 'meridianseal') p.removeVolatile(state);
 			}
 			t.setAbility('Pressure'); battle.actions.useMove('skillswap', p, { target: t });
-			assert.deepEqual(p.getPassives(), pair); assert.deepEqual(t.getPassives(), []);
+			assert.deepEqual(p.getPassives(), id === 'butterfreegmax' ? pair : []);
+			assert.deepEqual(t.getPassives(), id === 'butterfreegmax' ? [] : pair);
 		});
 		it(id + ' honors every grounding override without a hardcoded immunity', () => {
 			const [p, t] = setup(id);

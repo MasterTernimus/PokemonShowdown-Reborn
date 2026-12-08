@@ -16,6 +16,7 @@ describe(`Pursuit`, () => {
 			{ species: "Clefable", ability: 'unaware', moves: ['calmmind'] },
 		]]);
 		const outgoing = battle.p2.active[0];
+		outgoing.hp = outgoing.maxhp = 10000;
 		battle.makeChoices('move Pursuit mega', 'switch 2');
 		assert.species(battle.p1.active[0], "Beedrill-Mega");
 		assert.false.fullHP(outgoing);

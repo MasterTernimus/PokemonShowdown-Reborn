@@ -49,7 +49,10 @@ describe('Zap Cannon and Dynamic Punch', () => {
 			assert.deepEqual(attack(move, { hit: false }), { damaged: false, affected: false, accuracyChecks: 1 });
 		});
 
-		for (const [ability, species] of [['No Guard', 'Mew'], ['Guts', 'Machamp'], ['Storm Sovereign', 'Mew']]) {
+		it('Storm Sovereign keeps ordinary accuracy on ' + move, () => {
+			assert.deepEqual(attack(move, { ability: 'Storm Sovereign', hit: false }), { damaged: false, affected: false, accuracyChecks: 1 });
+		});
+		for (const [ability, species] of [['No Guard', 'Mew'], ['Guts', 'Machamp']]) {
 			for (const roll of [49, 50]) {
 				it(`${species} with ${ability} always lands ${move} with secondary roll ${roll}`, () => {
 					assert.deepEqual(attack(move, { ability, species, hit: false, roll }), {

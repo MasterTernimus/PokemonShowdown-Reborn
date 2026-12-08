@@ -146,10 +146,7 @@ describe('Revised composite Mold Breaker ownership', () => {
 	for (const name of ['Atrocity', 'Sun Sovereign'])
 		it(name + ' retains field entry without retired healing', () => {
 			const [p, t] = start('No Ability', name);
-			if (name === 'Sun Sovereign') {
-				assert.equal(battle.field.weather, 'sunnyday');
-				assert.equal(battle.field.weatherState.duration, 5);
-			}
+			if (name === 'Sun Sovereign') assert.equal(battle.field.weather, '');
 			assert.equal(
 				battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('psychic'), 1000),
 				1000
@@ -162,7 +159,7 @@ describe('Revised composite Mold Breaker ownership', () => {
 			battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
 			assert.equal(p.hp, 100);
 		});
-	it('Atrocity retains its defense multipliers and leaves Dragon Rush crit and accuracy unchanged by ModifyMove', () => {
+	it('Atrocity leaves ordinary defenses and Dragon Rush crit and accuracy unchanged by ModifyMove', () => {
 		const [p, t] = start('No Ability', 'Atrocity');
 		const m = battle.dex.getActiveMove('dragonrush');
 		const originalCrit = m.critRatio;
@@ -170,8 +167,8 @@ describe('Revised composite Mold Breaker ownership', () => {
 		assert.equal(m.critRatio, originalCrit);
 		assert.equal(m.accuracy, battle.dex.moves.get('dragonrush').accuracy);
 		assert(!m.ignoreAbility);
-		assert.equal(battle.runEvent('ModifyDef', p, null, null, 1000), 1300);
-		assert.equal(battle.runEvent('ModifySpD', p, null, null, 1000), 1300);
+		assert.equal(battle.runEvent('ModifyDef', p, null, null, 1000), 1000);
+		assert.equal(battle.runEvent('ModifySpD', p, null, null, 1000), 1000);
 	});
 	it('Void Omen preserves Friend Guard and its one-use ward without Serene Grace', () => {
 		const mon = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };

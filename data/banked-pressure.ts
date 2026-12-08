@@ -28,9 +28,11 @@ for (const [id, cycle] of Object.entries(cycles)) {
 	const original = SelectedAbilityDescriptions[id] || AbilityDescriptionOverrides[id];
 	bankedPressureText[id] = {
 		shortDesc: id === 'razorcurrent' ?
-			'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.' :
+			'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.' :
 			'Sound hits clear Taunt and confusion, then guard against special attacks and ready a team heal.',
-		desc: (id === 'razorcurrent' ? 'Biting moves have 1.5× power. Contact attackers lose 1/8 max HP.' : original.desc) + ' ' + cycle.detail +
+		desc: (id === 'razorcurrent' ?
+			'Biting moves have 1.5× power. Contact attackers lose 1/8 max HP.' :
+			original.desc) + ' ' + cycle.detail +
 			' A charged attack spends both even if it misses or is blocked.',
 	};
 	for (const name of [cycle.charge, cycle.ready]) {
@@ -121,7 +123,7 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 					const stat = next === ready ? 'spe' :
 						holder.getStat('atk', false, true) > holder.getStat('spa', false, true) ? 'atk' : 'spa';
 					const before = holder.boosts[stat];
-					this.boost({[stat]: 1}, holder, holder, this.effect);
+					this.boost({ [stat]: 1 }, holder, holder, this.effect);
 					const gained = holder.boosts[stat] - before;
 					const credits = holder.m[creditKey] || (holder.m[creditKey] = {});
 					credits[stat] = (credits[stat] || 0) + gained;
@@ -145,7 +147,7 @@ function clearBloodwakeCredits(battle: Battle, holder: Pokemon) {
 	for (const stat of ['atk', 'spa', 'spe'] as const) {
 		const credit = credits[stat] || 0;
 		if (!credit) continue;
-		holder.setBoost({[stat]: Math.max(-6, Math.min(6, holder.boosts[stat] - credit))});
+		holder.setBoost({ [stat]: Math.max(-6, Math.min(6, holder.boosts[stat] - credit)) });
 		battle.add('-setboost', holder, stat, holder.boosts[stat], '[from] ability: Razor Current');
 	}
 	delete holder.m[creditKey];

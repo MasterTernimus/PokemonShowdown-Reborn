@@ -19,16 +19,17 @@ describe('Global display-only ability cleanup', () => {
 		}
 		assert(count >= 948);
 	});
-	it('Atrocity exposes Unbound Blaze and Fire Ward without removed components', () => {
-		assert.deepEqual(display.getAbilityDisplayComponents('atrocity').map(id => Dex.abilities.get(id).name), ['Blazing Monarch', 'Fire Ward']);
+	it('Atrocity exposes Blazing Monarch and Magma Armor', () => {
+		assert.deepEqual(display.getAbilityDisplayComponents('atrocity').map(id => Dex.abilities.get(id).name), ['Blazing Monarch', 'Magma Armor']);
 		const ability = Dex.abilities.get('atrocity');
-		assert.equal(ability.desc, 'Blazing Monarch + Fire Ward. All moves have 1.1x accuracy.');
+		assert.match(ability.desc, /Normal moves become Dragon/);
+		assert.match(ability.desc, /Defense and Sp. Def/);
 		const { AbilityComponents } = require('../../dist/data/ability-components');
-		assert.deepEqual(AbilityComponents.atrocity, ['unboundblaze', 'fireward']);
-		assert.deepEqual(AbilityComponents.unboundblaze, []);
+		assert.deepEqual(AbilityComponents.atrocity, ['unboundblaze', 'magmaarmor']);
+		assert.deepEqual(AbilityComponents.unboundblaze, ['dragonize', 'berserk']);
 		const html = getAbilityMechanicsHTML(ability, Dex);
-		for (const name of ['Blazing Monarch', 'Fire Ward']) assert(html.includes('/dt ' + name + ', gen9'));
-		for (const name of ['Proficient', 'Dragonize', 'Magma Armor']) assert(!html.includes('/dt ' + name + ','));
+		for (const name of ['Blazing Monarch', 'Magma Armor']) assert(html.includes('/dt ' + name + ', gen9'));
+		for (const name of ['Proficient', 'Fire Ward']) assert(!html.includes('/dt ' + name + ','));
 	});
 	it('calculator labels match the canonical server display lists', () => {
 		const meta = require('../../dist/sim/custom-calculator').calculatorMetadata();

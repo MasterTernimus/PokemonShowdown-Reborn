@@ -56,7 +56,7 @@ describe('Approved Rivalry passive replacements', () => {
 		assert(!mega.passives.includes('rivalry'));
 	});
 	it('retains existing users and excludes distinct battle forms and pre-evolutions', () => {
-		assert.deepEqual(Dex.species.all().filter(s => s.passives.includes('rivalry')).map(s => s.id).sort(), ['beautifly', 'braviary', 'braviaryhisui', 'delcatty', 'dustox', 'haxorus', 'luxray', 'mandibuzz', 'mightyena', 'mightyenadeso', 'mightyenagrim', 'nidoking', 'nidoqueen', 'pyroar', 'scrafty', 'unfezant', 'unfezantrejuv']);
+		assert.deepEqual(Dex.species.all().filter(s => s.passives.includes('rivalry')).map(s => s.id).sort(), ['beautifly', 'braviary', 'braviaryhisui', 'dustox', 'haxorus', 'luxray', 'mandibuzz', 'mightyena', 'mightyenadeso', 'mightyenagrim', 'nidoking', 'nidoqueen', 'pyroar', 'scrafty', 'unfezant', 'unfezantrejuv']);
 		for (const id of ['shinx', 'luxio', 'wurmple', 'silcoon', 'litleo', 'pidove', 'tranquill', 'luxraymega', 'pyroarmega']) assert(!Dex.species.get(id).passives.includes('rivalry'), id);
 	});
 });

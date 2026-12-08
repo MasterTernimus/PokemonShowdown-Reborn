@@ -44,8 +44,8 @@ describe('Approved third roster pass', () => {
 	it('assigns retained components and removes discarded components without changing Gardevoir', () => {
 		for (const [species, ability, component] of [
 			['Hariyama', 'Stamina', 'Stamina'],
-			['Electivire', 'Galvanic Spirit', 'Vital Spirit'],
-			['Magmortar', 'Volcanic Spirit', 'Vital Spirit'],
+			['Electivire', 'Dynamo Heart', 'Vital Spirit'],
+			['Magmortar', 'Furnace Heart', 'Vital Spirit'],
 			['Galvantula', 'Silk Sights', 'Compound Eyes'],
 			['Ferrothorn', 'Mineral Grip', 'Suction Cups'],
 			['Eelektross', 'Current Coil', 'Swift Swim'],

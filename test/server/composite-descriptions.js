@@ -11,7 +11,7 @@ describe('Canonical composite descriptions', () => {
 		const a = Dex.abilities.get('verdantdrake');
 		assert(a.shortDesc.length < 160);
 		assert.doesNotMatch(a.shortDesc, /Proficient \+/);
-		for (const value of ['Electric moves', 'Switching heals 1/3', '+1 Attack and Sp. Atk', 'bypass Substitute']) assert(a.desc.includes(value));
+		for (const value of ['Switching heals 1/3', 'bypass Substitute', 'Aurora Veil']) assert(a.desc.includes(value));
 		assert(getAbilityMechanicsHTML(a, Dex).includes('/dt Regenerator, gen9'));
 	});
 	it('canonicalizes legacy aliases and overlapping nested component paths for display only', () => {

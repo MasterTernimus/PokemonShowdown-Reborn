@@ -1,5 +1,11 @@
 // A defensive resistance lasts for the entire incoming move, including its later hits.
-const overlays = new WeakMap<Pokemon, { move: ActiveMove, type: string, previousForm?: string, previousTypes: string[], addedType: string }>();
+const overlays = new WeakMap<Pokemon, {
+	move: ActiveMove,
+	type: string,
+	previousForm?: string,
+	previousTypes: string[],
+	addedType: string,
+}>();
 const hits = new WeakMap<Pokemon, ActiveMove>();
 const targets = new WeakMap<ActiveMove, Set<Pokemon>>();
 function silvallyForm(pokemon: Pokemon, type: string) {
@@ -9,7 +15,8 @@ function silvallyForm(pokemon: Pokemon, type: string) {
 }
 
 export function attackArsenal(pokemon: Pokemon, move: ActiveMove) {
-	if (move.category === 'Status' || move.hasBounced || move.flags.futuremove || move.callsMove || move.sourceEffect === 'snatch') return;
+	if (move.category === 'Status' || move.hasBounced || move.flags.futuremove || move.callsMove ||
+		move.sourceEffect === 'snatch') return;
 	const form = silvallyForm(pokemon, move.type);
 	if (!form) {
 		clearAttackForm(pokemon);
@@ -62,8 +69,8 @@ export function beginArsenal(battle: Battle, target: Pokemon, move: ActiveMove) 
 	target.m.adaptiveArsenalUsed = true;
 	const active = battle.activeMove || move;
 	const form = silvallyForm(target, type);
-	overlays.set(target, {move: active, type, previousForm: form && target.species.id,
-		previousTypes: target.types.slice(), addedType: target.addedType});
+	overlays.set(target, { move: active, type, previousForm: form && target.species.id,
+		previousTypes: target.types.slice(), addedType: target.addedType });
 	trackTarget(active, target);
 	if (form) {
 		if (form.id !== target.species.id) target.formeChange(form, target.getAbility());

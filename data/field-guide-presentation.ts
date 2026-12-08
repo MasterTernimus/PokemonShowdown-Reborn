@@ -273,11 +273,13 @@ for (const field of ['burningterrain', 'superheatedterrain', 'dragonsdenterrain'
 	ConciseFieldAbilityNotes[field].wellbakedbody = ['At turn end: +1 Defense.'];
 }
 for (const field of relentlessHuntFields) {
-	const limit = field === 'coldeclipseterrain' ? 80 : 60;
 	(ConciseFieldAbilityNotes[field] ||= {}).relentlesshunt = [
-		`Attacks up to ${limit} base power gain +1 priority and 1.3× power.`,
+		`Attacks up to 60 base power gain +1 priority and 1.3× power.`,
 	];
 }
+(ConciseFieldAbilityNotes.coldeclipseterrain ||= {}).relentlesshunt = [
+	'Attacks up to 80 base power gain +1 priority.',
+];
 for (const field of [
 	'factoryterrain',
 	'shortcircuitterrain',

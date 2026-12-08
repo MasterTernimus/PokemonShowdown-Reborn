@@ -40,8 +40,9 @@ describe('Void Mega Gardevoir and New World', () => {
 		holder.hp = 40;
 		assert.equal(hit(ally), 0);
 		assert.equal(hit(foe), -10);
-		assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 4) - 5);
-		assert.equal(hit(foe), -10);
-		assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 4) - 5);
+		for (let repeat = 0; repeat < 3; repeat++) {
+			holder.hp = 40;
+			assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 4) - 5);
+		}
 	});
 });

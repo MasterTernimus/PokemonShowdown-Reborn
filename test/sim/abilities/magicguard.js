@@ -12,7 +12,7 @@ describe('Magic Guard', () => {
 
 	it(`should prevent all non-attack damage`, () => {
 		battle = common.createBattle([[
-			{ species: 'Magikarp', ability: 'swiftswim', moves: ['splash'] },
+			{ species: 'Feebas', ability: 'swiftswim', moves: ['splash'] },
 			{ species: 'Clefable', ability: 'magicguard', item: 'lifeorb', moves: ['doubleedge', 'mindblown', 'highjumpkick'] },
 		], [
 			{ species: 'Crobat', ability: 'roughskin', moves: ['luckychant', 'spikes', 'toxic', 'protect'] },
@@ -42,7 +42,7 @@ describe('Magic Guard', () => {
 	it('should not be suppressed by Mold Breaker', () => {
 		battle = common.createBattle();
 		battle.setPlayer('p1', { team: [
-			{ species: 'Magikarp', ability: 'swiftswim', moves: ['splash'] },
+			{ species: 'Feebas', ability: 'swiftswim', moves: ['splash'] },
 			{ species: 'Clefable', ability: 'magicguard', moves: ['doubleedge'] },
 		] });
 		battle.setPlayer('p2', { team: [{ species: 'Haxorus', ability: 'moldbreaker', moves: ['stealthrock', 'roar'] }] });

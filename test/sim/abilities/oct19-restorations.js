@@ -166,19 +166,14 @@ describe('October 19 approved restorations', () => {
 		battle.actions.runMove('watergun', q, q.getLocOf(p));
 		assert.equal(p.hp, 3200);
 	});
-	it('Fortress Shell combines Tidal Monarch’s Dual Wield with Stalwart', () => {
-		const [p, q] = setup('Mew', 'Fortress Shell');
+	it('Tidal Crown combines Tidal Monarch with Stalwart', () => {
+		const [p, q] = setup('Mew', 'Tidal Crown');
 		const m = Dex.getActiveMove('waterpulse');
 		battle.runEvent('ModifyMove', p, q, m, m);
-		assert.equal(m.multihit, 2);
+		assert(!m.multihit);
 		assert(m.tracksTarget);
-		assert(p.hasAbility('dualwield'));
-		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 60);
-		p.setAbility('Water Barrage');
-		const n = Dex.getActiveMove('waterpulse');
-		battle.runEvent('ModifyMove', p, q, n, n);
-		assert.equal(n.multihit, 2);
-		assert(p.hasAbility('dualwield'));
+		assert(p.hasAbility('shellarmor'));
+		assert(p.hasAbility('raindish'));
 	});
 	it('Fortress Shell has no chip or residual healing', () => {
 		const [p, q] = setup('Mew', 'Fortress Shell');
@@ -270,17 +265,13 @@ describe('October 19 approved restorations', () => {
 			assert.equal(a.name, name);
 			assert.equal(a, b);
 		}
-		for (const id of [
-			'sceptilemega',
-			'blazikenmega',
-			'swampertmega',
-			'venusaurmega',
-			'blastoisemega',
-		])
-			assert.deepEqual(Dex.species.get(id).passives, ['proficient']);
+		for (const [id, passive] of Object.entries({
+			sceptilemega: 'lightningrod', blazikenmega: 'speedboost', swampertmega: 'swiftswim',
+			venusaurmega: 'toxicsink', blastoisemega: 'megalauncher',
+		})) assert.deepEqual(Dex.species.get(id).passives, [passive]);
 	});
 	it('Raging Thicket redirects Electric once, keeps regeneration, and gains Infiltrator without Limber', () => {
-		const [p, q] = setup('Mew', 'Raging Thicket', true);
+		const [p, q] = setup('Sceptile-Mega', 'Raging Thicket', true);
 		const ally = battle.p1.active[1],
 			hp = ally.hp;
 		battle.actions.runMove('thunderbolt', q, q.getLocOf(ally));
@@ -289,7 +280,8 @@ describe('October 19 approved restorations', () => {
 		assert.equal(p.boosts.spa, 1);
 		p.boosts.atk = p.boosts.spa = 0;
 		battle.field.terrain = 'electricterrain';
-		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
+		const { passiveEffect, passiveState } = require('../../../dist/sim/species-passives');
+		battle.singleEvent('Start', passiveEffect(battle, 'lightningrod'), passiveState(p, 'lightningrod'), p);
 		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.boosts.spa, 1);
 		const m = Dex.getActiveMove('tackle');
@@ -368,13 +360,13 @@ describe('October 19 approved restorations', () => {
 		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('aurasphere'), 100), 130);
 	});
 	for (const [species, ability, attack] of [
-		['Electabuzz','Dynamo Heart','thunderbolt'], ['Electivire','Dynamo Heart','thunderpunch'],
-		['Magmar','Furnace Heart','firepunch'], ['Magmortar','Furnace Heart','flamethrower'],
+		['Electabuzz', 'Dynamo Heart', 'thunderbolt'], ['Electivire', 'Dynamo Heart', 'thunderpunch'],
+		['Magmar', 'Furnace Heart', 'firepunch'], ['Magmortar', 'Furnace Heart', 'flamethrower'],
 	]) it(species + ' powers up on its elemental hit once per entry, independently of Mega Punch and Mega Kick', () => {
 		const [p, q] = setup(species, ability);
 		q.hp = q.maxhp = q.baseMaxhp = 5000;
 		const use = (id, target = q) => {
-			battle.actions.useMove({...Dex.getActiveMove(id), accuracy: true}, p, {target});
+			battle.actions.useMove({ ...Dex.getActiveMove(id), accuracy: true }, p, { target });
 			const used = battle.activeMove;
 			battle.clearActiveMove();
 			return used;
@@ -400,7 +392,7 @@ describe('October 19 approved restorations', () => {
 	});
 	it('keeps the updated move accuracy, power and secondary effects', () => {
 		for (const [id, power, accuracy] of [
-			['megapunch',90,100], ['megakick',120,90], ['rollingkick',60,100], ['smog',50,95], ['constrict',55,100],
+			['megapunch', 90, 100], ['megakick', 120, 90], ['rollingkick', 60, 100], ['smog', 50, 95], ['constrict', 55, 100],
 		]) {
 			const move = Dex.moves.get(id);
 			assert.equal(move.basePower, power, id);
@@ -409,7 +401,7 @@ describe('October 19 approved restorations', () => {
 		assert.equal(Dex.moves.get('rollingkick').secondary.chance, 30);
 		assert.equal(Dex.moves.get('smog').secondary.chance, 40);
 		const [p, q] = setup('Mew', 'No Ability');
-		battle.actions.useMove('constrict', p, {target: q});
+		battle.actions.useMove('constrict', p, { target: q });
 		assert.equal(q.boosts.spe, -1);
 	});
 	it('Crosswire is Iron Fist plus Inner Focus without storing punch charges', () => {

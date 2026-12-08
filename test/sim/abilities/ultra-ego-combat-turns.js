@@ -26,7 +26,7 @@ describe('Ultra Ego combat turns', () => {
 		assert.equal(mon.boosts.spa, expected);
 	}
 
-	for (const ability of ['Ultra Ego', 'Dusk Ego', 'Burning Ego', 'Perfect Ego', 'Terra Ascendant', 'Unleashed Ego']) {
+	for (const ability of ['Ultra Ego', 'Dusk Ego', 'Perfect Ego', 'Unleashed Ego']) {
 		it(`${ability} boosts on the first surviving hit and the next hit after the cooldown`, () => {
 			const [user, foe] = setup(ability);
 			battle.actions.useMove('nightshade', user, { target: foe });

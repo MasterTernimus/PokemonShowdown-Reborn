@@ -328,7 +328,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	ragingcurrent: 'Combines the listed abilities.',
 	toxicbloom: 'Verdant Monarch; all moves have 1.1x accuracy.',
 	siegelauncher: November16BalanceDescriptions.siegelauncher.shortDesc,
-	calderacore: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
+	calderacore: 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.',
 	froststalker: 'Combines the listed abilities.',
 	perfectstriker:
 		'1.4x kicks and 1.3x same-type power; moves by/against it always hit; changes type before moves.',
@@ -341,7 +341,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	supersweetsyrup:
 		"On switch-in, lowers adjacent foes' evasiveness 1 stage; attackers are Embargoed for 5 turns.",
 	railguncircuit: 'Lightning Rod. Special Electric hits break Light Screen and Aurora Veil.',
-	razorcurrent: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+	razorcurrent: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.',
 	rainsovereign:
 		'Eight-turn Rain; Electric/Water/Flying STAB; matching hits heal an ally once per turn.',
 	toxicrenewal: 'Adaptability. The first eligible single-target Poison hit each entry poisons its foe.',
@@ -466,7 +466,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	ringmaster: 'First Dark hit each entry Taunts the foe for 2 turns.',
 	unyielding: 'Inner Focus; opponents cannot force it to switch.',
 	calculatedshot: 'Water attacks gain +1 critical-hit stage and the highest normal damage roll.',
-	falsebouquet: 'First Flower Trick hit each entry attempts Leech Seed.',
+	falsebouquet: 'Magician + Prankster. Flower Trick heals 1/16 HP and can seed a foe once per entry.',
 	darkdominion: 'Dark hits Heal Block surviving foes for 2 turns.',
 	savageresolve: 'Surviving a qualifying foe move while statused gives +1 Speed once per entry.',
 	pulsefiltration: 'Also absorbs Poison moves; transforms Underwater into Murkwater.',
@@ -704,8 +704,8 @@ Object.assign(AbilityDisplaySummaries, {
 	hauntingveil: 'Cursed Body + Infiltrator.',
 	parentalbond: 'Mold Breaker; eligible attacks hit twice; stronger contact moves; hits Ghosts.',
 	ironwill: 'Prism Armor, Self-Sufficient and Whiplash.',
-	calderacore: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
-	razorcurrent: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+	calderacore: 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.',
+	razorcurrent: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.',
 });
 
 AbilityDisplaySummaries.solartrap = 'Automatic Stockpiles/releases; draining moves hurt their user.';
@@ -1151,4 +1151,6 @@ for (const id of [...starsCompositeIds, 'keystoneseal']) {
 }
 for (const id of StarterPackageTextIds) AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
 
-for (const id of ['lunarorbit', 'stormbell', 'ironwill']) AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
+for (const id of ['lunarorbit', 'stormbell', 'ironwill']) {
+	AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
+}

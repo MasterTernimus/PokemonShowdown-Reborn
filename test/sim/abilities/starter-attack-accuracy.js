@@ -20,7 +20,7 @@ describe('Starter chip replaced by move accuracy', () => {
 		'Sun Sovereign', 'Blazing Crown', 'Water Barrage', 'Bombardment', 'Tidal Crown',
 	];
 	for (const ability of abilities) {
-		const hasAccuracyBonus = !['Pollen Bloom', 'Sun Sovereign', 'Unbound Blaze', 'Atrocity'].includes(ability);
+		const hasAccuracyBonus = ['Verdant Crown', 'Blazing Crown', 'Tidal Crown'].includes(ability);
 		it(ability + ' applies its current accuracy to damaging and status moves', () => {
 			const [p, q] = setup(ability);
 			for (const id of ['tackle', 'hydropump', 'hypnosis', 'sleeppowder']) {
@@ -37,20 +37,20 @@ describe('Starter chip replaced by move accuracy', () => {
 				const mons = setup(ability, format), p = mons[0];
 				p.hp = 800;
 				for (let turn = 0; turn < 3; turn++) battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
-				assert.equal(p.hp, 800);
+				assert.equal(p.hp, ability === 'Virulence' ? 1100 : 800);
 				for (const mon of mons.slice(1)) assert.equal(mon.hp, 1600);
 			});
 		}
 	}
 	for (const ability of ['Water Barrage', 'Bombardment']) {
-		it(ability + ' boosts both independent Zap Cannon checks once', () => {
+		it(ability + ' uses ordinary Zap Cannon accuracy once', () => {
 			const [p, q] = setup(ability), rolls = [];
 			battle.randomChance = (n, d) => { if (d === 100) rolls.push(n); return true; };
 			const move = Dex.getActiveMove('zapcannon');
 			move.willCrit = false;
 			battle.actions.useMove(move, p, { target: q });
 			battle.clearActiveMove();
-			assert.deepEqual(rolls.filter(n => n !== 100), [55, 55]);
+			assert.deepEqual(rolls.filter(n => n !== 100), [50]);
 			assert(q.hp < 1600);
 		});
 	}

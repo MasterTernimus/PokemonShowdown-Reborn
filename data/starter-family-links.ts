@@ -79,6 +79,9 @@ export function installStarterLinks(a: AbilityDataTable) {
 			);
 		};
 	}
+}
+
+export function installKalosCounters(a: AbilityDataTable) {
 	for (const [id, type] of Object.entries(KalosElements)) {
 		const beforeMove = a[id as ID].onModifyMove;
 		const beforePower = a[id as ID].onBasePower;

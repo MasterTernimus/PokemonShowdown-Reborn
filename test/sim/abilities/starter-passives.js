@@ -222,15 +222,15 @@ describe('Starter species passives', () => {
 		p.addVolatile('gastroacid');
 		assert.equal(event(p, t), 100);
 	});
-	it('Skill Swap and Role Play change only active ability', () => {
+	it('Skill Swap trades selected abilities and passives, and Role Play preserves the received passive', () => {
 		const [p, t] = start('Charizard', 'Run Away');
 		t.setAbility('Water Absorb');
 		battle.actions.useMove('skillswap', p, { target: t });
 		assert.equal(p.ability, 'waterabsorb');
-		assert.deepEqual(p.getPassives(), ['blaze']);
-		assert.deepEqual(t.getPassives(), ['synchronize']);
+		assert.deepEqual(p.getPassives(), ['synchronize']);
+		assert.deepEqual(t.getPassives(), ['blaze']);
 		battle.actions.useMove('roleplay', t, { target: p });
-		assert.deepEqual(t.getPassives(), ['synchronize']);
+		assert.deepEqual(t.getPassives(), ['blaze']);
 	});
 	it('preserves current-type Proficient and excludes off-type moves', () => {
 		const [p, t] = start('Greninja-Bond');

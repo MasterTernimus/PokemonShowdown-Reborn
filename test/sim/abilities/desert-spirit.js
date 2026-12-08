@@ -70,9 +70,9 @@ describe('Flygonite and Desert Spirit', () => {
 	});
 
 	function startPivot(team = true) {
-		const flygon = {species: 'Flygon', item: 'Flygonite', moves: ['bugbuzz', 'uturn', 'batonpass', 'splash']};
-		const filler = {species: 'Mew', ability: 'No Ability', moves: ['splash', 'protect']};
-		battle = common.createBattle({formatid: 'gen9nofieldsinglesgame'}, [[flygon, ...(team ? [filler] : [])], [filler]]);
+		const flygon = { species: 'Flygon', item: 'Flygonite', moves: ['bugbuzz', 'uturn', 'batonpass', 'splash'] };
+		const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash', 'protect'] };
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[flygon, ...(team ? [filler] : [])], [filler]]);
 		battle.makeChoices(team ? 'team 12' : 'team 1', 'team 1');
 		battle.makeChoices('move splash mega', 'move splash');
 		const user = battle.p1.active[0];

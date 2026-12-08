@@ -24,13 +24,13 @@ describe('Empoleon and Empoleon-Mega', () => {
 		battle.makeChoices('move splash mega', 'move splash');
 		assert.equal(empoleon.species.name, 'Empoleon-Mega-Y');
 		assert.equal(empoleon.ability, 'emperorsresolve');
-		assert.deepEqual(empoleon.getPassives(), ['proficient']);
+		assert.deepEqual(empoleon.getPassives(), ['swiftswim']);
 		assert(!empoleon.hasAbility('slushrush'));
 		for (const component of ['competitive', 'swiftswim']) {
-			assert(empoleon.hasAbility(component), component);
+			assert(empoleon.hasAbilityOrPassive(component), component);
 		}
 		const waterMove = battle.dex.getActiveMove('surf');
-		assert.equal(battle.runEvent('BasePower', empoleon, battle.p2.active[0], waterMove, 100), 130);
+		assert.equal(battle.runEvent('BasePower', empoleon, battle.p2.active[0], waterMove, 100), 100);
 		assert.equal(battle.runEvent('ModifySpe', empoleon, null, null, 100), 100);
 		battle.field.setWeather('raindance');
 		assert.equal(battle.runEvent('ModifySpe', empoleon, null, null, 100), 200);

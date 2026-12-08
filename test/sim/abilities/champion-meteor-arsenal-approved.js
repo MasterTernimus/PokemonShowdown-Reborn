@@ -104,7 +104,7 @@ describe('Champion Meteor and Adaptive Arsenal approved', () => {
 		hit(q, p, 'tackle');
 		assert.equal(p.species.id, 'silvallyice');
 		p.removeVolatile('protect');
-		hit(q, p, 'tackle', {multihit: 3});
+		hit(q, p, 'tackle', { multihit: 3 });
 		assert.equal(p.species.id, 'silvally');
 		assert.deepEqual(p.getTypes(), ['Normal']);
 		hit(p, q, 'surf');

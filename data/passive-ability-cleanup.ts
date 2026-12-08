@@ -771,9 +771,8 @@ SharedPassiveAbilityDescriptions.auramaster = {
 };
 SharedPassiveAbilityDescriptions.predator = {
 	passive: 'contrary',
-	shortDesc:
-		'1.3x timing power; 1.5x on rocky fields or against authority/Ultra abilities; no stacking.',
-	desc: "Against active Ultra Ego, Ultra Instinct or composites containing them, attacks have 1.5x power, ignore positive Defense/Sp. Def stages and bypass only Ultra incoming-damage reductions. Against Neutralization, or Royal Decree/Empress while no Neutralization is active, attacks have 1.5x power. Otherwise, newly switched or pending-action targets take 1.3x power, or 1.5x on Mountain, Snowy Mountain and Rocky. Fairy Tale, Dragon's Den and Big Top use 1.3x. These bonuses replace one another; Predator never adds more than 1.5x power. Negative defensive stages, unrelated ability effects, screens, Substitute, Protect, type immunities and post-hit healing remain. The Ultra matchup is disabled by ordinary component suppression and Bewitched Woods, Haunted or Holy Terrain.",
+	shortDesc: '1.3x power against fresh or pending foes. Up to 1.5x on rocky fields or against authority.',
+	desc: 'Attacks have 1.3x power against a foe that just switched in or still has a move queued, rising to 1.5x on Mountain, Snowy Mountain and Rocky. Against Neutralization, or Royal Decree or Empress while Neutralization is absent, attacks have 1.5x power. Only the highest bonus applies.',
 };
 // Approved Kalos/Alola recipients; unrelated holders retain their original packages.
 Object.assign(SharedPassiveComponents, {

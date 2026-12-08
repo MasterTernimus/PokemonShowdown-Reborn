@@ -36,10 +36,10 @@ describe('Sceptile and Verdant Drake', () => {
 		const sceptile = battle.p1.active[0];
 		battle.makeChoices('move splash mega', 'move splash');
 		assert.equal(sceptile.ability, 'verdantdrake');
-		assert.deepEqual(sceptile.getPassives(), ['proficient']);
+		assert.deepEqual(sceptile.getPassives(), ['lightningrod']);
 		assert(!sceptile.hasAbility('dualwield'));
 		for (const component of ['infiltrator', 'regenerator', 'lightningrod']) {
-			assert(sceptile.hasAbility(component), component);
+			assert(sceptile.hasAbilityOrPassive(component), component);
 		}
 		const hp = sceptile.hp;
 		battle.makeChoices('move splash', 'move thunderbolt');

@@ -22,14 +22,14 @@ describe('Final starter/insect revision and settled passive choices', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('uses only Proficient on exactly 28 explicit gimmick records and family traits on the remaining 49', () => {
+	it('uses Proficient on the approved Battle Bond and Rift forms and the designated passive elsewhere', () => {
 		const { StarterPassives, ProficientPassiveForms } = require('../../../dist/data/starter-passives'), rev = require('./passive-revision-approved.json');
-		assert.deepEqual([...ProficientPassiveForms].sort(), rev.proficientForms.flatMap(id => id === 'empoleonmega' ? ['empoleonmegax', 'empoleonmegay'] : [id]).sort());
+		assert.deepEqual([...ProficientPassiveForms].sort(), ['greninjaash', 'greninjabond', 'torterrarift', 'torterrariftshatter']);
 		assert.equal(Object.keys(StarterPassives).length, 77);
 		for (const [id, p] of Object.entries(StarterPassives))
-			assert.deepEqual(p, (rev.proficientForms.includes(id) || ['empoleonmegax', 'empoleonmegay'].includes(id)) ? ['proficient'] : [id.match(/^(charizard|typhlosion|blaziken|infernape|emboar|delphox|incineroar|cinderace|skeledirge)/) ? 'blaze' : id.match(/^(blastoise|feraligatr|swampert|empoleon|samurott|greninja|primarina|inteleon|quaquaval)/) ? 'torrent' : 'overgrow']);
+			assert.deepEqual(p, require('./passive-approval-overlays').current(id, [id.match(/^(charizard|typhlosion|blaziken|infernape|emboar|delphox|incineroar|cinderace|skeledirge)/) ? 'blaze' : id.match(/^(blastoise|feraligatr|swampert|empoleon|samurott|greninja|primarina|inteleon|quaquaval)/) ? 'torrent' : 'overgrow']), id);
 		for (const [id, p] of Object.entries(rev.overrides))
-			assert.deepEqual(Dex.species.get(id).passives, p, id);
+			assert.deepEqual(Dex.species.get(id).passives, require('./passive-approval-overlays').current(id, p), id);
 	});
 	it('Spiral loses Shield Dust and retains normal Lunge without Infiltrator and with Power Drill', () => {
 		const [p, t] = setup();

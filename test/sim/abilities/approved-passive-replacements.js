@@ -11,9 +11,10 @@ describe('Approved 38 standalone passive-slot replacements', () => {
 		assert.deepEqual(SpeciesPassives, expectedPassives);
 		assert.equal(Object.keys(SpeciesPassives).length, Object.keys(expectedPassives).length);
 		assert.equal(Object.values(SpeciesPassives).filter(p => p.length).length, Object.values(expectedPassives).filter(p => p.length).length);
-		assert.equal(Object.keys(StarterPassives).length, 77); assert.equal(ProficientPassiveForms.size, 28);
+		assert.equal(Object.keys(StarterPassives).length, 77); assert.deepEqual([...ProficientPassiveForms].sort(), ['greninjaash', 'greninjabond', 'torterrarift', 'torterrariftshatter']);
 		for (const [family, ids] of Object.entries(StarterFamilies)) for (const id of ids) {
-			assert.deepEqual(StarterPassives[id], ProficientPassiveForms.has(id) ? ['proficient'] : [family]);
+			const expectedStarter = id.includes('mega') ? expectedPassives[id] : ProficientPassiveForms.has(id) ? ['proficient'] : [family];
+			assert.deepEqual(StarterPassives[id], expectedStarter, id);
 			assert.deepEqual(Dex.species.get(id).passives, expectedPassives[id] || StarterPassives[id], id);
 		}
 		assert.equal(replacements.length, 38);

@@ -1753,7 +1753,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	razorcurrent: {
 		name: 'Razor Current',
 		desc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
-		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.',
 	},
 	rainsovereign: {
 		name: 'Rain Sovereign',
@@ -3878,7 +3878,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	calderacore: {
 		name: 'Caldera Core',
 		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
-		shortDesc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
+		shortDesc: 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.',
 	},
 	soulsiphon: {
 		name: 'Soul Siphon',
@@ -5350,11 +5350,11 @@ Object.assign(AbilitiesText, {
 	},
 	calderacore: {
 		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
-		shortDesc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
+		shortDesc: 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.',
 	},
 	razorcurrent: {
 		desc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
-		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.',
 	},
 });
 
@@ -5874,7 +5874,11 @@ Object.assign(AbilitiesText.emperorsresolve, EmpoleonDescriptions.emperorsresolv
 for (const id of ['serenegrace', 'fortunatewing', 'voidomen', 'lunarorbit'])
 	Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
 
-AbilitiesText.hauntedwick = {name: "Haunted Wick", shortDesc: "Surviving the first opposing attack each entry gives +1 Sp. Atk.", desc: "Once per switch-in, gains +1 Sp. Atk after the first opposing damaging move aimed at it finishes, if it survives. A miss, immunity or Protect still counts."};
+AbilitiesText.hauntedwick = {
+	name: "Haunted Wick",
+	shortDesc: "Surviving the first opposing attack each entry gives +1 Sp. Atk.",
+	desc: "Once per switch-in, gains +1 Sp. Atk after the first opposing damaging move aimed at it finishes, if it survives. A miss, immunity or Protect still counts.",
+};
 for (const [id, text] of Object.entries(PlainLanguageAbilityDescriptions))
 	Object.assign(AbilitiesText[id as ID], text);
 
@@ -6015,8 +6019,8 @@ AbilitiesText.calderacharge = { name: 'Caldera Charge', start: "  Pressure built
 AbilitiesText.calderaready = { name: 'Caldera Ready', start: "  [POKEMON]'s caldera is ready to erupt!" };
 AbilitiesText.hexpressure = { name: 'Hex Pressure 1/2', start: "  [POKEMON]'s hex began to kindle!" };
 AbilitiesText.hexpressureready = { name: 'Hex Pressure 2/2', start: "  [POKEMON]'s hex is fully charged!" };
-AbilitiesText.flyingstab = {name: 'Flying STAB', ...AbilityDescriptionOverrides.flyingstab};
-AbilitiesText.blazemastery = {name: 'Blaze Mastery', ...AbilityDescriptionOverrides.blazemastery};
+AbilitiesText.flyingstab = { name: 'Flying STAB', ...AbilityDescriptionOverrides.flyingstab };
+AbilitiesText.blazemastery = { name: 'Blaze Mastery', ...AbilityDescriptionOverrides.blazemastery };
 for (const id of [
 	'toxicbloom', 'atrocity', 'draconicforce', 'primalego', 'terraresolve', 'burningspirit',
 	'monarchofice', 'emperorsresolve', 'burningego', 'queensguard', 'shadowcurrent',
@@ -6026,4 +6030,6 @@ for (const id of [
 
 for (const id of StarterPackageTextIds) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
 
-for (const id of ['lunarorbit', 'stormbell', 'ironwill']) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
+for (const id of ['lunarorbit', 'stormbell', 'ironwill']) {
+	Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
+}

@@ -15,7 +15,7 @@ describe('Alakazam alternate Mega Evolution', () => {
 				assert.equal(mon.canMegaEvo, expected);
 				battle.makeChoices('move splash mega', 'move splash');
 				assert.equal(mon.species.name, expected);
-				assert.deepEqual(mon.types, ['Psychic', 'Dark']);
+				assert.deepEqual(mon.types, ['Psychic']);
 				assert.equal(mon.ability, 'perfectforesight');
 				assert(!mon.canMegaEvo);
 			} finally {

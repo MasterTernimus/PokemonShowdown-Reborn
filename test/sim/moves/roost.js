@@ -52,7 +52,7 @@ describe('Roost', () => {
 	it('should suppress Flying type yet to be acquired this turn', () => {
 		battle = common.createBattle({ gameType: 'doubles' });
 		battle.setPlayer('p1', { team: [
-			{ species: "Pidgeot", item: 'laggingtail', ability: 'victorystar', moves: ['aircutter'] },
+			{ species: "Pidgeotto", item: 'laggingtail', ability: 'victorystar', moves: ['aircutter'] },
 			{ species: "Gligar", item: 'laggingtail', ability: 'immunity', moves: ['earthquake'] },
 		] });
 		battle.setPlayer('p2', { team: [

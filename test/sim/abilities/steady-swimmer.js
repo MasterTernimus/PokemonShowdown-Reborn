@@ -119,13 +119,13 @@ describe('Seaking confusion-only Steady Swimmer', () => {
 		assert(!p.getPassives().includes('steadyswimmer'));
 		assert(p.addVolatile('confusion', t));
 	});
-	it('copying and swapping only the selected ability never transfers the species passive', () => {
+	it('Skill Swap transfers Steady Swimmer and its confusion protection', () => {
 		const [p, t] = setup('Seaking', 'Pressure');
 		battle.actions.useMove('skillswap', p, { target: t });
-		assert.deepEqual(p.getPassives(), ['steadyswimmer']);
-		assert.deepEqual(t.getPassives(), []);
-		assert(t.addVolatile('confusion', p));
-		assert(!p.addVolatile('confusion', t));
+		assert.deepEqual(p.getPassives(), []);
+		assert.deepEqual(t.getPassives(), ['steadyswimmer']);
+		assert(!t.addVolatile('confusion', p));
+		assert(p.addVolatile('confusion', t));
 	});
 	it('duplicate selected Steady Swimmer emits one prevention event', () => {
 		const [p, t] = setup('Seaking', 'Steady Swimmer');

@@ -966,7 +966,7 @@ AbilityComponents.emperorsresolve = ['competitive'];
 AbilityComponents.queensguard = ['shedskin', 'intimidate'];
 AbilityComponents.shadowcurrent = ['anticipation', 'infiltrator'];
 AbilityComponents.perfectstriker = ['striker', 'libero'];
-AbilityComponents.falsebouquet = ['prankster'];
+AbilityComponents.falsebouquet = ['magician', 'prankster'];
 AbilityComponents.plasmaeruption = [];
 AbilityComponents.unboundblaze = ['dragonize', 'berserk'];
 AbilityComponents.atrocity = ['unboundblaze', 'magmaarmor'];
@@ -986,7 +986,6 @@ AbilityComponents.coldexpertise = ['oblivious', 'thickfat'];
 AbilityComponents.oldnorth = ['icebody', 'icescales', 'technician'];
 AbilityComponents.glacialprime = ['slushrush', 'refrigerate'];
 
-
 AbilityComponents.apexpredator = ['windrider', 'toughclaws'];
 
 AbilityComponents.carryon = ['innerfocus', 'healer'];
@@ -1004,7 +1003,6 @@ import { HitmonComponents } from './hitmon-rework';
 Object.assign(AbilityComponents, HitmonComponents);
 
 AbilityComponents.oraclesrefrain = ['soundproof'];
-
 
 AbilityComponents.imperialedge = AbilityComponents.exalt;
 delete AbilityComponents.exalt;

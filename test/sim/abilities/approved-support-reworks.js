@@ -108,7 +108,7 @@ describe('Approved support ability reworks', () => {
 	});
 	it('Blooming Sun contains full Mega Sol and Flower Veil without Invigorate', () => {
 		const a = Dex.abilities.get('bloomingsun');
-		for (const part of ['megasol', 'flowerveil'])
+		for (const part of ['flowerveil'])
 			for (const k of Object.keys(Dex.abilities.get(part)).filter(k => k.startsWith('on')))
 				assert(k in a, k);
 		assert(!a.onAnyTryHeal);
@@ -172,11 +172,11 @@ describe('Support rework entry and suppression boundaries', () => {
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		assert.equal(ally.hp, 1 + Math.floor(ally.baseMaxhp / 4));
 	});
-	it('both Mega Meganium forms retain Proficient and their approved Eruptions', () => {
+	it('both Mega Meganium forms retain Mega Sol and their approved Eruptions', () => {
 		for (const id of ['meganiummega', 'meganiummegay']) {
 			const s = Dex.species.get(id);
 			assert(s.exists);
-			assert.deepEqual(s.passives, ['proficient']);
+			assert.deepEqual(s.passives, ['megasol']);
 			assert.equal(s.abilities[0], id === 'meganiummegay' ? 'Solar Eruption' : 'Verdant Eruption');
 		}
 	});

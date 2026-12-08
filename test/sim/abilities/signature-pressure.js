@@ -1,16 +1,16 @@
 'use strict';
 const assert = require('node:assert/strict');
 const common = require('../../common');
-const {Dex, TeamValidator} = require('../../../dist/sim');
+const { Dex, TeamValidator } = require('../../../dist/sim');
 
 describe('Signature pressure and roster updates', () => {
 	let battle;
 	afterEach(() => { battle?.destroy(); battle = null; });
 	function setup(form) {
 		const species = Dex.species.get(form);
-		const filler = {species: 'Mew', ability: 'No Ability', moves: ['swordsdance']};
-		battle = common.createBattle({gameType: 'doubles'}, [
-			[{species: species.battleOnly || species.baseSpecies, moves: ['swordsdance']}, filler, filler], [filler, filler, filler],
+		const filler = { species: 'Mew', ability: 'No Ability', moves: ['swordsdance'] };
+		battle = common.createBattle({ gameType: 'doubles' }, [
+			[{ species: species.battleOnly || species.baseSpecies, moves: ['swordsdance'] }, filler, filler], [filler, filler, filler],
 		]);
 		const [p, ally] = battle.p1.active;
 		p.formeChange(form, Dex.items.get(species.requiredItem), true);
@@ -18,8 +18,8 @@ describe('Signature pressure and roster updates', () => {
 		return [p, battle.p2.active[0], ally];
 	}
 	function hit(p, t, id, extra = {}) {
-		const move = Object.assign(Dex.getActiveMove(id), {accuracy: true, willCrit: false, secondaries: null}, extra);
-		battle.actions.useMove(move, p, {target: t});
+		const move = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false, secondaries: null }, extra);
+		battle.actions.useMove(move, p, { target: t });
 		battle.clearActiveMove();
 	}
 	it('Mega Absol Z banks Ill Omen and disables one surviving foe’s item for two turns', () => {
@@ -30,7 +30,7 @@ describe('Signature pressure and roster updates', () => {
 		hit(p, ally, 'bite'); hit(p, t, 'tackle'); hit(p, t, 'darkpulse');
 		t.addVolatile('protect'); hit(p, t, 'bite'); t.removeVolatile('protect');
 		assert(!p.volatiles.illomencharge);
-		hit(p, t, 'bite', {multihit: 3}); assert(p.volatiles.illomencharge); assert(!p.volatiles.illomenready);
+		hit(p, t, 'bite', { multihit: 3 }); assert(p.volatiles.illomencharge); assert(!p.volatiles.illomenready);
 		hit(p, t, 'slash'); assert(p.volatiles.illomenready);
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 		assert.equal(p.getSwitchRequestData().bankedPressure, 2);
@@ -145,7 +145,7 @@ describe('Signature pressure and roster updates', () => {
 			hit(p, t, 'ember');
 			t.removeVolatile('protect');
 			assert(!p.volatiles.forgecharge);
-			hit(p, t, 'ember', {multihit: 3});
+			hit(p, t, 'ember', { multihit: 3 });
 			assert(p.volatiles.forgecharge);
 			hit(p, t, 'ember');
 			hit(p, t, 'ember');
@@ -155,7 +155,7 @@ describe('Signature pressure and roster updates', () => {
 			assert(p.volatiles.forgeready);
 			p.boosts.def = -1;
 			p.boosts.spd = 2;
-			const {atk, spa} = p.boosts;
+			const { atk, spa } = p.boosts;
 			hit(p, t, 'closecombat');
 			assert.equal(p.boosts.def, -1);
 			assert.equal(p.boosts.spd, 1);
@@ -177,7 +177,7 @@ describe('Signature pressure and roster updates', () => {
 		assert(!p.volatiles.jetstreamcharge);
 		hit(p, ally, 'tackle');
 		assert(!p.volatiles.jetstreamcharge);
-		hit(p, t, 'tackle', {multihit: 2});
+		hit(p, t, 'tackle', { multihit: 2 });
 		assert(p.volatiles.jetstreamcharge);
 		hit(p, t, 'airslash');
 		assert(!p.volatiles.jetstreamready);
@@ -186,7 +186,7 @@ describe('Signature pressure and roster updates', () => {
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 		assert(p.volatiles.jetstreamcharge);
 		t.addVolatile('substitute');
-		hit(p, t, 'dragonclaw', {damage: 10});
+		hit(p, t, 'dragonclaw', { damage: 10 });
 		assert(!p.volatiles.jetstreamready);
 		t.removeVolatile('substitute');
 		hit(p, t, 'dragonclaw');
@@ -213,8 +213,8 @@ describe('Signature pressure and roster updates', () => {
 		}
 		charge();
 		charge();
-		const strike = {damage: 100, multihit: 3};
-		hit(ally, p, 'tackle', {damage: 100});
+		const strike = { damage: 100, multihit: 3 };
+		hit(ally, p, 'tackle', { damage: 100 });
 		assert(p.volatiles.aftershockguard);
 		p.addVolatile('protect');
 		hit(t, p, 'tackle', strike);
@@ -224,7 +224,7 @@ describe('Signature pressure and roster updates', () => {
 		hit(t, p, 'tackle', strike);
 		assert.equal(before - p.hp, 225);
 		assert(!p.volatiles.aftershockguard);
-		hit(t, p, 'tackle', {damage: 100});
+		hit(t, p, 'tackle', { damage: 100 });
 		assert.equal(before - p.hp, 325);
 		charge();
 		hit(p, t, 'hypervoice');
@@ -238,7 +238,7 @@ describe('Signature pressure and roster updates', () => {
 		p.hp = 8000;
 		hit(p, t, 'seedbomb');
 		assert(!p.volatiles.bastioncharge);
-		for (const [shield, stage] of [['spikyshield','bastioncharge'], ['protect','bastionready']]) {
+		for (const [shield, stage] of [['spikyshield', 'bastioncharge'], ['protect', 'bastionready']]) {
 			p.addVolatile(shield, p, Dex.moves.get(shield));
 			hit(t, p, 'tackle');
 			assert(p.volatiles[stage]);
@@ -254,13 +254,13 @@ describe('Signature pressure and roster updates', () => {
 	it('validates all coverage grants and Alakazam removals for base and Mega forms', () => {
 		for (const format of ['gen9nofieldsinglesgame', 'gen9dragonsden']) {
 			const validator = TeamValidator.get(format);
-			for (const form of ['alakazam','alakazammega']) {
+			for (const form of ['alakazam', 'alakazammega']) {
 				const species = Dex.species.get(form);
 				assert.deepEqual(species.types, ['Psychic']);
-				for (const move of ['darkpulse','snarl']) assert(validator.checkCanLearn(Dex.moves.get(move), species));
+				for (const move of ['darkpulse', 'snarl']) assert(validator.checkCanLearn(Dex.moves.get(move), species));
 				assert.equal(validator.checkCanLearn(Dex.moves.get('psychic'), species), null);
 			}
-			for (const [form, moves] of [['aurorus',['dazzlinggleam','moonblast']], ['tyrantrum',['hardpress']]]) {
+			for (const [form, moves] of [['aurorus', ['dazzlinggleam', 'moonblast']], ['tyrantrum', ['hardpress']]]) {
 				for (const id of [form, form + 'mega']) for (const move of moves) {
 					assert.equal(validator.checkCanLearn(Dex.moves.get(move), Dex.species.get(id)), null);
 				}

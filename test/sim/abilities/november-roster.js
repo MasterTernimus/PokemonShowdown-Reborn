@@ -180,9 +180,6 @@ describe('November roster and starter families', () => {
 		['Guardian Shield', 'seedbomb'],
 		['Guardian Flame', 'flamethrower'],
 		['Guardian Tide', 'surf'],
-		['Aegis Shield', 'seedbomb'],
-		['Aegis Flame', 'flamethrower'],
-		['Aegis Tide', 'surf'],
 	]) {
 		it(ability + ' stores and consumes one matching counterattack', () => {
 			const [p, q] = start(ability);
@@ -197,6 +194,17 @@ describe('November roster and starter families', () => {
 			assert(!p.volatiles.guardiancounter);
 			q.hp = 4096;
 			assert.equal(hit(p, q, attack).damage, baseline);
+		});
+	}
+	for (const [ability, attack] of [['Aegis Shield', 'energyball'], ['Aegis Flame', 'flamethrower'], ['Aegis Tide', 'surf']]) {
+		it(ability + ' can spend its Aegis charge after the Pressure rework', () => {
+			const [p, q] = start(ability);
+			p.addVolatile('protect');
+			hit(q, p, 'tackle');
+			assert(p.volatiles.guardiancounter);
+			p.removeVolatile('protect');
+			hit(p, q, attack);
+			assert(!p.volatiles.guardiancounter);
 		});
 	}
 	for (const ability of ['Rain Rhythm', 'Live Circuit'])

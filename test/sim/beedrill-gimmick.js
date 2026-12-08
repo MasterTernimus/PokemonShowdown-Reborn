@@ -7,7 +7,7 @@ describe('Beedrill Mega after a teammate Z-Move', () => {
 	it('keeps the second gimmick available in Doubles Water Surface', () => {
 		const battle = common.createBattle({ formatid: 'gen9doubleswatersurface' }, [[
 			{ species: 'Crobat', item: 'Poisonium Z', moves: ['crosspoison'] },
-			{ species: 'Magikarp', moves: ['splash'] },
+			{ species: 'Goldeen', level: 1, moves: ['splash'] },
 			{ species: 'Beedrill', item: 'Beedrillite', ability: 'Sniper', moves: ['uturn'] },
 		], [
 			{ species: 'Chansey', moves: ['splash'] },
@@ -32,7 +32,7 @@ describe('Beedrill Mega after a teammate Z-Move', () => {
 	it('keeps Mega Evolution after a Z-Move, Murkwater replacement, and Fake Out flinch', () => {
 		const battle = common.createBattle({ formatid: 'gen9doubleswatersurface' }, [[
 			{ species: 'Crobat', item: 'Poisonium Z', moves: ['crosspoison', 'splash'] },
-			{ species: 'Magikarp', moves: ['splash'] },
+			{ species: 'Goldeen', level: 1, moves: ['splash'] },
 			{ species: 'Beedrill', item: 'Beedrillite', ability: 'Sniper', moves: ['uturn', 'splash'] },
 		], [
 			{ species: 'Mewtwo', moves: ['thunderbolt', 'splash'] },

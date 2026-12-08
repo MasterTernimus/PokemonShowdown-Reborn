@@ -15,12 +15,11 @@ describe('Empoleon Mega split', () => {
 			moves: ['wavecrash', 'icebeam', 'surf', 'splash'],
 		});
 		battle = common.createBattle({ gameType }, [
-			[mon('Empoleon', ability), mon('Mew', 'No Ability')],
+			[mon(ability === 'Imperial Ascendant' ? 'Empoleon-Mega-X' : ability === 'Imperial Eternal' ? 'Empoleon-Mega-Y' : 'Empoleon', ability), mon('Mew', 'No Ability')],
 			[mon('Mew', foeAbility), mon('Mew', 'No Ability')],
 		]);
 		for (const side of battle.sides)
 			for (const p of side.pokemon) {
-				p.getPassives = () => [];
 				p.hp = p.maxhp = p.baseMaxhp = 10000;
 			}
 		battle.randomizer = x => x;
@@ -53,7 +52,7 @@ describe('Empoleon Mega split', () => {
 		for (const id of ['empoleonmegax', 'empoleonmegay']) {
 			assert.equal(Dex.species.get(id).bst, 635);
 			assert.deepEqual(Dex.species.get(id).types, ['Water', 'Steel']);
-			assert.deepEqual(Dex.species.get(id).passives, ['proficient']);
+			assert.deepEqual(Dex.species.get(id).passives, [id === 'empoleonmegax' ? 'slushrush' : 'swiftswim']);
 		}
 		assert.equal(Dex.species.get('Empoleon-Mega').id, 'empoleonmegay');
 		assert.equal(Dex.items.get('Empoleonite').id, 'empoleonitey');

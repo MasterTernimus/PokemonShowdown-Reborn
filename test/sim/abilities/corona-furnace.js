@@ -20,12 +20,12 @@ describe('Mega Typhlosion Corona Furnace', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('uses the 635 BST Mega spread with Plasma Eruption and Proficient', () => {
+	it('uses the 635 BST Mega spread with Plasma Eruption and Galvanize', () => {
 		const s = Dex.species.get('typhlosionmega');
 		assert.deepEqual(s.types, ['Fire', 'Electric']);
 		assert.deepEqual(s.abilities, { 0: 'Plasma Eruption' });
-		assert.deepEqual(s.baseStats, { hp: 78, atk: 127, def: 78, spa: 137, spd: 85, spe: 130 });
-		assert.deepEqual(s.passives, ['proficient']);
+		assert.deepEqual(s.baseStats, { hp: 78, atk: 127, def: 83, spa: 137, spd: 90, spe: 120 });
+		assert.deepEqual(s.passives, ['galvanize']);
 		for (const id of ['typhlosion', 'typhlosionalt', 'typhlosionhisui']) {
 			const mon = Dex.species.get(id);
 			assert.equal(mon.abilities[0], 'Plasma Awakening');
@@ -125,9 +125,9 @@ describe('Mega Typhlosion Corona Furnace', () => {
 		assert.equal(p.boosts.def, 1);
 		assert.equal(p.boosts.spd, 1);
 	});
-	it('adds no extra power, hits or priority beyond the separate Proficient passive', () => {
+	it('adds no extra power, hits or priority to unconverted attacks', () => {
 		const [p, q] = setup('Typhlosion-Mega');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('flamethrower'), 100), 130);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('flamethrower'), 100), 100);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('psychic'), 100), 100);
 		p.hp = 1;
 		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('flamethrower'), 0), 0);
@@ -142,6 +142,6 @@ describe('Mega Typhlosion Corona Furnace', () => {
 		assert.equal(p.species.id, 'typhlosionmega');
 		assert.equal(p.ability, 'plasmaeruption');
 		assert.deepEqual(p.getTypes(), ['Fire', 'Electric']);
-		assert.deepEqual(p.getPassives(), ['proficient']);
+		assert.deepEqual(p.getPassives(), ['galvanize']);
 	});
 });

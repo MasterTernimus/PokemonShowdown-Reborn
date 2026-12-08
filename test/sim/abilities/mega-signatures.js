@@ -46,9 +46,9 @@ describe('Approved Shadow Double and Crossfire', () => {
 		assert(!p.volatiles.shadowdoublespent); q.removeVolatile('substitute'); move(p, q, 'shadowball');
 		assert(p.volatiles.shadowdoublespent.armed);
 		const m = Dex.getActiveMove('doublehit');
-		assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 54);
-		assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 54);
-		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('doublehit'), 100), 72);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 68);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 68);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('doublehit'), 100), 90);
 		p.setAbility('No Ability'); p.setAbility('Shadow Double'); move(p, q, 'shadowball');
 		assert.equal(p.volatiles.shadowdoublespent.armed, false);
 	});
@@ -57,10 +57,10 @@ describe('Approved Shadow Double and Crossfire', () => {
 		move(q, p, 'nightshade'); battle.damage(10, p, q, Dex.conditions.get('brn'));
 		assert(p.volatiles.shadowdoublespent.armed);
 	});
-	it('suppresses only Shadow Double while Shadow Tag retains its reduction', () => {
+	it('suppresses only Shadow Double while Shadow Tag only traps', () => {
 		const [p, q] = setup('Gengar-Mega'); p.addVolatile('gastroacid'); move(p, q, 'shadowball');
 		assert(!p.volatiles.shadowdoublespent);
-		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('doublehit'), 100), 80);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('doublehit'), 100), 100);
 		assert(q.transformInto(p)); assert.deepEqual(q.getPassives(), ['shadowtag']);
 	});
 	it('alternates charges, repeats without a bonus, and never primes from a Substitute-only hit', () => {

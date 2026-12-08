@@ -3,7 +3,7 @@ const assert = require('assert').strict; const { calculateScenario, calculatorMe
 function run(move, actors, extra = {}) { return calculateScenario({ format: 'gen9nofieldsinglesgame', move, samples: 8, seed: 41, actors: [{ species: 'Mew', ability: 'No Ability' }, { species: 'Mew', ability: 'No Ability' }, { species: 'Mew', ability: 'No Ability' }, { species: 'Mew', ability: 'No Ability' }].map((a, i) => ({ ...a, ...actors[i] })), ...extra }); }
 describe('Interaction sandbox engine outcomes', () => {
 	for (const ability of ['Toxic Sink', 'Virulence'])it(ability + ' reports Poison absorption and SpA boost in each executed sample', () => {
-		const r = run('Sludge Bomb', [{}, { ability }]);
+		const r = run('Sludge Bomb', [{}, { species: ability === 'Virulence' ? 'Venusaur-Mega' : 'Mew', ability }]);
 		for (const o of r.actionOutcomes) {
 			assert.equal(o.after.actors[1].hp, o.before.actors[1].hp);
 			assert.equal(o.after.actors[1].boosts.spa, o.before.actors[1].boosts.spa + 1);

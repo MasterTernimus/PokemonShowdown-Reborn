@@ -4,9 +4,9 @@ const common = require('../../common');
 let battle;
 
 function setup(species, moves, bench = true) {
-	const ally = {species: 'Mew', ability: 'No Ability', moves: ['splash']};
-	const lead = {species, ability: 'No Ability', item: 'Gyaradosite', moves};
-	battle = common.createBattle({formatid: 'gen9nofieldsinglesgame'}, [bench ? [lead, ally] : [lead], [ally]]);
+	const ally = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+	const lead = { species, ability: 'No Ability', item: 'Gyaradosite', moves };
+	battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [bench ? [lead, ally] : [lead], [ally]]);
 	battle.makeChoices(bench ? 'team 12' : 'team 1', 'team 1');
 	return battle.p1.active[0];
 }
@@ -48,7 +48,7 @@ describe('Magikarp and Aevian Gyarados passives', () => {
 	it('removes one hazard type per entry, preferring rocks and preserving unused activations', () => {
 		const p = setup('Gyarados-Aevian', ['ember', 'tackle']);
 		const foe = battle.p2.active[0];
-		const use = move => battle.actions.useMove(move, p, {target: foe});
+		const use = move => battle.actions.useMove(move, p, { target: foe });
 		use('ember');
 		for (const hazard of ['spikes', 'spikes', 'stealthrock']) p.side.addSideCondition(hazard, foe);
 		use('tackle');
@@ -110,11 +110,11 @@ describe('Magikarp and Aevian Gyarados passives', () => {
 describe('Stormcall and Shipwreck', () => {
 	afterEach(() => battle?.destroy());
 	function start(foeItem = 'Leftovers') {
-		const lead = {species: 'Gyarados', ability: 'Moxie', item: 'Gyaradosite',
-			moves: ['dragondance', 'waterfall', 'crunch', 'splash']};
-		const bench = {species: 'Mew', ability: 'No Ability', moves: ['splash']};
-		battle = common.createBattle({formatid: 'gen9nofieldsinglesgame'},
-			[[lead, bench], [{...bench, species: 'Lucario', item: foeItem}, {...bench, item: 'Leftovers'}]]);
+		const lead = { species: 'Gyarados', ability: 'Moxie', item: 'Gyaradosite',
+			moves: ['dragondance', 'waterfall', 'crunch', 'splash'] };
+		const bench = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' },
+			[[lead, bench], [{ ...bench, species: 'Lucario', item: foeItem }, { ...bench, item: 'Leftovers' }]]);
 		battle.makeChoices('team 12', 'team 12');
 		for (const foe of battle.p2.pokemon) foe.hp = foe.maxhp = foe.baseMaxhp = 8000;
 		return battle.p1.active[0];
@@ -131,7 +131,7 @@ describe('Stormcall and Shipwreck', () => {
 		assert.equal(p.side.sideConditions.mist.duration, 3);
 		battle.makeChoices('switch 2', 'move splash');
 		const ally = battle.p1.active[0];
-		battle.boost({def: -1}, ally, battle.p2.active[0], battle.dex.moves.get('leer'));
+		battle.boost({ def: -1 }, ally, battle.p2.active[0], battle.dex.moves.get('leer'));
 		assert.equal(ally.boosts.def, 0);
 		battle.makeChoices('move splash', 'move splash');
 		battle.makeChoices('move splash', 'move splash');
@@ -142,10 +142,10 @@ describe('Stormcall and Shipwreck', () => {
 	});
 	it('does not trigger on a failed Dragon Dance', () => {
 		const p = start();
-		p.setBoost({atk: 6, spe: 6});
+		p.setBoost({ atk: 6, spe: 6 });
 		battle.makeChoices('move dragondance', 'move splash');
 		assert(!p.side.sideConditions.mist);
-		p.setBoost({atk: 0});
+		p.setBoost({ atk: 0 });
 		battle.makeChoices('move dragondance', 'move splash');
 		assert(p.side.sideConditions.mist);
 	});
@@ -176,7 +176,7 @@ describe('Stormcall and Shipwreck', () => {
 		assert(battle.actions.runMegaEvo(p));
 		const foe = battle.p2.active[0];
 		foe.addVolatile('protect');
-		battle.actions.useMove('waterfall', p, {target: foe});
+		battle.actions.useMove('waterfall', p, { target: foe });
 		foe.removeVolatile('protect');
 		battle.makeChoices('move crunch', 'move splash');
 		assert.equal(foe.item, 'leftovers');

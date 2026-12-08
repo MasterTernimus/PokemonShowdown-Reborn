@@ -73,7 +73,7 @@ describe('Victreebel and Tentacruel approved revisions', () => {
 	it('base assignment preserves alternative slots and stats', () => {
 		const [p] = setup();
 		assert.deepEqual(p.species.abilities, { 0: 'Chlorophyll', 1: 'Corrosion', H: 'Baited Bloom' });
-		assert.equal(p.species.bst, 530);
+		assert.equal(p.species.bst, 520);
 	});
 	it('Mega package keeps Accumulation and Liquid Ooze without Digestive Sap', () => {
 		const [p] = setup('Solar Trap');

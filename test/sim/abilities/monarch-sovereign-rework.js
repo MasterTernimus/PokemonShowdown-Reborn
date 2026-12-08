@@ -50,13 +50,13 @@ describe('Monarch names and Sovereign chip replacements', () => {
 			battle.runEvent('ModifyMove', p, q, move, move);
 			assert.equal(move.type, 'Dragon');
 			assert(!move.ignoreEvasion);
-			const native = Object.assign(Dex.getActiveMove('tackle'), {type: 'Dragon'});
+			const native = Object.assign(Dex.getActiveMove('tackle'), { type: 'Dragon' });
 			const fieldPower = battle.runEvent('BasePower', p, q, native, 100);
 			assert.equal(battle.runEvent('BasePower', p, q, move, 100), Math.round(fieldPower * conversion));
 		}
 		battle.field.terrain = '';
 		p.hp = 900;
-		hit(q, p, 'tackle', {damage: 120});
+		hit(q, p, 'tackle', { damage: 120 });
 		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.boosts.spa, 1);
 	});

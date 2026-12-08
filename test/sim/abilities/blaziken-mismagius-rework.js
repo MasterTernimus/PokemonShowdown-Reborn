@@ -7,9 +7,9 @@ describe('Blazing Tempo, Void Hex, and Shadow Tag rework', () => {
 	afterEach(() => battle?.destroy());
 
 	it('gives Mega Blaziken Early Bird and one layer of Spikes clearance per entry', () => {
-		const filler = {species: 'Mew', ability: 'No Ability', moves: ['splash']};
-		battle = common.createBattle({gameType: 'doubles'}, [
-			[{species: 'Blaziken', item: 'Blazikenite', moves: ['blazekick', 'splash']}, filler, filler],
+		const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+		battle = common.createBattle({ gameType: 'doubles' }, [
+			[{ species: 'Blaziken', item: 'Blazikenite', moves: ['blazekick', 'splash'] }, filler, filler],
 			[filler, filler],
 		]);
 		const mon = battle.p1.active[0], foe = battle.p2.active[0], ally = battle.p1.active[1];
@@ -18,7 +18,7 @@ describe('Blazing Tempo, Void Hex, and Shadow Tag rework', () => {
 		assert.deepEqual(mon.getPassives(), ['speedboost']);
 		assert(mon.hasAbility('earlybird'));
 		assert(!mon.hasAbility('innerfocus'));
-		battle.boost({atk: -1}, mon, foe, battle.dex.abilities.get('intimidate'));
+		battle.boost({ atk: -1 }, mon, foe, battle.dex.abilities.get('intimidate'));
 		assert.equal(mon.boosts.atk, -1);
 		assert(mon.trySetStatus('slp', foe));
 		mon.statusState.time = 2;
@@ -27,8 +27,8 @@ describe('Blazing Tempo, Void Hex, and Shadow Tag rework', () => {
 		assert.equal(mon.boosts.spe, 1);
 
 		function hit(move, target = foe) {
-			const attack = Object.assign(battle.dex.getActiveMove(move), {accuracy: true, willCrit: false});
-			battle.actions.useMove(attack, mon, {target});
+			const attack = Object.assign(battle.dex.getActiveMove(move), { accuracy: true, willCrit: false });
+			battle.actions.useMove(attack, mon, { target });
 			battle.clearActiveMove();
 		}
 		for (const p of [mon, foe, ally]) p.hp = p.baseMaxhp = p.maxhp = 8000;

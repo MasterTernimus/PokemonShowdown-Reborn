@@ -25,7 +25,7 @@ describe('Torterra and Torterra-Mega-Y', () => {
 		assert.equal(Dex.species.get('Torterra-Reborn').exists, false);
 	});
 
-	it('Mega Evolves with Terra Eternal and the Proficient passive', () => {
+	it('Mega Evolves with Terra Eternal and the Stamina passive', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Torterra', item: 'Torterranite', moves: ['splash', 'energyball', 'rockslide'] },
 		], [{ species: 'Mew', moves: ['tackle'] }]]);
@@ -42,10 +42,10 @@ describe('Torterra and Torterra-Mega-Y', () => {
 		const torterra = battle.p1.active[0];
 		assert.deepEqual(projected.megay, { atk: torterra.storedStats.atk, spa: torterra.storedStats.spa });
 		assert.equal(torterra.species.name, 'Torterra-Mega-Y');
-		assert(torterra.getPassives().includes('proficient'));
-		assert(torterra.hasAbilityOrPassive('proficient'));
+		assert(torterra.getPassives().includes('stamina'));
+		assert(!torterra.hasAbilityOrPassive('proficient'));
 		assert(!torterra.hasAbility('rockypayload'));
-		for (const ability of ['stamina', 'solidrock']) {
+		for (const ability of ['suctioncups', 'solidrock']) {
 			assert(torterra.hasAbility(ability), ability);
 		}
 		assert(!torterra.hasAbility('selfsufficient'));
@@ -54,7 +54,7 @@ describe('Torterra and Torterra-Mega-Y', () => {
 		const withStab = battle.runEvent('BasePower', torterra, battle.p2.active[0], move, 100);
 		torterra.setType('Water');
 		const withoutStab = battle.runEvent('BasePower', torterra, battle.p2.active[0], move, 100);
-		assert(Math.abs(withStab - withoutStab * 1.3) <= 1, 'Proficient increases matching-type move power');
+		assert.equal(withStab, withoutStab);
 		const rockMove = battle.dex.getActiveMove('rockslide');
 		assert.equal(battle.runEvent('ModifySpA', torterra, battle.p2.active[0], rockMove, 100), 100);
 		assert.equal(battle.runEvent('ModifySpA', torterra, battle.p2.active[0], move, 100), 100);

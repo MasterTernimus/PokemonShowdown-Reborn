@@ -11,7 +11,7 @@ describe('Poison-only Toxic Sink and Virulence', () => {
 		b.makeChoices('team 1', 'team 1');
 		return [b.p1.active[0], b.p2.active[0]];
 	}
-	for (const ability of ['Toxic Sink', 'Virulence']) {
+	for (const ability of ['Toxic Sink']) {
 		it(ability + ' absorbs damaging and status Poison moves once for SpA only', () => {
 			const [p, q] = setup(ability), hp = p.hp;
 			for (const move of ['sludgebomb', 'poisongas'])b.actions.useMove(move, q, { target: p });
@@ -62,9 +62,9 @@ describe('Poison-only Toxic Sink and Virulence', () => {
 			assert.equal(p.boosts.atk, 0);
 		});
 	}
-	for (const ability of ['Toxic Sink', 'Virulence']) it(ability + ' calculator absorbs Poison damage', () => {
+	for (const [species, ability] of [['Mew', 'Toxic Sink'], ['Venusaur-Mega', 'Virulence']]) it(ability + ' calculator absorbs Poison damage', () => {
 		const { calculateScenario } = require('../../../dist/sim/custom-calculator');
-		const result = calculateScenario({ format: 'gen9nofieldsinglesgame', move: 'Sludge Bomb', samples: 8, seed: 42, actors: [{ species: 'Mew', ability: 'No Ability' }, { species: 'Mew', ability }, ...Array.from({ length: 2 }, () => ({ species: 'Mew', ability: 'No Ability' }))] });
+		const result = calculateScenario({ format: 'gen9nofieldsinglesgame', move: 'Sludge Bomb', samples: 8, seed: 42, actors: [{ species: 'Mew', ability: 'No Ability' }, { species, ability }, ...Array.from({ length: 2 }, () => ({ species: 'Mew', ability: 'No Ability' }))] });
 		assert.equal(result.results[1].minNetLoss, 0); assert.equal(result.results[1].maxNetLoss, 0);
 	});
 	it('standalone Toxic Sink has no Effect Spore, healing amplification or ally cure callbacks', () => {
@@ -86,12 +86,15 @@ describe('Poison-only Toxic Sink and Virulence', () => {
 		b.actions.useMove('tackle', q, { target: p });
 		assert(q.status);
 	});
-	it('Virulence retains its old handlers and adds only Poison absorption/redirection', () => {
-		const a = Dex.abilities.get('Virulence');
-		for (const key of ['onStart', 'onAnyModifyBoost', 'onImmunity', 'onSourceModifyAtk', 'onSourceModifySpA', 'onBasePower', 'onAnyTryHeal', 'onResidual'])assert.equal(typeof a[key], 'function', key);
+	it('Virulence leaves Poison absorption to Mega Venusaur’s species passive', () => {
 		const [p, q] = setup('Virulence');
-		assert(p.hasAbility('toxicsink'));
-		assert(!p.hasAbility('effectspore'));
-		assert.equal(b.runEvent('SourceModifyAtk', p, q, Dex.moves.get('firepunch'), 100), 50);
+		assert(!p.hasAbilityOrPassive('toxicsink'));
+		const hp = p.hp;
+		b.actions.useMove('sludgebomb', q, { target: p });
+		assert(p.hp < hp);
+		assert.equal(p.boosts.spa, 0);
+		assert(p.hasAbility('selfsufficient'));
+		assert(p.hasAbility('thickfat'));
+		assert(p.hasAbility('aromaveil'));
 	});
 });

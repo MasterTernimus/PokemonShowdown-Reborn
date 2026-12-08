@@ -309,7 +309,7 @@ describe('Rival/support boundary checks', () => {
 	it('Sirius contains Venam poison bypass for Steel targets', () => {
 		const [p, q] = setup('Seviper-Mega', 'Sirius');
 		q.setType('Steel');
-		hit(p, q, 'sludgebomb', { secondaries: [{chance: 100, status: 'psn'}] });
+		hit(p, q, 'sludgebomb', { secondaries: [{ chance: 100, status: 'psn' }] });
 		assert.equal(q.status, 'psn');
 	});
 	it('Rival Resolve retains ordinary Poison immunity where attacks do not bypass it', () => {

@@ -1,10 +1,10 @@
 'use strict';
 const assert = require('assert').strict,
 	common = require('../../common');
-describe('Malice Well', () => {
+describe('Haunted Wick targeting and the revised Chandelure composites', () => {
 	let b;
 	afterEach(() => b?.destroy());
-	function setup(ability = 'Soul Cremation', ffa = false) {
+	function setup(ability = 'Haunted Wick', ffa = false) {
 		const p = { species: 'Chandelure', ability, moves: ['splash', 'protect', 'haze'] },
 			t = { species: 'Mew', ability: 'No Ability', moves: ['watergun', 'splash'] };
 		const teams = ffa ?
@@ -141,7 +141,7 @@ describe('Malice Well', () => {
 		assert.equal(p.boosts.spa, 0);
 	});
 	it('counts spread/multihit targeting once in FFA', () => {
-		const [p, t] = setup('Soul Cremation', true);
+		const [p, t] = setup('Haunted Wick', true);
 		hit(p, t, { target: 'allAdjacentFoes', multihit: 3 });
 		assert.equal(p.boosts.spa, 1);
 		assert.equal(messages().length, 1);
@@ -155,7 +155,7 @@ describe('Malice Well', () => {
 		assert(messages().some(x => x.includes('Mew draws in hostility')));
 	});
 	it('does not duplicate Flame Body inside Soul Cremation', () => {
-		const [p, t] = setup();
+		const [p, t] = setup('Soul Cremation');
 		let calls = 0;
 		b.randomChance = (n, d) => {
 			if (n === 3 && d === 10) calls++;
@@ -164,7 +164,7 @@ describe('Malice Well', () => {
 		hit(p, t, { type: 'Water', flags: { contact: 1 } });
 		assert.equal(calls, 1);
 		assert(p.hasAbility('flamebody'));
-		assert(p.hasAbility('malicewell'));
+		assert(!p.hasAbility('malicewell'));
 	});
 	it('counts a delayed attack only when it arrives and finishes', () => {
 		const [p, t] = setup();
@@ -195,7 +195,7 @@ describe('Malice Well', () => {
 		t.moveSlots[0] = { ...t.moveSlots[0], id: 'skillswap', move: 'Skill Swap' };
 		b.makeChoices('move haze', 'move skillswap');
 		b.makeChoices('move splash', 'move skillswap');
-		assert(p.hasAbility('malicewell'));
+		assert(p.hasAbility('hauntedwick'));
 		assert(p.m.maliceWellUsed);
 		t.moveSlots[0] = { ...t.moveSlots[0], id: 'watergun', move: 'Water Gun' };
 		hit(p, t);

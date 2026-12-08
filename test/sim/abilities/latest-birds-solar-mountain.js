@@ -22,7 +22,7 @@ describe('Approved birds, Solar Power, Iron Mountain and Mega Banette', () => {
 	for (const ability of ['Updraft', 'Infiltrator', 'Wind Power']) it('Pidgeot pairs passive Gale Wings with ' + ability, () => {
 		const [p, q] = setup('Pidgeot', ability);
 		assert.deepEqual(p.getPassives(), ['galewings']);
-		assert.deepEqual(p.species.abilities, {0: 'Updraft', 1: 'Infiltrator', H: 'Wind Power'});
+		assert.deepEqual(p.species.abilities, { 0: 'Updraft', 1: 'Infiltrator', H: 'Wind Power' });
 		assert.deepEqual(Dex.species.get('pidgeotmega').passives, ['noguard']);
 		const priority = () => b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('airslash'), 0);
 		p.hp = p.maxhp * 0.75;
@@ -32,7 +32,7 @@ describe('Approved birds, Solar Power, Iron Mountain and Mega Banette', () => {
 		p.hp = p.maxhp;
 		q.addVolatile('substitute');
 		const hp = q.hp;
-		b.actions.useMove(Object.assign(Dex.getActiveMove('airslash'), {accuracy: true}), p, {target: q});
+		b.actions.useMove(Object.assign(Dex.getActiveMove('airslash'), { accuracy: true }), p, { target: q });
 		assert.equal(q.hp < hp, ability === 'Infiltrator');
 	});
 	it('Pelipper has Hydration, Drizzle passive and retains Rain Courier', () => {

@@ -169,7 +169,7 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 	});
 	for (const ability of ['Ultra Ego', 'Perfect Ego', 'Burning Ego', 'Terra Ascendant', 'Unleashed Ego']) it(ability + ' loses authority damage bonuses but keeps reactive boosts and heals', () => {
 		const [p, q] = setup('hawluchamega', true);
-		p.setSpecies(Dex.species.get('Mew'));
+		p.setSpecies(Dex.species.get(({ 'Burning Ego': 'Emboar-Mega', 'Terra Ascendant': 'Torterra-Mega-X' })[ability] || 'Mew'));
 		p.setAbility(ability);
 		battle.p2.active[1].setAbility('Royal Decree');
 		q.newlySwitched = true;

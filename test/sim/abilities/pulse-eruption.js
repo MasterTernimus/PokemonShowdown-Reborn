@@ -61,7 +61,7 @@ describe('Pulse Eruption', () => {
 			spd: 10,
 			spe: 10,
 		});
-		assert.equal(Dex.species.get('camerupt').baseStats.hp, 90);
+		assert.equal(Dex.species.get('camerupt').baseStats.hp, 85);
 		assert.equal(Dex.species.get('cameruptmega').requiredItem, 'Cameruptite');
 	});
 	it('survives repeated attacks including multihit at1HP', () => {

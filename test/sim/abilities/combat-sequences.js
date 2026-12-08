@@ -326,8 +326,8 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 	});
 	it('remembers two different attacks and heals only once per multihit use', () => {
 		const [p, foe] = start('Misaligned Stars', false, 'Dusknoir');
-		const slap = () => hit(foe, p, 'doubleslap', {damage: 10, multihit: 5});
-		const knock = () => hit(foe, p, 'knockoff', {damage: 20});
+		const slap = () => hit(foe, p, 'doubleslap', { damage: 10, multihit: 5 });
+		const knock = () => hit(foe, p, 'knockoff', { damage: 20 });
 		assert.equal(knock(), 20);
 		assert.equal(slap(), 50);
 		for (const attack of [slap, slap, knock, slap]) {

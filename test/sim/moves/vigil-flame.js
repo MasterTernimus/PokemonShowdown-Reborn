@@ -7,9 +7,9 @@ describe('Vigil Flame', () => {
 	afterEach(() => battle?.destroy());
 
 	it('turns Shadow Ball into the signature on Mega Evolution and rewards hitting a burned foe', () => {
-		battle = common.createBattle({formatid: 'gen9nofieldsinglesgame'}, [
-			[{species: 'Chandelure', ability: 'Berserk', item: 'Chandelurite', moves: ['shadowball']}],
-			[{species: 'Blissey', ability: 'No Ability', moves: ['splash']}],
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
+			[{ species: 'Chandelure', ability: 'Berserk', item: 'Chandelurite', moves: ['shadowball'] }],
+			[{ species: 'Blissey', ability: 'No Ability', moves: ['splash'] }],
 		]);
 		battle.makeChoices('team 1', 'team 1');
 		const user = battle.p1.active[0], foe = battle.p2.active[0];
@@ -25,14 +25,14 @@ describe('Vigil Flame', () => {
 		const signature = battle.dex.moves.get('vigilflame');
 		assert.equal(signature.basePowerCallback.call(battle, user, foe), 100);
 		assert(signature.flags.bullet);
-		assert.deepEqual(signature.secondary, {chance: 30, status: 'brn'});
-		assert.deepEqual(battle.dex.moves.get('shadowball').secondary, {chance: 20, boosts: {spd: -1}});
+		assert.deepEqual(signature.secondary, { chance: 30, status: 'brn' });
+		assert.deepEqual(battle.dex.moves.get('shadowball').secondary, { chance: 20, boosts: { spd: -1 } });
 		foe.cureStatus();
 		user.hp = 1;
 		user.baseMaxhp = user.maxhp = 1200;
 		const attack = () => {
-			const move = Object.assign(battle.dex.getActiveMove('shadowball'), {damage: 60, accuracy: true, willCrit: false});
-			battle.actions.useMove(move, user, {target: foe});
+			const move = Object.assign(battle.dex.getActiveMove('shadowball'), { damage: 60, accuracy: true, willCrit: false });
+			battle.actions.useMove(move, user, { target: foe });
 		};
 		foe.boosts.spd = 0;
 		foe.addVolatile('protect');

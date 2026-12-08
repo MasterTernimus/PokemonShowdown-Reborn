@@ -46,7 +46,7 @@ describe('Approved Shelgon, Pupitar and Zweilous passives', () => {
 		battle.actions.useMove(move, p, { target: t });
 		return battle.activeMove;
 	}
-	it('assigns only the three requested passives, preserving selectable abilities', () => {
+	it('assigns the reviewed middle-stage passives and preserves selectable abilities', () => {
 		for (const [id, passive, ability] of [
 			['shelgon', 'shellarmor', 'Dreaming Shell'],
 			['pupitar', 'eartheater', 'Pressure Jet'],
@@ -57,8 +57,9 @@ describe('Approved Shelgon, Pupitar and Zweilous passives', () => {
 			assert(Object.values(s.abilities).includes(ability));
 			assert(s.nfe);
 		}
-		for (const id of ['dragonair', 'metang', 'gabite', 'sliggoo', 'sliggoohisui', 'hakamoo'])
-			assert.deepEqual(Dex.species.get(id).passives, []);
+		for (const [id, passive] of Object.entries({ dragonair: 'marvelscale', metang: 'clearbody', gabite: 'roughskin', sliggoo: 'gooey', sliggoohisui: 'gooey', hakamoo: 'bulletproof' })) {
+			assert.deepEqual(Dex.species.get(id).passives, [passive], id);
+		}
 	});
 	it('Shelgon retains Eviolite, prevents critical hits and reduces damage with full Shell Armor', () => {
 		const [p, t] = start(mon('Shelgon', 'Dreaming Shell', 'Eviolite'));

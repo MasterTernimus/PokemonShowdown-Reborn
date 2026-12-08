@@ -102,6 +102,6 @@ describe('Raging Storm without inherited Battle Armor', () => {
 	it('retains the existing roster and independent passives', () => {
 		assert.deepEqual(Dex.species.get('Haxorus').passives, ['rivalry']);
 		assert.deepEqual(Dex.species.get('Haxorus-Mega').passives, ['twinfang']);
-		assert.deepEqual(Dex.species.get('Gyarados-Mega').passives, ['tempestfury']);
+		assert.deepEqual(Dex.species.get('Gyarados-Mega').passives, ['shipwreck']);
 	});
 });

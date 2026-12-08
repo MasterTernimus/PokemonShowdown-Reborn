@@ -123,7 +123,7 @@ describe('Transform', () => {
 		battle = common.createBattle();
 		battle.setPlayer('p1', { team: [{ species: "Ditto", ability: 'limber', moves: ['transform'] }] });
 		battle.setPlayer('p2', { team: [
-			{ species: "Magikarp", ability: 'rattled', moves: ['splash'] },
+			{ species: "Goldeen", ability: 'rattled', moves: ['splash'] },
 			{ species: "Mew", ability: 'synchronize', moves: ['transform'] },
 		] });
 		battle.makeChoices('move transform', 'move splash');

@@ -43,7 +43,7 @@ describe('Approved Gilded Helix Hydra Bond exception', () => {
 					),
 					hp = q.hp;
 				const m = use(p, q),
-					hits = 3;
+					hits = ability === 'No Ability' ? 2 : 3;
 				assert.equal(m.multihit, hits);
 				assert(!m.multihitType);
 				assert.equal(hp - q.hp, single * hits);
@@ -51,10 +51,10 @@ describe('Approved Gilded Helix Hydra Bond exception', () => {
 				assert.equal(m.type, 'Dragon');
 			});
 	for (const ability of ['Hydra Bond', 'Hydra Heart'])
-		it('suppressed ' + ability + ' retains native Hydra Flight third hit', () => {
+		it('suppressed ' + ability + ' reverts to two native hits', () => {
 			const [p, q] = setup(ability);
 			p.addVolatile('gastroacid', q);
-			assert.equal(use(p, q).multihit, 3);
+			assert.equal(use(p, q).multihit, 2);
 		});
 	it('Protect blocks all hits; Substitute receives all three without damaging holder', () => {
 		const [p, q] = setup('Hydra Bond');

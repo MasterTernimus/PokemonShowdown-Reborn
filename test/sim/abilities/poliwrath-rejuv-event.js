@@ -13,7 +13,8 @@ function setup() {
 		for (const id of ['politoedrejuv', 'poliwrathrejuv'])assert.deepEqual(Dex.species.get(id).types, ['Normal', 'Dragon']);
 		const r = Dex.species.get('poliwrathrejuv');
 		assert.deepEqual(r.baseStats, { hp: 95, atk: 70, def: 90, spa: 135, spd: 85, spe: 55 });
-		assert.equal(r.bst, p.bst);
+		assert.equal(r.bst, 530);
+		assert.equal(p.bst, 540);
 	});
 	it('transforms on entry with its event ability and form-specific passive convention', () => {
 		const b = setup();

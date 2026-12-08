@@ -51,8 +51,8 @@ describe('Fire Boost and Stalwart', () => {
 		});
 	}
 
-	it('stacks Chandelure’s Soul Siphon with selectable Soul Pyre on a hit through Substitute', () => {
-		const [holder, foe] = start('Chandelure', 'Soul Pyre');
+	it('combines Chandelure’s native Infiltrator with selectable Soul Siphon on a hit through Substitute', () => {
+		const [holder, foe] = start('Chandelure', 'Soul Siphon');
 		holder.hp = 1;
 		foe.addVolatile('substitute');
 		const hp = foe.hp, subHP = foe.volatiles.substitute.hp;

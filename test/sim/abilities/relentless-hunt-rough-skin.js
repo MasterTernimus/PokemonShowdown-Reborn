@@ -72,8 +72,8 @@ describe('Mega-Z Relentless Hunt Rough Skin and Levitate passive', () => {
 		const m = Dex.getActiveMove('tackle');
 		for (const [terrain, want] of [
 			['', 100],
-			['rockyterrain', 150],
-			['desertterrain', 150],
+			['rockyterrain', 130],
+			['desertterrain', 100],
 		]) {
 			battle.field.terrain = terrain;
 			assert.equal(battle.runEvent('BasePower', p, q, m, 100), want);

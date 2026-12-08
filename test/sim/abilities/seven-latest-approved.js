@@ -60,7 +60,7 @@ describe('Seven latest approved species abilities', () => {
 			1: 'Speed Boost',
 			H: 'Rapid Response',
 		});
-		assert.deepEqual(m.abilityComponents.evergreen, []);
+		assert.deepEqual(m.abilityComponents.evergreen, ['Harvest']);
 	});
 	it('Evergreen restores consumed Berries in snow without Ripen', () => {
 		const [p] = start('Evergreen');

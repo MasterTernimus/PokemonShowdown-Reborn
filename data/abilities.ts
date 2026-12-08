@@ -8405,7 +8405,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 						'midnightzoneterrain',
 					]),
 				slushrush:
-					this.field.isWeather(['hail', 'snow']) ||
+					this.field.isWeather(['hail', 'snow', 'snowscape']) ||
 					this.field.isTerrain(['icyterrain', 'snowymountainterrain', 'coldeclipseterrain']),
 				surgesurfer: this.field.isTerrain([
 					'electricterrain',
@@ -18607,7 +18607,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	slushrush: {
 		onModifySpe(spe, pokemon) {
 			if (
-				this.field.isWeather(['hail', 'snow']) ||
+				this.field.isWeather(['hail', 'snow', 'snowscape']) ||
 				this.field.isTerrain([
 					'icyterrain',
 					'snowymountainterrain',
@@ -19019,11 +19019,11 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 4,
 		num: 11232,
 	},
-	malicewell: {flags: {}, name: 'Malice Well', rating: 3.5, num: 11209},
+	malicewell: { flags: {}, name: 'Malice Well', rating: 3.5, num: 11209 },
 	hauntedwick: {
 		onMoveTargeted(target, source, move) {
 			if (target.m.maliceWellUsed || !target.hp || !target.isActive || source.isAlly(target) || move.category === 'Status') return;
-			this.effectState.hauntedWickPending = {source, move};
+			this.effectState.hauntedWickPending = { source, move };
 		},
 		onAnyAfterTargetedMove(source, target, move) {
 			return (this.dex.abilities.get('hauntedwick') as any).onAnyAfterMove?.call(this, source, target, move);
@@ -19035,7 +19035,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			delete this.effectState.hauntedWickPending;
 			if (!holder.hp || !holder.isActive || holder.m.maliceWellUsed) return;
 			holder.m.maliceWellUsed = true;
-			if (this.boost({spa: 1}, holder, holder, this.dex.abilities.get('hauntedwick'))) {
+			if (this.boost({ spa: 1 }, holder, holder, this.dex.abilities.get('hauntedwick'))) {
 				this.add('-message', `Through its otherworldly eye, ${holder.species.baseSpecies} draws in hostility and turns it into power!`);
 			}
 		},
@@ -27332,7 +27332,7 @@ for (const id of [
 import { installNovemberRoster, NovemberAbilityNames } from './november-roster';
 installNovemberRoster(Abilities);
 
-import { installStarterLinks } from './starter-family-links';
+import { installKalosCounters, installStarterLinks } from './starter-family-links';
 installStarterLinks(Abilities);
 
 for (const id of [...Object.keys(NovemberAbilityNames), 'guardianflame', 'bewitchingmajesty']) {
@@ -27385,8 +27385,6 @@ composeSelectedAbility(Abilities, 'astralwitchcraft', ['magicguard', 'magician']
 composeSelectedAbility(Abilities, 'primalego', ['hospitality', 'aromaveil']);
 composeSelectedAbility(Abilities, 'terraresolve', ['suctioncups', 'solidrock']);
 composeSelectedAbility(Abilities, 'burningspirit', ['magmaarmor', 'flamebody']);
-composeSelectedAbility(Abilities, 'monarchofice', ['competitive']);
-composeSelectedAbility(Abilities, 'emperorsresolve', ['competitive']);
 composeSelectedAbility(Abilities, 'burningego', ['magmaarmor']);
 composeSelectedAbility(Abilities, 'queensguard', ['shedskin', 'intimidate']);
 composeSelectedAbility(Abilities, 'shadowcurrent', ['anticipation', 'infiltrator']);
@@ -27414,8 +27412,8 @@ Abilities.plasmaeruption.desc = Abilities.plasmaeruption.desc?.replace('Galvaniz
 
 // Masquerade Bloom keeps its custom seed effect and gains Prankster priority.
 Abilities.falsebouquet.onModifyPriority = Abilities.prankster.onModifyPriority;
-Abilities.falsebouquet.shortDesc = 'Prankster; Flower Trick can seed a foe once per entry.';
-Abilities.falsebouquet.desc = 'Status moves gain Prankster priority. Flower Trick can Leech Seed a non-Grass foe once per entry.';
+Abilities.falsebouquet.shortDesc = 'Magician + Prankster. Flower Trick heals 1/16 HP and can seed a foe once per entry.';
+Abilities.falsebouquet.desc = 'Includes Magician and Prankster. Flower Trick restores 1/16 max HP after damaging a foe, once per turn. Its first eligible hit each entry plants Leech Seed on a surviving foe. Grass types, Substitutes and already-seeded foes preserve the use.';
 
 // Funeral Choir gains a small sound-move bonus when a teammate has fallen.
 Abilities.funeralchoir.onBasePowerPriority = 8;
@@ -27529,7 +27527,6 @@ Abilities.astralwitchcraft.onSourceAfterDamageApplied = function (damage, target
 	this.heal(source.baseMaxhp / 8, source, source, this.effect);
 	this.add('-message', `${source.name} released its Hex Pressure!`);
 };
-
 
 composeSelectedAbility(Abilities, 'pollenbloom', ['thickfat', 'aromaveil']);
 for (const id of ['toxicbloom', 'ancientbloom'] as const) {
@@ -27744,3 +27741,4 @@ Abilities.omenedge.onFaint = omenOnFaint;
 
 import { installSignaturePressure, resolveAbsolDoom } from './signature-pressure';
 installSignaturePressure(Abilities);
+installKalosCounters(Abilities);

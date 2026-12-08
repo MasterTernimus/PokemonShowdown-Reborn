@@ -28,7 +28,7 @@ describe('Sigilyph-Rejuv and Aevian Grief', () => {
 			const learnset = Dex.species.getLearnsetData(species).learnset;
 			for (const move of requestedMoves) assert(learnset[move]?.length, `${species} lacks ${move}`);
 		}
-		assert.deepEqual(Object.keys(Dex.species.getLearnsetData('sigilyphrejuv').learnset).sort(), requestedMoves.sort());
+		assert.deepEqual(Object.keys(Dex.species.getLearnsetData('sigilyphrejuv').learnset).sort(), [...requestedMoves, 'flashcannon', 'icebeam', 'irritation'].sort());
 		assert(Dex.species.getLearnsetData('sigilyph').learnset.protect);
 	});
 

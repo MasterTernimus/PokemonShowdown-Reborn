@@ -153,11 +153,11 @@ describe('Star Lens and Pinsir', () => {
 			assert.equal(battle.runEvent('ModifyAccuracy', foe, source, Dex.getActiveMove('hydropump'), 80), 88);
 		}
 		assert.equal(battle.runEvent('ModifyAccuracy', p, foe, Dex.getActiveMove('hydropump'), 80), 80);
-		p.hp = 5000;
+		p.hp = 1000;
 		for (let i = 0; i < 4; i++) {
 			battle.turn++;
 			const damage = hit(foe, p, 'watergun');
-			assert(i % 2 ? damage < 0 : damage > 0);
+			assert(i > 0 ? damage < 0 : damage > 0);
 		}
 	});
 	for (const hits of [1, 3, 5]) it(`retaliates once for a ${hits}-hit move, then again for the next move`, () => {

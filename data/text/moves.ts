@@ -8038,7 +8038,10 @@ MovesText.anchorslam = {
 	name: 'Anchor Slam',
 	shortDesc: 'A tail attack that grounds its target. Keeps Iron Tail’s Defense drop chance.',
 };
-MovesText.triplesting = { name: 'Triple Sting', shortDesc: 'Three 50-power drill hits. Each has a 20% chance to poison.' };
+MovesText.triplesting = {
+	name: 'Triple Sting',
+	shortDesc: 'Three 50-power drill hits. Each has a 20% chance to poison.',
+};
 MovesText.talondive = {
 	name: 'Talon Dive',
 	shortDesc: 'High critical-hit rate. Makes contact and grounds the target on a hit.',

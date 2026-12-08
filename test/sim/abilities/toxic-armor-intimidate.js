@@ -29,7 +29,7 @@ describe('Toxic Armor Battle Armor responses', () => {
 	}
 
 	for (const status of ['', 'psn', 'tox', 'brn']) {
-		for (const ability of ['Intimidate', 'Infernal Dominion', 'Street Tyrant']) {
+		for (const ability of ['Intimidate', 'Street Tyrant']) {
 			it(`reacts to ${ability} Intimidate activation with status ${status || 'healthy'}`, () => {
 				const [holder, foe] = setup(status);
 				foe.setAbility(ability, foe, null, true);
@@ -69,7 +69,14 @@ describe('Toxic Armor Battle Armor responses', () => {
 			assert.deepEqual(holder.boosts, { atk: -1, def: 6, spa: -1, spd: -1, spe: -1, accuracy: -1, evasion: -1 });
 		});
 	}
-	for (const sourceAbility of ['Intimidate', 'Infernal Dominion']) {
+	it('Infernal Dominion does not trigger Intimidate or Toxic Armor', () => {
+		const [holder, foe] = setup('');
+		foe.setAbility('Infernal Dominion', foe, null, true);
+		assert(!foe.abilityState.intimidateActivated);
+		assert.equal(holder.boosts.atk, 0);
+		assert.equal(holder.boosts.def, 0);
+	});
+	for (const sourceAbility of ['Intimidate', 'Street Tyrant']) {
 		for (const [ability, item, atk, spa, spe] of [
 			['No Ability', '', -1, 0, 0],
 			['Defiant', '', 1, 0, 0],

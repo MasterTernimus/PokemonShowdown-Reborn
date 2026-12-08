@@ -2113,7 +2113,8 @@ export class Battle {
 		const targetPassives = target.getPassives();
 		if ([...sourcePassives, ...targetPassives].some(id => this.dex.abilities.get(id).flags.failskillswap)) return false;
 		if (this.gen <= 5 && sourceAbility.id === targetAbility.id &&
-			sourcePassives.length === targetPassives.length && sourcePassives.every(id => targetPassives.includes(id))) return false;
+			sourcePassives.length === targetPassives.length &&
+			sourcePassives.every(id => targetPassives.includes(id))) return false;
 
 		const sourceEffect = this.dex.conditions.get('skillswap');
 		const targetCanBeSet = this.runEvent('SetAbility', target, source, sourceEffect, sourceAbility);
@@ -2148,8 +2149,12 @@ export class Battle {
 		source.finishPassiveTransfer(sourcePassives);
 		target.finishPassiveTransfer(targetPassives);
 		if (this.gen > 3) {
-			if (!target.transferredAbilityHandledByPassive('onSwitchIn')) this.singleEvent('Start', sourceAbility, target.abilityState, target);
-			if (!source.transferredAbilityHandledByPassive('onSwitchIn')) this.singleEvent('Start', targetAbility, source.abilityState, source);
+			if (!target.transferredAbilityHandledByPassive('onSwitchIn')) {
+				this.singleEvent('Start', sourceAbility, target.abilityState, target);
+			}
+			if (!source.transferredAbilityHandledByPassive('onSwitchIn')) {
+				this.singleEvent('Start', targetAbility, source.abilityState, source);
+			}
 		}
 		source.updateAbilityAppearance();
 		target.updateAbilityAppearance();

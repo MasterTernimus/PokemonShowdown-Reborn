@@ -2081,7 +2081,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 	},
 	calderacore: {
 		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
-		shortDesc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
+		shortDesc: 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.',
 	},
 	speedboost: {
 		desc: 'Gains +1 Speed at the end of each full turn it spends active.',
@@ -2227,7 +2227,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 	},
 	razorcurrent: {
 		desc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
-		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.',
 	},
 	rainsovereign: {
 		desc: 'Sets Rain for 8 turns on entry. Electric, Water and Flying moves receive STAB. Once per turn, after one of those moves damages opposing HP, heals the living active ally with the lowest HP percentage by 1/16 max HP. Heals itself when no living active ally exists.',
@@ -4214,11 +4214,11 @@ Object.assign(AbilityDescriptionOverrides, {
 	},
 	calderacore: {
 		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
-		shortDesc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns.',
+		shortDesc: 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.',
 	},
 	razorcurrent: {
 		desc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
-		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Then circles for two turns.',
+		shortDesc: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.',
 	},
 });
 // Full local behavior, including field and fainting effects, is retained by this composite.
@@ -4260,7 +4260,7 @@ AbilityDescriptionOverrides.auraguard = {
 AbilityDescriptionOverrides.auraprecision = AuraPrecisionDescription;
 AbilityDescriptionOverrides.predator = {
 	shortDesc: 'Reverses stat changes; boosted damage against authority users and fresh foes.',
-	desc: 'Reverses received stat-stage changes without stacking with Contrary. Its regular damage boosts apply against authority users and newly switched or pending-action targets; no special bonus or defense bypass applies against Ultra Ego or Ultra Instinct.',
+	desc: 'Reverses received stat-stage changes without stacking with Contrary. Attacks have 1.3x power against a foe that just switched in or still has a move queued, rising to 1.5x on Mountain, Snowy Mountain and Rocky. Against Neutralization, or Royal Decree or Empress while Neutralization is absent, attacks have 1.5x power. Only the highest bonus applies.',
 };
 AbilityDescriptionOverrides.divinemockery = {
 	shortDesc: 'Hydra Bond, Mold Breaker and extra Water STAB.',
@@ -5164,7 +5164,7 @@ AbilityDescriptionOverrides.siegelauncher = {
 	desc: AbilityDescriptionOverrides.waterbarrage.desc + ' ' + AbilityDescriptionOverrides.stalwart.desc,
 };
 AbilityDescriptionOverrides.astralwitchcraft = {
-	shortDesc: 'Afflictions and Mystical Fire/Hexfire drops build Hex Pressure; charges boost, heal and empower a hex.',
+	shortDesc: 'Statused foes and Mystical Fire/Hexfire stat drops charge Hex Pressure for boosts and healing.',
 	desc: 'Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per turn, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally.',
 };
 AbilityDescriptionOverrides.blazemastery = {
@@ -5176,8 +5176,8 @@ AbilityDescriptionOverrides.flyingstab = {
 	desc: 'Flying-type moves receive the standard 1.5× STAB bonus even when the user is not Flying-type.',
 };
 AbilityDescriptionOverrides.falsebouquet = {
-	shortDesc: 'Prankster; Flower Trick can seed a foe once per entry.',
-	desc: 'Status moves gain Prankster priority. Flower Trick can Leech Seed a non-Grass foe once per entry.',
+	shortDesc: 'Magician + Prankster. Flower Trick heals 1/16 HP and can seed a foe once per entry.',
+	desc: 'Includes Magician and Prankster. Flower Trick restores 1/16 max HP after damaging a foe, once per turn. Its first eligible hit each entry plants Leech Seed on a surviving foe. Grass types, Substitutes and already-seeded foes preserve the use.',
 };
 AbilityDescriptionOverrides.funeralchoir = {
 	shortDesc: 'Sound attacks heal with fallen allies and gain 1.1× power.',
@@ -5198,8 +5198,6 @@ const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
 	primalego: ['Heals adjacent allies on entry and protects the team from move restrictions.', 'hospitality', 'aromaveil'],
 	terraresolve: ['Prevents forced switching and reduces attack damage.', 'suctioncups', 'solidrock'],
 	burningspirit: ['Magma Armor + Flame Body.', 'magmaarmor', 'flamebody'],
-	monarchofice: ['Competitive.', 'competitive'],
-	emperorsresolve: ['Competitive.', 'competitive'],
 	burningego: ['Magma Armor. Fire/Fighting hits ready a recovery of lost defenses.', 'magmaarmor'],
 	queensguard: ['Shed Skin + Intimidate.', 'shedskin', 'intimidate'],
 	shadowcurrent: ['Anticipation + Infiltrator.', 'anticipation', 'infiltrator'],
@@ -5220,11 +5218,16 @@ export const StarterPackageTextIds = [
 ];
 
 AbilityDescriptionOverrides.sunsovereign.desc += ' Its Drought passive sets sun for 8 turns.';
-for (const id of ['sandsovereign', 'frostsovereign', 'stormsovereign']) AbilityDescriptionOverrides[id] = SovereignDescriptions[id];
+for (const id of ['sandsovereign', 'frostsovereign', 'stormsovereign']) {
+	AbilityDescriptionOverrides[id] = SovereignDescriptions[id];
+}
 
 import { megaChargePerks } from './mega-charge-perks';
 for (const [id, perk] of Object.entries(megaChargePerks)) {
-	AbilityDescriptionOverrides[id] = {shortDesc: perk.shortDesc, desc: AbilityDescriptionOverrides[id].desc + ' ' + perk.detail};
+	AbilityDescriptionOverrides[id] = {
+		shortDesc: perk.shortDesc,
+		desc: AbilityDescriptionOverrides[id].desc + ' ' + perk.detail,
+	};
 }
 
 AbilityDescriptionOverrides.shadowcurrent.shortDesc += ' Water/Dark hits build Mist Pressure.';

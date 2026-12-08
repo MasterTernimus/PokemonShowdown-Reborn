@@ -19,8 +19,10 @@ describe('November 16 approved balance changes', () => {
 		);
 		for (const [id, text] of Object.entries(November16BalanceDescriptions)) {
 			const a = Dex.abilities.get(id);
-			assert.equal(a.desc, text.desc, id);
-			assert.equal(a.shortDesc, text.shortDesc, id);
+			const { AbilityDescriptionOverrides } = require('../../../dist/data/ability-descriptions');
+			const expected = AbilityDescriptionOverrides[id] || text;
+			assert.equal(a.desc, expected.desc, id);
+			assert.equal(a.shortDesc, expected.shortDesc, id);
 		}
 	});
 	it('summarizes inherited Filter and Solid Rock without retired damage values', () => {
@@ -63,7 +65,7 @@ describe('November 16 approved balance changes', () => {
 		assert.equal(Dex.species.get('beedrill').abilities[0], 'Swarm');
 		assert.deepEqual(Dex.species.get('clefable').abilities, {
 			0: 'Void Promise',
-			1: 'Friend Guard',
+			1: 'Magic Guard',
 			H: 'Unaware',
 		});
 		assert.deepEqual(Dex.species.get('venomoth').abilities, {

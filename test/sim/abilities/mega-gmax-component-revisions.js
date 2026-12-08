@@ -18,7 +18,7 @@ describe('Mega and G-Max component revisions', () => {
 	it('exposes the revised component lists and names on the roster', () => {
 		const [holder] = start('Mew', 'No Ability');
 		const expected = [
-			['Emboar-Mega', 'Burning Ego', ['proficient', 'ultraego', 'flamebody', 'magmaarmor']],
+			['Emboar-Mega', 'Burning Ego', ['ultraego', 'magmaarmor']],
 			['Machamp-Gmax', "Titan's Knuckles", ['ironfist']],
 			['Snorlax-Gmax', 'Mountain Hunger', ['sapsipper', 'thickfat', 'earlybird']],
 			['Pyroar-Mega', 'Royal Sun', ['drought', 'supremeoverlord']],

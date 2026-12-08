@@ -527,7 +527,7 @@ export const ReviewedReferenceDetails = {
 				"Once per battle per holder, entry attempts to create or refresh Snowy Mountain for exactly three turns. A blocked attempt spends the allowance and Amplifield Rock does not extend it. While the ability remains effective, its separate field lock prevents new/replacement fields; auras, natural expiry and restoration of an underlying field still work.",
 			],
 			"predator": [
-				"Against newly switched or still-pending-action targets, Predator gives 1.5× power on Mountain, Snowy Mountain and Rocky, or 1.3× on other fields including Fairy Tale, Dragon’s Den and Big Top. Its 1.5× authority/Ultra matchup bonus replaces this timing bonus; Predator bonuses never stack or exceed 1.5×. Ultra matchups are disabled on Bewitched Woods, Haunted and Holy.",
+				"Predator gives 1.3× power against foes that just switched in or have yet to act, rising to 1.5× on Mountain, Snowy Mountain and Rocky. Against Neutralization, Royal Decree or Empress, its bonus is 1.5×.",
 			],
 			"relicarmor": [
 				"Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic entry grant +1 Defense and Special Defense. Its Rock-typing weakness protection applies on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon’s Den, Crystal Cavern and Dark Crystal Cavern. Desert, Icy, Snowy Mountain and Cold Eclipse do not grant that protection by themselves. Aevian Lapras additionally gains Ice typing on Icy/Snowy Mountain/Cold Eclipse or in hail/snow. The visible Rock-protection message announces actual protection and is withheld during Illusion.",
@@ -1495,7 +1495,7 @@ export const ReviewedReferenceDetails = {
 				"Gains +1 Defense on Dragon’s Den or Fairy Tale entry. Prevents critical hits and gains +2 Special Defense when a foe lowers its stats. Its 20% damage cut applies on Fairy Tale only of these two fields.",
 			],
 			"predator": [
-				"Against newly switched or still-pending-action targets, Predator gives 1.5× power on Mountain, Snowy Mountain and Rocky, or 1.3× on other fields including Fairy Tale, Dragon’s Den and Big Top. Its 1.5× authority/Ultra matchup bonus replaces this timing bonus; Predator bonuses never stack or exceed 1.5×. Ultra matchups are disabled on Bewitched Woods, Haunted and Holy.",
+				"Predator gives 1.3× power against foes that just switched in or have yet to act, rising to 1.5× on Mountain, Snowy Mountain and Rocky. Against Neutralization, Royal Decree or Empress, its bonus is 1.5×.",
 			],
 			"atrocity": [
 				"Dragonize grants 1.5× conversion power on Dragon’s Den and Fairy Tale. Magma Armor raises both defenses on entry in Dragon’s Den, Volcanic and Infernal Eclipse. It blocks Fire attacks in Dragon’s Den and Infernal Eclipse.",
@@ -1638,7 +1638,7 @@ export const ReviewedReferenceDetails = {
 				"On Ashen Beach and Fairy Tale, the first qualifying physical and special HP hits after activation additionally grant +1 Defense and Special Defense respectively. Once per entry, if a foe damaged it and it ends the turn at half HP or less, its recovery rises from 1/16 to 1/8 max HP. Bewitched Woods, Haunted and Holy disable its Ultra Ego effects, including its rivalry with Ultra Instinct. Its accuracy-bypassing moves continue even on those suppressing fields.",
 			],
 			"predator": [
-				"Against newly switched or still-pending-action targets, Predator gives 1.5× power on Mountain, Snowy Mountain and Rocky, or 1.3× on other fields including Fairy Tale, Dragon’s Den and Big Top. Its 1.5× authority/Ultra matchup bonus replaces this timing bonus; Predator bonuses never stack or exceed 1.5×. Ultra matchups are disabled on Bewitched Woods, Haunted and Holy.",
+				"Predator gives 1.3× power against foes that just switched in or have yet to act, rising to 1.5× on Mountain, Snowy Mountain and Rocky. Against Neutralization, Royal Decree or Empress, its bonus is 1.5×.",
 			],
 			"relicarmor": [
 				"Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic entry grant +1 Defense and Special Defense. Its Rock-typing weakness protection applies on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon’s Den, Crystal Cavern and Dark Crystal Cavern. Desert, Icy, Snowy Mountain and Cold Eclipse do not grant that protection by themselves. Aevian Lapras additionally gains Ice typing on Icy/Snowy Mountain/Cold Eclipse or in hail/snow. The visible Rock-protection message announces actual protection and is withheld during Illusion.",
@@ -2229,7 +2229,7 @@ export const ReviewedReferenceDetails = {
 				"During effective Strong Winds on any field, gains +1 Attack and +1 Special Attack at turn end. Its wind-move absorption and Tailwind activation are independent triggers.",
 			],
 			"predator": [
-				"Against newly switched or still-pending-action targets, Predator gives 1.5× power on Mountain, Snowy Mountain and Rocky, or 1.3× on other fields including Fairy Tale, Dragon’s Den and Big Top. Its 1.5× authority/Ultra matchup bonus replaces this timing bonus; Predator bonuses never stack or exceed 1.5×. Ultra matchups are disabled on Bewitched Woods, Haunted and Holy.",
+				"Predator gives 1.3× power against foes that just switched in or have yet to act, rising to 1.5× on Mountain, Snowy Mountain and Rocky. Against Neutralization, Royal Decree or Empress, its bonus is 1.5×.",
 			],
 		},
 		"moves": {
@@ -2256,7 +2256,7 @@ export const ReviewedReferenceDetails = {
 				"Rocky Payload gives its usual 1.5× attacking-stat bonus. Rocky Field separately boosts Rock move power by 1.5×.",
 			],
 			"predator": [
-				"Against newly switched or still-pending-action targets, Predator gives 1.5× power on Mountain, Snowy Mountain and Rocky, or 1.3× on other fields including Fairy Tale, Dragon’s Den and Big Top. Its 1.5× authority/Ultra matchup bonus replaces this timing bonus; Predator bonuses never stack or exceed 1.5×. Ultra matchups are disabled on Bewitched Woods, Haunted and Holy.",
+				"Predator gives 1.3× power against foes that just switched in or have yet to act, rising to 1.5× on Mountain, Snowy Mountain and Rocky. Against Neutralization, Royal Decree or Empress, its bonus is 1.5×.",
 			],
 		},
 		"moves": {
@@ -2277,7 +2277,7 @@ export const ReviewedReferenceDetails = {
 				"On Big Top, after a copied Dancer/Performer action processes a stat change with no positive stages in that change, the Pokémon receiving the stat change also gains +1 Attack and Sp. Atk. A copied stat change already containing a positive boost does not receive this bonus. Ordinary dance-copy targeting and restrictions remain.",
 			],
 			"predator": [
-				"Against newly switched or still-pending-action targets, Predator gives 1.5× power on Mountain, Snowy Mountain and Rocky, or 1.3× on other fields including Fairy Tale, Dragon’s Den and Big Top. Its 1.5× authority/Ultra matchup bonus replaces this timing bonus; Predator bonuses never stack or exceed 1.5×. Ultra matchups are disabled on Bewitched Woods, Haunted and Holy.",
+				"Predator gives 1.3× power against foes that just switched in or have yet to act, rising to 1.5× on Mountain, Snowy Mountain and Rocky. Against Neutralization, Royal Decree or Empress, its bonus is 1.5×.",
 			],
 		},
 		"moves": {

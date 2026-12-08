@@ -18,20 +18,20 @@ describe('Aegis Shield Friend Guard replacement', () => {
 		for (const s of battle.sides) for (const p of s.pokemon) p.hp = p.maxhp = p.baseMaxhp = 4800;
 		return [battle.p1.active[0], battle.p1.active[1], battle.p2.active[0]];
 	}
-	it('protects allies by 25% exactly once without extra self reduction', () => {
+	it('leaves ally damage unchanged after the Friend Guard replacement', () => {
 		const [p, a, q] = setup(),
 			m = Dex.getActiveMove('tackle');
-		assert.equal(battle.runEvent('ModifyDamage', q, a, m, 100), 75);
+		assert.equal(battle.runEvent('ModifyDamage', q, a, m, 100), 100);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 80);
-		assert(!p.hasAbility('selfrepair'));
-		assert(p.hasAbility('friendguard'));
+		assert(p.hasAbility('selfrepair'));
+		assert(!p.hasAbility('friendguard'));
 	});
 	it('suppression disables ally protection', () => {
 		const [p, a, q] = setup();
 		p.addVolatile('gastroacid');
 		assert.equal(battle.runEvent('ModifyDamage', q, a, Dex.getActiveMove('tackle'), 100), 100);
 	});
-	it('Mold Breaker bypasses Friend Guard on actual attacks', () => {
+	it('Mold Breaker makes no difference to damage dealt to its ally', () => {
 		function hit(ability) {
 			const [p, a, q] = setup(ability);
 			const hp = a.hp;
@@ -41,34 +41,34 @@ describe('Aegis Shield Friend Guard replacement', () => {
 			battle = null;
 			return loss;
 		}
-		assert(hit('Mold Breaker') > hit('No Ability'));
+		assert.equal(hit('Mold Breaker'), hit('No Ability'));
 	});
-	it('removes turn healing and Bewitched Woods cure', () => {
+	it('uses Self Repair residual healing and Bewitched Woods cure', () => {
 		const [p] = setup();
 		p.hp = 1200;
 		p.setStatus('par');
 		battle.field.terrain = 'bewitchedwoodsterrain';
 		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
-		assert.equal(p.hp, 1200);
-		assert.equal(p.status, 'par');
+		assert.equal(p.hp, 1500);
+		assert.equal(p.status, '');
 	});
-	it('removes switching cure and healing', () => {
+	it('uses Self Repair switching cure and healing', () => {
 		const [p] = setup();
 		p.hp = 1200;
 		p.setStatus('par');
 		battle.singleEvent('SwitchOut', p.getAbility(), p.abilityState, p);
-		assert.equal(p.hp, 1200);
-		assert.equal(p.status, 'par');
+		assert.equal(p.hp, 1800);
+		assert.equal(p.status, '');
 	});
-	it('removes weather immunity while healing once for a multihit move', () => {
+	it('inherits Self Repair weather immunity and does not heal on each damage event', () => {
 		const [p, a, q] = setup();
-		assert(p.runStatusImmunity('sandstorm'));
-		assert(p.runStatusImmunity('hail'));
+		assert(!p.runStatusImmunity('sandstorm'));
+		assert(!p.runStatusImmunity('hail'));
 		p.hp = 1200;
 		const m = Dex.getActiveMove('tackle');
 		battle.runEvent('DamagingHit', p, q, m, 100);
 		battle.runEvent('DamagingHit', p, q, m, 100);
-		assert.equal(p.hp, 1500);
+		assert.equal(p.hp, 1200);
 		assert.equal(p.boosts.def, 1);
 	});
 });
