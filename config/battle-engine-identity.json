@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "6541195a396b4dce022312372035fb5606a067cb50307f55c3e5e967ed903732",
-  "packageManifestSHA256": "976c9c5af4b896ada59651435dac9f51e860985d8a90aff06c7720d71714bb29",
-  "mechanicsSHA256": "6e4798cde9526d94686dd32c62f5f339d8193bd4dc5edd1d741c91350fe7df55",
+  "packageEngineRevision": "30e015b13ab2863910010328e5b09d97bd11d813c8c6b5e4a9f802e63fcd8c14",
+  "packageManifestSHA256": "d5155ad5f39be753e5c8bda695575b810b3ce89a284d42de909082f8c5d0c478",
+  "mechanicsSHA256": "5a224de5c4b98bcac595f257b4f6fe52898fb6545299da7acfe95bd398eb6e01",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -783,7 +783,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "4935fa7aaa09ccbccd6b4a25f4374bb1a9f8d8e47e365f51b0542104dc849547"
+      "sha256": "cc9e389fea7a5ebf511567847eb0b59d989589765d6d2f00b8d03e882a140ca5"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "8fad190e82b1474b4f1471696146183842f1d5d32591e95c29743ae9a370a5be"
+      "sha256": "259f797fb33252baa544df0e8cf629546dcae3528d28cd3b2ea1ac24e4d8b834"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",
