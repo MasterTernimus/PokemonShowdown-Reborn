@@ -3,7 +3,6 @@ const assert = require('assert').strict,
 	common = require('../../common'),
 	{ Dex } = require('../../../dist/sim');
 let b;
-const { ThematicPassiveIds } = require('../../../dist/data/species-passives');
 function setup(ability) {
 	b = common.createBattle({}, [
 		[{ species: 'Mew', ability, moves: ['metalclaw', 'quickattack'] }],
@@ -12,8 +11,6 @@ function setup(ability) {
 	return [b.p1.active[0], b.p2.active[0]];
 }
 describe('Dual Wield uniform sixty-percent hits', () => {
-	before(() => ThematicPassiveIds.add('dualwield'));
-	after(() => ThematicPassiveIds.delete('dualwield'));
 	afterEach(() => {
 		b?.destroy();
 		b = null;

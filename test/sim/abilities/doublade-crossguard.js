@@ -16,20 +16,21 @@ describe('Doublade’s paired blades', () => {
 	const attack = (move, source = blade, target = foe) => battle.actions.useMove(move, source, {target});
 	afterEach(() => battle?.destroy());
 
-	it('offers a legal Crossguard set and adds Hyper Cutter only to Doublade', () => {
-		assert.deepEqual(Dex.species.get('doublade').abilities, {0: 'No Guard', 1: 'Sharpness', H: 'Dual Wield', S: 'Crossguard'});
-		assert.deepEqual(Dex.species.get('doublade').passives, ['hypercutter']);
+	it('offers a legal Crossguard set and gives Doublade passive Dual Wield', () => {
+		assert.deepEqual(Dex.species.get('doublade').abilities, {0: 'No Guard', 1: 'Sharpness', H: 'Crossguard'});
+		assert.deepEqual(Dex.species.get('doublade').passives, ['dualwield']);
 		assert.deepEqual(Dex.species.get('honedge').passives, []);
 		assert.deepEqual(Dex.species.get('aegislash').passives, ['stancechange']);
 		const errors = TeamValidator.get('gen9nofieldsinglesgame').validateSet(set('Crossguard')) || [];
 		assert.deepEqual(errors, []);
 	});
-	for (const ability of ['No Guard', 'Sharpness', 'Dual Wield', 'Crossguard']) {
-		it('protects Attack with ' + ability, () => {
+	for (const ability of ['No Guard', 'Sharpness', 'Crossguard']) {
+		it('lands two slicing hits with ' + ability, () => {
 			start(ability);
 			battle.boost({atk: -1}, blade, foe, Dex.abilities.get('intimidate'));
-			assert.equal(blade.boosts.atk, 0);
+			assert.equal(blade.boosts.atk, -1);
 			attack('sacredsword');
+			assert(battle.log.some(line => line.startsWith('|-hitcount|') && line.endsWith('|2')));
 			assert.equal(!!blade.volatiles.crossguard, ability === 'Crossguard');
 		});
 	}

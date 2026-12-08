@@ -15234,7 +15234,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Doublade',
 		types: ['Steel', 'Ghost'],
 		baseStats: { hp: 85, atk: 110, def: 150, spa: 45, spd: 75, spe: 35 },
-		abilities: { 0: 'No Guard', 1: 'Sharpness', H: 'Dual Wield', S: 'Crossguard' },
+		abilities: { 0: 'No Guard', 1: 'Sharpness', H: 'Crossguard' },
 		heightm: 0.8,
 		weightkg: 4.5,
 		color: 'Brown',
