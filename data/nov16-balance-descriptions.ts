@@ -21,8 +21,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		desc: "Bypasses Substitute, screens, Safeguard and Mist. Heals 1/8 max HP at turn end if a foe took burn damage. Once per turn, a Ghost hit lowers an already-burned foe’s Sp. Def by 1.",
 	},
 	soulsiphon: {
-		shortDesc: "Flash Fire; Fire/Ghost hits drain HP and block healing.",
-		desc: "Includes Flash Fire and its field effects. Fire or Ghost hits to opposing HP block healing through the next turn and restore one third of damage dealt, capped at 1/6 max HP per turn. Delayed attacks do not trigger this effect. Draining moves only grant their own healing.",
+		shortDesc: "Flash Fire. Fire/Ghost hits drain and block healing. Foe burns heal; Ghost hits weaken burned foes.",
+		desc: "Includes Flash Fire and its field effects. Fire or Ghost hits to opposing HP block healing through the next turn and restore one third of damage dealt, capped at 1/6 max HP per turn. Delayed attacks do not trigger this effect. Draining moves only grant their own healing. If any foe takes burn damage, a separate heal restores 1/8 max HP at turn end, once across all foes. Once per turn, a damaging Ghost hit lowers an already-burned surviving foe’s Sp. Def by 1.",
 	},
 	heatreservoir: {
 		shortDesc: "First Armor Cannon preserves Sp. Def and shields the next entry from hazard damage.",

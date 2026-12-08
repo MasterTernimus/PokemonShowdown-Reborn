@@ -182,7 +182,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	calderacore: ['solidrock', 'magmaarmor'],
 	doublestrike: ['ironfist', 'technician', 'skilllink'],
 	siegelauncher: ['stalwart', 'proficient'],
-	soulcremation: ['soulsiphon', 'malicewell', 'berserk'],
+	soulcremation: ['soulsiphon', 'flamebody', 'berserk'],
 	malicewell: ['flamebody'],
 
 	deserttyrant: ['sandstream'],

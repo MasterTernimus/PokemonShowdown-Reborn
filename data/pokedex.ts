@@ -24793,7 +24793,7 @@ Pokedex.cradily.abilities!.H = 'Primeval Hunger';
 Pokedex.skarmory.abilities![0] = 'Fresh Plumage';
 
 // Regular components of Soul Cremation; Soul Fire remains a special event ability.
-Pokedex.chandelure.abilities = { 0: 'Soul Siphon', 1: 'Malice Well', H: 'Berserk', S: 'Soul Fire' };
+Pokedex.chandelure.abilities = { 0: 'Soul Siphon', 1: 'Flame Body', H: 'Berserk', S: 'Soul Fire' };
 
 Pokedex.noctowl.abilities![1] = 'Night Watch';
 Pokedex.tropius.abilities![0] = 'Fruitful Bough';

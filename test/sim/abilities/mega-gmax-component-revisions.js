@@ -23,7 +23,7 @@ describe('Mega and G-Max component revisions', () => {
 			['Snorlax-Gmax', 'Mountain Hunger', ['sapsipper', 'thickfat', 'earlybird']],
 			['Pyroar-Mega', 'Royal Sun', ['drought', 'supremeoverlord']],
 			['Ampharos-Aevian-Mega', 'Absolute Zero', ['snowwarning', 'moldbreaker', 'filter']],
-			['Chandelure-Mega', 'Soul Cremation', ['soulsiphon', 'soulpyre', 'malicewell', 'flamebody']],
+			['Chandelure-Mega', 'Soul Cremation', ['soulsiphon', 'flamebody', 'berserk']],
 			['Dragalge-Mega', 'Toxic Renewal', ['adaptability', 'regenerator']],
 			['Gardevoir-Mega-Z', 'Argent Devotion', ['armorize', 'swornduty', 'serenegrace', 'moldbreaker']],
 			['Gengar-Mega', 'Shadow Double', ['shadowtag']],

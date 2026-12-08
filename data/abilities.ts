@@ -19039,13 +19039,19 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			const hook = Abilities.flashfire.onTryHit;
 			if (typeof hook === 'function') return hook.call(this, target, source, move);
 		},
+		onResidualOrder: 30,
 		onResidual(pokemon) {
+			Abilities.soulpyre.onResidual?.call(this, pokemon, pokemon, this.effect);
 			return Abilities.flashfire.onResidual?.call(this, pokemon, pokemon, this.effect);
 		},
 		onEnd(pokemon) {
 			return Abilities.flashfire.onEnd?.call(this, pokemon);
 		},
+		onSourceDamagingHit(damage, target, source, move) {
+			Abilities.soulpyre.onSourceDamagingHit?.call(this, damage, target, source, move);
+		},
 		onAnyAfterDamageApplied(damage, target, source, effect) {
+			Abilities.soulpyre.onAnyAfterDamageApplied?.call(this, damage, target, source, effect);
 			const holder = this.effectState.target;
 			if (
 				source !== holder ||
@@ -27781,14 +27787,7 @@ import { LycanrocAbilities } from './lycanroc-abilities';
 Object.assign(Abilities, LycanrocAbilities);
 
 composeSelectedAbility(Abilities, 'malicewell', ['flamebody']);
-const pyre = Abilities.soulpyre;
-Object.assign(Abilities.malicewell, {
-	onAnyAfterDamageApplied: pyre.onAnyAfterDamageApplied,
-	onResidualOrder: pyre.onResidualOrder,
-	onResidual: pyre.onResidual,
-	onSourceDamagingHit: pyre.onSourceDamagingHit,
-});
-composeSelectedAbility(Abilities, 'soulcremation', ['soulsiphon', 'malicewell', 'berserk']);
+composeSelectedAbility(Abilities, 'soulcremation', ['soulsiphon', 'flamebody', 'berserk']);
 
 for (const id of StarterPackageTextIds) Object.assign(Abilities[id as ID], NovemberFinalDescriptions[id]);
 

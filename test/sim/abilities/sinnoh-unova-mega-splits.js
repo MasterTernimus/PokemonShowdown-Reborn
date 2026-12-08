@@ -211,10 +211,10 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		battle.runEvent('ModifyMove', p, q, move, move);
 		assert.equal(move.boosts.spa, 1);
 	});
-	it('Chandelure retains Soul Siphon and Malice Well and applies Soul Pyre once even if selected', () => {
+	it('Chandelure retains Soul Siphon and Flame Body and applies Soul Pyre once even if selected', () => {
 		const [p, q] = setup('Chandelure-Mega');
 		assert(p.hasAbility('soulsiphon'));
-		assert(p.hasAbility('malicewell'));
+		assert(p.hasAbility('flamebody'));
 		q.status = 'brn';
 		const move = Dex.getActiveMove('shadowball');
 		battle.runEvent('DamagingHit', q, p, move, 50);
