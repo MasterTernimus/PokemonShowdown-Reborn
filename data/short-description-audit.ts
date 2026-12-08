@@ -5,7 +5,7 @@ export const ShortDescriptionAudit: Record<string, string> = {
 	"asonespectrier": "Blocks opposing Berries; move KOs give +1 Sp. Atk per knockout.",
 	"relicinstinct": "Above 1/2 HP: bypass abilities. At/below: half offenses, 25% guard, no crits, 1/16 healing. Once/battle at 1/4 HP: heal to 60%, clear drops.",
 	"primalego": "Unaware + Ultra Ego + Mold Breaker.",
-	"wingedwraith": "Infiltrator; Flying moves gain +1 priority at full HP.",
+	"wingedwraith": "Infiltrator + Merciless. Bypasses screens and Substitute; critical hits against poisoned foes.",
 	"argentdevotion": "Normal-to-Steel conversion (1.2x, 1.5x on listed fields); entry ally healing; double secondaries; skips charging; bypasses abilities.",
 	"knightsguard": "Entry heals adjacent allies 1/4 HP (1/3 on Fairy Tale); once per entry, intercepts an ally-targeting attack: 25% less damage, +1 Attack if surviving.",
 	"relentlesshunt": "Levitate; moves up to 60 BP gain +1 priority (80 on Cold Eclipse); listed fields give 1.3x power.",

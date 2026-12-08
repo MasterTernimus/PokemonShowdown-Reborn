@@ -1307,9 +1307,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Flying moves gain +1 priority at 75% HP or more. During unsuppressed Strong Winds, all moves gain +1 priority at any HP.',
 	},
 	wingedwraith: {
-		desc: 'Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Flying moves gain +1 priority at 75% HP or more. During unsuppressed Strong Winds, all moves gain +1 priority at any HP.',
-		shortDesc:
-			'Moves bypass Substitute and opposing screens; Flying moves gain +1 priority at 75% HP or more. During unsuppressed Strong Winds, all moves gain +1 priority at any HP.',
+		desc: 'Infiltrator bypasses Substitute and opposing screens, Safeguard and Mist. Merciless makes attacks critical hits against poisoned foes and on its corrosive fields. On Chessboard, its critical-hit rate rises as the target loses HP.',
+		shortDesc: 'Infiltrator + Merciless. Bypasses screens and Substitute; critical hits against poisoned foes.',
 	},
 	galvanize: {
 		desc: 'Eligible Normal moves become Electric and have 1.2x power, 1.5x on Factory or Electric Terrain, or 2x on Short-Circuit. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast.',

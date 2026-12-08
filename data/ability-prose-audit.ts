@@ -550,8 +550,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Physical moves have double power while poisoned.",
 	},
 	"trace": {
-		"desc": "On switch-in, it copies a random opposing Pokemon's Ability. Abilities that cannot be copied are As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Flower Gift, Forecast, Hunger Switch, Ice Face, Illusion, Imposter, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Power of Alchemy, Protosynthesis, Quark Drive, Receiver, RKS System, Schooling, Shields Down, Stance Change, Teraform Zero, Tera Shell, Tera Shift, Trace, Zen Mode, and Zero to Hero. If no opposing Pokemon has an Ability that can be copied, this Ability will activate as soon as one does.",
-		"shortDesc": "On switch-in, or when it can, it copies a random adjacent foe's Ability.",
+		"desc": "On entry, copies an eligible adjacent foe’s ability and adds its copyable passives to the holder’s own passives until switching out. If no ability can be copied, Trace waits for an eligible foe.",
+		"shortDesc": "Copies a foe’s ability and passives. Keeps its own passives.",
 	},
 	"stormcircuit": {
 		"desc": "On entry, creates Electric Terrain or Electric Aura for 5 turns, or 8 with Amplifield Rock, subject to field rules. Airborne: immune to Ground attacks and grounded hazards unless grounded. Move KOs raise its highest stat by 1, ignoring stat stages when choosing the stat. Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Coil also gives +1 Sp. Atk.",

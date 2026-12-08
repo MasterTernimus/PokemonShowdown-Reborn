@@ -1719,7 +1719,8 @@ export class Battle {
 			pokemon.hasAbility('misalignedstars') && this.suppressingAbility(pokemon, ability) ?
 			this.dex.abilities.get('misalignedstars') : ability;
 		callback = this.getCallback(pokemon, selectedEffect, callbackName);
-		if (callback !== undefined || (getKey && pokemon.abilityState[getKey])) {
+		if ((callback !== undefined || (getKey && pokemon.abilityState[getKey])) &&
+			!pokemon.transferredAbilityHandledByPassive(callbackName)) {
 			handlers.push(
 				this.resolvePriority(
 					{
@@ -2108,7 +2109,11 @@ export class Battle {
 		const sourceAbility = source.getAbility();
 		const targetAbility = target.getAbility();
 		if (sourceAbility.flags['failskillswap'] || targetAbility.flags['failskillswap']) return false;
-		if (this.gen <= 5 && sourceAbility.id === targetAbility.id) return false;
+		const sourcePassives = source.getPassives();
+		const targetPassives = target.getPassives();
+		if ([...sourcePassives, ...targetPassives].some(id => this.dex.abilities.get(id).flags.failskillswap)) return false;
+		if (this.gen <= 5 && sourceAbility.id === targetAbility.id &&
+			sourcePassives.length === targetPassives.length && sourcePassives.every(id => targetPassives.includes(id))) return false;
 
 		const sourceEffect = this.dex.conditions.get('skillswap');
 		const targetCanBeSet = this.runEvent('SetAbility', target, source, sourceEffect, sourceAbility);
@@ -2130,15 +2135,21 @@ export class Battle {
 		}
 		this.singleEvent('End', sourceAbility, source.abilityState, source);
 		this.singleEvent('End', targetAbility, target.abilityState, target);
+		source.swappedPassives = [...targetPassives];
+		target.swappedPassives = [...sourcePassives];
+		delete source.tracedPassives;
+		delete target.tracedPassives;
 		source.ability = targetAbility.id;
 		target.ability = sourceAbility.id;
 		source.abilityState = this.initEffectState({ id: toID(source.ability), target: source });
 		target.abilityState = this.initEffectState({ id: toID(target.ability), target });
 		source.volatileStaleness = undefined;
 		if (!source.isAlly(target)) target.volatileStaleness = 'external';
+		source.finishPassiveTransfer(sourcePassives);
+		target.finishPassiveTransfer(targetPassives);
 		if (this.gen > 3) {
-			this.singleEvent('Start', sourceAbility, target.abilityState, target);
-			this.singleEvent('Start', targetAbility, source.abilityState, source);
+			if (!target.transferredAbilityHandledByPassive('onSwitchIn')) this.singleEvent('Start', sourceAbility, target.abilityState, target);
+			if (!source.transferredAbilityHandledByPassive('onSwitchIn')) this.singleEvent('Start', targetAbility, source.abilityState, source);
 		}
 		source.updateAbilityAppearance();
 		target.updateAbilityAppearance();

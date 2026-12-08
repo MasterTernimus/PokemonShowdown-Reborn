@@ -15,11 +15,11 @@ describe('Winged Wraith custom effects', () => {
 		for (const name of ['Crobat', 'Crobat-Alt']) {
 			const species = Dex.species.get(name);
 			assert.deepEqual(species.baseStats, { hp: 80, atk: 100, def: 80, spa: 100, spd: 80, spe: 130 });
-			assert.deepEqual(species.abilities, { 0: 'Poison Touch', 1: 'Wind Rider', H: 'Winged Wraith' });
+			assert.deepEqual(species.abilities, { 0: 'Gale Wings', 1: 'Wind Rider', H: 'Winged Wraith' });
 		}
 	});
 
-	it('should combine Infiltrator and Gale Wings', () => {
+	it('should combine Infiltrator and Merciless', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Crobat-Alt', ability: 'Winged Wraith', moves: ['aerialace'] },
 		], [
@@ -29,14 +29,14 @@ describe('Winged Wraith custom effects', () => {
 		const crobat = battle.p1.active[0];
 		const deoxys = battle.p2.active[0];
 		assert(crobat.hasAbility('infiltrator'));
-		assert(crobat.hasAbility('galewings'));
+		assert(crobat.hasAbility('merciless'));
+		assert(!crobat.hasAbility('galewings'));
+		deoxys.setStatus('psn');
 
 		deoxys.addVolatile('substitute');
 		const hpBefore = deoxys.hp;
 		battle.makeChoices('move aerialace', 'move tackle');
 		assert(deoxys.hp < hpBefore, 'Infiltrator should let Aerial Ace damage through Substitute');
-		assert(battle.log.findIndex(line => line.includes('|move|p1a: Crobat|Aerial Ace')) <
-			battle.log.findIndex(line => line.includes('|move|p2a: Deoxys|Tackle')),
-		'Gale Wings should let full-HP Crobat move before Deoxys-Speed');
+		assert(battle.log.some(line => line.includes('|-crit|p2a: Deoxys')));
 	});
 });

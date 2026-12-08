@@ -1369,4 +1369,16 @@ for (const [id, passive] of Object.entries({
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);
 }
+for (const [id, passive] of Object.entries({
+	gyarados: 'damp', gyaradosmega: 'unnerve',
+	dratini: 'marvelscale', dragonair: 'marvelscale', larvitar: 'rockhead',
+	bagon: 'rockhead', beldum: 'clearbody', metang: 'clearbody',
+	gible: 'roughskin', gabite: 'roughskin', deino: 'keeneye',
+	goomy: 'gooey', sliggoo: 'gooey', sliggoohisui: 'gooey',
+	jangmoo: 'bulletproof', hakamoo: 'bulletproof', dreepy: 'infiltrator', drakloak: 'infiltrator',
+	frigibax: 'icebody', arctibax: 'icebody',
+})) {
+	SpeciesPassives[id] = Object.freeze([passive]);
+	ThematicPassiveIds.add(passive);
+}
 Object.freeze(SpeciesPassives);

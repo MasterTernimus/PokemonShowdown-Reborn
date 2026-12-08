@@ -13,6 +13,8 @@ function setup(species = 'Gyarados-Mega', ability = 'Unleashed Ego') {
 	]);
 	const p = b.p1.active[0],
 		q = b.p2.active[0];
+	// Exercise the legacy passive independently of the current species assignments.
+	if (species.startsWith('Gyarados')) p.swappedPassives = ['tempestfury'];
 	for (const mon of [p, q]) mon.hp = mon.maxhp = mon.baseMaxhp = 10000;
 	return [p, q];
 }
@@ -27,14 +29,14 @@ function move(p, q, id = 'waterfall') {
 function spend(p, q) {
 	b.runEvent('DamagingHit', q, p, Dex.getActiveMove('waterfall'), 20);
 }
-describe('Mega Gyarados once-per-battle Tempest Fury', () => {
+describe('Transferred Tempest Fury', () => {
 	afterEach(() => {
 		b?.destroy();
 		b = null;
 	});
-	it('shares the once-per-battle passive between base and Mega; Intimidate remains selectable', () => {
-		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['tempestfury']);
-		assert.deepEqual(Dex.species.get('gyarados').passives, ['tempestfury']);
+	it('assigns Damp to Gyarados and Unnerve to Mega Gyarados; Intimidate remains selectable', () => {
+		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['unnerve']);
+		assert.deepEqual(Dex.species.get('gyarados').passives, ['damp']);
 		assert.equal(Dex.species.get('gyarados').abilities[1], 'Intimidate');
 	});
 	it('acquires once, does not stack, consumes and cannot recharge with Unleashed Ego', () => {
@@ -107,10 +109,13 @@ describe('Mega Gyarados once-per-battle Tempest Fury', () => {
 		b.makeChoices('switch 2', 'move splash');
 		b.makeChoices('switch 2', 'move splash');
 		assert.equal(b.p1.active[0], p);
+		assert.deepEqual(p.getPassives(), ['unnerve']);
+		p.swappedPassives = ['tempestfury'];
 		assert(move(p, q).willCrit);
 		spend(p, q);
 		b.makeChoices('switch 2', 'move splash');
 		b.makeChoices('switch 2', 'move splash');
+		p.swappedPassives = ['tempestfury'];
 		charge(p, q);
 		assert(!move(p, q).willCrit);
 	});

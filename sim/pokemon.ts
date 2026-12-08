@@ -17,7 +17,7 @@ import {
 	adaptiveStatus,
 } from './adaptive-cycle';
 import { AbilityComponents, unstableEvoComponents } from '../data/ability-components';
-import { passiveEffect, passiveState, startGainedPassives } from './species-passives';
+import { passiveEffect, passiveState, startGainedPassives, thematicPassives } from './species-passives';
 import { RKSSystemMemoryAbilities } from '../data/rks-system-memory';
 import { SignaturePassiveComponents } from '../data/signature-passive-data';
 import { getGigantamaxForm } from './gigantamax';
@@ -149,6 +149,8 @@ export class Pokemon {
 	species: Species;
 	speciesState: EffectState;
 	passiveStates: { [id: string]: EffectState } = {};
+	swappedPassives?: readonly string[];
+	tracedPassives?: readonly string[];
 
 	status: ID;
 	statusState: EffectState;
@@ -1939,6 +1941,7 @@ export class Pokemon {
 		if (['Ogerpon', 'Terapagos'].includes(this.species.baseSpecies) && this.canTerastallize)
 			this.canTerastallize = false;
 		startGainedPassives(this, previousPassives);
+		this.showTransferredPassives();
 		return true;
 	}
 
@@ -2107,6 +2110,7 @@ export class Pokemon {
 			undefined,
 			!!isPermanent && (species.isMega || species.forme.includes('Gmax')),
 		);
+		this.showTransferredPassives();
 		return true;
 	}
 
@@ -2151,6 +2155,8 @@ export class Pokemon {
 		delete this.m.ultraStages;
 		this.illusion = null;
 		delete this.m.perfectIllusion;
+		delete this.tracedPassives;
+		delete this.swappedPassives;
 		this.passiveStates = {};
 		this.boosts = {
 			atk: 0,
@@ -2716,7 +2722,11 @@ export class Pokemon {
 				this,
 			);
 		}
+		const trace = source && source !== this && sourceEffect?.id === 'trace';
+		const previousPassives = trace ? this.getPassives() : undefined;
+		const gained = trace ? source.getPassives().filter(id => !this.battle.dex.abilities.get(id).flags.notrace) : [];
 		this.battle.singleEvent('End', oldAbility, this.abilityState, this, source);
+		if (trace) this.tracedPassives = [...new Set([...(this.tracedPassives || []), ...gained])];
 		this.ability = ability.id;
 		if (oldAbility.id === 'grandstrategy' && ability.id !== oldAbility.id)
 			clearGrandStrategyMarks(this.battle, this);
@@ -2758,6 +2768,7 @@ export class Pokemon {
 		if (
 			ability.id &&
 			this.battle.gen > 3 &&
+			!this.transferredAbilityHandledByPassive('onSwitchIn') &&
 			(!isTransform || oldAbility.id !== ability.id || this.battle.gen <= 4)
 		) {
 			// New form abilities receive their entry effects without replaying SwitchIn
@@ -2769,6 +2780,9 @@ export class Pokemon {
 			} finally {
 				delete state.startingFromFormeChange;
 			}
+		}
+		if (previousPassives && gained.length) {
+			this.finishPassiveTransfer(previousPassives);
 		}
 		this.revertSuppressedRegionalForm();
 		this.updateAbilityAppearance();
@@ -2790,9 +2804,32 @@ export class Pokemon {
 
 	/** Current mechanical form, including Transform; independent of ability suppression. */
 	getPassives(): readonly string[] {
-		const passives = (this.m.perfectIllusion && this.illusion ? this.illusion.species : this.species).passives;
+		const native = (this.m.perfectIllusion && this.illusion ? this.illusion.species : this.species).passives;
 		const memory = this.getRKSMemoryPassive();
-		return memory && !passives.includes(memory) ? [...passives, memory] : passives;
+		const base = this.swappedPassives ?? (memory && !native.includes(memory) ? [...native, memory] : native);
+		return this.tracedPassives?.length ? [...new Set([...base, ...this.tracedPassives])] : base;
+	}
+
+	transferredAbilityHandledByPassive(callback: string) {
+		if ((!this.swappedPassives && !this.tracedPassives) || !thematicPassives(this).includes(this.ability)) return false;
+		return typeof (passiveEffect(this.battle, this.ability) as any)[callback] === 'function';
+	}
+
+	finishPassiveTransfer(previous: readonly string[]) {
+		const current = this.getPassives();
+		for (const id of previous) {
+			if (current.includes(id)) continue;
+			this.battle.singleEvent('End', passiveEffect(this.battle, id), passiveState(this, id), this);
+			delete this.passiveStates[id];
+		}
+		startGainedPassives(this, previous, undefined, true);
+		this.showTransferredPassives();
+	}
+
+	showTransferredPassives() {
+		if (this.swappedPassives || this.tracedPassives) {
+			this.battle.add('-start', this, 'Transferred Passives', '[passives] ' + (this.getPassives().join(',') || 'none'), '[silent]');
+		}
 	}
 
 	getRKSMemoryPassive() {

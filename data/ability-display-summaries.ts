@@ -238,7 +238,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	echosense:
 		'Allies avoid own sound damage; 30% chance of 5-turn Embargo; double Speed on Psychic field/aura.',
 	wingedwraith:
-		'Moves bypass Substitute and opposing screens; If it is at full HP, its Flying-type moves have their priority increased by 1.',
+		"Infiltrator + Merciless. Bypasses screens and Substitute; critical hits against poisoned foes.",
 	gooey: "Contact hits lower the attacker's Speed by 1.",
 	hydraheart: 'FFA singles hit all foes at 1.3x; +1 Defense once per turn.',
 	sweetresonance:

@@ -25770,3 +25770,16 @@ Pokedex.blastoise.abilities!.H = 'Hydration';
 Pokedex.serperior.abilities![1] = 'Shed Skin';
 Pokedex.serperiorazzy.abilities![1] = 'Shed Skin';
 Pokedex.greninja.abilities!.H = 'Infiltrator';
+
+Pokedex.pupitar.abilities!.H = 'Overcoat';
+Pokedex.snorlax.abilities!.H = 'Own Tempo';
+for (const id of ['crobat', 'crobatalt']) Pokedex[id as ID].abilities![0] = 'Gale Wings';
+for (const [id, slot, ability] of [
+	['dratini', 'H', 'Hydration'], ['dragonair', 'H', 'Hydration'], ['bagon', '0', 'Vital Spirit'],
+	['beldum', '0', 'Keen Eye'], ['metang', '0', 'Analytic'],
+	['gible', 'H', 'Sand Force'], ['gabite', 'H', 'Sand Force'],
+	['goomy', 'H', 'Rain Dish'], ['sliggoo', 'H', 'Rain Dish'], ['sliggoohisui', 'H', 'Rain Dish'],
+	['jangmoo', '0', 'Steadfast'], ['hakamoo', '0', 'Steadfast'],
+	['dreepy', '1', 'Quick Feet'], ['drakloak', '1', 'Quick Feet'],
+	['frigibax', 'H', 'Oblivious'], ['arctibax', 'H', 'Oblivious'],
+] as const) Pokedex[id as ID].abilities![slot] = ability;

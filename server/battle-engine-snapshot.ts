@@ -46,9 +46,9 @@ export function captureEngineSnapshot(root: string, pinFile: string): EngineSnap
 		[id: string]: string,
 	} = {
 		// Reviewed display tables; imported mechanics remain in the engine manifest.
-		'dist/data/ability-descriptions.js': '27d2dfa1a4e943138bc955ad33e79ed1f96ac49ace949efd87fcbf6a22a4ad02',
-		'dist/data/ability-prose-audit.js': '94ef912497fe26304f0ca794aa464f1370f9fccfc05fb7ff03a4b2073f37f764',
-		'dist/data/short-description-audit.js': '7d6cc656330a49fa8611867c18f986ec2327eb3f0029bbb3c51066ff0d4af1cb',
+		'dist/data/ability-descriptions.js': '092a286851590604b8d654b5623ca21f9aaef647a6a7ea88f747c0217b8e1aa8',
+		'dist/data/ability-prose-audit.js': '1f79edac05d071b75bef315b570aacfe6450f846f1117e6d17537749bdaa0121',
+		'dist/data/short-description-audit.js': '4a58f88ddc776ef66155199cf281dcfca31953efcf067693a27c5ac1bdc12469',
 	};
 	const display = (pin.excludedNonmechanics || []).filter(e => e.file.endsWith('.js'));
 	if (display.length !== 3 || display.some(e => reviewedDisplay[e.file] !== e.sha256))

@@ -67,6 +67,7 @@ describe('Tempest Fury local Anger Point and Gyarados distribution', () => {
 	for (const selected of ['Unleashed Ego', 'Tempest Fury', 'Anger Point'])
 		it('composes Mega passive Anger Point exactly once with ' + selected, () => {
 			const [p, q] = setup('Gyarados-Mega', selected);
+			p.swappedPassives = ['tempestfury'];
 			hit(q, p);
 			assert.equal(p.boosts.atk, selected === 'Unleashed Ego' ? 2 : 1);
 			assert.equal(p.boosts.spa, selected === 'Unleashed Ego' ? 1 : 0);
@@ -81,13 +82,14 @@ describe('Tempest Fury local Anger Point and Gyarados distribution', () => {
 		});
 	it('retains the established nonsuppressible species-passive policy', () => {
 		const [p, q] = setup('Gyarados-Mega', 'Unleashed Ego');
+		p.swappedPassives = ['tempestfury'];
 		p.addVolatile('gastroacid');
 		hit(q, p, true);
 		assert.equal(p.boosts.atk, 6);
 	});
-	it('keeps selectable Intimidate and Tempest Fury passive on regular and Mega Gyarados', () => {
-		assert.deepEqual(Dex.species.get('gyarados').passives, ['tempestfury']);
-		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['tempestfury']);
+	it('keeps selectable Intimidate with separate regular and Mega passives', () => {
+		assert.deepEqual(Dex.species.get('gyarados').passives, ['damp']);
+		assert.deepEqual(Dex.species.get('gyaradosmega').passives, ['unnerve']);
 		assert.deepEqual(Dex.species.get('gyarados').abilities, {
 			0: 'Unbridled Wrath',
 			1: 'Intimidate',
@@ -95,13 +97,14 @@ describe('Tempest Fury local Anger Point and Gyarados distribution', () => {
 		});
 		assert.deepEqual(Dex.species.get('gyaradosmega').abilities, { 0: 'Unleashed Ego' });
 	});
-	it('selected Intimidate triggers once alongside Tempest Fury passive', () => {
+	it('selected Intimidate triggers once alongside Damp', () => {
 		const [p, q] = setup('Gyarados', 'Intimidate');
 		assert.equal(q.boosts.atk, -1);
-		assert.deepEqual(p.getPassives(), ['tempestfury']);
+		assert.deepEqual(p.getPassives(), ['damp']);
 	});
-	it('preserves passive charge and Anger Point across the regular-to-Mega transition', () => {
+	it('preserves transferred passive charge and Anger Point across the regular-to-Mega transition', () => {
 		const [p, q] = setup('Gyarados', 'Intimidate');
+		p.swappedPassives = ['tempestfury'];
 		hit(q, p);
 		assert.equal(p.boosts.atk, 1);
 		assert(p.m.megaTempestCharged);

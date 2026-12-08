@@ -3171,8 +3171,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	wingedwraith: {
 		name: 'Winged Wraith',
-		desc: "This Pokemon has Infiltrator and Gale Wings' effects.",
-		shortDesc: 'Infiltrator + Gale Wings.',
+		desc: "This Pokemon has the effects of Infiltrator and Merciless.",
+		shortDesc: 'Infiltrator + Merciless.',
 	},
 	zprotean: {
 		name: 'Z Protean',
@@ -4232,8 +4232,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	trace: {
 		name: 'Trace',
-		desc: "On switch-in, this Pokemon copies a random opposing Pokemon's Ability. Abilities that cannot be copied are As One, Battle Bond, Comatose, Commander, Disguise, Embody Aspect, Flower Gift, Forecast, Hunger Switch, Ice Face, Illusion, Imposter, Multitype, Neutralizing Gas, Poison Puppeteer, Power Construct, Power of Alchemy, Protosynthesis, Quark Drive, Receiver, RKS System, Schooling, Shields Down, Stance Change, Teraform Zero, Tera Shell, Tera Shift, Trace, Zen Mode, and Zero to Hero. If no opposing Pokemon has an Ability that can be copied, this Ability will activate as soon as one does.",
-		shortDesc: "On switch-in, or when it can, this Pokemon copies a random adjacent foe's Ability.",
+		desc: "Copies a random adjacent foe’s eligible ability and passives on entry. Keeps its own passives. Copied effects last until switching out.",
+		shortDesc: "Copies a foe’s ability and passives, keeping its own passives.",
 		gen8: {
 			desc: "On switch-in, this Pokemon copies a random opposing Pokemon's Ability. Abilities that cannot be copied are As One, Battle Bond, Comatose, Disguise, Flower Gift, Forecast, Gulp Missile, Hunger Switch, Ice Face, Illusion, Imposter, Multitype, Neutralizing Gas, Power Construct, Power of Alchemy, Receiver, RKS System, Schooling, Shields Down, Stance Change, Trace, and Zen Mode. If no opposing Pokemon has an Ability that can be copied, this Ability will activate as soon as one does.",
 		},

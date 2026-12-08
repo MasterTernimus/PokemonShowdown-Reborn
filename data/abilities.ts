@@ -11954,14 +11954,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 177,
 	},
 	wingedwraith: {
-		onModifyMove(move, pokemon, target) {
-			this.dex.abilities.get('infiltrator').onModifyMove?.call(this, move, pokemon, target);
-		},
-		onModifyPriority(priority, pokemon, target, move) {
-			return this.dex.abilities
-				.get('galewings')
-				.onModifyPriority?.call(this, priority, pokemon, target, move);
-		},
 		flags: {},
 		name: 'Winged Wraith',
 		rating: 4,
@@ -27740,6 +27732,7 @@ Abilities.tremor.onAllyBasePower = function (power, source, target, move) {
 	if (source !== this.effectState.target) return alliedResonance.call(this, power, source, target, move);
 };
 
+composeSelectedAbility(Abilities, 'wingedwraith', ['infiltrator', 'merciless']);
 const omenOnFaint = Abilities.omenedge.onFaint;
 composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'beastfang'], true);
 Abilities.omenedge.onFaint = omenOnFaint;
