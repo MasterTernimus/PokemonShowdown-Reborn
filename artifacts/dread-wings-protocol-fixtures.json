@@ -82,6 +82,8 @@
       "|turn|1",
       "|move|p1a: Hydreigon|Skill Swap|p2a: Mew",
       "|-activate|p1a: Hydreigon|Skill Swap|Pressure|Dread Wings|[of] p2a: Mew",
+      "|-start|p1a: Hydreigon|Transferred Passives|[passives] synchronize|[silent]",
+      "|-start|p2a: Mew|Transferred Passives|[passives] levitate|[silent]",
       "|-ability|p2a: Mew|Dread Wings|boost|[component] Intimidate",
       "|-unboost|p1a: Hydreigon|atk|1",
       "|-ability|p2a: Mew|Dread Wings|[component] Unnerve",
