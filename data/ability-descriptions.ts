@@ -1,6 +1,6 @@
 import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import {
-	AuraPrecisionDescription, BurningSpiritDescription, UltraInstinctDescription,
+	AuraPrecisionDescription, BurningSpiritDescription, UltraInstinctDescription, describeUltraInstinct,
 } from './ultra-instinct-description';
 /** Plain-language display text only. Battle callbacks and component identities live elsewhere. */
 export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDesc: string }> = {
@@ -5102,7 +5102,7 @@ AbilityDescriptionOverrides.insight = {
 	desc:
 		AbilityDescriptionOverrides.convergence.desc +
 		' ' +
-		AbilityDescriptionOverrides.ultrainstinct.desc,
+		describeUltraInstinct(false),
 };
 AbilityDescriptionOverrides.coldlogic = {
 	shortDesc:

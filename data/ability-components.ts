@@ -274,7 +274,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	helios: ['drought', 'moldbreaker', 'berserk', 'swiftswim'],
 	rimeknuckle: ['ironfist', 'filter', 'icebody'],
 	ragingstorm: ['moldbreaker'],
-	ragingoverlord: ['ragingstorm', 'supremeoverlord', 'moldbreaker'],
+	ragingoverlord: ['ragingstorm', 'supremeoverlord'],
 	abysssniper: ['sniper', 'stalwart'],
 	atrocity: ['moldbreaker', 'unboundblaze', 'selfsufficient', 'proficient'],
 	streettyrant: ['intimidate', 'shedskin', 'moldbreaker'],
@@ -444,7 +444,7 @@ Object.assign(AbilityComponents, {
 	livenet: ['unnerve'],
 	barbharvest: ['ironbarbs'],
 	currentcoil: ['swiftswim'],
-	stormcircuit: ['electricsurge', 'elevate', 'currentcoil', 'swiftswim'],
+	stormcircuit: ['electricsurge', 'elevate', 'currentcoil'],
 	soulpyre: ['infiltrator'],
 	blackviper: ['whiplash'],
 	silkshuriken: [],
@@ -758,7 +758,7 @@ AbilityComponents.burningquake = ['superluck'];
 
 AbilityComponents.wintersmalice = ['refrigerate', 'berserk', 'cursedbody'];
 
-AbilityComponents.bloomingsun = ['megasol', 'flowerveil'];
+AbilityComponents.bloomingsun = ['flowerveil'];
 AbilityComponents.skywarden = ['windrider'];
 AbilityComponents.steelwingescort = ['swornduty'];
 AbilityComponents.soulreaver = ['infiltrator'];

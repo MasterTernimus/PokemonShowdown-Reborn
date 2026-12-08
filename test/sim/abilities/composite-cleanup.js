@@ -97,17 +97,15 @@ describe('Composite ability cleanup', () => {
 		assert.equal(blastoise.status, 'brn');
 	});
 
-	it('should make Aegis Shield Bulletproof, Stamina and Friend Guard without Self Repair', () => {
+	it('keeps Bulletproof in Mega Chesnaught’s passive and recovery in Aegis Shield', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
-		const ability = battle.dex.abilities.get('wrathshield');
-		assert.equal(ability.onDamagingHit, battle.dex.abilities.get('stamina').onDamagingHit);
-		assert.equal(ability.onAfterEachBoost, undefined);
-		assert.equal(ability.onCriticalHit, undefined);
-		assert(ability.onTryHit);
-		assert(ability.onSourceModifyDamage);
-		assert.equal(ability.onAnyModifyDamage, battle.dex.abilities.get('friendguard').onAnyModifyDamage);
-		assert.equal(ability.onResidual, undefined);
-		assert.equal(ability.onSwitchOut, undefined);
+		const species = battle.dex.species.get('chesnaughtmega');
+		const ability = battle.dex.abilities.get(species.abilities[0]);
+		assert.deepEqual(species.passives, ['bulletproof']);
+		assert.equal(ability.id, 'wrathshield');
+		assert(ability.onResidual);
+		assert(ability.onSwitchOut);
+		assert.equal(ability.onDamagingHit, undefined);
 	});
 
 	it('should give Bulletproof and Mirror Armor their armor damage hooks', () => {
@@ -415,13 +413,13 @@ describe('Composite ability cleanup', () => {
 			alloycore: ['magicguard', 'selfsufficient', 'stalwart'],
 			ancientbloom: ['pollenbloom', 'friendguard'],
 			astralcore: ['starlens', 'illuminate', 'misalignedstars', 'anticipation', 'victorystar'],
-			bloomingsun: ['megasol', 'flowerveil'],
+			bloomingsun: ['flowerveil'],
 			celestialheart: ['soulheart', 'friendguard', 'serenegrace'],
 			doomwarning: ['magicbounce', 'magicguard'],
-			draconicforce: ['dragonize', 'strongjaw', 'moldbreaker'],
+			draconicforce: ['strongjaw', 'roughskin'],
 			tidaljaw: ['strongjaw', 'swiftswim', 'filter'],
 			dreadmaw: ['hugepower', 'frisk', 'invigorate'],
-			freezerburn: ['slushrush', 'refrigerate'],
+			freezerburn: ['slushrush', 'levitate'],
 			furnaceengine: ['steamengine', 'flamebody', 'selfsufficient'],
 			hisuianoath: ['swornduty', 'toughclaws', 'corrosion'],
 			moonlitwings: ['serenegrace'],
@@ -433,13 +431,13 @@ describe('Composite ability cleanup', () => {
 			stillwaters: ['cloudnine', 'unaware'],
 			relentlesshunt: ['roughskin'],
 			omenedge: ['sharpness', 'pressure'],
-			ragingcurrent: ['swiftswim', 'dryskin', 'stamina'],
+			ragingcurrent: ['dryskin', 'damp'],
 			shadowcurrent: ['anticipation', 'infiltrator'],
 			calderacore: ['magmaarmor', 'solidrock'],
 			doublestrike: ['technician', 'skilllink'],
 			ragingoverlord: ['ragingstorm', 'supremeoverlord', 'moldbreaker'],
 			riotamp: ['galvanize', 'resonanceforce', 'voltabsorb'],
-			perfectstriker: ['striker', 'noguard', 'libero'],
+			perfectstriker: ['striker', 'libero'],
 			mossarmor: ['stamina', 'naturalcure'],
 			stormcalling: ['drizzle', 'liquidvoice', 'dissonantecho'],
 			aevianglacier: ['snowwarning', 'icebody', 'refrigerate'],
@@ -453,9 +451,10 @@ describe('Composite ability cleanup', () => {
 		for (const [ability, components] of Object.entries(composites)) {
 			pokemon.setAbility(ability, pokemon, battle.dex.abilities.get('noability'), true);
 			for (const component of components) {
-				// Serene Grace was explicitly restored to Lunar Orbit after that fixture.
+				// These two components were restored after the original removal fixture.
 				if (require('./selected-simplifications-approved.json').removed[ability]?.includes(component) &&
-					!(ability === 'lunarorbit' && component === 'serenegrace')) {
+					!(ability === 'lunarorbit' && component === 'serenegrace') &&
+					!(ability === 'shadowcurrent' && component === 'infiltrator')) {
 					assert(!pokemon.hasAbility(component), `${ability} must no longer expose ${component}`);
 					continue;
 				}
@@ -476,10 +475,10 @@ describe('Composite ability cleanup', () => {
 		assert.deepEqual(battle.dex.species.get('Coalossal-Gmax').passives, ['flashfire']);
 	});
 
-	it('should keep active slots intact while Mega starters receive the Proficient passive', () => {
+	it('should keep starter abilities distinct from their species passives', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
-		assert.deepEqual(battle.dex.species.get('Swampert-Mega').passives, ['proficient']);
-		assert.deepEqual(battle.dex.species.get('Chesnaught-Mega').passives, ['proficient']);
+		assert.deepEqual(battle.dex.species.get('Swampert-Mega').passives, ['swiftswim']);
+		assert.deepEqual(battle.dex.species.get('Chesnaught-Mega').passives, ['bulletproof']);
 		assert.deepEqual(battle.dex.species.get('Greninja').passives, ['torrent']);
 		assert.deepEqual(battle.dex.species.get('Delphox').passives, ['blaze']);
 		assert.deepEqual(battle.dex.species.get('Swampert-Mega').abilities, {
@@ -489,7 +488,7 @@ describe('Composite ability cleanup', () => {
 			0: 'Aegis Shield',
 		});
 		assert.deepEqual(battle.dex.species.get('Greninja').abilities, {
-			0: 'Guardian Tide', 1: 'Protean', H: 'Shadow Screen', S: 'Battle Bond',
+			0: 'Guardian Tide', 1: 'Protean', H: 'Infiltrator', S: 'Battle Bond',
 		});
 		assert.deepEqual(battle.dex.species.get('Delphox').abilities, {
 			0: 'Guardian Flame', 1: 'Magic Guard', H: 'Void Guile',

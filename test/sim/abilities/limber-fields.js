@@ -71,7 +71,7 @@ describe('Limber composition and Raging Thicket field behavior', () => {
 	});
 	it('uses the approved Raging Thicket kit without obsolete Limber expectations', () => {
 		const a = Dex.abilities.get('Raging Thicket'); assert(!a.desc.includes('Limber')); assert(a.shortDesc.includes('Regenerator'));
-		assert.deepEqual(calculatorMetadata().abilityComponents.verdantdrake, ['Lightning Rod', 'Regenerator', 'Infiltrator']);
+		assert.deepEqual(calculatorMetadata().abilityComponents.verdantdrake, ['Regenerator', 'Infiltrator']);
 		assert.equal(Dex.species.get('sceptilemega').abilities[0], 'Raging Thicket');
 		const [p, foe] = setup('Raging Thicket'); assert(!p.hasAbility('limber')); assert(p.setStatus('par', foe));
 		p.hp = 1; battle.singleEvent('SwitchOut', p.getAbility(), p.abilityState, p); assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 3));

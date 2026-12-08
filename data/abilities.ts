@@ -19960,19 +19960,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10200,
 	},
 	verdantdrake: {
-		onStart(pokemon) {
-			this.dex.abilities.get('lightningrod').onStart?.call(this, pokemon);
-		},
-		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('lightningrod', 'onTryHit')
-				?.call(this, target, source, move);
-		},
-		onAnyRedirectTarget(target, source, source2, move) {
-			return this.dex.abilities
-				.get('lightningrod')
-				.onAnyRedirectTarget?.call(this, target, source, source2, move);
-		},
 		onBasePowerPriority: 22,
 		onBasePower(basePower, attacker, defender, move) {
 			// Nested composite calls must not apply Proficient twice.
@@ -20134,9 +20121,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.dex.abilities
 					.get('proficient')
 					.onBasePower?.call(this, basePower, attacker, defender, move);
-		},
-		onModifySpe(spe, pokemon) {
-			return this.dex.abilities.get('swiftswim').onModifySpe?.call(this, spe, pokemon);
 		},
 		onTryHit(target, source, move) {
 			return this.dex.abilities.getHandler('dryskin', 'onTryHit')?.call(this, target, source, move);

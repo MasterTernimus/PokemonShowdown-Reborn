@@ -159,7 +159,7 @@ describe('Approved audit cleanup', () => {
 		const hp = p.hp;
 		move(q, p, 'watergun');
 		assert(p.hp > hp);
-		assert.deepEqual(getAbilityDisplayComponents('ragingcurrent'), ['swiftswim', 'dryskin', 'damp']);
+		assert.deepEqual(getAbilityDisplayComponents('ragingcurrent'), ['dryskin', 'damp']);
 		p.setType('Normal');
 		assert.equal(power(p, q, 'tackle'), 100); // The legacy active Proficient hook is excluded.
 	});

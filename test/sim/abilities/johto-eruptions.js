@@ -27,14 +27,14 @@ describe('Johto Mega Eruptions', () => {
 	}
 	it('assigns distinct Meganium abilities, retains canonical renamed IDs and component displays', () => {
 		for (const [species, name, id, components] of [
-			['Meganium-Mega', 'Verdant Eruption', 'bloomingsun', ['megasol', 'flowerveil']],
-			['Meganium-Mega-Y', 'Solar Eruption', 'solareruption', ['megasol', 'flamebody']],
-			['Feraligatr-Mega', 'Tidal Eruption', 'draconicforce', ['dragonize', 'strongjaw', 'moldbreaker']],
+			['Meganium-Mega', 'Verdant Eruption', 'bloomingsun', ['flowerveil']],
+			['Meganium-Mega-Y', 'Solar Eruption', 'solareruption', ['flamebody']],
+			['Feraligatr-Mega', 'Tidal Eruption', 'draconicforce', ['strongjaw', 'roughskin']],
 		]) {
 			assert.equal(Dex.species.get(species).abilities[0], name);
 			assert.equal(Dex.abilities.get(name).id, id);
 			assert.equal(Dex.abilities.get(id).name, name);
-			assert.deepEqual(getAbilityDisplayComponents(id, ['proficient'], Dex.species.get(species).id), components);
+			assert.deepEqual(getAbilityDisplayComponents(id, Dex.species.get(species).passives, Dex.species.get(species).id), components);
 		}
 		assert.equal(Dex.abilities.get('Blooming Sun'), Dex.abilities.get('Verdant Eruption'));
 		assert.equal(Dex.abilities.get('Draconic Force'), Dex.abilities.get('Tidal Eruption'));
@@ -60,20 +60,22 @@ describe('Johto Mega Eruptions', () => {
 			battle.makeChoices('team 1', 'team 1');
 			battle.makeChoices(`move splash ${choice}`, 'move splash');
 			assert.equal(battle.p1.active[0].getAbility().name, name);
-			assert.deepEqual(battle.p1.active[0].getPassives(), ['proficient']);
+			assert.deepEqual(battle.p1.active[0].getPassives(), ['megasol']);
 		});
 	}
-	it('Mega Sol remains identical for both Meganium abilities', () => {
-		const [p, q] = setup('Mega Sol');
-		// Remove variation from random damage rolls before comparing the component.
-		battle.randomizer = damage => damage;
-		const fixed = [];
-		for (const ability of ['Mega Sol', 'Verdant Eruption', 'Solar Eruption']) {
-			p.setAbility(ability);
-			fixed.push(battle.actions.getDamage(p, q, Object.assign(Dex.getActiveMove('flamethrower'), { willCrit: false })));
+	it('Mega Sol comes from either Mega passive, including after its selected ability is replaced', () => {
+		const [p] = setup('No Ability');
+		battle.activePokemon = p;
+		for (const [form, name] of [['Meganium-Mega', 'Verdant Eruption'], ['Meganium-Mega-Y', 'Solar Eruption']]) {
+			const ally = battle.p1.active[1];
+			ally.setAbility(name);
+			battle.activePokemon = ally;
+			assert.equal(ally.effectiveWeather(), '');
+			p.formeChange(form, null, true);
+			p.setAbility('No Ability');
+			battle.activePokemon = p;
+			assert.equal(p.effectiveWeather(), 'sunnyday');
 		}
-		assert(fixed[0] > 0);
-		assert.deepEqual(fixed, [fixed[0], fixed[0], fixed[0]]);
 	});
 	it('Verdant also heals in singles and on a KO', () => {
 		const [p, q] = setup('Verdant Eruption', 'singles');

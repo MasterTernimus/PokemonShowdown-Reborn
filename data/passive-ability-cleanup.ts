@@ -482,8 +482,6 @@ Object.assign(SharedPassiveComponentAdditions, {
 	heavenlychorus: { passive: 'pixilate', component: 'naturalcure' },
 	cursedmarionette: { passive: 'prankster', component: 'frisk' },
 	doomwarning: { passive: 'magicbounce', component: 'anticipation' },
-	freezerburn: { passive: 'refrigerate', component: 'levitate' },
-	uncheckedassault: { passive: 'scrappy', component: 'limber' },
 });
 
 // Approved Mega selected/passive separation, used by client and calculator context.

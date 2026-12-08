@@ -3,12 +3,12 @@ import { composeSelectedAbility } from './selected-mega-simplifications';
 
 export const JohtoEruptionDescriptions = {
 	bloomingsun: {
-		shortDesc: 'Mega Sol + Flower Veil; Grass/Fairy hits heal itself and allies by 1/16 HP once per turn.',
-		desc: 'Mega Sol + Flower Veil, including their field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn.',
+		shortDesc: 'Flower Veil; Grass/Fairy hits heal itself and allies by 1/16 HP once per turn.',
+		desc: 'Flower Veil, including its field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn.',
 	},
 	solareruption: {
-		shortDesc: 'Mega Sol + Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk.',
-		desc: 'Mega Sol + Flame Body, including their field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes.',
+		shortDesc: 'Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk.',
+		desc: 'Flame Body, including its field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes.',
 	},
 };
 
@@ -17,7 +17,7 @@ export function installJohtoEruptions(abilities: AbilityDataTable) {
 	Object.assign(abilities.bloomingsun, { id: 'bloomingsun', name: 'Verdant Eruption' });
 	Object.assign(abilities.draconicforce, { id: 'draconicforce', name: 'Tidal Eruption' });
 	abilities.solareruption = { name: 'Solar Eruption', num: 32590, rating: 4, flags: {} };
-	composeSelectedAbility(abilities, 'solareruption', ['megasol', 'flamebody'], true);
+	composeSelectedAbility(abilities, 'solareruption', ['flamebody'], true);
 	for (const id of ['bloomingsun', 'solareruption'] as const) {
 		Object.assign(abilities[id], JohtoEruptionDescriptions[id]);
 		abilities[id].onSourceAfterDamageApplied = function (damage, target, source, move) {

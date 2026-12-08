@@ -269,9 +269,9 @@ export const RagingCrownComponents = {
 	blastchamber: ['vitalspirit'],
 
 	crosswire: ['ironfist', 'innerfocus'],
-	verdantdrake: ['lightningrod', 'regenerator', 'infiltrator'],
+	verdantdrake: ['regenerator', 'infiltrator'],
 	blazingtempo: ['earlybird'],
-	ragingcurrent: ['swiftswim', 'dryskin', 'damp'],
+	ragingcurrent: ['dryskin', 'damp'],
 	wisecounsel: ['innerfocus', 'guardianpresence'],
 };
 export const RagingCrownRemovals = {
@@ -391,16 +391,16 @@ export const RagingCrownDescriptions = {
 		desc: 'Punching moves have 1.4x power. Prevents flinching and Intimidate Attack drops.',
 	},
 	verdantdrake: {
-		shortDesc: 'Lightning Rod + Regenerator + Infiltrator.',
-		desc: 'Redirects single-target Electric moves and absorbs other Pokemon Electric moves for +1 Attack and Sp. Atk. Electric Terrain entry also grants both boosts. Switching heals 1/3 max HP. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist.',
+		shortDesc: 'Regenerator + Infiltrator.',
+		desc: 'Switching heals 1/3 max HP. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist.',
 	},
 	blazingtempo: {
 		shortDesc: 'Early Bird. Once per entry, a kick can clear one layer of Spikes from its side.',
 		desc: 'Early Bird halves sleep duration. Once per entry, when a kicking move damages a foe or its Substitute, Flare Step clears one layer of Spikes from the user’s side.',
 	},
 	ragingcurrent: {
-		shortDesc: 'Swift Swim + Dry Skin + Damp.',
-		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive.',
+		shortDesc: 'Dry Skin + Damp.',
+		desc: 'Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive.',
 	},
 	wisecounsel: {
 		shortDesc: 'Inner Focus + Guardian Presence; first successful allied Instruct cures confusion.',

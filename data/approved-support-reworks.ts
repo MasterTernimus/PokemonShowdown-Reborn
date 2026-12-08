@@ -25,7 +25,7 @@ export function installApprovedSupportReworks(abilities: AbilityDataTable) {
 		}
 		abilities[id] = result;
 	};
-	compose('bloomingsun' as ID, ['megasol', 'flowerveil'] as ID[]);
+	compose('bloomingsun' as ID, ['flowerveil'] as ID[]);
 	compose('skywarden' as ID, ['windrider'] as ID[]);
 	abilities.swiftvenom = { name: 'Swift Venom', num: 32509, rating: 4, flags: {} };
 	compose('swiftvenom' as ID, ['swiftswim', 'merciless'] as ID[]);
