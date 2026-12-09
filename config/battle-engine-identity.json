@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "084b2e9b881e0eca2a7111a1ca2664b7f8fab75346607515ae67a84005b5b9b4",
-  "packageManifestSHA256": "454f2beba1b59bb93efdb25949d15a5515df7059f6d8d5ca4b967b4e03e3d4c2",
-  "mechanicsSHA256": "34c935c8b0f4b7ddfe115a8ff7d7d7a30a861f892a0fcf1d69db1cf83f2fcbeb",
+  "packageEngineRevision": "1892043172140def0ed028b2c633589db293817fabbda884f147623a9c69fbad",
+  "packageManifestSHA256": "1ed1f7490531e17546c22f5c8a00a19f580d69463fd4f1b522f035793fac599e",
+  "mechanicsSHA256": "800b23be8ca1637addb48e18c8c75e39adf9070a73452ee61c775b97f9844b25",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -135,7 +135,7 @@
     },
     {
       "file": "dist/data/banked-pressure.js",
-      "sha256": "d5b22935beb815b286b2b4ed949d37b49bc0eb03a6f99f5ad3d0e03cb93aa488"
+      "sha256": "1524cc1a3bfccbf96962bd23a5504d6fd0138ae4a6228f5f2cc0a72c08e73c4a"
     },
     {
       "file": "dist/data/base-guardian-reworks.js",
@@ -159,7 +159,7 @@
     },
     {
       "file": "dist/data/caldera-pressure.js",
-      "sha256": "828a1c2b5b6882c1a37c48e0b224b0469ce2cec2cdf4e27dfac249bee2baf282"
+      "sha256": "fe64f3ed7efdebd2c324f728477a377e72158e3dc8a178d640a00017eb7b7dd9"
     },
     {
       "file": "dist/data/carry-on.js",
@@ -311,7 +311,7 @@
     },
     {
       "file": "dist/data/flygon-meowstic-abilities.js",
-      "sha256": "c09ee69a765c5535d69dded79e4e7146680dbfc3422292d5242ca1a3902c6ecf"
+      "sha256": "aec2523d29b63f82071f2288ccbf4344bbba02e2c9238422ca377b6a33ee7cc2"
     },
     {
       "file": "dist/data/foresight-memory.js",
@@ -503,7 +503,7 @@
     },
     {
       "file": "dist/data/mega-charge-perks.js",
-      "sha256": "00105ea1d9f779492ee4997fddbee08b9e04ad0c356a53055874392fadf8864f"
+      "sha256": "41e0af0f798823bba7d2ce1bb18875e07ebdfb26104375a1b784382971b9f346"
     },
     {
       "file": "dist/data/mega-hydreigon.js",
@@ -783,7 +783,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "0b8173867143fe70942084123595f4dca815fa3b92d0df05e32050954345494a"
+      "sha256": "d3856623ce255fa20796d680ea0c89e4c27b792e6517ab37609f05c3925f8e7a"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -939,7 +939,7 @@
     },
     {
       "file": "dist/data/samurott-shogun.js",
-      "sha256": "0f45f5df6bdd9aa201bbcd1773a0a93abdc923a87001236e713617253679cdf3"
+      "sha256": "2a10914a5fb899f585bd9cfdcb14045f366b5e15a733ad5b57e680c6b1ec296b"
     },
     {
       "file": "dist/data/sand-dream-descriptions.js",
@@ -967,7 +967,7 @@
     },
     {
       "file": "dist/data/selected-mega-simplification-data.js",
-      "sha256": "200bd3636dd26894f1c5979a1b789ac9cb1247f79340efb3c363b3e38793365b"
+      "sha256": "1f2dac6d2ebe9987daf44447d5346ecd0e0a016d24a7d1142ac0989f66d4f8e5"
     },
     {
       "file": "dist/data/selected-mega-simplifications.js",
@@ -991,7 +991,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "2754be715871007d32aa6e9d4a91760541a0759f4fec78e30d3cbdf8af0be184"
+      "sha256": "9d2338246a7ebb28ca9dc690fe8c4d44476ebdfb706f3de333f41064a5b8fd71"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
@@ -1335,7 +1335,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "073629bb6db62d36c2fe0dfa739343a6651bde1ded6e98c32ec529f45f97e0c3"
+      "sha256": "6f41f945590036384c6fa25fd18651a6798f86c35195a3013fc664c665099852"
     },
     {
       "file": "dist/sim/prng.js",
