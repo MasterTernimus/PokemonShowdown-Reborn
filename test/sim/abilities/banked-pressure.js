@@ -211,6 +211,7 @@ describe('Pressure across switches', () => {
 			attack(p, foe, release);
 			foe.removeVolatile('protect');
 			assert(p.volatiles[rest]);
+			assert(!p.volatiles[sharpedo ? 'feedingcurrent' : 'basaltshell']);
 			assert.equal(battle.field.weather, '');
 			build();
 			assert(!p.volatiles[charge]);
@@ -238,6 +239,32 @@ describe('Pressure across switches', () => {
 			attack(p, foe, release);
 			assert.equal(foe.hp, before);
 			assert.equal(battle.field.weather, weather);
+			const sharpedo = species === 'Sharpedo';
+			const perk = sharpedo ? 'feedingcurrent' : 'basaltshell';
+			assert(p.volatiles[perk]);
+			assert(!p.volatiles[sharpedo ? 'bloodwakecircling' : 'calderaventing']);
+			foe.removeVolatile('substitute');
+			if (sharpedo) {
+				p.hp = 5000;
+				attack(p, foe, 'waterpulse');
+				assert.equal(p.hp, 5000);
+				const targetHP = foe.hp;
+				attack(p, foe, 'crunch');
+				assert.equal(p.hp, 5000 + Math.floor((targetHP - foe.hp) / 4));
+			} else {
+				const damage = move => battle.runEvent('ModifyDamage', foe, p, Dex.getActiveMove(move), 1000);
+				const physical = damage('tackle'), special = damage('psychic');
+				p.removeVolatile(perk);
+				assert(Math.abs(physical - damage('tackle') * 0.75) <= 1);
+				assert.equal(special, damage('psychic'));
+				p.addVolatile(perk);
+			}
+			battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+			battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+			assert(p.volatiles[perk]);
+			assert.equal(p.volatiles[perk].duration, 1);
+			battle.makeChoices('move splash, move splash', 'move splash, move splash');
+			assert(!p.volatiles[perk]);
 		});
 	}
 });

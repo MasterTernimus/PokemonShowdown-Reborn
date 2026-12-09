@@ -9,7 +9,7 @@ const cycles = {
 		charge: 'Bloodwake Charge', ready: 'Bloodwake Ready',
 		builds: (move: ActiveMove) => ['Water', 'Dark'].includes(move.type),
 		releases: (move: ActiveMove) => !!move.flags.bite,
-		detail: 'Water- and Dark-type attacks that damage a foe or its Substitute build Bloodwake. Each charge heals 1/16 max HP. While charged, opposing positive-priority attacks deal 25% less damage. At full charge it also cannot flinch and readies the next damaging bite to summon rain for 5 turns if it hits a foe or its Substitute. Using that bite spends the charges. Switching banks charges. After spending them, the holder circles through the next two turns, even on the bench.',
+		detail: 'Water- and Dark-type attacks that damage a foe or its Substitute build Bloodwake. Each charge heals 1/16 max HP. While charged, opposing positive-priority attacks deal 25% less damage. At full charge it also cannot flinch and readies the next damaging bite to summon rain for 5 turns if it hits a foe or its Substitute. Using that bite spends the charges. Switching banks charges. After spending them, the holder circles through the next two turns, even on the bench. A successful release grants Feeding Current during that cooldown: subsequent bites heal 1/4 of the HP damage they deal to foes.',
 	},
 	heavenlychorus: {
 		charge: 'Chorus Charge', ready: 'Chorus Ready', power: 1.25,
@@ -21,6 +21,14 @@ const cycles = {
 
 type PressureMove = ActiveMove & { pressureRelease?: Pokemon, pressureHit?: Pokemon };
 export const bankedPressureConditions: ConditionDataTable = {
+	feedingcurrent: {
+		...pressureRecovery('Feeding Current', 'bloodwakeRestUntil'),
+		onSourceDamagingHit(damage, target, holder, move) {
+			if (damage > 0 && holder.hp && !holder.isAlly(target) && move.flags.bite && holder.hasAbility('razorcurrent')) {
+				this.heal(damage / 4, holder, holder, this.effect);
+			}
+		},
+	},
 	bloodwakecircling: pressureRecovery('Bloodwake Circling', 'bloodwakeRestUntil'),
 };
 export const bankedPressureText: Record<string, { shortDesc: string, desc: string }> = {};
@@ -74,7 +82,9 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 		}
 		ability.onStart = function (holder) {
 			originalStart?.call(this, holder);
-			if (id === 'razorcurrent' && this.turn <= holder.m.bloodwakeRestUntil) holder.addVolatile('bloodwakecircling');
+			if (id === 'razorcurrent' && this.turn <= holder.m.bloodwakeRestUntil) {
+				holder.addVolatile(holder.m.feedingCurrent ? 'feedingcurrent' : 'bloodwakecircling');
+			}
 			if (holder.m[bank]) holder.addVolatile(holder.m[bank]);
 			delete holder.m[bank];
 		};
@@ -86,12 +96,16 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 			}
 			holder.removeVolatile(ready);
 			holder.removeVolatile(charge);
-			if (id === 'razorcurrent') holder.removeVolatile('bloodwakecircling');
+			if (id === 'razorcurrent') {
+				holder.removeVolatile('bloodwakecircling');
+				holder.removeVolatile('feedingcurrent');
+			}
 		};
 		ability.onTryMove = function (holder, target, move: PressureMove) {
 			if (move.category === 'Status' || !cycle.releases(move) || !holder.removeVolatile(ready)) return;
 			move.pressureRelease = holder;
 			if (id === 'razorcurrent') {
+				holder.m.feedingCurrent = false;
 				holder.m.bloodwakeRestUntil = this.turn + 2;
 				holder.addVolatile('bloodwakecircling');
 			}
@@ -113,7 +127,12 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 			if (move.pressureHit !== holder || !holder.hp || !holder.isActive) return;
 			delete move.pressureHit;
 			if (move.pressureRelease === holder) {
-				if (id === 'razorcurrent') this.field.setWeather('raindance', holder, this.effect);
+				if (id === 'razorcurrent') {
+					holder.m.feedingCurrent = true;
+					holder.removeVolatile('bloodwakecircling');
+					holder.addVolatile('feedingcurrent');
+					this.field.setWeather('raindance', holder, this.effect);
+				}
 				if (id === 'heavenlychorus') {
 					for (const ally of holder.alliesAndSelf()) {
 						if (ally.hp) this.heal(ally.baseMaxhp / 8, ally, holder, this.effect);

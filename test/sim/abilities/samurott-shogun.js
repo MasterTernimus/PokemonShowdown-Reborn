@@ -106,10 +106,23 @@ describe('Shogun Stance', () => {
 				battle.actions.useMove(id, p, { target: foe });
 				battle.clearActiveMove();
 			};
+			const priority = () => battle.runEvent('ModifyPriority', p, foe, Dex.getActiveMove('razorshell'), 0);
+			const power = () => battle.runEvent('BasePower', p, foe, Dex.getActiveMove(name), 1000);
+			const ordinary = power();
+			assert.equal(priority(), 0);
+			p.side.addSideCondition('spikes', foe);
+			foe.side.addSideCondition('spikes', p);
 			use('slash');
 			assert(p.volatiles.iaicharge);
 			assert.equal(p.hp, 900);
 			use('razorshell');
+			assert(p.volatiles.iaiready);
+			assert.equal(priority(), name === 'Moonless Cut' ? 1 : 0);
+			assert(Math.abs(power() - ordinary * 1.5) <= 1);
+			const miss = Dex.getActiveMove('razorshell');
+			miss.accuracy = 0;
+			battle.actions.useMove(miss, p, { target: foe });
+			battle.clearActiveMove();
 			assert(p.volatiles.iaiready);
 			foe.addVolatile('protect');
 			use('razorshell');
@@ -120,7 +133,10 @@ describe('Shogun Stance', () => {
 			use('razorshell');
 			assert(p.lastMoveUsed.iaiRelease);
 			assert(!p.volatiles.iaiready && !p.volatiles.iaicharge);
-			assert.equal(p.hp, 1100);
+			assert.equal(p.hp, 1300);
+			assert.equal(priority(), 0);
+			assert.equal(!!p.side.getSideCondition('spikes'), name === 'Moonless Cut');
+			assert(foe.side.getSideCondition('spikes'));
 		});
 		it(species + ' gains Shell Armor from its active stance', () => {
 			const [holder, foe] = start(species);

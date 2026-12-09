@@ -1,3 +1,4 @@
+import { clearEntryHazards } from './dune-carver';
 import { getShogunRoute } from './samurott-shogun';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
@@ -108,10 +109,14 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 	};
 	const stance = abilities.shogunstance;
 	installPressureBank(stance, 'iaicharge', 'iaiready');
+	stance.onModifyPriority = function (priority, holder, target, move) {
+		if (holder.volatiles.iaiready && getShogunRoute(holder.species.id)?.name === 'Moonless Cut' &&
+			(move.id === 'razorshell' || move.id === 'moonlesscut')) return priority + 1;
+	};
 	stance.onBasePower = function (power, holder, target, move: PressureAttack) {
 		if (getShogunRoute(holder.species.id)?.name !== move.name) return;
 		move.iaiRelease ??= !!holder.volatiles.iaiready;
-		if (move.iaiRelease) return this.chainModify(1.25);
+		if (move.iaiRelease) return this.chainModify(1.5);
 	};
 	stance.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
 		if (damage <= 0 || holder.isAlly(target) || !holder.hp || !move.flags.slicing ||
@@ -121,7 +126,8 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 			buildPressure(this, holder, 'iaicharge', 'iaiready');
 		} else if (move.iaiRelease) {
 			holder.removeVolatile('iaiready');
-			this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
+			if (move.name === 'Cresting Cut') clearEntryHazards(this, holder, 'move: Cresting Cut');
+			this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
 		}
 	};
 	installIllOmen(abilities.omenedge);

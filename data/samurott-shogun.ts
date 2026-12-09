@@ -12,7 +12,7 @@ export function getShogunRoute(species: string) {
 export const ShogunStanceText = {
 	name: 'Shogun Stance',
 	shortDesc: 'Shell Armor. Two slicing hits charge Samurott’s next signature Razor Shell.',
-	desc: 'Grants Shell Armor. Razor Shell becomes Cresting Cut for Unovan Samurott or Moonless Cut for Hisuian Samurott. Each is an 85-power Water move that uses the higher attacking stat, ignores the target’s positive defensive stages, and has a 50% chance to lower Defense. Moonless Cut also has a high critical-hit rate. Two slicing moves that damage opposing HP ready Iai. The first heals 1/16 max HP. The next signature cut has 1.25x power and heals 1/8 max HP on hit. Switching banks charges.',
+	desc: 'Grants Shell Armor. Razor Shell becomes Cresting Cut for Unovan Samurott or Moonless Cut for Hisuian Samurott. Each is an 85-power Water move that uses the higher attacking stat, ignores the target’s positive defensive stages, and has a 50% chance to lower Defense. Moonless Cut also has a high critical-hit rate. Two slicing moves that damage opposing HP ready Iai. The first heals 1/16 max HP. The ready signature cut has 1.5× power and heals 1/4 max HP on damaging a foe. Charged Cresting Cut also clears entry hazards from the user’s side. Charged Moonless Cut gains +1 priority. Misses and Protect preserve Iai. Switching banks charges.',
 };
 function stanceArmor(battle: Battle, user: Pokemon) {
 	const component = getShogunRoute(user.species.id)?.component;
