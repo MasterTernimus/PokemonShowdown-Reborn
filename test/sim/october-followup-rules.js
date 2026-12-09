@@ -147,8 +147,8 @@ describe('October follow-up rules', () => {
 		['Flying typing', 'Mew', 'No Ability', '', ['Flying', 'Steel']],
 	]) {
 		it('uses neutral Bone Rush effectiveness while airborne and normal typing under Gravity: ' + label, () => {
-			battle = common.createBattle([[{species: 'Mew', moves: ['bonerush', 'earthquake']}],
-				[{species, ability, item, moves: ['splash']}]]);
+			battle = common.createBattle([[{ species: 'Mew', moves: ['bonerush', 'earthquake'] }],
+				[{ species, ability, item, moves: ['splash'] }]]);
 			const source = battle.p1.active[0], foe = battle.p2.active[0];
 			foe.setType(types);
 			const bone = Dex.getActiveMove('bonerush'), quake = Dex.getActiveMove('earthquake');
@@ -159,7 +159,7 @@ describe('October follow-up rules', () => {
 			if (species === 'Probopass') {
 				const before = foe.hp;
 				bone.accuracy = true;
-				battle.actions.runMove(bone, source, source.getLocOf(foe), {externalMove: true});
+				battle.actions.runMove(bone, source, source.getLocOf(foe), { externalMove: true });
 				assert(foe.hp < before);
 				assert(!battle.log.some(line => line.startsWith('|-supereffective|')));
 			}
