@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "1892043172140def0ed028b2c633589db293817fabbda884f147623a9c69fbad",
-  "packageManifestSHA256": "1ed1f7490531e17546c22f5c8a00a19f580d69463fd4f1b522f035793fac599e",
-  "mechanicsSHA256": "800b23be8ca1637addb48e18c8c75e39adf9070a73452ee61c775b97f9844b25",
+  "packageEngineRevision": "e24329e7137a757555449a88d0c71e07d22b1a625e5a8d384b628f995af9f743",
+  "packageManifestSHA256": "23690acc5339a2d0b444f323f1aaf1a0563302f8caba5326fc46e9baf8161c3d",
+  "mechanicsSHA256": "cc0d083ba3a95ef30100ec672f0f046104cab28cf2a2af80c36950e08a8a38bc",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -135,7 +135,7 @@
     },
     {
       "file": "dist/data/banked-pressure.js",
-      "sha256": "1524cc1a3bfccbf96962bd23a5504d6fd0138ae4a6228f5f2cc0a72c08e73c4a"
+      "sha256": "7a9f201faa7aaf9dfacbece817013e726eb81145044aa62fb8dde62d38628d43"
     },
     {
       "file": "dist/data/base-guardian-reworks.js",
@@ -159,7 +159,7 @@
     },
     {
       "file": "dist/data/caldera-pressure.js",
-      "sha256": "fe64f3ed7efdebd2c324f728477a377e72158e3dc8a178d640a00017eb7b7dd9"
+      "sha256": "d1618e5d70de5445e4d5b0f116bf95ef8e43f5bacb5db7f37297a5203335da88"
     },
     {
       "file": "dist/data/carry-on.js",
@@ -939,7 +939,7 @@
     },
     {
       "file": "dist/data/samurott-shogun.js",
-      "sha256": "2a10914a5fb899f585bd9cfdcb14045f366b5e15a733ad5b57e680c6b1ec296b"
+      "sha256": "6492a716d6f5dda09f54639cd024e8214ff3d5df15bab4d1b6689dbe4849393c"
     },
     {
       "file": "dist/data/sand-dream-descriptions.js",
@@ -991,7 +991,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "9d2338246a7ebb28ca9dc690fe8c4d44476ebdfb706f3de333f41064a5b8fd71"
+      "sha256": "e8dcf253f9b7f29ef42922a763bb8e81c239acb2bc72825273709b6bb889c996"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
