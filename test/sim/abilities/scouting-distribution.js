@@ -127,7 +127,7 @@ describe('Approved scouting distribution', () => {
 	it('keeps existing users and passes Long Reach through Razor Reach', () => {
 		const p = setup();
 		assert.deepEqual(battle.dex.species.all().filter(s => Object.values(s.abilities).includes('Long Reach')).map(s => s.name), ['Rowlet', 'Dartrix']);
-		for (const [species, ability] of [['Galvantula', 'Silk Sights'], ['Espeon', 'Remembered Step'], ['Absol-Mega', 'Doom Warning'], ['Inteleon', 'Calculated Shot'], ['Yanmega', 'Slipstream'], ['Luxray-Mega', 'Night Hunt']])assert(Object.values(battle.dex.species.get(species).abilities).includes(ability));
+		for (const [species, ability] of [['Galvantula', 'Swarm'], ['Espeon', 'Remembered Step'], ['Absol-Mega', 'Doom Warning'], ['Inteleon', 'Calculated Shot'], ['Yanmega', 'Slipstream'], ['Luxray-Mega', 'Night Hunt']])assert(Object.values(battle.dex.species.get(species).abilities).includes(ability));
 		p.setAbility('Razor Reach');
 		assert(p.hasAbility('keeneye'));
 		const move = battle.dex.getActiveMove('tackle');

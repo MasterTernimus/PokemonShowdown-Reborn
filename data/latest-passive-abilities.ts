@@ -172,19 +172,17 @@ export function installLatestPassiveAbilities(abilities: AbilityDataTable) {
 			},
 		},
 	};
-	const silkModify = abilities.silksights.onModifyMove;
-	abilities.silksights.onModifyMove = function (move: RetaliationMove, source, target) {
-		silkModify?.call(this, move, source, target);
+	abilities.livenet.onModifyMove = function (move: RetaliationMove, source) {
 		move.silkSlowed = source.foes().filter(p => p.boosts.spe < 0);
 	};
-	abilities.silksights.onSourceDamagingHit = function (damage, target, source, move: RetaliationMove) {
+	abilities.livenet.onSourceDamagingHit = function (damage, target, source, move: RetaliationMove) {
 		if (damage <= 0 || !target.hp || target.isAlly(source) || !this.movehasType(move, 'Bug') ||
-			!move.silkSlowed?.includes(target) || source.volatiles.silksightsspent || target.volatiles.disable ||
+			!move.silkSlowed?.includes(target) || source.volatiles.livenetspent || target.volatiles.disable ||
 			!target.lastMove || target.lastMove.isZOrMaxPowered || target.lastMove.isMax || target.lastMove.id === 'struggle')
 			return;
 		if (target.addVolatile('disable', source, this.effect)) {
 			target.volatiles['disable' as string].duration = 2;
-			source.addVolatile('silksightsspent', source, this.effect);
+			source.addVolatile('livenetspent', source, this.effect);
 		}
 	};
 }

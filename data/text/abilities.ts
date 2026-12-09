@@ -1,6 +1,6 @@
 import { FlygonMeowsticText } from '../flygon-meowstic-abilities';
 import { UltraInstinctDescription, BurningSpiritDescription } from '../ultra-instinct-description';
-import { AbilityDescriptionOverrides, StarterPackageTextIds } from '../ability-descriptions';
+import { AbilityDescriptionOverrides, StarterPackageTextIds, circuitRosterTextIds } from '../ability-descriptions';
 import { getAbilitySelectorSummary } from '../ability-display';
 import {
 	RosterExpansionDescriptions,
@@ -6033,3 +6033,5 @@ for (const id of StarterPackageTextIds) Object.assign(AbilitiesText[id as ID], A
 for (const id of ['lunarorbit', 'stormbell', 'ironwill']) {
 	Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
 }
+
+for (const id of circuitRosterTextIds) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);

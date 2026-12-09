@@ -266,17 +266,21 @@ describe('Approved fourth roster pass', () => {
 		leftovers(foe);
 		assert.equal(p.hp, hp);
 	});
-	it('Vital Circuit drains Electric damage, respects Big Root and shares one cap across targets', () => {
-		const [p, , foe, other] = make('Vital Circuit');
+	for (const ability of ['Vital Circuit', 'Storm Circuit']) it(ability + ' drains Electric damage with one cap across targets per turn', () => {
+		const [p, , foe, other] = make(ability);
 		p.setItem('bigroot');
 		p.hp -= 150;
 		const hp = p.hp;
 		hit('thunder', p, foe);
 		hit('thunder', p, other);
 		hit('thunder', p, foe);
-		assert.equal(p.hp - hp, Math.floor(p.baseMaxhp / 8));
+		assert.equal(p.hp - hp, Math.floor(p.baseMaxhp / 4));
 		assert.deepEqual(modify('paraboliccharge', p, foe).drain, [1, 2]);
 		assert(!modify('paraboliccharge', p, foe).vitalCircuitDrain);
+		battle.turn++;
+		const nextHP = p.hp;
+		hit('thundershock', p, foe);
+		assert(p.hp > nextHP);
 	});
 	it('Vital Circuit respects Liquid Ooze and does not drain allies', () => {
 		const [p, ally, foe] = make('Vital Circuit', 'Mew', 'Liquid Ooze');

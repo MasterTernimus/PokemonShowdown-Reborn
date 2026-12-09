@@ -48,10 +48,11 @@ describe('Water Bubble granted STAB removal', () => {
 			m.forceSTAB = true;
 			battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, m, p, t);
 			assert.equal(m.forceSTAB, true);
-			assert(p.volatiles.aquaring);
-			assert(!p.trySetStatus('brn', t));
-			assert.equal(p.runStatusImmunity('sandstorm'), false);
-			assert.equal(p.runStatusImmunity('hail'), false);
+			const veil = ability === 'Sea Fiend';
+			assert.equal(!!p.volatiles.aquaring, veil);
+			assert.equal(!!p.trySetStatus('brn', t), !veil);
+			assert.equal(p.runStatusImmunity('sandstorm'), !veil);
+			assert.equal(p.runStatusImmunity('hail'), !veil);
 			for (const category of ['Physical', 'Special']) {
 				const fire = battle.dex.getActiveMove('ember');
 				fire.category = category;
@@ -62,9 +63,9 @@ describe('Water Bubble granted STAB removal', () => {
 			}
 			p.status = 'brn';
 			battle.singleEvent('Update', p.getAbility(), p.abilityState, p);
-			assert.equal(p.status, '');
+			assert.equal(p.status, veil ? '' : 'brn');
 		});
-	it('preserves unrelated Water forceSTAB and Water Bubble residual without adding it to Sea Fiend', () => {
+	it('preserves unrelated Water forceSTAB and neither ability gains Water Veil residual healing', () => {
 		const [p, t] = start('Divine Mockery'),
 			m = battle.dex.getActiveMove('watergun');
 		battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, m, p, t);
@@ -73,7 +74,7 @@ describe('Water Bubble granted STAB removal', () => {
 		p.status = 'par';
 		battle.field.terrain = 'watersurfaceterrain';
 		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
-		assert.equal(p.status, '');
+		assert.equal(p.status, 'par');
 		assert.equal(battle.dex.abilities.get('seafiend').onResidual, undefined);
 	});
 });

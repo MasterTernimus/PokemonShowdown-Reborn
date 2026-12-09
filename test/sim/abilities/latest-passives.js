@@ -118,28 +118,28 @@ describe('Latest explicit passive approvals and redesigned abilities', () => {
 		assert.equal(t.hp, 960);
 		battle.runEvent('TrapPokemon', t); assert(!t.trapped);
 	});
-	it('Silk Sights Disables a previously slowed foe only once per entry and only on success', () => {
-		const [p, t] = setup('Galvantula', 'Silk Sights');
+	it('Live Net Disables a previously slowed foe only once per entry and only on success', () => {
+		const [p, t] = setup('Galvantula', 'Live Net');
 		t.lastMove = Dex.getActiveMove('tackle');
 		hit(p, t, 'bugbite');
 		assert(!t.volatiles.disable);
 		t.boosts.spe = -1;
 		t.setAbility('Aroma Veil');
 		hit(p, t, 'bugbite');
-		assert(!p.volatiles.silksightsspent);
+		assert(!p.volatiles.livenetspent);
 		t.setAbility('No Ability');
 		hit(p, t, 'bugbite');
 		assert(t.volatiles.disable);
 		assert.equal(t.volatiles.disable.duration, 2);
-		assert(p.volatiles.silksightsspent);
+		assert(p.volatiles.livenetspent);
 		t.removeVolatile('disable');
 		p.setAbility('Pressure');
-		p.setAbility('Silk Sights');
+		p.setAbility('Live Net');
 		hit(p, t, 'bugbite');
 		assert(!t.volatiles.disable);
 	});
-	it('Silk Sights does not trigger from Substitute or Speed lowered by the same attack', () => {
-		const [p, t] = setup('Galvantula', 'Silk Sights');
+	it('Live Net does not trigger from Substitute or Speed lowered by the same attack', () => {
+		const [p, t] = setup('Galvantula', 'Live Net');
 		t.lastMove = Dex.getActiveMove('tackle');
 		hit(p, t, 'strugglebug', { secondaries: [{ chance: 100, boosts: { spe: -1 } }] });
 		assert(!t.volatiles.disable);

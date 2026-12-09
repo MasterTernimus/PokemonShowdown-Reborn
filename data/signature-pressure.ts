@@ -88,6 +88,22 @@ function installIllOmen(omen: AbilityDataTable[ID]) {
 }
 
 export function installSignaturePressure(abilities: AbilityDataTable) {
+	const sun = abilities.royalsun;
+	installPressureBank(sun, 'pridecharge', 'highnoonready');
+	sun.onSourceDamagingHit = function (damage, target, holder, move) {
+		if (damage <= 0 || !holder.hp || holder.isAlly(target) || move.category === 'Status' ||
+			!this.movehasType(move, 'Fire') || !['sunnyday', 'desolateland'].includes(holder.effectiveWeather()) ||
+			holder.m.royalSunTurn === this.turn) return;
+		holder.m.royalSunTurn = this.turn;
+		if (holder.removeVolatile('highnoonready')) {
+			this.add('-activate', holder, 'High Noon');
+			for (const ally of holder.alliesAndSelf()) {
+				if (ally.hp) this.heal(ally.baseMaxhp / 8, ally, holder, this.effect);
+			}
+		} else {
+			buildPressure(this, holder, 'pridecharge', 'highnoonready');
+		}
+	};
 	installIllOmen(abilities.omenedge);
 	installIllOmen(abilities.doomwarning);
 	installAttackSequence(abilities.burningego, 'forgecharge', 'forgeready', 'forge');
@@ -155,7 +171,9 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 }
 
 function installPressureBank(ability: AbilityDataTable[ID], charge: string, ready: string) {
+	const end = ability.onEnd;
 	ability.onEnd = function (holder) {
+		end?.call(this, holder);
 		if (ready === 'seismicready') holder.removeVolatile('aftershockguard');
 		if (holder.beingCalledBack && holder.hp) {
 			holder.m.bankedSignaturePressure = holder.volatiles[ready] ? ready : holder.volatiles[charge] ? charge : undefined;

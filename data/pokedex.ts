@@ -24685,14 +24685,15 @@ for (const [id, abilities] of Object.entries({
 		H: 'Shadow Feint',
 	},
 	galvantula: {
-		'0': 'Silk Sights',
+		'0': 'Swarm',
 		'1': 'Live Net',
 	},
 	ferrothorn: {
 		'0': 'Barb Harvest',
 	},
 	eelektross: {
-		'1': 'Current Coil',
+		'0': 'Motor Drive',
+		'1': 'Swift Swim',
 	},
 	chandelure: {
 		'1': 'Soul Pyre',

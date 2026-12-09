@@ -46,9 +46,9 @@ describe('Approved third roster pass', () => {
 			['Hariyama', 'Stamina', 'Stamina'],
 			['Electivire', 'Dynamo Heart', 'Vital Spirit'],
 			['Magmortar', 'Furnace Heart', 'Vital Spirit'],
-			['Galvantula', 'Silk Sights', 'Compound Eyes'],
+			['Galvantula', 'Live Net', 'Unnerve'],
 			['Ferrothorn', 'Mineral Grip', 'Suction Cups'],
-			['Eelektross', 'Current Coil', 'Swift Swim'],
+			['Eelektross', 'Motor Drive', 'Motor Drive'],
 			['Goodra', 'Toxic Serenity', 'Poison Heal'],
 			['Drednaw', 'River Shell', 'Shell Armor'],
 			['Mudsdale', 'Battle Armor', 'Battle Armor'],
@@ -61,7 +61,8 @@ describe('Approved third roster pass', () => {
 			);
 		}
 		assert.deepEqual(Dex.species.get('Hariyama').passives, ['thickfat']);
-		assert(abilityIncludesComponent('Storm Circuit', 'Current Coil'));
+		assert(abilityIncludesComponent('Storm Circuit', 'Vital Circuit'));
+		assert.deepEqual(Dex.species.get('Eelektross').passives, ['elevate']);
 		assert(abilityIncludesComponent('Storm Circuit', 'Swift Swim'));
 		assert(!abilityIncludesComponent('Venom Bastion', 'Merciless'));
 		assert(!abilityIncludesComponent('Venom Bastion', 'Self Sufficient'));
@@ -252,18 +253,19 @@ describe('Approved third roster pass', () => {
 		assert(a.onBeforeSwitchIn);
 		assert(a.onDragOut);
 	});
-	it('Current Coil and Storm Circuit add SpA to Coil without losing rain Speed', () => {
-		const [p] = make('Current Coil');
+	it('Vital Circuit and Storm Circuit add exactly one SpA stage to Coil', () => {
+		const [p] = make('Vital Circuit');
 		hit('coil', p, p);
 		assert.equal(p.boosts.spa, 1);
 		assert.equal(p.boosts.atk, 1);
 		battle.field.setWeather('raindance');
-		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 100);
 		p.setAbility('Storm Circuit');
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
 		hit('coil', p, p);
 		assert.equal(p.boosts.spa, 2);
-		assert(p.hasAbility('currentcoil'));
-		assert(p.hasAbility('elevate'));
+		assert(p.hasAbility('vitalcircuit'));
+		assert(!p.hasAbility('elevate'));
 	});
 	it('Soul Pyre heals exactly an eighth after actual foe burn damage, never blocked burn', () => {
 		const [p, , foe, other] = make('Soul Pyre');

@@ -13,6 +13,25 @@ describe('Royal Sun full components', () => {
 		battle.makeChoices('team 1', 'team 1');
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
+	it('banks High Noon on a real switch and spends it on the first sunny Fire hit after returning', () => {
+		const pyroar = { species: 'Pyroar-Mega', ability: 'Royal Sun', moves: ['ember'] };
+		const backup = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[pyroar, backup], [backup]]);
+		battle.makeChoices('team 12', 'team 1');
+		const holder = battle.p1.active[0];
+		battle.p2.active[0].hp = battle.p2.active[0].maxhp = 2000;
+		battle.makeChoices('move ember', 'move splash');
+		battle.makeChoices('move ember', 'move splash');
+		assert(holder.volatiles.highnoonready);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(holder.getSwitchRequestData().bankedPressure, 2);
+		battle.makeChoices('switch 2', 'move splash');
+		assert(holder.volatiles.highnoonready);
+		holder.hp = 10;
+		battle.makeChoices('move ember', 'move splash');
+		assert.equal(holder.hp, 10 + Math.floor(holder.baseMaxhp / 8));
+		assert(!holder.volatiles.highnoonready);
+	});
 	it('preserves sun duration and exposes each component once', () => {
 		const [p] = start('Heat Rock');
 		assert.equal(battle.field.weather, 'sunnyday');

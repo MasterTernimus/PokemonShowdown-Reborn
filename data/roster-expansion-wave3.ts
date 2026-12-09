@@ -132,16 +132,7 @@ export function applyRosterWave3(base: AbilityDataTable) {
 			harvest.call(this, target);
 		},
 	});
-	add('currentcoil', 'Current Coil', {
-		...base.swiftswim,
-		onModifyMove(move) {
-			if (move.id === 'coil') move.boosts = { ...move.boosts, spa: (move.boosts?.spa || 0) + 1 };
-		},
-	});
-	base.stormcircuit = { ...base.stormcircuit,
-		onModifySpe: base.currentcoil.onModifySpe,
-		onModifyMove: base.currentcoil.onModifyMove,
-	};
+	add('currentcoil', 'Current Coil', { ...base.swiftswim });
 	add('soulpyre', 'Soul Pyre', {
 		onAnyAfterDamageApplied(damage, target, source, effect) {
 			const holder = this.effectState.target;

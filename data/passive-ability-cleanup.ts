@@ -392,9 +392,9 @@ SharedPassiveComponents.apexbond = ['roughskin'];
 SharedPassiveAbilityDescriptions.silksights = {
 	passive: 'compoundeyes',
 	...{
-		desc: 'Keen Eye prevents external accuracy drops, ignores evasion boosts and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus once, shared with passive Compound Eyes. Electric attacks ignore positive defensive stages against slowed foes. Once per entry, Bug attacks dealing opposing HP damage to a foe whose Speed was already lowered attempt to Disable its last move through the following turn. Normal Disable eligibility applies; only success consumes the use.',
+		desc: 'Keen Eye prevents external accuracy drops, ignores evasion boosts and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus once, shared with passive Compound Eyes. Electric attacks ignore positive defensive stages against slowed foes.',
 		shortDesc:
-			"Keen Eye; Electric bypasses slowed foes' boosts; once/entry Bug HP hit on slowed foe Disables its last move.",
+			"Keen Eye; Electric bypasses slowed foes' boosts.",
 	},
 };
 
@@ -735,8 +735,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	stormcircuit: {
 		passive: 'elevate',
-		shortDesc: 'Electric Surge, rain/water-field Speed and extra Special Attack from Coil.',
-		desc: "Has Electric Surge, its rain and water-field Speed multiplier, and Coil's additional +1 Special Attack.",
+		shortDesc: 'Electric Surge + Swift Swim + Vital Circuit.',
+		desc: "Sets Electric Terrain or Aura, gains Swift Swim, and adds +1 Sp. Atk to Coil. Electric attacks without native drain heal 25% of damage up to 1/4 max HP per turn.",
 	},
 	soulcremation: {
 		passive: 'infiltrator',

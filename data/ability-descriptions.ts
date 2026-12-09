@@ -2235,13 +2235,12 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Adaptability. The first eligible single-target Poison hit each entry poisons its foe.',
 	},
 	currentcoil: {
-		desc: "Swift Swim, including this server's eligible water fields. Coil additionally raises Sp. Atk by 1 stage, preserving its other boosts.",
-		shortDesc: 'Coil also raises Sp. Atk.',
+		shortDesc: "Has the effects of Swift Swim.",
+		desc: "Has Swift Swim’s rain and water-field Speed boosts.",
 	},
 	stormcircuit: {
-		desc: 'On entry, creates Electric Terrain or Electric Aura for 5 turns, or 8 with Amplifield Rock, subject to field rules. Airborne: immune to Ground attacks and grounded hazards unless grounded. Move KOs raise its highest stat by 1, ignoring stat stages when choosing the stat. Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Coil also gives +1 Sp. Atk.',
-		shortDesc:
-			'Summons Electric aura; KOs boost highest stat; double Speed in rain/water fields; Coil also gives +1 Sp. Atk.',
+		shortDesc: "Electric Surge + Swift Swim + Vital Circuit.",
+		desc: "Sets Electric Terrain or Electric Aura on entry. Has Swift Swim’s rain and water-field Speed boosts. Coil also raises Sp. Atk by 1. Electric attacks without native drain heal 25% of damage dealt to foes, up to 1/4 max HP per turn.",
 	},
 	ironmountain: {
 		desc: 'Takes 25% less damage from super-effective attacks. Once per turn, an opposing HP hit gives +1 Defense and heals 1/16 max HP. Doubles weight, halves physical damage, and gains +1 Defense and -1 Speed on Factory entry.',
@@ -2761,9 +2760,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'1.3x accuracy; ignores evasion; no foe accuracy drops; Electric moves bypass boosts on slowed foes.',
 	},
 	livenet: {
-		desc: 'While it is active, it prevents opposing Pokemon from using their Berries. This Ability activates before hazards and other Abilities take effect. While active, Sticky Web placed by it also deals 1/16 max HP of Electric damage to grounded entrants. Heavy-Duty Boots, hazard immunity and Electric immunity prevent the added damage.',
-		shortDesc:
-			'While it is active, it prevents opposing Pokemon from using their Berries — its Sticky Web also chips grounded entrants with Electric damage.',
+		shortDesc: "Unnerve and electrified Sticky Web. A Bug hit can Disable a slowed foe once per entry.",
+		desc: "Has Unnerve. While the user is active, its Sticky Web also deals 1/16 max HP of Electric damage to grounded entrants, respecting Boots and hazard or Electric immunity. Once per entry, a Bug attack that damages a foe whose Speed stage was already negative can Disable its last move through the following turn. Only a successful Disable spends the use.",
 	},
 	barbharvest: {
 		desc: 'Contact attackers lose 1/8 of their max HP. After taking three opposing contact moves, restores its consumed Berry once per battle, if its item slot is empty. Multi-hit attacks count as one move; progress persists through switching.',
@@ -2823,8 +2821,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: "1.25x Water/Ghost power vs. statused foes. Halves passive foe healing and siphons up to 1/8 HP.",
 	},
 	vitalcircuit: {
-		desc: "Electric attacks without an existing drain effect restore 25% of damage dealt to foes, capped at 1/8 max HP per turn, including Big Root. Respects Liquid Ooze and Heal Block. Does not add to or cap a move's drain effect.",
-		shortDesc: 'Electric attacks drain 25% of damage, capped at 1/8 HP per turn.',
+		shortDesc: "Coil also gives +1 Sp. Atk. Electric attacks drain 25% of damage, up to 1/4 HP per turn.",
+		desc: "Coil also raises Sp. Atk by one stage. Electric attacks without native drain restore 25% of damage dealt to foes, capped at 1/4 max HP per turn across hits and targets, including Big Root. Normal drain interactions apply.",
 	},
 	ringmaster: {
 		desc: 'Contact moves have 1.3x power. Its first damaging Dark hit against a surviving foe each entry attempts to inflict Taunt for 2 turns. Normal Taunt immunities apply; no Fake Out requirement.',
@@ -3246,8 +3244,8 @@ AbilityDescriptionOverrides.closedcircuit = {
 };
 
 AbilityDescriptionOverrides.pridecall = {
-	desc: "Full local Competitive + Unnerve. Opposing stat drops grant +2 Sp. Atk outside Chess Board; on Chess Board, has Competitive's missing-HP power boost instead. Foes cannot eat Berries or use field seeds while Unnerve is active; has its Cold Eclipse entry Speed drops.",
-	shortDesc: 'Competitive + Unnerve, including their local field effects.',
+	shortDesc: "A move KO raises an adjacent ally’s higher attacking stat by 1, once per turn.",
+	desc: "When the user knocks out a foe with a damaging move, it raises an adjacent active ally’s higher Attack or Sp. Atk by one stage. Ties favor Attack. Only one ally can benefit per turn.",
 };
 
 AbilityDescriptionOverrides.hydroelectric = {
@@ -3456,8 +3454,8 @@ AbilityDescriptionOverrides.tyrantdomain = {
 };
 
 AbilityDescriptionOverrides.waterbubble = {
-	desc: "This Pokemon's offensive stat is doubled while using Water attacks. Fire attacks against it use half the attacker's offensive stat. It also has Water Veil's effects.",
-	shortDesc: 'Water Veil; doubles Water attacking stats; halves incoming Fire attacking stats.',
+	shortDesc: "Doubles Water attacking stats and halves incoming Fire attacking stats.",
+	desc: "Doubles the user’s attacking stat for Water attacks. Fire attacks against it use half the attacker’s offensive stat.",
 };
 
 AbilityDescriptionOverrides.seafiend = {
@@ -4145,9 +4143,9 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Prevents external accuracy drops; self-inflicted costs remain.',
 	},
 	silksights: {
-		desc: 'Keen Eye prevents external accuracy drops, ignores evasion boosts and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus once, shared with passive Compound Eyes. Electric attacks ignore positive defensive stages against slowed foes. Once per entry, Bug attacks dealing opposing HP damage to a foe whose Speed was already lowered attempt to Disable its last move through the following turn. Normal Disable eligibility applies; only success consumes the use.',
+		desc: 'Keen Eye prevents external accuracy drops, ignores evasion boosts and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus once, shared with passive Compound Eyes. Electric attacks ignore positive defensive stages against slowed foes.',
 		shortDesc:
-			"Keen Eye; Electric bypasses slowed foes' boosts; once/entry Bug HP hit on slowed foe Disables its last move.",
+			"Keen Eye; Electric bypasses slowed foes' boosts.",
 	},
 });
 
@@ -5232,3 +5230,9 @@ AbilityDescriptionOverrides.wrathshield.shortDesc += ' Block twice to ready a te
 AbilityDescriptionOverrides.wrathshield.desc += ' Bastion Pressure builds when Protect or Bramble Guard fully blocks a damaging enemy attack. The first block heals 1/16 max HP. After two blocks, the next Grass or Fighting attack that damages opposing HP sets Reflect for 3 turns if absent. Switching banks charges.';
 
 AbilityDescriptionOverrides.burningego.desc += ' Forge Pressure builds once per Fire or Fighting move that damages opposing HP. After two such moves, the next qualifying attack restores one lost Defense and Sp. Def stage after the move resolves. Each stat can recover up to neutral. Switching banks progress, and the charge waits if neither defense is lowered.';
+
+export const circuitRosterTextIds = [
+	'royalsun', 'silksights', 'pridecall', 'stormcircuit', 'waterbubble', 'vitalcircuit', 'currentcoil', 'livenet',
+];
+AbilityDescriptionOverrides.royalsun.shortDesc = 'Drought + Supreme Overlord. Fire hits in sun build High Noon to heal the pride.';
+AbilityDescriptionOverrides.royalsun.desc += ' Once per turn in sunlight, landing a Fire attack on opposing HP advances the cycle. The first heals the user by 1/16 max HP. The second readies High Noon. The third heals the user and its active allies by 1/8 of their own max HP. Switching banks progress.';

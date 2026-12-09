@@ -22755,9 +22755,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 11,
 	},
 	waterbubble: {
-		onStart(pokemon) {
-			this.dex.abilities.get('waterveil').onSwitchIn?.call(this, pokemon);
-		},
 		onSourceModifyAtkPriority: 5,
 		onSourceModifyAtk(atk, attacker, defender, move) {
 			if (move && this.movehasType(move, 'Fire')) {
@@ -22779,20 +22776,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (move && this.movehasType(move, 'Water')) {
 				return this.chainModify(2);
 			}
-		},
-		onUpdate(pokemon) {
-			return this.dex.abilities.get('waterveil').onUpdate?.call(this, pokemon);
-		},
-		onSetStatus(status, target, source, effect) {
-			return this.dex.abilities
-				.get('waterveil')
-				.onSetStatus?.call(this, status, target, source, effect);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('waterveil').onImmunity?.call(this, type, pokemon);
-		},
-		onResidual(pokemon) {
-			return this.dex.abilities.get('waterveil').onResidual?.call(this, pokemon);
 		},
 		flags: { breakable: 1 },
 		name: 'Water Bubble',
@@ -25033,8 +25016,15 @@ Abilities.closedcircuit = {
 };
 
 Abilities.pridecall = {
-	...Abilities.competitive,
-	...Abilities.unnerve,
+	onSourceAfterFaint(length, target, source, effect) {
+		if (!source.hp || !source.isActive || target.isAlly(source) || effect?.effectType !== 'Move' ||
+			effect.category === 'Status' || source.m.pridecallTurn === this.turn) return;
+		const ally = source.adjacentAllies().find(pokemon => pokemon.hp);
+		if (!ally) return;
+		source.m.pridecallTurn = this.turn;
+		const stat = ally.getStat('atk') >= ally.getStat('spa') ? 'atk' : 'spa';
+		this.boost({ [stat]: 1 }, ally, source, this.effect);
+	},
 	name: 'Pridecall',
 	rating: 4,
 	num: 11271,
@@ -26967,7 +26957,7 @@ Abilities.venomarmor.onMaybeTrapPokemon = function (pokemon) {
 		return this.dex.abilities.get('runaway').onMaybeTrapPokemon?.call(this, pokemon);
 };
 
-import { AbilityDescriptionOverrides as GuardianCurrentDescriptions, AbilityDescriptionOverrides as NovemberFinalDescriptions, StarterPackageTextIds } from './ability-descriptions';
+import { AbilityDescriptionOverrides as GuardianCurrentDescriptions, AbilityDescriptionOverrides as NovemberFinalDescriptions, StarterPackageTextIds, circuitRosterTextIds } from './ability-descriptions';
 for (const id of ['knightsguard', 'dreamsickness', 'voidveil', 'insight']) {
 	Object.assign(Abilities[id as Lowercase<string>], GuardianCurrentDescriptions[id]);
 }
@@ -27619,6 +27609,7 @@ Abilities.tremor.onAllyBasePower = function (power, source, target, move) {
 	if (source !== this.effectState.target) return alliedResonance.call(this, power, source, target, move);
 };
 
+composeSelectedAbility(Abilities, 'stormcircuit', ['electricsurge', 'swiftswim', 'vitalcircuit']);
 composeSelectedAbility(Abilities, 'zen', ['waterabsorb', 'soundproof'], true);
 composeSelectedAbility(Abilities, 'stormsong', ['drizzle', 'liquidvoice'], true);
 composeSelectedAbility(Abilities, 'wingedwraith', ['infiltrator', 'merciless']);
@@ -27634,3 +27625,5 @@ for (const [hook, handler] of Object.entries(Abilities.innerfocus)) {
 	if (hook.startsWith('on')) Object.assign(Abilities.argentdevotion, { [hook]: handler });
 }
 Object.assign(Abilities.argentdevotion, NovemberFinalDescriptions.argentdevotion);
+
+for (const id of circuitRosterTextIds) Object.assign(Abilities[id as ID], NovemberFinalDescriptions[id]);

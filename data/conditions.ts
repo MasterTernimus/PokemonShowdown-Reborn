@@ -2619,7 +2619,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 	},
 	hydroelectricspent: { noCopy: true },
 	voidomensafeguardspent: { noCopy: true },
-	silksightsspent: { noCopy: true },
+	livenetspent: { noCopy: true },
 	vendettatrap: {
 		name: 'Vendetta Trap',
 		duration: 2,

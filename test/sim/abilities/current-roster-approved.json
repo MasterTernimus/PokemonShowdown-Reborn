@@ -1,6 +1,8 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "eelektross": {"0": "Motor Drive", "1": "Swift Swim", "H": "Vital Circuit"},
+    "galvantula": {"0": "Swarm", "1": "Live Net", "H": "Neutralization", "S": "Aevian Web"},
     "politoed": {"0": "Damp", "1": "Royal Decree"},
     "gardevoirvoidmega": {"0": "Envious Shadow"},
     "ponytagalar": {"H": "Misaligned Stars"},
@@ -681,6 +683,7 @@
     }
   },
   "passives": {
+    "eelektross": ["elevate"],
     "politoed": ["zen"],
     "toxicroak": ["misalignedstars"],
     "toxicroakdeso": ["misalignedstars"],

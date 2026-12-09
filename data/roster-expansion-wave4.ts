@@ -79,6 +79,7 @@ export function applyRosterWave4(base: AbilityDataTable) {
 	});
 	add('vitalcircuit', 'Vital Circuit', {
 		onModifyMove(move) {
+			if (move.id === 'coil') move.boosts = { ...move.boosts, spa: (move.boosts?.spa || 0) + 1 };
 			if (move.type === 'Electric' && move.category !== 'Status' && !move.drain) {
 				move.drain = [1, 4];
 				move.vitalCircuitDrain = true;
@@ -92,7 +93,7 @@ export function applyRosterWave4(base: AbilityDataTable) {
 				this.effectState.healTurn = this.turn;
 				this.effectState.healed = 0;
 			}
-			const allowance = Math.max(0, Math.floor(target.baseMaxhp / 8) - this.effectState.healed);
+			const allowance = Math.max(0, Math.floor(target.baseMaxhp / 4) - this.effectState.healed);
 			return Math.min(this.finalModify(amount), allowance);
 		},
 		onHeal(amount, target, source, effect) {

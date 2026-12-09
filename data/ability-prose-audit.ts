@@ -554,8 +554,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Copies a foe’s ability and passives. Keeps its own passives.",
 	},
 	"stormcircuit": {
-		"desc": "On entry, creates Electric Terrain or Electric Aura for 5 turns, or 8 with Amplifield Rock, subject to field rules. Airborne: immune to Ground attacks and grounded hazards unless grounded. Move KOs raise its highest stat by 1, ignoring stat stages when choosing the stat. Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Coil also gives +1 Sp. Atk.",
-		"shortDesc": "On entry, creates Electric Terrain or Electric Aura for 5 turns, or 8 with Amplifield Rock, subject to field rules.",
+		"desc": "Sets Electric Terrain or Electric Aura on entry. Has Swift Swim’s rain and water-field Speed boosts. Coil also raises Sp. Atk by 1. Electric attacks without native drain heal 25% of damage dealt to foes, up to 1/4 max HP per turn.",
+		"shortDesc": "Electric Surge + Swift Swim + Vital Circuit.",
 	},
 	"truant": {
 		"desc": "It skips every other turn instead of using a move.",
@@ -590,8 +590,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Swaps abilities on contact. Runerigus lowers the first swapped foe's Speed.",
 	},
 	"waterbubble": {
-		"desc": "Its offensive stat is doubled while using Water attacks. Fire attacks against it use half the attacker's offensive stat. It also has Water Veil's effects.",
-		"shortDesc": "Doubles Water attacking stats; halves incoming Fire attacking stats.",
+		"desc": "Doubles the user’s attacking stat for Water attacks. Fire attacks against it use half the attacker’s offensive stat.",
+		"shortDesc": "Doubles Water attacking stats and halves incoming Fire attacking stats.",
 	},
 	"watercompaction": {
 		"desc": "Damage from Water-type attacks is halved. After it is damaged by a Water-type move, its Defense rises by 2 stages.",
@@ -662,8 +662,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Soundproof + full local Anticipation.",
 	},
 	"pridecall": {
-		"desc": "Competitive + Unnerve. Opposing stat drops grant +2 Sp. Atk outside Chess Board; on Chess Board, has Competitive's missing-HP power boost instead. Foes cannot eat Berries or use field seeds while Unnerve is active; has its Cold Eclipse entry Speed drops.",
-		"shortDesc": "Competitive + Unnerve.",
+		"desc": "When the user knocks out a foe with a damaging move, it raises an adjacent active ally’s higher Attack or Sp. Atk by one stage. Ties favor Attack. Only one ally can benefit per turn.",
+		"shortDesc": "A move KO raises an adjacent ally’s higher attacking stat by 1, once per turn.",
 	},
 	"evergreen": {
 		"desc": "Overcoat + Ripen: immune to powder moves and sandstorm/hail damage; applicable Berry effects are doubled, including local Ripen behavior. No additional effect.",

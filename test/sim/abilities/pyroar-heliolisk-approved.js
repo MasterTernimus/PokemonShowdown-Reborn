@@ -56,16 +56,49 @@ describe('Approved Pyroar and Heliolisk signatures', () => {
 		});
 		assert.equal(Dex.species.get('pyroarmega').abilities[0], 'Royal Sun');
 	});
-	it('Pridecall retains full Competitive and Unnerve hooks, reactions and berries', () => {
-		const [p, t] = start('Pridecall');
-		for (const id of ['competitive', 'unnerve']) assert(p.hasAbility(id));
-		for (const [k, v] of Object.entries(Dex.abilities.get('competitive')))
-			if (k.startsWith('on')) assert.equal(p.getAbility()[k], v);
-		battle.boost({ def: -1 }, p, t, battle.dex.moves.get('leer'));
-		assert.equal(p.boosts.spa, 2);
-		t.setItem('sitrusberry');
-		t.hp = 1000;
-		assert(!t.eatItem());
+	for (const stat of ['atk', 'spa']) it('Pridecall boosts the ally’s higher ' + stat + ' once on a spread KO', () => {
+		const [p] = start('Pridecall', 'doubles');
+		const ally = battle.p1.active[1];
+		ally.storedStats[stat] += 100;
+		for (const foe of p.foes()) foe.hp = 1;
+		hit(p, p.foes()[0], 'swift');
+		battle.faintMessages();
+		assert.equal(ally.boosts[stat], 1);
+		assert.equal(p.boosts[stat], 0);
+	});
+	it('Pridecall does not boost the holder after a singles KO', () => {
+		const [p, foe] = start('Pridecall');
+		foe.hp = 1;
+		hit(p, foe, 'tackle');
+		battle.faintMessages();
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.spa, 0);
+	});
+	it('Royal Sun advances once per sunny turn and pays the active pride on the third hit', () => {
+		const [p, foe] = start('Royal Sun', 'doubles');
+		const ally = battle.p1.active[1];
+		p.hp = ally.hp = 1000;
+		hit(p, foe, 'heatwave');
+		assert(p.volatiles.pridecharge);
+		assert.equal(p.hp, 1250);
+		hit(p, foe, 'ember');
+		assert(!p.volatiles.highnoonready);
+		battle.turn++;
+		battle.field.setWeather('raindance', p);
+		hit(p, foe, 'ember');
+		assert(p.volatiles.pridecharge);
+		battle.field.setWeather('sunnyday', p);
+		hit(p, foe, 'ember');
+		assert(p.volatiles.highnoonready);
+		battle.turn++;
+		foe.addVolatile('protect', foe);
+		hit(p, foe, 'ember');
+		assert(p.volatiles.highnoonready);
+		foe.removeVolatile('protect');
+		hit(p, foe, 'heatwave');
+		assert(!p.volatiles.highnoonready && !p.volatiles.pridecharge);
+		assert.equal(p.hp, 1750);
+		assert.equal(ally.hp, 1500);
 	});
 	it('Hydroelectric full Dry Skin absorbs Water and retains Fire vulnerability', () => {
 		const [p, t] = start('Hydroelectric');

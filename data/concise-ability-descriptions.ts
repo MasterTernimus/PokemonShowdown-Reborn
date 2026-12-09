@@ -397,8 +397,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Heals 1/16 HP after Gear Grind if both hits damage the target.",
 	},
 	"pridecall": {
-		"desc": "Competitive + Unnerve. Opposing stat drops grant +2 Sp. Atk outside Chess Board; on Chess Board, has Competitive's missing-HP power boost instead. Foes cannot eat Berries or use field seeds while Unnerve is active; has its Cold Eclipse entry Speed drops.",
-		"shortDesc": "Combines the listed abilities.",
+		"desc": "When the user knocks out a foe with a damaging move, it raises an adjacent active ally’s higher Attack or Sp. Atk by one stage. Ties favor Attack. Only one ally can benefit per turn.",
+		"shortDesc": "A move KO raises an adjacent ally’s higher attacking stat by 1, once per turn.",
 	},
 	"solarstride": {
 		"desc": "Chlorophyll, including the Flower Garden stage-four Speed boost. While sunlight is effective, damaging Electric attacks remove opposing Reflect, Light Screen and Aurora Veil before damage using normal screen-breaking rules. Does not bypass Protect or immunities, and grants no extra damage multiplier.",

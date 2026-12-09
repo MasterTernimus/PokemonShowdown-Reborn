@@ -84,7 +84,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	mirechorus: ['liquidvoice', 'poisontouch'],
 	boretunnel: ['eartheater'],
 	duneterror: ['sandstream', 'shedskin', 'sandspit'],
-	waterbubble: ['waterveil'],
+	waterbubble: [],
 	hisuianvanguard: ['rapidresponse', 'innerfocus'],
 	unovavanguard: ['innerfocus'],
 	hisuianresolve: ['bruteforce', 'reckless', 'rockhead', 'magmaarmor'],
@@ -446,7 +446,7 @@ Object.assign(AbilityComponents, {
 	livenet: ['unnerve'],
 	barbharvest: ['ironbarbs'],
 	currentcoil: ['swiftswim'],
-	stormcircuit: ['electricsurge', 'elevate', 'currentcoil'],
+	stormcircuit: ['electricsurge', 'swiftswim', 'vitalcircuit'],
 	soulpyre: ['infiltrator'],
 	blackviper: ['whiplash'],
 	silkshuriken: [],
@@ -611,7 +611,7 @@ Object.assign(AbilityComponents, {
 });
 
 Object.assign(AbilityComponents, {
-	pridecall: ['competitive', 'unnerve'],
+	pridecall: [],
 	hydroelectric: ['dryskin'],
 	solarstride: ['chlorophyll'],
 	frillflash: ['dazzling'],

@@ -446,7 +446,6 @@ describe('Composite ability cleanup', () => {
 			sweetsanctuary: ['stamina'],
 			treasuretitan: ['filter', 'eartheater', 'heavymetal'],
 			wickedsnare: ['intimidate'],
-			waterbubble: ['waterveil'],
 		};
 		for (const [ability, components] of Object.entries(composites)) {
 			pokemon.setAbility(ability, pokemon, battle.dex.abilities.get('noability'), true);
@@ -461,6 +460,8 @@ describe('Composite ability cleanup', () => {
 				assert(pokemon.hasAbility(component), `${ability} should expose ${component}`);
 			}
 		}
+		pokemon.setAbility('waterbubble', pokemon, battle.dex.abilities.get('noability'), true);
+		assert(!pokemon.hasAbility('waterveil'));
 		const bloomingSun = battle.dex.abilities.get('bloomingsun');
 		assert.equal(bloomingSun.onCheckShow, undefined); // Natural Cure was removed.
 		assert.equal(bloomingSun.onResidual, undefined); // Invigorate healing was removed.

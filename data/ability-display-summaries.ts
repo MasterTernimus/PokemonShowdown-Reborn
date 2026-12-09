@@ -1,5 +1,5 @@
 import { FlygonMeowsticText } from './flygon-meowstic-abilities';
-import { AbilityDescriptionOverrides, StarterPackageTextIds } from './ability-descriptions';
+import { AbilityDescriptionOverrides, StarterPackageTextIds, circuitRosterTextIds } from './ability-descriptions';
 /** Reviewed compact display text. Never used for battle identity or callback dispatch. */
 export const AbilityDisplaySummaries: Record<string, string> = {
 	dreaddominion: 'Hydra Bond, Moxie and Intimidate.',
@@ -684,7 +684,7 @@ Object.assign(AbilityDisplaySummaries, {
 		'Once/entry, survive a hit to mark its attacker; next Ground/Dark retaliation cannot miss and traps on HP damage.',
 	steadyaim: 'Prevents external accuracy drops; self-inflicted costs remain.',
 	silksights:
-		"Keen Eye; Electric bypasses slowed foes' boosts; once/entry Bug HP hit on slowed foe Disables its last move.",
+		"Keen Eye; Electric bypasses slowed foes' boosts.",
 });
 
 Object.assign(AbilityDisplaySummaries, {
@@ -1153,3 +1153,5 @@ for (const id of StarterPackageTextIds) AbilityDisplaySummaries[id] = AbilityDes
 for (const id of ['lunarorbit', 'stormbell', 'ironwill']) {
 	AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
 }
+
+for (const id of circuitRosterTextIds) AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
