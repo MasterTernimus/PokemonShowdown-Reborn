@@ -7,7 +7,7 @@ function battle(ability = 'Aevian King') {
 }
 describe('Politoed event Aevian King', () => {
 	it('preserves regular slots and uses the existing event slot', () => {
-		assert.deepEqual(Dex.species.get('politoed').abilities, { 0: 'Water Absorb', 1: 'Damp', H: 'Storm Song', S: 'Aevian King' });
+		assert.deepEqual(Dex.species.get('politoed').abilities, { 0: 'Damp', 1: 'Royal Decree', H: 'Storm Song', S: 'Aevian King' });
 		const p = Dex.species.get('politoedrejuv');
 		assert.deepEqual(p.baseStats, { hp: 105, atk: 70, def: 105, spa: 95, spd: 85, spe: 70 });
 		assert.equal(p.bst, 530);
@@ -27,7 +27,7 @@ describe('Politoed event Aevian King', () => {
 			assert.equal(b.p1.active[0].species.id, 'politoedrejuv');
 		} finally {
 			b.destroy();
-		} const c = battle('Water Absorb');
+		} const c = battle('Damp');
 		try {
 			assert.equal(c.p1.active[0].species.id, 'politoed');
 		} finally {

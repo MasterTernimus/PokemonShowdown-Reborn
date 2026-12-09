@@ -1,7 +1,7 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
-    "politoed": {"0": "Water Absorb", "1": "Damp"},
+    "politoed": {"0": "Damp", "1": "Royal Decree"},
     "gardevoirvoidmega": {"0": "Envious Shadow"},
     "ponytagalar": {"H": "Misaligned Stars"},
     "eevee": {"H": "Misaligned Stars"},
@@ -681,7 +681,7 @@
     }
   },
   "passives": {
-    "politoed": ["soundproof"],
+    "politoed": ["zen"],
     "toxicroak": ["misalignedstars"],
     "toxicroakdeso": ["misalignedstars"],
     "sigilyph": ["misalignedstars"],
@@ -1962,9 +1962,9 @@
     },
     "cinderacemega": {
       "hp": 80,
-      "atk": 151,
+      "atk": 141,
       "def": 95,
-      "spa": 75,
+      "spa": 85,
       "spd": 85,
       "spe": 149
     },

@@ -7,19 +7,19 @@ function set(move, ability = 'Aevian King', species = 'Politoed') {
 }describe('Aevian King additive event moves', () => {
 	for (const move of Object.keys(sources))it('accepts event ' + move, () => assert.equal(v.validateTeam([set(move)]), null));
 	for (const move of exclusive)it('rejects ordinary ' + move + ' after ability change', () => {
-		const p = set(move, 'Water Absorb');
+		const p = set(move, 'Damp');
 		assert(v.validateTeam([p])?.some(x => x.includes('requires Aevian King')));
 		assert.deepEqual(p.moves, [move]);
 		assert(!Dex.species.getLearnsetData('politoed').learnset[move]);
 	});
-	for (const move of ordinary)it('preserves ordinary ' + move, () => assert.equal(v.validateTeam([set(move, 'Water Absorb')]), null));
+	for (const move of ordinary)it('preserves ordinary ' + move, () => assert.equal(v.validateTeam([set(move, 'Damp')]), null));
 	it('preserves normal and event text import/export eligibility', () => {
-		for (const a of ['Water Absorb', 'Aevian King']) {
-			const input = set(a === 'Water Absorb' ? 'Surf' : 'Dragon Cheer', a);
+		for (const a of ['Damp', 'Aevian King']) {
+			const input = set(a === 'Damp' ? 'Surf' : 'Dragon Cheer', a);
 			const output = Teams.import(Teams.export([input]));
 			assert.equal(output[0].ability, a);
 			assert.equal(v.validateTeam(output), null);
-		} const illegal = Teams.import("Politoed\nAbility: Water Absorb\n- Dragon Cheer");
+		} const illegal = Teams.import("Politoed\nAbility: Damp\n- Dragon Cheer");
 		assert(v.validateTeam(illegal)?.some(x => x.includes('requires Aevian King')));
 	});
 	it('retains declared evolution/level and TM sources without changing normal sources', () => {

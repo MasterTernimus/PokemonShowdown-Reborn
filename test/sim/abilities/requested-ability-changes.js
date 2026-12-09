@@ -19,7 +19,7 @@ describe('Requested ability changes', () => {
 			['Tauros-Paldea-Combat', 'H', 'Ultra Ego'],
 			['Tauros-Paldea-Blaze', 'H', 'Fire Mane'],
 			['Typhlosion-Hisui', 'H', 'Wraith Procession'],
-			['Politoed', '0', 'Water Absorb'],
+			['Politoed', '0', 'Damp'],
 			['Politoed', 'H', 'Storm Song'],
 			['Espeon', '1', 'Remembered Step'],
 			['Espeon', 'H', 'Psychic Surge'],

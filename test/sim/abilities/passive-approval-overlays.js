@@ -568,9 +568,9 @@ exports.passives = expected => Object.assign(beforeHitmon.passives(expected), hi
 
 const beforeOracular = { current: exports.current, passives: exports.passives };
 exports.current = (id, fallback) =>
-	id === 'politoed' ? ['soundproof'] : beforeOracular.current(id, fallback);
+	id === 'politoed' ? ['zen'] : beforeOracular.current(id, fallback);
 exports.passives = expected =>
-	Object.assign(beforeOracular.passives(expected), { politoed: ['soundproof'] });
+	Object.assign(beforeOracular.passives(expected), { politoed: ['zen'] });
 
 const beforeEmpoleonSplit = {
 	abilities: exports.abilities,

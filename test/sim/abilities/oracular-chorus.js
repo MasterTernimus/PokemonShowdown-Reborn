@@ -30,23 +30,26 @@ describe('Oracle’s Refrain and requested coverage', () => {
 	}
 	const move = id => Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false });
 	it('only replaces the regular Politoed passive and preserves its Water typing', () => {
-		assert.deepEqual(Dex.species.get('politoed').passives, ['soundproof']);
+		assert.deepEqual(Dex.species.get('politoed').passives, ['zen']);
 		assert.deepEqual(Dex.species.get('politoed').types, ['Water']);
 		assert.deepEqual(Dex.species.get('politoedrejuv').passives, ['royalremedy']);
 	});
-	for (const ability of ['Water Absorb', 'Damp', 'Storm Song']) {
-		it('runs ' + ability + ' alongside the ordinary Soundproof passive', () => {
+	for (const ability of ['Damp', 'Royal Decree', 'Storm Song']) {
+		it('runs ' + ability + ' with the Zen passive', () => {
 			const [p, q] = setup(ability);
 			assert.equal(p.species.id, 'politoed');
 			assert(p.hasAbilityOrPassive('soundproof'));
-			if (ability === 'Water Absorb') {
-				p.hp -= 4000;
-				battle.actions.useMove(move('watergun'), q, { target: p });
-				assert.equal(p.hp, 8500);
-			} else if (ability === 'Damp') {
+			p.hp -= 4000;
+			battle.actions.useMove(move('sparklingaria'), q, { target: p });
+			assert.equal(p.hp, 8500);
+			p.hp = p.maxhp;
+			if (ability === 'Damp') {
 				battle.actions.useMove(move('explosion'), q, { target: p });
 				assert.equal(p.hp, p.maxhp);
 				assert.equal(q.hp, q.maxhp);
+			} else if (ability === 'Royal Decree') {
+				battle.boost({ atk: 1 }, q, q);
+				assert.equal(q.boosts.atk, 0);
 			} else {
 				assert.equal(battle.field.weather, 'raindance');
 				battle.actions.useMove(move('boomburst'), p, { target: q });
@@ -55,6 +58,19 @@ describe('Oracle’s Refrain and requested coverage', () => {
 			}
 		});
 	}
+	it('keeps Zen independent of the regular ability and Storm Song free of sound immunity', () => {
+		const [p, q] = setup('Storm Song');
+		assert(!p.hasAbilityOrPassive('unaware'));
+		assert(!p.hasAbilityOrPassive('damp'));
+		p.addVolatile('gastroacid', q);
+		p.hp = 5000;
+		battle.actions.useMove(move('watergun'), q, { target: p });
+		assert.equal(p.hp, 7500);
+		p.getPassives = () => [];
+		p.removeVolatile('gastroacid');
+		battle.actions.useMove(move('boomburst'), q, { target: p });
+		assert(p.hp < 7500);
+	});
 	it('keeps the previous name as an alias', () => {
 		assert.equal(Dex.abilities.get('Oracular Chorus').id, 'oraclesrefrain');
 	});
@@ -70,7 +86,7 @@ describe('Oracle’s Refrain and requested coverage', () => {
 		assert(p.hp < p.maxhp);
 	});
 	it('keeps Psychic STAB specific to Oracle’s Refrain', () => {
-		const [p, q] = setup('Water Absorb');
+		const [p, q] = setup('Damp');
 		battle.actions.useMove(move('psychic'), p, { target: q });
 		assert(!p.lastMoveUsed.forceSTAB);
 		p.getPassives = () => ['oraclesrefrain'];

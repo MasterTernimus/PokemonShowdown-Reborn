@@ -1891,66 +1891,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 11142,
 	},
 	zen: {
-		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('waterabsorb', 'onTryHit')
-				?.call(this, target, source, move);
-		},
-		onResidual(pokemon) {
-			this.dex.abilities.get('waterabsorb').onResidual?.call(this, pokemon);
-		},
-		onAnyTryMove(target, source, effect) {
-			return this.dex.abilities
-				.getHandler('damp', 'onAnyTryMove')
-				?.call(this, target, source, effect);
-		},
-		onAnyDamage(damage, target, source, effect) {
-			return this.dex.abilities.get('damp').onAnyDamage?.call(this, damage, target, source, effect);
-		},
-		onSourceModifyAtk(atk, attacker, defender, move) {
-			return this.dex.abilities
-				.get('damp')
-				.onSourceModifyAtk?.call(this, atk, attacker, defender, move);
-		},
-		onSourceModifySpA(spa, attacker, defender, move) {
-			return this.dex.abilities
-				.get('damp')
-				.onSourceModifySpA?.call(this, spa, attacker, defender, move);
-		},
-		onAnyModifyBoost(boosts, pokemon) {
-			return this.dex.abilities.get('unaware').onAnyModifyBoost?.call(this, boosts, pokemon);
-		},
-		onStart(pokemon) {
-			this.dex.abilities.get('unaware').onStart?.call(this, pokemon);
-		},
 		flags: {},
 		name: 'Zen',
 		rating: 4,
 		num: 11143,
 	},
 	stormsong: {
-		onStart(pokemon) {
-			this.dex.abilities.get('drizzle').onStart?.call(this, pokemon);
-		},
-		onModifyTypePriority: -1,
-		onModifyType(move, pokemon, target) {
-			this.dex.abilities.get('liquidvoice').onModifyType?.call(this, move, pokemon, target);
-		},
-		onBasePower(basePower, source, target, move) {
-			return this.dex.abilities
-				.get('liquidvoice')
-				.onBasePower?.call(this, basePower, source, target, move);
-		},
-		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('soundproof', 'onTryHit')
-				?.call(this, target, source, move);
-		},
-		onAllyTryHitSide(target, source, move) {
-			return this.dex.abilities
-				.getHandler('soundproof', 'onAllyTryHitSide')
-				?.call(this, target, source, move);
-		},
 		flags: {},
 		name: 'Storm Song',
 		rating: 4,
@@ -27673,6 +27619,8 @@ Abilities.tremor.onAllyBasePower = function (power, source, target, move) {
 	if (source !== this.effectState.target) return alliedResonance.call(this, power, source, target, move);
 };
 
+composeSelectedAbility(Abilities, 'zen', ['waterabsorb', 'soundproof'], true);
+composeSelectedAbility(Abilities, 'stormsong', ['drizzle', 'liquidvoice'], true);
 composeSelectedAbility(Abilities, 'wingedwraith', ['infiltrator', 'merciless']);
 const omenOnFaint = Abilities.omenedge.onFaint;
 composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'beastfang'], true);

@@ -224,14 +224,12 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Allies take 25% less attack damage; Entry heals adjacent allies by 1/4 HP (1/3 on Fairy Tale); Ignores redirection; double Speed on water fields — FFA successful protection earns one 25% guard.',
 	},
 	zen: {
-		desc: "Absorbs other Pokemon's Water moves, healing 1/4 max HP instead of being hit. Heals 1/16 max HP each turn on Underwater, grounded on Water Surface, or grounded and Poison-type on Murkwater Surface. When attacking, ignores the target's Defense, Sp. Def and evasion stages. When defending, ignores the attacker's Attack, Defense, Sp. Atk and accuracy stages. Reveals opposing Illusions on entry. Prevents Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. Incoming Fire attacks use half the attacker's offensive stat. On Corrosive Mist, also prevents Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive.",
-		shortDesc:
-			'Absorbs Water for 1/4 HP; water-field healing; Ignores opposing combat/accuracy stages; reveals Illusions; Blocks explosions/Aftermath; halves incoming Fire attacking stats.',
+		desc: "Blocks other Pokemon's sound moves. Water moves heal 1/4 max HP instead of hitting, including Water-type sound moves. Heals 1/16 max HP each turn on Underwater, when grounded on Water Surface, or when grounded and Poison-type on Murkwater Surface.",
+		shortDesc: 'Soundproof + Water Absorb.',
 	},
 	stormsong: {
-		desc: "Sound moves become Water-type, or Ice-type on Icy Field, and have 1.2x power. On entry, summons rain for 5 turns, or 8 with Damp Rock. Immune to other Pokemon's sound moves.",
-		shortDesc:
-			"Sound moves: Water (Ice on Icy Field), 1.2x power; Summons rain on entry; Immune to others' sound moves.",
+		desc: 'Summons rain for 5 turns, or 8 with Damp Rock. Sound moves become Water-type, or Ice-type on Icy Field, and gain 1.2x power.',
+		shortDesc: 'Drizzle + Liquid Voice.',
 	},
 	astralward: {
 		desc: 'Reflects eligible status moves and hazards once. On Mirror Arena, reflecting a directly targeted move gives its original user +1 evasion. Avoids allied damaging moves. Speed doubles on Psychic Terrain or Psychic Aura. On entry, reveals opposing Illusions and alerts to an opposing super-effective or OHKO move. If no threat is found, Psychic Terrain grants +2 Sp. Atk.',
@@ -4094,8 +4092,8 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Its first Wide Guard block each entry sets five-turn Safeguard.',
 	},
 	stormsong: {
-		desc: 'Sound moves become Water-type, or Ice-type on Icy Field, and have 1.2x power. On entry, summons rain for 5 turns, or 8 with Damp Rock.',
-		shortDesc: 'Sound moves become Water or Ice and gain power; summons rain.',
+		desc: 'Summons rain for 5 turns, or 8 with Damp Rock. Sound moves become Water-type, or Ice-type on Icy Field, and gain 1.2x power.',
+		shortDesc: 'Drizzle + Liquid Voice.',
 	},
 });
 

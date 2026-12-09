@@ -636,13 +636,13 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	zen: {
 		name: 'Zen',
-		desc: 'Water Absorb + Unaware + Damp. Absorbs Water moves, ignores relevant stat boosts, and prevents explosive moves.',
-		shortDesc: 'Water Absorb + Unaware + Damp.',
+		desc: "Blocks other Pokemon's sound moves. Water moves heal 1/4 max HP instead of hitting, including Water-type sound moves. Heals 1/16 max HP each turn on Underwater, when grounded on Water Surface, or when grounded and Poison-type on Murkwater Surface.",
+		shortDesc: 'Soundproof + Water Absorb.',
 	},
 	stormsong: {
 		name: 'Storm Song',
-		desc: 'Liquid Voice + Drizzle + Soundproof. Summons rain, turns sound moves into Water moves, and blocks sound moves.',
-		shortDesc: 'Liquid Voice + Drizzle + Soundproof.',
+		desc: 'Summons rain for 5 turns, or 8 with Damp Rock. Sound moves become Water-type, or Ice-type on Icy Field, and gain 1.2x power.',
+		shortDesc: 'Drizzle + Liquid Voice.',
 	},
 	astralward: {
 		name: 'Astral Ward',

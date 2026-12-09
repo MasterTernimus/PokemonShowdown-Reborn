@@ -13,8 +13,8 @@ describe('Public custom rules and read-only team clinic', () => {
 	});
 	it('shows Politoed regular slots, passive, forms and event distinctions', () => {
 		const d = rulesDetail('species', 'Politoed');
-		assert.deepEqual(d.abilities.filter(a => a.slot !== 'S').map(a => a.name), ['Water Absorb', 'Damp', 'Storm Song']);
-		assert.equal(d.passives[0].name, 'Soundproof');
+		assert.deepEqual(d.abilities.filter(a => a.slot !== 'S').map(a => a.name), ['Damp', 'Royal Decree', 'Storm Song']);
+		assert.equal(d.passives[0].name, 'Zen');
 		assert(d.forms.includes('Politoed-Rejuv'));
 		assert(d.event.moves.find(m => m.id === 'dragoncheer').exclusive);
 		assert(!d.event.moves.find(m => m.id === 'round').exclusive);
@@ -28,7 +28,7 @@ describe('Public custom rules and read-only team clinic', () => {
 		assert.equal(Dex.abilities.get('Curious Medicine').id, 'curiousmedicine');
 	});
 	it('rejects an exclusive move without the event ability and never edits input', () => {
-		const input = { team: 'Politoed\nAbility: Water Absorb\n- Dragon Cheer', format: 'gen9nofieldsinglesgame', field: 'hauntedterrain' };
+		const input = { team: 'Politoed\nAbility: Damp\n- Dragon Cheer', format: 'gen9nofieldsinglesgame', field: 'hauntedterrain' };
 		const before = JSON.stringify(input), r = teamClinic(input);
 		assert(r.checked);
 		assert(r.errors.some(e => e.includes('Aevian King')));
