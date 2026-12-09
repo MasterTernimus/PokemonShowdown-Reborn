@@ -125,7 +125,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	venomarmor: 'Dual Wield and Battle Armor; Metal Claw hits twice at 60% power.',
 	toxicarmor: 'Toxic Boost + Battle Armor. Poisons Zangoose on Mega Evolution.',
 	corrosiveburn: 'Fire damage 1.2x against poisoned targets.',
-	noseformation: 'Three adaptive 30 BP Mini-Noses chain after KOs and trigger Elevate.',
+	noseformation: 'Three 20 BP special Mini-Noses chain after KOs and trigger Elevate.',
 	mourningvessel: 'Fainted allies increase power up to 2x; fainted foes restore HP.',
 	fallenstar: 'Arrows gain priority at 1/4 HP. Takes 25% less after an arrow or 20% less at half HP.',
 	ragingstorm: 'Bypasses screens and defensive stages; halves priority damage; KOs damage other foes.',

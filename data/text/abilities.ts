@@ -1472,9 +1472,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	noseformation: {
 		name: 'Nose Formation',
-		desc: 'This Pokemon has Filter and Elevate. After it hits, three 20 BP special Mini-Noses each select the strongest of Steel, Electric, or Rock against their current target. They chain to another valid foe after a KO, and their KOs trigger Elevate.',
+		desc: 'This Pokemon has Elevate. After it hits, three 20 BP special Mini-Noses each select the strongest of Steel, Electric, or Rock against their current target. They chain to another valid foe after a KO, and their KOs trigger Elevate.',
 		shortDesc:
-			'Filter + Elevate; three adaptive 20 BP Mini-Noses chain after KOs and trigger Elevate.',
+			'Elevate; three special 20 BP Mini-Noses chain after KOs and trigger Elevate.',
 	},
 	mourningvessel: {
 		name: 'Mourning Vessel',

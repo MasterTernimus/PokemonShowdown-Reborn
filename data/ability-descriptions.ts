@@ -746,8 +746,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Poison bypasses type immunity; poisoned foes lose defenses; No attraction/Taunt, Captivate or Intimidate Attack drop; Fire attacks deal 1.2x damage against poisoned targets — Fire damage 1.2x against poisoned targets.',
 	},
 	noseformation: {
-		shortDesc: 'Elevate; successful opposing attacks trigger three 30 BP Special Mini-Noses.',
-		desc: 'Elevate grants airborne status, subject to grounding, and one highest-stat increase per move KO, using nature-adjusted stats while ignoring stages and other stat modifiers. After a successful opposing attack, fires one trio of 30 BP Special Mini-Noses, choosing Steel, Electric or Rock and retargeting living foes when needed. Each is a normal attack respecting protection, Substitute and immunity. No ally triggers or recursive trios.',
+		shortDesc: 'Elevate; successful opposing attacks trigger three 20 BP Special Mini-Noses.',
+		desc: 'Elevate grants airborne status, subject to grounding, and one highest-stat increase per move KO, using nature-adjusted stats while ignoring stages and other stat modifiers. After a successful opposing attack, fires one trio of 20 BP Special Mini-Noses, choosing Steel, Electric or Rock and retargeting living foes when needed. Each is a normal attack respecting protection, Substitute and immunity. No ally triggers or recursive trios.',
 	},
 	mourningvessel: {
 		desc: 'Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Status moves gain +1 priority. Damaging moves gain 20% power per fainted ally, capped at double power. At turn end, heals 5% max HP per fainted foe, counting all opposing sides in Free-for-All.',

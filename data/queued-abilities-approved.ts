@@ -25,8 +25,8 @@ export const QueuedAbilityDescriptions = {
 		desc: 'Full local Frisk and Stalwart, including their entry effects and targeting behavior.',
 	},
 	noseformation: {
-		shortDesc: 'Elevate; successful opposing attacks trigger three 30 BP Special Mini-Noses.',
-		desc: 'Elevate grants airborne status, subject to grounding, and one highest-stat increase per move KO, using nature-adjusted stats while ignoring stages and other stat modifiers. After a successful opposing attack, fires one trio of 30 BP Special Mini-Noses, choosing Steel, Electric or Rock and retargeting living foes when needed. Each is a normal attack respecting protection, Substitute and immunity. No ally triggers or recursive trios.',
+		shortDesc: 'Elevate; successful opposing attacks trigger three 20 BP Special Mini-Noses.',
+		desc: 'Elevate grants airborne status, subject to grounding, and one highest-stat increase per move KO, using nature-adjusted stats while ignoring stages and other stat modifiers. After a successful opposing attack, fires one trio of 20 BP Special Mini-Noses, choosing Steel, Electric or Rock and retargeting living foes when needed. Each is a normal attack respecting protection, Substitute and immunity. No ally triggers or recursive trios.',
 	},
 	magneticbulwark: {
 		shortDesc: November16BalanceDescriptions.magneticbulwark.shortDesc,
@@ -277,7 +277,7 @@ export function installQueuedAbilities(abilities: AbilityDataTable) {
 						Object.assign(this.dex.getActiveMove('swift'), {
 							name: 'Mini-Nose',
 							type,
-							basePower: 30,
+							basePower: 20,
 							target: 'normal' as const,
 							flags: { protect: 1 },
 							noseFormationActivated: true,

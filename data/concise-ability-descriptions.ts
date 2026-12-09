@@ -76,8 +76,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Toxic Boost + Battle Armor. Poisons Zangoose on Mega Evolution.",
 	},
 	"noseformation": {
-		"shortDesc": "Elevate; successful opposing attacks trigger three 30 BP Special Mini-Noses.",
-		"desc": "Elevate grants airborne status, subject to grounding, and one highest-stat increase per move KO, using nature-adjusted stats while ignoring stages and other stat modifiers. After a successful opposing attack, fires one trio of 30 BP Special Mini-Noses, choosing Steel, Electric or Rock and retargeting living foes when needed. Each is a normal attack respecting protection, Substitute and immunity. No ally triggers or recursive trios.",
+		"shortDesc": "Elevate; successful opposing attacks trigger three 20 BP Special Mini-Noses.",
+		"desc": "Elevate grants airborne status, subject to grounding, and one highest-stat increase per move KO, using nature-adjusted stats while ignoring stages and other stat modifiers. After a successful opposing attack, fires one trio of 20 BP Special Mini-Noses, choosing Steel, Electric or Rock and retargeting living foes when needed. Each is a normal attack respecting protection, Substitute and immunity. No ally triggers or recursive trios.",
 	},
 	"mourningvessel": {
 		"desc": "Move power +20% per cumulative allied faint, capped at 2x. Heals 5% max HP per cumulative opposing faint each turn. Includes allied sides in Multi and all opposing sides in Free-for-All.",

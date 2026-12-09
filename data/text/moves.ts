@@ -665,12 +665,12 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	boneclub: {
 		name: 'Bone Club',
-		desc: 'Usually moves first. As a Bone move, this move hits Flying-type Pokemon and Pokemon with Levitate for neutral damage.',
+		desc: 'Usually moves first. As a Bone move, this move hits airborne targets for neutral damage. Grounded targets use their normal type matchup.',
 		shortDesc: 'Usually moves first. Hits airborne targets neutrally.',
 	},
 	bonemerang: {
 		name: 'Bonemerang',
-		desc: 'Hits twice. This move has a higher critical-hit ratio. As a Bone move, it hits Flying-type Pokemon and Pokemon with Levitate for neutral damage.',
+		desc: 'Hits twice. This move has a higher critical-hit ratio. As a Bone move, it hits airborne targets for neutral damage. Grounded targets use their normal type matchup.',
 		shortDesc: 'Hits twice; high critical-hit ratio; hits airborne neutrally.',
 		gen4: {
 			desc: "Hits twice. If the first hit breaks the target's substitute, it will take damage for the second hit. If the target has a Focus Sash and had full HP when this move started, it will not be knocked out regardless of the number of hits.",
@@ -684,7 +684,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	bonerush: {
 		name: 'Bone Rush',
-		desc: 'Hits two to six times. If the user holds a Thick Club, this move hits five or six times. As a Bone move, it hits Flying-type Pokemon and Pokemon with Levitate for neutral damage.',
+		desc: 'Hits two to six times. If the user holds a Thick Club, this move hits five or six times. As a Bone move, it hits airborne targets for neutral damage. Grounded targets use their normal type matchup.',
 		shortDesc: 'Hits 2-6 times; Thick Club: 5-6; hits airborne neutrally.',
 		gen8: {
 			desc: "Hits three to five times. Has a 35% chance to hit three times and a 15% chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times.",
@@ -2404,7 +2404,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	furyattack: {
 		name: 'Fury Attack',
-		desc: 'Hits two to five times. After the final hit, the user restores HP equal to the damage dealt by that hit. If the target fainted, the user also restores 1/4 max HP. As a Bone move, it hits Flying-type Pokemon and Pokemon with Levitate for neutral damage.',
+		desc: 'Hits two to five times. After the final hit, the user restores HP equal to the damage dealt by that hit. If the target fainted, the user also restores 1/4 max HP. As a Bone move, it hits airborne targets for neutral damage. Grounded targets use their normal type matchup.',
 		shortDesc: 'Hits 2-5; final hit drains; KO heals 1/4; hits airborne neutrally.',
 		gen8: {
 			desc: "Hits three to five times. Has a 35% chance to hit three times and a 15% chance to hit four or five times. If one of the hits breaks the target's substitute, it will take damage for the remaining hits. If the user has the Skill Link Ability, this move will always hit five times.",

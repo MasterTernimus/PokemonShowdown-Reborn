@@ -139,6 +139,44 @@ describe('October follow-up rules', () => {
 			}
 		}
 	}
+	for (const [label, species, ability, item, types] of [
+		['Probopass with its Nose Formation passive', 'Probopass', 'No Ability', '', ['Rock', 'Steel']],
+		['Elevate', 'Mew', 'Elevate', '', ['Rock', 'Steel']],
+		['Levitate', 'Mew', 'Levitate', '', ['Rock', 'Steel']],
+		['Air Balloon', 'Mew', 'No Ability', 'Air Balloon', ['Rock', 'Steel']],
+		['Flying typing', 'Mew', 'No Ability', '', ['Flying', 'Steel']],
+	]) {
+		it('uses neutral Bone Rush effectiveness while airborne and normal typing under Gravity: ' + label, () => {
+			battle = common.createBattle([[{species: 'Mew', moves: ['bonerush', 'earthquake']}],
+				[{species, ability, item, moves: ['splash']}]]);
+			const source = battle.p1.active[0], foe = battle.p2.active[0];
+			foe.setType(types);
+			const bone = Dex.getActiveMove('bonerush'), quake = Dex.getActiveMove('earthquake');
+			assert(!foe.isGrounded());
+			assert(!foe.runImmunity(quake));
+			assert(foe.runImmunity(bone));
+			assert.equal(foe.runEffectiveness(bone), 0);
+			if (species === 'Probopass') {
+				const before = foe.hp;
+				bone.accuracy = true;
+				battle.actions.runMove(bone, source, source.getLocOf(foe), {externalMove: true});
+				assert(foe.hp < before);
+				assert(!battle.log.some(line => line.startsWith('|-supereffective|')));
+			}
+			battle.field.addPseudoWeather('gravity', source);
+			assert(foe.isGrounded());
+			assert.equal(foe.runEffectiveness(bone), types.includes('Rock') ? 2 : 1);
+		});
+	}
+	it('Shadow Bone hits an otherwise immune Normal/Ghost target neutrally', () => {
+		const [, foe] = start();
+		foe.setType(['Normal', 'Ghost']);
+		const move = Dex.getActiveMove('shadowbone');
+		assert(foe.runImmunity(move));
+		assert.equal(foe.runEffectiveness(move), 0);
+		foe.setType('Ghost');
+		assert.equal(foe.runEffectiveness(move), 1);
+	});
 	it('ability-driven non-Ground bone conversion remains intact', () => {
 		const [p, foe] = start('Normalize'); battle.field.setTerrain('midnightzoneterrain', p);
 		battle.actions.runMove('boneclub', p, p.getLocOf(foe), { externalMove: true });

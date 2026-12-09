@@ -166,7 +166,7 @@ describe('Probopass Filter, Magnetic Flux and Nose Formation', () => {
 			battle.faintMessages();
 			assert.equal(p.boosts[stat], 1);
 		});
-	it('three 30BP Special Mini-Noses select the strongest type without recursion', () => {
+	it('three 20 BP Special Mini-Noses select the strongest type without recursion', () => {
 		const [p, a, q] = setup();
 		q.setType('Water');
 		q.hp = q.maxhp = 10000;
@@ -179,7 +179,7 @@ describe('Probopass Filter, Magnetic Flux and Nose Formation', () => {
 		use(Object.assign(Dex.getActiveMove('falseswipe'), { willCrit: false }), p, { target: q });
 		assert.deepEqual(
 			seen,
-			Array.from({ length: 3 }, () => [30, 'Special', 'Electric'])
+			Array.from({ length: 3 }, () => [20, 'Special', 'Electric'])
 		);
 	});
 	it('Mini-Nose KO triggers Elevate once and chains to a living foe', () => {

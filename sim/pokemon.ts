@@ -3358,18 +3358,16 @@ export class Pokemon {
 
 	runEffectiveness(move: ActiveMove) {
 		let totalTypeMod = 0;
+		// Bone moves that pierce an immunity use one neutral matchup for the whole target.
+		const piercesImmunity = move.flags.bone && (
+			(move.type === 'Ground' && !this.isGrounded()) ||
+			(move.type === 'Ghost' && this.hasType('Normal'))
+		);
 		if (this.terastallized && move.type === 'Stellar') {
 			totalTypeMod = 1;
-		} else {
+		} else if (!piercesImmunity) {
 			for (const type of this.getTypes()) {
 				let typeMod = this.battle.dex.getEffectiveness(move, type);
-				if (
-					move.flags['bone'] &&
-					((move.type === 'Ground' && type === 'Flying') ||
-						(move.type === 'Ghost' && type === 'Normal'))
-				) {
-					typeMod = 0;
-				}
 				typeMod = this.battle.singleEvent('Effectiveness', move, null, this, type, move, typeMod);
 				typeMod = this.battle.runEvent('Effectiveness', this, type, move, typeMod);
 				if (type === 'Ice' && typeMod > 0 && this.battle.field.isAura('frozenaura')) continue;
