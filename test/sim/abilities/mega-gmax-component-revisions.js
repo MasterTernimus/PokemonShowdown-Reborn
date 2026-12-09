@@ -42,20 +42,19 @@ describe('Mega and G-Max component revisions', () => {
 		}
 		assert.equal(battle.dex.species.get('Copperajah').abilities[1], 'Water Absorb');
 	});
-	for (const ability of ['Execution']) {
+	for (const ability of ['Envious Shadow']) {
 		for (const [foeAbility, move] of [['Levitate', 'earthquake'], ['Water Absorb', 'watergun'], ['Sturdy', 'earthquake']]) {
-			it(`${ability} bypasses ${foeAbility} through Mold Breaker`, () => {
+			it(`${ability} respects ${foeAbility}`, () => {
 				const [holder, foe] = start('Mew', ability);
 				foe.setAbility(foeAbility);
 				if (foeAbility === 'Sturdy') foe.hp = foe.maxhp = foe.baseMaxhp = 1;
-				assert(holder.hasAbility('moldbreaker'));
-				assert.match(holder.getAbility().desc, /Mold Breaker|moves ignore bypassable (?:opposing )?abilities/i);
+				assert(!holder.hasAbility('moldbreaker'));
+				assert.match(holder.getAbility().desc, /Misaligned Stars/);
 				battle.actions.runMove(move, holder, 1, { externalMove: true });
-				assert(foe.hp < foe.maxhp, `${ability} should bypass ${foeAbility}`);
-				if (foeAbility === 'Sturdy') assert.equal(foe.hp, 0);
+				assert.equal(foe.hp, foe.maxhp);
 			});
 		}
-		it(`${ability}'s Mold Breaker stops when the ability is suppressed`, () => {
+		it(`${ability} also respects Levitate while suppressed`, () => {
 			const [holder, foe] = start('Mew', ability);
 			foe.setAbility('Levitate');
 			holder.addVolatile('gastroacid', foe);

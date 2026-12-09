@@ -9521,53 +9521,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 4,
 		num: 400,
 	},
-	execution: {
-		onModifyTypePriority: -1,
-		onModifyType(move, pokemon, target) {
-			this.dex.abilities.get('duskilate').onModifyType?.call(this, move, pokemon, target);
-		},
-		onBasePowerPriority: 23,
-		onBasePower(basePower, pokemon, target, move) {
-			let modifier = 1;
-			if (move.typeChangerBoosted === this.effect) {
-				modifier *= this.field.isTerrain([
-					'darkcrystalcavernterrain',
-					'newworldterrain',
-					'starlightarenaterrain',
-					'coldeclipseterrain',
-					'shortcircuitterrain',
-					'hauntedterrain',
-					'bewitchedwoodsterrain',
-					'holyterrain',
-					'rainbowterrain',
-				]) ?
-					1.5 :
-					1.3;
-			}
-			if (target && target.hp > 0 && target.hp <= target.maxhp / 2) modifier *= 2;
-			if (modifier !== 1) return this.chainModify(modifier);
-		},
-		onTryBoost(boost, target, source, effect) {
-			for (const stat of ['atk', 'spa'] as BoostID[]) {
-				if (!boost[stat] || boost[stat] >= 0) continue;
-				const minDrop = -1 - target.boosts[stat];
-				if (minDrop >= 0) {
-					delete boost[stat];
-				} else if (boost[stat] < minDrop) {
-					boost[stat] = minDrop;
-				}
-			}
-			if (this.field.terrain && boost.spe && boost.spe < 0) delete boost.spe;
-		},
-		onSourceAfterFaint(length, target, source, effect) {
-			if (effect?.effectType !== 'Move') return;
-			this.heal((source.baseMaxhp / 8) * length, source, source);
-		},
-		onImmunity(type, pokemon) {
-			if (type === 'hail' && this.field.isTerrain('coldeclipseterrain')) return false;
-		},
+	enviousshadow: {
 		flags: { breakable: 1 },
-		name: 'Execution',
+		name: 'Envious Shadow',
 		rating: 4.5,
 		num: 10198,
 	},

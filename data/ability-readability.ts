@@ -21,7 +21,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',
 	sacredpower: 'Normal becomes Dark (1.3x power); Dark/Ghost power 1.3x; Fairy Tale entry: +1 Sp. Def.',
-	execution: November16BalanceDescriptions.execution.shortDesc,
+	enviousshadow: November16BalanceDescriptions.enviousshadow.shortDesc,
 	forewarn: 'Reveals strongest moves; takes 20% less move damage, or 25% less from the latest warning.',
 	galewings: 'Flying: +1 priority at 75%+ HP. In effective Strong Winds: all moves +1 priority at any HP.',
 	gulpmissile: 'Surf/Dive loads a counterattack: 1/4 attacker HP plus -1 Defense or paralysis. Field variants.',

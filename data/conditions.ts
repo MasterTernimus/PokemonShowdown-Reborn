@@ -2024,7 +2024,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 						'mindfreeze',
 						'icebody',
 						'thickfat',
-						'execution',
 						'waterbarrage',
 						'atrocity',
 						'siegelauncher',

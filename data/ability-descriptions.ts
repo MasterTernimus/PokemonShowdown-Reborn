@@ -1109,10 +1109,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc:
 			'Normal moves become Dark type and have 1.3x power; No sleep or Yawn; 1.3x Dark/Ghost power; Prevents indirect damage; Fairy Tale entry gives +1 Sp. Def.',
 	},
-	execution: {
-		desc: 'Eligible Normal moves become Dark, or Fairy on Holy and Rainbow, with 1.3x power. This rises to 1.5x on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow. Immune to hail damage on Cold Eclipse. Moves ignore bypassable abilities. Attacks against targets at half HP or less gain 1.3x power. Once per switch-in, a direct hit that brings a surviving foe from above half HP to half or less marks it; the next Dark or Ghost hit against that foe ignores positive defensive boosts and spends the mark. The mark ends if either Pokemon switches. Restores 1/8 max HP per KO; Attack and Sp. Atk cannot fall below -1, and Speed cannot be lowered while a field is active.',
-		shortDesc:
-			'Normal moves become Dark/Fairy; ignores abilities; stronger attacks against weakened foes; KOs heal 1/8 HP.',
+	enviousshadow: {
+		shortDesc: 'Void Veil + Misaligned Stars.',
+		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.',
 	},
 	earlybird: {
 		desc: 'Sleep lasts half as long, rounded down.',

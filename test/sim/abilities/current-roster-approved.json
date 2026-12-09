@@ -1,6 +1,7 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "gardevoirvoidmega": {"0": "Envious Shadow"},
     "ponytagalar": {"H": "Misaligned Stars"},
     "eevee": {"H": "Misaligned Stars"},
     "barboach": {"1": "Misaligned Stars"},

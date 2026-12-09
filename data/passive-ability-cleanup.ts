@@ -9,7 +9,7 @@ import {
 export { SignaturePassiveComponents, SignaturePassiveRemovedComponents, SignaturePassiveDescriptions };
 /** Components moved out of exclusive selected packages into existing species passives. */
 export const AbilityComponentExclusions: { [id: string]: readonly string[] } = {
-	execution: ['insomnia', 'magicguard'],
+	enviousshadow: ['insomnia', 'magicguard'],
 	uncheckedassault: ['limber'],
 	cinderscales: ['shielddust'],
 	cursedkeepsake: ['frisk'],
@@ -651,19 +651,12 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 // Approved Hoenn extraction. Astral Engine and Haunted Chime deliberately retain
 // their complete Elevate component, including the allowed redundant Ground immunity.
 Object.assign(SharedPassiveComponents, {
-	execution: ['duskilate'],
 	corrosivetouch: ['technician'],
 	desertspirit: ['levitate'],
 	tremor: ['levitate'],
 	windchime: ['levitate'],
 });
 Object.assign(SharedPassiveAbilityDescriptions, {
-	execution: {
-		passive: 'duskilate',
-		shortDesc:
-			'Misaligned Stars + Void Veil. Bypasses abilities, punishes weakened foes and heals on KOs.',
-		desc: 'Includes Misaligned Stars and Void Veil. Ignores bypassable abilities, deals 1.3× damage at half enemy HP or less, marks weakened foes and heals 1/8 max HP per KO. Attack and Sp. Atk cannot fall below −1. Fields protect its Speed.',
-	},
 	corrosivetouch: {
 		passive: 'technician',
 		shortDesc: 'Poison Touch, Corrosion and extra Grass STAB.',

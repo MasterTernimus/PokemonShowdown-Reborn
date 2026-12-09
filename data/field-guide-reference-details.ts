@@ -224,9 +224,7 @@ CheckedFieldReferences.coldeclipseterrain = {
 		duskilate: [
 			'New World: avoids the grounded Speed penalty. Cold Eclipse: conversion bonus rises to 1.5× and grants hail immunity.',
 		],
-		execution: [
-			'Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.',
-		],
+
 		flashfire: [
 			'Cold Eclipse disables Fire absorption without granting entry defensive stages. Ordinary rules apply outside this exception.',
 		],

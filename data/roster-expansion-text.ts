@@ -41,7 +41,7 @@ export const RosterExpansionDescriptions: { [id: string]: string } = {
 	secondbrew: 'Once per turn, when this Pokemon receives draining-move healing, it also restores 1/8 of the lowest-HP adjacent ally\'s maximum HP.',
 	anchorbridge: 'Sturdy and Solid Rock: survives a fatal hit at full HP, blocks OHKO moves, and takes 0.8x attack damage (0.6x if super effective).',
 	railsight: 'Inner Focus. Once per entry, surviving a whole opposing damaging move that hits HP charges the next Electric attack to 1.5x power. Executed misses, protection and immunity consume it; switching clears it.',
-	execution: 'Duskilate + Mold Breaker. Attacks against targets at half HP or less gain 1.3x power. Once per switch-in, a direct hit that brings a surviving foe from above half HP to half or less marks it; the next Dark or Ghost hit against that foe ignores positive defensive boosts and spends the mark. The mark ends if either Pokemon switches. Restores 1/8 maximum HP per KO; Attack and Sp. Atk cannot fall below -1, and Speed cannot be lowered while a field is active. Retains Duskilate field effects.',
+	enviousshadow: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.',
 };
 
 Object.assign(RosterExpansionDescriptions, {
@@ -152,7 +152,7 @@ export const RosterExpansionShortDescriptions: { [id: string]: string } = {
 	suncharm: 'Drought; first Fire hit adds 1 sun turn (max 8); first burn also curses the foe.',
 	voidomen: 'Mold Breaker + Friend Guard + Serene Grace; first secondary effect shields an ally from a stat drop.',
 	layeredshell: "Shell Armor. Takes 35% less from its first special attack each entry.",
-	execution: 'Duskilate + Mold Breaker; low-HP power and defense-bypass marks.',
+	enviousshadow: 'Void Veil + Misaligned Stars.',
 	sovereignarsenal: 'Poison/Ground attacks use the stronger damage category; horn and tail moves crit more often.',
 	tidalvoice: 'Liquid Voice; 1.3x sound, spares allies, first hit clears drops; Aria heals adjacent allies 1/8.',
 	twincannons: 'Fire/Psychic attacks hit twice; the second hit targets Defense instead of Sp. Def.',

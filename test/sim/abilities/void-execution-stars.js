@@ -19,14 +19,14 @@ describe('Void Mega Gardevoir and New World', () => {
 		user.addVolatile('gastroacid', foe);
 		assert.equal(battle.runEvent('ModifySpe', user, null, null, 100), 75);
 	});
-	it('Execution grants Void Veil and repeatable Misaligned Stars together', () => {
+	it('Envious Shadow grants Void Veil and repeatable Misaligned Stars together', () => {
 		battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [
-			[{ species: 'Gardevoir-Void-Mega', ability: 'Execution', moves: ['splash'] }, spare], [spare, spare],
+			[{ species: 'Gardevoir-Void-Mega', ability: 'Envious Shadow', moves: ['splash'] }, spare], [spare, spare],
 		]);
 		battle.makeChoices('team 12', 'team 12');
 		const [holder, ally] = battle.p1.active, foe = battle.p2.active[0];
 		for (const id of ['misalignedstars', 'anticipation', 'voidveil', 'levitate', 'telepathy']) assert(holder.hasAbility(id), id);
-		for (const id of ['insomnia', 'magicguard']) assert(!holder.hasAbility(id), id);
+		for (const id of ['moldbreaker', 'insomnia', 'magicguard']) assert(!holder.hasAbility(id), id);
 		battle.field.addPseudoWeather('gravity', foe);
 		assert(!holder.isGrounded());
 		assert(holder.canBenefitFromTerrain());

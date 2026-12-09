@@ -256,7 +256,7 @@ export function installCombatSequences(
 	// These abilities keep their custom hooks alongside the component's hooks.
 	for (const [id, component] of [
 		['coldlogic', 'convergence'], ['reapersgrip', 'misalignedstars'],
-		['execution', 'misalignedstars'],
+		['enviousshadow', 'misalignedstars'],
 		...starsCompositeIds.map(ability => [ability, 'misalignedstars'] as const),
 		['temporalshift', 'misalignedstars'], ['tomeofavarice', 'misalignedstars'],
 	] as const) {

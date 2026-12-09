@@ -6433,7 +6433,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		spriteid: 'gardevoirvoid-mega',
 		types: ['Fairy', 'Dark'],
 		baseStats: { hp: 75, atk: 110, def: 80, spa: 175, spd: 160, spe: 120 },
-		abilities: { 0: 'Execution' },
+		abilities: { 0: 'Envious Shadow' },
 		heightm: 1.6,
 		weightkg: 48.4,
 		color: 'White',

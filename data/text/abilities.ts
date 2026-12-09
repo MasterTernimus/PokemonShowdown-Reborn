@@ -4491,10 +4491,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "This Pokemon's Normal-type moves become Dark-type moves and have their power multiplied by 1.3.",
 		shortDesc: 'Normal moves become Dark type and have 1.3x power.',
 	},
-	execution: {
-		name: 'Execution',
-		desc: 'This Pokemon has Duskilate and Mold Breaker. Its attacks deal double damage to targets at half HP or less, move KOs heal 1/8 max HP per target, Attack and Special Attack cannot fall below -1, and fields cannot lower its Speed.',
-		shortDesc: 'Duskilate + Mold Breaker; 2x vs low HP; KO heals 1/8.',
+	enviousshadow: {
+		name: 'Envious Shadow',
+		shortDesc: 'Void Veil + Misaligned Stars.',
+		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.',
 	},
 	echofiend: {
 		name: 'Echo Fiend',

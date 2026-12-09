@@ -57,7 +57,6 @@ export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
 		perfectego: ['noguard', ['onAnyAccuracy', 'onAnyInvulnerability']],
 		auramaster: ['auraguard', ['onSourceModifyDamage']],
 		predator: ['contrary', ['onChangeBoost']],
-		execution: ['duskilate', ['onImmunity']],
 		windchime: ['levitate', ['onImmunity']],
 		surgeconduit: ['electricsurge', ['onStart']],
 		railguncircuit: ['noguard', ['onAnyInvulnerability', 'onAnyAccuracy', 'onModifyMove']],
@@ -83,12 +82,6 @@ export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
 	abilities.phantomfist.onModifyMove = function (move, pokemon, target) {
 		if (!pokemon.getPassives().includes('noguard')) return phantomMove.call(this, move, pokemon, target);
 		return abilities.unseenfist.onModifyMove?.call(this, move, pokemon, target);
-	};
-	// The converted move now belongs to the passive; keep Execution's independent finisher.
-	const executionPower = abilities.execution.onBasePower!;
-	abilities.execution.onBasePower = function (power, source, target, move) {
-		if (!source.getPassives().includes('duskilate')) return executionPower.call(this, power, source, target, move);
-		if (target && target.hp > 0 && target.hp <= target.maxhp / 2) return this.chainModify(2);
 	};
 	const freezerPower = abilities.freezerburn.onBasePower!;
 	abilities.freezerburn.onBasePower = function (power, source, target, move) {

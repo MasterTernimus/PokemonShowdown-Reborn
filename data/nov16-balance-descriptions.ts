@@ -4,9 +4,9 @@ export const misalignedStarsEffect = 'Includes Anticipation. Opposing attacks de
 
 /** Current wording for the approved November 16 balance pass. */
 export const November16BalanceDescriptions: Record<string, { name?: string, desc: string, shortDesc: string }> = {
-	execution: {
-		shortDesc: 'Misaligned Stars + Void Veil. Bypasses abilities, punishes weakened foes and heals on KOs.',
-		desc: 'Includes Duskilate, Mold Breaker, Void Veil and Misaligned Stars. Moves ignore bypassable opposing abilities. Levitate and Telepathy protect against Ground and allied attacks. Gravity cannot ground the user, and beneficial terrain effects apply while airborne. Attacks deal 1.3× damage against foes at half HP or less. Once per entry, a hit that brings a surviving foe from above half HP to half or less marks it: the next Dark or Ghost hit ignores its positive defensive stages. Either Pokémon switching clears the mark. Heals 1/8 max HP per KO. Attack and Sp. Atk cannot fall below −1. Fields protect Speed from stat drops. ' + misalignedStarsEffect,
+	enviousshadow: {
+		shortDesc: 'Void Veil + Misaligned Stars.',
+		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect,
 	},
 	racingspirit: {
 		shortDesc: "Rock Head + Flash Fire.",

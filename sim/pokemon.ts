@@ -3239,7 +3239,7 @@ export class Pokemon {
 
 	hasGravityExemption() {
 		return (
-			(this.hasAbility(['voidvoice', 'execution']) ||
+			(this.hasAbility(['voidvoice', 'enviousshadow']) ||
 				(this.species.id === 'gardevoir' && this.hasAbility('voidveil'))) &&
 				!this.battle.suppressingAbility(this)
 		);

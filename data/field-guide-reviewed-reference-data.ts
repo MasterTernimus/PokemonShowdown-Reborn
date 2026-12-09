@@ -448,9 +448,7 @@ export const ReviewedReferenceDetails = {
 			"duskilate": [
 				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. Cold Eclipse also recognizes Duskilate for its 1.5× defenses and exemption from the grounded Speed penalty.",
 			],
-			"execution": [
-				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.",
-			],
+
 			"fortressshell": [
 				"Its Stalwart component raises Special Attack on entry in New World, Starlight Arena, Fairy Tale and Chess Board. Shell Armor adds entry Defense on Fairy Tale or Dragon Den. Its own field-entry effect raises Defense and Special Defense on Fairy Tale, New World, Cold Eclipse or Starlight, tracking changes between fields. New World, Cold Eclipse and Starlight give 1.5x power. Guardian Presence gives allied attacks 1.5x power on Haunted, Bewitched Woods, Holy or Psychic Field (1.3x otherwise), and reduces allied incoming damage by 25%. Electric Aura, Electric Field, Murkwater, Water Surface, Underwater, Midnight Zone, Factory or Short-Circuit activate its Electric redirection/absorption and Attack/Special Attack increases.",
 			],
@@ -1240,9 +1238,7 @@ export const ReviewedReferenceDetails = {
 			"duskilate": [
 				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. Cold Eclipse also recognizes Duskilate for its 1.5× defenses and exemption from the grounded Speed penalty.",
 			],
-			"execution": [
-				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.",
-			],
+
 			"pastelveil": [
 				"On activation, cures poison on the holder and allies. Fairy Tale also raises the holder’s Special Defense by one; this activation can repeat when another Pokémon switches in. Bewitched Woods cancels weaknesses contributed by the holder’s Fairy typing. In Misty or Rainbow Field, outgoing Poison damage is reduced to one quarter for the holder and one half for its allies. They do not reduce incoming Poison damage.",
 			],
@@ -1775,9 +1771,7 @@ export const ReviewedReferenceDetails = {
 			"duskilate": [
 				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. Cold Eclipse also recognizes Duskilate for its 1.5× defenses and exemption from the grounded Speed penalty.",
 			],
-			"execution": [
-				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.",
-			],
+
 			"relicarmor": [
 				"Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic entry grant +1 Defense and Special Defense. Its Rock-typing weakness protection applies on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon’s Den, Crystal Cavern and Dark Crystal Cavern. Desert, Icy, Snowy Mountain and Cold Eclipse do not grant that protection by themselves. Aevian Lapras additionally gains Ice typing on Icy/Snowy Mountain/Cold Eclipse or in hail/snow. The visible Rock-protection message announces actual protection and is withheld during Illusion.",
 			],
@@ -1895,9 +1889,7 @@ export const ReviewedReferenceDetails = {
 			"duskilate": [
 				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. Cold Eclipse also recognizes Duskilate for its 1.5× defenses and exemption from the grounded Speed penalty.",
 			],
-			"execution": [
-				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.",
-			],
+
 			"imperialmandate": [
 				"On Fairy Tale, Chessboard, New World, Starlight Arena and Cold Eclipse, half HP or more grants one tracked Defense and Special Defense stage instead of its ordinary 2× attack power. Below half HP, those granted stages are removed and it receives 1.5× attack power plus double Speed. Leaving the favored fields removes the tracked defenses. “fortifies its defenses” announces the high-HP field mode; “quickens its command” announces low-HP mode; “empowers its attacks” announces ordinary high-HP mode.",
 			],
@@ -2084,9 +2076,7 @@ export const ReviewedReferenceDetails = {
 			"duskilate": [
 				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. Cold Eclipse also recognizes Duskilate for its 1.5× defenses and exemption from the grounded Speed penalty.",
 			],
-			"execution": [
-				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.",
-			],
+
 		},
 		"moves": {
 			"moonlight": [
@@ -2153,9 +2143,7 @@ export const ReviewedReferenceDetails = {
 			"duskilate": [
 				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. Cold Eclipse also recognizes Duskilate for its 1.5× defenses and exemption from the grounded Speed penalty.",
 			],
-			"execution": [
-				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.",
-			],
+
 		},
 		"moves": {
 			"cosmicpower": [
@@ -2325,9 +2313,7 @@ export const ReviewedReferenceDetails = {
 			"duskilate": [
 				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. Cold Eclipse also recognizes Duskilate for its 1.5× defenses and exemption from the grounded Speed penalty.",
 			],
-			"execution": [
-				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.",
-			],
+
 			"royaldecree": [
 				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
 			],
@@ -2688,9 +2674,7 @@ export const ReviewedReferenceDetails = {
 			"duskilate": [
 				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. Cold Eclipse also recognizes Duskilate for its 1.5× defenses and exemption from the grounded Speed penalty.",
 			],
-			"execution": [
-				"Eligible Normal moves become Fairy on Holy and Rainbow, otherwise Dark. Their conversion bonus is 1.5× on Dark Crystal Cavern, New World, Starlight Arena, Cold Eclipse, Short-Circuit, Haunted, Bewitched Woods, Holy and Rainbow, instead of 1.3×. Cold Eclipse additionally grants hail immunity. While any base field exists, it blocks Speed drops, including self-caused drops; its Attack/Special Attack floor and KO healing remain separate.",
-			],
+
 			"pastelveil": [
 				"On activation, cures poison on the holder and allies. Fairy Tale also raises the holder’s Special Defense by one; this activation can repeat when another Pokémon switches in. Bewitched Woods cancels weaknesses contributed by the holder’s Fairy typing. In Misty or Rainbow Field, outgoing Poison damage is reduced to one quarter for the holder and one half for its allies. They do not reduce incoming Poison damage.",
 			],

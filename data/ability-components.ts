@@ -167,7 +167,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	burningspirit: ['selfsufficient', 'opportunist', 'magmaarmor', 'proficient'],
 	crueltag: ['shadowtag', 'infiltrator', 'baddreams'],
 	emperorsresolve: ['competitive', 'slushrush', 'swiftswim', 'proficient'],
-	execution: ['duskilate', 'moldbreaker', 'misalignedstars', 'voidveil', 'telepathy'],
+	enviousshadow: ['voidveil', 'misalignedstars', 'telepathy'],
 	fallenstar: ['moldbreaker', 'dualwield', 'proficient'],
 	parasitism: ['dryskin'],
 	completeparasitism: ['parasitism', 'dryskin', 'filter', 'selfrepair'],

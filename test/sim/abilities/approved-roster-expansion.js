@@ -370,17 +370,17 @@ describe('Approved roster expansion and component search', () => {
 		assert(!move.ignoreScreens);
 		assert(!move.infiltrates);
 	});
-	it('Execution uses the approved 1.3x finisher and marks only a half-HP crossing', () => {
-		const [p, , foe] = make('Gardevoir', 'Execution');
+	it('Envious Shadow does not mark or bypass defenses when a foe crosses half HP', () => {
+		const [p, , foe] = make('Gardevoir', 'Envious Shadow');
 		foe.hp = Math.floor(foe.maxhp / 2) + 5;
 		hit('watergun', p, foe);
-		assert.equal(p.abilityState.mark, foe);
+		assert(!p.abilityState.mark);
 		const move = battle.dex.getActiveMove('darkpulse');
 		event('ModifyMove', p, move, p, foe);
-		assert(move.ignorePositiveDefensive);
-		assert.equal(battle.runEvent('BasePower', p, foe, move, 100), 130);
+		assert(!move.ignorePositiveDefensive);
+		assert.equal(battle.runEvent('BasePower', p, foe, move, 100), 100);
 		hit('darkpulse', p, foe);
-		assert.equal(p.abilityState.mark, null);
+		assert(!p.abilityState.mark);
 	});
 });
 

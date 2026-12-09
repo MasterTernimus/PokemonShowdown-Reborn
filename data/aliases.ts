@@ -3095,6 +3095,7 @@ for (const [id, name] of Object.entries(NovemberAbilityNames))
 
 // Moon Veil's renamed display preserves the original replay identity.
 Aliases.moonveil = 'voidpromise';
+Aliases.execution = 'Envious Shadow';
 
 Aliases.bloomshelter = 'verdanthospitality';
 

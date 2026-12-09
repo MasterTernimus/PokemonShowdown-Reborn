@@ -208,8 +208,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	tidaljaw: November16BalanceDescriptions.tidaljaw.shortDesc,
 	sacredpower:
 		'Normal moves become Dark type and have 1.3x power; 1.3x Dark/Ghost power; Fairy Tale entry gives +1 Sp. Def.',
-	execution:
-		'Normal moves become Dark/Fairy; ignores abilities; stronger attacks against weakened foes; KOs heal 1/8 HP.',
+	enviousshadow: November16BalanceDescriptions.enviousshadow.shortDesc,
 	caverndrake: November16BalanceDescriptions.caverndrake.shortDesc,
 	eternalflower: '2x damage to Pulse; Grass offenses 1.5x; weakens opposing gimmicks.',
 	ange: 'Ignores abilities/indirect damage; double damage to Pulse; boosts Grass/Fairy; weakens special opposing forms.',

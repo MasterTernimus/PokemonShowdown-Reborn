@@ -57,7 +57,7 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 	});
 	for (const [species, ability, passive, type, base, field] of [
 		['Gardevoir-Mega-Z', 'Argent Devotion', 'armorize', 'Steel', 120, 'factoryterrain'],
-		['Gardevoir-Void-Mega', 'Execution', 'duskilate', 'Dark', 130, 'starlightarenaterrain'],
+		['Gardevoir-Void-Mega', 'Envious Shadow', 'duskilate', 'Dark', 130, 'starlightarenaterrain'],
 	]) it(ability + ' converts and boosts once through its passive, including field power', () => {
 		const [p, q] = setup(species);
 		for (const suppressed of [false, true]) {
@@ -71,21 +71,21 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 			}
 		}
 	});
-	it('Execution retains its independent finisher, drop protection and KO recovery', () => {
+	it('Envious Shadow leaves low-HP power, drops and KO recovery to ordinary rules', () => {
 		const [p, q] = setup('Gardevoir-Void-Mega');
 		q.hp = 600;
 		const move = Dex.getActiveMove('tackle');
 		battle.runEvent('ModifyType', p, q, move, move);
-		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 260);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 130);
 		battle.boost({ atk: -3, spa: -3 }, p, q);
-		assert.equal(p.boosts.atk, -1);
-		assert.equal(p.boosts.spa, -1);
+		assert.equal(p.boosts.atk, -3);
+		assert.equal(p.boosts.spa, -3);
 		battle.field.terrain = 'factoryterrain';
 		battle.boost({ spe: -2 }, p, q);
-		assert.equal(p.boosts.spe, 0);
+		assert.equal(p.boosts.spe, -2);
 		p.hp = 100;
 		battle.runEvent('AfterFaint', q, p, move, 1);
-		assert.equal(p.hp, 250);
+		assert.equal(p.hp, 100);
 	});
 	it('Argent Devotion grants Inner Focus and its fencing stance', () => {
 		const [p, q] = setup('Gardevoir-Mega-Z', undefined, true), ally = battle.p1.active[1];
