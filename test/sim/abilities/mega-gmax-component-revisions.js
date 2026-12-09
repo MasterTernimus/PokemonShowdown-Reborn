@@ -25,7 +25,7 @@ describe('Mega and G-Max component revisions', () => {
 			['Ampharos-Aevian-Mega', 'Absolute Zero', ['snowwarning', 'moldbreaker', 'filter']],
 			['Chandelure-Mega', 'Soul Cremation', ['soulsiphon', 'flamebody', 'berserk']],
 			['Dragalge-Mega', 'Toxic Renewal', ['adaptability', 'regenerator']],
-			['Gardevoir-Mega-Z', 'Argent Devotion', ['armorize', 'swornduty', 'serenegrace', 'moldbreaker']],
+			['Gardevoir-Mega-Z', 'Argent Devotion', ['innerfocus']],
 			['Gengar-Mega', 'Shadow Double', ['shadowtag']],
 			['Glalie-Aevian-Mega', 'Moss Armor', ['stamina', 'naturalcure', 'levitate']],
 			['Glalie-Mega', 'Freezer Burn', ['slushrush', 'refrigerate', 'levitate']],
@@ -42,7 +42,7 @@ describe('Mega and G-Max component revisions', () => {
 		}
 		assert.equal(battle.dex.species.get('Copperajah').abilities[1], 'Water Absorb');
 	});
-	for (const ability of ['Execution', 'Argent Devotion']) {
+	for (const ability of ['Execution']) {
 		for (const [foeAbility, move] of [['Levitate', 'earthquake'], ['Water Absorb', 'watergun'], ['Sturdy', 'earthquake']]) {
 			it(`${ability} bypasses ${foeAbility} through Mold Breaker`, () => {
 				const [holder, foe] = start('Mew', ability);

@@ -1468,9 +1468,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Normal moves become Steel type and have 1.2x power.',
 	},
 	argentdevotion: {
-		desc: "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Immune to hail damage on Cold Eclipse. On entry, heals each adjacent ally by 1/4 max HP, or 1/3 on Fairy Tale. Doubles move secondary-effect chances and removes charging turns. Moves ignore bypassable opposing abilities.",
-		shortDesc:
-			'Normal moves become Steel; entry heals allies; doubled secondary chances; moves ignore abilities.',
+		desc: 'Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot.',
+		shortDesc: 'Inner Focus. First slicing hit readies a 30% contact parry and a Veil Slash riposte.',
 	},
 	ironfist: {
 		desc: 'Punching moves have 1.4x power.',

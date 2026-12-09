@@ -256,7 +256,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	burningcrown: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 	unboundblaze: 'Dragonize + Berserk.',
 	frightfulwings: 'Water attacks receive at least 1.5x STAB without stacking.',
-	argentdevotion: 'Combines the listed abilities.',
+	argentdevotion: 'Inner Focus. First slicing hit readies a 30% contact parry and a Veil Slash riposte.',
 	lancepoint: 'Accuracy protection; drill moves gain +1 critical-hit stage and make no contact.',
 	longreach: 'Removes contact and raises critical-hit rate by one stage.',
 	lunarorbit:

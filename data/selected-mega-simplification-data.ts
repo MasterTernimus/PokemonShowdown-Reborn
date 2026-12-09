@@ -188,8 +188,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Takes 25% less damage from super-effective attacks. Once per turn, an opposing HP hit gives +1 Defense and heals 1/16 max HP.',
 	},
 	enlightenment: {
-		shortDesc: 'Inner Focus + Limber.',
-		desc: "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed.",
+		shortDesc: 'Inner Focus + Limber. Blocking flinch or paralysis primes Mantra Palm against that foe.',
+		desc: "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed. Blocking a foe’s flinch or paralysis focuses on that foe through the end of the next turn. Mantra Palm breaks its Reflect before damage during that time.",
 	},
 	stormfright: {
 		shortDesc: 'Storm Power + Lightning Rod.',

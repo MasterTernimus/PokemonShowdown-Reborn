@@ -57,7 +57,6 @@ export function installMegaPassiveAbilities(abilities: AbilityDataTable) {
 		perfectego: ['noguard', ['onAnyAccuracy', 'onAnyInvulnerability']],
 		auramaster: ['auraguard', ['onSourceModifyDamage']],
 		predator: ['contrary', ['onChangeBoost']],
-		argentdevotion: ['armorize', ['onBasePower', 'onImmunity']],
 		execution: ['duskilate', ['onImmunity']],
 		windchime: ['levitate', ['onImmunity']],
 		surgeconduit: ['electricsurge', ['onStart']],

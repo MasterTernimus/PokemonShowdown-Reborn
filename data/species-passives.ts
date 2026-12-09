@@ -1385,4 +1385,9 @@ for (const [id, passive] of Object.entries({
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);
 }
+for (const [id, passives] of Object.entries(SpeciesPassives)) {
+	if (passives.includes('anticipation')) {
+		SpeciesPassives[id] = Object.freeze(passives.map(p => p === 'anticipation' ? 'misalignedstars' : p));
+	}
+}
 Object.freeze(SpeciesPassives);

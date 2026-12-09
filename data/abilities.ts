@@ -13763,39 +13763,22 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10004,
 	},
 	argentdevotion: {
-		onStart(pokemon) {
-			this.dex.abilities.get('swornduty').onStart?.call(this, pokemon);
-			this.dex.abilities.get('moldbreaker').onStart?.call(this, pokemon);
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!damage || !source.hp || source.isAlly(target) || !move.flags.slicing ||
+				source.m.argentGuardEntry === source.previouslySwitchedIn) return;
+			if (source.addVolatile('engarde')) source.m.argentGuardEntry = source.previouslySwitchedIn;
 		},
-		onModifyTypePriority: -1,
-		onModifyType(move, pokemon, target) {
-			this.dex.abilities.get('armorize').onModifyType?.call(this, move, pokemon, target);
+		onDamagePriority: -5,
+		onDamage(damage, target, source, effect) {
+			const guard = target.volatiles.engarde;
+			if (!guard || damage <= 0 || !source || target.isAlly(source) || effect?.effectType !== 'Move' ||
+				effect.category !== 'Physical' || !this.checkMoveMakesContact(effect, source, target)) return;
+			guard.parriedMove = effect;
+			return this.modifyAbilityGuard(damage, 0.7);
 		},
-		onModifyMovePriority: -2,
-		onModifyMove(move, pokemon, target) {
-			this.dex.abilities.get('serenegrace').onModifyMove?.call(this, move, pokemon, target);
-			this.dex.abilities.get('moldbreaker').onModifyMove?.call(this, move, pokemon, target);
-		},
-		onBasePowerPriority: 23,
-		onBasePower(basePower, pokemon, target, move) {
-			let modifier = 1;
-			if (move.typeChangerBoosted === this.effect) {
-				modifier *= this.field.isTerrain([
-					'factoryterrain',
-					'shortcircuitterrain',
-					'fairytaleterrain',
-					'dragonsdenterrain',
-					'starlightarenaterrain',
-					'newworldterrain',
-					'holyterrain',
-				]) ?
-					1.5 :
-					1.2;
-			}
-			if (modifier !== 1) return this.chainModify(modifier);
-		},
-		onImmunity(type, pokemon) {
-			if (type === 'hail' && this.field.isTerrain('coldeclipseterrain')) return false;
+		onEnd(pokemon) {
+			pokemon.removeVolatile('engarde');
+			pokemon.removeVolatile('riposteready');
 		},
 		flags: { breakable: 1 },
 		name: 'Argent Devotion',
@@ -27742,3 +27725,8 @@ Abilities.omenedge.onFaint = omenOnFaint;
 import { installSignaturePressure, resolveAbsolDoom } from './signature-pressure';
 installSignaturePressure(Abilities);
 installKalosCounters(Abilities);
+
+for (const [hook, handler] of Object.entries(Abilities.innerfocus)) {
+	if (hook.startsWith('on')) Object.assign(Abilities.argentdevotion, { [hook]: handler });
+}
+Object.assign(Abilities.argentdevotion, NovemberFinalDescriptions.argentdevotion);

@@ -87,15 +87,16 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		battle.runEvent('AfterFaint', q, p, move, 1);
 		assert.equal(p.hp, 250);
 	});
-	it('Argent Devotion retains Sworn Duty, Serene Grace and Mold Breaker', () => {
+	it('Argent Devotion grants Inner Focus and its fencing stance', () => {
 		const [p, q] = setup('Gardevoir-Mega-Z', undefined, true), ally = battle.p1.active[1];
 		ally.hp = 100;
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
-		assert.equal(ally.hp, 400);
+		assert.equal(ally.hp, 100);
+		assert(p.hasAbility('innerfocus'));
 		const move = Dex.getActiveMove('bodyslam');
 		battle.runEvent('ModifyMove', p, q, move, move);
-		assert.equal(move.secondaries[0].chance, 60);
-		assert(move.ignoreAbility);
+		assert.equal(move.secondaries[0].chance, 30);
+		assert(!move.ignoreAbility);
 	});
 	it('Breloom uses Technician once with the local Factory threshold and retains Grass STAB', () => {
 		const [p, q] = setup('Breloom-Mega');

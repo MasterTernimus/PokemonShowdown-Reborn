@@ -121,9 +121,14 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 	},
 	absolmegaz: {
 		base: 'nightslash', name: 'Dread Crescent', num: 32971,
-		shortDesc: 'High crit rate. A damaging critical hit breaks screens.',
-		desc: 'High critical-hit rate. A damaging critical hit shatters Reflect, Light Screen and Aurora Veil on the target’s side.',
-		changes: { onAfterHit(target, source, move) {
+		shortDesc: 'High crit rate. Breaks screens before damage at its own foretold disaster, or after a damaging crit.',
+		desc: 'High critical-hit rate. Before damage, breaks Reflect, Light Screen and Aurora Veil if its own Ill Omen is pending in the target’s position. Otherwise a damaging critical hit breaks them afterward.',
+		changes: { onBasePower(_, source, target) {
+			const omen = target.side.slotConditions[target.position].futuremove;
+			if (!source.isAlly(target) && omen?.illOmen && omen.source === source) {
+				for (const screen of ['reflect', 'lightscreen', 'auroraveil']) target.side.removeSideCondition(screen);
+			}
+		}, onAfterHit(target, source, move) {
 			if (!damagesFoe(target, source, move)) return;
 			if (target.getMoveHitData(move).crit) {
 				for (const screen of ['reflect', 'lightscreen', 'auroraveil']) target.side.removeSideCondition(screen);

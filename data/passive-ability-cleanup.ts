@@ -651,7 +651,6 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 // Approved Hoenn extraction. Astral Engine and Haunted Chime deliberately retain
 // their complete Elevate component, including the allowed redundant Ground immunity.
 Object.assign(SharedPassiveComponents, {
-	argentdevotion: ['armorize'],
 	execution: ['duskilate'],
 	corrosivetouch: ['technician'],
 	desertspirit: ['levitate'],
@@ -659,11 +658,6 @@ Object.assign(SharedPassiveComponents, {
 	windchime: ['levitate'],
 });
 Object.assign(SharedPassiveAbilityDescriptions, {
-	argentdevotion: {
-		passive: 'armorize',
-		shortDesc: 'Sworn Duty, Serene Grace and Mold Breaker.',
-		desc: 'Sworn Duty, Serene Grace and Mold Breaker retain their full local effects.',
-	},
 	execution: {
 		passive: 'duskilate',
 		shortDesc:

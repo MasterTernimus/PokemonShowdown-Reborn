@@ -424,9 +424,6 @@ export const ReviewedReferenceDetails = {
 			"armorize": [
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
 			],
-			"argentdevotion": [
-				"Its Armorize conversion gives 1.5× power on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity. On Fairy Tale entry, Sworn Duty heals each adjacent living ally by 1/3 base max HP instead of 1/4. Its other components remain active.",
-			],
 			"gulpmissile": [
 				"Water Surface and Underwater force eligible Cramorant into Gulping on entry or field change. Surf loads Gorging on Electric, Factory and Short-Circuit regardless of HP; Swamp retains the ordinary HP-based result. Underwater discharge deals 1/4 of the attacker’s base max HP scaled by ordinary Water effectiveness, and Water immunity prevents that damage. Elsewhere discharge keeps its ordinary quarter-HP damage. Gulping still lowers Defense; Gorging still attempts paralysis.",
 			],
@@ -1455,9 +1452,6 @@ export const ReviewedReferenceDetails = {
 			"armorize": [
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
 			],
-			"argentdevotion": [
-				"Its Armorize conversion gives 1.5× power on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity. On Fairy Tale entry, Sworn Duty heals each adjacent living ally by 1/3 base max HP instead of 1/4. Its other components remain active.",
-			],
 			"magmaarmor": [
 				"On Dragon’s Den, Volcanic or Cold Eclipse entry, gains +1 Defense and Special Defense. Dragon’s Den also blocks incoming Fire moves from other Pokémon. Cold Eclipse removes its prevention of new frostbite, while its existing-status cure and halving of incoming Water/Ice offensive stats remain.",
 			],
@@ -1564,9 +1558,6 @@ export const ReviewedReferenceDetails = {
 			],
 			"armorize": [
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
-			],
-			"argentdevotion": [
-				"Its Armorize conversion gives 1.5× power on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity. On Fairy Tale entry, Sworn Duty heals each adjacent living ally by 1/3 base max HP instead of 1/4. Its other components remain active.",
 			],
 			"wrathshield": [
 				"On Cold Eclipse, Fairy Tale, New World and Starlight Arena entry, gains +1 Special Defense. This field bonus does not raise Defense; Stamina can still grant Defense from qualifying opposing hits.",
@@ -1742,9 +1733,6 @@ export const ReviewedReferenceDetails = {
 			"armorize": [
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
 			],
-			"argentdevotion": [
-				"Its Armorize conversion gives 1.5× power on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity. On Fairy Tale entry, Sworn Duty heals each adjacent living ally by 1/3 base max HP instead of 1/4. Its other components remain active.",
-			],
 			"wrathshield": [
 				"On Cold Eclipse, Fairy Tale, New World and Starlight Arena entry, gains +1 Special Defense. This field bonus does not raise Defense; Stamina can still grant Defense from qualifying opposing hits.",
 			],
@@ -1876,9 +1864,6 @@ export const ReviewedReferenceDetails = {
 			],
 			"armorize": [
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
-			],
-			"argentdevotion": [
-				"Its Armorize conversion gives 1.5× power on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity. On Fairy Tale entry, Sworn Duty heals each adjacent living ally by 1/3 base max HP instead of 1/4. Its other components remain active.",
 			],
 			"wrathshield": [
 				"On Cold Eclipse, Fairy Tale, New World and Starlight Arena entry, gains +1 Special Defense. This field bonus does not raise Defense; Stamina can still grant Defense from qualifying opposing hits.",
@@ -2134,9 +2119,6 @@ export const ReviewedReferenceDetails = {
 			],
 			"armorize": [
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
-			],
-			"argentdevotion": [
-				"Its Armorize conversion gives 1.5× power on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity. On Fairy Tale entry, Sworn Duty heals each adjacent living ally by 1/3 base max HP instead of 1/4. Its other components remain active.",
 			],
 			"ascendance": [
 				"On Holy entry, gains +1 Attack and Special Attack and prints “Holy light empowered [Pokémon]’s Ascendance, raising its offenses!”. This is separate from its form transformation and ordinary damage/STAB effects.",
@@ -2543,9 +2525,6 @@ export const ReviewedReferenceDetails = {
 			],
 			"armorize": [
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
-			],
-			"argentdevotion": [
-				"Its Armorize conversion gives 1.5× power on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity. On Fairy Tale entry, Sworn Duty heals each adjacent living ally by 1/3 base max HP instead of 1/4. Its other components remain active.",
 			],
 			"doublestrike": [
 				"Factory raises its Technician-style effective-power threshold from 60 to 80. Qualifying moves gain 1.5× power; Skill Link behavior is unchanged.",

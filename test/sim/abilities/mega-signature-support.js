@@ -32,6 +32,58 @@ describe('Mega signature support moves', () => {
 		b.clearActiveMove();
 		return m;
 	}
+	for (const moves of [['tackle'], ['slash'], ['protect', 'slash', 'psychic', 'calmmind'], ['protect', 'swift', 'psychic', 'calmmind']]) {
+		it('offers and spends Slash in slot four when Mega evolving with ' + moves.join('/'), () => {
+			b = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
+				[{ species: 'Gardevoir', item: moves[0] === 'tackle' ? 'Shiny Stone' : 'Gardevoirite', ability: 'Trace', moves }],
+				[{ species: 'Blissey', moves: ['splash'] }],
+			]);
+			b.makeChoices('team 1', 'team 1');
+			const holder = b.p1.active[0];
+			b.p2.active[0].maxhp = b.p2.active[0].hp = 10000;
+			const learned = holder.getMoveData('slash');
+			if (learned) learned.pp -= 2;
+			const base = holder.getMoves().map(m => m.id);
+			const primary = moves[0] === 'tackle';
+			const projected = holder.getMoveRequestData()[primary ? 'pulseMoves' : 'megaXMoves'];
+			assert.equal(projected[3].move, 'Veil Slash');
+			assert.deepEqual(holder.getMoves().map(m => m.id), base);
+			b.makeChoices(primary ? 'move 4 mega' : 'move 4 megax', 'move splash');
+			assert.equal(holder.species.id, 'gardevoirmegaz');
+			assert.equal(holder.lastMoveUsed.name, 'Veil Slash');
+			assert.equal(holder.getMoves()[3].pp, projected[3].pp - 1);
+			assert.equal(holder.moves.filter(id => id === 'slash').length, 1);
+			if (moves.indexOf('slash') === 1) assert.equal(holder.getMoves()[1].id, 'calmmind');
+			b.makeChoices('move 4', 'move splash');
+			assert.equal(holder.getMoves()[3].pp, projected[3].pp - 2);
+		});
+	}
+	it('replaces all direct Anticipation slots while Stars still includes Anticipation', () => {
+		for (const species of Dex.species.all()) {
+			assert(!Object.values(species.abilities).includes('Anticipation'), species.name);
+			assert(!species.passives.includes('anticipation'), species.name);
+		}
+		assert.equal(Dex.species.get('Eevee').abilities.H, 'Misaligned Stars');
+		assert(Dex.species.get('Toxicroak-Deso').passives.includes('misalignedstars'));
+		assert.deepEqual(Dex.abilities.get('misalignedstars').name, 'Misaligned Stars');
+	});
+	it('Mantra Palm breaks only Reflect and only against the foe that dealt damage this turn', () => {
+		const [p,, t, q] = start('Medicham', 'forcepalm');
+		assert(p.hasAbility('innerfocus')); assert(p.hasAbility('limber'));
+		assert(p.hasAbilityOrPassive('purepower'));
+		t.side.addSideCondition('reflect', t); t.side.addSideCondition('lightscreen', t);
+		hit(t, p, 'tackle'); hit(p, q, 'forcepalm');
+		assert(t.side.sideConditions.reflect);
+		const move = hit(p, t, 'forcepalm');
+		assert.equal(move.basePower, 60); assert(!t.side.sideConditions.reflect);
+		assert(t.side.sideConditions.lightscreen);
+		b.makeChoices('move 1 1, move splash', 'move protect, move splash');
+		assert(!p.trySetStatus('par', q, Dex.moves.get('thunderwave')));
+		assert.equal(p.volatiles.martialfocus.source, q);
+		t.side.addSideCondition('reflect', t);
+		hit(p, t, 'forcepalm'); assert(t.side.sideConditions.reflect);
+		hit(p, q, 'forcepalm'); assert(!t.side.sideConditions.reflect);
+	});
 	const { StoneSignatures } = require('../../../dist/data/stone-signatures');
 	const { MegaSignatureExpansion } = require('../../../dist/data/mega-signature-expansion');
 	const { KalosRipostes } = require('../../../dist/data/kalos-ripostes');
@@ -48,10 +100,11 @@ describe('Mega signature support moves', () => {
 			assert.equal(original.basePower, originalPower);
 			assert.equal(signature.basePower, megaPower);
 			assert.equal(signature.pp, original.pp);
-			const slot = p.getMoves()[0];
+			const index = form === 'Gardevoir-Mega-Z' ? 3 : 0;
+			const slot = p.getMoves()[index];
 			assert.equal(slot.id, base);
 			assert.equal(slot.move, name);
-			b.makeChoices('move 1 1, move splash', 'move protect, move splash');
+			b.makeChoices(`move ${index + 1} 1, move splash`, 'move protect, move splash');
 			assert.equal(p.lastMoveUsed?.name, name);
 			assert.equal(p.lastMoveUsed.basePower, megaPower);
 			assert.equal(p.moveSlots[0].pp, slot.pp - 1);
@@ -289,13 +342,17 @@ describe('Mega signature support moves', () => {
 		assert.equal(p.hp, hp); assert.equal(a.hp, 4000); assert(!p.side.sideConditions.guardsong);
 		hit(t, p, 'hypervoice'); assert(p.hp < hp && a.hp < 4000);
 	});
-	it('Veil Slash checks damage to the team by the specific target that turn', () => {
-		const [p, a, t, q] = start('Gardevoir', 'slash', 'Gardevoir-Mega-Z');
-		hit(t, a, 'tackle');
+	it('Veil Slash parries contact once per entry and ripostes against that attacker', () => {
+		const [p,, t, q] = start('Gardevoir', 'slash', 'Gardevoir-Mega-Z');
 		const m = hit(p, t, 'slash');
 		assert.equal(m.name, 'Veil Slash'); assert.equal(m.type, 'Steel'); assert.equal(m.critRatio, 2);
-		assert(m.ignorePositiveDefensive); assert(!hit(p, q, 'slash').ignorePositiveDefensive);
-		b.turn++; assert(!hit(p, t, 'slash').ignorePositiveDefensive);
+		assert(p.volatiles.engarde);
+		hit(q, p, 'swift'); assert(p.volatiles.engarde);
+		hit(t, p, 'tackle'); assert(!p.volatiles.engarde); assert(p.volatiles.riposteready);
+		assert(!hit(p, q, 'slash').ignorePositiveDefensive);
+		assert(hit(p, t, 'slash').ignorePositiveDefensive);
+		assert(!p.volatiles.engarde); assert(!p.volatiles.riposteready);
+		assert(!hit(p, t, 'slash').ignorePositiveDefensive);
 	});
 	it('expires an unspent Guard Song shield at the end of the following turn', () => {
 		const [p,,t] = start('Gardevoir', 'hypervoice');

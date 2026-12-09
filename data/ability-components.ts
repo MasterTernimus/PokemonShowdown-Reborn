@@ -64,7 +64,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	truedevotion: ['falsedevotion', 'serenegrace', 'naturalrecovery', 'prankster', 'technician'],
 	falsedevotion: ['serenegrace', 'naturalrecovery', 'prankster'],
 	witheringshell: ['crumblingshell', 'naturalrecovery', 'sturdy'],
-	argentdevotion: ['armorize', 'swornduty', 'serenegrace', 'moldbreaker'],
+	argentdevotion: ['innerfocus'],
 	fluffyevo: ['overcoat'],
 	bonewarrior: ['battlearmor', 'cursedbody'],
 	seafiend: ['toxicdebris', 'waterbubble', 'waterveil'],

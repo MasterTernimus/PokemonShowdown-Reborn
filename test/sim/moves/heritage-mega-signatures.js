@@ -351,6 +351,22 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		assert.equal(hit('darkpulse', user, target).name, 'Dark Pulse');
 	});
 
+	it('breaks screens before a noncritical Dread Crescent only for its own pending Ill Omen', () => {
+		const { user, target: foe } = start('absolmegaz');
+		const mark = () => foe.side.slotConditions[foe.position].futuremove;
+		if (mark()) foe.side.removeSlotCondition(foe, 'futuremove');
+		foe.side.addSlotCondition(foe, 'futuremove', user, Dex.conditions.get('illomenready'));
+		assert(mark().illOmen);
+		const move = Dex.getActiveMove('dreadcrescent');
+		foe.side.addSideCondition('reflect', foe);
+		mark().source = foe;
+		move.onBasePower.call(battle, 80, user, foe, move);
+		assert(foe.side.sideConditions.reflect);
+		mark().source = user;
+		move.onBasePower.call(battle, 80, user, foe, move);
+		assert(!foe.side.sideConditions.reflect);
+		assert(mark().illOmen);
+	});
 	it('Dread Crescent shatters screens only on a damaging critical hit', () => {
 		const { user, target } = start('absolmegaz');
 		for (const id of ['reflect', 'lightscreen', 'auroraveil']) target.side.addSideCondition(id, target);

@@ -164,9 +164,6 @@ CheckedFieldReferences.coldeclipseterrain = {
 		armorize: [
 			'Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.',
 		],
-		argentdevotion: [
-			'Its Armorize conversion gives 1.5× power on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity. On Fairy Tale entry, Sworn Duty heals each adjacent living ally by 1/3 base max HP instead of 1/4. Its other components remain active.',
-		],
 		magmaarmor: [
 			'Cold Eclipse permits new frostbite and does not grant entry defensive stages. Its ordinary existing-status cure and Water/Ice attack reduction remain.',
 		],

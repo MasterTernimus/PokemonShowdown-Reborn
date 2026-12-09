@@ -27,7 +27,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	gulpmissile: 'Surf/Dive loads a counterattack: 1/4 attacker HP plus -1 Defense or paralysis. Field variants.',
 	hydrabond: 'Eligible attacks hit 3 times; maximizes variable hits in singles/doubles; chains after KOs.',
 	imperialmandate: 'At half HP or more: power boost. Below half: Speed boost. Certain fields change the bonuses.',
-	argentdevotion: 'Normal becomes Steel; ally entry healing; doubled secondaries; no charging; ability bypass.',
+	argentdevotion: 'Inner Focus. First slicing hit readies a 30% contact parry and a Veil Slash riposte.',
 	reapersgrip: 'Ignores foe boosts; heals 1/16 HP/turn; boosts Dark moves; sets Haunted at half HP/on fainting.',
 	neutralization: 'Hits lower higher offense by 1; clears Rooms on entry; locks base fields, not Auras.',
 	blademastery: 'Sharpness; low-HP slicing priority; first selected slicing HP hit each entry lowers foe Attack.',

@@ -25791,3 +25791,12 @@ for (const id of ['magby', 'magmar'] as const) {
 	Pokedex[id].abilities = { 0: 'Magma Armor', 1: 'White Smoke', H: 'Furnace Heart' };
 }
 Pokedex.magmortar.abilities = { 0: 'Magma Armor', 1: 'Mega Launcher', H: 'Furnace Heart' };
+
+// Replace direct roster assignments; Misaligned Stars still delegates to Anticipation.
+for (const species of Object.values(Pokedex)) {
+	const slots = species.abilities;
+	if (!slots) continue;
+	for (const slot of Object.keys(slots) as (keyof typeof slots)[]) {
+		if (slots[slot] === 'Anticipation') slots[slot] = 'Misaligned Stars';
+	}
+}

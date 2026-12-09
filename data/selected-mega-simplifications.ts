@@ -65,6 +65,23 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 		target.side.removeSideCondition('auroraveil');
 	};
 	compose('enlightenment', ['innerfocus', 'limber']);
+	const focus = abilities.enlightenment;
+	const preventFlinch = focus.onTryAddVolatile!;
+	const preventParalysis = focus.onSetStatus!;
+	focus.onTryAddVolatile = function (status, holder, foe, effect) {
+		const result = preventFlinch.call(this, status, holder, foe, effect);
+		if (result === null && status.id === 'flinch' && foe && !holder.isAlly(foe)) {
+			holder.addVolatile('martialfocus', foe, this.effect);
+		}
+		return result;
+	};
+	focus.onSetStatus = function (status, holder, foe, effect) {
+		const result = preventParalysis.call(this, status, holder, foe, effect);
+		if (result === false && status.id === 'par' && foe && !holder.isAlly(foe)) {
+			holder.addVolatile('martialfocus', foe, this.effect);
+		}
+		return result;
+	};
 	compose('stormfright', ['stormpower', 'lightningrod']);
 	compose('apexcleave', ['dualwield', 'moxie']);
 	compose('streettyrant', ['intimidate', 'moldbreaker']);

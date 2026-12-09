@@ -25601,7 +25601,8 @@ Moves.voidvolley.onAfterHit = function (target, source, move) {
 	}
 };
 Moves.veilslash.onModifyMove = function (move, source, target) {
-	move.ignorePositiveDefensive = target?.m.lastDamagedSideTurn?.[source.side.id] === this.turn;
+	move.ignorePositiveDefensive = !!target && source.volatiles.riposteready?.source === target;
+	if (move.ignorePositiveDefensive) source.removeVolatile('riposteready');
 };
 
 import { installStoneSignatures } from './stone-signatures';

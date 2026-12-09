@@ -4682,8 +4682,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	argentdevotion: {
 		name: 'Argent Devotion',
-		desc: 'Armorize + Sworn Duty + Serene Grace + Mold Breaker. Eligible Normal moves become Steel, Sworn Duty supports its ally, move secondary effects are more likely, and moves ignore breakable abilities.',
-		shortDesc: 'Armorize + Sworn Duty + Serene Grace + Mold Breaker.',
+		desc: 'Includes Inner Focus. Once per entry, damaging a foe with a slicing move guards through the following turn. The next physical contact hit from a foe deals 30% less damage. Through the following turn, the next Veil Slash against that attacker ignores positive defensive stages. Mega Evolution puts Slash in the fourth move slot.',
+		shortDesc: 'Inner Focus. First slicing hit readies a 30% contact parry and a Veil Slash riposte.',
 	},
 	coldlogic: {
 		name: 'Cold Logic',

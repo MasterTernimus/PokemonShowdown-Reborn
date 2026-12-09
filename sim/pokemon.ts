@@ -1344,6 +1344,7 @@ export class Pokemon {
 			}
 			moves.push(slot);
 		}
+		if (this.species.id === 'gardevoirmegaz' && !this.transformed) this.showVeilSlashSlot(moves);
 		return hasValidMove ? moves : [];
 	}
 
@@ -1520,6 +1521,7 @@ export class Pokemon {
 			}
 			const pulseMoves = this.getPulseEvolutionMoves();
 			if (pulseMoves) data.pulseMoves = pulseMoves;
+			if (toID(this.canMegaEvoX) === 'gardevoirmegaz') data.megaXMoves = this.getPulseEvolutionMoves(this.canMegaEvoX);
 			if (this.canUltraBurst) data.canUltraBurst = true;
 			const canZMove = this.battle.actions.canZMove(this);
 			if (canZMove) data.canZMove = canZMove;
@@ -1707,6 +1709,21 @@ export class Pokemon {
 	}
 
 	getPulseFixedMoveSlots(speciesid: string): MoveSlot[] | undefined {
+		if (speciesid === 'gardevoirmegaz') {
+			const slots = this.baseMoveSlots.slice();
+			const learned = slots.findIndex(slot => slot.id === 'slash');
+			const fourth = slots[3];
+			const move = this.battle.dex.moves.get('slash');
+			const maxpp = this.battle.calculatePP(move, 3);
+			const slash: MoveSlot = learned >= 0 ? slots[learned] : this.m.argentSlashSlot ||
+				{ move: move.name, id: move.id, pp: maxpp, maxpp, target: move.target, disabled: false, used: false };
+			if (learned >= 0 && learned < 3) {
+				if (fourth) slots[learned] = fourth;
+				else slots.splice(learned, 1);
+			}
+			slots.splice(Math.min(slots.length, 3), 1, slash);
+			return slots;
+		}
 		const moves = PULSE_FIXED_MOVES[speciesid];
 		if (!moves) return;
 		const saved: MoveSlot[] | undefined = this.m.pulseFixedMoveSlots?.[speciesid];
@@ -1731,24 +1748,27 @@ export class Pokemon {
 	}
 
 	/** Project choices without evolving or spending PP; run the usual move-disable checks. */
-	getPulseEvolutionMoves() {
-		if (!this.canMegaEvo || this.getLockedMove() || this.getSemiLockedMove()) return;
-		const slots = this.getPulseFixedMoveSlots(toID(this.canMegaEvo));
+	getPulseEvolutionMoves(form = this.canMegaEvo) {
+		if (!form || this.getLockedMove() || this.getSemiLockedMove()) return;
+		const slots = this.getPulseFixedMoveSlots(toID(form));
 		if (!slots) return;
 		const originalSlots = this.moveSlots;
 		const maybeDisabled = this.maybeDisabled;
 		const maybeLocked = this.maybeLocked;
 		try {
-			this.moveSlots = slots;
-			for (const slot of slots) {
+			this.moveSlots = slots.map(slot => ({ ...slot }));
+			for (const slot of this.moveSlots) {
 				slot.disabled = false;
 				slot.disabledSource = '';
 			}
 			this.battle.runEvent('DisableMove', this);
-			for (const slot of slots) {
+			for (const slot of this.moveSlots) {
 				this.battle.singleEvent('DisableMove', this.battle.dex.getActiveMove(slot.id), null, this);
 			}
 			const moves = this.getMoves();
+			if (toID(form) === 'gardevoirmegaz' && this.species.id !== 'gardevoirmegaz') {
+				this.showVeilSlashSlot(moves);
+			}
 			return moves.length ?
 				moves :
 				[{ move: 'Struggle', id: 'struggle' as ID, target: 'randomNormal', disabled: false }];
@@ -1759,15 +1779,34 @@ export class Pokemon {
 		}
 	}
 
+	/** Keep gaps on a short set in the request only so random-move effects never select empty slots. */
+	private showVeilSlashSlot(moves: MoveRequestData[]) {
+		const index = moves.findIndex(slot => slot.id === 'slash');
+		if (index < 0) return;
+		moves[index].move = 'Veil Slash';
+		for (let i = index; i < 3; i++) {
+			moves.splice(index, 0, { id: '' as ID, move: '—', pp: 0, maxpp: 0, disabled: true });
+		}
+	}
+
 	/** Install once per form, keeping spent PP on re-entry. */
 	applyPulseFixedMoves() {
 		const slots = this.getPulseFixedMoveSlots(this.species.id);
 		if (!slots) return;
-		this.m.pulseFixedMoveSlots ||= {};
-		this.m.pulseFixedMoveSlots[this.species.id] = slots;
+		if (this.species.id === 'gardevoirmegaz') {
+			if (this.m.preArgentSlots) return;
+			this.m.preArgentSlots = this.baseMoveSlots.slice();
+			this.m.preArgentPPUps = this.ppUps.slice();
+			this.m.argentSlashSlot = slots.find(slot => slot.id === 'slash');
+		}
+		if (this.species.id !== 'gardevoirmegaz') {
+			this.m.pulseFixedMoveSlots ||= {};
+			this.m.pulseFixedMoveSlots[this.species.id] = slots;
+		}
 		this.baseMoveSlots.splice(0, this.baseMoveSlots.length, ...slots);
 		this.moveSlots = slots.slice();
-		this.ppUps = slots.map(() => 3);
+		const previousSlots: MoveSlot[] = this.m.preArgentSlots || [];
+		this.ppUps = slots.map(slot => this.m.preArgentPPUps?.[previousSlots.indexOf(slot)] ?? 3);
 		this.set.moves = slots.map(slot => slot.move);
 	}
 
@@ -1958,6 +1997,15 @@ export class Pokemon {
 		this.species = species;
 		if (!isTransform) this.syncDrakeFang();
 		if (this.isPulseOrRift() && this.volatiles['substitute']) this.removeVolatile('substitute');
+		if (!isTransform && this.m.preArgentSlots && species.id !== 'gardevoirmegaz') {
+			const slots: MoveSlot[] = this.m.preArgentSlots;
+			this.baseMoveSlots.splice(0, this.baseMoveSlots.length, ...slots);
+			this.moveSlots = slots.slice();
+			this.set.moves = slots.map(slot => slot.move);
+			this.ppUps = this.m.preArgentPPUps;
+			delete this.m.preArgentPPUps;
+			delete this.m.preArgentSlots;
+		}
 		if (!isTransform) this.applyPulseFixedMoves();
 
 		this.setType(species.types, true);

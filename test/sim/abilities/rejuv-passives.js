@@ -87,7 +87,7 @@ describe('Approved Rejuv passives', () => {
 			drapion: 'poisontouch',
 			musharna: 'owntempo',
 			unfezant: 'rivalry',
-			sigilyph: 'anticipation',
+			sigilyph: 'misalignedstars',
 			galvantula: 'compoundeyes',
 			druddigon: 'roughskin',
 			turtonator: 'aftermath',

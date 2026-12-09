@@ -129,6 +129,7 @@ export interface MoveRequestData {
 export interface PokemonMoveRequestData {
 	moves: MoveRequestData[];
 	pulseMoves?: MoveRequestData[];
+	megaXMoves?: MoveRequestData[];
 	maybeDisabled?: boolean;
 	maybeLocked?: boolean;
 	trapped?: boolean;
@@ -685,7 +686,7 @@ export class Side {
 		// If the move is not found, the action is invalid without requiring further inspection.
 
 		const request = pokemon.getMoveRequestData();
-		const pulseMoves = event === 'mega' ? request.pulseMoves : undefined;
+		const pulseMoves = event === 'mega' ? request.pulseMoves : event === 'megax' ? request.megaXMoves : undefined;
 		if (pulseMoves) request.moves = pulseMoves;
 		let moveSlot: number | undefined = undefined;
 		let moveid = '';
@@ -759,7 +760,11 @@ export class Side {
 			}
 		}
 		const move = this.battle.dex.getActiveMove(moveid);
-		move.ppSlot = moveSlot;
+		// Short sets display Slash in slot four, but store only real moves for PP and battle effects.
+		const form = event === 'mega' ? pokemon.canMegaEvo : event === 'megax' ? pokemon.canMegaEvoX : pokemon.species.id;
+		const actualSlot = moveid === 'slash' && moveSlot === 3 && toID(form) === 'gardevoirmegaz' ?
+			request.moves.slice(0, 3).filter(slot => slot.id).length : moveSlot;
+		move.ppSlot = actualSlot;
 		const slot = moveSlot === undefined ? undefined : request.moves[moveSlot];
 		const megaTarget = event === 'mega' ? slot?.megaTarget : event === 'megax' ? slot?.megaXTarget :
 			event === 'megay' ? slot?.megaYTarget : undefined;
@@ -985,7 +990,7 @@ export class Side {
 			pokemon,
 			targetLoc,
 			moveid,
-			moveSlot,
+			moveSlot: actualSlot,
 			mega: mega || ultra,
 			megax,
 			megay,

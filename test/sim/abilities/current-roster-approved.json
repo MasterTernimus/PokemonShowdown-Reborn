@@ -1,6 +1,18 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "ponytagalar": {"H": "Misaligned Stars"},
+    "eevee": {"H": "Misaligned Stars"},
+    "barboach": {"1": "Misaligned Stars"},
+    "wormadam": {"0": "Misaligned Stars"},
+    "wormadamsandy": {"0": "Misaligned Stars"},
+    "wormadamtrash": {"0": "Misaligned Stars"},
+    "croagunk": {"0": "Misaligned Stars"},
+    "hatenna": {"1": "Misaligned Stars"},
+    "hattrem": {"1": "Misaligned Stars"},
+    "flittle": {"0": "Misaligned Stars"},
+    "necturine": {"0": "Misaligned Stars"},
+    "volkritter": {"0": "Misaligned Stars"},
     "doublade": {"0": "No Guard", "1": "Sharpness", "H": "Crossguard"},
     "magby": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
     "elekid": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
@@ -667,6 +679,10 @@
     }
   },
   "passives": {
+    "toxicroak": ["misalignedstars"],
+    "toxicroakdeso": ["misalignedstars"],
+    "sigilyph": ["misalignedstars"],
+    "furfroupharaoh": ["misalignedstars"],
     "doublade": ["dualwield"],
     "magikarp": ["leapoffaith"],
     "gyaradosaevian": ["ashenwake"],

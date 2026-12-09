@@ -2025,7 +2025,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 						'icebody',
 						'thickfat',
 						'execution',
-						'argentdevotion',
 						'waterbarrage',
 						'atrocity',
 						'siegelauncher',
@@ -2774,3 +2773,29 @@ Conditions.greedgospelmemory = { name: 'Greed Gospel memory', noCopy: true };
 
 import { megaChargeMarkers } from './mega-charge-perks';
 Object.assign(Conditions, megaChargeMarkers);
+
+Conditions.engarde = {
+	name: 'En Garde', duration: 2, noCopy: true,
+	onStart(holder) { this.add('-start', holder, 'En Garde'); },
+	onAfterDamageApplied(damage, target, source, effect) {
+		if (!damage || !source || this.effectState.parriedMove !== effect) return;
+		target.removeVolatile('engarde');
+		if (target.hp) target.addVolatile('riposteready', source);
+	},
+	onEnd(holder) { this.add('-end', holder, 'En Garde'); },
+};
+Conditions.riposteready = {
+	name: 'Riposte Ready', duration: 2, noCopy: true,
+	onStart(holder) { this.add('-start', holder, 'Riposte Ready'); },
+	onEnd(holder) { this.add('-end', holder, 'Riposte Ready'); },
+};
+
+Conditions.martialfocus = {
+	name: 'Martial Focus', duration: 2, noCopy: true,
+	onStart(holder) { this.add('-start', holder, 'Martial Focus'); },
+	onRestart(holder, foe) {
+		this.effectState.source = foe;
+		this.effectState.duration = 2;
+	},
+	onEnd(holder) { this.add('-end', holder, 'Martial Focus'); },
+};

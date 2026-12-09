@@ -178,18 +178,6 @@ export const FieldAbilityComponents: Record<string, Record<string, string[]>> = 
 	volcanicterrain: { smolderingshroud: ['whitesmoke'], constrictingheat: ['whitesmoke'] },
 };
 
-for (const field of [
-	'factoryterrain',
-	'shortcircuitterrain',
-	'fairytaleterrain',
-	'dragonsdenterrain',
-	'starlightarenaterrain',
-	'newworldterrain',
-	'holyterrain',
-]) {
-	(FieldAbilityComponents[field] ||= {}).argentdevotion =
-		field === 'fairytaleterrain' ? ['armorize', 'swornduty'] : ['armorize'];
-}
 for (const field of ['dragonsdenterrain', 'volcanicterrain', 'infernaleclipseterrain', 'coldeclipseterrain']) {
 	(FieldAbilityComponents[field] ||= {}).calderacore = ['magmaarmor'];
 }

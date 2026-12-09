@@ -109,8 +109,14 @@ export const MegaSignaturesNov26B: Record<string, Signature> = {
 	},
 	medichammega: {
 		base: 'forcepalm', name: 'Mantra Palm', num: 33252,
-		desc: '60 power. Gains 10% power after the Technician check, or 20% if its target has moved this turn.',
-		changes: { onBasePower(_, source, target) { return this.chainModify(target.moveThisTurn ? 1.2 : 1.1); } },
+		desc: '60 power. Breaks Reflect before damage against a foe that hit the user this turn or triggered its Martial Focus. Keeps Force Palm’s paralysis chance.',
+		changes: { onBasePower(_, source, target) {
+			const focused = source.hasAbility('enlightenment') && source.volatiles.martialfocus?.source === target;
+			const struck = source.attackedBy.some(hit => hit.thisTurn && hit.damage > 0 && hit.source === target);
+			if (!source.isAlly(target) && (focused || struck)) {
+				target.side.removeSideCondition('reflect');
+			}
+		} },
 	},
 	meowsticfmega: {
 		base: 'psyshock', name: 'Fracture Pulse', num: 33253,

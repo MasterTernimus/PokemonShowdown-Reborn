@@ -8060,7 +8060,7 @@ MovesText.guardsong = {
 };
 MovesText.veilslash = {
 	name: 'Veil Slash',
-	shortDesc: 'High critical-hit rate. Ignores positive defensive stages if the target damaged your side this turn.',
+	shortDesc: 'High critical-hit rate. After a parry, ignores the attacker’s positive defensive stages.',
 };
 MovesText.voidvolley = {
 	name: 'Void Volley',

@@ -634,7 +634,7 @@ exports.passives = expected =>
 		kingdra: ['swiftswim'],
 		drapion: ['poisontouch'],
 		farigiraf: ['armortail'],
-		toxicroak: ['anticipation'],
+		toxicroak: ['misalignedstars'],
 		dachsbun: ['wellbakedbody'],
 		maushold: ['friendguard'],
 		mausholdfour: ['friendguard'],
