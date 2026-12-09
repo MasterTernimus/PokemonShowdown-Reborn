@@ -80,7 +80,7 @@ describe('Approved Rejuv passives', () => {
 		for (const [id, passive] of Object.entries({
 			parasect: 'mycelialbond',
 			poliwrath: 'tirelessmuscle',
-			politoed: 'oraclesrefrain',
+			politoed: 'soundproof',
 			donphan: 'battlearmor',
 			breloom: 'effectspore',
 			bronzong: 'heatproof',
@@ -197,7 +197,7 @@ describe('Approved Rejuv passives', () => {
 		p.addVolatile('gastroacid', q);
 		battle.runEvent('Update');
 		assert.equal(p.species.id, 'politoed');
-		assert.deepEqual(p.getPassives(), ['oraclesrefrain']);
+		assert.deepEqual(p.getPassives(), ['soundproof']);
 		assert(!p.hasAbilityOrPassive('naturalcure'));
 		battle.makeChoices('switch 2', 'move splash');
 		battle.makeChoices('switch 2', 'move splash');

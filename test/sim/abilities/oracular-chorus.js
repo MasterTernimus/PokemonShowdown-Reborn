@@ -30,10 +30,31 @@ describe('Oracle’s Refrain and requested coverage', () => {
 	}
 	const move = id => Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false });
 	it('only replaces the regular Politoed passive and preserves its Water typing', () => {
-		assert.deepEqual(Dex.species.get('politoed').passives, ['oraclesrefrain']);
+		assert.deepEqual(Dex.species.get('politoed').passives, ['soundproof']);
 		assert.deepEqual(Dex.species.get('politoed').types, ['Water']);
 		assert.deepEqual(Dex.species.get('politoedrejuv').passives, ['royalremedy']);
 	});
+	for (const ability of ['Water Absorb', 'Damp', 'Storm Song']) {
+		it('runs ' + ability + ' alongside the ordinary Soundproof passive', () => {
+			const [p, q] = setup(ability);
+			assert.equal(p.species.id, 'politoed');
+			assert(p.hasAbilityOrPassive('soundproof'));
+			if (ability === 'Water Absorb') {
+				p.hp -= 4000;
+				battle.actions.useMove(move('watergun'), q, { target: p });
+				assert.equal(p.hp, 8500);
+			} else if (ability === 'Damp') {
+				battle.actions.useMove(move('explosion'), q, { target: p });
+				assert.equal(p.hp, p.maxhp);
+				assert.equal(q.hp, q.maxhp);
+			} else {
+				assert.equal(battle.field.weather, 'raindance');
+				battle.actions.useMove(move('boomburst'), p, { target: q });
+				assert.equal(p.lastMoveUsed.type, 'Water');
+				assert(q.hp < q.maxhp);
+			}
+		});
+	}
 	it('keeps the previous name as an alias', () => {
 		assert.equal(Dex.abilities.get('Oracular Chorus').id, 'oraclesrefrain');
 	});
@@ -48,8 +69,12 @@ describe('Oracle’s Refrain and requested coverage', () => {
 		battle.actions.useMove(move('boomburst'), q, { target: p });
 		assert(p.hp < p.maxhp);
 	});
-	it('grants Psychic STAB without multiplying existing Psychic STAB twice', () => {
-		const [p, q] = setup();
+	it('keeps Psychic STAB specific to Oracle’s Refrain', () => {
+		const [p, q] = setup('Water Absorb');
+		battle.actions.useMove(move('psychic'), p, { target: q });
+		assert(!p.lastMoveUsed.forceSTAB);
+		p.getPassives = () => ['oraclesrefrain'];
+		q.hp = q.maxhp;
 		const m = move('psychic');
 		battle.actions.useMove(m, p, { target: q });
 		assert(p.lastMoveUsed.forceSTAB);

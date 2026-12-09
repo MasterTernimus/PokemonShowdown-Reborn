@@ -1183,7 +1183,6 @@ for (const [species, passive] of [
 	ThematicPassiveIds.add(passive);
 }
 
-SpeciesPassives.politoed = Object.freeze(['oraclesrefrain']);
 ThematicPassiveIds.add('oraclesrefrain');
 
 SpeciesPassives.chatot = Object.freeze(['opencage']);

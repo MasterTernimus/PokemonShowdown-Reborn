@@ -4649,7 +4649,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Politoed',
 		types: ['Water'],
 		baseStats: { hp: 110, atk: 75, def: 80, spa: 100, spd: 100, spe: 70 },
-		abilities: { 0: 'Zen', 1: 'Royal Decree', H: 'Storm Song' },
+		abilities: { 0: 'Water Absorb', 1: 'Damp', H: 'Storm Song' },
 		heightm: 1.1,
 		weightkg: 33.9,
 		color: 'Green',

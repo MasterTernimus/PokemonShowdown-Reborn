@@ -184,7 +184,7 @@ for (const field of ['dragonsdenterrain', 'volcanicterrain', 'infernaleclipseter
 for (const field of ['icyterrain', 'snowymountainterrain', 'coldeclipseterrain']) {
 	(FieldAbilityComponents[field] ||= {}).mindfreeze = ['icebody'];
 }
-FieldAbilityComponents.factoryterrain.scarecrow = ['steelworker'];
+(FieldAbilityComponents.factoryterrain ||= {}).scarecrow = ['steelworker'];
 
 for (const field of [
 	'rockyterrain',
