@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "0db5f18a1084460cbe8bb095b1740fd4e7d0e563ee8c11235a3f9048ca80aade",
-  "packageManifestSHA256": "2f96dd865bd498af83b00e08bd82051bfdbed889d9201de30e936b2ad25e20d6",
-  "mechanicsSHA256": "ffb84ed9c188f0d5c231c9836bb8924b719ac1afd2eb24697b00f1da9a9536f7",
+  "packageEngineRevision": "6bdae810797f3ac5b67876a2bb34225ec2a99624528131dcbeafdd38957806e3",
+  "packageManifestSHA256": "1c9167f5219cd0141e1fb4c2ad34f7699107f6b5477c96abe65f386af3742956",
+  "mechanicsSHA256": "d4e113c2330ed3c9a82e3241372bc52849ed7a6b71a952a57b6c8a32409054a5",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -267,7 +267,7 @@
     },
     {
       "file": "dist/data/field-guide-presentation.js",
-      "sha256": "662fbfbef849991ac58386eb5104f23717015beb0bcf6a87cdf8266c06f04741"
+      "sha256": "60794927744ed1f3b63da042cee5a9a929dcaf324232c4ff639ef87d49de79d5"
     },
     {
       "file": "dist/data/field-guide-reference-details.js",
@@ -783,7 +783,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "6d03f3938682cb86f755918a878ba8e3e4c2f65c4758ded9b6d239351da71434"
+      "sha256": "0e4629eadb0a04e3fb817f201565a95ebcd15d9c2804f197f1da455ba24ed0e5"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "1b3f00066829bccd2115a4ab6898279fd1603045391dfabe2664ea22ec336db1"
+      "sha256": "0a9e99ecf666478b8ca6dbd31f320e0cbc2196f132ee34c92bbedf96b1573189"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",
