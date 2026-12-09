@@ -1568,7 +1568,7 @@ export class Pokemon {
 		if (!forAlly && !this.isActive && this.hp > 0) {
 			const bank = this.m.bankedSignaturePressure || this.m.bankedIronPressure ||
 				this.m.bankedCaldera || this.m.razorcurrentBanked || this.m.heavenlychorusBanked;
-			const pressure = this.m.bankedPlasma || (bank ? (bank.endsWith('ready') ? 2 : 1) : 0);
+			const pressure = this.m.bankedPlasma || this.m.delphoxHexPressure || (bank ? (bank.endsWith('ready') ? 2 : 1) : 0);
 			if (pressure === 1 || pressure === 2) entry.bankedPressure = pressure;
 		}
 		if (!forAlly && ['sableye', 'sableyemega'].includes(this.species.id)) {
@@ -1634,14 +1634,12 @@ export class Pokemon {
 	// A drop spends temporary stages first. An absolute reset or copied stage replaces their owner.
 	updatePressureCredits(stat: BoostID, delta?: number) {
 		if (stat !== 'atk' && stat !== 'spa' && stat !== 'spe') return;
-		for (const key of ['razorCurrentCredits', 'calderaPressureCredits', 'delphoxHexPressureCredits']) {
-			const credits = this.m[key];
-			const credit = credits?.[stat];
-			if (!credit) continue;
-			if (delta === undefined) delete credits[stat];
-			else if (credit > 0 && delta < 0) credits[stat] = Math.max(0, credit + delta);
-			else if (credit < 0 && delta > 0) credits[stat] = Math.min(0, credit + delta);
-		}
+		const credits = this.m.delphoxHexPressureCredits;
+		const credit = credits?.[stat];
+		if (!credit) return;
+		if (delta === undefined) delete credits[stat];
+		else if (credit > 0 && delta < 0) credits[stat] = Math.max(0, credit + delta);
+		else if (credit < 0 && delta > 0) credits[stat] = Math.min(0, credit + delta);
 	}
 
 	boostBy(boosts: SparseBoostsTable, ultraStage = false) {
@@ -2198,8 +2196,6 @@ export class Pokemon {
 	}
 
 	clearVolatile(includeSwitchFlags = true) {
-		delete this.m.razorCurrentCredits;
-		delete this.m.calderaPressureCredits;
 		delete this.m.delphoxHexPressureCredits;
 		delete this.m.ultraStages;
 		this.illusion = null;

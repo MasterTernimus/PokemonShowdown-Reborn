@@ -115,6 +115,16 @@ describe('Signature pressure and roster updates', () => {
 			battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 			assert(p.volatiles[ready]);
 			const hp = p.hp, allyHP = ally.hp;
+			if (form === 'meowsticmmega') {
+				battle.boost({ spa: -1 }, p, t, Dex.moves.get('confide'));
+				assert.equal(p.boosts.spa, 0);
+			}
+			if (form === 'meowsticfmega') {
+				const psychic = Dex.getActiveMove('psyshock');
+				battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, p, t, psychic, psychic);
+				assert(psychic.ignorePositiveDefensive);
+				for (const screen of ['lightscreen', 'auroraveil']) t.side.addSideCondition(screen, t);
+			}
 			if (form === 'flygonmegaz') for (const id of ['reflect', 'lightscreen', 'auroraveil']) t.side.addSideCondition(id, t);
 			if (form === 'greninjamega') {
 				assert(!p.hasAbility('technician'));
@@ -126,8 +136,12 @@ describe('Signature pressure and roster updates', () => {
 			if (form === 'meowsticmmega') {
 				assert.equal(p.hp, hp + 2000);
 				assert.equal(ally.hp, allyHP + 2000);
+				assert.equal(p.side.sideConditions.reflect.duration, 3);
 			}
-			if (form === 'meowsticfmega') assert.equal(t.boosts.def, -1);
+			if (form === 'meowsticfmega') {
+				assert.deepEqual([t.boosts.def, t.boosts.spd], [-1, -1]);
+				assert(!t.side.getSideCondition('lightscreen') && !t.side.getSideCondition('auroraveil'));
+			}
 			if (form === 'flygonmegaz') for (const id of ['reflect', 'lightscreen', 'auroraveil']) assert(!t.side.getSideCondition(id));
 			if (form === 'greninjamega') {
 				assert.equal(p.boosts.spa, 0);

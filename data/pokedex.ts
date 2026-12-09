@@ -11431,7 +11431,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Water', 'Fighting'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 90, atk: 100, def: 85, spa: 105, spd: 80, spe: 75 },
-		abilities: { 0: 'Swift Swim', 1: 'Blade Mastery', H: 'Shell Armor', S: 'Shogun Stance' },
+		abilities: { 0: 'Swift Swim', 1: 'Blade Mastery', H: 'Sheer Force', S: 'Shogun Stance' },
 		heightm: 1.5,
 		weightkg: 94.6,
 		color: 'Blue',

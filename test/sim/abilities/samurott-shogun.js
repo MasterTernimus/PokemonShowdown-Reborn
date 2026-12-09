@@ -98,6 +98,30 @@ describe('Shogun Stance', () => {
 				foe.clearBoosts();
 			}
 		});
+		it(species + ' builds Iai and spends it only on a successful signature cut', () => {
+			const [p, foe] = start(species);
+			p.maxhp = p.baseMaxhp = 1600;
+			p.hp = 800;
+			const use = id => {
+				battle.actions.useMove(id, p, { target: foe });
+				battle.clearActiveMove();
+			};
+			use('slash');
+			assert(p.volatiles.iaicharge);
+			assert.equal(p.hp, 900);
+			use('razorshell');
+			assert(p.volatiles.iaiready);
+			foe.addVolatile('protect');
+			use('razorshell');
+			assert(p.volatiles.iaiready);
+			foe.removeVolatile('protect');
+			use('slash');
+			assert(p.volatiles.iaiready);
+			use('razorshell');
+			assert(p.lastMoveUsed.iaiRelease);
+			assert(!p.volatiles.iaiready && !p.volatiles.iaicharge);
+			assert.equal(p.hp, 1100);
+		});
 		it(species + ' gains Shell Armor from its active stance', () => {
 			const [holder, foe] = start(species);
 			assert(holder.hasAbility('shellarmor'));

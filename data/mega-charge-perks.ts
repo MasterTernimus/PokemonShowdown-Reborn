@@ -18,6 +18,7 @@ export const megaChargePerks = {
 
 export const megaChargeMarkers: ConditionDataTable = {};
 for (const [id, name] of Object.entries({
+	iaicharge: 'Iai Charge', iaiready: 'Iai Ready',
 	pridecharge: 'Pride Charge', highnoonready: 'High Noon Ready',
 	illomencharge: 'Ill Omen Charge', illomenready: 'Ill Omen Ready',
 	forgecharge: 'Forge Charge', forgeready: 'Forge Ready', jetstreamcharge: 'Jetstream Charge', jetstreamready: 'Jetstream Ready',

@@ -43,10 +43,18 @@ describe('Pressure across switches', () => {
 		p.hp = 5000;
 		attack(foe, p, 'tackle');
 		const before = p.hp;
+		assert.equal(battle.runEvent('DragOut', p, foe), null);
+		const water = () => battle.runEvent('ModifyDamage', foe, p, Dex.getActiveMove('surf'), 1000);
+
 		swapAndReturn(p, 'calderacharge');
 		assert.equal(p.hp, before);
 		attack(foe, p, 'tackle');
 		swapAndReturn(p, 'calderaready');
+		const full = water();
+		p.removeVolatile('calderaready');
+		const usual = water();
+		p.addVolatile('calderaready');
+		assert(Math.abs(full - usual * 0.75) <= 1, JSON.stringify({ full, usual }));
 		assert.equal(battle.field.weather, '');
 		assert.equal(attack(p, foe, 'earthpower').calderaRelease, p);
 		assert.equal(battle.field.weather, 'sunnyday');
@@ -62,8 +70,12 @@ describe('Pressure across switches', () => {
 		assert.equal(battle.field.weather, '');
 		attack(p, foe, 'waterpulse');
 		swapAndReturn(p, 'bloodwakecharge');
+		const damage = id => battle.runEvent('ModifyDamage', foe, p, Dex.getActiveMove(id), 1000);
+		assert.equal(damage('quickattack'), 750);
+		assert.equal(damage('tackle'), 1000);
 		attack(p, foe, 'darkpulse');
 		swapAndReturn(p, 'bloodwakeready');
+		assert(!p.addVolatile('flinch', foe));
 		attack(p, foe, 'waterpulse');
 		assert(p.volatiles.bloodwakeready);
 		assert.equal(battle.field.weather, '');
@@ -101,7 +113,7 @@ describe('Pressure across switches', () => {
 		const [holder, foe] = setup('Camerupt', 'Cameruptite');
 		attack(foe, holder, 'tackle');
 		attack(foe, holder, 'tackle');
-		assert.equal(holder.boosts.spe, 1);
+		assert.deepEqual([holder.boosts.atk, holder.boosts.spa, holder.boosts.spe], [0, 0, 0]);
 		if (reset === 'drop') battle.boost({ spe: -2 }, holder, foe);
 		if (reset === 'haze') attack(foe, holder, 'haze');
 		if (reset === 'copy') attack(holder, foe, 'psychup');
@@ -121,20 +133,22 @@ describe('Pressure across switches', () => {
 		p.removeVolatile('confusion'); // Let the first sound attack execute deterministically.
 		attack(p, foe, 'hypervoice');
 		assert.equal(p.hp, 6000);
+		assert.equal(p.side.sideConditions.mist.duration, 3);
 		assert(!p.volatiles.taunt && !ally.volatiles.taunt && !ally.volatiles.confusion);
 		// Use the full damage event so chainModify and ordinary components are applied.
 		const incoming = (user, move) => battle.runEvent('ModifyDamage', user, p, Dex.getActiveMove(move), 100);
-		const normal = incoming(foe, 'psychic');
+
 		attack(p, foe, 'hypervoice');
 		assert.equal(p.hp, 7000);
+		assert.equal(p.side.sideConditions.safeguard.duration, 3);
 		assert.deepEqual([p.boosts.atk, p.boosts.spa, p.boosts.spe], [0, 0, 0]);
-		assert.equal(incoming(foe, 'psychic'), Math.round(normal * 0.8));
-		assert.equal(incoming(ally, 'psychic'), normal);
+		const normal = () => incoming(ally, 'psychic');
+		assert.equal(incoming(foe, 'psychic'), Math.round(normal() * 0.8));
 		swapAndReturn(p, 'chorusready');
-		assert.equal(incoming(foe, 'psychic'), Math.round(normal * 0.8));
+		assert.equal(incoming(foe, 'psychic'), Math.round(normal() * 0.8));
 		foe.addVolatile('protect');
 		attack(p, foe, 'hypervoice');
-		assert.equal(incoming(foe, 'psychic'), normal);
+		assert.equal(incoming(foe, 'psychic'), normal());
 	});
 	it('Altaria banks once per spread sound attack and heals each active ally once on release', () => {
 		const [p, foe, ally] = setup('Altaria', 'Altarianite');

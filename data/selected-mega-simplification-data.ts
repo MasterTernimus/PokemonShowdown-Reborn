@@ -305,4 +305,4 @@ Object.assign(
 	Object.fromEntries(Object.entries(AuditCleanupDescriptions).map(([id, text]) => [id, { ...text }])),
 );
 
-export const chorusChargeDetails = 'Each sound attack that damages a foe or its Substitute banks one charge and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching.';
+export const chorusChargeDetails = 'Each sound attack that damages a foe or its Substitute banks one charge and heals Altaria by 1/16 max HP. The first charge clears Taunt and confusion from Altaria and its active allies and sets Mist for three turns. The second sets Safeguard for three turns. Existing protections keep their timers. At two charges, Altaria takes 20% less damage from opposing special attacks until it uses a damaging sound move. That move has 1.25× power and heals Altaria and its active allies by 1/8 max HP on hit. Charges survive switching.';

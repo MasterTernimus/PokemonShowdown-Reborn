@@ -1,3 +1,4 @@
+import { getShogunRoute } from './samurott-shogun';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
 const pressureCycles = {
@@ -10,6 +11,7 @@ const pressureCycles = {
 
 type PressureAttack = ActiveMove & {
 	signaturePressureUser?: Pokemon,
+	iaiRelease?: boolean,
 	bastionBlocks?: Set<Pokemon>,
 	aftershockTargets?: Set<Pokemon>,
 };
@@ -104,12 +106,44 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 			buildPressure(this, holder, 'pridecharge', 'highnoonready');
 		}
 	};
+	const stance = abilities.shogunstance;
+	installPressureBank(stance, 'iaicharge', 'iaiready');
+	stance.onBasePower = function (power, holder, target, move: PressureAttack) {
+		if (getShogunRoute(holder.species.id)?.name !== move.name) return;
+		move.iaiRelease ??= !!holder.volatiles.iaiready;
+		if (move.iaiRelease) return this.chainModify(1.25);
+	};
+	stance.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
+		if (damage <= 0 || holder.isAlly(target) || !holder.hp || !move.flags.slicing ||
+			move.signaturePressureUser === holder || !getShogunRoute(holder.species.id)) return;
+		move.signaturePressureUser = holder;
+		if (!holder.volatiles.iaiready) {
+			buildPressure(this, holder, 'iaicharge', 'iaiready');
+		} else if (move.iaiRelease) {
+			holder.removeVolatile('iaiready');
+			this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
+		}
+	};
 	installIllOmen(abilities.omenedge);
 	installIllOmen(abilities.doomwarning);
 	installAttackSequence(abilities.burningego, 'forgecharge', 'forgeready', 'forge');
 	installAttackSequence(abilities.exaltedaether, 'jetstreamcharge', 'jetstreamready', 'flight');
 	for (const [id, [charge, ready]] of Object.entries(pressureCycles)) {
 		const ability = abilities[id as ID];
+		if (id === 'alchemistsurge') {
+			ability.onTryBoost = function (boosts, holder, source) {
+				if ((holder.volatiles[charge] || holder.volatiles[ready]) && source && !source.isAlly(holder) &&
+					boosts.spa && boosts.spa < 0) delete boosts.spa;
+			};
+		}
+		if (id === 'alchemistsight') {
+			const modifyMove = ability.onModifyMove;
+			ability.onModifyMove = function (move, holder, target) {
+				modifyMove?.call(this, move, holder, target);
+				if ((holder.volatiles[charge] || holder.volatiles[ready]) && move.category === 'Special' &&
+					this.movehasType(move, 'Psychic')) move.ignorePositiveDefensive = true;
+			};
+		}
 		if (id === 'tremor') {
 			ability.onDamagePriority = 1;
 			ability.onDamage = function (damage, holder, source, effect) {
@@ -138,11 +172,15 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 			if (holder.removeVolatile(ready)) {
 				this.add('-activate', holder, 'ability: ' + ability.name);
 				if (id === 'alchemistsurge') {
+					if (!holder.side.getSideCondition('reflect') && holder.side.addSideCondition('reflect', holder, this.effect)) {
+						holder.side.sideConditions.reflect.duration = 3;
+					}
 					for (const ally of holder.alliesAndSelf()) {
 						if (ally.hp) this.heal(ally.baseMaxhp / 8, ally, holder, this.effect);
 					}
 				} else if (id === 'alchemistsight') {
-					if (target.hp) this.boost({ def: -1 }, target, holder, this.effect);
+					for (const screen of ['lightscreen', 'auroraveil']) target.side.removeSideCondition(screen);
+					if (target.hp) this.boost({ def: -1, spd: -1 }, target, holder, this.effect);
 				} else if (id === 'wrathshield') {
 					if (!holder.side.getSideCondition('reflect') && holder.side.addSideCondition('reflect', holder, this.effect)) {
 						holder.side.sideConditions.reflect.duration = 3;

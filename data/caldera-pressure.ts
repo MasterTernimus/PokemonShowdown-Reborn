@@ -8,22 +8,10 @@ type CalderaMove = ActiveMove & {
 };
 
 export const calderaSummary = 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.';
-export const calderaDescription = 'Solid Rock + Magma Armor. Surviving an opposing attack that damages the holder grants one charge per move. Each charge heals 1/16 max HP. The first raises its higher attacking stat by 1 and the second raises Speed by 1. At full charge, its next damaging Fire or Ground move spends both charges and ends their stat boosts. If it hits a foe or its Substitute, it summons sunlight for 5 turns and heals 1/8 max HP. Switching banks charges. After spending them, the holder vents through the next two turns, even on the bench.';
+export const calderaDescription = 'Solid Rock + Magma Armor. Surviving an opposing attack that damages the holder grants one charge per move. Each charge heals 1/16 max HP. With any charge it resists forced switching. At full charge it also takes 25% less damage from opposing Water attacks. At full charge, its next damaging Fire or Ground move spends both charges. If it hits a foe or its Substitute, it summons sunlight for 5 turns and heals 1/8 max HP. Switching banks charges. After spending them, the holder vents through the next two turns, even on the bench.';
 
 function landed(damage: number, target: Pokemon, source: Pokemon, move: CalderaMove) {
 	if (damage > 0 && move?.calderaRelease === source && !source.isAlly(target)) move.calderaLanded = true;
-}
-
-function clearCalderaBoosts(battle: Battle, holder: Pokemon) {
-	const credits = holder.m.calderaPressureCredits as Partial<Record<'atk' | 'spa' | 'spe', number>> | undefined;
-	if (!credits) return;
-	for (const stat of ['atk', 'spa', 'spe'] as const) {
-		const credit = credits[stat] || 0;
-		if (!credit) continue;
-		holder.setBoost({ [stat]: Math.max(-6, Math.min(6, holder.boosts[stat] - credit)) });
-		battle.add('-setboost', holder, stat, holder.boosts[stat], '[from] ability: Caldera Core');
-	}
-	delete holder.m.calderaPressureCredits;
 }
 
 export function pressureRecovery(name: string, key: string): ConditionDataTable[ID] {
@@ -40,6 +28,9 @@ export function pressureRecovery(name: string, key: string): ConditionDataTable[
 }
 
 export function installCalderaPressure(ability: AbilityData, armor: AbilityData) {
+	ability.onDragOut = function (holder) {
+		if (holder.volatiles.calderacharge || holder.volatiles.calderaready) return null;
+	};
 	ability.onUpdate = armor.onUpdate;
 	ability.onTryHit = armor.onTryHit;
 	ability.onImmunity = armor.onImmunity;
@@ -52,7 +43,6 @@ export function installCalderaPressure(ability: AbilityData, armor: AbilityData)
 		if (this.turn <= holder.m.calderaRestUntil) holder.addVolatile('calderaventing');
 		if (holder.m.bankedCaldera) holder.addVolatile(holder.m.bankedCaldera);
 		delete holder.m.bankedCaldera;
-		delete holder.m.calderaPressureCredits;
 	};
 	ability.shortDesc = calderaSummary;
 	ability.desc = calderaDescription;
@@ -73,7 +63,7 @@ export function installCalderaPressure(ability: AbilityData, armor: AbilityData)
 	ability.onSourceAfterSubDamage = landed;
 	ability.onAnyAfterAttackResolved = function (source, target, move: CalderaMove) {
 		const holder: Pokemon = this.effectState.target;
-		if (move.calderaRelease === holder) clearCalderaBoosts(this, holder);
+
 		if (!holder.hp || !holder.isActive) return;
 		if (move.calderaRelease === holder && move.calderaLanded) {
 			move.calderaLanded = false;
@@ -84,13 +74,6 @@ export function installCalderaPressure(ability: AbilityData, armor: AbilityData)
 			this.turn <= holder.m.calderaRestUntil) return;
 		const second = holder.removeVolatile('calderacharge');
 		holder.addVolatile(second ? 'calderaready' : 'calderacharge');
-		const stat = second ? 'spe' :
-			holder.getStat('atk', false, true) > holder.getStat('spa', false, true) ? 'atk' : 'spa';
-		const before = holder.boosts[stat];
-		this.boost({ [stat]: 1 }, holder, holder, this.effect);
-		const gained = holder.boosts[stat] - before;
-		const credits = holder.m.calderaPressureCredits || (holder.m.calderaPressureCredits = {});
-		credits[stat] = (credits[stat] || 0) + gained;
 		this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
 	};
 	ability.onEnd = function (holder) {
@@ -99,9 +82,8 @@ export function installCalderaPressure(ability: AbilityData, armor: AbilityData)
 				holder.volatiles.calderacharge ? 'calderacharge' : undefined;
 		} else {
 			delete holder.m.bankedCaldera;
-			clearCalderaBoosts(this, holder);
 		}
-		delete holder.m.calderaPressureCredits;
+
 		holder.removeVolatile('calderacharge');
 		holder.removeVolatile('calderaready');
 		holder.removeVolatile('calderaventing');
@@ -117,6 +99,11 @@ export const CalderaConditions: ConditionDataTable = {
 	},
 	calderaready: {
 		name: 'Caldera Ready', noCopy: true,
+		onSourceModifyDamage(damage, source, holder, move) {
+			if (holder.hasAbility('calderacore') && !source.isAlly(holder) && this.movehasType(move, 'Water')) {
+				return this.chainModify(0.75);
+			}
+		},
 		onStart(pokemon) { this.add('-start', pokemon, 'Caldera Ready'); },
 		onEnd(pokemon) { this.add('-end', pokemon, 'Caldera Ready', '[silent]'); },
 	},

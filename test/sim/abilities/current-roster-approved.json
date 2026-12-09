@@ -59,9 +59,11 @@
     "lycanroc": { "H": "Daybreak Rush" },
     "lycanrocmidnight": { "0": "Moonlit Reprisal" },
     "samurott": {
+      "H": "Sheer Force",
       "S": "Shogun Stance"
     },
     "samurottalt": {
+      "H": "Sheer Force",
       "S": "Shogun Stance"
     },
     "samurotthisui": {

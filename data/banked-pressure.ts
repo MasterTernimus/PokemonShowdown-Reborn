@@ -9,7 +9,7 @@ const cycles = {
 		charge: 'Bloodwake Charge', ready: 'Bloodwake Ready',
 		builds: (move: ActiveMove) => ['Water', 'Dark'].includes(move.type),
 		releases: (move: ActiveMove) => !!move.flags.bite,
-		detail: 'Water- and Dark-type attacks that damage a foe or its Substitute build Bloodwake. The first charge raises the higher of Attack or Sp. Atk by 1 stage and restores 1/16 max HP. The second raises Speed by 1 stage, restores 1/16 max HP, and readies the next damaging bite to summon rain for 5 turns if it hits a foe or its Substitute. Using that bite spends the charges and removes the stat stages Bloodwake granted. Switching banks charges and clears their stat boosts. After spending them, the holder circles through the next two turns, even on the bench.',
+		detail: 'Water- and Dark-type attacks that damage a foe or its Substitute build Bloodwake. Each charge heals 1/16 max HP. While charged, opposing positive-priority attacks deal 25% less damage. At full charge it also cannot flinch and readies the next damaging bite to summon rain for 5 turns if it hits a foe or its Substitute. Using that bite spends the charges. Switching banks charges. After spending them, the holder circles through the next two turns, even on the bench.',
 	},
 	heavenlychorus: {
 		charge: 'Chorus Charge', ready: 'Chorus Ready', power: 1.25,
@@ -51,9 +51,18 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 		const charge = cycle.charge.toLowerCase().replace(/ /g, '');
 		const ready = cycle.ready.toLowerCase().replace(/ /g, '');
 		const bank = id + 'Banked';
-		const creditKey = 'razorCurrentCredits';
 		const originalStart = ability.onStart;
 		const originalPower = ability.onBasePower;
+		if (id === 'razorcurrent') {
+			ability.onTryAddVolatile = function (status, holder) {
+				if (status.id === 'flinch' && holder.volatiles[ready]) return null;
+			};
+			ability.onSourceModifyDamage = function (damage, source, holder, move) {
+				if ((holder.volatiles[charge] || holder.volatiles[ready]) && !source.isAlly(holder) && move.priority > 0) {
+					return this.chainModify(0.75);
+				}
+			};
+		}
 		if (id === 'heavenlychorus') {
 			const originalDamage = ability.onSourceModifyDamage;
 			ability.onSourceModifyDamage = function (damage, source, holder, move) {
@@ -72,10 +81,8 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 		ability.onEnd = function (holder) {
 			if (holder.beingCalledBack && holder.hp) {
 				holder.m[bank] = holder.volatiles[ready] ? ready : holder.volatiles[charge] ? charge : undefined;
-				if (id === 'razorcurrent') delete holder.m[creditKey];
 			} else {
 				delete holder.m[bank];
-				if (id === 'razorcurrent') clearBloodwakeCredits(this, holder);
 			}
 			holder.removeVolatile(ready);
 			holder.removeVolatile(charge);
@@ -103,9 +110,6 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 		ability.onSourceAfterDamageApplied = record;
 		ability.onAnyAfterAttackResolved = function (holder, target, move: PressureMove) {
 			if (holder !== this.effectState.target) return;
-			if (move.pressureRelease === holder && id === 'razorcurrent') {
-				clearBloodwakeCredits(this, holder);
-			}
 			if (move.pressureHit !== holder || !holder.hp || !holder.isActive) return;
 			delete move.pressureHit;
 			if (move.pressureRelease === holder) {
@@ -119,15 +123,13 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 				if (id === 'razorcurrent' && this.turn <= holder.m.bloodwakeRestUntil) return;
 				const next = holder.removeVolatile(charge) ? ready : charge;
 				holder.addVolatile(next);
-				if (id === 'razorcurrent') {
-					const stat = next === ready ? 'spe' :
-						holder.getStat('atk', false, true) > holder.getStat('spa', false, true) ? 'atk' : 'spa';
-					const before = holder.boosts[stat];
-					this.boost({ [stat]: 1 }, holder, holder, this.effect);
-					const gained = holder.boosts[stat] - before;
-					const credits = holder.m[creditKey] || (holder.m[creditKey] = {});
-					credits[stat] = (credits[stat] || 0) + gained;
-				} else if (next === charge) {
+				if (id === 'heavenlychorus') {
+					const screen = next === charge ? 'mist' : 'safeguard';
+					if (!holder.side.getSideCondition(screen) && holder.side.addSideCondition(screen, holder, this.effect)) {
+						holder.side.sideConditions[screen].duration = 3;
+					}
+				}
+				if (id === 'heavenlychorus' && next === charge) {
 					for (const ally of holder.alliesAndSelf()) {
 						if (!ally.hp) continue;
 						ally.removeVolatile('taunt');
@@ -138,17 +140,4 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 			}
 		};
 	}
-}
-
-function clearBloodwakeCredits(battle: Battle, holder: Pokemon) {
-	const creditKey = 'razorCurrentCredits';
-	const credits = holder.m[creditKey] as Partial<Record<'atk' | 'spa' | 'spe', number>> | undefined;
-	if (!credits) return;
-	for (const stat of ['atk', 'spa', 'spe'] as const) {
-		const credit = credits[stat] || 0;
-		if (!credit) continue;
-		holder.setBoost({ [stat]: Math.max(-6, Math.min(6, holder.boosts[stat] - credit)) });
-		battle.add('-setboost', holder, stat, holder.boosts[stat], '[from] ability: Razor Current');
-	}
-	delete holder.m[creditKey];
 }

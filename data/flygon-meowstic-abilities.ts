@@ -1,11 +1,11 @@
 export const FlygonMeowsticText = {
 	alchemistsurge: {
-		shortDesc: "Prankster + Friend Guard. Psychic hits charge a team heal.",
-		desc: "Status moves gain +1 priority. Opposing Dark types block Prankster moves except on Bewitched Woods. Allies take 25% less attack damage. Ward Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the ward, and the third heals the user and active allies by 1/8 each. Charges survive switching.",
+		shortDesc: "Prankster + Friend Guard. Psychic hits charge team healing and Reflect.",
+		desc: "Status moves gain +1 priority. Opposing Dark types block Prankster moves except on Bewitched Woods. Allies take 25% less attack damage. Ward Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP. While charged, opposing Sp. Atk drops are blocked on the holder. The second readies the ward. The third heals all active teammates and the user by 1/8 each and sets Reflect for three turns if absent. Charges survive switching.",
 	},
 	alchemistsight: {
-		shortDesc: "Competitive + Super Luck. Psychic hits charge a Defense drop.",
-		desc: "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the fracture, and the third lowers the first foe hit by 1 Defense stage after damage. Charges survive switching.",
+		shortDesc: "Competitive + Super Luck. Psychic hits charge a screen break and defensive drops.",
+		desc: "An opposing stat drop raises Sp. Atk by 2. On Chessboard, Competitive instead increases move power as HP falls. Attacks have +1 critical-hit stage. Fracture Pressure counts Psychic attacks that damage opposing HP, once per move. The first heals 1/16 max HP. While charged, special Psychic moves ignore positive defensive stages. The second readies the fracture. The third breaks Light Screen and Aurora Veil on the first foe hit’s side after damage and lowers that foe’s Defense and Sp. Def by one stage if it survives. Charges survive switching.",
 	},
 	desertspirit: {
 		shortDesc: "Sand Stream + Overcoat + Ground STAB. In sand, a successful damaging pivot heals 1/8 max HP.",
