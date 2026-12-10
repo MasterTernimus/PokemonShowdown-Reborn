@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "0325eae61e9730f9139de0435e77c4e265d4b8864306ab73b5ed6f9b4fc51610",
-  "packageManifestSHA256": "add1100b00bbc7b930e36b94c45ba5bcec6157576ecba800576c2a306a5242e9",
-  "mechanicsSHA256": "e13a536930ba8c38178634c7536458dd2cb04513a6266c1887174e46d7ff90d5",
+  "packageEngineRevision": "d7af8705ddf3dad4502fd6b8d6163ebcea2013ffc0d1c0d6db3c1575cd2ed3c3",
+  "packageManifestSHA256": "1f0cf0b3f73762fd7d6739b65b7a63595176efee410a818cfd7aa8b118dd481e",
+  "mechanicsSHA256": "fdbd8b23897dbf08f7db325fd316e1cf7a4641a53dbc62c2697619703bd6363d",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "d1597fccd29a29d9eccdbcff0136c4c8ad6be099bd697b944078561c8d0356c0"
+      "sha256": "7f39d428897bfee7b395d466ba827ea1eb2c8741e22985782cc820bcbd5faa67"
     },
     {
       "file": "dist/data/absorption.js",
@@ -407,7 +407,7 @@
     },
     {
       "file": "dist/data/johto-eruptions.js",
-      "sha256": "1f24eda1fc0da519b098a123b29d040ce3d12737272f1af869dce6448de8d567"
+      "sha256": "5d93a8d4def764dbed17e4834a803ae6dbd7b23ada1bf92b56ffc48d875d1d05"
     },
     {
       "file": "dist/data/kalos-ripostes.js",
@@ -831,7 +831,7 @@
     },
     {
       "file": "dist/data/raging-crowns-approved.js",
-      "sha256": "a6cd3954d10332051293e7a0ff711efe06a9575b9a279fd0b2f5b7b60ed6bd47"
+      "sha256": "1d4ad8cfb91de43649f6abcdc2bb81cd9dd1b1d1d24df6abe32193c50a89d7ec"
     },
     {
       "file": "dist/data/random-doubles-sets.json",
