@@ -55,7 +55,7 @@ megaChargeMarkers.lockjawtrap = {
 
 megaChargeMarkers.mudbank = {
 	name: 'Mudbank', duration: 3,
-	onSideStart(side) { this.add('-sidestart', side, 'Mudbank'); },
+	onSideStart(side) { this.add('-sidestart', side, 'Mudbank', '[turns] 3'); },
 	onSideEnd(side) { this.add('-sideend', side, 'Mudbank'); },
 	onDamagePriority: 1,
 	onDamage(damage, holder, source, effect) {

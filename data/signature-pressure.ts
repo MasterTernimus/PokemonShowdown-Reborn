@@ -119,7 +119,10 @@ function installJohtoPressure(abilities: AbilityDataTable) {
 				if (!target.hp || !target.runStatusImmunity('trapped') ||
 					!target.addVolatile('lockjawtrap', holder, move)) return;
 			} else if (id === 'bloomingsun') {
-				if (holder.side.addSideCondition('reflect', holder, this.effect)) holder.side.sideConditions.reflect.duration = 3;
+				if (holder.side.addSideCondition('reflect', holder, this.effect)) {
+					holder.side.sideConditions.reflect.duration = 3;
+					this.add('-sidestart', holder.side, 'Reflect', '[turns] 3', '[silent]');
+				}
 				for (const ally of holder.alliesAndSelf()) {
 					if (ally.hp && ally.status) ally.cureStatus();
 				}
@@ -175,6 +178,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 				holder.side.addSideCondition('mudbank', holder, this.effect);
 				if (!holder.side.getSideCondition('mist') && holder.side.addSideCondition('mist', holder, this.effect)) {
 					holder.side.sideConditions.mist.duration = 3;
+					this.add('-sidestart', holder.side, 'Mist', '[turns] 3', '[silent]');
 				}
 			}
 		};
