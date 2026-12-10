@@ -2,17 +2,17 @@
 
 const assert = require('node:assert/strict');
 const common = require('../../common');
-const {Dex} = require('../../../dist/sim');
-const {getGigantamaxSignature} = require('../../../dist/sim/gigantamax');
+const { Dex } = require('../../../dist/sim');
+const { getGigantamaxSignature } = require('../../../dist/sim/gigantamax');
 
 describe('Starter Mega pressure', () => {
 	let battle;
-	const filler = {species: 'Mew', ability: 'No Ability', moves: ['splash']};
+	const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 	afterEach(() => { battle?.destroy(); battle = null; });
 	function setup(species, stone, y = false) {
-		battle = common.createBattle({gameType: 'doubles'}, [
-			[{species: species,
-				item: stone, moves: ['splash']}, filler, filler], [filler, filler],
+		battle = common.createBattle({ gameType: 'doubles' }, [
+			[{ species,
+				item: stone, moves: ['splash'] }, filler, filler], [filler, filler],
 		]);
 		const holder = battle.p1.active[0];
 		assert(y ? battle.actions.runMegaEvoY(holder) : battle.actions.runMegaEvo(holder));
@@ -20,8 +20,8 @@ describe('Starter Mega pressure', () => {
 		return [holder, battle.p2.active[0], battle.p1.active[1]];
 	}
 	function attack(p, t, id, overrides) {
-		const move = Object.assign(Dex.getActiveMove(id), {accuracy: true, willCrit: false, secondaries: null}, overrides);
-		battle.actions.useMove(move, p, {target: t});
+		const move = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false, secondaries: null }, overrides);
+		battle.actions.useMove(move, p, { target: t });
 		battle.clearActiveMove();
 	}
 	for (const [species, stone, move, stage] of [
@@ -35,7 +35,7 @@ describe('Starter Mega pressure', () => {
 		attack(p, t, move);
 		assert(!p.volatiles[stage + 'charge']);
 		t.removeVolatile('protect');
-		attack(p, t, move, {multihit: 2});
+		attack(p, t, move, { multihit: 2 });
 		assert(p.volatiles[stage + 'charge']);
 		assert.equal(p.hp, 9000);
 		attack(p, t, move);
@@ -74,7 +74,7 @@ describe('Starter Mega pressure', () => {
 		['Meganium', 'Meganiumite', true, 'ember', 'solarbeam', 'solarbrand'],
 	]) it(stage + ' banks charges and releases on its transformed signature', () => {
 		const [p, t, ally] = setup(species, stone, y);
-		attack(p, t, build, {multihit: 2});
+		attack(p, t, build, { multihit: 2 });
 		assert(p.volatiles[stage + 'charge'], p.species.id + ' ' + battle.log.slice(-8));
 		if (stage === 'lockjaw') attack(t, p, 'tackle');
 		else attack(p, t, build);

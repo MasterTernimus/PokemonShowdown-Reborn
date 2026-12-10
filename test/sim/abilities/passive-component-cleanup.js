@@ -6,7 +6,7 @@ const { AbilityComponentExclusions } = require('../../../dist/data/passive-abili
 const before = require('./passive-overlap-before.json');
 const replacements = require('./approved-passive-replacements.json');
 const selected = (id, slot, name) =>
-	id === 'dustox' && slot === '0' ?
+	id === 'eelektross' && slot === '0' ? 'Motor Drive' : id === 'dustox' && slot === '0' ?
 		'Night Forager' :
 		id === 'butterfree' && slot === '0' ?
 			'Gentle Scales' :
@@ -123,6 +123,11 @@ describe('Passive and selected component separation', () => {
 							p.hasAbilityOrPassive(component),
 							row.id === 'pinsir' && component === 'hypercutter'
 						);
+						continue;
+					}
+					if (row.id === 'eelektross') {
+						assert.deepEqual(p.getPassives(), ['elevate']);
+						assert.equal(p.ability, 'motordrive');
 						continue;
 					}
 					if (row.id === 'noctowl') {

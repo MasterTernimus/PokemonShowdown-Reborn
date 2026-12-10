@@ -17,7 +17,9 @@ describe('Approved Levitate selected-slot replacements', () => {
 		const metadata = require('../../../dist/sim/custom-calculator').calculatorMetadata().species.find(s => s.name === species.name); assert.deepEqual(metadata.abilities, species.abilities); assert.deepEqual(metadata.passives, ['levitate']);
 	});
 	it('preserves useful existing selected slots and excluded earlier stages', () => {
-		for (const id of ['eelektross', 'weezing', 'weezinggalar'])assert(Object.values(Dex.species.get(id).abilities).includes('Elevate'), id);
+		assert.deepEqual(Dex.species.get('eelektross').passives, ['elevate']);
+		assert.equal(Dex.species.get('eelektross').abilities[0], 'Motor Drive');
+		for (const id of ['weezing', 'weezinggalar'])assert(Object.values(Dex.species.get(id).abilities).includes('Elevate'), id);
 		for (const [id, ability] of [['chimecho', 'Temple Chime'], ['mismagius', 'Void Crossing'], ['solrock', 'Solar Idol'], ['lunatone', 'Lunar Idol']])assert(Object.values(Dex.species.get(id).abilities).includes(ability), id);
 		assert.deepEqual(Dex.species.get('hydreigon').abilities, { 0: 'Intimidate', 1: 'Puppet Strings', H: 'Dark Aura' }); assert.deepEqual(Dex.species.get('hydreigon').passives, ['levitate']);
 		assert.deepEqual(Dex.species.get('dusclops').passives, ['pressure']);

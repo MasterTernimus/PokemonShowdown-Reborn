@@ -399,7 +399,7 @@ export const RagingCrownDescriptions = {
 		desc: 'Early Bird halves sleep duration. Once per entry, when a kicking move damages a foe or its Substitute, Flare Step clears one layer of Spikes from the user’s side. Mega Blaziken banks Footwork with kicks that damage opposing HP. The first heals 1/16 max HP, the second readies Footwork, and the third grants a guard that reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.',
 	},
 	ragingcurrent: {
-		shortDesc: 'Dry Skin + Damp. Levee shields the team from one super-effective hit and sets Mist on the third Water or Ground hit.',
+		shortDesc: 'Dry Skin + Damp. Third Water/Ground hit sets Mist and halves one super-effective hit on your side.',
 		desc: 'Absorbs Water for 1/4 max HP. Dry Skin gives incoming Fire moves 1.25x power; Damp independently halves their offensive stat, a combined 0.625x before rounding and other modifiers. Effective rain heals 1/8 HP; sun costs 1/8. Field healing: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8; Desert costs 1/8. Damp blocks Explosion, Self-Destruct, Mind Blown, Misty Explosion and Aftermath damage. On Corrosive Mist it also blocks Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Searing Shot and Inferno Overdrive. Mega Swampert banks Levee with Water or Ground moves that damage opposing HP. The first heals 1/16 max HP, the second readies Levee, and the third sets three-turn Mist and Mudbank if absent. Mudbank halves the next super-effective enemy hit that damages an active teammate or Swampert, then ends. Charges survive switching.',
 	},
 	wisecounsel: {

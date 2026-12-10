@@ -73,7 +73,8 @@ describe('Approved thematic species passives', () => {
 	});
 	it('keeps the revised thematic records, cosmetic equivalents and starter records', () => {
 		const ids = Object.values(ThematicPassiveGroups).flat();
-		assert.equal(ids.length, 78);
+		assert.equal(ids.length, 77);
+		assert(!ThematicPassiveGroups.levitate.includes('eelektross'));
 		const cosmetics = Object.entries(PassiveCosmeticForms).flatMap(([base, forms]) =>
 			forms.map(form => base + form)
 		);

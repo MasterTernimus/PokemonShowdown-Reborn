@@ -15,7 +15,7 @@ describe('Readable ability summaries', () => {
 		}
 	});
 	it('publishes every reviewed summary without losing the detailed rules', () => {
-		// These three packages were revised after the original readability pass.
+		// Packages revised after the original readability pass.
 		const revised = { territorial: 'Stamina + Guard Dog.',
 			bewitchingmajesty: 'Queenly Majesty; creates Bewitched Aura. Smite can create Bewitched Woods.',
 			reapersgrip: 'Misaligned Stars. Haunted Aura. Ghost hits drain 25%. Ghost KOs can set Haunted.',

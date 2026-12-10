@@ -6,6 +6,6 @@ describe('Approved roster spreads and passives', () => {
 		const s = Dex.species.get(id);
 		assert.deepEqual(Object.values(s.baseStats), values);
 		assert.equal(s.bst, values.reduce((sum, stat) => sum + stat, 0));
-		assert.deepEqual(s.passives, [id.includes('mega') ? 'darkaura' : id.startsWith('mightyena') ? 'rivalry' : id.startsWith('cinccino') ? 'shielddust' : 'anticipation']);
+		assert.deepEqual(s.passives, [id.includes('mega') ? 'darkaura' : id.startsWith('mightyena') ? 'rivalry' : id.startsWith('cinccino') ? 'shielddust' : 'misalignedstars']);
 	});
 });

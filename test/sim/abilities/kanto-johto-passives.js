@@ -28,7 +28,11 @@ describe('Approved Kanto and Johto passive migration', () => {
 		for (const [passive, ids] of Object.entries(before.groups))
 			for (const id of ids)
 				expected[id] = [...(expected[id] || []), passive];
-		assert.deepEqual(KantoJohtoPassiveGroups, before.groups);
+		assert.deepEqual(KantoJohtoPassiveGroups, {
+			...before.groups,
+			soundproof: before.groups.soundproof.filter(id => id !== 'politoed'),
+			zen: ['politoed'],
+		});
 		for (const [passive, ids] of Object.entries(require('./regional-passives-approved.json').groups))
 			for (const id of ids)
 				expected[id] = [...(expected[id] || []), passive];
