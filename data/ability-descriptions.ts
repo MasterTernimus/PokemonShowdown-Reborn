@@ -5206,6 +5206,9 @@ for (const [id, [shortDesc, ...parts]] of Object.entries(starterPackageDescripti
 	};
 }
 
+AbilityDescriptionOverrides.draconicforce.shortDesc += ' Charge Lockjaw to trap with Crush Bite.';
+AbilityDescriptionOverrides.draconicforce.desc += ' A damaging bite starts Lockjaw. Another damaging bite or Rough Skin damaging a foe readies it. The next Crush Bite that damages a trappable surviving foe traps it through the following turn while the user stays in. Charges survive switching.';
+
 export const StarterPackageTextIds = [
 	...Object.keys(starterPackageDescriptions), 'unboundblaze', 'waterbarrage', 'siegelauncher', 'astralwitchcraft',
 	'blazemastery', 'flyingstab', 'falsebouquet', 'funeralchoir', 'festivalstep',

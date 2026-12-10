@@ -14,7 +14,6 @@ import {
 } from '../data/grand-strategy';
 import { endArsenal } from './adaptive-arsenal';
 import { settleFinisherCost } from './finisher-cost';
-import { settleRaidPressure } from '../data/gmax-raid-pressure';
 import { settleRecharge } from './recharge';
 import {
 	adaptiveAnalyzed,
@@ -781,7 +780,6 @@ export class BattleActions {
 		}
 		const resolvedMove = this.battle.activeMove;
 		settleRecharge(pokemon, resolvedMove);
-		if (this.battle.gen === 9) settleRaidPressure(this.battle, pokemon, resolvedMove);
 		endArsenal(this.battle, resolvedMove);
 		this.battle.runEvent(
 			'AfterAttackResolved',
@@ -2857,14 +2855,6 @@ export class BattleActions {
 			pokemon.addVolatile('jackpot', pokemon, this.dex.abilities.get('hotstreak'));
 		}
 		const zPower = this.dex.conditions.get('zpower');
-		if (this.battle.gen === 9 && move.category === 'Status' && move.zMove?.effect !== 'clearnegativeboost') {
-			const lowest = (Object.keys(pokemon.boosts) as BoostID[]).reduce((a, b) =>
-				pokemon.boosts[b] < pokemon.boosts[a] ? b : a);
-			if (pokemon.boosts[lowest] < 0) {
-				pokemon.setBoost({ [lowest]: pokemon.boosts[lowest] + 1 });
-				this.battle.add('-setboost', pokemon, lowest, pokemon.boosts[lowest], '[from] Z-Power');
-			}
-		}
 		const zTerrains: { [moveid: string]: [string, number] } = {
 			oceanicoperetta: ['watersurfaceterrain', 4],
 			maliciousmoonsault: ['bigtopterrain', 4],
@@ -3198,8 +3188,7 @@ export class BattleActions {
 		if (defBoosts > 0 && adaptiveSetup(source, defender)) defBoosts = 0;
 		if (move.name === 'Psi Knuckle' && defender === target && defenseStat === 'def' && defBoosts > 0) defBoosts--;
 
-		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive || (!!move.isZ && this.battle.gen === 9 &&
-			attacker === source && (attackStat === 'atk' || attackStat === 'spa'));
+		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
 			grandStrategyPrepared(source, target, move) ||
 			((move as any).aimAssistTarget ?

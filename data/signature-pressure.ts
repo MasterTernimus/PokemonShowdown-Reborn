@@ -90,7 +90,59 @@ function installIllOmen(omen: AbilityDataTable[ID]) {
 	};
 }
 
+function installJohtoPressure(abilities: AbilityDataTable) {
+	for (const [id, species, stage, signature] of [
+		['draconicforce', 'feraligatrmega', 'lockjaw', 'Crush Bite'],
+		['bloomingsun', 'meganiummega', 'shelter', 'Mega Sol Cannon'],
+		['solareruption', 'meganiummegay', 'solarbrand', 'Flare Cannon'],
+	] as const) {
+		const ability = abilities[id];
+		const charge = stage + 'charge', ready = stage + 'ready';
+		installPressureBank(ability, charge, ready);
+		const previous = ability.onSourceAfterDamageApplied;
+		ability.onSourceAfterDamageApplied = function (damage, target, holder, move) {
+			previous?.call(this, damage, target, holder, move);
+			if (damage <= 0 || !holder.hp || holder.species.id !== species || holder.isAlly(target) ||
+				move.effectType !== 'Move' || move.category === 'Status') return;
+			const attack = move as PressureAttack;
+			if (attack.signaturePressureUser === holder) return;
+			const qualifies = id === 'draconicforce' ? move.flags.bite :
+				this.movehasType(move, id === 'solareruption' ? ['Fire', 'Grass'] : ['Grass', 'Fairy']);
+			if (!qualifies) return;
+			attack.signaturePressureUser = holder;
+			if (!holder.volatiles[ready]) {
+				holder.addVolatile(holder.removeVolatile(charge) ? ready : charge);
+				return;
+			}
+			if (move.name !== signature) return;
+			if (id === 'draconicforce') {
+				if (!target.hp || !target.runStatusImmunity('trapped') ||
+					!target.addVolatile('lockjawtrap', holder, move)) return;
+			} else if (id === 'bloomingsun') {
+				if (holder.side.addSideCondition('reflect', holder, this.effect)) holder.side.sideConditions.reflect.duration = 3;
+				for (const ally of holder.alliesAndSelf()) {
+					if (ally.hp && ally.status) ally.cureStatus();
+				}
+			} else if (target.status === 'brn') {
+				this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
+			} else if (target.hp) {
+				target.trySetStatus('brn', holder, this.effect);
+			}
+			holder.removeVolatile(ready);
+		};
+	}
+	const tidal = abilities.draconicforce;
+	const roughSkinHit = tidal.onDamagingHit!;
+	tidal.onDamagingHit = function (damage, holder, attacker, move) {
+		const before = attacker.hp;
+		roughSkinHit.call(this, damage, holder, attacker, move);
+		if (holder.hp && holder.species.id === 'feraligatrmega' && !holder.isAlly(attacker) && attacker.hp < before &&
+			holder.removeVolatile('lockjawcharge')) holder.addVolatile('lockjawready');
+	};
+}
+
 export function installSignaturePressure(abilities: AbilityDataTable) {
+	installJohtoPressure(abilities);
 	for (const [id, species, charge, ready] of [
 		['verdantdrake', 'sceptilemega', 'canopycharge', 'canopyready'],
 		['blazingtempo', 'blazikenmega', 'footworkcharge', 'footworkready'],
@@ -120,7 +172,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 			} else if (id === 'blazingtempo') {
 				holder.addVolatile('footworkguard');
 			} else {
-				holder.cureStatus();
+				holder.side.addSideCondition('mudbank', holder, this.effect);
 				if (!holder.side.getSideCondition('mist') && holder.side.addSideCondition('mist', holder, this.effect)) {
 					holder.side.sideConditions.mist.duration = 3;
 				}

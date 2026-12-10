@@ -3,12 +3,12 @@ import { composeSelectedAbility } from './selected-mega-simplifications';
 
 export const JohtoEruptionDescriptions = {
 	bloomingsun: {
-		shortDesc: 'Flower Veil; Grass/Fairy hits heal itself and allies by 1/16 HP once per turn.',
-		desc: 'Flower Veil, including its field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn.',
+		shortDesc: 'Flower Veil; Grass/Fairy hits heal allies and user by 1/16 once per turn. Charged Mega Sol Cannon cures the active team and sets Reflect.',
+		desc: 'Flower Veil, including its field effects. After a Grass or Fairy attack damages a foe, restores 1/16 max HP to itself and adjacent allies, once per turn. Two Grass/Fairy attacks that damage enemy HP ready Verdant Shelter. The next Mega Sol Cannon hit cures the active team and sets Reflect for three turns if absent. Charges survive switching.',
 	},
 	solareruption: {
-		shortDesc: 'Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk.',
-		desc: 'Flame Body, including its field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes.',
+		shortDesc: 'Flame Body; first Fire attack to damage a foe each entry grants +1 Sp. Atk. Charged Flare Cannon burns the foe or heals the user.',
+		desc: 'Flame Body, including its field effects. Once per entry, a Fire attack that damages a foe raises Sp. Atk by 1 stage after the attack finishes. Two Fire/Grass attacks that damage enemy HP ready Solar Brand. The next Flare Cannon hit burns the foe if possible. Against an already burned foe, the user heals 1/4 max HP instead. Charges survive switching.',
 	},
 };
 

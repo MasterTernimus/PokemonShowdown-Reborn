@@ -20,8 +20,9 @@ export const megaChargeMarkers: ConditionDataTable = {};
 for (const [id, name] of Object.entries({
 	canopycharge: 'Canopy Charge', canopyready: 'Canopy Ready', footworkcharge: 'Footwork Charge',
 	footworkready: 'Footwork Ready', leveecharge: 'Levee Charge', leveeready: 'Levee Ready',
-	raidcharge: 'Raid Charge', raidassault: 'Raid Assault', raidbulwark: 'Raid Bulwark',
-	raidrally: 'Raid Rally', raidbreach: 'Raid Breach',
+	lockjawcharge: 'Lockjaw Charge', lockjawready: 'Lockjaw Ready',
+	sheltercharge: 'Shelter Charge', shelterready: 'Shelter Ready',
+	solarbrandcharge: 'Solar Brand Charge', solarbrandready: 'Solar Brand Ready',
 	iaicharge: 'Iai Charge', iaiready: 'Iai Ready',
 	pridecharge: 'Pride Charge', highnoonready: 'High Noon Ready',
 	illomencharge: 'Ill Omen Charge', illomenready: 'Ill Omen Ready',
@@ -37,6 +38,36 @@ for (const [id, name] of Object.entries({
 		onEnd(holder) { this.add('-end', holder, name, '[silent]'); },
 	};
 }
+
+megaChargeMarkers.lockjawtrap = {
+	name: 'Lockjaw Trap', noCopy: true, duration: 2,
+	onStart(target) { this.add('-activate', target, 'trapped', '[from] ability: Tidal Eruption'); },
+	onTrapPokemon(target) {
+		if (this.effectState.source.isActive && this.effectState.source.hp) target.tryTrap();
+	},
+	onAnySwitchOut(pokemon) {
+		if (pokemon === this.effectState.source) this.effectState.target.removeVolatile('lockjawtrap');
+	},
+	onAnyFaint(pokemon) {
+		if (pokemon === this.effectState.source) this.effectState.target.removeVolatile('lockjawtrap');
+	},
+};
+
+megaChargeMarkers.mudbank = {
+	name: 'Mudbank', duration: 3,
+	onSideStart(side) { this.add('-sidestart', side, 'Mudbank'); },
+	onSideEnd(side) { this.add('-sideend', side, 'Mudbank'); },
+	onDamagePriority: 1,
+	onDamage(damage, holder, source, effect) {
+		if (source && !holder.isAlly(source) && effect.effectType === 'Move' && holder.getMoveHitData(effect).typeMod > 0) {
+			return this.modify(damage, 0.5);
+		}
+	},
+	onAfterDamageApplied(damage, holder, source, effect) {
+		if (damage > 0 && source && !holder.isAlly(source) && effect.effectType === 'Move' &&
+			holder.getMoveHitData(effect).typeMod > 0) holder.side.removeSideCondition('mudbank');
+	},
+};
 
 megaChargeMarkers.footworkguard = {
 	name: 'Footwork Guard', noCopy: true,
