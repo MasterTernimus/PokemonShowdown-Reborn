@@ -18,6 +18,10 @@ export const megaChargePerks = {
 
 export const megaChargeMarkers: ConditionDataTable = {};
 for (const [id, name] of Object.entries({
+	canopycharge: 'Canopy Charge', canopyready: 'Canopy Ready', footworkcharge: 'Footwork Charge',
+	footworkready: 'Footwork Ready', leveecharge: 'Levee Charge', leveeready: 'Levee Ready',
+	raidcharge: 'Raid Charge', raidassault: 'Raid Assault', raidbulwark: 'Raid Bulwark',
+	raidrally: 'Raid Rally', raidbreach: 'Raid Breach',
 	iaicharge: 'Iai Charge', iaiready: 'Iai Ready',
 	pridecharge: 'Pride Charge', highnoonready: 'High Noon Ready',
 	illomencharge: 'Ill Omen Charge', illomenready: 'Ill Omen Ready',
@@ -33,6 +37,20 @@ for (const [id, name] of Object.entries({
 		onEnd(holder) { this.add('-end', holder, name, '[silent]'); },
 	};
 }
+
+megaChargeMarkers.footworkguard = {
+	name: 'Footwork Guard', noCopy: true,
+	onStart(holder) { this.add('-start', holder, 'Footwork Guard'); },
+	onEnd(holder) { this.add('-end', holder, 'Footwork Guard'); },
+	onSourceModifyDamage(damage, source, holder, move) {
+		if (move.category === 'Physical' && !source.isAlly(holder)) return this.chainModify(0.65);
+	},
+	onAfterDamageApplied(damage, holder, source, effect) {
+		if (damage > 0 && source && !source.isAlly(holder) && effect.effectType === 'Move' && effect.category === 'Physical') {
+			holder.removeVolatile('footworkguard');
+		}
+	},
+};
 
 type ImpactMove = ActiveMove & { ironImpacts?: Map<Pokemon, number> };
 

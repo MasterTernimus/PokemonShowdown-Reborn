@@ -91,6 +91,42 @@ function installIllOmen(omen: AbilityDataTable[ID]) {
 }
 
 export function installSignaturePressure(abilities: AbilityDataTable) {
+	for (const [id, species, charge, ready] of [
+		['verdantdrake', 'sceptilemega', 'canopycharge', 'canopyready'],
+		['blazingtempo', 'blazikenmega', 'footworkcharge', 'footworkready'],
+		['ragingcurrent', 'swampertmega', 'leveecharge', 'leveeready'],
+	] as const) {
+		const ability = abilities[id];
+		installPressureBank(ability, charge, ready);
+		// Flare Step has a separate once-per-entry trigger on the same hit.
+		const originalHit = ability.onSourceDamagingHit;
+		ability.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
+			originalHit?.call(this, damage, target, holder, move);
+			if (damage <= 0 || !holder.hp || holder.species.id !== species || holder.isAlly(target) ||
+				move.signaturePressureUser === holder) return;
+			const qualifies = id === 'blazingtempo' ? move.flags.kick : id === 'verdantdrake' ?
+				this.movehasType(move, 'Grass') || move.flags.slicing : this.movehasType(move, ['Water', 'Ground']);
+			if (!qualifies) return;
+			move.signaturePressureUser = holder;
+			if (!holder.removeVolatile(ready)) {
+				buildPressure(this, holder, charge, ready);
+				return;
+			}
+			this.add('-activate', holder, 'ability: ' + ability.name);
+			if (id === 'verdantdrake') {
+				const recipient = holder.alliesAndSelf().filter(ally => ally.hp > 0)
+					.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];
+				if (recipient) this.heal(recipient.baseMaxhp / 4, recipient, holder, this.effect);
+			} else if (id === 'blazingtempo') {
+				holder.addVolatile('footworkguard');
+			} else {
+				holder.cureStatus();
+				if (!holder.side.getSideCondition('mist') && holder.side.addSideCondition('mist', holder, this.effect)) {
+					holder.side.sideConditions.mist.duration = 3;
+				}
+			}
+		};
+	}
 	const sun = abilities.royalsun;
 	installPressureBank(sun, 'pridecharge', 'highnoonready');
 	sun.onSourceDamagingHit = function (damage, target, holder, move) {

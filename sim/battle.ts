@@ -12,6 +12,7 @@ import { finishRotomEjections } from '../data/rotom-eject';
 import { RipenSeedItems } from '../data/ripen-seeds';
 import { replaceFalseSalvationBoosts } from '../data/jackpot-salvation';
 import { recordFinisherKO } from './finisher-cost';
+import { recordRaidHit } from '../data/gmax-raid-pressure';
 import { recordRechargeKO } from './recharge';
 import { passiveEffect, passiveState, thematicPassives } from './species-passives';
 import { resolveBurrowAmbush } from '../data/queued-abilities-approved';
@@ -3094,6 +3095,7 @@ export class Battle {
 			retVals[i] = targetDamage = target.damage(targetDamage, source, effect);
 			recordFinisherKO(this, source, target, effect, targetDamage);
 			recordRechargeKO(this, source, target, effect, targetDamage);
+			if (this.gen === 9) recordRaidHit(target, source, effect, targetDamage);
 			arsenalHit(target, source, effect, targetDamage);
 			adaptiveDamaged(
 				target,
