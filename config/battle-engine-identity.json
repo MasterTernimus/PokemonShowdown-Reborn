@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "3e1a62c18f3127c93a7ca2990c6b33e6e7a45d0fae439a956cff46f32584ca91",
-  "packageManifestSHA256": "3a47a6309548ef30ee8ff4b9ba6f526c48ae1f5445dcf0b54aec7db0bb693b21",
-  "mechanicsSHA256": "b2651b5173618953f9ab02955f336316438b89a05e9c7c8bb19268f8a462b04b",
+  "packageEngineRevision": "0325eae61e9730f9139de0435e77c4e265d4b8864306ab73b5ed6f9b4fc51610",
+  "packageManifestSHA256": "add1100b00bbc7b930e36b94c45ba5bcec6157576ecba800576c2a306a5242e9",
+  "mechanicsSHA256": "e13a536930ba8c38178634c7536458dd2cb04513a6266c1887174e46d7ff90d5",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -354,10 +354,6 @@
       "sha256": "8a90b74a7ecb73fc877cd6db7d41e427622fc082688a4697103cc3b33494d456"
     },
     {
-      "file": "dist/data/gmax-raid-pressure.js",
-      "sha256": "326fc41b762aa41d7e7a94a0070ab170d29b13351a9d46c9472714412cdfe87e"
-    },
-    {
       "file": "dist/data/gmax-selected-abilities.js",
       "sha256": "fd1c041a7bedabb70f2c4bdde6d79a554d9b443fd043234daf42d973a72abf2b"
     },
@@ -411,7 +407,7 @@
     },
     {
       "file": "dist/data/johto-eruptions.js",
-      "sha256": "6215d91dee1c7e3dc818173cce251e97be3b235550265b3d2046b3bb3ea1062a"
+      "sha256": "1f24eda1fc0da519b098a123b29d040ce3d12737272f1af869dce6448de8d567"
     },
     {
       "file": "dist/data/kalos-ripostes.js",
@@ -507,7 +503,7 @@
     },
     {
       "file": "dist/data/mega-charge-perks.js",
-      "sha256": "3440ff18c438369c34954a4feda03b1e9bad8eb555f68504e56d6124df146ba3"
+      "sha256": "fb024740c8e8d821e37334f07bdc1e7af76eedb2997787fa77823bb8fc267cb8"
     },
     {
       "file": "dist/data/mega-hydreigon.js",
@@ -835,7 +831,7 @@
     },
     {
       "file": "dist/data/raging-crowns-approved.js",
-      "sha256": "40a28ab68e6656004cf0a8246ac917ead440489d200a2ef926fdd17434972daa"
+      "sha256": "a6cd3954d10332051293e7a0ff711efe06a9575b9a279fd0b2f5b7b60ed6bd47"
     },
     {
       "file": "dist/data/random-doubles-sets.json",
@@ -995,7 +991,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "39bbbed322a558e58cce1f2fe619eea1dd05ff059ddc99f152be93062883fc15"
+      "sha256": "e34bfd037eb0fc7ea8080c7c4a4321bd41ecbf5e21c997e1a2c99571ff81a436"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
@@ -1239,7 +1235,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "afd62f40d1c7411ca79314a04ab96610b01a172a86b126e7cd56239fb9d18cf4"
+      "sha256": "e446cd3c5e79fc59a1cb3f9ead055d70ee8f43845af0d745e4368a960eb8d34b"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1251,7 +1247,7 @@
     },
     {
       "file": "dist/sim/battle.js",
-      "sha256": "52a685d8d02c227a9015503156799de8dc8cd143fdb437a014bae05c5d63ce63"
+      "sha256": "224a4edd2aaccab748e6d3411f47ecf19a76e4cdef7ca4e1e03f00bb3d9a47e1"
     },
     {
       "file": "dist/sim/beast-hunter.js",
@@ -1434,7 +1430,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "7ae8f8d2be431b6592021aabaaa0642a8b993fc289ec3d5d1666400f619e8f98",
+      "sha256": "ef5d0532f308006e059ab78393c4d81a1c5c69801a4e0116e806df6c72dc03ad",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
