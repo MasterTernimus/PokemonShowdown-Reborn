@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const common = require('../../common');
 const {Dex} = require('../../../dist/sim');
+const {getGigantamaxSignature} = require('../../../dist/sim/gigantamax');
 const {raidRoles} = require('../../../dist/data/gmax-raid-pressure');
 
 describe('Hoenn pressure, G-Max raid phases and Z-Power', () => {
@@ -64,7 +65,14 @@ describe('Hoenn pressure, G-Max raid phases and Z-Power', () => {
 		}
 	});
 	it('assigns every loaded G-Max form and no other form', () => {
-		assert.deepEqual(Object.keys(raidRoles).sort(), Dex.species.all().filter(s => s.forme.includes('Gmax')).map(s => s.id).sort());
+		const forms = Dex.species.all().filter(s => s.forme.includes('Gmax'));
+		assert.deepEqual(Object.keys(raidRoles).sort(), forms.map(s => s.id).sort());
+		for (const form of forms) {
+			const name = getGigantamaxSignature(Dex, form);
+			assert(name && Dex.moves.get(name).isMax, form.name);
+		}
+		assert.equal(getGigantamaxSignature(Dex, Dex.species.get('urshifurapidstrikegmax')), 'G-Max Rapid Flow');
+		assert.equal(getGigantamaxSignature(Dex, Dex.species.get('toxtricityaeviangmax')), 'G-Max Flare Shock');
 	});
 	for (const [species, signature, role] of [
 		['charizardgmax', 'gmaxwildfire', 'assault'], ['blastoisegmax', 'gmaxcannonade', 'bulwark'],

@@ -20,7 +20,7 @@ import { AbilityComponents, unstableEvoComponents } from '../data/ability-compon
 import { passiveEffect, passiveState, startGainedPassives, thematicPassives } from './species-passives';
 import { RKSSystemMemoryAbilities } from '../data/rks-system-memory';
 import { SignaturePassiveComponents } from '../data/signature-passive-data';
-import { getGigantamaxForm } from './gigantamax';
+import { getGigantamaxForm, getGigantamaxSignature } from './gigantamax';
 /**
  * Simulator Pokemon
  * Pokemon Showdown - http://pokemonshowdown.com/
@@ -592,7 +592,7 @@ export class Pokemon {
 		this.canMegaEvoX = this.battle.actions.canMegaEvoX?.(this);
 		this.canMegaEvoY = this.battle.actions.canMegaEvoY?.(this);
 		this.canUltraBurst = this.battle.actions.canUltraBurst(this);
-		this.canGigantamax = this.baseSpecies.canGigantamax || null;
+		this.canGigantamax = getGigantamaxSignature(this.battle.dex, this.baseSpecies);
 		this.canTerastallize = this.battle.actions.canTerastallize(this);
 		const originalSpecies = toID(this.set.species);
 		this.canDynamax = getGigantamaxForm(this.battle.dex, this.baseSpecies, originalSpecies);

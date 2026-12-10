@@ -1,5 +1,14 @@
 import type { ModdedDex } from './dex';
 
+// Directly loaded G-Max forms and cosmetic variants may inherit the signature through two forms.
+export function getGigantamaxSignature(dex: ModdedDex, species: Species): string | null {
+	if (species.canGigantamax) return species.canGigantamax;
+	if (!species.forme.includes('Gmax')) return null;
+	const parent = dex.species.get(species.changesFrom || species.baseSpecies);
+	if (parent.canGigantamax) return parent.canGigantamax;
+	return dex.species.get(parent.changesFrom || parent.baseSpecies).canGigantamax || null;
+}
+
 /** Shared by battle requests and team validation, including custom profile forms. */
 export function getGigantamaxForm(dex: ModdedDex, species: Species, originalSpecies: string): string {
 	if (species.id === 'machampalt') return 'machampgmaxalt';
