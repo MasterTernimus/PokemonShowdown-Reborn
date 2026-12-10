@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "4888337af6499825518c3192f218dbd5b5ddce37838a72f136ae05abd49131af",
-  "packageManifestSHA256": "b054bd5c88510219d83902f9e4048567cd52ef0df724293daac14f48c441bed4",
-  "mechanicsSHA256": "66c552bb856f3173228279d7948a968a374acd0dbb3812227bca309b9a6a4a31",
+  "packageEngineRevision": "3e1a62c18f3127c93a7ca2990c6b33e6e7a45d0fae439a956cff46f32584ca91",
+  "packageManifestSHA256": "3a47a6309548ef30ee8ff4b9ba6f526c48ae1f5445dcf0b54aec7db0bb693b21",
+  "mechanicsSHA256": "b2651b5173618953f9ab02955f336316438b89a05e9c7c8bb19268f8a462b04b",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -1331,7 +1331,7 @@
     },
     {
       "file": "dist/sim/gigantamax.js",
-      "sha256": "24b5a9b3016281743d920668505773fb0959efc64289f242cdf99810ab76f20f"
+      "sha256": "e8fbdf95a73228b8728e425f2a763046fc03bd72ae423c308351b089dea700fb"
     },
     {
       "file": "dist/sim/index.js",
@@ -1339,7 +1339,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "6f41f945590036384c6fa25fd18651a6798f86c35195a3013fc664c665099852"
+      "sha256": "2e25bda502fa3b27a832db8b3eaccf247c5c7c00191020a40b2eeb2c4ba74e0b"
     },
     {
       "file": "dist/sim/prng.js",
