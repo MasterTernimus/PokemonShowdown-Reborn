@@ -8,7 +8,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	silkward: 'First super-effective hit each entry: half damage; surviving clears negative Speed.',
 	bruteforce: 'Reckless + Rock Head.',
 	ascendance: 'All attacks gain STAB and bypass type immunities. Starter Eevee and Umbreon become Divineon.',
-	crueltag: 'Traps foes; 20% less damage; Infiltrator + Bad Dreams. Cannot be suppressed.',
+	crueltag: 'Traps foes; Infiltrator + Bad Dreams. Cannot be suppressed.',
 	alchemistsurge: FlygonMeowsticText.alchemistsurge.shortDesc,
 	alchemistsight: FlygonMeowsticText.alchemistsight.shortDesc,
 	anticipation: 'Reveals dangerous moves; takes 25% less damage from the latest warning.',
