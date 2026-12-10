@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d7af8705ddf3dad4502fd6b8d6163ebcea2013ffc0d1c0d6db3c1575cd2ed3c3",
-  "packageManifestSHA256": "1f0cf0b3f73762fd7d6739b65b7a63595176efee410a818cfd7aa8b118dd481e",
-  "mechanicsSHA256": "fdbd8b23897dbf08f7db325fd316e1cf7a4641a53dbc62c2697619703bd6363d",
+  "packageEngineRevision": "792ff6ba2453cb2fe5543dc0a15fd59ae94f928a2182b88ee725d6af038f4e0d",
+  "packageManifestSHA256": "155c581255904746e0676a6bd47dcff4457ae432ec08bc78e2bef6a36430ba41",
+  "mechanicsSHA256": "d99f2c1aae97c9bfb144b7a731fc7621a03e91240f679eebe6aad532a1d4be1b",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "7f39d428897bfee7b395d466ba827ea1eb2c8741e22985782cc820bcbd5faa67"
+      "sha256": "8f68486089b0398f331d6cbe1f507ef1f7a4f095a0c4a3faa9d17349d2b6cdbb"
     },
     {
       "file": "dist/data/absorption.js",
