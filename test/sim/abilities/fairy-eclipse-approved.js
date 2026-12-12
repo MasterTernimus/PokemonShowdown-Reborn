@@ -201,6 +201,7 @@ describe('Approved Mime family passive migration', () => {
 			0: 'Soundproof',
 			1: 'Technician',
 			H: 'Filter',
+			S: 'Sky Fold',
 		});
 		assert.deepEqual(Dex.species.get('mrmimepulse').passives, []);
 		assert.deepEqual(Dex.species.get('mrrime').passives, ['mimecraft']);

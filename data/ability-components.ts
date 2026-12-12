@@ -1120,3 +1120,8 @@ AbilityComponents.cruelshell = [];
 
 for (const id of ['giftofknowledge', 'giftofemotion', 'giftofwill'])
 	AbilityComponents[id] = ['levitate'];
+
+AbilityComponents.maximumoutput = ['innerfocus'];
+AbilityComponents.skyfold = ['windpower'];
+AbilityComponents.thundergod = ['static'];
+(AbilityComponents.heavyartillery ??= []).push('maximumoutput');

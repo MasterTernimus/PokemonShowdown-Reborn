@@ -6063,3 +6063,8 @@ for (const [id, , title, types, reward] of megaMeters) {
 	const entry = AbilitiesText[id];
 	if (entry?.shortDesc) addMeterText(entry, id, title, types, reward);
 }
+
+import { TechniqueText } from '../technique-abilities';
+Object.assign(AbilitiesText, TechniqueText);
+AbilitiesText.heavyartillery.desc = (AbilitiesText.heavyartillery.desc || '') +
+	' Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.';

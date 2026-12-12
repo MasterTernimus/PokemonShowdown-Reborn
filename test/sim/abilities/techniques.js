@@ -1,0 +1,212 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const common = require('../../common');
+const { Dex, TeamValidator } = require('../../../dist/sim');
+
+describe('Technique abilities', () => {
+	let battle, user, foe;
+	afterEach(() => battle?.destroy());
+	const bench = () => ({ species: 'Blissey', ability: 'No Ability', moves: ['splash'] });
+	function setup(ability, moves, species = 'Electivire', target = bench()) {
+		battle = common.createBattle({}, [
+			[{ species, ability, moves }, bench()],
+			[target, bench()],
+		]);
+		user = battle.p1.active[0];
+		foe = battle.p2.active[0];
+	}
+	function use(id, source = user) {
+		battle.actions.runMove(id, source, 1);
+	}
+	function switchBoth() {
+		battle.makeChoices('switch 2', 'switch 2');
+		battle.makeChoices('switch 2', 'switch 2');
+		assert.equal(battle.p1.active[0], user);
+		assert.equal(battle.p2.active[0], foe);
+	}
+	for (const [ability, species, move] of [
+		['Maximum Output', 'Clawitzer Octillery Armarouge Exploud', 'focusblast'],
+		['Sky Fold', 'Xatu MrMime Orbeetle Swoobat', 'psychic'],
+		['Thunder God', 'Pawmot Raichu Electivire Toxtricity ToxtricityLowKey', 'thunderpunch'],
+		['Thunder God', 'Luxray Zebstrika', 'wildcharge'],
+	]) {
+		it(ability + ' is legal with ' + move + ' on ' + species, () => {
+			const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
+			for (const name of species.split(' ')) {
+				const mon = Dex.species.get(name);
+				assert.equal(mon.abilities.S, ability);
+				assert(Dex.species.getMovePool(mon.id, true).has(move), name);
+				const errors = validator.validateTeam([{ species: mon.name, ability, moves: [move] }]);
+				assert(!errors, String(errors));
+			}
+		});
+	}
+	it('banks contact per opponent across switches by either side and spends only on a real hit', () => {
+		setup('Thunder God', ['nuzzle', 'thunderpunch', 'tackle', 'splash']);
+		foe.boosts.def = 6;
+		use('tackle');
+		assert(foe.volatiles.positivecharge);
+		battle.makeChoices('move 4', 'switch 2');
+		assert(!battle.p2.active[0].volatiles.positivecharge);
+		battle.makeChoices('move 4', 'switch 2');
+		assert(foe.volatiles.positivecharge);
+		use('tackle');
+		assert(foe.volatiles.polarized);
+		switchBoth();
+		assert(foe.volatiles.polarized);
+		foe.addVolatile('protect');
+		use('thunderpunch');
+		assert(!user.m.amberEarned);
+		assert(foe.volatiles.polarized);
+		foe.removeVolatile('protect');
+		foe.hp = foe.maxhp;
+		user.boosts.atk = -4;
+		use('thunderpunch');
+		assert.equal(battle.activeMove.name, 'Lightning Rend');
+		assert(user.volatiles.amberearned);
+		assert(!foe.volatiles.polarized && !foe.volatiles.positivecharge);
+		switchBoth();
+		assert(user.volatiles.amberearned);
+		user.hp = Math.floor(user.maxhp / 2);
+		battle.runEvent('Update', user);
+		assert(user.volatiles.mythicalbeastamber);
+		switchBoth();
+		assert(!user.volatiles.mythicalbeastamber);
+		assert(user.m.amberUsed);
+	});
+	it('survives low HP without unlocking, then awakens immediately on discharge for three turns', () => {
+		setup('Thunder God', ['tackle', 'thunderpunch', 'splash']);
+		foe.setStatus('par');
+		user.hp = Math.floor(user.maxhp / 2);
+		user.setStatus('brn');
+		battle.runEvent('Update', user);
+		assert(!user.m.amberUsed);
+		use('tackle');
+		assert(foe.volatiles.polarized);
+		const speed = user.getStat('spe');
+		const atk = user.getStat('atk');
+		use('thunderpunch');
+		assert(user.volatiles.mythicalbeastamber);
+		assert.equal(user.status, '');
+		assert.equal(user.getStat('spe'), Math.floor(speed * 1.5));
+		assert.equal(user.getStat('atk'), Math.floor(atk * 1.5));
+		const hp = user.hp;
+		battle.heal(100, user, user, Dex.moves.get('recover'));
+		assert.equal(user.hp, hp);
+		for (let i = 1; i <= 3; i++) {
+			battle.makeChoices('move 3', 'move 1');
+			assert.equal(user.hp, hp - i * Math.floor(user.maxhp / 8));
+			assert.equal(!!user.volatiles.mythicalbeastamber, i < 3);
+		}
+		assert.equal(user.getStat('spe'), speed);
+	});
+	it('counts a multihit move once and never discharges into Ground immunity', () => {
+		setup('Thunder God', ['doublekick', 'thunderpunch', 'tackle'], 'Pawmot', { ...bench(), species: 'Hippowdon' });
+		use('doublekick');
+		assert(foe.volatiles.positivecharge);
+		use('tackle');
+		use('thunderpunch');
+		assert(foe.volatiles.polarized);
+		assert(!user.m.amberEarned);
+	});
+	it('uses Static exactly once even with a Static passive', () => {
+		setup('Thunder God', ['splash'], 'Electivire', { ...bench(), moves: ['tackle'] });
+		let rolls = 0;
+		const random = battle.randomChance.bind(battle);
+		battle.randomChance = (a, b) => {
+			if (a === 3 && b === 10) { rolls++; return false; }
+			return random(a, b);
+		};
+		use('tackle', foe);
+		assert.equal(rolls, 1);
+	});
+	for (const [species, ability] of [['Clawitzer', 'Maximum Output'], ['Clawitzer-Mega', 'Heavy Artillery']]) {
+		it(species + ' converts Focus Blast, charges on damage and keeps the power bonuses exclusive', () => {
+			setup(ability, ['focusblast'], species, { ...bench(), moves: ['tackle'] });
+			assert(user.hasAbility('innerfocus'));
+			use('tackle', foe);
+			assert(user.volatiles.fulloutput);
+			use('focusblast');
+			const shot = battle.activeMove;
+			assert.equal(shot.name, 'Granite Blast');
+			assert.equal(shot.accuracy, 100);
+			assert(shot.ignoreNegativeOffensive && shot.ignoreScreens && shot.fullOutput);
+			assert(!user.volatiles.fulloutput);
+			assert.equal(battle.runEvent('BasePower', user, foe, shot, 100), ability === 'Heavy Artillery' ? 200 : 150);
+			use('tackle', foe);
+			assert(!user.volatiles.fulloutput);
+		});
+	}
+	it('Sky Fold absorbs wind, protects once, empowers Psychic and rearms after two turns', () => {
+		setup('Sky Fold', ['psychic', 'splash'], 'Xatu', { ...bench(), species: 'Shuckle', moves: ['watergun', 'gust', 'splash'] });
+		assert(user.volatiles.skyfoldguard);
+		use('gust', foe);
+		assert.equal(user.boosts.spa, 1);
+		assert(user.volatiles.skyfoldguard);
+		use('watergun', foe);
+		assert(user.volatiles.distortedspace);
+		assert(!user.volatiles.skyfoldguard);
+		foe.side.addSideCondition('lightscreen', foe);
+		foe.boosts.def = foe.boosts.spd = 6;
+		use('psychic');
+		assert.equal(battle.activeMove.name, 'Thin Ice Breaker');
+		assert.equal(battle.activeMove.basePower, 110);
+		assert(!foe.side.sideConditions.lightscreen);
+		assert(!user.volatiles.distortedspace && !user.volatiles.skyfoldguard);
+		battle.makeChoices('move 2', 'move 3');
+		battle.makeChoices('move 2', 'move 3');
+		use('psychic');
+		assert(user.volatiles.skyfoldguard);
+	});
+	it('does not stack contact or Amber power with a discharge, and keeps the discharge on a protected hit', () => {
+		setup('Thunder God', ['tackle', 'thunderpunch'], 'Electivire', { ...bench(), species: 'Shuckle' });
+		const punch = Dex.getActiveMove('thunderpunch');
+		const power = () => battle.runEvent('BasePower', user, foe, punch, 100);
+		assert.equal(power(), 115);
+		foe.setStatus('par');
+		use('tackle');
+		assert.equal(power(), 150);
+		assert.equal(battle.runEvent('Accuracy', foe, user, punch, 5), true);
+		foe.addVolatile('protect');
+		use('thunderpunch');
+		assert.equal(power(), 150);
+		foe.removeVolatile('protect');
+		user.hp = Math.floor(user.maxhp / 2);
+		user.boosts.atk = -4;
+		use('thunderpunch');
+		assert.equal(power(), 130);
+		use('tackle');
+		assert.equal(power(), 150);
+	});
+	it('rolls a single Static check even when Charged Tail also grants it', () => {
+		setup('Thunder God', ['splash'], 'Raichu', { ...bench(), moves: ['tackle'] });
+		let rolls = 0;
+		const random = battle.randomChance.bind(battle);
+		battle.randomChance = (a, b) => {
+			if (a === 3 && b === 10) { rolls++; return false; }
+			return random(a, b);
+		};
+		use('tackle', foe);
+		assert.equal(rolls, 1);
+	});
+	it('refreshing a pre-existing Tailwind on Mountain also calls Strong Winds', () => {
+		setup('Slipstream', ['aerialace'], 'Yanmega');
+		user.side.addSideCondition('tailwind', user, Dex.moves.get('tailwind'));
+		battle.field.startTerrain('mountainterrain');
+		use('aerialace');
+		assert.equal(user.side.sideConditions.tailwind.duration, 4);
+		assert.equal(battle.field.weather, 'deltastream');
+		assert.equal(battle.field.weatherState.duration, 6);
+	});
+	it('Yanmega gets three turns of Tailwind and six turns of Strong Winds on Mountain', () => {
+		setup('Slipstream', ['airslash'], 'Yanmega');
+		battle.field.startTerrain('mountainterrain');
+		user.boosts.accuracy = 6;
+		use('airslash');
+		assert.equal(user.side.sideConditions.tailwind.duration, 3);
+		assert.equal(battle.field.weather, 'deltastream');
+		assert.equal(battle.field.weatherState.duration, 6);
+		assert(battle.log.some(line => line.includes('move: Tailwind|[turns] 3')));
+	});
+});

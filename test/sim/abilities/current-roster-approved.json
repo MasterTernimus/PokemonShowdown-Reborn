@@ -1,6 +1,18 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "clawitzer": {"S": "Maximum Output"},
+    "octillery": {"S": "Maximum Output"},
+    "armarouge": {"S": "Maximum Output"},
+    "exploud": {"S": "Maximum Output"},
+    "orbeetle": {"S": "Sky Fold"},
+    "swoobat": {"S": "Sky Fold"},
+    "raichu": {"S": "Thunder God"},
+    "luxray": {"S": "Thunder God"},
+    "pawmot": {"S": "Thunder God"},
+    "zebstrika": {"S": "Thunder God"},
+    "toxtricity": {"S": "Thunder God"},
+    "toxtricitylowkey": {"S": "Thunder God"},
     "golisopod": {"1": "Tough Claws"},
     "tangrowth": {"0": "Regenerator"},
     "mightyena": {"S": "Cornered Instinct"},
@@ -34,7 +46,7 @@
     "magby": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
     "elekid": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
     "magmortar": {"0": "Magma Armor", "1": "Mega Launcher", "H": "Furnace Heart"},
-    "electivire": {"0": "Motor Drive", "1": "Iron Fist", "H": "Dynamo Heart"},
+    "electivire": {"0": "Motor Drive", "1": "Iron Fist", "H": "Dynamo Heart", "S": "Thunder God"},
     "arctibax": {"H": "Oblivious"},
     "frigibax": {"H": "Oblivious"},
     "drakloak": {"1": "Quick Feet"},
@@ -251,7 +263,8 @@
     "mrmime": {
       "0": "Soundproof",
       "1": "Technician",
-      "H": "Filter"
+      "H": "Filter",
+      "S": "Sky Fold"
     },
     "electabuzz": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
     "magmar": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
@@ -499,7 +512,8 @@
     "xatu": {
       "0": "Temporal Shift",
       "1": "Neutralization",
-      "H": "Forewarn"
+      "H": "Forewarn",
+      "S": "Sky Fold"
     },
     "togetic": {
       "0": "Healer",

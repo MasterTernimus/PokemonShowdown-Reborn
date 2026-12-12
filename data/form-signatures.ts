@@ -1,3 +1,4 @@
+import { TechniqueSignatures } from './technique-signatures';
 import { AlolaSignatures } from './alola-signatures';
 /** Form-bound signatures keep the original move slot and its PP. */
 import { StoneSignatures } from './stone-signatures';
@@ -5,6 +6,7 @@ import { SamurottSignatures } from './samurott-shogun';
 export const FormSignatures = {
 	...SamurottSignatures,
 	...AlolaSignatures,
+	...TechniqueSignatures,
 	typhlosionhisui: { base: 'infernalparade', name: 'Lantern Wake', ability: 'wraithprocession' },
 	gallademega: { base: 'psychocut', name: 'Saber Parry', ability: '' },
 	gallademegaazzy: { base: 'psychocut', name: 'Saber Parry', ability: '' },
@@ -41,6 +43,7 @@ export const FormSignatures = {
 const megaSignatureBases = new Map<string, string>([
 	...[
 		...Object.entries(FormSignatures)
+			.filter(([form]) => !(form in TechniqueSignatures))
 			.filter(([form]) => form in AlolaSignatures || form.includes('mega') || form === 'typhlosionhisui')
 			.map(([, route]) => route),
 		...Object.values(StoneSignatures), ...Object.values(SamurottSignatures),

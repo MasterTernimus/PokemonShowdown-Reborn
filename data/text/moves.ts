@@ -8082,3 +8082,6 @@ for (const { name, desc, shortDesc = desc } of Object.values({ ...StoneSignature
 
 import { PerformerText } from '../alola-signatures';
 Object.assign(MovesText, PerformerText);
+
+import { TechniqueMoveText } from '../technique-signatures';
+Object.assign(MovesText, TechniqueMoveText);

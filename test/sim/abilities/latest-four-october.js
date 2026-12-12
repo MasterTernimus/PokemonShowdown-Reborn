@@ -75,6 +75,7 @@ describe('Latest four approved base-form changes', () => {
 			0: 'Static',
 			1: 'Grounding Tail',
 			H: 'Lightning Rod',
+			S: 'Thunder God',
 		});
 		for (const id of [
 			'feraligatrmega',

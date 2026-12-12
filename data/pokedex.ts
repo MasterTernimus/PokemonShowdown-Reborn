@@ -25826,3 +25826,13 @@ Pokedex.houndoomvoidmega = {
 	...Pokedex.houndoommega, name: 'Houndoom-Void-Mega', forme: 'Void-Mega',
 	changesFrom: 'Houndoom-Void', battleOnly: 'Houndoom-Void', gen: 9, spriteid: 'houndoomvoid-mega',
 };
+
+for (const id of ['clawitzer', 'octillery', 'armarouge', 'exploud'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Maximum Output' };
+}
+for (const id of ['xatu', 'mrmime', 'orbeetle', 'swoobat'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Sky Fold' };
+}
+for (const id of ['electivire', 'pawmot', 'raichu', 'luxray', 'zebstrika', 'toxtricity', 'toxtricitylowkey'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Thunder God' };
+}

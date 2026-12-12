@@ -45,7 +45,7 @@ describe('Fourteen approved roster refinements', () => {
 	it('has exact new distributions and preserves breed-specific abilities', () => {
 		const slots = {
 			emboar: { 0: 'Controlled Fury', 1: 'Thick Fat', H: 'Brute Force' },
-			mrmime: { 0: 'Soundproof', 1: 'Technician', H: 'Filter' },
+			mrmime: { 0: 'Soundproof', 1: 'Technician', H: 'Filter', S: 'Sky Fold' },
 			barraskewda: { 0: 'Swift Swim', 1: 'Pursuit Wake', H: 'Breakwater' },
 			golurk: { 0: 'Sentinel Fist', 1: 'No Guard', H: 'Self Repair' },
 			drampa: { 0: 'Dragonize', 1: 'Sap Sipper', H: 'Gentle Giant' },

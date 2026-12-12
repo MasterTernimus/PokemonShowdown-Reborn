@@ -1,3 +1,4 @@
+import { callTailwindWeather } from './mountain-wind';
 import { removeSpikesLayer } from './dune-carver';
 import { rewardFirstDraft, rewardTeamCure, rewardWideGuard } from './legendary-abilities';
 import { adaptiveFieldMultiplier, adaptiveEnvironment } from '../sim/adaptive-cycle';
@@ -22341,6 +22342,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		condition: {
 			duration: 4,
 			durationCallback(target, source, effect) {
+				if (effect?.id === 'slipstream') return 3;
 				if (effect?.id === 'tailwind' && this.field.isTerrain('skyterrain')) return 8;
 				if (effect?.id === 'windysurge' || effect?.id === 'exaltedaether') return 2;
 				const baseDuration = effect?.id === 'razorwind' ? 2 : 4;
@@ -22351,20 +22353,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				return this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain']) ? 6 : baseDuration;
 			},
 			onSideStart(side, source, effect) {
-				const windSource = effect?.id === 'tailwind' || effect?.id === 'exaltedaether';
-				if (windSource && this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain']) &&
-					!this.field.isWeather(['desolateland', 'primordialsea'])) {
-					const wind = this.dex.getActiveMove('tailwind');
-					if (this.field.weather === 'deltastream' && this.field.weatherState.duration) {
-						// Jetstream's two-turn side condition still triggers the full field weather.
-						const duration = this.field.isTerrain('skyterrain') ? 8 : 6;
-						this.field.weatherState.duration = Math.max(this.field.weatherState.duration, duration);
-						this.add('-weather', 'DeltaStream', '[from] move: Tailwind',
-							`[of] ${source}`, `[turns] ${this.field.weatherState.duration}`);
-					} else {
-						this.field.setWeather('deltastream', source, wind);
-					}
-				}
+				const windSource = ['tailwind', 'exaltedaether', 'slipstream'].includes(effect?.id || '');
+				if (windSource) callTailwindWeather(this, source);
 				const turns = `[turns] ${this.effectState.duration}`;
 				if (source?.hasAbility('persistent')) {
 					this.add('-sidestart', side, 'move: Tailwind', '[persistent]', turns);
@@ -25711,7 +25701,9 @@ Moves.veilslash.onModifyMove = function (move, source, target) {
 import { installStoneSignatures } from './stone-signatures';
 import { installShogunCuts } from './samurott-shogun';
 import { installPerformerMoves } from './alola-signatures';
+import { installTechniqueMoves } from './technique-signatures';
 installPerformerMoves(Moves);
+installTechniqueMoves(Moves);
 installShogunCuts(Moves);
 installStoneSignatures(Moves);
 for (const name of MegaSignatureNames) {

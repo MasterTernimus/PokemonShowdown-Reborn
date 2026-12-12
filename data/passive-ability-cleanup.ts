@@ -80,6 +80,7 @@ for (const id of ['apexpredator', 'tyrantdomain', 'auroradomain']) {
 
 /** Shared packages retain the component for users without the matching species passive. */
 export const SharedPassiveComponents: { [id: string]: readonly string[] } = {
+	thundergod: ['static'],
 	prismscale: ['friendguard'],
 	royalscales: ['marvelscale'],
 	parasitism: ['dryskin'],

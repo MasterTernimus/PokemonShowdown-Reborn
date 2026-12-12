@@ -135,11 +135,18 @@ describe('Heavy Artillery Neutral Loaded Fired defense', () => {
 			fire(p, q);
 			assert.equal(p.boosts.def, reset === 'set' ? 2 : 0);
 		});
-	for (const mode of ['status', 'charge', 'recharge', 'flinch', 'paralysis'])
+	it('Maximum Output prevents flinching so the shot fires instead of reloading', () => {
+		const [p, q] = setup();
+		assert(!p.addVolatile('flinch'));
+		fire(p, q, 'tackle');
+		reload(p);
+		assert(!p.volatiles.artilleryreload);
+		assert(p.volatiles.artilleryfired);
+	});
+	for (const mode of ['status', 'charge', 'recharge', 'paralysis'])
 		it(mode + ' permits reload at turn end', () => {
 			const [p, q] = setup();
 			if (mode === 'recharge') p.addVolatile('mustrecharge');
-			if (mode === 'flinch') p.addVolatile('flinch');
 			if (mode === 'paralysis') {
 				p.setStatus('par');
 				battle.randomChance = () => true;

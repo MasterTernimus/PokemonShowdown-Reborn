@@ -13,3 +13,18 @@ export function mountainWindTurn(battle: Battle) {
 		}
 	}
 }
+
+/** Wind duration is independent of the side condition granted by Slipstream or Jetstream. */
+export function callTailwindWeather(battle: Battle, source: Pokemon) {
+	const field = battle.field;
+	if (!field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain']) ||
+		field.isWeather(['desolateland', 'primordialsea'])) return;
+	if (field.weather === 'deltastream') {
+		if (!field.weatherState.duration) return;
+		field.weatherState.duration = Math.max(field.weatherState.duration, field.isTerrain('skyterrain') ? 8 : 6);
+		battle.add('-weather', 'DeltaStream', '[from] move: Tailwind',
+			`[of] ${source}`, `[turns] ${field.weatherState.duration}`);
+	} else {
+		field.setWeather('deltastream', source, battle.dex.getActiveMove('tailwind'));
+	}
+}

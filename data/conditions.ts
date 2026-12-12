@@ -2882,3 +2882,6 @@ Conditions.martialfocus = {
 	},
 	onEnd(holder) { this.add('-end', holder, 'Martial Focus'); },
 };
+
+import { TechniqueConditions } from './technique-abilities';
+Object.assign(Conditions, TechniqueConditions);

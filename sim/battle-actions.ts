@@ -3304,6 +3304,8 @@ export class BattleActions {
 				!move.overrideDefensiveStat) ||
 				(source.hasAbility('psychedominion') && this.battle.movehasType(move, 'Psychic')) ||
 				keenLightApplies ||
+				move.name === 'Thin Ice Breaker' ||
+				(move.name === 'Granite Blast' && (move as ActiveMove & { fullOutput?: boolean }).fullOutput) ||
 				move.id === 'petalspike' || (move.id === 'injection' && source.species.id === 'glimmoraaevianmega') ||
 				(move.id === 'psystrike' &&
 					['mewtwo', 'mewtwomegax', 'mewtwomegay'].includes(source.species.id)))

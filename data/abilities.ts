@@ -1,3 +1,4 @@
+import { callTailwindWeather } from './mountain-wind';
 import { AbilityComponents, unstableEvoComponents } from './ability-components';
 import { categoryPower } from '../sim/signature-category-power';
 import { qualifiesForRelicBeam } from './relic-beam';
@@ -868,7 +869,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				return;
 			source.m.slipstreamUsed = true;
 			const duration = source.side.sideConditions.tailwind?.duration || 0;
-			if (!source.side.addSideCondition('tailwind', source, this.dex.getActiveMove('tailwind'))) {
+			if (!source.side.addSideCondition('tailwind', source, this.effect)) {
+				callTailwindWeather(this, source);
 				this.add('-activate', source, 'ability: Slipstream');
 			}
 			source.side.sideConditions['tailwind'].duration = Math.max(duration, 3);
@@ -27647,3 +27649,6 @@ for (const [hook, handler] of Object.entries(Abilities.innerfocus)) {
 Object.assign(Abilities.argentdevotion, NovemberFinalDescriptions.argentdevotion);
 
 for (const id of circuitRosterTextIds) Object.assign(Abilities[id as ID], NovemberFinalDescriptions[id]);
+
+import { installTechniques } from './technique-abilities';
+installTechniques(Abilities);
