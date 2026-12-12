@@ -280,6 +280,7 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 	it('Venams Kiss passive respects Liquid Ooze, Heal Block, Immunity, protection and Substitute', () => {
 		const [p, q] = setup('Seviper-Mega');
 		p.hp = 100;
+		p.m.dollUsed = true; // Isolate drain reversal from the one-time Cursed Doll heal.
 		q.status = 'psn';
 		q.setAbility('Liquid Ooze');
 		const hit = () => {

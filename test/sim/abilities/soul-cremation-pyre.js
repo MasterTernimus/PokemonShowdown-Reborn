@@ -101,7 +101,7 @@ describe('Soul Cremation with Soul Pyre', () => {
 	});
 	for (const [species, ability, heals] of [
 		['Chandelure', 'Flame Body', false],
-		['Chandelure', 'Berserk', false],
+		['Chandelure', 'World in Ashes', false],
 		['Chandelure', 'Soul Siphon', true],
 		['Chandelure', 'Soul Fire', false],
 		['Chandelure-Mega', 'Soul Cremation', true],
@@ -125,7 +125,7 @@ describe('Soul Cremation with Soul Pyre', () => {
 		b.runEvent('DamagingHit', opposing, holder, move, 5);
 		b.runEvent('DamagingHit', opposing, holder, move, 5);
 		assert.equal(opposing.boosts.spd, heals ? -1 : 0);
-		const boosted = ability === 'Berserk' || ability === 'Soul Cremation';
+		const boosted = ability === 'Soul Cremation';
 		holder.hp = Math.floor(holder.maxhp / 2) + 1;
 		b.actions.runMove('watergun', b.p2.active[0], b.p2.active[0].getLocOf(holder), { externalMove: true });
 		assert(holder.hp > 0);

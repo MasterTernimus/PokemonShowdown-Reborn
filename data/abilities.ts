@@ -27331,9 +27331,10 @@ Abilities.festivalstep.shortDesc = 'Dance hits clear negative stages; first danc
 Abilities.festivalstep.desc = 'A damaging dance move clears the user’s negative stat stages. The first dance move to damage a foe each time it enters also raises Speed by 1.';
 
 // Mega Delphox builds Hex Pressure from afflictions or its signature offensive-stat drops.
-function buildDelphoxHexPressure(battle: Battle, source: Pokemon) {
-	if (source.m.delphoxHexPressureTurn === battle.turn) return;
-	source.m.delphoxHexPressureTurn = battle.turn;
+function buildDelphoxHexPressure(battle: Battle, source: Pokemon, target: Pokemon, move: ActiveMove) {
+	const attack = move as ActiveMove & { delphoxHexBurst?: boolean, hexVictims?: Set<Pokemon> };
+	if (attack.delphoxHexBurst || attack.hexVictims?.has(target)) return;
+	(attack.hexVictims ||= new Set()).add(target);
 	const previous = source.m.delphoxHexPressure || 0;
 	if (previous >= 2) return;
 	source.m.delphoxHexPressure = previous + 1;
@@ -27373,7 +27374,7 @@ function clearDelphoxHexPressureBoosts(battle: Battle, source: Pokemon) {
 Abilities.astralwitchcraft.onSourceDamagingHit = function (damage, target, source, move) {
 	if (damage <= 0 || source.isAlly(target) || move.category === 'Status') return;
 	if (!target.status && !target.volatiles.curse) return;
-	buildDelphoxHexPressure(this, source);
+	buildDelphoxHexPressure(this, source, target, move);
 };
 const astralWitchcraftStart = Abilities.astralwitchcraft.onStart;
 Abilities.astralwitchcraft.onStart = function (source) {
@@ -27388,7 +27389,6 @@ Abilities.astralwitchcraft.onEnd = function (source) {
 	} else {
 		clearDelphoxHexPressureBoosts(this, source);
 		source.m.delphoxHexPressure = 0;
-		delete source.m.delphoxHexPressureTurn;
 		source.removeVolatile('hexpressure');
 		source.removeVolatile('hexpressureready');
 	}
@@ -27402,7 +27402,7 @@ Abilities.astralwitchcraft.onAnyAfterEachBoost = function (boost, target, source
 		effect.effectType !== 'Move' ||
 		(!['mysticalfire', 'hexfire'].includes(move.id) && move.name !== 'Hexfire')
 	) return;
-	buildDelphoxHexPressure(this, holder);
+	buildDelphoxHexPressure(this, holder, target, move);
 };
 Abilities.astralwitchcraft.onModifyMove = function (move, source) {
 	if (source.m.delphoxHexPressure >= 2 && move.category === 'Special' && ['Fire', 'Psychic', 'Ghost'].includes(move.type)) {
@@ -27652,3 +27652,6 @@ for (const id of circuitRosterTextIds) Object.assign(Abilities[id as ID], Novemb
 
 import { installTechniques } from './technique-abilities';
 installTechniques(Abilities);
+
+import { installPrideAbilities } from './pride-if';
+installPrideAbilities(Abilities);

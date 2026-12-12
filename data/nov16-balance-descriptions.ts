@@ -6,7 +6,7 @@ export const misalignedStarsEffect = 'Includes Anticipation. Opposing attacks de
 export const November16BalanceDescriptions: Record<string, { name?: string, desc: string, shortDesc: string }> = {
 	enviousshadow: {
 		shortDesc: 'Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.',
-		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect + ' Dark or Fairy attacks that damage opposing HP build Envy once per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges.' +
+		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect + ' Dark or Fairy attacks that damage opposing HP build Envy once per foe per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges.' +
 			' Sky Fold includes Wind Power. The first single-target non-contact hit deals 40% less damage. ' +
 			'The next attack ignores screens and defensive boosts. Psychic becomes Thin Ice Breaker, targeting the lower defense. ' +
 			'When empowered it breaks screens and rises from 90 to 110 BP. After two turns a Flying or Psychic hit restores the guard.',
@@ -97,7 +97,7 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		"shortDesc": "Half attack damage at full HP. Immune to indirect damage.",
 	},
 	"voidcraft": {
-		"desc": 'Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. ' + misalignedStarsEffect + ' Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.',
+		"desc": 'Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. ' + misalignedStarsEffect + ' Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.',
 		"shortDesc": 'Temporal Shift, Shadow Shield and Fairy STAB. Ghost/Fairy hits charge Witch Moon to block healing.',
 	},
 	temporalshift: {

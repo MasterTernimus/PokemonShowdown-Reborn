@@ -131,7 +131,7 @@ describe('Pressure across switches', () => {
 		}
 		p.hp = 5000;
 		p.removeVolatile('confusion'); // Let the first sound attack execute deterministically.
-		attack(p, foe, 'hypervoice');
+		attack(p, foe, 'round');
 		assert.equal(p.hp, 6000);
 		assert.equal(p.side.sideConditions.mist.duration, 3);
 		assert(!p.volatiles.taunt && !ally.volatiles.taunt && !ally.volatiles.confusion);
@@ -150,11 +150,10 @@ describe('Pressure across switches', () => {
 		attack(p, foe, 'hypervoice');
 		assert.equal(incoming(foe, 'psychic'), normal());
 	});
-	it('Altaria banks once per spread sound attack and heals each active ally once on release', () => {
+	it('Altaria banks both charges from two foes and heals each active ally once on release', () => {
 		const [p, foe, ally] = setup('Altaria', 'Altarianite');
 		attack(p, foe, 'hypervoice');
-		swapAndReturn(p, 'choruscharge');
-		attack(p, foe, 'hypervoice');
+		assert(p.side.sideConditions.mist && p.side.sideConditions.safeguard);
 		swapAndReturn(p, 'chorusready');
 		ally.hp = p.hp = 5000;
 		const move = attack(p, foe, 'hypervoice');

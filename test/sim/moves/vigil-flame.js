@@ -28,6 +28,7 @@ describe('Vigil Flame', () => {
 		assert.deepEqual(signature.secondary, { chance: 30, status: 'brn' });
 		assert.deepEqual(battle.dex.moves.get('shadowball').secondary, { chance: 20, boosts: { spd: -1 } });
 		foe.cureStatus();
+		user.m.greatFireUsed = true; // Isolate Vigil Flame healing after the once-per-battle Great Fire.
 		user.hp = 1;
 		user.baseMaxhp = user.maxhp = 1200;
 		const attack = () => {

@@ -1,6 +1,15 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "houndoomvoid": {"S": "World in Ashes"},
+    "absol": {"S": "Bloodstained Smile"},
+    "sneasler": {"S": "Bloodstained Smile"},
+    "banette": {"S": "Bloodstained Smile"},
+    "thievul": {"S": "Witchbeast Tamer"},
+    "honchkrow": {"S": "Witchbeast Tamer"},
+    "persianalola": {"S": "Witchbeast Tamer"},
+    "vespiquen": {"S": "Witchbeast Tamer"},
+    "weavile": {"H": "Witchbeast Tamer"},
     "clawitzer": {"S": "Maximum Output"},
     "octillery": {"S": "Maximum Output"},
     "armarouge": {"S": "Maximum Output"},
@@ -144,7 +153,7 @@
       "0": "Agony Flame",
       "H": "Unnerve"
     },
-    "chandelure": {"0":"Soul Siphon","1":"Flame Body","H":"Berserk"},
+    "chandelure": {"0":"Soul Siphon","1":"Flame Body","H":"World in Ashes","S":"Soul Fire"},
     "donphan": {
       "0": "Sturdy",
       "S": "Aevian Frost"
@@ -321,7 +330,7 @@
       "1": "Misaligned Stars",
       "S": "Sky Fold"
     },
-    "seviper": {"0":"Strong Jaw","1":"Whiplash","H":"Venam's Strike"},
+    "seviper": {"S":"Bloodstained Smile","0":"Strong Jaw","1":"Whiplash","H":"Venam's Strike"},
     "greninja": {"H":"Infiltrator"}
   },
   "exactSlots": {

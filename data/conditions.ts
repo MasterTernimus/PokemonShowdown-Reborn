@@ -2885,3 +2885,6 @@ Conditions.martialfocus = {
 
 import { TechniqueConditions } from './technique-abilities';
 Object.assign(Conditions, TechniqueConditions);
+
+import { PrideConditions } from './pride-if';
+Object.assign(Conditions, PrideConditions);

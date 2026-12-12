@@ -16,7 +16,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	fallenstar: 'Arrows gain priority at 1/4 HP. Takes 25% less after an arrow or 20% less at half HP.',
 	voidcommand: 'Insomnia + Super Luck; first successful Z-Move gives +1 higher offense.',
 	bewitchingmajesty: 'Sets Bewitched Woods; reflects targeted status moves; blocks foe priority for its side.',
-	omenedge: 'Sharpness + Beast Fang. Bites and slices ready Embargo and a delayed Steel hit.',
+	omenedge: 'Sharpness + Beast Fang + Bloodstained Smile. Bites and slices ready Ill Omen.',
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',
 	sacredpower: 'Normal becomes Dark (1.3x power); Dark/Ghost power 1.3x; Fairy Tale entry: +1 Sp. Def.',
@@ -32,7 +32,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	neutralization: 'Hits lower higher offense by 1; ends Magic and Wonder Room; locks base fields, not Auras.',
 	blademastery: 'Sharpness; low-HP slicing priority; first selected slicing HP hit each entry lowers foe Attack.',
 	malicewell: 'Has Flame Body.',
-	soulcremation: 'Soul Siphon + Flame Body + Berserk.',
+	soulcremation: 'Soul Siphon + Flame Body + Berserk + World in Ashes.',
 	riftdancer: 'Sun Speed, copied dances, Grass power; once-battle half-HP guard; grows Flower Garden.',
 	royaldecree: 'Resets/locks foe stats/screens; Safeguard guards stats; skips charges. Neutralization stops it.',
 	strikersmomentum: 'Stronger kicks; foe stat drops boost Attack; never misses; changes type; first KO boosts Speed.',
@@ -62,7 +62,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 export const PlainLanguageAbilityDescriptions: Record<string, { shortDesc: string, desc: string }> = {
 	malicewell: { shortDesc: 'Has Flame Body.', desc: 'Uses Flame Body, including its field effects.' },
 	soulcremation: {
-		shortDesc: "Soul Siphon + Flame Body + Berserk.",
+		shortDesc: "Soul Siphon + Flame Body + Berserk + World in Ashes.",
 		desc: "Absorbs Fire for a 1.5x Fire boost. Direct Fire and Ghost hits drain 1/3 of damage dealt, capped at 1/6 max HP per turn, and block healing through the following turn. Moves with their own drain keep it. Contact has a 30% burn chance (60% on Volcanic). Cold Eclipse disables contact burns and Fire absorption. Once per turn, a Ghost hit lowers a burned foe's Sp. Def by 1. If a foe takes burn damage, a separate heal restores 1/8 max HP at turn end. Crossing half HP from an attack raises Attack and Sp. Atk by 1. On Dragon’s Den, Berserk raises the higher offense by 1 on entry and by 2 when crossing half HP. Mega Chandelure's Fire and Ghost attacks bypass Soul Fire's absorption.",
 	},
 	hauntedwick: {
@@ -166,3 +166,6 @@ export const PlainLanguagePassiveDescriptions: Record<string, { shortDesc: strin
 for (const [id, text] of Object.entries(PlainLanguageAbilityDescriptions)) {
 	ReadableAbilitySummaries[id] = text.shortDesc;
 }
+
+import { addPrideText } from './pride-if';
+addPrideText(PlainLanguageAbilityDescriptions);

@@ -6074,3 +6074,7 @@ for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion'] as const) {
 	if (!entry.desc?.includes('Sky Fold')) entry.desc = (entry.desc || '') + ' Sky Fold: ' + TechniqueText.skyfold.desc;
 	entry.shortDesc = ReadableAbilitySummaries[id];
 }
+
+import { PrideText, addPrideText } from '../pride-if';
+Object.assign(AbilitiesText, PrideText);
+addPrideText(AbilitiesText);

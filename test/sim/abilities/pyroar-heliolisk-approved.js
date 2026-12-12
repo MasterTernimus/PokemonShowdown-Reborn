@@ -74,21 +74,16 @@ describe('Approved Pyroar and Heliolisk signatures', () => {
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(p.boosts.spa, 0);
 	});
-	it('Royal Sun advances once per sunny turn and pays the active pride on the third hit', () => {
+	it('Royal Sun advances per foe hit in sunlight and pays the active pride on the third hit', () => {
 		const [p, foe] = start('Royal Sun', 'doubles');
 		const ally = battle.p1.active[1];
 		p.hp = ally.hp = 1000;
-		hit(p, foe, 'heatwave');
-		assert(p.volatiles.pridecharge);
-		assert.equal(p.hp, 1250);
-		hit(p, foe, 'ember');
-		assert(!p.volatiles.highnoonready);
-		battle.turn++;
 		battle.field.setWeather('raindance', p);
 		hit(p, foe, 'ember');
-		assert(p.volatiles.pridecharge);
+		assert(!p.volatiles.pridecharge);
 		battle.field.setWeather('sunnyday', p);
-		hit(p, foe, 'ember');
+		hit(p, foe, 'heatwave');
+		assert.equal(p.hp, 1250);
 		assert(p.volatiles.highnoonready);
 		battle.turn++;
 		foe.addVolatile('protect', foe);

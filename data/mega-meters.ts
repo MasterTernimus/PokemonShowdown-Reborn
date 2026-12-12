@@ -43,7 +43,7 @@ export const megaMeters = [
 ] as const;
 
 type Meter = typeof megaMeters[number][0];
-type MeterMove = ActiveMove & { pressureVictims?: Set<Pokemon> };
+type MeterMove = ActiveMove & { pressureVictims?: Set<Pokemon>, packStrike?: boolean };
 
 function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 	switch (id) {
@@ -208,7 +208,7 @@ export function installMegaMeters(
 		ability.onSourceAfterDamageApplied = function (damage, target, source, move: MeterMove) {
 			oldHit?.call(this, damage, target, source, move);
 			if (source.species.id !== species && !(id === 'hellfireeclipse' && source.species.id === 'houndoomvoidmega')) return;
-			if (!source.hp || damage <= 0 || source.isAlly(target) || move.effectType !== 'Move' ||
+			if (move.packStrike || !source.hp || damage <= 0 || source.isAlly(target) || move.effectType !== 'Move' ||
 				move.category === 'Status' || move.flags.futuremove || !qualifies(this, id, move, types)) return;
 			(move.pressureVictims ||= new Set()).add(target);
 		};
@@ -230,7 +230,12 @@ export function installMegaMeters(
 			}
 			const partial = holder.removeVolatile(charge);
 			if (!partial && id !== 'adaptivecore') this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
-			holder.addVolatile(partial || fastCharge(this, id, holder, foe) ? ready : charge);
+			if (id === 'woolyconductor' && foes.length >= 2) {
+				if (payoff(this, id, holder, foe)) this.add('-activate', holder, 'ability: ' + ability.name);
+				else holder.addVolatile(charge);
+				return;
+			}
+			holder.addVolatile(partial || foes.length >= 2 || fastCharge(this, id, holder, foe) ? ready : charge);
 		};
 	}
 }
@@ -242,7 +247,7 @@ export function addMeterText(
 	const description = twoHits ? reward :
 		'The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. ' + reward;
 	entry.desc = (entry.desc || entry.shortDesc || '') + ' ' + title + ' Pressure: ' + types +
-		' attacks build once per move that damages opposing HP. Switching banks progress. ' + description;
+		' attacks build once per foe damaged per move. Switching banks progress. ' + description;
 	const short = (entry.shortDesc || '').trimEnd() + ' ' + title + ': ' + types + ' hits.';
 	if (short.length <= 100) entry.shortDesc = short;
 }

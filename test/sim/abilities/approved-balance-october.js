@@ -31,6 +31,8 @@ describe('Approved Soul Cremation, Dread Maw and Star Boxer balance', () => {
 				[[a], [b, { ...b }]]
 		);
 		battle.makeChoices(doubles ? 'team 12' : 'team 1', doubles ? 'team 12' : 'team 1');
+		// Isolate Soul Siphon's cap from the independent first Obsession heal.
+		if (ability === 'Soul Cremation') battle.p1.active[0].m.greatFireUsed = true;
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
 	function hit(source, target, id = 'flamethrower', overrides = {}) {

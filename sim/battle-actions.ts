@@ -5,6 +5,7 @@ import { recordRegiEntry } from '../data/regi-approved';
 import { takeFarewellGift, resolveFarewellGift } from '../data/field-setter-reductions';
 import { warnIncomingOpponents } from '../data/warned-moves';
 import { encoreAriaAfterHits } from './encore-aria';
+import { preparePrideMove } from '../data/pride-signatures';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
 import { applyMegaSignatureCategory } from '../data/form-signatures';
@@ -508,6 +509,7 @@ export class BattleActions {
 		let baseMove = this.dex.getActiveMove(moveOrMoveName);
 		delete (baseMove as any).dreamRescuedTargets;
 		prepareMeloettaMove(baseMove, pokemon);
+		if (!zMove && !maxMove) preparePrideMove(baseMove, pokemon);
 		const priority = baseMove.priority;
 		const pranksterBoosted = baseMove.pranksterBoosted;
 		if (baseMove.id !== 'struggle' && !zMove && !maxMove && !externalMove) {
@@ -825,6 +827,7 @@ export class BattleActions {
 		if (sourceEffect && ['instruct', 'custapberry'].includes(sourceEffect.id)) sourceEffect = null;
 
 		let move = this.dex.getActiveMove(moveOrMoveName);
+		if (!zMove && !maxMove) preparePrideMove(move, pokemon);
 		pokemon.lastMoveUsed = move;
 		if (move.id === 'weatherball' && zMove) {
 			// Z-Weather Ball only changes types if it's used directly,

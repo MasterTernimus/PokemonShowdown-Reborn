@@ -5158,7 +5158,7 @@ AbilityDescriptionOverrides.siegelauncher = {
 };
 AbilityDescriptionOverrides.astralwitchcraft = {
 	shortDesc: 'Statused foes and Mystical Fire/Hexfire stat drops charge Hex Pressure for boosts and healing.',
-	desc: 'Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per turn, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally.',
+	desc: 'Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per foe per move, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally.',
 };
 AbilityDescriptionOverrides.blazemastery = {
 	shortDesc: 'Striker + Flying STAB + Flame Body.',
@@ -5227,7 +5227,7 @@ for (const [id, perk] of Object.entries(megaChargePerks)) {
 }
 
 AbilityDescriptionOverrides.shadowcurrent.shortDesc += ' Water/Dark hits build Mist Pressure.';
-AbilityDescriptionOverrides.shadowcurrent.desc += ' Mist Pressure counts Water or Dark attacks that damage opposing HP, once per move. The first heals 1/16 max HP, the second readies the mist, and the third clears the user’s negative stat stages. Switching banks charges.';
+AbilityDescriptionOverrides.shadowcurrent.desc += ' Mist Pressure counts Water or Dark attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP, the second readies the mist, and the third clears the user’s negative stat stages. Switching banks charges.';
 AbilityDescriptionOverrides.wrathshield.shortDesc += ' Block twice to ready a team Reflect.';
 AbilityDescriptionOverrides.wrathshield.desc += ' Bastion Pressure builds when Protect or Bramble Guard fully blocks a damaging enemy attack. The first block heals 1/16 max HP. After two blocks, the next Grass or Fighting attack that damages opposing HP sets Reflect for 3 turns if absent. Switching banks charges.';
 
@@ -5237,4 +5237,4 @@ export const circuitRosterTextIds = [
 	'royalsun', 'silksights', 'pridecall', 'stormcircuit', 'waterbubble', 'vitalcircuit', 'currentcoil', 'livenet',
 ];
 AbilityDescriptionOverrides.royalsun.shortDesc = 'Drought + Supreme Overlord. Fire hits in sun build High Noon to heal the pride.';
-AbilityDescriptionOverrides.royalsun.desc += ' Once per turn in sunlight, landing a Fire attack on opposing HP advances the cycle. The first heals the user by 1/16 max HP. The second readies High Noon. The third cures the user and its active allies of major status and restores 1/8 of their own max HP. Switching banks progress.';
+AbilityDescriptionOverrides.royalsun.desc += ' In sunlight a Fire attack advances the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The third cures the user and its active allies of major status and restores 1/8 of their own max HP. Switching banks progress.';

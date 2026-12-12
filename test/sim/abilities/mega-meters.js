@@ -43,7 +43,10 @@ describe('Mega Pressure cycles', () => {
 			if (id === 'hellfireeclipse') battle.field.setWeather('sunnyday', user);
 			const before = user.hp;
 			hit(move);
-			if (id !== 'adaptivecore') assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16));
+			if (id !== 'adaptivecore') {
+				const frenzy = id === 'froststalker' ? Math.floor(user.baseMaxhp / 8) : 0;
+				assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16) + frenzy);
+			}
 			if (!accelerated && id !== 'hellfireeclipse') {
 				assert(user.volatiles[charge]);
 				hit(move);
@@ -113,9 +116,12 @@ describe('Mega Pressure cycles', () => {
 		assert.equal(battle.field.terrain, field);
 		assert.equal(battle.field.auraTurns, 5);
 	});
-	it('counts opposing HP once per spread or multihit attack and banks a single charge', () => {
+	it('counts each opposing target once per attack and ignores repeated hits', () => {
 		setup('Ampharos-Mega', 'Wooly Conductor', 'discharge', true);
-		hit('discharge');
+		hit('electroweb');
+		assert.equal(battle.field.weather, 'raindance');
+		battle.field.clearWeather();
+		hit('thundershock', { multihit: 3 });
 		assert(user.volatiles.tempestcharge);
 		assert(!battle.field.weather);
 		hit('thundershock', { multihit: 3 });

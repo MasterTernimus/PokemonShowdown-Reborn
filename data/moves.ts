@@ -17318,6 +17318,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 							target.getMoveHitData(move).pikeChargeScreen = 'Reflect';
 							return;
 						}
+						if (ignorePackReflect(source, target, move)) return;
 						this.debug('Reflect weaken');
 						if (crescentRendApplies(source, move)) return;
 						if (turnaboutScreen(source, target, move)) return;
@@ -25718,3 +25719,7 @@ for (const name of MegaSignatureNames) {
 	const signature = Moves[name.toLowerCase().replace(/[^a-z0-9]/g, '') as ID];
 	if (signature.category !== 'Status') signature.flags = { ...signature.flags, adaptivecategory: 1, megasignature: 1 };
 }
+
+import { installPrideMoves } from './pride-signatures';
+import { ignorePackReflect } from './pride-if';
+installPrideMoves(Moves);

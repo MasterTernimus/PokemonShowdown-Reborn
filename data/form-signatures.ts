@@ -1,3 +1,4 @@
+import { prideRoute } from './pride-signatures';
 import { techniqueSignature, TechniqueSignatures } from './technique-signatures';
 import { AlolaSignatures } from './alola-signatures';
 /** Form-bound signatures keep the original move slot and its PP. */
@@ -81,6 +82,8 @@ export function signatureTarget(form: string, move: string) {
 }
 
 export function formSignature(pokemon: Pokemon, move: string) {
+	const pride = prideRoute(pokemon, move);
+	if (pride) return pride;
 	const stone = StoneSignatures[pokemon.species.id];
 	if (stone?.base === move) return stone;
 	const entry = techniqueSignature(pokemon.species.id, move) ??

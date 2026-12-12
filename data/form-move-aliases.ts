@@ -1,5 +1,6 @@
 /** Former signature names in saved battle logs. These aliases apply only to moves. */
 export const FormerFormMoves: Readonly<Partial<Record<string, string>>> = {
+	dreadcrescent: 'crimsoncarve',
 	canopysever: 'leafrush',
 	flareheel: 'blazerush',
 	deltabreaker: 'tiderush',

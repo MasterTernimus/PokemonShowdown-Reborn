@@ -253,7 +253,9 @@ describe('Signature pressure and roster updates', () => {
 	it('Aftershock Guard works without screens, covers a whole move, and is cleared on exit', () => {
 		const [p, t, ally] = setup('flygonmegaz');
 		function charge() {
-			for (let i = 0; i < 3; i++) hit(p, t, 'hypervoice');
+			hit(p, t, 'hypervoice');
+			assert(p.volatiles.seismicready);
+			hit(p, t, 'hypervoice');
 			assert(p.volatiles.aftershockguard);
 		}
 		charge();
@@ -275,7 +277,7 @@ describe('Signature pressure and roster updates', () => {
 		hit(p, t, 'hypervoice');
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
-		assert(p.volatiles.seismiccharge);
+		assert(p.volatiles.seismicready);
 		assert(!p.volatiles.aftershockguard);
 	});
 	it('Chesnaught needs two successful blocks before its Grass or Fighting hit sets Reflect', () => {

@@ -1127,3 +1127,11 @@ AbilityComponents.thundergod = ['static'];
 (AbilityComponents.heavyartillery ??= []).push('maximumoutput');
 
 for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion']) AbilityComponents[id].push('skyfold');
+
+AbilityComponents.worldinashes = ['infiltrator'];
+AbilityComponents.bloodstainedsmile = ['superluck'];
+AbilityComponents.witchbeasttamer = ['unnerve'];
+AbilityComponents.soulcremation.push('worldinashes');
+AbilityComponents.sirius.push('bloodstainedsmile');
+AbilityComponents.omenedge.push('bloodstainedsmile');
+AbilityComponents.froststalker.push('witchbeasttamer');

@@ -110,6 +110,7 @@ describe('Approved Vespiquen stance and packages', () => {
 			0: 'Royal Presence',
 			1: 'Queenly Majesty',
 			H: 'Hive Sanctuary',
+			S: 'Witchbeast Tamer',
 		});
 		assert.deepEqual(Dex.species.get('vespiquen').passives, ['royalhive']);
 		assert.equal(Dex.abilities.get('royalescort').id, 'royalpresence');

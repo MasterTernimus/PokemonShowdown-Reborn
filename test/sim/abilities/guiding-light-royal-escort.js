@@ -62,6 +62,7 @@ describe('Approved Guiding Light and Royal Escort', () => {
 			0: 'Royal Presence',
 			1: 'Queenly Majesty',
 			H: 'Hive Sanctuary',
+			S: 'Witchbeast Tamer',
 		});
 		assert.deepEqual(
 			Object.values(Dex.species.get('vespiquen').baseStats),

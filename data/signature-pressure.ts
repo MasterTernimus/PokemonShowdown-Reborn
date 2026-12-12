@@ -13,10 +13,21 @@ const pressureCycles = {
 
 type PressureAttack = ActiveMove & {
 	signaturePressureUser?: Pokemon,
+	signatureVictims?: Set<Pokemon>,
 	iaiRelease?: boolean,
 	bastionBlocks?: Set<Pokemon>,
 	aftershockTargets?: Set<Pokemon>,
 };
+
+// Lock the release decision to the start of this attack. A spread hit can fill
+// both slots but cannot spend the new meter or refill a spent one.
+function countTarget(move: PressureAttack, holder: Pokemon, target: Pokemon, ready: string) {
+	if (move.signatureVictims?.has(target)) return false;
+	if (move.signatureVictims?.size && (move.signaturePressureUser || holder.volatiles[ready])) return false;
+	if (holder.volatiles[ready]) move.signaturePressureUser = holder;
+	(move.signatureVictims ||= new Set()).add(target);
+	return true;
+}
 
 function buildPressure(battle: Battle, holder: Pokemon, charge: string, ready: string) {
 	if (holder.volatiles[ready]) return;
@@ -78,7 +89,7 @@ function installIllOmen(omen: AbilityDataTable[ID]) {
 	installPressureBank(omen, 'illomencharge', 'illomenready');
 	omen.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
 		if (!damage || !holder.hp || holder.isAlly(target) || move.category !== 'Physical' ||
-			!(move.flags.bite || move.flags.slicing) || move.signaturePressureUser === holder) return;
+			!(move.flags.bite || move.flags.slicing) || !countTarget(move, holder, target, 'illomenready')) return;
 		if (holder.volatiles.illomenready) {
 			if (!target.hp || !queueAbsolDoom(this, holder, target, 'Physical', 60)) return;
 			if (target.addVolatile('embargo', holder, this.effect)) target.volatiles.embargo.duration = 2;
@@ -87,7 +98,6 @@ function installIllOmen(omen: AbilityDataTable[ID]) {
 		} else {
 			holder.addVolatile(holder.removeVolatile('illomencharge') ? 'illomenready' : 'illomencharge');
 		}
-		move.signaturePressureUser = holder;
 	};
 }
 
@@ -105,8 +115,7 @@ function installSpiritPressure(abilities: AbilityDataTable) {
 			previous?.call(this, damage, target, holder, move);
 			if (damage <= 0 || !holder.hp || holder.species.id !== form || holder.isAlly(target) ||
 				move.category === 'Status' || move.isZ || move.isMax || move.flags.futuremove ||
-				move.signaturePressureUser === holder || !this.movehasType(move, [type1, type2])) return;
-			move.signaturePressureUser = holder;
+				!this.movehasType(move, [type1, type2]) || !countTarget(move, holder, target, ready)) return;
 			if (!holder.volatiles[ready]) {
 				buildPressure(this, holder, charge, ready);
 				return;
@@ -148,11 +157,10 @@ function installJohtoPressure(abilities: AbilityDataTable) {
 			if (damage <= 0 || !holder.hp || holder.species.id !== species || holder.isAlly(target) ||
 				move.effectType !== 'Move' || move.category === 'Status') return;
 			const attack = move as PressureAttack;
-			if (attack.signaturePressureUser === holder) return;
 			const qualifies = id === 'draconicforce' ? move.flags.bite :
 				this.movehasType(move, id === 'solareruption' ? ['Fire', 'Grass'] : ['Grass', 'Fairy']);
 			if (!qualifies) return;
-			attack.signaturePressureUser = holder;
+			if (!countTarget(attack, holder, target, ready)) return;
 			if (!holder.volatiles[ready]) {
 				holder.addVolatile(holder.removeVolatile(charge) ? ready : charge);
 				return;
@@ -202,12 +210,10 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 		const originalHit = ability.onSourceDamagingHit;
 		ability.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
 			originalHit?.call(this, damage, target, holder, move);
-			if (damage <= 0 || !holder.hp || holder.species.id !== species || holder.isAlly(target) ||
-				move.signaturePressureUser === holder) return;
+			if (damage <= 0 || !holder.hp || holder.species.id !== species || holder.isAlly(target)) return;
 			const qualifies = id === 'blazingtempo' ? move.flags.kick : id === 'verdantdrake' ?
 				this.movehasType(move, 'Grass') || move.flags.slicing : this.movehasType(move, ['Water', 'Ground']);
-			if (!qualifies) return;
-			move.signaturePressureUser = holder;
+			if (!qualifies || !countTarget(move, holder, target, ready)) return;
 			if (!holder.removeVolatile(ready)) {
 				buildPressure(this, holder, charge, ready);
 				return;
@@ -234,8 +240,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 	sun.onSourceDamagingHit = function (damage, target, holder, move) {
 		if (damage <= 0 || !holder.hp || holder.isAlly(target) || move.category === 'Status' ||
 			!this.movehasType(move, 'Fire') || !['sunnyday', 'desolateland'].includes(holder.effectiveWeather()) ||
-			holder.m.royalSunTurn === this.turn) return;
-		holder.m.royalSunTurn = this.turn;
+			!countTarget(move, holder, target, 'highnoonready')) return;
 		if (holder.removeVolatile('highnoonready')) {
 			this.add('-activate', holder, 'High Noon');
 			for (const ally of holder.alliesAndSelf()) {
@@ -259,8 +264,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 	};
 	stance.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
 		if (damage <= 0 || holder.isAlly(target) || !holder.hp || !move.flags.slicing ||
-			move.signaturePressureUser === holder || !getShogunRoute(holder.species.id)) return;
-		move.signaturePressureUser = holder;
+			!getShogunRoute(holder.species.id) || !countTarget(move, holder, target, 'iaiready')) return;
 		if (!holder.volatiles.iaiready) {
 			buildPressure(this, holder, 'iaicharge', 'iaiready');
 		} else if (move.iaiRelease) {
@@ -306,14 +310,12 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 			};
 		}
 		ability.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
-			if (!damage || !holder.hp || target.isAlly(holder) || move.category === 'Status' ||
-				move.signaturePressureUser === holder) return;
+			if (!damage || !holder.hp || target.isAlly(holder) || move.category === 'Status') return;
 			const qualifies = id === 'tremor' ? move.flags.sound :
 				id === 'shadowcurrent' ? this.movehasType(move, ['Water', 'Dark']) :
 				id === 'wrathshield' ? holder.volatiles[ready] && this.movehasType(move, ['Grass', 'Fighting']) :
 				this.movehasType(move, 'Psychic');
-			if (!qualifies) return;
-			move.signaturePressureUser = holder;
+			if (!qualifies || !countTarget(move, holder, target, ready)) return;
 			if (holder.removeVolatile(ready)) {
 				this.add('-activate', holder, 'ability: ' + ability.name);
 				if (id === 'alchemistsurge') {
@@ -383,6 +385,7 @@ function installAttackSequence(
 	ability.onSourceAfterDamageApplied = function (damage, target, holder, move) {
 		if (damage > 0 && move.effectType === 'Move' && !holder.isAlly(target) && move.category !== 'Status') {
 			(move as PressureAttack).signaturePressureUser = holder;
+			((move as PressureAttack).signatureVictims ||= new Set()).add(target);
 		}
 	};
 	ability.onAnyAfterAttackResolved = function (holder, target, move) {
@@ -403,7 +406,8 @@ function installAttackSequence(
 		}
 		if (!primed) {
 			if (partial) holder.removeVolatile(partial);
-			holder.addVolatile(partial ? ready : firstMarker);
+			const spreadForge = cycle === 'forge' && ((move as PressureAttack).signatureVictims?.size || 0) > 1;
+			holder.addVolatile(partial || spreadForge ? ready : firstMarker);
 			return;
 		}
 		if (cycle === 'forge') {

@@ -120,10 +120,10 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 		} },
 	},
 	absolmegaz: {
-		base: 'nightslash', name: 'Dread Crescent', num: 32971,
-		shortDesc: 'High crit rate. Breaks screens before damage at its own foretold disaster, or after a damaging crit.',
-		desc: 'High critical-hit rate. Before damage, breaks Reflect, Light Screen and Aurora Veil if its own Ill Omen is pending in the target’s position. Otherwise a damaging critical hit breaks them afterward.',
-		changes: { onBasePower(_, source, target) {
+		base: 'nightslash', name: 'Crimson Carve', num: 32971,
+		shortDesc: 'High crit rate. Blocks healing below half HP. Mega Absol Z can break screens.',
+		desc: 'High critical-hit rate. Blocks healing below half HP. On Mega Absol Z, before damage, breaks Reflect, Light Screen and Aurora Veil if its own Ill Omen is pending in the target’s position. Otherwise a damaging critical hit breaks them afterward.',
+		changes: { basePower: 85, onBasePower(_, source, target) {
 			const omen = target.side.slotConditions[target.position].futuremove;
 			if (!source.isAlly(target) && omen?.illOmen && omen.source === source) {
 				for (const screen of ['reflect', 'lightscreen', 'auroraveil']) target.side.removeSideCondition(screen);

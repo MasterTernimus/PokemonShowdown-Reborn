@@ -25837,3 +25837,14 @@ for (const id of ['electivire', 'pawmot', 'raichu', 'luxray', 'zebstrika', 'toxt
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Thunder God' };
 }
 Pokedex.sigilyph.abilities = { ...Pokedex.sigilyph.abilities!, 0: 'Sky Fold' };
+
+// Variant ability tables may be shared with the base form or frozen by the client exporter.
+for (const [id, slot, name] of [
+	['chandelure', 'H', 'World in Ashes'], ['houndoomvoid', 'S', 'World in Ashes'],
+	['weavile', 'H', 'Witchbeast Tamer'],
+	...['absol', 'seviper', 'sneasler', 'banette'].map(form => [form, 'S', 'Bloodstained Smile']),
+	...['thievul', 'honchkrow', 'persianalola', 'vespiquen'].map(form => [form, 'S', 'Witchbeast Tamer']),
+]) {
+	const species = Pokedex[id as ID];
+	species.abilities = { ...species.abilities!, [slot]: name };
+}

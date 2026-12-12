@@ -711,8 +711,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	froststalker: {
 		passive: 'stakeout',
-		shortDesc: 'Sharpness and Refrigerate.',
-		desc: 'Full local Sharpness and Refrigerate.',
+		shortDesc: 'Sharpness, Refrigerate and Witchbeast Tamer.',
+		desc: 'Full local Sharpness, Refrigerate and Witchbeast Tamer.',
 	},
 	reapersgrip: {
 		passive: 'unaware',
@@ -963,6 +963,8 @@ AbilityComponentExclusions.bonewarrior = ['selfsufficient'];
 
 import { SoulCremationBypassDescription } from './weather-choice-approved';
 SharedPassiveAbilityDescriptions.soulcremation.desc += SoulCremationBypassDescription;
+import { addPrideText } from './pride-if';
+addPrideText(SharedPassiveAbilityDescriptions);
 
 AbilityComponentExclusions.ange = [];
 AbilityComponentExclusions.ragingcurrent = (AbilityComponentExclusions.ragingcurrent || []).filter(
@@ -1012,3 +1014,5 @@ for (const id of ['lunarorbit', 'stormbell'] as const) {
 	text.shortDesc = megaChargePerks[id].shortDesc;
 	text.desc += ' ' + megaChargePerks[id].detail;
 }
+
+SharedPassiveComponents.worldinashes = ['infiltrator'];
