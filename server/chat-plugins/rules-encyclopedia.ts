@@ -1,5 +1,9 @@
 import { rulesCatalog, rulesDetail, teamClinic } from '../rules-encyclopedia';
 export const commands: Chat.ChatCommands = {
+	training(target, room, user, connection) {
+		connection.send('|queryresponse|training|{"open":true}');
+	},
+	traininghelp: ['/training - Practice singles or doubles privately. Choose both sides’ moves and undo turns.'],
 	interactiontest(target, room, user, connection) {
 		connection.send('|queryresponse|interactiontest|{"open":true}');
 	},

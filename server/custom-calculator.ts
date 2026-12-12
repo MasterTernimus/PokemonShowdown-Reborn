@@ -134,9 +134,10 @@ if (process.argv.includes('--custom-calculator-worker')) {
 				require('../sim/custom-calculator') as typeof import('../sim/custom-calculator');
 			const input = message ? JSON.parse(message) : null;
 			// The interaction sandbox explicitly selects an evaluation mode and inspects every action.
-			const result = message ?
-				calculator.calculateScenario(input, input?.evaluationMode !== undefined) :
-				calculator.calculatorMetadata();
+			const result = input?.training === true ?
+				(require('./training') as typeof import('./training')).runTraining(input) : message ?
+					calculator.calculateScenario(input, input?.evaluationMode !== undefined) :
+					calculator.calculatorMetadata();
 			if (buildVersion().engine !== version.engine) {
 				throw new Error('The engine build changed during calculation. Please retry.');
 			}

@@ -180,7 +180,11 @@ describe('Approved weather choices, faint scaling and Soul Fire matchup', () => 
 	});
 	it('does not bypass Soul Fire Will-O-Wisp immunity', () => {
 		const [p, q] = setup('Chandelure-Mega', 'Soul Cremation', 'Soul Fire');
-		hit(p, q, 'willowisp');
+		hit(p.side.active[1], q, 'willowisp');
 		assert.equal(q.status, '');
+		const hp = q.hp;
+		const attack = hit(p, q, 'willowisp');
+		assert.equal(attack.name, 'Capital Ablaze');
+		assert(q.hp < hp, 'Capital Ablaze qualifies for the damaging Fire attack exception');
 	});
 });
