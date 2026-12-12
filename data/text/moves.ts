@@ -8061,7 +8061,7 @@ MovesText.saberparry = {
 };
 MovesText.guardsong = {
 	name: 'Guard Song',
-	shortDesc: 'Hits both foes. A damaging hit shields your side from one damaging sound move through the end of next turn.',
+	shortDesc: 'Hits both foes. Once per switch-in, the first damaging hit shields your side from one damaging sound move through the end of the next turn.',
 };
 MovesText.veilslash = {
 	name: 'Veil Slash',

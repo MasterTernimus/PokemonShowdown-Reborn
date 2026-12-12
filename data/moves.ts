@@ -25674,7 +25674,11 @@ Moves.saberparry.condition = {
 	},
 };
 Moves.guardsong.onAfterHit = function (target, source, move) {
-	if (!source.isAlly(target) && (target.getMoveHitData(move).damage || 0) > 0) source.side.addSideCondition('guardsong', source);
+	if (source.isAlly(target) || !target.getMoveHitData(move).damage ||
+		source.m.guardSongEntry === source.m.ultraRivalryEntryToken) return;
+	if (source.side.addSideCondition('guardsong', source)) {
+		source.m.guardSongEntry = source.m.ultraRivalryEntryToken;
+	}
 };
 Moves.guardsong.condition = {
 	duration: 2,

@@ -340,7 +340,30 @@ describe('Mega signature support moves', () => {
 		const hp = p.hp;
 		b.actions.runMove('hypervoice', t, 1, { externalMove: true }); b.clearActiveMove();
 		assert.equal(p.hp, hp); assert.equal(a.hp, 4000); assert(!p.side.sideConditions.guardsong);
+		const before = t.hp;
+		hit(p, t, 'hypervoice');
+		assert(t.hp < before && !p.side.sideConditions.guardsong);
 		hit(t, p, 'hypervoice'); assert(p.hp < hp && a.hp < 4000);
+	});
+	it('Guard Song needs a damaging hit and only regains its shield on re-entry', () => {
+		const [p,, t, q] = start('Gardevoir', 'hypervoice', 'Gardevoir-Mega-Alt');
+		t.addVolatile('protect'); q.addVolatile('protect');
+		hit(p, t, 'hypervoice');
+		assert(!p.side.sideConditions.guardsong);
+		t.removeVolatile('protect'); q.removeVolatile('protect');
+		hit(p, t, 'hypervoice');
+		assert(p.side.sideConditions.guardsong);
+		b.fieldEvent('Residual'); b.turn++;
+		hit(p, t, 'hypervoice');
+		b.fieldEvent('Residual'); b.turn++;
+		assert(!p.side.sideConditions.guardsong);
+		hit(p, t, 'hypervoice');
+		assert(!p.side.sideConditions.guardsong);
+		b.makeChoices('switch 3, move 1', 'move 2, move 1');
+		b.makeChoices('switch 3, move 1', 'move 2, move 1');
+		assert.equal(b.p1.active[0], p);
+		hit(p, t, 'hypervoice');
+		assert(p.side.sideConditions.guardsong);
 	});
 	it('Veil Slash parries contact once per entry and ripostes against that attacker', () => {
 		const [p,, t, q] = start('Gardevoir', 'slash', 'Gardevoir-Mega-Z');
