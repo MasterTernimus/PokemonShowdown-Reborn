@@ -1154,3 +1154,7 @@ for (const id of ['lunarorbit', 'stormbell', 'ironwill']) {
 }
 
 for (const id of circuitRosterTextIds) AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
+
+for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion']) {
+	AbilityDisplaySummaries[id] = ReadableAbilitySummaries[id];
+}

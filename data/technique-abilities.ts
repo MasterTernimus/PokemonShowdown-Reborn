@@ -1,3 +1,4 @@
+import { ReadableAbilitySummaries } from './ability-readability';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 import { RelicBeamMoves } from './relic-beam';
@@ -43,6 +44,11 @@ function marker(name: string): ConditionDataTable[ID] {
 export const TechniqueConditions: ConditionDataTable = {
 	fulloutput: marker('Full Output'),
 	skyfoldguard: marker('Sky Fold Guard'),
+	// The cooldown belongs to this field stay, including a Mega Evolution.
+	skyfoldspent: {
+		name: 'Sky Fold Spent', noCopy: true,
+		onStart() { this.effectState.foldTurn = this.turn; },
+	},
 	distortedspace: marker('Distorted Space'),
 	positivecharge: marker('Positive Charge'),
 	polarized: marker('Polarized'),
@@ -115,7 +121,7 @@ const skyFold: AbilityDataTable[ID] = {
 	onAfterDamageApplied(damage, holder, foe, effect) {
 		if (!damage || !holder.hp || !(effect as TechniqueMove).foldedBy?.includes(holder) ||
 			!holder.removeVolatile('skyfoldguard')) return;
-		holder.abilityState.foldTurn = this.turn;
+		holder.addVolatile('skyfoldspent');
 		holder.addVolatile('distortedspace');
 		this.add('-message', 'The sky twisted around ' + holder.name + '!');
 	},
@@ -132,7 +138,8 @@ const skyFold: AbilityDataTable[ID] = {
 		if (move.name === 'Thin Ice Breaker' && move.distortedSpace) {
 			for (const screen of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(screen);
 		}
-		if (this.turn >= holder.abilityState.foldTurn + 2 && this.movehasType(move, ['Flying', 'Psychic'])) {
+		if (this.turn >= holder.volatiles.skyfoldspent?.foldTurn + 2 && this.movehasType(move, ['Flying', 'Psychic'])) {
+			holder.removeVolatile('skyfoldspent');
 			holder.addVolatile('skyfoldguard');
 		}
 	},
@@ -241,10 +248,42 @@ export function installTechniques(abilities: AbilityDataTable) {
 		...skyFold,
 		onStart(holder) {
 			wind.onStart!.call(this, holder);
-			holder.addVolatile('skyfoldguard');
+			if (!holder.volatiles.skyfoldspent) holder.addVolatile('skyfoldguard');
 		},
 		onSideConditionStart: wind.onSideConditionStart, onTryHit: wind.onTryHit, onResidual: wind.onResidual,
 	};
+	// Preserve the Mega's original handlers, including Void Volley's charge and Misaligned Stars.
+	const fold = abilities.skyfold;
+	for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion'] as const) {
+		const original = abilities[id];
+		abilities[id] = {
+			...original,
+			...(original.shortDesc && !original.desc?.includes('Sky Fold') && {
+				shortDesc: ReadableAbilitySummaries[id],
+				desc: (original.desc || original.shortDesc) + ' Sky Fold: ' + TechniqueText.skyfold.desc,
+			}),
+			onStart(holder) {
+				original.onStart?.call(this, holder);
+				fold.onStart!.call(this, holder);
+			},
+			onTryHit(holder, source, move) {
+				const result = typeof original.onTryHit === 'function' ?
+					original.onTryHit.call(this, holder, source, move) : original.onTryHit;
+				if (result !== undefined) return result;
+				if (typeof fold.onTryHit === 'function') return fold.onTryHit.call(this, holder, source, move);
+			},
+			onSourceModifyDamage(damage, attacker, holder, move) {
+				original.onSourceModifyDamage?.call(this, damage, attacker, holder, move);
+				return fold.onSourceModifyDamage!.call(this, damage, attacker, holder, move);
+			},
+			onSourceAfterDamageApplied(damage, target, holder, move) {
+				original.onSourceAfterDamageApplied?.call(this, damage, target, holder, move);
+				fold.onSourceAfterDamageApplied!.call(this, damage, target, holder, move);
+			},
+			onAfterDamageApplied: fold.onAfterDamageApplied, onModifyMove: fold.onModifyMove,
+			onTryMove: fold.onTryMove, onSideConditionStart: fold.onSideConditionStart, onResidual: fold.onResidual,
+		};
+	}
 	abilities.thundergod = { ...thunderGod, onDamagingHit: abilities.static.onDamagingHit };
 
 	// Keep Heavy Artillery's stronger pulse/bullet multiplier instead of multiplying both.

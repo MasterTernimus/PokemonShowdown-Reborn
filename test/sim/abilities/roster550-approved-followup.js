@@ -79,6 +79,7 @@ describe('Approved Rattled Shield Dust and selected replacements', () => {
 			0: 'Windy Surge',
 			1: 'Unburden',
 			H: 'Aftermath',
+			S: 'Sky Fold',
 		});
 	});
 	it('adds approved Forretress and all six Rotom forms to Kaboom', () => {

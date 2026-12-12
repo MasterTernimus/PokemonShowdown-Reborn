@@ -314,8 +314,12 @@
     "aegislashblade": {
       "H": "Misaligned Stars"
     },
+    "gardevoir": {"S": "Sky Fold"},
+    "drifblim": {"S": "Sky Fold"},
+    "sigilyph": {"0": "Sky Fold"},
     "starmie": {
-      "1": "Misaligned Stars"
+      "1": "Misaligned Stars",
+      "S": "Sky Fold"
     },
     "seviper": {"0":"Strong Jaw","1":"Whiplash","H":"Venam's Strike"},
     "greninja": {"H":"Infiltrator"}
@@ -523,7 +527,8 @@
     "noctowl": {
       "0": "Duskilate",
       "1": "Night Watch",
-      "H": "Tinted Lens"
+      "H": "Tinted Lens",
+      "S": "Sky Fold"
     },
     "froslass": {
       "0": "Haunting Veil",

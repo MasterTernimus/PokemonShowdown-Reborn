@@ -5,8 +5,11 @@ export const misalignedStarsEffect = 'Includes Anticipation. Opposing attacks de
 /** Current wording for the approved November 16 balance pass. */
 export const November16BalanceDescriptions: Record<string, { name?: string, desc: string, shortDesc: string }> = {
 	enviousshadow: {
-		shortDesc: 'Void Veil + Misaligned Stars. Dark/Fairy hits charge Void Volley to steal an offensive stage.',
-		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect + ' Dark or Fairy attacks that damage opposing HP build Envy once per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges.',
+		shortDesc: 'Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.',
+		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect + ' Dark or Fairy attacks that damage opposing HP build Envy once per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges.' +
+			' Sky Fold includes Wind Power. The first single-target non-contact hit deals 40% less damage. ' +
+			'The next attack ignores screens and defensive boosts. Psychic becomes Thin Ice Breaker, targeting the lower defense. ' +
+			'When empowered it breaks screens and rises from 90 to 110 BP. After two turns a Flying or Psychic hit restores the guard.',
 	},
 	racingspirit: {
 		shortDesc: "Rock Head + Flash Fire.",

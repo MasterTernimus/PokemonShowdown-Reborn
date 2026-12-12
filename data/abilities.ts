@@ -15435,7 +15435,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (this.field.terrain === 'rainbowterrain') {
 				this.field.clearTerrain('neutralization');
 			}
-			for (const room of ['trickroom', 'magicroom', 'wonderroom']) {
+			for (const room of ['magicroom', 'wonderroom']) {
 				this.field.removePseudoWeather(room);
 			}
 			for (const active of this.getAllActive()) {

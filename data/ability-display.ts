@@ -67,7 +67,7 @@ const AdditionalDisplayComponents: { [id: string]: string[] } = {
 // Burning Crown uses flat damage reduction, not Filter; its other delegates remain active.
 const DisplayComponentOverrides: { [id: string]: string[] } = {
 	// Envious Shadow uses Gardevoir's Void Veil, which already displays Telepathy.
-	enviousshadow: ['voidveil', 'misalignedstars'],
+	enviousshadow: ['voidveil', 'misalignedstars', 'skyfold'],
 	mourningvessel: [],
 	burningrage: ['bruteforce', 'ironfist'],
 	// These packages retain custom effects; Includes names only their full components.

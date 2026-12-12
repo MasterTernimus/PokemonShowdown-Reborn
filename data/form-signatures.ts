@@ -1,4 +1,4 @@
-import { TechniqueSignatures } from './technique-signatures';
+import { techniqueSignature, TechniqueSignatures } from './technique-signatures';
 import { AlolaSignatures } from './alola-signatures';
 /** Form-bound signatures keep the original move slot and its PP. */
 import { StoneSignatures } from './stone-signatures';
@@ -83,7 +83,8 @@ export function signatureTarget(form: string, move: string) {
 export function formSignature(pokemon: Pokemon, move: string) {
 	const stone = StoneSignatures[pokemon.species.id];
 	if (stone?.base === move) return stone;
-	const entry = FormSignatures[pokemon.species.id as keyof typeof FormSignatures];
+	const entry = techniqueSignature(pokemon.species.id, move) ??
+		FormSignatures[pokemon.species.id as keyof typeof FormSignatures];
 	if (entry?.base !== move || (entry.ability && (!pokemon.hasAbility(entry.ability) ||
 		(entry.ability === 'shadowbond' && pokemon.transformed)))) return;
 	return entry;

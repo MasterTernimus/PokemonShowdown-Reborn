@@ -1625,9 +1625,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Switching cures status and heals 1/3 HP if cured; Woods cures status each turn.',
 	},
 	neutralization: {
-		desc: "Once per target per move, when it deals direct damage to an opposing Pokemon with a single-target damaging move, the target's higher attacking stat is lowered by 1 stage. Spread hits do not trigger this effect. This does not affect other Neutralization users or Pokemon immune to stat drops. While active, base field changes are neutralized, but Auras can still be created and remain active; Trick Room, Magic Room, and Wonder Room end on entry but can be established afterward; and Rainbow Field ends on entry. It also suppresses Royal Decree's stat reset, screen removal, and ongoing restrictions, including those granted by Empress and Royal Sun. Ice Spinner and Steel Roller still remove terrain normally.",
+		desc: "Once per target per move, when it deals direct damage to an opposing Pokemon with a single-target damaging move, the target's higher attacking stat is lowered by 1 stage. Spread hits do not trigger this effect. This does not affect other Neutralization users or Pokemon immune to stat drops. While active, base field changes are neutralized, but Auras can still be created and remain active; Magic Room and Wonder Room end on entry but can be established afterward. Trick Room continues normally. Rainbow Field ends on entry. It also suppresses Royal Decree's stat reset, screen removal, and ongoing restrictions, including those granted by Empress and Royal Sun. Ice Spinner and Steel Roller still remove terrain normally.",
 		shortDesc:
-			"Damaging hits lower the foe's higher offense by 1; clears Rooms on entry; locks base fields, not Auras.",
+			"Damaging hits lower the foe's higher offense by 1; ends Magic and Wonder Room; locks base fields, not Auras.",
 	},
 	noguard: {
 		desc: 'Moves used by or against it always hit, including during semi-invulnerable turns.',

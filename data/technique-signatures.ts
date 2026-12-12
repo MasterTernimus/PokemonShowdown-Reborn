@@ -6,9 +6,17 @@ const lightning = { base: 'thunderpunch', name: 'Lightning Rend', ability: 'thun
 export const TechniqueSignatures = {
 	clawitzer: granite, clawitzermega: { ...granite, ability: 'heavyartillery' }, octillery: granite,
 	armarouge: granite, exploud: granite,
+	noctowl: breaker, starmie: breaker, gardevoir: breaker, gardevoirvoid: breaker, drifblim: breaker, sigilyph: breaker,
 	xatu: breaker, mrmime: breaker, orbeetle: breaker, swoobat: breaker,
 	electivire: lightning, pawmot: lightning, raichu: lightning, toxtricity: lightning, toxtricitylowkey: lightning,
 };
+export function techniqueSignature(form: string, base: string) {
+	if (base === breaker.base &&
+		['gardevoirmega', 'gardevoirmegaalt', 'gardevoirmegaz', 'gardevoirvoidmega'].includes(form)) {
+		return breaker;
+	}
+	return TechniqueSignatures[form as keyof typeof TechniqueSignatures];
+}
 export const TechniqueMoveText = {
 	graniteblast: {
 		name: granite.name, shortDesc: 'Ignores screens. Full Output targets the lower defense.',
@@ -39,7 +47,7 @@ export function installTechniqueMoves(moves: MoveDataTable) {
 		};
 		original.onModifyMove = function (move, user, target) {
 			prior?.call(this, move, user, target);
-			const match = TechniqueSignatures[user.species.id as keyof typeof TechniqueSignatures];
+			const match = techniqueSignature(user.species.id, route.base);
 			if (match?.name !== route.name || move.isZ || move.isMax || !user.hasAbility(match.ability)) return;
 			Object.assign(move, stats, { name: route.name });
 			if (id === 'thinicebreaker') {

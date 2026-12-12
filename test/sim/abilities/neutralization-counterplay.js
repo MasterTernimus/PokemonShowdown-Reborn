@@ -36,7 +36,7 @@ describe('Neutralization approved counterplay', () => {
 		});
 	}
 	for (const room of ['trickroom', 'magicroom', 'wonderroom']) {
-		it(room + ' can be established, cleared by reentry, and established again', () => {
+		it(room + ' follows its entry rule and can be toggled again', () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 				{ species: 'Mew', ability: 'Neutralization', moves: ['splash'] },
 				{ species: 'Mew', ability: 'No Ability', moves: ['splash'] },
@@ -46,9 +46,9 @@ describe('Neutralization approved counterplay', () => {
 			assert(battle.field.pseudoWeather[room]);
 			battle.makeChoices('switch 2', 'move splash');
 			battle.makeChoices('switch 2', 'move splash');
-			assert(!battle.field.pseudoWeather[room]);
+			assert.equal(!!battle.field.pseudoWeather[room], room === 'trickroom');
 			battle.makeChoices('move splash', 'move ' + room);
-			assert(battle.field.pseudoWeather[room]);
+			assert.equal(!!battle.field.pseudoWeather[room], room !== 'trickroom');
 		});
 	}
 	for (const shield of [false, true]) {

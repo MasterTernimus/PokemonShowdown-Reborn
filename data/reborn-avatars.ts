@@ -239,6 +239,13 @@ export const RebornAvatars = [
 		"sha256": "7fb4bdc512bad5d981a5056156498983402a947c795c18f346f0581009d56bce",
 	},
 	{
+		"id": "zero",
+		"name": "Zero (Custom)",
+		"group": "meteor-story",
+		"source": "Custom trainer artwork supplied for Reborn Showdown",
+		"sha256": "22775e32eb1f86e306e391bee320cfa0f38139689ea8eb7da8354bebc2a829c4",
+	},
+	{
 		"id": "reborn-zero",
 		"name": "Zero",
 		"group": "meteor-story",

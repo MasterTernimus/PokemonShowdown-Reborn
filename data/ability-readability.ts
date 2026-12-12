@@ -1,5 +1,4 @@
 import { FlygonMeowsticText } from './flygon-meowstic-abilities';
-import { November16BalanceDescriptions } from './nov16-balance-descriptions';
 import { UltraInstinctDescription } from './ultra-instinct-description';
 
 /** Player-facing wording only. Full rules remain available in the ability details. */
@@ -21,15 +20,16 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',
 	sacredpower: 'Normal becomes Dark (1.3x power); Dark/Ghost power 1.3x; Fairy Tale entry: +1 Sp. Def.',
-	enviousshadow: November16BalanceDescriptions.enviousshadow.shortDesc,
+	enviousshadow: 'Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.',
+	voidvoice: 'Sky Fold, Queenly Majesty and Void Veil. Blocks priority and avoids allied attacks.',
 	forewarn: 'Reveals strongest moves; takes 20% less move damage, or 25% less from the latest warning.',
 	galewings: 'Flying: +1 priority at 75%+ HP. In effective Strong Winds: all moves +1 priority at any HP.',
 	gulpmissile: 'Surf/Dive loads a counterattack: 1/4 attacker HP plus -1 Defense or paralysis. Field variants.',
 	hydrabond: 'Eligible attacks hit 3 times; maximizes variable hits in singles/doubles; chains after KOs.',
 	imperialmandate: 'At half HP or more: power boost. Below half: Speed boost. Certain fields change the bonuses.',
-	argentdevotion: 'Inner Focus. First slicing hit readies a 30% contact parry and a Veil Slash riposte.',
+	argentdevotion: 'Sky Fold and Inner Focus. First slicing hit readies a 30% contact parry and Veil Slash riposte.',
 	reapersgrip: 'Ignores foe boosts; heals 1/16 HP/turn; boosts Dark moves; sets Haunted at half HP/on fainting.',
-	neutralization: 'Hits lower higher offense by 1; clears Rooms on entry; locks base fields, not Auras.',
+	neutralization: 'Hits lower higher offense by 1; ends Magic and Wonder Room; locks base fields, not Auras.',
 	blademastery: 'Sharpness; low-HP slicing priority; first selected slicing HP hit each entry lowers foe Attack.',
 	malicewell: 'Has Flame Body.',
 	soulcremation: 'Soul Siphon + Flame Body + Berserk.',

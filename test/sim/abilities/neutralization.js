@@ -28,7 +28,7 @@ describe('Neutralization rooms', () => {
 		}
 	});
 
-	it('should end active rooms when Neutralization enters battle', () => {
+	it('preserves the Trick Room timer while clearing Magic Room and Wonder Room on entry', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Goldeen', ability: 'swiftswim', moves: ['splash'] },
 			{ species: 'Quagsire', ability: 'neutralization', moves: ['splash'] },
@@ -37,10 +37,15 @@ describe('Neutralization rooms', () => {
 		]]);
 		battle.makeChoices('team 1, 2', 'team 1');
 		battle.makeChoices('move splash', 'move trickroom');
-		assert(battle.field.getPseudoWeather('trickroom'));
-
+		const remaining = battle.field.pseudoWeather.trickroom.duration;
+		for (const room of ['magicroom', 'wonderroom']) {
+			battle.field.addPseudoWeather(room, battle.p2.active[0]);
+			assert(battle.field.getPseudoWeather(room));
+		}
 		battle.makeChoices('switch 2', 'move splash');
-		assert.false(battle.field.getPseudoWeather('trickroom'));
+		assert.equal(battle.field.pseudoWeather.trickroom.duration, remaining - 1);
+		assert.false(battle.field.getPseudoWeather('magicroom'));
+		assert.false(battle.field.getPseudoWeather('wonderroom'));
 	});
 
 	it('should activate only once per target for a multi-hit move', () => {

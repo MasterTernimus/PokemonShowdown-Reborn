@@ -4723,7 +4723,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	neutralization: {
 		name: 'Neutralization',
-		desc: "Once per target per move, when this Pokemon directly hits an opposing Pokemon, the target's higher attacking stat is lowered by 1 stage. Spread hits do not trigger this effect. This does not affect other Neutralization users or Pokemon immune to stat drops. While active, base field changes are neutralized, but Auras can still be created and remain active; Trick Room, Magic Room, and Wonder Room are ended and cannot start; and Rainbow Field ends automatically. It also suppresses Royal Decree's stat reset, screen removal, and ongoing restrictions, including those granted by Empress and Royal Sun. Ice Spinner and Steel Roller still remove terrain normally.",
+		desc: "Once per target per move, when this Pokemon directly hits an opposing Pokemon, the target's higher attacking stat is lowered by 1 stage. Spread hits do not trigger this effect. This does not affect other Neutralization users or Pokemon immune to stat drops. While active, base field changes are neutralized, but Auras can still be created and remain active; Magic Room and Wonder Room end on entry but can be established afterward. Trick Room continues normally. Rainbow Field ends automatically. It also suppresses Royal Decree's stat reset, screen removal, and ongoing restrictions, including those granted by Empress and Royal Sun. Ice Spinner and Steel Roller still remove terrain normally.",
 		shortDesc:
 			"Hits lower the foe's higher offensive stat by 1; blocks base field changes, not Auras.",
 	},
@@ -6068,3 +6068,9 @@ import { TechniqueText } from '../technique-abilities';
 Object.assign(AbilitiesText, TechniqueText);
 AbilitiesText.heavyartillery.desc = (AbilitiesText.heavyartillery.desc || '') +
 	' Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.';
+
+for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion'] as const) {
+	const entry = AbilitiesText[id];
+	if (!entry.desc?.includes('Sky Fold')) entry.desc = (entry.desc || '') + ' Sky Fold: ' + TechniqueText.skyfold.desc;
+	entry.shortDesc = ReadableAbilitySummaries[id];
+}

@@ -27,7 +27,7 @@ describe('Technique abilities', () => {
 	}
 	for (const [ability, species, move] of [
 		['Maximum Output', 'Clawitzer Octillery Armarouge Exploud', 'focusblast'],
-		['Sky Fold', 'Xatu MrMime Orbeetle Swoobat', 'psychic'],
+		['Sky Fold', 'Xatu MrMime Orbeetle Swoobat Noctowl Starmie Gardevoir GardevoirVoid Drifblim', 'psychic'],
 		['Thunder God', 'Pawmot Raichu Electivire Toxtricity ToxtricityLowKey', 'thunderpunch'],
 		['Thunder God', 'Luxray Zebstrika', 'wildcharge'],
 	]) {
@@ -42,6 +42,48 @@ describe('Technique abilities', () => {
 			}
 		});
 	}
+	it('replaces only Tablets of Ruin on Sigilyph', () => {
+		assert.deepEqual(Dex.species.get('sigilyph').abilities,
+			{ 0: 'Sky Fold', 1: 'Magic Guard', H: 'Tinted Lens', S: 'Aevian Grief' });
+		setup('Sky Fold', ['psychic'], 'Sigilyph');
+		use('psychic');
+		assert.equal(battle.activeMove.name, 'Thin Ice Breaker');
+	});
+	for (const [species, ability, signature, move, component] of [
+		['Gardevoir-Mega', 'Void Voice', 'Guard Song', 'hypervoice', 'queenlymajesty'],
+		['Gardevoir-Mega-Alt', 'Void Voice', 'Guard Song', 'hypervoice', 'queenlymajesty'],
+		['Gardevoir-Mega-Z', 'Argent Devotion', 'Veil Slash', 'slash', 'innerfocus'],
+		['Gardevoir-Void-Mega', 'Envious Shadow', 'Void Volley', 'swift', 'misalignedstars'],
+	]) {
+		it(species + ' keeps its signature and can fold an attack for Thin Ice Breaker', () => {
+			setup(ability, ['psychic', move], species, { ...bench(), moves: ['watergun', 'gust'] });
+			assert(user.hasAbility(component) && user.hasAbility('skyfold') && user.hasAbility('windpower'));
+			assert(user.volatiles.skyfoldguard);
+			const requests = user.getMoves().map(m => m.move);
+			assert(requests.includes(signature) && requests.includes('Thin Ice Breaker'), requests.join(', '));
+			use('gust', foe);
+			assert.equal(user.boosts.spa, 1);
+			assert(user.volatiles.skyfoldguard);
+			use('watergun', foe);
+			assert(user.volatiles.distortedspace);
+			use('psychic');
+			assert.equal(battle.activeMove.name, 'Thin Ice Breaker');
+			assert.equal(battle.activeMove.basePower, 110);
+			assert(!user.volatiles.distortedspace);
+		});
+	}
+	it('preserves Distorted Space and the spent guard through Mega Evolution', () => {
+		setup('Sky Fold', ['psychic', 'hypervoice'], 'Gardevoir', { ...bench(), moves: ['watergun'] });
+		use('watergun', foe);
+		assert(user.volatiles.distortedspace);
+		assert(user.formeChange('Gardevoir-Mega', battle.dex.items.get('gardevoirite'), true));
+		assert(user.hasAbility('voidvoice'));
+		assert(user.volatiles.distortedspace && !user.volatiles.skyfoldguard);
+		use('psychic');
+		assert.equal(battle.activeMove.name, 'Thin Ice Breaker');
+		assert.equal(battle.activeMove.basePower, 110);
+		assert(!user.volatiles.skyfoldguard);
+	});
 	it('banks contact per opponent across switches by either side and spends only on a real hit', () => {
 		setup('Thunder God', ['nuzzle', 'thunderpunch', 'tackle', 'splash']);
 		foe.boosts.def = 6;

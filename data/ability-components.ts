@@ -1125,3 +1125,5 @@ AbilityComponents.maximumoutput = ['innerfocus'];
 AbilityComponents.skyfold = ['windpower'];
 AbilityComponents.thundergod = ['static'];
 (AbilityComponents.heavyartillery ??= []).push('maximumoutput');
+
+for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion']) AbilityComponents[id].push('skyfold');

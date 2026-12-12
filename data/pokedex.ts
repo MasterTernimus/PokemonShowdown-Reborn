@@ -25830,9 +25830,10 @@ Pokedex.houndoomvoidmega = {
 for (const id of ['clawitzer', 'octillery', 'armarouge', 'exploud'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Maximum Output' };
 }
-for (const id of ['xatu', 'mrmime', 'orbeetle', 'swoobat'] as const) {
+for (const id of ['xatu', 'mrmime', 'orbeetle', 'swoobat', 'noctowl', 'starmie', 'gardevoir', 'drifblim'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Sky Fold' };
 }
 for (const id of ['electivire', 'pawmot', 'raichu', 'luxray', 'zebstrika', 'toxtricity', 'toxtricitylowkey'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Thunder God' };
 }
+Pokedex.sigilyph.abilities = { ...Pokedex.sigilyph.abilities!, 0: 'Sky Fold' };

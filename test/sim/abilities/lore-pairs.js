@@ -48,7 +48,7 @@ describe('Lore partnership reworks', () => {
 			assert.equal(Dex.species.get(id).abilities[slot], ability);
 			assert(Dex.species.get(id).passives.includes(passive));
 		}
-		assert.deepEqual(Dex.species.get('gardevoir').abilities, { 0: 'Trace', 1: 'Dream Guardian', H: 'Void Veil' });
+		assert.deepEqual(Dex.species.get('gardevoir').abilities, { 0: 'Trace', 1: 'Dream Guardian', H: 'Void Veil', S: 'Sky Fold' });
 		assert.deepEqual(Dex.species.get('gardevoir').passives, ['breakingnews']);
 		assert.equal(Dex.species.get('arcaninealt').abilities[0], 'Remembered Flame');
 		assert.equal(Dex.species.get('laprasazzy').abilities.H, 'Storm Memory');

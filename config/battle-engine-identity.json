@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "beef60fb56852e9a6df7be1b93aaf7a23925162ed53a31e6a0087cd7bf9a9933",
-  "packageManifestSHA256": "89c0484b01310bef7c2b4e70ff6bc043ac91095c2239ad8b3d5c856cd0ad78d1",
-  "mechanicsSHA256": "71ec24477af3aba65a0e5f407e16a2bc94c31ed2b9f275830cf9ac331196e17f",
+  "packageEngineRevision": "e7eb334ade02ef4c9bff6488aa8c8e8667484d97e1a41e98c5f697489d65cc57",
+  "packageManifestSHA256": "0328e7cf132610157843da15947b1c4195c1a6a6991be0a2ff9891a0cabf5812",
+  "mechanicsSHA256": "e8e7f40c79a82a95e53c6459cfdc38daa0e82bedd6d91c4f8ee090062c4af62a",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,23 +11,23 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "41a30240b1ba8288d9e24cb6478eee9ab19f60c8bfddc1966b226b248b3f49cc"
+      "sha256": "91c9f7ea28c3fb4e56b44b8cbd6782bc4292036ba89b605ae861cf7942a1f290"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "801fafa30a7a0b8714672a62d10c6f8cb52038a55e32837a3315ddfcda7fa543"
+      "sha256": "7606e9d37633fe71a6b12f0fda459386893e912eb933c0000bec191631030d37"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "c36ad498f6370e1f7bf43e221484958185972f2666c31ba9b2ae8cede0818875"
+      "sha256": "8efafc80cc1d688b399590e35d2124e701f020deaba9c441ed18d2634bb43880"
     },
     {
       "file": "dist/data/ability-display.js",
-      "sha256": "f60e6647347ab6c4bbc555c55a982b769c3485abb9dcb4271b964d77d9f4fa6d"
+      "sha256": "adc2e5a3747746eb51636de1ebd3db74064b7a97e271f805cb02a2aa1d59cb0c"
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "9919ad2d29cc7452cb10794213f6d41dd6c4fb3df70786c6facab085a4023886"
+      "sha256": "9c2ab02e92588ced9ab6c6bbeb09248f541d731a8230a031a75a1c488fabc050"
     },
     {
       "file": "dist/data/absorption.js",
@@ -327,7 +327,7 @@
     },
     {
       "file": "dist/data/form-signatures.js",
-      "sha256": "d4e7d696ee3d16c7387410143aad4748e00b9df9173751512e894e903520ffd2"
+      "sha256": "58608d97defa57b6acdddad45e569ccc5ff14aac7c760515aa18e3239a38e144"
     },
     {
       "file": "dist/data/formats-data.js",
@@ -747,7 +747,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "9691a00b3252cb228dfbeab1e4400fa73b524f859b89523d6951b756ce873c53"
+      "sha256": "d4dc8143d410b736e27f0770f96e3b826c5a111c875f458213575dff97435c04"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -795,7 +795,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "d35b13afabe2855a1d80b1b7bf51dbe5ac842f3757025eb84f9f8879702746d4"
+      "sha256": "f28921c0004ff396c8e79e697fb6135445885672f26fec87406fd76ec0ca83dc"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -859,7 +859,7 @@
     },
     {
       "file": "dist/data/reborn-avatars.js",
-      "sha256": "c94941514353cfa64d7b853b57666251a3354832982164530b8f906a6a871533"
+      "sha256": "fd4fb0fcd8d0368d99c08b5fdd76c3eb35e7fbf68fc92999f5545ec9bc2d84b5"
     },
     {
       "file": "dist/data/reborn-character-moves.js",
@@ -1075,11 +1075,11 @@
     },
     {
       "file": "dist/data/technique-abilities.js",
-      "sha256": "ab93c65602da86cd6f9ba7ad5fb1423e6d471106f106f8f1fd403cf1b1966f78"
+      "sha256": "ce65374e0b0411943b13a9c5b2c65ef3c90aadf0b4239432db57f7edc189515c"
     },
     {
       "file": "dist/data/technique-signatures.js",
-      "sha256": "beffea7390c83e433b2b01b2dddfb1bce5753d02f3b8db51bcaceac69d23ecf1"
+      "sha256": "a7795ac860e3cd8481d55811a4e6b9cd303750ef34f1b33ab9d57948c7542fc3"
     },
     {
       "file": "dist/data/terajuma-poise.js",
@@ -1091,7 +1091,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "c939767b534a542e2b0051b3abc9a6a067451260f1a13eb1872a789bfea7e13a"
+      "sha256": "f83b0acf566d6b9948e20c0bf5c2423c597e9c5469c6a7a29865767f0b892579"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1462,7 +1462,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "bea69fb76b656a5dd28bcbdb4bc677c6ac2ab8ec21c4cd9d899196d0dcbcf669",
+      "sha256": "4f8677a198e6b15eef1be63012031b45bd817a29aae09f8fce683c6b99abebf1",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
