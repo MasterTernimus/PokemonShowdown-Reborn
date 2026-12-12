@@ -25495,7 +25495,15 @@ Moves.steelwing.onModifyMove = function (move, source) {
 		if (secondary.self?.boosts?.def) secondary.self.boosts.spd = 1;
 	}
 };
-Moves.crowncrash = { ...Moves.wavecrash, onModifyMove: undefined, name: 'Crown Crash', num: 20090, basePower: 125, types: ['Water', 'Ice'], recoil: [1, 10], ignoreAbility: true, isNonstandard: 'Custom' };
+Moves.crowncrash = {
+	...Moves.wavecrash, onModifyMove: undefined, name: 'Crown Crash', num: 20090, basePower: 125,
+	types: ['Water', 'Ice'], recoil: [1, 10], ignoreAbility: true, isNonstandard: 'Custom',
+	onEffectiveness(typeMod, target, type) {
+		// Each defensive type contributes independently, just as it does for Freeze-Dry.
+		if (type === 'Fire' || type === 'Steel') return 1;
+		if (type === 'Water') return -1;
+	},
+};
 
 import { installStarterLinkMoves } from './starter-family-links';
 installStarterLinkMoves(Moves);

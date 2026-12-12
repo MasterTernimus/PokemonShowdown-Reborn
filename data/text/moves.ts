@@ -7992,8 +7992,8 @@ MovesText.fmimpression = {
 };
 MovesText.crowncrash = {
 	name: 'Crown Crash',
-	shortDesc: 'Water/Ice; super effective on Fire and Steel; 10% recoil; ignores abilities.',
-	desc: "Monarch of Ice changes Wave Crash into this attack. Remains a Water move, combines Water and Ice effectiveness, is always super effective against Fire or Steel targets, ignores the target's ability, and deals 10% of damage dealt as recoil.",
+	shortDesc: 'Water/Ice. Fire and Steel each count 2x, Water 0.5x. 10% recoil. Ignores abilities.',
+	desc: "Monarch of Ice changes Wave Crash into this attack. It combines Water and Ice effectiveness for each target type. Fire and Steel each count as 2x and Water counts as 0.5x. Both types still matter. Ignores the target's ability and takes 10% recoil.",
 };
 
 import { CharacterMoveDescriptions } from '../reborn-character-moves';

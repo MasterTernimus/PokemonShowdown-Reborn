@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "e7eb334ade02ef4c9bff6488aa8c8e8667484d97e1a41e98c5f697489d65cc57",
-  "packageManifestSHA256": "0328e7cf132610157843da15947b1c4195c1a6a6991be0a2ff9891a0cabf5812",
-  "mechanicsSHA256": "e8e7f40c79a82a95e53c6459cfdc38daa0e82bedd6d91c4f8ee090062c4af62a",
+  "packageEngineRevision": "1180527568c94425bdf744392c9eec7a4595874d163053c1aa00774ed73a4fc3",
+  "packageManifestSHA256": "f29c18fa04a4b89502da2ea1324545946e3f80c6b448c98f38543bab79fd6dbb",
+  "mechanicsSHA256": "8868115198ad4f6440fe304bcd42b82e4a8ba193111001974ec7063a4ef27953",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -251,7 +251,7 @@
     },
     {
       "file": "dist/data/empoleon-megas.js",
-      "sha256": "528e2ad2f2350e9baa4efddb5ee95cfa0bf3a0bd4b52b07a6b3f5f24a966e1c0"
+      "sha256": "e61a2060abead3279b63ff2d2319db3a2002c514eb8a8ac392dc2265c033eff9"
     },
     {
       "file": "dist/data/fairy-eclipse-approved.js",
@@ -723,7 +723,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "4c17dd527632061c499265098641fba1446c66fed1545cd5c62ab97e1ab14c35"
+      "sha256": "aecea549608f831a05576fb506c6d2a73f4d39175293b30047d6ed658e387381"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -1103,7 +1103,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "fa15b697b7506e0294a234bf9b6a432cd29e5b51fb0c26b2f1403ae7c814cb6a"
+      "sha256": "f036deb31a83f4214455ac28f42669a5c88fe5fee56af6f0a284e2d2fd07c06b"
     },
     {
       "file": "dist/data/text/pokedex.js",
@@ -1367,7 +1367,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "49d96e72196782aa8904e321a3b5b50f87e9e7833952a765db6e55d0736045ac"
+      "sha256": "6e79dd4c46c5fd63eabc7210c3a088014761945a812eeed7ad5c9d414df67d45"
     },
     {
       "file": "dist/sim/prng.js",

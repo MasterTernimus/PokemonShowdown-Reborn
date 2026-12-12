@@ -119,6 +119,20 @@ describe('Empoleon Mega split', () => {
 		assert.deepEqual(normal.recoil, [33, 100]);
 		assert(!normal.ignoreAbility);
 	});
+	for (const [species, multiplier] of [
+		['Blastoise-Gmax', 1], ['Swampert', 2], ['Gyarados-Aevian-Mega', 2], ['Charizard-Mega-X', 2],
+		['Heatran', 4], ['Empoleon', 1], ['Blastoise', 1], ['Vaporeon', 0.5], ['Charizard', 4],
+	]) {
+		it('Crown Crash combines both types against ' + species + ' for ' + multiplier + 'x', () => {
+			const [p, q] = setup();
+			q.formeChange(species);
+			assert.equal(q.species.name, species);
+			const move = hit(p, q);
+			assert.equal(move.name, 'Crown Crash');
+			assert.equal(2 ** q.getMoveHitData(move).typeMod, multiplier);
+			assert.equal(2 ** q.runEffectiveness(Dex.getActiveMove('royalcollision')), multiplier);
+		});
+	}
 	it('grants Ice STAB and only one 30% frostbite secondary', () => {
 		const [p, q] = setup();
 		const move = hit(p, q, 'icebeam');

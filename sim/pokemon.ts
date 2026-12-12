@@ -3426,7 +3426,6 @@ export class Pokemon {
 		if (this.hasAbility('armoredshell') && !this.hasType('Water') && !this.battle.suppressingAbility(this)) {
 			totalTypeMod += Math.min(0, this.battle.dex.getEffectiveness(move, 'Water'));
 		}
-		if (move.name === 'Crown Crash' && this.hasType(['Fire', 'Steel'])) return Math.max(1, totalTypeMod);
 		return totalTypeMod;
 	}
 
