@@ -16,8 +16,8 @@ const tidalVoiceHits = new WeakMap<object, Map<Pokemon, Map<Pokemon, Set<number>
 
 export const PrimarinaApprovedDescriptions = {
 	encorearia: {
-		shortDesc: 'Full Serene Grace; genuine switch-in grants at least 5-turn team Safeguard.',
-		desc: 'Serene Grace doubles secondary-effect chances, including chance-based self effects. On genuine switch-in, grants the team Safeguard for 5 turns, preserving any longer duration. Ending suppression or restarting/copying the ability does not refresh Safeguard.',
+		shortDesc: 'Serene Grace. Primarina turns Sparkling Aria into Tide Aria, which spares allies.',
+		desc: 'Serene Grace doubles secondary-effect chances, including chance-based self effects. Primarina turns Sparkling Aria into Tide Aria. This adaptive 95-power sound move hits only adjacent foes, cures their burns and has a 30% chance to lower Sp. Atk after Serene Grace.',
 	},
 	tidalvoice: {
 		shortDesc: 'Liquid Voice; team Soundproof; sound bypasses guards; each foe HP hit: 30% +1 SpA.',
@@ -32,16 +32,7 @@ export function installPrimarinaApproved(abilities: AbilityDataTable) {
 		name: encore.name,
 		num: encore.num,
 		rating: encore.rating,
-		onSwitchIn(pokemon) {
-			const current = pokemon.side.sideConditions.safeguard;
-			if (current) {
-				if (current.duration !== undefined && current.duration < 5) current.duration = 5;
-				return;
-			}
-			pokemon.side.addSideCondition('safeguard', pokemon, this.effect);
-			const state = pokemon.side.sideConditions.safeguard;
-			if (state) state.duration = Math.max(state.duration || 0, 5);
-		},
+
 	};
 	const tidal = abilities.tidalvoice;
 	abilities.tidalvoice = {

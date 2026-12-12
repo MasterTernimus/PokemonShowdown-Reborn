@@ -1,9 +1,9 @@
 /** Navigation categories follow the four local seed families; they do not alter battle rules. */
 export const FieldGuideGroups: { [group: string]: string[] } = {
-	Elemental: ['grassyterrain', 'electricterrain', 'mistyterrain', 'burningterrain', 'corrosivemistterrain', 'watersurfaceterrain', 'underwaterterrain', 'midnightzoneterrain', 'icyterrain', 'murkwatersurfaceterrain', 'dragonsdenterrain', 'coldeclipseterrain', 'infernaleclipseterrain', 'volcanicterrain', 'snowyterrain'],
+	Elemental: ['grassyterrain', 'electricterrain', 'mistyterrain', 'burningterrain', 'corrosivemistterrain', 'watersurfaceterrain', 'underwaterterrain', 'midnightzoneterrain', 'icyterrain', 'murkwatersurfaceterrain', 'dragonsdenterrain', 'coldeclipseterrain', 'infernaleclipseterrain', 'volcanicterrain', 'skyterrain', 'snowyterrain'],
 	Magical: ['rifteclipseterrain', 'psychicterrain', 'rainbowterrain', 'fairytaleterrain', 'darkcrystalcavernterrain', 'crystalcavernterrain', 'holyterrain', 'newworldterrain', 'starlightarenaterrain', 'inverseterrain', 'hauntedterrain', 'bewitchedwoodsterrain', 'adriennterrain'],
 	Synthetic: ['glitchterrain', 'shortcircuitterrain', 'factoryterrain', 'mirrorarenaterrain', 'chessboardterrain', 'bigtopterrain', 'flowergarden1', 'flowergarden2', 'flowergarden3', 'flowergarden4', 'flowergarden5'],
-	Telluric: ['corrosiveterrain', 'swampterrain', 'rockyterrain', 'desertterrain', 'forestterrain', 'ashenbeachterrain', 'wastelandterrain', 'caveterrain', 'superheatedterrain', 'mountainterrain', 'snowymountainterrain'],
+	Telluric: ['corrosiveterrain', 'swampterrain', 'rockyterrain', 'desertterrain', 'forestterrain', 'ashenbeachterrain', 'wastelandterrain', 'caveterrain', 'superheatedterrain', 'mountainterrain', 'volcanictopterrain', 'snowymountainterrain'],
 };
 export function fieldGuideGroup(id: string) {
 	if (['frozenaura', 'ashenaura'].includes(id)) return 'Elemental';

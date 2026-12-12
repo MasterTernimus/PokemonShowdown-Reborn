@@ -37,7 +37,7 @@ describe('Caldera Core pressure and Dune Echo', () => {
 		holder.getMoveHitData(move).typeMod = 1;
 		assert.equal(damage(), 675);
 		battle.field.terrain = 'dragonsdenterrain';
-		assert.equal(damage(), 1000);
+		assert.equal(damage(), 675);
 	});
 	it('charges once per opposing attack, caps recovery and releases on Crater Burst', () => {
 		const [p, foe, other] = setup();

@@ -31,13 +31,13 @@ describe('Pearl/Abyssal and Hydraulic approved abilities', () => {
 	it('keeps Swift Swim and passives with exact approved slot replacements', () => {
 		assert.deepEqual(Dex.species.get('gorebyss').abilities, {
 			0: 'Swift Swim',
-			1: 'Pearl Siphon',
-			H: 'Pearl Tide',
+			1: 'Hydration',
+			H: 'Pearl Siphon',
 		});
 		assert.deepEqual(Dex.species.get('huntail').abilities, {
 			0: 'Swift Swim',
-			1: 'Abyssal Fang',
-			H: 'Abyssal Current',
+			1: 'Water Absorb',
+			H: 'Abyssal Fang',
 		});
 		assert.deepEqual(Dex.species.get('gorebyss').passives, ['pixilate']);
 	});

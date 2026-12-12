@@ -23,9 +23,9 @@ describe('Mega Pidgeot No Guard replacement', () => {
 		}
 	});
 	it('acquires No Guard through actual Mega evolution', () => {
-		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[{ species: 'Pidgeot', ability: 'Infiltrator', item: 'Pidgeotite', moves: ['splash'] }], [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[{ species: 'Pidgeot', ability: 'Gale Wings', item: 'Pidgeotite', moves: ['splash'] }], [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
 		battle.makeChoices('team 1', 'team 1');
-		assert.deepEqual(battle.p1.active[0].getPassives(), ['galewings']);
+		assert.deepEqual(battle.p1.active[0].getPassives(), ['infiltrator']);
 		battle.makeChoices('move splash mega', 'move splash');
 		const p = battle.p1.active[0];
 		assert.equal(p.species.id, 'pidgeotmega');

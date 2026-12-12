@@ -1,0 +1,156 @@
+'use strict';
+const assert = require('node:assert/strict');
+const common = require('../../common');
+const { Dex } = require('../../../dist/sim');
+const { megaMeters } = require('../../../dist/data/mega-meters');
+
+describe('Mega Pressure cycles', () => {
+	let battle, user, foe;
+	const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+	function setup(form, ability, move, doubles = false) {
+		battle = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [
+			[{ species: form, ability, moves: [move] }, filler], [filler, filler],
+		]);
+		user = battle.p1.active[0];
+		foe = battle.p2.active[0];
+		for (const p of user.foes()) p.hp = p.maxhp = 10000;
+		user.hp = Math.floor(user.maxhp / 2);
+	}
+	function hit(id, options = {}, target = foe) {
+		const move = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false, secondaries: null }, options);
+		battle.actions.useMove(move, user, { target });
+		battle.clearActiveMove();
+	}
+	afterEach(() => battle?.destroy());
+	const attacks = {
+		woolyconductor: 'dragonpulse', hellfireeclipse: 'darkpulse', stormfright: 'thundershock',
+		ironvise: 'bulletpunch', bogbody: 'watergun', worldaxis: 'confusion', heavyartillery: 'waterpulse',
+		rimeknuckle: 'icepunch', phalanxform: 'machpunch', familyguardian: 'tackle', froststalker: 'iceshard',
+		absolutezero: 'thundershock', stormcalling: 'watergun', desertshell: 'mudslap', helios: 'ember',
+		adaptivecore: 'tackle', cursedmarionette: 'shadowball', dunecarver: 'mudslap',
+	};
+	for (const [id, form, title] of megaMeters) {
+		const move = attacks[id];
+		const key = title.toLowerCase().replace(/ /g, '');
+		it(form + ' builds and releases ' + title, () => {
+			setup(form, Dex.abilities.get(id).name, move);
+			const charge = key + 'charge', ready = key + 'ready';
+			const accelerated = ['absolutezero', 'stormcalling', 'desertshell', 'helios'].includes(id);
+			if (id === 'worldaxis') user.side.addSideCondition('stealthrock', foe);
+			if (id === 'dunecarver') foe.side.addSideCondition('reflect', foe);
+			if (id === 'phalanxform') user.setBoost({ def: -2, spd: 1 });
+			if (id === 'ironvise') user.setStatus('brn');
+			if (id === 'hellfireeclipse') battle.field.setWeather('sunnyday', user);
+			const before = user.hp;
+			hit(move);
+			if (id !== 'adaptivecore') assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16));
+			if (!accelerated && id !== 'hellfireeclipse') {
+				assert(user.volatiles[charge]);
+				hit(move);
+			}
+			if (id === 'woolyconductor') {
+				assert.equal(user.hp, before + 2 * Math.floor(user.baseMaxhp / 16));
+				assert.equal(battle.field.weather, 'raindance');
+				assert.equal(battle.field.weatherState.duration, 5);
+				assert.equal(battle.field.auraField, 'electricterrain');
+				assert.equal(battle.field.auraTurns, 5);
+				assert(!user.volatiles[charge]);
+				return;
+			}
+			assert(user.volatiles[ready]);
+			if (id === 'adaptivecore') {
+				hit(move);
+				assert(user.volatiles[ready]);
+				battle.makeChoices('switch 2', 'move 1');
+				assert.equal(user.getSwitchRequestData().bankedPressure, 2);
+				battle.makeChoices('switch 2', 'move 1');
+				assert(user.volatiles.lockon && user.volatiles.laserfocus);
+				assert(!user.volatiles[ready]);
+				battle.makeChoices('switch 2', 'move 1');
+				battle.makeChoices('switch 2', 'move 1');
+				assert(!user.volatiles.lockon && !user.volatiles.laserfocus);
+				return;
+			}
+			const hp = user.hp;
+			if (id === 'familyguardian') user.setStatus('psn');
+			hit(move);
+			assert(!user.volatiles[charge] && !user.volatiles[ready]);
+			const sides = user.side.sideConditions;
+			switch (id) {
+			case 'hellfireeclipse': case 'helios': assert.equal(foe.status, 'brn'); break;
+			case 'stormfright': case 'bogbody': assert.equal(foe.status, 'par'); break;
+			case 'ironvise': assert.equal(user.status, ''); assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 4)); break;
+			case 'worldaxis': assert.equal(sides.lightscreen.duration, 3); assert(!sides.stealthrock); break;
+			case 'heavyartillery': assert.equal(foe.boosts.atk + foe.boosts.spa, -1); break;
+			case 'rimeknuckle': assert.equal(foe.boosts.def, -1); assert.equal(foe.boosts.spe, -1); break;
+			case 'phalanxform': assert.equal(user.boosts.def, 0); assert.equal(user.boosts.spd, 1); assert(sides.reflect); break;
+			case 'familyguardian': assert.equal(user.status, ''); assert(user.hp > hp); break;
+			case 'froststalker': assert.equal(foe.boosts.spe, -1); assert.equal(foe.volatiles.healblock.duration, 3); break;
+			case 'absolutezero': assert.equal(sides.auroraveil.duration, 3); break;
+			case 'stormcalling': assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 5)); break;
+			case 'desertshell': assert.equal(sides.reflect.duration, 3); assert(user.hp > hp); break;
+			case 'cursedmarionette':
+				assert(foe.volatiles.curse);
+				foe.lastMove = Dex.getActiveMove('splash');
+				hit(move);
+				assert(user.volatiles.grudgeready);
+				hit(move);
+				assert.equal(foe.volatiles.disable.move, 'splash');
+				break;
+			case 'dunecarver': assert(!foe.side.sideConditions.reflect); assert.equal(foe.boosts.def, -1); break;
+			}
+		});
+	}
+	for (const effect of ['gravity', 'aura']) it('keeps Mountain under ' + effect, () => {
+		setup('Ampharos-Mega', 'Wooly Conductor', 'thundershock');
+		battle.field.startTerrain('mountainterrain');
+		if (effect === 'aura') battle.field.setAura('electricterrain', 2, user, Dex.moves.get('electricterrain'));
+		else battle.field.addPseudoWeather('gravity', user, Dex.moves.get('gravity'));
+		const field = battle.field.terrain;
+		assert.equal(field, 'mountainterrain');
+		hit('thundershock');
+		hit('thundershock');
+		assert.equal(battle.field.terrain, field);
+		assert.equal(battle.field.auraTurns, 5);
+	});
+	it('counts opposing HP once per spread or multihit attack and banks a single charge', () => {
+		setup('Ampharos-Mega', 'Wooly Conductor', 'discharge', true);
+		hit('discharge');
+		assert(user.volatiles.tempestcharge);
+		assert(!battle.field.weather);
+		hit('thundershock', { multihit: 3 });
+		assert.equal(battle.field.weather, 'raindance');
+		assert(!user.volatiles.tempestcharge);
+	});
+	it('ignores allies, misses and protection', () => {
+		setup('Scizor-Mega', 'Iron Vise', 'bulletpunch', true);
+		hit('bulletpunch', {}, user.side.active[1]);
+		hit('bulletpunch', { accuracy: 0 });
+		foe.addVolatile('protect');
+		hit('bulletpunch');
+		assert(!user.volatiles.reforgecharge && !user.volatiles.reforgeready);
+	});
+	it('preserves the original forms and enables Void Mega in New World with Houndoominite', () => {
+		battle = common.createBattle({}, [[{ species: 'Houndoom-Void', ability: 'Agony Flame',
+			item: 'Houndoominite', moves: ['darkpulse'] }], [filler]]);
+		battle.field.startTerrain('newworldterrain');
+		user = battle.p1.active[0];
+		battle.p2.active[0].hp = 9999;
+		assert.deepEqual(Dex.species.getMovePool('houndoomvoid', true), Dex.species.getMovePool('houndoom', true));
+		assert.equal(user.canMegaEvo, 'Houndoom-Void-Mega');
+		battle.makeChoices('move 1 mega', 'move 1');
+		assert(user.volatiles.hellfireready);
+		assert(battle.log.some(line => line.includes('|Dread Howl|')));
+		assert.equal(user.species.id, 'houndoomvoidmega');
+	});
+	it('rewards rain and a paralyzed foe with a full meter then recovery', () => {
+		setup('Manectric-Mega', 'Storm Fright', 'thundershock');
+		battle.field.setWeather('raindance', user);
+		hit('thundershock');
+		assert(user.volatiles.stormfangready);
+		foe.setStatus('par');
+		const hp = user.hp;
+		hit('thundershock');
+		assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 4));
+	});
+});

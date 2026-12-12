@@ -123,44 +123,6 @@ export function installLoreEntryAbilities(abilities: AbilityDataTable) {
 				.get('stamina')
 				.onDamagingHit?.call(this, damage, target, source, move);
 	};
-	abilities.empress.onDamagingHit = function (damage, target, source, move) {
-		if (
-			damage <= 0 ||
-			!source ||
-			target.isAlly(source) ||
-			move.category === 'Status' ||
-			target.m.empressRallySpent
-		)
-			return;
-		const starts: Map<Pokemon, number> = ((move as any).empressRallyStarts ||= new Map());
-		if (!starts.has(target)) starts.set(target, target.hp + damage);
-	};
-	abilities.empress.onAnyAfterAttackResolved = function (source, target, move) {
-		const holder = this.effectState.target as Pokemon;
-		const starts: Map<Pokemon, number> | undefined = (move as any).empressRallyStarts;
-		const hp = starts?.get(holder);
-		starts?.delete(holder);
-		if (
-			!hp ||
-			!holder.hp ||
-			!holder.isActive ||
-			holder.m.empressRallySpent ||
-			hp * 2 <= holder.maxhp ||
-			holder.hp * 2 > holder.maxhp
-		)
-			return;
-		holder.m.empressRallySpent = true;
-		this.add('-message', 'Tsareena rallies its allies to stand firm!');
-		for (const ally of holder.alliesAndSelf()) {
-			if (!ally.hp || !ally.isActive || (ally !== holder && !holder.isAdjacent(ally))) continue;
-			ally.cureStatus();
-			ally.removeVolatile('confusion');
-		}
-		const guard = holder.side.sideConditions.safeguard;
-		if (guard) guard.duration = Math.max(guard.duration || 0, 5);
-		else if (holder.side.addSideCondition('safeguard', holder, this.effect))
-			holder.side.sideConditions.safeguard.duration = 5;
-	};
 	delete abilities.blademastery.onModifyCritRatio;
 	Object.assign(abilities.blademastery, {
 		onSourceDamagingHit: markEntryStrike,
@@ -215,11 +177,6 @@ Object.assign(LoreEntryDescriptions, {
 		shortDesc:
 			'Striker + Vital Spirit; kicks ignore raised Defense; first qualifying kick per entry lowers Defense.',
 		desc: "Full local Striker and Vital Spirit, Fighting STAB and protection against Poison/Steel targeting its Fairy type. Kicks ignore positive Defense stages only when the attack actually uses Defense; negative stages, screens and defensive abilities remain. Once per genuine entry, the first directly selected kick damaging opposing HP lowers that first surviving foe's Defense by 1 after the whole move. Kicks with their own native Defense drop neither trigger nor spend this use. Normal stat-drop protections and reflections apply; a blocked attempt spends the use. Substitute-only, allied and generated attacks do not qualify.",
-	},
-	empress: {
-		shortDesc:
-			'Queenly Majesty + Royal Decree; once-battle half-HP rally cures nearby allies and sets 5-turn Safeguard.',
-		desc: "Full local Queenly Majesty and Royal Decree, Fighting STAB and protection against Poison/Steel targeting its Fairy type. Once per battle, after surviving a whole opposing damaging move that starts it above half HP and ends at or below half, cures its own and adjacent active allies' major status and confusion, and sets 5-turn Safeguard without shortening a longer Safeguard. Switching or restarting the ability does not reset the use. Ally attacks, Substitute-only hits, recoil, residual damage and HP costs do not qualify.",
 	},
 	ragingcurrent: {
 		shortDesc: 'Swift Swim + Dry Skin + Stamina.',

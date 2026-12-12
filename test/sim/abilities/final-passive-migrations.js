@@ -126,14 +126,29 @@ describe('Final approved passive migrations', () => {
 			assert(!m.flags.contact);
 			assert.equal(battle.runEvent('ModifyDamage', p, q, m, 100), 150);
 			assert.equal(p.boosts.accuracy, 0);
-			assert(p.getAbilityComponentExclusions().includes('queenlymajesty'));
+			assert.deepEqual(p.getPassives(), ['queenlymajesty']);
 			p.addVolatile('gastroacid');
 			assert.equal(battle.runEvent('ModifyDamage', p, q, m, 100), 150);
 		});
-	it('other Empress users retain Queenly Majesty', () => {
+	it('copying Empress alone does not copy the species passive', () => {
 		const [p, q] = setup('Mew', 'Empress', 'fairytaleterrain');
-		assert.equal(battle.runEvent('ModifyDamage', p, q, battle.dex.getActiveMove('tackle'), 100), 150);
+		assert.equal(battle.runEvent('ModifyDamage', p, q, battle.dex.getActiveMove('tackle'), 100), 100);
 		assert(!p.getAbilityComponentExclusions().includes('queenlymajesty'));
+	});
+	it('keeps a native passive out of its selectable ability or excludes the duplicate on that holder', () => {
+		const { AbilityComponents } = require('../../../dist/data/ability-components');
+		const { getAbilityComponentExclusions } = require('../../../dist/data/passive-ability-cleanup');
+		for (const species of Dex.species.all()) {
+			if (!species.exists || !species.passives.length) continue;
+			for (const name of Object.values(species.abilities)) {
+				const id = Dex.toID(name);
+				const excluded = getAbilityComponentExclusions(id, species.passives, species.id);
+				for (const part of AbilityComponents[id] || []) {
+					assert(!species.passives.includes(part) || excluded.includes(part),
+						`${species.name} receives ${part} from both its passive and ${name}`);
+				}
+			}
+		}
 	});
 	it('Archaludon passive Stalwart tracks targets while selected ability is suppressed', () => {
 		const [p, q] = setup('Archaludon', 'Stamina');

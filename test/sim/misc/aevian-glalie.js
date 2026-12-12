@@ -24,7 +24,7 @@ describe('Aevian Glalie', () => {
 		assert.equal(battle.actions.canMegaEvo(battle.p1.active[0]), 'Glalie-Aevian-Mega');
 		assert.equal(battle.actions.canMegaEvo(battle.p2.active[0]), 'Glalie-Mega');
 		const mega = battle.dex.species.get('Glalie-Aevian-Mega');
-		assert.deepEqual(mega.baseStats, { hp: 110, atk: 135, def: 105, spa: 90, spd: 85, spe: 80 });
+		assert.deepEqual(mega.baseStats, { hp: 110, atk: 135, def: 105, spa: 85, spd: 85, spe: 80 });
 		assert.equal(mega.abilities[0], 'Moss Armor');
 		battle.makeChoices('move woodhammer mega', 'move icefang mega');
 		assert.equal(battle.p1.active[0].species.name, 'Glalie-Aevian-Mega');

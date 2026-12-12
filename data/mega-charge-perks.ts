@@ -1,3 +1,4 @@
+import { megaMeters } from './mega-meters';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
@@ -17,16 +18,27 @@ export const megaChargePerks = {
 };
 
 export const megaChargeMarkers: ConditionDataTable = {};
+const meterNames: Record<string, string> = {};
+for (const [id, , title] of megaMeters) {
+	const key = title.toLowerCase().replace(/ /g, '');
+	meterNames[key + 'charge'] = title + ' Charge';
+	if (id !== 'woolyconductor') meterNames[key + 'ready'] = title + ' Ready';
+}
 for (const [id, name] of Object.entries({
+	...meterNames,
 	canopycharge: 'Canopy Charge', canopyready: 'Canopy Ready', footworkcharge: 'Footwork Charge',
 	footworkready: 'Footwork Ready', leveecharge: 'Levee Charge', leveeready: 'Levee Ready',
+	envycharge: 'Envy Charge', envyready: 'Envy Ready',
+	knellcharge: 'Knell Charge', knellready: 'Knell Ready',
+	lanterncharge: 'Lantern Charge', lanternready: 'Lantern Ready',
 	lockjawcharge: 'Lockjaw Charge', lockjawready: 'Lockjaw Ready',
 	sheltercharge: 'Shelter Charge', shelterready: 'Shelter Ready',
 	solarbrandcharge: 'Solar Brand Charge', solarbrandready: 'Solar Brand Ready',
 	iaicharge: 'Iai Charge', iaiready: 'Iai Ready',
 	pridecharge: 'Pride Charge', highnoonready: 'High Noon Ready',
 	illomencharge: 'Ill Omen Charge', illomenready: 'Ill Omen Ready',
-	forgecharge: 'Forge Charge', forgeready: 'Forge Ready', jetstreamcharge: 'Jetstream Charge', jetstreamready: 'Jetstream Ready',
+	forgecharge: 'Forge Charge', forgeready: 'Forge Ready',
+	jetstreamcharge: 'Jetstream Charge', jetstreamdragoncharge: 'Jetstream Dragon Charge', jetstreamready: 'Jetstream Ready',
 	mistcharge: 'Mist Charge', mistready: 'Mist Ready', bastioncharge: 'Bastion Charge', bastionready: 'Bastion Ready',
 	wardcharge: 'Ward Charge', wardready: 'Ward Ready', fracturecharge: 'Fracture Charge', fractureready: 'Fracture Ready',
 	seismiccharge: 'Seismic Charge', seismicready: 'Seismic Ready', aftershockguard: 'Aftershock Guard',

@@ -1,4 +1,6 @@
 import { dualWieldContext, setDualWieldContext, restoreDualWieldContext } from './dual-wield-power';
+import { finishCorneredAttack } from './crossfire';
+import { finishResponseMove, shieldSecondary } from './ffa-responses';
 import { recordRegiEntry } from '../data/regi-approved';
 import { takeFarewellGift, resolveFarewellGift } from '../data/field-setter-reductions';
 import { warnIncomingOpponents } from '../data/warned-moves';
@@ -143,6 +145,7 @@ export class BattleActions {
 			throw new Error(`Invalid switch position ${pos} / ${side.active.length}`);
 		}
 		const oldActive = side.active[pos];
+		const coveringSwitch = !isDrag && !sourceEffect && oldActive?.hp > 0 && oldActive.hp * 2 <= oldActive.maxhp;
 		let brokeTransferredSubstitute = false;
 		const unfaintedActive = oldActive?.hp ? oldActive : null;
 		if (unfaintedActive) {
@@ -368,6 +371,7 @@ export class BattleActions {
 			pokemon.side.send('-message', `${pokemon.name} entered disguised as ${disguise}.`);
 		}
 		if (brokeTransferredSubstitute) this.battle.add('-end', pokemon, 'Substitute');
+		if (coveringSwitch && pokemon.hasAbility('rearguard')) pokemon.addVolatile('rearguard');
 		if (isDrag && this.battle.gen === 2) pokemon.draggedIn = this.battle.turn;
 		pokemon.previouslySwitchedIn++;
 
@@ -531,6 +535,11 @@ export class BattleActions {
 		}
 
 		move.isExternal = externalMove;
+		if (!externalMove && pokemon.volatiles['retaliatewindow']) {
+			move.retaliateResponse = this.battle.crossfireActive && move.id === 'retaliate' &&
+				pokemon.volatiles['retaliatewindow'].sides.length >= 2;
+			pokemon.removeVolatile('retaliatewindow');
+		}
 
 		this.battle.setActiveMove(move, pokemon, target);
 
@@ -581,6 +590,9 @@ export class BattleActions {
 				sourceEffect = this.dex.conditions.get('lockedmove');
 			}
 			pokemon.moveUsed(move, targetLoc);
+			if (typeof moveOrMoveName !== 'string' && (moveOrMoveName as ActiveMove).corneredPriority) {
+				pokemon.removeVolatile('corneredinstinctready');
+			}
 		}
 
 		// Dancer Petal Dance hack
@@ -625,13 +637,16 @@ export class BattleActions {
 		const pendingZTerrain =
 			(move as ActiveMove & { pendingZTerrain?: [string, number] }).pendingZTerrain ||
 			(oldActiveMove as ActiveMove & { pendingZTerrain?: [string, number] }).pendingZTerrain;
-		const preserveNativeSubzeroTerrain =
-			pendingZTerrain?.[0] === 'snowymountainterrain' &&
-			['watersurfaceterrain', 'murkwatersurfaceterrain'].includes(terrainBeforeMove);
+		const preserveNativeTerrain =
+			(pendingZTerrain?.[0] === 'snowymountainterrain' &&
+				['watersurfaceterrain', 'murkwatersurfaceterrain'].includes(terrainBeforeMove)) ||
+				(terrainBeforeMove === 'mountainterrain' && ['subzeroslammer', 'infernooverdrive'].includes(move.id)) ||
+				(terrainBeforeMove === 'snowymountainterrain' && move.id === 'infernooverdrive') ||
+				(terrainBeforeMove === 'volcanictopterrain' && ['subzeroslammer', 'oceanicoperetta'].includes(move.id));
 		if (
 			moveDidSomething &&
 			pendingZTerrain &&
-			!preserveNativeSubzeroTerrain &&
+			!preserveNativeTerrain &&
 			!(move as any).frozenAuraPromoted
 		) {
 			const [terrain, duration] = pendingZTerrain;
@@ -1477,6 +1492,7 @@ export class BattleActions {
 				}
 				if (broke) {
 					if (move.id === 'feint') {
+						if (this.battle.gen === 9) target.getMoveHitData(move).feintBrokeProtection = true;
 						this.battle.add('-activate', target, 'move: Feint');
 					} else {
 						this.battle.add('-activate', target, `move: ${move.name}`, '[broken]');
@@ -1918,6 +1934,8 @@ export class BattleActions {
 			if ((move as any).starBoxerSecondaryTargets)
 				this.secondaries((move as any).starBoxerSecondaryTargets, pokemon, move, move);
 		}
+		finishCorneredAttack(move);
+		finishResponseMove(pokemon, move);
 		// hit is 1 higher than the actual hit count
 		if (hit === 1) return damage.fill(false);
 		if (nullDamage) damage.fill(false);
@@ -2018,8 +2036,7 @@ export class BattleActions {
 		if (
 			move.angeFlower ||
 			(move as any).mycelialBond ||
-			(move as any).twinFang ||
-			(move as any).wraithProcession
+			(move as any).twinFang
 		)
 			return null;
 		if (hit > targetHits || move.multihitType === 'starboxer') return null;
@@ -2142,7 +2159,7 @@ export class BattleActions {
 		// 2. call to this.battle.spreadDamage
 		const calculatedDamage = damage.slice();
 		const crescentSubHits = targets.map(t => t && hasCrescentSubDamage(t, move));
-		damage = this.battle.spreadDamage(damage, targets, pokemon, move);
+		damage = this.battle.spreadDamage(damage, targets, pokemon, move, false, isSecondary || isSelf ? undefined : move);
 
 		for (const i of targets.keys()) {
 			if (crescentSubHits[i] && !damage[i] && damage[i] !== 0) {
@@ -2340,8 +2357,15 @@ export class BattleActions {
 
 			if (target) {
 				if (moveData.boosts && !target.fainted) {
+					let boosts = moveData.boosts;
+					if (
+						(this.battle.gen === 9 && move.id === 'skittersmack' && isSecondary && boosts.spa === -1) ||
+						(move.id === 'nobleroar' && moveData === move && target.getMoveHitData(move).nobleRoarEcho)
+					) {
+						boosts = target.getStat('atk') >= target.getStat('spa') ? { atk: -1 } : { spa: -1 };
+					}
 					hitResult = this.battle.boost(
-						moveData.boosts,
+						boosts,
 						target,
 						source,
 						move,
@@ -2510,8 +2534,7 @@ export class BattleActions {
 		// Split-hit abilities split damage, not Armor Cannon's self-drop or other self effects.
 		if (
 			((move as any).mycelialBond ||
-				(move as any).twinFang ||
-				(move as any).wraithProcession) &&
+				(move as any).twinFang) &&
 				move.hit > 1
 		)
 			return;
@@ -2586,7 +2609,6 @@ export class BattleActions {
 				)?.slice() || [],
 			);
 			for (const secondary of secondaries) {
-				if ((move as any).wraithProcession && move.hit > 1 && secondary.self) continue;
 				if (target && !secondary.self && adaptiveKnownMove(target, source, move)) continue;
 				// Hydra Bond repeats stat-boost effects with their normal chance, but not other effects.
 				const repeatsOnHydraFollowUp = secondary.boosts || secondary.self?.boosts;
@@ -2603,7 +2625,20 @@ export class BattleActions {
 					chance = Math.min(chance ?? 100, 50);
 				}
 				if (chance === undefined || secondaryRoll < (secondaryOverflow ? chance % 256 : chance)) {
-					this.moveHit(target, source, move, secondary, true, isSelf);
+					const effect = target && !isSelf ? shieldSecondary(target, source, move, secondary) : secondary;
+					if (!effect) continue;
+					const guard = target && !isSelf && target.volatiles.rearguard;
+					if (guard && target && target.volatiles.crossfirecount?.sides[1] === source.side.id &&
+						target.hasAbility('rearguard')) {
+						guard.secondarySource = source;
+						try {
+							this.moveHit(target, source, move, effect, true, isSelf);
+						} finally {
+							delete guard.secondarySource;
+						}
+					} else {
+						this.moveHit(target, source, move, effect, true, isSelf);
+					}
 				}
 			}
 		}
@@ -3025,14 +3060,6 @@ export class BattleActions {
 			if (move.angeFlower && move.hit > 1 && typeof damage === 'number' && damage > 0) {
 				damage = Math.max(1, this.battle.modify(damage, 0.25));
 			}
-			if (
-				(move as any).wraithProcession &&
-				move.hit > 1 &&
-				typeof damage === 'number' &&
-				damage > 0
-			) {
-				damage = Math.max(1, this.battle.modify(damage, 0.5));
-			}
 			return guardFixedDamage(this.battle, damage, source, target, move);
 		}
 
@@ -3343,8 +3370,6 @@ export class BattleActions {
 			}
 			this.battle.debug(`Spread modifier: ${spreadModifier}`);
 			baseDamage = this.battle.modify(baseDamage, spreadModifier);
-		} else if ((move as any).wraithProcession && move.hit > 1) {
-			baseDamage = this.battle.modify(baseDamage, 0.5);
 		} else if (
 			(move.multihitType === 'parentalbond' || move.multihitType === 'hydrabond') &&
 			move.hit > 1

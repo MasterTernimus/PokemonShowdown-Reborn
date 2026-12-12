@@ -30,7 +30,8 @@ export function publicFieldGuide() {
 		.fields.filter(f => f.id)
 		.map(field => ({
 			...field,
-			name: field.id === 'adriennterrain' ? 'Adrienn Mixed Field' : field.name,
+			name: field.id === 'skyterrain' ? 'Sky Field' : field.id === 'volcanictopterrain' ? 'Volcanic Top' :
+			field.id === 'adriennterrain' ? 'Adrienn Mixed Field' : field.name,
 			kind: 'field',
 			group: fieldGuideGroup(field.id),
 			groupingNote: FieldGuideGroupingNotes[field.id] || '',
@@ -341,7 +342,7 @@ function fieldReferenceDetails(field: string) {
 						notes = [
 							'Becomes ' +
 							mapping.pulse +
-							'. An active aura overrides its type. Only Electric, Grassy, Misty, Psychic and Rainbow full fields activate its separate doubled-power check, with no aura and no adaptive protection on the target.',
+							'. An active aura overrides its type. Only Electric, Grassy, Misty, Psychic, Mountain, Snowy Mountain, Sky, Volcanic Top and Rainbow full fields activate its separate doubled-power check, with no aura and no adaptive protection on the target.',
 						];
 					if (id === 'secretpower' && FieldSecretPowerNotes[field])
 						notes = [FieldSecretPowerNotes[field]];

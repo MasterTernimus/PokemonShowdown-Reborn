@@ -78,9 +78,20 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 	add('icyterrain', 'previous', 'Scald, Steam Eruption, Hydro Steam', '2 uses total', 'Restores the field underneath; otherwise creates Water Surface.', ['watersurfaceterrain']);
 	add('icyterrain', 'previous', 'Matcha Gotcha', '1 use', 'Restores the field underneath; otherwise creates Water Surface.', ['watersurfaceterrain']);
 	add('icyterrain', 'previous', 'Infernal Rage', '1 qualifying hit', 'Restores the field underneath; otherwise creates Cave.', ['caveterrain']);
-	add('mountainterrain', 'snowymountainterrain', 'Blizzard, Glaciate, Subzero Slammer');
-	add('mountainterrain', 'snowymountainterrain', 'Hail', '3 turns from a fresh field', 'After a non-hail turn, needs 2 consecutive hail checks instead.');
-	add('snowymountainterrain', 'mountainterrain', fire + ', Fire-type Max move');
+	add('mountainterrain', 'snowymountainterrain', 'Blizzard, Glaciate, Subzero Slammer, Mountain Gale');
+	add('mountainterrain', 'snowymountainterrain', 'Hail or snow', '2 turns total', 'Clear turns preserve progress while Mountain remains active.');
+	add('mountainterrain', 'volcanictopterrain', 'Lava Plume, Magma Drift, Eruption, Inferno Overdrive');
+	add('mountainterrain', 'skyterrain', 'Fly, Bounce', 'Attack turn');
+	add('snowymountainterrain', 'mountainterrain', fire.slice('Eruption, '.length) + ', Burning Jealousy, Raging Fury, Fire-type Max move');
+	add('snowymountainterrain', 'volcanictopterrain', 'Eruption, Magma Drift');
+	add('snowymountainterrain', 'skyterrain', 'Fly, Bounce', 'Attack turn');
+	add('volcanictopterrain', 'mountainterrain', 'Blizzard, Glaciate, Subzero Slammer, Mountain Gale', '1 use', 'Water moves only create steam.');
+	add('volcanictopterrain', 'skyterrain', 'Fly, Bounce', 'Attack turn');
+	add('skyterrain', 'mountainterrain', 'Ingrain, Thousand Arrows, Smack Down, Grav Apple, Gravity');
+	add('skyterrain', 'mountainterrain', 'Defog', '1 successful use');
+	add('skyterrain', 'mountainterrain', 'Heavy Slam, Anchor Shot, Thousand Waves', '1 successful hit');
+	add('skyterrain', 'mountainterrain', 'Rock Tomb, Whirlwind', '2 grounding points', 'Mix Rock Tomb hits and successful Whirlwind switches from either side.');
+	add('skyterrain', 'mountainterrain', 'Sandstorm', '2 consecutive turns', 'Separate from grounding points.');
 	add('snowymountainterrain', 'mountainterrain', 'Infernal Rage', '1 qualifying hit');
 	add('snowyterrain', 'previous', fire, '1 successful use', 'Reveals the field underneath; otherwise clears the field.');
 	add('forestterrain', 'burningterrain', fire, '1 use', 'Rain together with Water Sport blocks ignition.');
@@ -133,7 +144,7 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 	add('infernaleclipseterrain', 'rifteclipseterrain', 'Surf, Muddy Water, Sparkling Aria, Water Pledge, Blizzard, Chilling Water, Hydro Pump, Sheer Cold', '2 cooling points', 'Each adds 1; heating removes cooling progress.');
 	add('infernaleclipseterrain', 'rifteclipseterrain', 'Glaciate, Water Spout, Hydro Vortex, Oceanic Operetta, Subzero Slammer', '1 use', 'Adds 2 cooling points.');
 	add('infernaleclipseterrain', 'coldeclipseterrain', 'Glaciate or Sheer Cold with Frozen Aura', '1 use', 'Consumes the aura and adds two turns to a temporary field timer.');
-	add('infernaleclipseterrain', 'volcanicterrain', 'Purify, Judgment, Origin Pulse', '1 successful use', 'Permanent Volcanic with Cave underneath.');
+	add('infernaleclipseterrain', 'volcanictopterrain', 'Purify, Judgment, Origin Pulse', '1 successful use', 'Permanent Volcanic Top.');
 	for (const field of ['coldeclipseterrain', 'infernaleclipseterrain']) {
 		add(field, 'starlightarenaterrain', 'Geomancy, Light of Ruin', '1 successful use',
 			'Creates permanent Starlight Arena.');

@@ -2,7 +2,7 @@
 'use strict';
 const assert = require('assert').strict, common = require('../../common');
 const { Dex } = require('../../../dist/sim');
-const grants = { vikavolt: 'rechargerelay', jellicent: 'regenerator', jellicentazzy: 'regenerator', pinsir: 'hypercutter', hariyama: 'thickfat', drednaw: 'lockjaw', mudsdale: 'stamina', seismitoad: 'mirechorus' };
+const grants = { vikavolt: 'rechargerelay', jellicent: 'waterabsorb', jellicentazzy: 'waterabsorb', pinsir: 'hypercutter', hariyama: 'thickfat', drednaw: 'lockjaw', mudsdale: 'stamina', seismitoad: 'mirechorus' };
 let battle;
 function setup(species, ability = 'No Ability', doubles = false) {
 	const mon = (species = 'Mew', ability = 'No Ability') => ({ species, ability, moves: ['splash', 'voltswitch', 'uturn', 'forcepalm'] });
@@ -34,11 +34,11 @@ describe('Approved custom-only signature passives', () => {
 	});
 	for (const species of ['Jellicent', 'Jellicent-Azzy']) {
 		for (const ability of ['Water Absorb', 'Cursed Body', 'Deadwater', 'Regenerator']) {
-			it(species + ' heals once when switching with ' + ability, () => {
+			it(species + ' checks switch healing with ' + ability, () => {
 				const [p] = setup(species, ability);
 				p.hp = 1000;
 				battle.makeChoices('switch 2', 'move 1');
-				assert.equal(p.hp, 1000 + Math.floor(p.baseMaxhp / 3));
+				assert.equal(p.hp, 1000 + (ability === 'Regenerator' ? Math.floor(p.baseMaxhp / 3) : 0));
 			});
 		}
 		it(species + ' Deadwater boosts Water and Ghost only against statused foes', () => {

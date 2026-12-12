@@ -49,7 +49,7 @@ const AdditionalDisplayComponents: { [id: string]: string[] } = {
 	surgeconduit: ['bruteforce', 'shadowshield'],
 	duskdrive: ['precision', 'opportunist', 'battlefervor'],
 	layeredcoat: ['furcoat', 'overcoat'],
-	empress: ['queenlymajesty', 'royaldecree'],
+	empress: ['royaldecree', 'longreach'],
 	imperialprincess: ['striker', 'vitalspirit', 'moxie'],
 	loyalguard: ['friendguard', 'guarddog', 'intimidate'],
 	frostsiren: ['refrigerate', 'forewarn', 'dryskin'],

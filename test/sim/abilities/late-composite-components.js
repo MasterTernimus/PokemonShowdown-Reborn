@@ -24,7 +24,7 @@ describe('Late composite components preserve full local behavior', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('Heat Coil inherits Long Reach contact protection without removed bonuses', () => {
+	it('Heat Coil inherits Long Reach contact protection and Mountain damage', () => {
 		const [p, q] = setup('Heat Coil');
 		assert.equal(p.boosts.accuracy, 0);
 		const move = modify(p, q, 'tackle');
@@ -35,7 +35,7 @@ describe('Late composite components preserve full local behavior', () => {
 		battle.field.terrain = 'rockyterrain';
 		assert.equal(modify(p, q, 'tackle').accuracy, 100);
 		battle.field.terrain = 'mountainterrain';
-		assert.equal(battle.runEvent('BasePower', p, q, move, 1000), 1000);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 1000), 1500);
 		assert.equal(battle.runEvent('ModifyCritRatio', p, q, move, 0), 0);
 	});
 	it('Heat Coil Long Reach stops through suppression', () => {

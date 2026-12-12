@@ -203,7 +203,7 @@ describe('Approved roster expansion and component search', () => {
 		hit('xscissor', p, foe);
 		assert.equal(foe.hp, before);
 	});
-	it('Tangrowth applies both components and Root Entanglement cures an ally while switching out', () => {
+	it('retains Living Tangle contact effects and gives Root Entanglement no switch healing', () => {
 		let [p, , foe] = make('Tangrowth', 'Living Tangle');
 		p.hp -= 80;
 		hit('tackle', foe, p);
@@ -217,16 +217,17 @@ describe('Approved roster expansion and component search', () => {
 		p.hp -= 100;
 		const before = p.hp;
 		battle.runEvent('SwitchOut', p);
-		assert(p.hp > before);
+		assert.equal(p.hp, before);
 		assert.equal(ally.status, 'brn');
 	});
-	it('Encore Aria grants entry Safeguard; Void Omen wards only one ally drop', () => {
+	it('Encore Aria never starts Safeguard; Void Omen wards only one ally drop', () => {
 		let [p, , foe] = make('Primarina', 'Encore Aria', 'Shield Dust');
 		const acid = battle.dex.getActiveMove('acid');
 		acid.target = 'normal';
 		acid.secondaries = [{ chance: 100, boosts: { spd: -1 } }];
 		hit(acid, p, foe);
-		assert.equal(p.side.sideConditions.safeguard.duration, 5);
+		assert(!p.side.sideConditions.safeguard);
+		p.side.addSideCondition('safeguard', p);
 		p.side.sideConditions.safeguard.duration = 2;
 		foe.setAbility('No Ability');
 		hit(acid, p, foe);

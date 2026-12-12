@@ -528,8 +528,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: '1.3x power against targets that have not moved or are switching.',
 	},
 	wildspirit: {
-		desc: 'On entry, its accuracy rises by 1 stage. During its first turn out, its attacks are guaranteed to critical hit. It takes 30% less damage from attacks.',
-		shortDesc: '+1 accuracy on entry; first-turn critical hits; takes 30% less attack damage.',
+		desc: 'On entry, its accuracy rises by 1 stage. During its first turn out, its attacks are guaranteed to critical hit. It takes 10% less damage from attacks.',
+		shortDesc: '+1 accuracy on entry; first-turn critical hits; takes 10% less attack damage.',
 	},
 	anticipation: {
 		desc: 'On entry, reveals opposing Illusions and one super-effective damaging move or OHKO threat. Until it switches out, takes 25% less damage from the revealed move used by opponents; OHKO moves are not reduced. This replaces weaker Forewarn damage protection rather than stacking with it. If no threat is found, Psychic Terrain grants +2 Sp. Atk.',
@@ -1273,8 +1273,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Allies take 25% less attack damage; Team protection from attraction and move restrictions — Other allies take 25% less attack damage. Holder and allies have Aroma Veil protection.',
 	},
 	friendguard: {
-		desc: 'Allies take 25% less attack damage; this does not protect the holder.',
-		shortDesc: 'Allies take 25% less attack damage.',
+		desc: 'Allies take 25% less attack damage. Once per entry, the holder heals 1/8 max HP after surviving a second FFA attacker in one turn. In singles or the final FFA duel it instead heals 1/16 after an attack drops it from above one quarter HP to one quarter or less.',
+		shortDesc: 'Allies take 25% less attack damage. Once per entry, heals under crossfire or at low HP in singles.',
 	},
 	verdanthospitality: {
 		desc: November16BalanceDescriptions.verdanthospitality.desc,
@@ -1299,9 +1299,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Doubles Defense.',
 	},
 	galewings: {
-		desc: 'Flying moves gain +1 priority at 75% HP or more. During unsuppressed Strong Winds, all moves gain +1 priority at any HP.',
+		desc: 'Flying moves gain +1 priority at 75% HP or more. Sky always grants Flying priority. Strong Winds grant it at any HP on Mountain, Snowy Mountain and Volcanic Top, and to all moves elsewhere.',
 		shortDesc:
-			'Flying moves gain +1 priority at 75% HP or more. During unsuppressed Strong Winds, all moves gain +1 priority at any HP.',
+			'Flying moves gain +1 priority at 75% HP or more. Sky always grants Flying priority. Strong Winds grant it at any HP on Mountain, Snowy Mountain and Volcanic Top, and to all moves elsewhere.',
 	},
 	wingedwraith: {
 		desc: 'Infiltrator bypasses Substitute and opposing screens, Safeguard and Mist. Merciless makes attacks critical hits against poisoned foes and on its corrosive fields. On Chessboard, its critical-hit rate rises as the target loses HP.',
@@ -2389,7 +2389,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Absorbs Fire for +2 Defense; hot fields raise Defense.',
 	},
 	stormsovereign: {
-		desc: "On entry, summons replaceable Strong Winds for 8 turns. Flying moves gain +1 priority at 75% HP or more. During unsuppressed Strong Winds, all moves gain +1 priority at any HP. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Moves cannot miss.",
+		desc: "On entry, summons replaceable Strong Winds for 8 turns. Flying moves gain +1 priority at 75% HP or more. Sky always grants Flying priority. Strong Winds grant it at any HP on Mountain, Snowy Mountain and Volcanic Top, and to all moves elsewhere. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Moves cannot miss.",
 		shortDesc: 'Summons 8-turn Strong Winds; Flying priority; accuracy protection; moves never miss.',
 	},
 	forewarn: {
@@ -2405,11 +2405,11 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: "Blocks other Pokemon's stat drops; Volcanic/Dragon's Den entry boosts attacks.",
 	},
 	windpower: {
-		desc: 'Absorbs wind moves for +1 Sp. Atk. Gains +1 Sp. Atk when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn.',
+		desc: 'Absorbs wind moves for +1 Sp. Atk. Gains +1 Sp. Atk when Tailwind starts on its side or it enters during Tailwind. Strong Winds grant +1 Sp. Atk per turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.',
 		shortDesc: 'Absorbs wind; Tailwind/Strong Winds raise Sp. Atk.',
 	},
 	windrider: {
-		desc: 'Absorbs wind moves for +1 Attack. Gains +1 Attack when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn.',
+		desc: 'Absorbs wind moves for +1 Attack. Gains +1 Attack when Tailwind starts on its side or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.',
 		shortDesc: 'Absorbs wind; Tailwind/Strong Winds raise Attack.',
 	},
 	wonderskin: {
@@ -2919,9 +2919,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Ice HP hits clear own Stealth Rock and one Spikes layer once per turn.',
 	},
 	evaporate: {
-		desc: 'Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. On entry, ends ordinary rain but not Primordial Sea. Once per stay, ending rain or absorbing Water grants one Steam Veil; the next damaging special HP hit deals 0.75x damage and consumes it. It cannot stack or refresh within that stay.',
-		shortDesc:
-			'Absorbs Water; ends ordinary rain; once per stay, ending rain or absorbing Water gives a special-hit veil.',
+		desc: 'Ends ordinary rain on entry. Clearing rain grants a Steam Veil once per stay, reducing the next special hit by 25%.',
+		shortDesc: 'Ends ordinary rain on entry and takes 25% less damage from the next special hit.',
 	},
 	pressurekiln: {
 		desc: 'Stores half the actual HP damage from opposing direct moves, up to 1/4 max HP. Its next Fire attack dealing opposing HP damage consumes the reservoir and heals the stored amount. Residual, recoil, ally and Substitute-only damage do not fill it. Switching clears storage.',
@@ -3308,9 +3307,9 @@ AbilityDescriptionOverrides.rousingfeast = {
 };
 
 AbilityDescriptionOverrides.windpower = {
-	desc: 'Absorbs wind moves for +1 Sp. Atk. Gains +1 Sp. Atk when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn. Successfully establishing Tailwind itself also clears its own confusion and negative accuracy stages, preserving positive accuracy.',
+	desc: 'Absorbs wind moves for +1 Sp. Atk. Gains +1 Sp. Atk when Tailwind starts on its side or it enters during Tailwind. Strong Winds grant +1 Sp. Atk per turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. Successfully establishing Tailwind itself also clears its own confusion and negative accuracy stages, preserving positive accuracy.',
 	shortDesc:
-		'Absorbs wind for Sp. Atk; Tailwind and Strong Winds boost it. Its successful Tailwind also clears confusion/accuracy drops.',
+		'Absorbs wind for Sp. Atk. Tailwind raises Sp. Atk.',
 };
 
 AbilityDescriptionOverrides.silkward = {
@@ -4158,7 +4157,7 @@ AbilityDescriptionOverrides.spiralevolution.desc +=
 
 Object.assign(AbilityDescriptionOverrides, {
 	freeflight: {
-		desc: 'Full local Wind Power and Moxie. Absorbs wind moves for +1 Sp. Atk. Tailwind activation or entry under Tailwind grants +1 Sp. Atk. Strong Winds grants +1 Attack and Sp. Atk each turn. Successfully setting its own Tailwind clears confusion and negative accuracy stages. Gains +1 Attack for each Pokemon knocked out by its move.',
+		desc: 'Full local Wind Power and Moxie. Absorbs wind moves for +1 Sp. Atk. Tailwind activation or entry under Tailwind grants +1 Sp. Atk. Strong Winds grant +1 Sp. Atk per turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. Successfully setting its own Tailwind clears confusion and negative accuracy stages. Gains +1 Attack for each Pokemon knocked out by its move.',
 		shortDesc: 'Wind Power + Moxie.',
 	},
 	entrenched: {
@@ -4670,7 +4669,7 @@ AbilityDescriptionOverrides.aevianweb = {
 
 AbilityDescriptionOverrides.longreach = {
 	shortDesc: 'Moves do not make contact.',
-	desc: 'Moves used by this Pokemon do not make contact.',
+	desc: 'Moves do not make contact. On Mountain, damaging moves gain 1.5× power.',
 };
 
 AbilityDescriptionOverrides.razorreach = {
@@ -4999,7 +4998,7 @@ AbilityDescriptionOverrides.greatmarsh = {
 
 AbilityDescriptionOverrides.armortail = {
 	shortDesc: 'Blocks opposing priority moves for allies; takes 20% less attack damage.',
-	desc: 'Protects its side from opposing priority moves. Takes 20% less attack damage; only the strongest ability/passive or Mist, Safeguard and Lucky Chant reduction applies. The damage reduction is inactive on New World, Dragon’s Den, Mountain, Holy, Haunted, Starlight Arena, Snowy Mountain and Flower Garden. Fairy Tale entry still raises Defense and Sp. Def by 1.',
+	desc: 'Protects its side from opposing priority moves. Takes 20% less attack damage; only the strongest ability/passive or Mist, Safeguard and Lucky Chant reduction applies. Fairy Tale entry still raises Defense and Sp. Def by 1.',
 };
 AbilityDescriptionOverrides.twinfocus = {
 	shortDesc: 'Psychic attacks ignore the target’s Defense and Sp. Def boosts.',
@@ -5032,7 +5031,7 @@ AbilityDescriptionOverrides.scavenger = {
 
 AbilityDescriptionOverrides.adaptivecore = {
 	shortDesc: 'Download + Defragment.',
-	desc: 'Download grants an attacking-stat boost on entry and a critical hit on its first damaging move. Defragment grants a defensive-stat boost on entry and makes its moves unable to miss. Retains their field effects.',
+	desc: 'Download grants an attacking-stat boost on entry and a critical hit on its first damaging move. Defragment raises a defense on entry and locks onto active foes. Laser Focus and Lock-On are once per battle unless rearmed. Retains their field effects.',
 };
 
 AbilityDescriptionOverrides.mossarmor = {
@@ -5238,4 +5237,4 @@ export const circuitRosterTextIds = [
 	'royalsun', 'silksights', 'pridecall', 'stormcircuit', 'waterbubble', 'vitalcircuit', 'currentcoil', 'livenet',
 ];
 AbilityDescriptionOverrides.royalsun.shortDesc = 'Drought + Supreme Overlord. Fire hits in sun build High Noon to heal the pride.';
-AbilityDescriptionOverrides.royalsun.desc += ' Once per turn in sunlight, landing a Fire attack on opposing HP advances the cycle. The first heals the user by 1/16 max HP. The second readies High Noon. The third heals the user and its active allies by 1/8 of their own max HP. Switching banks progress.';
+AbilityDescriptionOverrides.royalsun.desc += ' Once per turn in sunlight, landing a Fire attack on opposing HP advances the cycle. The first heals the user by 1/16 max HP. The second readies High Noon. The third cures the user and its active allies of major status and restores 1/8 of their own max HP. Switching banks progress.';

@@ -37,7 +37,7 @@ describe('Approved Fire Emblem signatures', () => {
 			corviknight: { 1: 'Skywarden', H: 'Steelwing Escort', S: 'Burning Quake' },
 			dusknoir: { H: 'Iron Fist' },
 			overqwil: { 1: 'Swift Venom' },
-			talonflame: { S: 'Burning Quake' },
+
 		};
 		for (let old of require('../../../artifacts/fire-emblem/before.json')) {
 			old = require('./passive-approval-overlays').snapshot(old);
@@ -46,7 +46,7 @@ describe('Approved Fire Emblem signatures', () => {
 			assert.deepEqual(
 				s.passives,
 				{
-					golisopod: ['toughclaws'],
+					golisopod: ['innerfocus'],
 					overqwil: ['aftermath'],
 					beartic: ['thickfat'],
 					corviknight: ['mirrorarmor'],
@@ -63,7 +63,7 @@ describe('Approved Fire Emblem signatures', () => {
 		['Gallade', 'Ruptured Heaven'],
 		['Skarmory', 'Burning Quake'],
 		['Corviknight', 'Burning Quake'],
-		['Talonflame', 'Burning Quake'],
+		['Talonflame', 'Scorch Sweep'],
 	])
 		it(species + ' legal signature and retained passive under suppression', () => {
 			const v = new TeamValidator('gen9nofieldsinglesgame@@@Obtainable Abilities');
@@ -331,11 +331,11 @@ describe('Retained recipient passives function under signature suppression', () 
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(q.boosts.atk, -1);
 	});
-	it('Talonflame Gale Wings still grants Flying priority under suppression', () => {
-		const [p, q] = setup('Talonflame', 'Burning Quake');
+	it('Talonflame loses selectable Gale Wings priority under suppression', () => {
+		const [p, q] = setup('Talonflame', 'Gale Wings');
 		p.addVolatile('gastroacid', q);
-		assert.deepEqual(p.getPassives(), ['galewings']);
-		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('bravebird'), 0), 1);
+		assert.deepEqual(p.getPassives(), ['flamebody']);
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('bravebird'), 0), 0);
 	});
 	it('Gallade Steadfast still boosts Speed on flinching', () => {
 		const [p, q] = setup('Gallade', 'Ruptured Heaven');

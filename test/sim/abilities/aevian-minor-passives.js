@@ -17,11 +17,40 @@ describe('Aevian passive additions and approved stats', () => {
 			for (const ability of Object.values(species.abilities))assert(!(AbilityComponents[Dex.abilities.get(ability).id] || []).includes(expected), `${species.id}: duplicated ${expected}`);
 		}
 	});
+	it('keeps both Volcarona forms at 575 BST after the same HP and Defense cuts', () => {
+		for (const [id, stats] of [
+			['volcarona', [95, 60, 80, 135, 105, 100]],
+			['volcaronaaevian', [85, 60, 80, 135, 100, 115]],
+		]) {
+			const species = Dex.species.get(id);
+			assert.deepEqual(Object.values(species.baseStats), stats, id);
+			assert.equal(species.bst, 575, id);
+		}
+	});
+	it('caps rebalanced Aevian and Rejuv forms at their counterpart’s BST while preserving their own spread', () => {
+		for (const [id, stats] of [
+			['alakazamrejuv', [75, 115, 90, 45, 85, 120]],
+			['arcanineaevian', [105, 115, 75, 95, 75, 115]],
+			['drapionrejuv', [80, 120, 100, 60, 75, 95]],
+			['druddigonrejuv', [96, 54, 86, 130, 90, 74]],
+			['glalieaevianmega', [110, 135, 105, 85, 85, 80]],
+			['sneasleraevian', [80, 120, 70, 55, 60, 125]],
+			['unfezantrejuv', [83, 120, 100, 40, 80, 102]],
+		]) {
+			const form = Dex.species.get(id);
+			const regular = Dex.species.get(id.replace(/aevian|rejuv/, ''));
+			assert.deepEqual(Object.values(form.baseStats), stats, id);
+			assert.equal(form.bst, regular.bst, id);
+			assert.notDeepEqual(form.baseStats, regular.baseStats, id);
+		}
+		assert.equal(Dex.species.get('mismagiusaevian').bst, 540);
+		assert.equal(Dex.species.get('ampharosaevian').bst, 530);
+	});
 	it('applies only the approved Aevian Glalie/Froslass stat spreads', () => {
-		const expected = { glalieaevian: [110, 110, 105, 50, 85, 40], glalieaevianmega: [110, 135, 105, 90, 85, 80], froslassaevian: [70, 70, 70, 110, 70, 110], froslassaevianmega: [70, 80, 80, 140, 100, 130] };
+		const expected = { glalieaevian: [110, 110, 105, 50, 85, 40], glalieaevianmega: [110, 135, 105, 85, 85, 80], froslassaevian: [70, 70, 70, 110, 70, 110], froslassaevianmega: [70, 80, 80, 140, 100, 130] };
 		for (const [id, stats] of Object.entries(expected)) {
 			const species = Dex.species.get(id); assert.deepEqual(Object.values(species.baseStats), stats, id);
-			assert.equal(stats.reduce((a, b) => a + b), id === 'glalieaevianmega' ? 605 : id.endsWith('mega') ? 600 : 500, id);
+			assert.equal(stats.reduce((a, b) => a + b), id.endsWith('mega') ? 600 : 500, id);
 			assert.deepEqual(species.types, id.startsWith('glalie') ? ['Grass', 'Rock'] : ['Grass', 'Water']);
 		}
 		assert.deepEqual(Object.values(Dex.species.get('glalie').baseStats), [80, 80, 85, 80, 85, 90]);

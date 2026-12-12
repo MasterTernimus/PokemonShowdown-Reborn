@@ -67,10 +67,10 @@ describe('November roster changes', () => {
 		assert.equal(p.hp, hp);
 		assert(p.volatiles.flashfire);
 	});
-	it('Liepard keeps Prankster with Alley Ambush and only powers Dark attacks against a statused foe', () => {
+	it('Liepard keeps Limber with Alley Ambush and only powers Dark attacks against a statused foe', () => {
 		const p = start(mon('Liepard', 'Alley Ambush'));
 		const q = battle.p2.active[0];
-		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('taunt'), 0), 1);
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('taunt'), 0), 0);
 		const power = move => battle.runEvent('BasePower', p, q, Dex.getActiveMove(move), 100);
 		assert.equal(power('crunch'), 100);
 		q.setStatus('par', p);

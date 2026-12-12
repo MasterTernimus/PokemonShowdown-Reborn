@@ -2,7 +2,7 @@
 const assert = require('assert').strict,
 	common = require('../../common'),
 	{ Dex } = require('../../../dist/sim');
-describe('Mega Houndoom composite and Pelipper Drizzle passive', () => {
+describe('Mega Houndoom composite and Pelipper with Drizzle', () => {
 	let b;
 	afterEach(() => {
 		b?.destroy();
@@ -98,9 +98,9 @@ describe('Mega Houndoom composite and Pelipper Drizzle passive', () => {
 		assert(!q.volatiles.healblock);
 	});
 	for (const item of ['', 'Damp Rock'])
-		it('Pelipper passive rain entry, item=' + item, () => {
-			const [p] = setup('Pelipper', 'No Ability', item);
-			assert.deepEqual(p.getPassives(), ['drizzle']);
+		it('Pelipper selected Drizzle on entry, item=' + item, () => {
+			const [p] = setup('Pelipper', 'Drizzle', item);
+			assert.deepEqual(p.getPassives(), ['hydration']);
 			assert.equal(b.field.weather, 'raindance');
 			assert.equal(b.field.weatherState.duration, item ? 8 : 5);
 			p.addVolatile('gastroacid');
@@ -109,7 +109,7 @@ describe('Mega Houndoom composite and Pelipper Drizzle passive', () => {
 			b.makeChoices('switch 2', 'move splash');
 			assert.equal(b.field.weather, 'raindance');
 		});
-	it('selected Drizzle and passive produce one rain start', () => {
+	it('selected Drizzle starts rain once', () => {
 		setup('Pelipper', 'Drizzle');
 		assert.equal(b.log.filter(l => l.startsWith('|-weather|RainDance')).length, 1);
 	});

@@ -266,15 +266,17 @@ describe('Composite ability cleanup', () => {
 		assert.deepEqual(battle.dex.species.get('Empoleon-Mega').abilities, { 0: "Imperial Eternal" });
 	});
 
-	it('should give Empress and Imperial Princess native Fighting STAB and suppress only Fairy weakness components', () => {
+	it('should give only Imperial Princess native Fighting STAB and suppress only Fairy weakness components', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
 		const source = battle.dex.species.get('Tsareena');
 		const target = battle.dex.species.get('Mew');
 		const fightingMove = battle.dex.moves.get('focusblast');
 		const poisonMove = battle.dex.moves.get('sludgebomb');
 
-		for (const id of ['empress', 'imperialprincess']) {
-			const ability = battle.dex.abilities.get(id);
+		assert.equal(battle.dex.abilities.get('empress').onModifySTAB, undefined);
+		assert.equal(battle.dex.abilities.get('empress').onEffectiveness, undefined);
+		{
+			const ability = battle.dex.abilities.get('imperialprincess');
 			assert.equal(ability.onModifySTAB.call(battle, 1, source, target, fightingMove), 1.5);
 			assert.equal(ability.onModifySTAB.call(battle, 1.5, source, target, fightingMove), undefined);
 			assert.equal(ability.onEffectiveness.call(battle, 1, target, 'Fairy', poisonMove), 0);

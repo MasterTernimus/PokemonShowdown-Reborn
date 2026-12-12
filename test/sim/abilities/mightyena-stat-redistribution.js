@@ -9,7 +9,7 @@ describe('Mightyena ordinary-form stat redistribution', () => {
 			const species = Dex.species.get(id);
 			assert.deepEqual(species.baseStats, { hp: 90, atk: 115, def: 80, spa: 75, spd: 80, spe: 110 });
 			assert.equal(species.bst, 550);
-			assert.deepEqual(species.abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Stakeout' });
+			assert.deepEqual(species.abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Stakeout', S: 'Cornered Instinct' });
 			assert.deepEqual(species.passives, ['rivalry']);
 		});
 	}

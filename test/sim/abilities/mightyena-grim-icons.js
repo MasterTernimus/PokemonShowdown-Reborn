@@ -44,7 +44,7 @@ describe('Mightyena Grim cosmetic Mega route', () => {
 			if (!row.id.startsWith('mightyena')) assert.deepEqual(s.baseStats, row.stats);
 			for (const k of ['abilities', 'types', 'passives'])
 				if (k !== 'passives' || !['mightyena', 'mightyenagrim', 'mightyenadeso'].includes(row.id))
-					assert.deepEqual(s[k], row[k]);
+					assert.deepEqual(s[k], k === 'abilities' && ['mightyena', 'mightyenagrim', 'mightyenadeso'].includes(row.id) ? { ...row[k], S: 'Cornered Instinct' } : row[k]);
 		}
 	});
 });

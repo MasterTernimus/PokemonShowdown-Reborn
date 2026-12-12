@@ -242,8 +242,8 @@ export const AuditCleanupDescriptions: { [id: string]: { shortDesc: string, desc
 		desc: 'Doubles Speed. Attacks have maximum critical-hit ratio against poisoned foes or foes with lowered Speed. Critical-hit damage uses the normal multiplier.',
 	},
 	pendulumswing: {
-		shortDesc: 'Insomnia; its own moves cannot miss.',
-		desc: 'Prevents and cures sleep, blocks Yawn, and gives Dark and Ghost attacks 1.3x power. Its own moves cannot miss.',
+		shortDesc: 'Insomnia; its damaging moves cannot miss.',
+		desc: 'Prevents and cures sleep, blocks Yawn, and gives Dark and Ghost attacks 1.3x power. Its damaging moves cannot miss.',
 	},
 	caverndrake: {
 		shortDesc: November16BalanceDescriptions.caverndrake.shortDesc,

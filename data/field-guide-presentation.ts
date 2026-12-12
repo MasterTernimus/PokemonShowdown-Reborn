@@ -3,7 +3,7 @@ export const mistBallDurationNote = 'Fairy Tale lasts 5 turns, or 8 with Amplifi
 /** Player-facing wording only. Battle rules remain in terrains, moves and Field. */
 export const FieldTransitionNotes: Record<string, string[]> = {
 	dragonsdenterrain: [
-		'To Volcanic: two cooling uses in total: Surf, Muddy Water, Blizzard or Water Pledge. The first leaves Dragon’s Den active.',
+		'To Volcanic: two cooling uses in total: Surf, Muddy Water, Mountain Gale, Blizzard or Water Pledge. The first leaves Dragon’s Den active.',
 		'To Volcanic immediately: Sparkling Aria.',
 		'To Cave immediately: one strong cooling use: Glaciate, Water Spout, Hydro Vortex, Oceanic Operetta or Subzero Slammer.',
 		'To Fairy Tale: Mist Ball. ' + mistBallDurationNote + ' Infernal Rage, Ice Spinner and Steel Roller cannot end this transition early.',
@@ -33,8 +33,10 @@ export const FieldTransitionNotes: Record<string, string[]> = {
 		'Clear the snow → successful Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate or Inferno Overdrive. Reveals the field underneath.',
 	],
 	mountainterrain: [
-		'To Snowy Mountain: Blizzard, Glaciate or Subzero Slammer.',
-		'To Snowy Mountain: sustained hail. From a fresh field, three end-of-turn checks; after a non-hail turn, two consecutive hail checks.',
+		'To Snowy Mountain → Blizzard, Glaciate, Subzero Slammer or Mountain Gale, or 2 turns of hail or snow in total. They need not be consecutive.',
+		'To Volcanic Top → Lava Plume, Magma Drift, Eruption or Inferno Overdrive.',
+		'To Sky Field → Fly or Bounce on the attack turn. Tailwind keeps Mountain.',
+		'Each transition attack gains 1.3× when the shift is possible. These changes have no timer. Leaving Mountain resets the snow count.',
 	],
 	forestterrain: [
 		'To Burning: Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate or Inferno Overdrive. Rain together with Water Sport blocks ignition.',
@@ -91,7 +93,7 @@ export const FieldTransitionNotes: Record<string, string[]> = {
 		'Reveal the field underneath → 3 drying points. Sun adds 1 per turn; harsh sun adds 3. Clears if there is no field underneath.',
 	],
 	volcanicterrain: [
-		'To Cave: one cooling or strong cooling use: Surf, Muddy Water, Blizzard, Sparkling Aria, Water Pledge, Glaciate, Water Spout, Hydro Vortex, Oceanic Operetta or Subzero Slammer. Misses, immunities and Protect still count.',
+		'To Cave: one cooling or strong cooling use: Surf, Muddy Water, Mountain Gale, Blizzard, Sparkling Aria, Water Pledge, Glaciate, Water Spout, Hydro Vortex, Oceanic Operetta or Subzero Slammer. Misses, immunities and Protect still count.',
 		'To Cave: two uses in total of Sand Tomb, Scorching Sands, Sandsear Storm, Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Razor Wind, Tailwind, Twister, Whirlwind, Water Sport, Sludge Wave or G-Max Wind Rage.',
 		'To Cave: Continental Crush, Supersonic Skystrike or Acid Downpour once; ordinary rain or sandstorm at turn end also works.',
 		'To Dragon’s Den: Dragon Pulse or Dragon Energy twice in total; Devastating Drake, Draco Meteor or Core Enforcer once. Dragon Rend changes it after damaging an enemy or its Substitute. This progress is separate from cooling.',

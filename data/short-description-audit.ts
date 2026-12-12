@@ -23,7 +23,7 @@ export const ShortDescriptionAudit: Record<string, string> = {
 	"matriarchsvigil": "Thick Fat + Aroma Veil + Friend Guard; once per entry, crossing half HP grants the injured self/adjacent ally +1 Def/SpD.",
 	"ange": "Fairy Aura.",
 	"lunardread": "Dishearten + Insomnia + Pressure.",
-	"encorearia": "Serene Grace; entry grants team Safeguard for at least 5 turns.",
+	"encorearia": "Serene Grace. Primarina turns Sparkling Aria into Tide Aria, which spares allies.",
 	"voidguile": "Magician + Infiltrator.",
 	"silentreprisal": "Soundproof + Anticipation.",
 	"hauntingveil": "Cursed Body + Infiltrator.",

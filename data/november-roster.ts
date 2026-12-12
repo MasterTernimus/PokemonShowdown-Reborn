@@ -11,7 +11,7 @@ export const NovemberRosterPassives: { [id: string]: string[] } = {
 	bronzongrejuv: ['heatproof'],
 	toxicroakdeso: ['anticipation'],
 	lumineon: ['stormdrain'],
-	tangrowth: ['regenerator'],
+	tangrowth: ['chlorophyll'],
 	froslassaevian: ['levitate'],
 	stoutland: ['sandrush'],
 	excadrill: ['toughclaws'],
@@ -27,7 +27,7 @@ export const NovemberRosterPassives: { [id: string]: string[] } = {
 };
 export const NovemberRosterSlots: { [id: string]: { [slot: string]: string } } = {
 	dodrio: { 0: 'Hydra Bond' },
-	tangrowth: { 1: 'Stamina' },
+	tangrowth: { 0: 'Regenerator', 1: 'Stamina' },
 	stoutland: { 0: 'Loyal Guard', 1: 'Sworn Duty' },
 	ludicolo: { H: 'Rain Rhythm' },
 	shiftry: { H: 'Gale Fan' },

@@ -38,7 +38,7 @@ describe('Torterra-Rift and Mountain Rift', () => {
 		assert(torterra.hasAbility('selfsufficient'));
 		const move = battle.dex.getActiveMove('tackle');
 		assert.equal(battle.runEvent('CriticalHit', torterra, battle.p2.active[0], move), false);
-		assert.equal(battle.runEvent('ModifyDamage', battle.p2.active[0], torterra, move, 100), 100);
+		assert.equal(battle.runEvent('ModifyDamage', battle.p2.active[0], torterra, move, 100), 80);
 		assert.equal(battle.field.terrain, 'mountainterrain');
 		assert.equal(battle.field.terrainState.duration, 4);
 		assert.match(battle.log.join('\n'), /created Mountain Field for 5 turns/);

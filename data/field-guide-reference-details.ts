@@ -429,3 +429,37 @@ for (const [move, profile] of Object.entries(CharacterMoveProfiles)) {
 		CheckedFieldReferences[field].moves[move] = [effect];
 	}
 }
+
+const summitTailwind = ['Tailwind lasts 6 turns and sets Strong Winds for 6 turns.'];
+CheckedFieldReferences.skyterrain = {
+	moves: {
+		tailwind: ['Tailwind lasts 8 turns and sets Strong Winds for 8 turns.'],
+		snowscape: ['Starts snow for 8 turns.'],
+	},
+};
+CheckedFieldReferences.volcanictopterrain = {
+	moves: { tailwind: summitTailwind, snowscape: ['Snow cannot start here.'] },
+};
+CheckedFieldReferences.snowymountainterrain ??= {};
+Object.assign(CheckedFieldReferences.snowymountainterrain, {
+	abilities: {
+		...CheckedFieldReferences.snowymountainterrain.abilities,
+		icebody: ['Heals 1/16 HP per turn plus another 1/16 in hail or snow.'],
+		snowcloak: ['Incoming accuracy is multiplied by 0.8, even in clear weather.'],
+		galewings: ['Flying moves get +1 priority at any HP in Strong Winds.'],
+		windpower: ['Gains +1 Sp. Atk when allied Tailwind starts and each turn in Strong Winds.'],
+		windrider: ['Gains +1 Attack when allied Tailwind starts and each turn in Strong Winds.'],
+	},
+	moves: {
+		...CheckedFieldReferences.snowymountainterrain.moves,
+		bleakwindstorm: ['Strong Winds give 1.5× for the named move and 1.5× for special Flying, alongside the field’s Flying bonus.'],
+		wildboltstorm: ['Strong Winds give 1.5× for the named move.'],
+		tailwind: summitTailwind,
+		snowscape: ['Starts snow for 8 turns.'],
+	},
+	items: {
+		...CheckedFieldReferences.snowymountainterrain.items,
+		empoleoncrest: ['Doubles Empoleon’s Speed here. Does not stack with Slush Rush.'],
+		castformcrest: ['Doubles Snowy Castform’s Speed here. Does not stack with Slush Rush.'],
+	},
+});

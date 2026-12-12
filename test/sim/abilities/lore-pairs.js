@@ -258,9 +258,11 @@ describe('Lore partnership reworks', () => {
 		assert(p.getPassives().includes('magicbounce'));
 		field('psychicterrain', p); assert.equal(hit(p, t, 'quickattack').damage, 0);
 	});
-	it('Remembered Flame retains Flash Fire/Download, charges from Extreme Speed and spends on a miss', () => {
+	it('Remembered Flame grants Download and the charge while Arcanine supplies Flash Fire', () => {
 		const [p, t] = start('Arcanine', 'Remembered Flame');
-		assert(p.hasAbility('download') && p.hasAbility('flashfire'));
+		assert(p.hasAbility('download'));
+		assert(!p.hasAbility('flashfire'));
+		assert(p.getPassives().includes('flashfire'));
 		assert.equal(hit(t, p, 'ember').damage, 0); assert(p.volatiles.flashfire);
 		// The local Download makes the first attack a critical hit; compare later attacks.
 		hit(p, t, 'ember');

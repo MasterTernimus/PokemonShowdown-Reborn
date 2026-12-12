@@ -19,26 +19,26 @@ describe('Approved birds, Solar Power, Iron Mountain and Mega Banette', () => {
 		b.randomChance = (n, d) => n >= d;
 		return [b.p1.active[0], b.p2.active[0]];
 	}
-	for (const ability of ['Updraft', 'Infiltrator', 'Wind Power']) it('Pidgeot pairs passive Gale Wings with ' + ability, () => {
+	for (const ability of ['Updraft', 'Gale Wings', 'Wind Power']) it('Pidgeot pairs passive Infiltrator with ' + ability, () => {
 		const [p, q] = setup('Pidgeot', ability);
-		assert.deepEqual(p.getPassives(), ['galewings']);
-		assert.deepEqual(p.species.abilities, { 0: 'Updraft', 1: 'Infiltrator', H: 'Wind Power' });
+		assert.deepEqual(p.getPassives(), ['infiltrator']);
+		assert.deepEqual(p.species.abilities, { 0: 'Updraft', 1: 'Gale Wings', H: 'Wind Power' });
 		assert.deepEqual(Dex.species.get('pidgeotmega').passives, ['noguard']);
 		const priority = () => b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('airslash'), 0);
 		p.hp = p.maxhp * 0.75;
-		assert.equal(priority(), 1);
+		assert.equal(priority(), Number(ability === 'Gale Wings'));
 		p.hp--;
 		assert.equal(priority(), 0);
 		p.hp = p.maxhp;
 		q.addVolatile('substitute');
 		const hp = q.hp;
 		b.actions.useMove(Object.assign(Dex.getActiveMove('airslash'), { accuracy: true }), p, { target: q });
-		assert.equal(q.hp < hp, ability === 'Infiltrator');
+		assert(q.hp < hp);
 	});
-	it('Pelipper has Hydration, Drizzle passive and retains Rain Courier', () => {
-		const [p] = setup('Pelipper', 'Hydration');
-		assert.deepEqual(p.species.abilities, { 0: 'Accumulation', 1: 'Hydration', H: 'Rain Courier' });
-		assert.deepEqual(p.getPassives(), ['drizzle']);
+	it('Pelipper has passive Hydration, selectable Drizzle and retains Rain Courier', () => {
+		const [p] = setup('Pelipper', 'Drizzle');
+		assert.deepEqual(p.species.abilities, { 0: 'Accumulation', 1: 'Drizzle', H: 'Rain Courier' });
+		assert.deepEqual(p.getPassives(), ['hydration']);
 		assert.equal(b.field.weather, 'raindance');
 		p.hp = 2400;
 		p.setStatus('par', b.p2.active[0]);

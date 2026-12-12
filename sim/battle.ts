@@ -12,6 +12,8 @@ import { finishRotomEjections } from '../data/rotom-eject';
 import { RipenSeedItems } from '../data/ripen-seeds';
 import { replaceFalseSalvationBoosts } from '../data/jackpot-salvation';
 import { recordFinisherKO } from './finisher-cost';
+import { crossfireReduction, crossfireTier, recordAttack } from './crossfire';
+import { recordResponseHit } from './ffa-responses';
 import { recordRechargeKO } from './recharge';
 import { passiveEffect, passiveState, thematicPassives } from './species-passives';
 import { resolveBurrowAmbush } from '../data/queued-abilities-approved';
@@ -202,6 +204,7 @@ export class Battle {
 
 	requestState: RequestState;
 	turn: number;
+	crossfireActive = false;
 	midTurn: boolean;
 	started: boolean;
 	ended: boolean;
@@ -2368,6 +2371,18 @@ export class Battle {
 			side = null;
 		}
 		this.winner = side ? side.name : '';
+		if (side && this.field.isTerrain('snowymountainterrain')) {
+			for (const winner of [side, side.allySide]) {
+				for (const p of winner?.pokemon || []) {
+					if (p.hp && !p.item && p.hasAbilityOrPassive('ballfetch')) {
+						// Rewards also go to benched winners. setItem is restricted to active battlers.
+						p.item = 'snowball' as ID;
+						p.itemState = this.initEffectState({ id: p.item, target: p });
+						this.add('-item', p, 'Snowball', '[from] ability: Ball Fetch');
+					}
+				}
+			}
+		}
 		this.field.clearAura(false);
 
 		this.add('');
@@ -2466,6 +2481,8 @@ export class Battle {
 
 	endTurn() {
 		this.turn++;
+		this.crossfireActive = this.gen === 9 && this.gameType === 'freeforall' &&
+			this.sides.filter(side => side?.pokemonLeft > 0).length >= 3;
 		this.lastSuccessfulMoveThisTurn = null;
 
 		const dynamaxEnding: Pokemon[] = [];
@@ -3003,6 +3020,7 @@ export class Battle {
 		source: Pokemon | null = null,
 		effect: 'drain' | 'recoil' | Effect | null = null,
 		instafaint = false,
+		attack?: ActiveMove,
 	) {
 		if (!targetArray) return [0];
 		const retVals: (number | false | undefined)[] = [];
@@ -3046,6 +3064,16 @@ export class Battle {
 					adaptiveDamageMultiplier(target, source, adaptiveMoveView(effect, source, target)),
 				);
 				if (adaptiveAnalyzed(source, target)) targetDamage = this.modify(targetDamage, 1.5);
+			}
+			const directAttack = attack && source && attack.category !== 'Status' && !source.isAlly(target);
+			const rearGuard = target.volatiles.rearguard;
+			if (directAttack && rearGuard && target.hasAbility('rearguard') &&
+				(!rearGuard.spent || target.getMoveHitData(attack).rearGuardFirst)) {
+				targetDamage = this.modify(targetDamage, 0.85);
+			}
+			if (directAttack && this.crossfireActive) {
+				const reduction = crossfireReduction(target, crossfireTier(target, source));
+				if (reduction) targetDamage = this.modify(targetDamage, (100 - reduction) / 100);
 			}
 			if (effect.id !== 'struggle-recoil') {
 				// Struggle recoil is not affected by effects
@@ -3092,6 +3120,8 @@ export class Battle {
 				targetDamage = Math.min(targetDamage, Math.max(0, target.hp - 1));
 			}
 			retVals[i] = targetDamage = target.damage(targetDamage, source, effect);
+			if (directAttack && target.hp && targetDamage > 0) recordAttack(this, target, source, attack, targetDamage);
+			if (directAttack && targetDamage > 0) recordResponseHit(target, source, attack, targetDamage);
 			recordFinisherKO(this, source, target, effect, targetDamage);
 			recordRechargeKO(this, source, target, effect, targetDamage);
 			arsenalHit(target, source, effect, targetDamage);
@@ -3919,7 +3949,9 @@ export class Battle {
 				null,
 				priority,
 			);
+			delete move.corneredPriority;
 			priority = this.runEvent('ModifyPriority', action.pokemon, target, move, priority);
+			if (move !== action.move) action.move.corneredPriority = move.corneredPriority;
 			action.priority = priority + action.fractionalPriority;
 			// In Gen 6, Quick Guard blocks moves with artificially enhanced priority.
 			if (this.gen > 5) action.move.priority = priority;

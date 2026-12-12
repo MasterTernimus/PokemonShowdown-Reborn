@@ -35,12 +35,12 @@ describe('Approved Tactical Retreat and Rain Courier', () => {
 	it('replaces only approved slots and exposes calculator metadata', () => {
 		assert.deepEqual(Dex.species.get('golisopod').abilities, {
 			0: 'Tactical Retreat',
-			1: 'Inner Focus',
+			1: 'Tough Claws',
 			H: 'Shell Armor',
 		});
 		assert.deepEqual(Dex.species.get('pelipper').abilities, {
 			0: 'Accumulation',
-			1: 'Hydration',
+			1: 'Drizzle',
 			H: 'Rain Courier',
 		});
 		assert.notEqual(Dex.species.get('golisopodmega').abilities[0], 'Tactical Retreat');
@@ -51,6 +51,35 @@ describe('Approved Tactical Retreat and Rain Courier', () => {
 				Dex.species.get(id).abilities
 			);
 	});
+	for (const ability of ['Drizzle', 'Rain Courier']) {
+		it('uses passive Hydration with selected ' + ability, () => {
+			const set = { species: 'Pelipper', ability, moves: ['splash'] };
+			const foe = { species: 'Mew', ability: 'No Ability', moves: ['raindance'] };
+			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[set], [foe]]);
+			battle.makeChoices('team 1', 'team 1');
+			const user = battle.p1.active[0];
+			assert.equal(battle.field.weather, ability === 'Drizzle' ? 'raindance' : '');
+			user.setStatus('par');
+			assert.equal(user.status, 'par');
+			battle.makeChoices('move 1', 'move 1');
+			assert.equal(user.status, '');
+		});
+	}
+	for (const ability of ['Regenerator', 'Stamina']) {
+		it('gives Tangrowth passive Chlorophyll and makes switch healing depend on ' + ability, () => {
+			const set = { species: 'Tangrowth', ability, moves: ['splash'] };
+			const reserve = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[set, reserve], [reserve]]);
+			battle.makeChoices('team 12', 'team 1');
+			const user = battle.p1.active[0];
+			const speed = user.getStat('spe');
+			battle.field.setWeather('sunnyday', user);
+			assert.equal(user.getStat('spe'), speed * 2);
+			user.hp = 1;
+			battle.makeChoices('switch 2', 'move 1');
+			assert.equal(user.hp, ability === 'Regenerator' ? 1 + Math.floor(user.maxhp / 3) : 1);
+		});
+	}
 	it('lets the selected slower attack finish once without modifying priority, then retreats', () => {
 		const [p, t] = start();
 		battle.makeChoices('move 1', 'move 1');

@@ -199,12 +199,12 @@ describe('Field restoration history', () => {
 					assert.equal(battle.field.terrainStack.length, count);
 				}
 			});
-	it('Snowy Mountain melts after sustained sun instead of trying to set itself', () => {
+	it('Snowy Mountain remains active under sustained sun', () => {
 		const p = setup();
 		battle.field.changeTerrain('snowymountainterrain', p);
 		battle.field.setWeather('sunnyday', p);
 		for (let n = 0; n < 3; n++) battle.makeChoices('move splash', 'move splash');
-		assert.equal(battle.field.terrain, 'mountainterrain');
+		assert.equal(battle.field.terrain, 'snowymountainterrain');
 	});
 	for (const base of [true, false])
 		it('saved field history survives serialization, base=' + base, () => {

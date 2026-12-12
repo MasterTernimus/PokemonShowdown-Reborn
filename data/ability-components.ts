@@ -1,6 +1,8 @@
 import { AbilityComponentExclusions } from './passive-ability-cleanup';
 /** Genuine mechanical components shared by battle identity and search. */
 export const AbilityComponents: { [id: string]: string[] } = {
+	rampartwatch: ['stalwart', 'rearguard'],
+	gangleader: ['moxie', 'turnabout'],
 	seasonalstride: ['overcoat'],
 	piercingdrill: [],
 	deepbore: ['moldbreaker', 'powerdrill'],
@@ -523,7 +525,6 @@ Object.assign(AbilityComponents, {
 	rimebreaker: ['refrigerate'],
 	twilightinstinct: [],
 	duskdrive: ['battlefervor', 'precision', 'opportunist'],
-	evaporate: ['dryskin'],
 	pressurekiln: [],
 	shattercrust: ['crumblingshell'],
 	restorativechime: [],

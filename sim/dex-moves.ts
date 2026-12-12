@@ -341,6 +341,11 @@ export interface Move extends Readonly<BasicEffect & MoveData> {
 interface MoveHitData {
 	[targetSlotid: string]: {
 		auraRead?: boolean,
+		responseDamage?: number,
+		feintBrokeProtection?: boolean,
+		nobleRoarEcho?: boolean,
+		rearGuardFirst?: boolean,
+		turnaboutScreen?: boolean,
 		burnedBeforeVigilFlame?: boolean,
 		tomeRead?: boolean,
 		coldReserve?: boolean,
@@ -380,6 +385,12 @@ interface MoveHitData {
 
 type MutableMove = BasicEffect & MoveData;
 export interface ActiveMove extends MutableMove {
+	bideReleases?: Pokemon[];
+	turnaboutFoe?: Pokemon;
+	corneredTargets?: Pokemon[];
+	crossfireRecovery?: Pokemon[];
+	corneredPriority?: boolean;
+	retaliateResponse?: boolean;
 	ultraEgoParticipants?: { holder: Pokemon, entry: number, tookHit: boolean }[];
 	frozenAuraAnnounced?: boolean;
 	unovaVanguardAttack?: boolean;

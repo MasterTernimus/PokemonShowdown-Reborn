@@ -59,17 +59,19 @@ describe('Eight approved simple ability contracts', () => {
 		const [p, q] = setup('Pendulum Swing');
 		assert(!p.trySetStatus('slp', q));
 		assert(!p.addVolatile('yawn', q));
-		assert.equal(modify(p, q, 'hypnosis').accuracy, true);
+		assert.equal(modify(p, q, 'hypnosis').accuracy, Dex.moves.get('hypnosis').accuracy);
+		assert.equal(modify(p, q, 'focusblast').accuracy, true);
 		assert.notEqual(modify(q, p, 'hypnosis').accuracy, true);
 		assert.equal(incoming(p, q), 100);
 		assert.equal(incoming(p, q, 1), 100);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('shadowball'), 100), 130);
 	});
-	it('Nightmare Pulse armor reduction follows its Haunted field restriction', () => {
+	it('Nightmare Pulse armor reduction stays active on Haunted', () => {
 		const [p, q] = setup('Nightmare Pulse');
+		assert.equal(modify(p, q, 'hypnosis').accuracy, true);
 		assert.equal(battle.field.terrain, 'hauntedterrain');
-		assert.equal(incoming(p, q), 100);
-		assert.equal(incoming(p, q, 1), 100);
+		assert.equal(incoming(p, q), 90);
+		assert.equal(incoming(p, q, 1), 67);
 		battle.field.clearTerrain();
 		assert.equal(incoming(p, q), 90);
 		assert.equal(incoming(p, q, 1), 67);

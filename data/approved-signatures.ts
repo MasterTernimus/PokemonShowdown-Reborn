@@ -368,16 +368,8 @@ export function applyApprovedSignatures(base: AbilityDataTable) {
 		},
 	};
 	add('evaporate', 'Evaporate', {
-		...base.dryskin,
 		onStart(pokemon) {
 			if (this.field.isWeather('raindance') && this.field.clearWeather()) grantSteam(pokemon);
-		},
-		onTryHit(target, source, move) {
-			const hook = base.dryskin.onTryHit;
-			const result = typeof hook === 'function' ? hook.call(this, target, source, move) : hook;
-			if (result === null && target !== source && this.movehasType(move, 'Water'))
-				grantSteam(target);
-			return result;
 		},
 		onDamage(damage, target, source, effect) {
 			if (effect.effectType !== 'Move' || effect.category !== 'Special' || !budget(target).steamVeil)

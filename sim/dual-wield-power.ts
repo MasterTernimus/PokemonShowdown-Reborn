@@ -70,7 +70,7 @@ export function finishDualWieldPower(battle: Battle) {
 /** Pure eligibility conditions; actual final-damage callbacks execute once at their normal phase. */
 export const DualWieldFinalDamageHooks = new Set([
 	'voidpromise', 'corrosiveburn', 'abysssniper', 'freezerburn', 'voidvoice', 'eternalflower', 'neuroforce',
-	'pastelveil', 'queenlymajesty', 'rkssystem', 'sniper', 'tintedlens', 'empress', 'prismwings', 'spentforce', 'venomignition',
+	'pastelveil', 'queenlymajesty', 'rkssystem', 'sniper', 'tintedlens', 'prismwings', 'spentforce', 'venomignition',
 	'patientmarksman', 'guidinggallop', 'crushingdepths', 'ruinedsky', 'pastelsanctuary',
 	'beastfang', 'omenedge', 'apocalypticflame', 'burningquake',
 	'convergence', 'insight', 'coldlogic', 'frameperfect', 'signaturedrive',
@@ -95,11 +95,6 @@ export function dualWieldFinalDamageBoost(
 		return battle.movehasType(move, 'Fire') && ['psn', 'tox'].includes(target.status);
 	case 'freezerburn': return target.status === 'brn' && battle.movehasType(move, 'Ice');
 	case 'eternalflower': return /^Pulse(?:-|$)/i.test(target.species.forme);
-	case 'empress': {
-		const species = source.m.perfectIllusion && source.illusion ? source.illusion.species : source.species;
-		if (['tsareena', 'tsareenaalt'].includes(species.id) && source.getPassives().includes('queenlymajesty')) return false;
-	}
-	// falls through
 	case 'queenlymajesty': case 'voidvoice':
 		return battle.field.isTerrain('fairytaleterrain') ||
 			battle.field.isTerrain('chessboardterrain') && source.Role !== 'Queen';

@@ -174,7 +174,9 @@ export function applyStarterLinkDescriptions(
 				signature +
 				' raises ' +
 				(id === 'canopyarcher' ? 'Speed' : id === 'ringmaster' ? 'Defense' : 'accuracy') +
-				' by one stage.',
+				' by one stage.' + (id === 'ringmaster' ? ' Incineroar turns Darkest Lariat into Ring Breaker, a 95-power adaptive strike that ignores screens and defensive stat changes.' :
+				id === 'canopyarcher' ? ' Decidueye turns Spirit Shackle into Phantom Quill, ' +
+				'a 95-power adaptive trapping arrow with a high critical-hit rate.' : ''),
 		};
 	}
 	for (const [id, signature] of Object.entries({

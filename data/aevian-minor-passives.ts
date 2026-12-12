@@ -1,6 +1,6 @@
 /** Fill only empty Aevian passive slots; Self Repair is an explicit requested exception. */
 export const AevianMinorPassives: { [id: string]: string } = {
-	"arcanineaevian": "earlybird",
+	"arcanineaevian": "overcoat",
 	"glalieaevian": "levitate",
 	"glalieaevianmega": "levitate",
 	"froslassaevian": "owntempo",
@@ -18,7 +18,7 @@ export const AevianMinorPassives: { [id: string]: string } = {
 	"volcaronaaevian": "bigpecks",
 	"golisopodaevian": "heatproof",
 	"golisopodaevianmega": "heatproof",
-	"kommooaevian": "owntempo",
+	"kommooaevian": "poisontouch",
 	"sneasleraevian": "keeneye",
 	"arbolivaaevian": "earlybird",
 	"glimmoraaevian": "selfrepair",

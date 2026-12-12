@@ -251,59 +251,13 @@ describe('Approved lore, STAB and rally abilities', () => {
 		assert.equal(battle.runEvent('ModifyDamage', q, ally, Dex.getActiveMove('tackle'), 100), 75);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
 	});
-	it('Empress rallies only after the whole crossing move, cures allies, no healing or stat reset', () => {
+	it('Empress has no independent half-HP rally', () => {
 		const [p, q, ally] = setup('Empress');
 		p.hp = 700;
-		p.setStatus('brn');
 		ally.setStatus('par');
-		p.addVolatile('confusion');
-		ally.addVolatile('confusion');
-		p.boosts.atk = -2;
-		const allyHP = ally.hp;
-		let status;
-		const old = battle.runEvent.bind(battle);
-		battle.runEvent = (e, ...args) => {
-			if (e === 'DamagingHit') status = p.status;
-			return old(e, ...args);
-		};
-		hit(q, p, 'tackle', { damage: 100, multihit: 3 });
-		assert.equal(status, 'brn');
+		hit(q, p, 'tackle', { damage: 300 });
 		assert.equal(p.hp, 400);
-		assert.equal(ally.hp, allyHP);
-		assert.equal(p.status, '');
-		assert.equal(ally.status, '');
-		assert(!p.volatiles.confusion && !ally.volatiles.confusion);
-		assert.equal(p.boosts.atk, -2);
-		assert.equal(p.side.sideConditions.safeguard.duration, 5);
-		assert(p.m.empressRallySpent);
-		assert(battle.log.some(l => l.includes('Tsareena rallies its allies to stand firm!')));
-	});
-	for (const mode of ['below', 'ally', 'substitute', 'KO', 'residual', 'cost'])
-		it('Empress excludes ' + mode, () => {
-			const [p, q, ally] = setup('Empress');
-			p.hp = mode === 'below' ? 400 : 700;
-			if (mode === 'substitute') p.addVolatile('substitute');
-			if (mode === 'residual') battle.damage(300, p, p, 'brn');
-			else if (mode === 'cost') battle.directDamage(300, p, p);
-			else hit(mode === 'ally' ? ally : q, p, 'tackle', { damage: mode === 'KO' ? 1000 : 300 });
-			assert(!p.m.empressRallySpent);
-			assert(!p.side.sideConditions.safeguard);
-		});
-	it('Empress keeps longer Safeguard and once-battle state through switches and restarts', () => {
-		const [p, q] = setup('Empress');
-		p.side.addSideCondition('safeguard', p);
-		p.side.sideConditions.safeguard.duration = 8;
-		p.hp = 700;
-		hit(q, p, 'tackle', { damage: 200 });
-		assert.equal(p.side.sideConditions.safeguard.duration, 8);
-		p.setAbility('No Ability');
-		p.setAbility('Empress');
-		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
-		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
-		assert(p.m.empressRallySpent);
-		p.side.removeSideCondition('safeguard');
-		p.hp = 700;
-		hit(q, p, 'tackle', { damage: 200 });
+		assert.equal(ally.status, 'par');
 		assert(!p.side.sideConditions.safeguard);
 	});
 	it('Raging Current users exact; damage no longer triggers Stamina healing or boosts', () => {

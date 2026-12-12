@@ -396,7 +396,7 @@ export const RagingCrownDescriptions = {
 	},
 	blazingtempo: {
 		shortDesc: 'Early Bird + Flare Step. Every third kick that hits grants Footwork Guard.',
-		desc: 'Early Bird halves sleep duration. Once per entry, when a kicking move damages a foe or its Substitute, Flare Step clears one layer of Spikes from the user’s side. Mega Blaziken banks Footwork with kicks that damage opposing HP. The first heals 1/16 max HP, the second readies Footwork, and the third grants a guard that reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.',
+		desc: 'Early Bird halves sleep duration. Once per entry, when a kicking move damages a foe or its Substitute, Flare Step clears one layer of Spikes from the user’s side. Mega Blaziken banks Footwork with kicks that damage opposing HP. The first heals 1/16 max HP, the second readies Footwork, and the third heals 1/8 max HP and grants a guard that reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.',
 	},
 	ragingcurrent: {
 		shortDesc: 'Dry Skin + Damp. Third Water/Ground hit sets Mist and halves one super-effective hit on your side.',

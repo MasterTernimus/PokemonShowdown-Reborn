@@ -46,6 +46,11 @@ for(const field of ['volcanicterrain','dragonsdenterrain']) for(const ability of
 for(const field of ['volcanicterrain','dragonsdenterrain']) for(const move of Object.keys(require('../dist/data/field-cooling').FieldCoolingMoves)) {
  if(!index[field].moves.includes(move)) index[field].moves.push(move);
 }
+// Mountain also references components directly in its terrain callback.
+for (const id of ['longreach', 'windpower', 'windrider', 'galewings', 'rockypayload']) {
+ if (!index.mountainterrain.abilities.includes(id)) index.mountainterrain.abilities.push(id);
+}
+if (!index.mountainterrain.moves.includes('vorpalblade')) index.mountainterrain.moves.push('vorpalblade');
 for(const [id,message] of Object.entries(require('../dist/data/field-messages').FieldArrivalMessages)) {
  (fieldStartMessages[id]||=[]).push(message);
 }

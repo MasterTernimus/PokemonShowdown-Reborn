@@ -28,14 +28,18 @@ describe('Armor damage reductions', () => {
 	}
 	for (const terrain of ['newworldterrain', 'dragonsdenterrain', 'mountainterrain', 'holyterrain',
 		'hauntedterrain', 'starlightarenaterrain', 'snowymountainterrain', ...[1, 2, 3, 4, 5].map(n => 'flowergarden' + n)]) {
-		it('disables just the armor damage reductions on ' + terrain, () => {
+		it('keeps armor protection on ' + terrain, () => {
 			const [holder, foe] = setup('Shell Armor', 'No Ability');
 			battle.field.terrain = terrain;
 			const move = battle.dex.getActiveMove('tackle');
-			for (const ability of ['Shell Armor', 'Battle Armor', 'Filter', 'Solid Rock']) {
+			for (const ability of ['Shell Armor', 'Battle Armor', 'Armor Tail', 'Filter', 'Solid Rock']) {
 				holder.setAbility(ability);
 				assert(holder.hasAbilityOrPassive(ability), ability);
-				assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 1000), 1000);
+				const filter = ability === 'Filter' || ability === 'Solid Rock';
+				holder.getMoveHitData(move).typeMod = 0;
+				assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 1000), filter ? 900 : 800, ability);
+				holder.getMoveHitData(move).typeMod = 1;
+				assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 1000), filter ? 675 : 800, ability);
 				assert.equal(battle.runEvent('CriticalHit', holder, foe, move), !['Shell Armor', 'Battle Armor'].includes(ability));
 			}
 			holder.setAbility('Rock Head');
@@ -67,24 +71,25 @@ describe('Armor damage reductions', () => {
 		foe.setItem('lifeorb');
 		assert(hit() > guarded);
 	});
-	it('keeps unrelated composite effects and restores the armor component when the field changes', () => {
+	it('keeps both critical protection and armor on Holy and Rocky', () => {
 		const [holder, foe] = setup('Ocean Lullaby', 'No Ability');
 		const move = battle.dex.getActiveMove('tackle');
 		battle.field.terrain = 'holyterrain';
 		assert(holder.hasAbility('oceanlullaby'));
 		assert.equal(battle.runEvent('CriticalHit', holder, foe, move), false);
-		assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 100), 100);
+		assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 100), 80);
 		battle.field.terrain = 'rockyterrain';
+		assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 100), 80);
 		assert.equal(battle.runEvent('CriticalHit', holder, foe, move), false);
 	});
-	it('lets other reductions stack normally when Filter is inactive', () => {
+	it('keeps the strongest cut on Mountain and allows ability bypass', () => {
 		const [holder, foe] = setup('Filter', 'Rivalry');
 		holder.side.addSideCondition('safeguard', holder);
 		const move = battle.dex.getActiveMove('tackle');
 		const damage = () => battle.runEvent('ModifyDamage', foe, holder, move, 1000);
 		assert.equal(damage(), 750);
 		battle.field.terrain = 'mountainterrain';
-		assert.equal(damage(), 675);
+		assert.equal(damage(), 750);
 		battle.field.terrain = '';
 		foe.setAbility('Mold Breaker');
 		move.ignoreAbility = true;

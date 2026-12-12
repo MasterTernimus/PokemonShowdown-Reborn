@@ -114,11 +114,6 @@ export function getAbilityComponentExclusions(
 		...(AbilityComponentExclusions[id] || []),
 		...(species === 'gardevoir' && id === 'dreamsickness' ? ['telepathy'] : []),
 		...(species === 'gardevoir' && id === 'voidveil' ? ['insomnia', 'magicguard'] : []),
-		...(id === 'empress' &&
-			['tsareena', 'tsareenaalt'].includes(species) &&
-			passives.includes('queenlymajesty') ?
-			['queenlymajesty'] :
-			[]),
 		...(passives.includes(id) ? SignaturePassiveRemovedComponents[id] || [] : []),
 		...passives.flatMap(passive => SignaturePassiveComponents[passive] || []),
 		...(id === 'stormsovereign' && species === 'pidgeotmega' && passives.includes('noguard') ?

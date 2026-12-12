@@ -82,7 +82,7 @@ describe('Final approved starter selected abilities', () => {
 		holder.formeChange('Charizard-Mega-Y', null, true);
 		assert.deepEqual(holder.getPassives(), ['drought']);
 	});
-	it('Cloyster uses approved native Water Absorb, distinct from Gorebyss Pearl Tide', () => {
+	it('Cloyster uses approved native Water Absorb, distinct from Gorebyss Pearl Siphon', () => {
 		const [p, q] = setup('Cloyster', 'Shell Armor');
 		assert.deepEqual(p.getPassives(), ['waterabsorb']);
 		p.hp = 800;
@@ -91,7 +91,7 @@ describe('Final approved starter selected abilities', () => {
 		use(q, p, 'watergun');
 		assert.equal(p.hp, 1200);
 		assert.equal(ally.hp, 800);
-		assert.equal(Dex.species.get('gorebyss').abilities.H, 'Pearl Tide');
+		assert.equal(Dex.species.get('gorebyss').abilities.H, 'Pearl Siphon');
 	});
 	it('changes only Venusaur selected slot, retaining Overgrow and other choices', () => {
 		const p = Dex.species.get('venusaur');

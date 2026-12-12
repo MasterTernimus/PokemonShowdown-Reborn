@@ -38,11 +38,11 @@ describe('Public Field Guide', () => {
 		for (const f of m.fields.filter(f => f.id))
 			assert(g.entries.some(e => e.kind === 'field' && e.id === f.id));
 		for (const a of m.auras) assert(g.entries.some(e => e.kind === 'aura' && e.id === a.id));
-		assert.equal(g.entries.length, 64);
+		assert.equal(g.entries.length, 66);
 	});
 	it('reviews every field without claiming exhaustive coverage', () => {
 		const g = publicFieldGuide();
-		assert.equal(g.coverage.reviewedFields, 50);
+		assert.equal(g.coverage.reviewedFields, 52);
 		assert.equal(g.coverage.exhaustive, false);
 		for (const e of g.entries.filter(e => e.kind === 'field')) {
 			assert(Object.keys(e.sections).length >= 3, e.id);
@@ -71,7 +71,7 @@ describe('Public Field Guide', () => {
 		let output;
 		cmd.call({}, '', null, {}, { send: s => (output = s) });
 		assert(output.startsWith('|queryresponse|fieldguide|'));
-		assert.equal(JSON.parse(output.split('|').slice(3).join('|')).entries.length, 64);
+		assert.equal(JSON.parse(output.split('|').slice(3).join('|')).entries.length, 66);
 	});
 });
 
@@ -340,4 +340,40 @@ describe('Player-facing Field Notes', () => {
 		);
 		assert.match(sections.Transitions.join(' '), /Sparkling Aria/);
 	});
+});
+
+describe('Mountain chain Field Notes', () => {
+	const guide = publicFieldGuide();
+	for (const id of ['skyterrain', 'mountainterrain', 'snowymountainterrain', 'volcanictopterrain']) {
+		it('uses the correct local wind rules and transition routes for ' + id, () => {
+			const field = guide.entries.find(f => f.id === id);
+			const text = Object.values(field.sections).flat().join(' ');
+			assert.doesNotMatch(text, /Gale Wings gives all moves|charge the next Electric/i);
+			assert.match(text, /Terrain Pulse doubles/);
+			assert.match(text, /2.25× when both apply/);
+			assert.match(text, /Razor Wind keeps its field bonuses/);
+			const list = field.sections['Boosts and general effects'].find(s => s.startsWith('Wind moves include'));
+			assert.match(list, /Heavenly Wing and Airstream Assault/);
+			assert.doesNotMatch(list, /Razor Wind/);
+			assert.match(text, /Wind Rider.*Attack.*Wind Power.*Sp. Atk/);
+			assert.equal(field.sections.Moves.filter(line => line.includes('Vorpal Blade')).length, 1);
+			assert(field.transitions.incoming.length && field.transitions.outgoing.length);
+			const destination = dest => field.transitions.outgoing.find(row => row.to === dest);
+			if (id === 'skyterrain') {
+				assert.match(text, /no turn-end boosts/);
+				assert.match(text, /2 grounding points|two points/i);
+				assert.match(text, /consecutive turns of sandstorm/);
+				assert.match(text, /Heavy Slam, Anchor Shot and Thousand Waves/);
+				assert.match(destination('mountainterrain').trigger, /Ingrain.*Thousand Arrows.*Smack Down.*Grav Apple.*Gravity/);
+			} else {
+				assert.match(text, /Silver Wind.*Ethereal Tempest/);
+				assert.match(destination('skyterrain').trigger, /Fly, Bounce/);
+			}
+			if (id === 'volcanictopterrain') {
+				assert.match(destination('mountainterrain').trigger, /Mountain Gale/);
+				assert.doesNotMatch(destination('mountainterrain').trigger, /Surf|Water|Operetta/);
+				assert.match(text, /150 BP special Fire/);
+			}
+		});
+	}
 });

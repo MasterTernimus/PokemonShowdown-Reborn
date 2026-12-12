@@ -177,6 +177,26 @@ describe('Dodrio and Eviolite middle-stage reworks', () => {
 		battle.makeChoices('move reflect', 'move splash');
 		assert(p.side.sideConditions.reflect);
 	});
+	it('Weather Ball receives the same STAB whether its user already matches its weather type or not', () => {
+		const [p, q] = start(mon('Dragonair', 'Weather Weave'));
+		q.maxhp = q.baseMaxhp = q.hp = 10000;
+		const hit = () => {
+			const before = q.hp;
+			battle.actions.useMove('weatherball', p, { target: q });
+			return before - q.hp;
+		};
+		for (const [weather, type] of [['raindance', 'Water'], ['sunnyday', 'Fire'], ['sandstorm', 'Rock'], ['hail', 'Ice']]) {
+			battle.field.setWeather(weather, p);
+			p.setType('Dragon');
+			const weatherStab = hit();
+			p.setType(type);
+			assert.equal(hit(), weatherStab);
+			p.setType('Dragon');
+			p.addVolatile('gastroacid');
+			assert(hit() < weatherStab);
+			p.removeVolatile('gastroacid');
+		}
+	});
 	it('Weather Weave affects manual weather and Weather Ball, without setting weather on entry', () => {
 		const [p, t] = start(mon('Dragonair', 'Weather Weave'));
 		assert.equal(battle.field.weather, '');
@@ -192,13 +212,18 @@ describe('Dodrio and Eviolite middle-stage reworks', () => {
 			battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('weatherball'), 100, true),
 			130
 		);
+		const weatherBall = battle.dex.getActiveMove('weatherball');
+		battle.runEvent('ModifyMove', p, t, weatherBall, weatherBall);
+		assert.equal(weatherBall.forceSTAB, true);
 		battle.field.setWeather('sandstorm');
+		p.hp = Math.floor(p.baseMaxhp / 2);
 		const hp = p.hp;
 		battle.makeChoices('move splash', 'move splash');
-		assert.equal(p.hp, hp);
+		assert.equal(p.hp, hp + Math.floor(p.baseMaxhp / 16));
+		const healed = p.hp;
 		p.addVolatile('gastroacid', t);
 		battle.makeChoices('move splash', 'move splash');
-		assert(p.hp < hp);
+		assert(p.hp < healed);
 	});
 	for (const [ability, flag] of [
 		['Pressure Jet', 'pressureJetEntry'],

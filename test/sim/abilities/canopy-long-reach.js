@@ -44,7 +44,7 @@ describe('Contact-only Long Reach and expanded Canopy Performer', () => {
 	it('only Hisuian selectable Scrappy slot changes', () => { assert.deepEqual(Dex.species.get('decidueyehisui').abilities, { 0: 'Fallen Star', 1: 'Unburden', H: 'Canopy Performer' }); assert.equal(Dex.species.get('decidueye').abilities[1], 'Silent Flight'); });
 });
 describe('Explicit independent Keen Eye component', () => {
-	it('Razor Reach keeps separately declared Keen Eye but not removed Long Reach power or critical bonuses', () => {
+	it('Razor Reach keeps Keen Eye and gains Mountain power without a critical bonus', () => {
 		const a = Dex.abilities.get('razorreach');
 		assert(a.onStart);
 		assert(a.onTryBoost);
@@ -54,7 +54,7 @@ describe('Explicit independent Keen Eye component', () => {
 			const p = b.p1.active[0], q = b.p2.active[0];
 			assert.equal(p.boosts.accuracy, 0);
 			b.field.setTerrain('mountainterrain', p);
-			assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
+			assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 150);
 		} finally {
 			b.destroy();
 		}

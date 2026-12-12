@@ -479,6 +479,8 @@ export class Side {
 		if (!source.getSlot) source = (source as any as Side).active[0];
 
 		status = this.battle.dex.conditions.get(status);
+		if (this.battle.field.isTerrain('skyterrain') &&
+			['spikes', 'toxicspikes', 'stickyweb'].includes(status.id)) return false;
 		if (this.sideConditions[status.id]) {
 			if (!(status as any).onSideRestart) return false;
 			return this.battle.singleEvent(

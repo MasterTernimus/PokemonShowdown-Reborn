@@ -5,7 +5,7 @@ import { composeSelectedAbility } from './selected-mega-simplifications';
 export const LoreComponents: { [id: string]: string[] } = {
 	dunecaller: ['sandstream'], miragedrift: ['overcoat'], dunehunter: ['innerfocus'],
 	breakingnews: ['forewarn'], blackwateranchor: [], blackwatervenom: [],
-	rememberedstep: [], rememberedflame: ['flashfire', 'download'], stormmemory: [], jetstreamballet: ['windrider'],
+	rememberedstep: [], rememberedflame: ['download'], stormmemory: [], jetstreamballet: ['windrider'],
 };
 
 export const LoreDescriptions: Record<string, { name: string, shortDesc: string, desc: string }> = {
@@ -31,8 +31,8 @@ export const LoreDescriptions: Record<string, { name: string, shortDesc: string,
 		shortDesc: 'Quick Attack becomes special Psychic damage and gains 50% power behind Reflect.',
 		desc: 'Quick Attack becomes a special Psychic attack, retaining its normal power and priority. It gains 50% power while Reflect protects the user\'s side. Priority-blocking effects apply normally.' },
 	rememberedflame: { name: 'Remembered Flame',
-		shortDesc: 'Flash Fire + Download; landing Extreme Speed strengthens the next Fire attack by 30%.',
-		desc: 'Flash Fire + Download. After Extreme Speed damages a foe, the next damaging Fire move gains 30% power. The charge lasts through the following turn, cannot stack, and is consumed on attempting the Fire attack, even on a miss or block. Switching or losing the ability clears the charge.' },
+		shortDesc: 'Download; landing Extreme Speed strengthens the next Fire attack by 30%.',
+		desc: 'Download. After Extreme Speed damages a foe, the next damaging Fire move gains 30% power. The charge lasts through the following turn, cannot stack, and is consumed on attempting the Fire attack, even on a miss or block. Switching or losing the ability clears the charge.' },
 	stormmemory: { name: 'Storm Memory',
 		shortDesc: 'First super-effective attack: 25% less damage; surviving empowers a draining Electric attack.',
 		desc: 'Once per entry, the first super-effective opposing attack that deals HP damage is weakened by 25% for the whole attack. Surviving stores one Storm Charge: the next damaging Electric move gains 50% power and heals the user for 25% of actual damage dealt to foes. Attempting that Electric attack consumes the charge, even on a miss or block. Switching or losing the ability clears the charge; ability changes do not refresh the guard.' },

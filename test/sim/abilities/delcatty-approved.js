@@ -48,7 +48,7 @@ describe('Explicit Delcatty redesign', () => {
 		assert.deepEqual(s.types, ['Normal']); assert.deepEqual(s.baseStats, { hp: 50, atk: 45, def: 45, spa: 35, spd: 35, spe: 50 });
 		assert.deepEqual(s.abilities, { 0: 'Cute Charm', 1: 'Normalize', H: 'Wonder Skin' }); assert.deepEqual(s.passives, []);
 		for (const move of additions) assert.equal(Dex.species.getLearnsetData('skitty').learnset[move], undefined);
-		for (const id of ['mightyena', 'mightyenagrim', 'mightyenadeso']) { assert.deepEqual(Dex.species.get(id).passives, ['rivalry']); assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Stakeout' }); }
+		for (const id of ['mightyena', 'mightyenagrim', 'mightyenadeso']) { assert.deepEqual(Dex.species.get(id).passives, ['rivalry']); assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Stakeout', S: 'Cornered Instinct' }); }
 		for (const id of ['mightyenamega', 'mightyenamegagrim']) { assert.deepEqual(Dex.species.get(id).passives, ['darkaura']); assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Dread Dominion' }); }
 	});
 });

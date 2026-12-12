@@ -34,6 +34,8 @@ const mappings = [
 	['inverse', 'Normal', 'Trick Room'],
 	['mirrorarena', 'Steel', 'Mirror Shot'],
 	['misty', 'Fairy', 'Mist Ball'],
+	['sky', 'Flying', 'Sky Attack'],
+	['volcanictop', 'Fire', 'Eruption'],
 	['mountain', 'Rock', 'Rock Slide'],
 	['murkwatersurface', 'Poison', 'Sludge Wave'],
 	['psychic', 'Psychic', 'Psychic'],
@@ -123,6 +125,8 @@ export const FieldSeedNotes: { [id: string]: string } = {
 	caveterrain:
 		'Telluric Seed raises Defense by two stages and deals Rock-effectiveness-scaled damage based on 1/4 maximum HP to its holder.',
 	superheatedterrain: 'Telluric Seed raises Defense by one stage and applies Shell Trap.',
+	skyterrain: 'Elemental Seed raises Defense and Sp. Def by one stage each.',
+	volcanictopterrain: 'Telluric Seed grants +1 Defense and primes Shell Trap. A direct physical hit this turn triggers a 150 BP special Fire attack against all foes. A hit absorbed by Substitute does not trigger it.',
 	mountainterrain: 'Telluric Seed raises Attack by two stages and lowers accuracy by one.',
 	snowymountainterrain:
 		'Telluric Seed raises Special Attack by two stages and lowers accuracy by one.',
@@ -130,9 +134,10 @@ export const FieldSeedNotes: { [id: string]: string } = {
 		'No automatic activation for Elemental, Magical, Synthetic or Telluric Seed is registered on Snowy Terrain. Its Elemental grouping is navigation only.',
 };
 
+const mountainChain = ['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'];
+const ordinaryWindRules = "Outside Mountain, Snowy Mountain, Volcanic Top and Sky Field, Strong Winds boost Fairy Wind, Gust, Icy Wind, Ominous Wind, Silver Wind, Twister, Heavenly Wing and Airstream Assault by 1.5x. Special Flying moves independently gain 1.5x, giving 2.25x when both apply. The message 'The wind strengthened the attack!' marks this bonus. Gale Wings gives all moves +1 priority at any HP; Wind Power and Wind Rider each gain +1 Attack and Special Attack per turn. Weather suppression disables these weather bonuses.";
 export const SharedFieldGuideRules: string[] = [
-	'When a temporary field shifts, the new field gets the remaining field turns plus 2. An Aura developing over a temporary field uses that same timer.',
-	"Strong Winds on any field boosts Fairy Wind, Gust, Icy Wind, Ominous Wind, Razor Wind, Silver Wind, Twister, Heavenly Wing and Airstream Assault by 1.5x. Special Flying moves independently gain 1.5x, giving 2.25x when both apply. The message 'The wind strengthened the attack!' marks this bonus. Gale Wings gives all moves +1 priority at any HP; Wind Power and Wind Rider each gain +1 Attack and Special Attack per turn. Weather suppression disables these weather bonuses.",
+	'Except for natural shifts between Mountain, Snowy Mountain, Volcanic Top and Sky Field, when a temporary field shifts, the new field gets the remaining field turns plus 2. An Aura developing over a temporary field uses that same timer.',
 	'Power multipliers apply during battle, not permanently to base stats. Named and type bonuses may stack unless a shared rule reconciles them. Adaptive field protection can alter their contribution.',
 	'Clearing moves remove separately placed fields. Infernal Rage, Ice Spinner, Steel Roller and Roar of Time do not undo natural transitions of the starting field. Timed transitions still expire normally. Transitions remain subject to shared field locks, including Bad Seeds, Pulse Blockade and applicable Neutralization rules. An end-of-move trigger does not always require damage; explicit success requirements are stated in the transition text.',
 	'Infernal Rage, Wind Dance and Airstream Assault require their qualifying hit and a living user for their shared field-clearing path. Clearing an aura first prevents a full-field transition on the same use.',
@@ -153,6 +158,7 @@ export function appendSharedFieldGuide(sections: { [id: string]: { [section: str
 				'mistyterrain',
 				'psychicterrain',
 				'rainbowterrain',
+				...mountainChain,
 			].includes(id)
 		)
 			entry['Shared move and ability mappings'].push(
@@ -223,8 +229,18 @@ export function appendReviewedHazards(sections: { [id: string]: { [section: stri
 				(sections[field].Moves ||= []).push(`${CharacterMoves[move].name}: ${effect}`);
 		}
 	}
-	for (const entry of Object.values(sections))
+	for (const [id, entry] of Object.entries(sections)) {
 		entry['Shared rules and limitations'] = SharedFieldGuideRules.slice();
+		if (mountainChain.includes(id)) {
+			entry['Boosts and general effects'].push(
+				'Strong Winds give special Flying attacks 1.5× power. The named wind moves gain a separate 1.5×, for 2.25× when both apply.',
+				'Wind moves include Silver Wind, Twister, Heat Wave, Hurricane, Aeroblast, Air Cutter, Gust, Ominous Wind, Blizzard, Icy Wind, Fairy Wind, Petal Blizzard, Springtide Storm, Bleakwind Storm, Wildbolt Storm, Sandsear Storm, Ethereal Tempest, Heavenly Wing and Airstream Assault.',
+				'Razor Wind keeps its field bonuses and gains only the special Flying bonus from Strong Winds.',
+			);
+		} else {
+			entry['Shared rules and limitations'].push(ordinaryWindRules);
+		}
+	}
 }
 
 export const FieldSecretPowerNotes: { [id: string]: string } = {
@@ -248,8 +264,10 @@ export const FieldSecretPowerNotes: { [id: string]: string } = {
 		'Secret Power: 30% chance to burn. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
 	caveterrain:
 		'Secret Power: 30% chance to flinch. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
+	skyterrain: 'Secret Power uses Wing Attack. Secret Power and Vorpal Blade have a 30% chance to confuse.',
+	volcanictopterrain: 'Secret Power uses Flame Burst. Secret Power and Vorpal Blade have a 30% chance to burn.',
 	mountainterrain:
-		'Secret Power: 30% chance to flinch. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
+		'Secret Power uses Rock Blast’s animation. Secret Power and Vorpal Blade have a 30% chance to flinch. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
 	rockyterrain:
 		'Secret Power: 30% chance to flinch. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
 	chessboardterrain:
@@ -257,7 +275,7 @@ export const FieldSecretPowerNotes: { [id: string]: string } = {
 	coldeclipseterrain:
 		'Secret Power: 30% chance to inflict the freeze/frostbite status. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
 	snowymountainterrain:
-		'Secret Power: 30% chance to inflict the freeze/frostbite status. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
+		'Secret Power uses Ice Ball. Secret Power and Vorpal Blade have a 30% chance to freeze.',
 	icyterrain:
 		"Secret Power: 30% chance to inflict the freeze/frostbite status. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances. It also takes Ice Shard's type, power, accuracy and priority.",
 	corrosivemistterrain:

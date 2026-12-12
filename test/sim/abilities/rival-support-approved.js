@@ -34,6 +34,7 @@ describe('Approved rival and support queue', () => {
 			0: 'Quick Feet',
 			1: 'Toxic Boost',
 			H: 'Scrappy',
+			S: 'Cornered Instinct',
 		});
 		assert.deepEqual(Dex.species.get('zangoose').passives, ['rivalresolve']);
 		assert.deepEqual(Dex.species.get('zangoosemega').passives, ['counterclaw']);

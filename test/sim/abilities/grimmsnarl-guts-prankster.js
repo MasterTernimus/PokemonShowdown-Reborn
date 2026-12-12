@@ -20,15 +20,15 @@ describe('Base Grimmsnarl Guts and Prankster', () => {
 	it('synchronizes Azzy and preserves shared Wicked Weave', () => {
 		assert.deepEqual(Dex.species.get('grimmsnarl').abilities, {
 			0: 'Guts',
-			1: 'Tangling Hair',
+			1: 'Prankster',
 			H: 'Frisk',
 		});
-		assert.deepEqual(Dex.species.get('grimmsnarl').passives, ['prankster']);
+		assert.deepEqual(Dex.species.get('grimmsnarl').passives, ['tanglinghair']);
 		assert.deepEqual(
 			Dex.species.get('grimmsnarlazzy').abilities,
 			Dex.species.get('grimmsnarl').abilities
 		);
-		assert.deepEqual(Dex.species.get('grimmsnarlazzy').passives, ['prankster']);
+		assert.deepEqual(Dex.species.get('grimmsnarlazzy').passives, ['tanglinghair']);
 		for (const id of ['grimmsnarlgmax', 'grimmsnarlgmaxazzy'])
 			assert.equal(Dex.species.get(id).abilities[0], 'Wicked Snare');
 		assert(Dex.abilities.get('wickedweave').exists);
@@ -41,10 +41,10 @@ describe('Base Grimmsnarl Guts and Prankster', () => {
 		assert(!p.hasAbilityOrPassive('overcoat'));
 	});
 	for (const ability of ['Guts', 'Prankster'])
-		it('status priority remains exactly+1 under ' + ability, () => {
+		it('checks selectable status priority under ' + ability, () => {
 			const [p, q] = setup(ability);
-			assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('thunderwave'), 0), 1);
+			assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('thunderwave'), 0), ability === 'Prankster' ? 1 : 0);
 			p.addVolatile('gastroacid');
-			assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('thunderwave'), 0), 1);
+			assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('thunderwave'), 0), 0);
 		});
 });

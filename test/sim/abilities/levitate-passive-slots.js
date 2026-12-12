@@ -7,7 +7,7 @@ describe('Approved Levitate selected-slot replacements', () => {
 		const species = Dex.species.get(id);
 		const rotom = ['rotomheat', 'rotomwash', 'rotomfrost', 'rotomfan', 'rotommow'].includes(id);
 		const expectedAbilities = rotom ? (id === 'rotomfan' ? { 0: 'Eject', 1: 'Windy Surge', H: 'Air Lock' } : { ...old.abilities, 0: 'Eject' }) : { ...old.abilities, [old.slot]: old.replacement };
-		if (id === 'claydol') expectedAbilities[0] = 'Misaligned Stars';
+		if (id === 'claydol') Object.assign(expectedAbilities, { 0: 'Misaligned Stars', H: 'Filter' });
 		assert.deepEqual(species.abilities, expectedAbilities);
 		assert.deepEqual(species.baseStats, old.baseStats); assert.deepEqual(species.types, old.types); assert.deepEqual(species.passives, ['levitate']);
 		const validator = new TeamValidator('gen9nofieldsinglesgame@@@Obtainable Abilities');

@@ -178,6 +178,21 @@ describe('Signature pressure and roster updates', () => {
 			assert(!p.volatiles.forgeready && !p.volatiles.forgecharge);
 		});
 	}
+	it('Salamence banks Dragon first, ignores repeat Dragon hits and readies on Aerilate', () => {
+		const [p, t] = setup('salamencemega');
+		hit(p, t, 'dragonclaw');
+		hit(p, t, 'dragonclaw');
+		assert(p.volatiles.jetstreamdragoncharge);
+		assert(!p.volatiles.jetstreamready);
+		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
+		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
+		assert(p.volatiles.jetstreamdragoncharge);
+		hit(p, t, 'tackle', { multihit: 2 });
+		assert(!p.volatiles.jetstreamdragoncharge);
+		assert(p.volatiles.jetstreamready);
+		hit(p, t, 'dragonclaw');
+		assert.equal(p.side.sideConditions.tailwind.duration, 2);
+	});
 	it('Salamence banks its Flying then Dragon sequence and starts two turns of Tailwind', () => {
 		const [p, t, ally] = setup('salamencemega');
 		assert(p.hasAbility('intimidate'));
@@ -186,11 +201,11 @@ describe('Signature pressure and roster updates', () => {
 		assert.deepEqual(p.getPassives(), ['aerilate']);
 		assert(p.addVolatile('flinch', t));
 		p.removeVolatile('flinch');
-		hit(p, t, 'dragonclaw');
+		hit(p, t, 'airslash');
 		assert.equal(t.boosts.spe, -1);
-		assert(!p.volatiles.jetstreamcharge);
-		hit(p, ally, 'tackle');
-		assert(!p.volatiles.jetstreamcharge);
+		assert(p.volatiles.jetstreamcharge);
+		hit(p, ally, 'dragonclaw');
+		assert(!p.volatiles.jetstreamready);
 		hit(p, t, 'tackle', { multihit: 2 });
 		assert(p.volatiles.jetstreamcharge);
 		hit(p, t, 'airslash');
@@ -219,6 +234,22 @@ describe('Signature pressure and roster updates', () => {
 		}
 		assert(!p.side.getSideCondition('tailwind'));
 	});
+	for (const [terrain, turns] of [['mountainterrain', 6], ['snowymountainterrain', 6], ['volcanictopterrain', 6], ['skyterrain', 8], ['', 0]]) {
+		it('Jetstream gives two turns of Tailwind and the field weather on ' + (terrain || 'neutral ground'), () => {
+			const [p, t] = setup('salamencemega');
+			if (terrain) battle.field.setTerrain(terrain, p);
+			hit(p, t, 'airslash');
+			hit(p, t, 'dragonclaw');
+			assert(p.volatiles.jetstreamready);
+			assert(!battle.field.weather);
+			hit(p, t, 'airslash');
+			assert.equal(p.side.sideConditions.tailwind.duration, 2);
+			assert(battle.log.some(line => line.includes('move: Tailwind|[turns] 2')));
+			assert.equal(battle.field.weather, turns ? 'deltastream' : '');
+			if (turns) assert.equal(battle.field.weatherState.duration, turns);
+			assert(!p.volatiles.jetstreamready);
+		});
+	}
 	it('Aftershock Guard works without screens, covers a whole move, and is cleared on exit', () => {
 		const [p, t, ally] = setup('flygonmegaz');
 		function charge() {

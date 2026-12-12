@@ -132,7 +132,7 @@ const octoberPassives = {
 	feraligatrgmax: ['torrent'],
 	rillaboomgmax: ['overgrow'],
 	inteleongmax: ['torrent'],
-	golisopod: ['toughclaws'],
+	golisopod: ['innerfocus'],
 };
 Object.assign(megaExpected, octoberPassives);
 const beforeOctoberPassives = exports.passives;
@@ -166,7 +166,7 @@ const signatureSlots = {
 	gallade: { S: 'Ruptured Heaven' },
 	dusknoir: { H: 'Soul Reaver' },
 	escavalier: { S: 'Ruined Sky' },
-	talonflame: { S: 'Burning Quake' },
+
 	corviknight: { H: 'Steelwing Escort', S: 'Burning Quake' },
 	sirfetchd: { S: 'Ruined Sky' },
 	tinkaton: { 1: 'Apocalyptic Flame' },
@@ -640,7 +640,7 @@ exports.passives = expected =>
 		mausholdfour: ['friendguard'],
 		conkeldurr: ['rockypayload'],
 		magneton: ['hydrabond'],
-		arcanineaevian: ['earlybird'],
+		arcanineaevian: ['overcoat'],
 		glalieaevian: ['levitate'],
 		glalieaevianmega: ['levitate'],
 		froslassaevian: ['owntempo'],

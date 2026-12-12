@@ -71,7 +71,7 @@ describe('Frightful Wings Own Tempo, Venom Armor removal and Crustle canon slot'
 	});
 	it('Crustle uses plain repeating Weak Armor without changing other slots/passive', () => {
 		const [p, q] = setup('Crustle', 'Weak Armor');
-		assert.deepEqual(p.species.abilities, { 0: 'Stonewall', 1: 'Layered Shell', H: 'Weak Armor' });
+		assert.deepEqual(p.species.abilities, { 0: 'Stonewall', 1: 'Layered Shell', H: 'Weak Armor', S: 'Emergency Shell' });
 		assert.deepEqual(p.getPassives(), ['overcoat']);
 		for (let i = 0; i < 2; i++)
 			b.actions.runMove(

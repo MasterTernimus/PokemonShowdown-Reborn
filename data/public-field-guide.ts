@@ -165,23 +165,86 @@ Object.assign(ReviewedFieldGuide, {
 			'At turn end, ordinary rain becomes hail. Two turns of sun or harsh sun without Water Sport clear the field; the sunny turns need not be consecutive.',
 		],
 	},
-	mountainterrain: {
+	skyterrain: {
 		'Boosts and general effects': [
-			'Primary Rock and Flying attacks gain 1.5x power. Named bonuses stack where applicable, with adaptive field modifiers.',
+			'Flying attacks gain 1.5×. Dive and Twister add Flying effectiveness.',
+			'Sun, rain, sandstorm, hail, snow and Shadow Sky last 8 turns. Tailwind and the Strong Winds it starts last 8 turns. Strong Winds cancel Flying weaknesses.',
+			'Spikes, Toxic Spikes and Sticky Web fail and clear on switch-in. Stealth Rock still works.',
 		],
 		Moves: [
-			'Vital Throw, Circle Throw, Storm Throw, Ominous Wind, Icy Wind, Silver Wind, Twister, Razor Wind, Fairy Wind, Thunder, Eruption, Avalanche and Hyper Voice gain 1.5x.',
-			'On every field during Strong Winds, Fairy Wind, Gust, Icy Wind, Ominous Wind, Razor Wind, Silver Wind, Twister, Heavenly Wing and Airstream Assault gain an additional 1.5x. Special Flying moves independently gain an additional 1.5x in Strong Winds.',
-			'Blizzard, Glaciate, Subzero Slammer and Mountain Gale gain 1.3x.',
+			'Icy Wind, Silver Wind, Ominous Wind, Fairy Wind, Aeroblast, Flying Press, Sky Uppercut, Thunder Shock, Thunderbolt, Steel Wing, Dragon Darts, Grav Apple, Dragon Ascent, Thunder, Twister, Razor Wind, Dive, Esper Wing and Bleakwind Storm gain 1.5×.',
+			'Springtide Storm, Wildbolt Storm and Sandsear Storm gain 1.3×.',
+			'Airstream Assault gains 1.5× in either category. With Flying and Strong Winds bonuses included, its total is 3.375× physical or 5.0625× special.',
+			'Earthquake, Magnitude, Bulldoze, Dig and Rototiller fail. Fly, Bounce, Razor Wind and Sky Attack strike immediately.',
+			'Thunder and Hurricane bypass accuracy. Weather Ball is Flying with 100 BP in Strong Winds. Terrain Pulse is Flying with 100 BP.',
+			'Bonemerang exploits Flying weakness. Flying Press ignores resistance to its Flying component. Mirror Move raises Attack, Sp. Atk and Speed by 1 before copying.',
+			'Shelter halves Flying damage.',
+		],
+		Abilities: [
+			'Cloud Nine clears and blocks weather. Early Bird prevents sleep. Big Pecks raises Defense by 1.',
+			'Levitate, Elevate, Solar Idol, Lunar Idol, Gravity Well and Gravity Control raise Speed by 1 on entry.',
+			'Gale Wings gives Flying moves +1 priority at any HP. Aerilate gives 1.5× after conversion.',
+			'Long Reach boosts damage by 1.5× and exploits Flying weakness. Strong Winds cancel that weakness.',
+			'Allied Tailwind gives Wind Rider +1 Attack and Wind Power +1 Sp. Atk immediately. Strong Winds grant no turn-end boosts here.',
 		],
 		Transitions: [
-			'Three consecutive turns of hail turn the field into Snowy Mountain. A turn without hail resets the progress.',
+			'To Mountain → Gravity, Ingrain, Thousand Arrows, Smack Down, Grav Apple or a successful Defog. Heavy Slam, Anchor Shot and Thousand Waves work on a successful hit.',
+			'Rock Tomb hits and successful Whirlwind switches each add one grounding point. Two points return the battle to Mountain. Both sides share progress.',
+			'Two consecutive turns of sandstorm also return the battle to Mountain. This counter is separate from grounding points.',
+			'Attacks that complete the transition gain 1.3×. The new field has no timer.',
 		],
-		'Battle messages': [
-			'The whole mountain is moving!',
-			'Yodelayheehoo~',
-			'The mountain was covered in snow!',
+		'Seeds and other effects': ['Elemental Seed raises both defenses by 1.'],
+		'Battle messages': ['The sky is filled with clouds.', 'But there is no solid ground!'],
+	},
+	volcanictopterrain: {
+		'Boosts and general effects': [
+			'Fire, Rock and Flying gain 1.5×. Water deals 0.9× and Ice deals 0.5×. Hail and snow end immediately.',
+			'Rock attacks add Fire effectiveness, as do Ominous Wind, Silver Wind, Razor Wind, Icy Wind, Gust, Twister, Smog, Clear Smog, Precipice Blades, Explosion, Self-Destruct, Dig, Dive, Seismic Toss, Magnet Bomb and Egg Bomb.',
+			'Tailwind and the Strong Winds it starts last 6 turns. Strong Winds cancel Flying weaknesses.',
 		],
+		Moves: [
+			'Ominous Wind, Silver Wind, Razor Wind, Icy Wind, Gust, Twister, Smog, Clear Smog, Precipice Blades, Infernal Parade and Thunder gain 1.5×. Thunder bypasses accuracy.',
+			'Scald, Steam Eruption and Hydro Steam gain 1.5× and skip the Water penalty. Eruption, Heat Wave, Magma Storm, Lava Plume and Magma Drift gain 1.2×.',
+			'Surf, Muddy Water, Water Pledge, Water Spout, Hydro Pump, Sparkling Aria, Hydro Vortex and Oceanic Operetta deal 0.45×. These moves and Water Sport create steam. All active Pokémon lose 1 accuracy stage, including allies and the user. Stat protection applies. Semi-invulnerable and hidden Commander users are skipped.',
+			'Bulldoze, Earthquake, Magnitude, Eruption, Precipice Blades, Lava Plume, Magma Drift, Earth Power, Fever Pitch or Desolate Land trigger one eruption at turn end.',
+			'Eruptions deal ⅛ max HP scaled by Fire effectiveness, wake sleepers without Soundproof and clear Leech Seed and entry hazards. Leaving Volcanic Top cancels a pending eruption. Ordinary sun and creating the field do not trigger eruptions.',
+			'Stealth Rock uses Fire effectiveness. Smokescreen drops accuracy by 2. Poison Gas badly poisons. Shelter halves Fire damage. Terrain Pulse is Fire with 100 BP.',
+			'Outrage, Thrash and Petal Dance cause immediate confusion. Raging Fury avoids confusion. None lock the user in.',
+		],
+		Abilities: [
+			'Wind Rider raises Attack by 1 and Wind Power raises Sp. Atk by 1 when allied Tailwind starts and at each turn end in Strong Winds.',
+			'Long Reach boosts damage by 1.5×. Rocky Payload doubles Rock power. Gale Wings gives Flying moves +1 priority at any HP in Strong Winds.',
+			'Steam Engine gains +1 Speed each turn after its turn counter starts. Coal Furnace gains +1 Speed each turn. Coal Furnace boosts Fire by 1.5× and Fire Mane by 2×. Ice Face breaks.',
+			'Fire types, Aqua Ring, Wide Guard, Arenite Wall, Magma Armor, Flash Fire, Flare Boost, Blaze, Flame Body, Solid Rock, Sturdy, Battle Armor, Shell Armor, Water Bubble, Magic Guard, Wonder Guard and Prism Armor prevent eruption damage.',
+			'An eruption activates Flash Fire and Blaze, raises Flare Boost’s Sp. Atk by 1 and raises both Magma Armor defenses by 1. Thick Fat halves damage and Tar Shot doubles it.',
+		],
+		Transitions: ['To Mountain → Blizzard, Glaciate, Subzero Slammer or Mountain Gale. Water moves never cool the summit.', 'To Sky Field → Fly or Bounce on the attack turn.', 'Transition attacks gain 1.3× when the shift is possible. There is no timer.'],
+		'Seeds and other effects': ['Telluric Seed raises Defense by 1 and primes a 150 BP Shell Trap against physical hits this turn.'],
+		'Battle messages': ['The mountain could erupt any time!', 'Steam shot up from the field!', 'The field cooled off!'],
+	},
+	mountainterrain: {
+		'Boosts and general effects': [
+			'Rock and Flying attacks gain 1.5×. Type, move, weather and transition bonuses stack.',
+			'Tailwind and the Strong Winds it summons last 6 turns. Sunlight lasts 8 turns.',
+			'Strong Winds remove weaknesses from Flying typing.',
+		],
+		Moves: [
+			'Vital Throw, Circle Throw, Storm Throw, Ominous Wind, Icy Wind, Silver Wind, Twister, Razor Wind, Fairy Wind, Thunder, Eruption, Avalanche, Hyper Voice, Mountain Gale and Gust gain 1.5×.',
+			'Thunder skips accuracy checks. Terrain Pulse becomes a 100 BP Rock attack before the Rock bonus. Snowscape starts snow weather here.',
+			'Shelter halves an incoming Rock hit.',
+		],
+		Abilities: [
+			'Long Reach boosts attacks by 1.5×. Aerilate boosts converted moves by 1.5×. Rocky Payload doubles Rock damage.',
+			'Strong Winds give Gale Wings +1 priority on Flying moves at any HP.',
+			'Wind Rider raises Attack by 1 and Wind Power raises Sp. Atk by 1 when allied Tailwind starts and at each turn end in Strong Winds.',
+		],
+		Transitions: [
+			'Snowy Mountain → Blizzard, Glaciate, Subzero Slammer, Mountain Gale or 2 turns of hail or snow in total.',
+			'Volcanic Top → Lava Plume, Magma Drift, Eruption or Inferno Overdrive.',
+			'Sky Field → Fly or Bounce on the attack turn.',
+			'Transition attacks gain 1.3× when a shift is possible. The new field has no timer.',
+		],
+		'Battle messages': ['Adieu to disappointment and spleen; What are men to rocks and mountains?', 'Yodelayheehoo~', 'The mountain was covered in snow!', 'The mountain erupted!', 'The battle was taken to the skies!'],
 	},
 });
 
@@ -749,7 +812,7 @@ ReviewedFieldGuide.infernaleclipseterrain = {
 		eclipseStrongHeatingMoves.join(', ') +
 		'. Cooling cannot fall below zero.',
 		"Direct change to Cold Eclipse: use Glaciate or Sheer Cold while Frozen Aura is active. This consumes Frozen Aura and adds two turns to a temporary field timer. The user does not need Bad Seeds.",
-		'Purify, Judgment or Origin Pulse leaves a permanent Volcanic Field with Cave underneath. It has no expiry timer, but normal Cave transitions, Ice Spinner and Steel Roller can still change or clear it.',
+		'Purify, Judgment or Origin Pulse creates permanent Volcanic Top.',
 		'Geomancy or Light of Ruin creates permanent Starlight Arena.',
 	],
 	Moves: [

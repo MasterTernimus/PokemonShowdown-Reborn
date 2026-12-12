@@ -86,6 +86,7 @@ const ADDITIONAL_ELEMENTAL_FIELDS = [
 	['Rift Eclipse', 'rifteclipseterrain'],
 	['Infernal Eclipse', 'infernaleclipseterrain'],
 	['Snowy Field', 'snowyterrain'],
+	['Sky Field', 'skyterrain'],
 ] as const;
 
 const FIELD_GROUPS = [
@@ -126,6 +127,7 @@ const FIELD_GROUPS = [
 		fields: [
 			['Mountain', 'mountainterrain'],
 			['Snowy Mountain', 'snowymountainterrain'],
+			['Volcanic Top', 'volcanictopterrain'],
 			['Ashen Beach', 'ashenbeachterrain'],
 			['Wasteland Field', 'wastelandterrain'],
 		],
@@ -137,7 +139,8 @@ function fieldRuleset(baseRuleset: readonly string[], terrain: string) {
 }
 
 function makeAdditionalElementalFormats(gameType: 'singles' | 'doubles'): FormatList {
-	return ADDITIONAL_ELEMENTAL_FIELDS.map(([fieldName, terrain]) => ({
+	const fields = [...ADDITIONAL_ELEMENTAL_FIELDS, ['Volcanic Top', 'volcanictopterrain'] as const];
+	return fields.map(([fieldName, terrain]) => ({
 		name: `[Gen 9] ${gameType === 'doubles' ? 'Doubles ' : ''}${fieldName}${fieldName.endsWith('Field') ? '' : ' Field'}`,
 		mod: 'gen9',
 		terrain,
@@ -158,6 +161,7 @@ function makeFfaFieldFormats(): FormatList {
 			for (const playerCount of [4, 3] as const) {
 				formats.push({
 					name: `[Gen 9] Free-For-All ${playerCount}P ${fieldName}`,
+					desc: 'Crossfire Guard: while at least three players remain at the start of the turn, attacks from the second and third players to damage a Pokémon that turn deal 25% and 40% less damage to it.',
 					mod: 'gen9',
 					terrain,
 					gameType: 'freeforall',

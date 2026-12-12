@@ -8,6 +8,37 @@ import {
 } from '../roster-expansion-text';
 import { OpenCageText } from '../open-cage';
 export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
+	rearguard: {
+		name: 'Rear Guard', shortDesc: 'Switch in for a teammate at half HP or less to weaken the first attack by 15%.',
+		desc: 'When manually switched in for a teammate at half HP or less, takes 15% less damage from the first opposing attack that turn, across all its hits. In an FFA, also blocks status, flinch and stat-drop secondary effects from the second player to damage it that turn.',
+	},
+	turnabout: {
+		name: 'Turnabout', shortDesc: 'Once per entry, a single-target reply bypasses screens. Under crossfire it also weakens the foe.',
+		desc: 'Once per switch-in, a single-target attack against a foe that damaged the user before it acted this turn can bypass Reflect, Light Screen or Aurora Veil. In an FFA, after two opponents damage the user, hitting either also lowers its higher attacking stat by one stage (Attack on ties). Spends the use when it bypasses a screen on a hit or earns the FFA effect.',
+	},
+	rampartwatch: {
+		name: 'Rampart Watch', shortDesc: 'Stalwart + Rear Guard.',
+		desc: 'Includes Stalwart and Rear Guard. Ignores redirection and Substitute. A manual switch for a teammate at half HP or less weakens the first attack by 15%. The second FFA attacker also loses status, flinch and stat-drop secondary effects that turn.',
+	},
+	gangleader: {
+		name: 'Gang Leader', shortDesc: 'Moxie + Turnabout.',
+		desc: 'Includes Moxie and Turnabout. Gains Attack on a knockout. Once per entry, striking back at an attacker bypasses its screens. After two FFA attackers, the reply also lowers the target’s higher attacking stat.',
+	},
+	corneredinstinct: {
+		name: 'Cornered Instinct',
+		shortDesc: 'Once per entry, being cornered gives the next attack +1 priority.',
+		desc: 'Once per switch-in, survive damage from two different opposing players in one FFA turn to ready the next damaging move at +1 priority. In other battles or the final duel, survive an opposing attack that drops the holder from above half HP to half or less. The opening lasts through the following turn.',
+	},
+	holdtheline: {
+		name: 'Hold the Line',
+		shortDesc: 'Stronger Crossfire Guard. In singles, takes 10% less attack damage at half HP or less.',
+		desc: 'During Crossfire Guard, the second opposing player deals 40% less damage and the third deals 50% less. Quick Guard can raise this to 60%. In singles or the final FFA duel, opposing attacks deal 10% less damage while the holder is at half HP or less.',
+	},
+	emergencyshell: {
+		name: 'Emergency Shell',
+		shortDesc: 'Once per entry, heals 1/8 HP after two FFA attackers, or 1/16 HP at low HP in singles.',
+		desc: 'Once per entry, survive damage from a second opposing player in one FFA turn to heal 1/8 max HP after that move. In singles or the final duel, survive a hit that drops the holder from above one quarter HP to one quarter or less to heal 1/16 instead.',
+	},
 	sushisavvy: {
 		name: 'Sushi Savvy',
 		shortDesc: 'Raises Sp. Atk by 1 stage each time this Pokémon enters battle.',
@@ -727,8 +758,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	wildspirit: {
 		name: 'Wild Spirit',
-		desc: "On switch-in, this Pokemon's accuracy rises by 1 stage. During its first turn out, its attacks are guaranteed to critical hit. It takes 30% less damage from attacks.",
-		shortDesc: '+1 accuracy on entry; first-turn critical hits; takes 30% less attack damage.',
+		desc: "On switch-in, this Pokemon's accuracy rises by 1 stage. During its first turn out, its attacks are guaranteed to critical hit. It takes 10% less damage from attacks.",
+		shortDesc: '+1 accuracy on entry; first-turn critical hits; takes 10% less attack damage.',
 	},
 	noability: {
 		name: 'No Ability',
@@ -2181,7 +2212,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	galewings: {
 		name: 'Gale Wings',
 		shortDesc:
-			'Flying moves gain +1 priority at 75% HP or more; during Strong Winds, all moves gain +1 priority.',
+			'Flying moves gain +1 priority at 75% HP or more; Strong Winds extend this to any HP and to all moves outside Sky and the three mountain fields.',
 		gen6: {
 			shortDesc: "This Pokemon's Flying-type moves have their priority increased by 1.",
 		},
@@ -3321,8 +3352,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	rockypayload: {
 		name: 'Rocky Payload',
-		desc: 'This Pokemon gains Rock STAB. Its offensive stat is multiplied by 1.5 while using a Rock-type attack, or 2x in Rocky Terrain. It gains Rock-type resistances without gaining Rock-type weaknesses.',
-		shortDesc: 'Rock STAB; Rock attacks 1.5x, or 2x in Rocky Terrain; gains Rock resistances.',
+		desc: 'Rock attacks use 1.5× Attack or Special Attack, increased to 2× on Mountain.',
+		shortDesc: 'Rock attacks use 1.5× Attack or Sp. Atk, or 2× on Mountain.',
 	},
 	roughskin: {
 		name: 'Rough Skin',
@@ -4438,12 +4469,12 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	windpower: {
 		name: 'Wind Power',
-		desc: "This Pokemon is immune to wind moves and raises its Special Attack by 1 stage when hit by a wind move, when Tailwind begins on this Pokemon's side, or when it switches in while Tailwind is active. During Strong Winds, Attack and Special Attack rise by 1 stage each turn.",
+		desc: "This Pokemon is immune to wind moves and raises its Special Attack by 1 stage when hit by a wind move, when Tailwind begins on this Pokemon's side, or when it switches in while Tailwind is active. Strong Winds grant +1 Sp. Atk per turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.",
 		shortDesc: 'Wind move immunity; +1 Sp. Atk from wind moves or allied Tailwind.',
 	},
 	windrider: {
 		name: 'Wind Rider',
-		desc: "This Pokemon is immune to wind moves and raises its Attack by 1 stage when hit by a wind move, when Tailwind begins on this Pokemon's side, or when it enters during Tailwind. During Strong Winds, Attack and Special Attack rise by 1 stage each turn.",
+		desc: "This Pokemon is immune to wind moves and raises its Attack by 1 stage when hit by a wind move, when Tailwind begins on this Pokemon's side, or when it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.",
 		shortDesc: 'Attack raised by 1 if hit by a wind move or Tailwind begins. Wind move immunity.',
 	},
 	wonderguard: {
@@ -5132,9 +5163,8 @@ Object.assign(AbilitiesText, {
 	},
 	evaporate: {
 		name: 'Evaporate',
-		desc: 'Full Dry Skin, including field/weather effects. On entry, ends ordinary rain but not Primordial Sea. Once per stay, ending rain or absorbing Water grants one Steam Veil; the next damaging special HP hit deals 0.75x damage and consumes it. It cannot stack or refresh within that stay.',
-		shortDesc:
-			'Dry Skin; ends ordinary rain on entry; once per stay earns a one-hit special damage veil.',
+		desc: 'Ends ordinary rain on entry. Clearing rain grants a Steam Veil once per stay, reducing the next special hit by 25%.',
+		shortDesc: 'Ends ordinary rain on entry and takes 25% less damage from the next special hit.',
 	},
 	pressurekiln: {
 		name: 'Pressure Kiln',
@@ -5738,7 +5768,7 @@ AbilitiesText.aevianweb = { name: 'Aevian Web', ...AbilityDescriptionOverrides.a
 AbilitiesText.longreach = {
 	name: 'Long Reach',
 	shortDesc: 'Moves do not make contact.',
-	desc: 'Moves used by this Pokemon do not make contact.',
+	desc: 'Moves do not make contact. On Mountain, damaging moves gain 1.5× power.',
 };
 
 AbilitiesText.razorreach = {
@@ -5894,8 +5924,6 @@ AbilitiesText.omensight = {
 	activate: "  [TARGET]'s [MOVE] was revealed!",
 };
 
-const armorFieldNote =
-	'Its damage reduction is inactive on New World, Dragon’s Den, Mountain, Holy, Haunted, Starlight Arena, Snowy Mountain and all Flower Garden stages.';
 const armorStackNote =
 	'With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.';
 for (const id of [
@@ -5910,12 +5938,6 @@ for (const id of [
 ]) {
 	const text = AbilitiesText[id as ID];
 	let desc = text.desc || text.shortDesc || '';
-	if (
-		['solidrock', 'filter', 'shellarmor', 'battlearmor', 'terraresolve'].includes(id) &&
-		!desc.includes(armorFieldNote)
-	) {
-		desc += ' ' + armorFieldNote;
-	}
 	if (!['shellarmor', 'battlearmor'].includes(id) && !desc.includes(armorStackNote))
 		desc += ' ' + armorStackNote;
 	// Some text entries share a description record; do not mutate that source.
@@ -6035,3 +6057,9 @@ for (const id of ['lunarorbit', 'stormbell', 'ironwill']) {
 }
 
 for (const id of circuitRosterTextIds) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
+
+import { addMeterText, megaMeters } from '../mega-meters';
+for (const [id, , title, types, reward] of megaMeters) {
+	const entry = AbilitiesText[id];
+	if (entry?.shortDesc) addMeterText(entry, id, title, types, reward);
+}

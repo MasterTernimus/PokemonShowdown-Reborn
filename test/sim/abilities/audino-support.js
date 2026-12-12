@@ -206,7 +206,9 @@ describe('Approved Audino support rework', () => {
 		assert(!p.hasAbility('swornduty'));
 		p.hp = 100;
 		hit(p, foe);
-		assert.equal(p.hp, 80);
+		const friendGuardHeal = battle.modify(Math.floor(p.baseMaxhp / 16), 1.3);
+		assert.equal(p.hp, 80 + friendGuardHeal);
+		assert(p.volatiles.crossfirerecoveryused);
 		assert.equal(rescueCount(), 1);
 	});
 	for (const suppression of ['gastroacid', 'meridianseal', 'neutralizinggas', 'moldbreaker']) {

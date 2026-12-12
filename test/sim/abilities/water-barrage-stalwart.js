@@ -38,7 +38,7 @@ describe('Tidal Monarch armor and separate Bombardment Stalwart', () => {
 		battle.field.terrain = 'dragonsdenterrain';
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		assert.equal(p.boosts.def, 1);
-		assert.equal(battle.runEvent('ModifyDamage', q, p, tackle, 100), 100);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, tackle, 100), 80);
 	});
 	for (const [species, ability] of [['Blastoise', 'Water Barrage'], ['Blastoise-Mega', 'Siege Launcher'], ['Mew', 'Water Barrage'], ['Mew', 'Siege Launcher']]) {
 		for (const field of ['newworldterrain', 'starlightarenaterrain', 'fairytaleterrain', 'chessboardterrain'])it(species + '/' + ability + ' has the approved Stalwart entry on ' + field, () => {

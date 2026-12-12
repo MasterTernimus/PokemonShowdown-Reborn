@@ -82,8 +82,15 @@ Object.assign(FieldMessageTriggers, {
 		"“The attack was cleansed...” — a primary Ghost attack or special Dark attack receives 0.5x power. Adaptive Cycle rules apply.",
 	],
 	"mountainterrain": [
-		"“The whole mountain is moving!” — Mountain Gale is evaluated for its named 1.3x bonus. “Yodelayheehoo~” — Hyper Voice is evaluated for its named 1.5x bonus.",
-		"“The mountain was covered in snow!” — after Blizzard, Glaciate or Subzero Slammer, or when the hail counter reaches two, the field requests Snowy Mountain. The first hail residual initializes the counter to zero, so uninterrupted hail from a fresh field reaches that threshold on its third check.",
+		"“Adieu to disappointment and spleen; What are men to rocks and mountains?” — Mountain begins.",
+		"“The mountain strengthened the attack!” — Rock attacks, Thunder, Eruption or Avalanche.",
+		"“The open air strengthened the attack!” — Flying attacks.",
+		"“The mountain winds strengthened the attack!” — named wind bonus or Mountain Gale.",
+		"“Yodelayheehoo~” — Hyper Voice.",
+		"“The windy weather strengthened the attack!” — Strong Winds bonus.",
+		"“The mountain was covered in snow!” — Snowy Mountain.",
+		"“The mountain erupted!” — Volcanic Top.",
+		"“The battle was taken to the skies!” — Sky Field.",
 	],
 	"murkwatersurfaceterrain": [
 		"“The maelstrom flushed out the poison!” — after Whirlpool, the field attempts to become Water Surface, even if the move dealt no damage.",
@@ -97,7 +104,7 @@ Object.assign(FieldMessageTriggers, {
 		"“The violent weather tore the field apart!” — hail or sandstorm clears Rainbow at turn end. Snow does not.",
 	],
 	"snowymountainterrain": [
-		"“The snow melted away!” — after Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Mind Blown, Searing Shot, Inferno Overdrive or a Fire Max move, the field attempts to become Mountain. Infernal Rage requires a qualifying hit to do this.",
+		"“The snow melted away!” — after Raging Fury, Burning Jealousy, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Mind Blown, Searing Shot, Inferno Overdrive or a Fire Max move, the field attempts to become Mountain. Infernal Rage requires a qualifying hit to do this.",
 	],
 	"starlightarenaterrain": [
 		"“A star came crashing down!” — Doom Desire receives its named 4x power modifier while the field’s weather gate permits starlight bonuses. Adaptive Cycle rules apply.",

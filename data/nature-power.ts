@@ -30,6 +30,8 @@ const fieldMoves = new Map<string, string>([
 	['inverseterrain', 'trickroom'],
 	['mirrorarenaterrain', 'mirrorshot'],
 	['mountainterrain', 'rockslide'],
+	['skyterrain', 'skyattack'],
+	['volcanictopterrain', 'eruption'],
 	['murkwatersurfaceterrain', 'sludgewave'],
 	['mistyterrain', 'mistball'],
 	['newworldterrain', 'spacialrend'],

@@ -200,6 +200,9 @@ export const EclipseTerrains: { [id: string]: TerrainData } = {
 			onBasePowerPriority: 6,
 			onBasePower(basePower, source, target, move) {
 				let modifier = 1;
+				if (['judgment', 'originpulse'].includes(move.id) && !this.field.moveTransitionBlocked(source, move)) {
+					modifier *= adaptiveFieldMultiplier(this, source, target, 1.3);
+				}
 				const types = move.types || [move.type];
 				if (types.includes('Fire')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
 				if (types.includes('Dragon')) modifier *= adaptiveFieldMultiplier(this, source, target, 2);

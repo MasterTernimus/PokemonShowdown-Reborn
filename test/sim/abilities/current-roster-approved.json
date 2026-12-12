@@ -1,6 +1,19 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "golisopod": {"1": "Tough Claws"},
+    "tangrowth": {"0": "Regenerator"},
+    "mightyena": {"S": "Cornered Instinct"},
+    "mightyenagrim": {"S": "Cornered Instinct"},
+    "mightyenadeso": {"S": "Cornered Instinct"},
+    "granbull": {"S": "Cornered Instinct"},
+    "crustle": {"S": "Emergency Shell"},
+    "bastiodon": {"1": "Rampart Watch", "S": "Hold the Line"},
+    "stoutland": {"S": "Rear Guard"},
+    "falinks": {"S": "Rear Guard"},
+    "throh": {"S": "Turnabout"},
+    "zamazenta": {"S": "Hold the Line"},
+    "chesnaught": {"S": "Hold the Line"},
     "eelektross": {"0": "Motor Drive", "1": "Swift Swim", "H": "Vital Circuit"},
     "galvantula": {"0": "Swarm", "1": "Live Net", "H": "Neutralization", "S": "Aevian Web"},
     "politoed": {"0": "Damp", "1": "Royal Decree"},
@@ -45,15 +58,15 @@
     "meowsticfmega": {"0": "Alchemist Sight"},
     "bronzongrejuv": {"0": "Elevate", "1": "Heavy Metal", "H": "Misaligned Stars", "S": "Reflector"},
     "wigglytuff": {"0": "Fluffy", "1": "Punk Rock", "H": "Perfect Apple"},
-    "pidgeot": { "0": "Updraft", "1": "Infiltrator", "H": "Wind Power" },
+    "pidgeot": { "0": "Updraft", "1": "Gale Wings", "H": "Wind Power" },
     "delcatty": { "0": "Prankster" },
     "crabominable": { "S": "Hot Streak" },
-    "scrafty": { "S": "Hot Streak" },
+    "scrafty": { "1": "Gang Leader", "S": "Hot Streak" },
     "tauros": { "S": "Hot Streak" },
     "taurospaldeacombat": { "S": "Hot Streak" },
     "taurospaldeablaze": { "H": "Fire Mane", "S": "Hot Streak" },
     "taurospaldeaaqua": { "S": "Hot Streak" },
-    "zangoose": { "0": "Quick Feet" },
+    "zangoose": { "0": "Quick Feet", "S": "Cornered Instinct" },
     "kommooaevian": { "H": "Shed Scales" },
     "mukalola": { "1": "Poison Touch" },
     "lycanroc": { "H": "Daybreak Rush" },
@@ -80,15 +93,16 @@
       "H": "Swarm"
     },
     "jellicent": {
-      "0": "Water Absorb"
+      "0": "Regenerator"
     },
     "jellicentazzy": {
-      "0": "Water Absorb"
+      "0": "Regenerator"
     },
     "seismitoad": {
       "1": "Sticky Hold"
     },
     "drednaw": {
+      "S": "Emergency Shell",
       "0": "Hyper Cutter"
     },
     "serperior": {"1":"Shed Skin"},
@@ -133,6 +147,7 @@
       "1": "Water Absorb"
     },
     "forretress": {
+      "S": "Emergency Shell",
       "0": "Sturdy",
       "H": "Ballast Plating"
     },
@@ -293,6 +308,16 @@
     "greninja": {"H":"Infiltrator"}
   },
   "exactSlots": {
+    "grimmsnarl": {"0": "Guts", "1": "Prankster", "H": "Frisk"},
+    "grimmsnarlazzy": {"0": "Guts", "1": "Prankster", "H": "Frisk"},
+    "huntail": {"0": "Swift Swim", "1": "Water Absorb", "H": "Abyssal Fang"},
+    "gorebyss": {"0": "Swift Swim", "1": "Hydration", "H": "Pearl Siphon"},
+    "mantine": {"0": "Swift Swim", "1": "Regenerator", "H": "Oceanic Wings"},
+    "kricketune": {"0": "Technician", "1": "Sharpness", "H": "Opening Overture"},
+    "hypno": {"0":"Pendulum Swing","1":"Neutralizing Gas","H":"Forewarn"},
+    "talonflame": {"0":"Gale Wings","1":"Wind Rider","H":"Scorch Sweep"},
+    "magcargo": {"0":"Flame Body","1":"Weak Armor","H":"Evaporate"},
+    "claydol": {"0":"Misaligned Stars","1":"Relic Beam","H":"Filter"},
     "heatran": {
       "0": "White Smoke",
       "1": "Unnerve",
@@ -317,6 +342,7 @@
       "H": "Dune Chorus"
     },
     "grapploct": {
+      "S": "Turnabout",
       "0": "Contrary",
       "1": "Technician",
       "H": "Regenerator"
@@ -325,7 +351,7 @@
       "0": "Armored Shell"
     },
     "liepard": {
-      "0": "Limber",
+      "0": "Prankster",
       "1": "Unburden",
       "H": "Alley Ambush"
     },
@@ -437,7 +463,7 @@
     },
     "pelipper": {
       "0": "Accumulation",
-      "1": "Hydration",
+      "1": "Drizzle",
       "H": "Rain Courier"
     },
     "swellow": {
@@ -685,6 +711,14 @@
     }
   },
   "passives": {
+    "kommooaevian": ["poisontouch"],
+    "houndoomvoid": ["flashfire"],
+    "houndoomvoidmega": ["solarpower"],
+    "grimmsnarl": ["tanglinghair"],
+    "grimmsnarlazzy": ["tanglinghair"],
+    "pelipper": ["hydration"],
+    "tangrowth": ["chlorophyll"],
+    "golisopod": ["innerfocus"],
     "eelektross": ["elevate"],
     "politoed": ["zen"],
     "toxicroak": ["misalignedstars"],
@@ -699,8 +733,8 @@
     "elekid": ["static"],
     "magmortar": ["flamebody"],
     "electivire": ["static"],
-    "jellicent": ["regenerator"],
-    "jellicentazzy": ["regenerator"],
+    "jellicent": ["waterabsorb"],
+    "jellicentazzy": ["waterabsorb"],
     "arctibax": ["icebody"],
     "frigibax": ["icebody"],
     "drakloak": ["infiltrator"],
@@ -727,7 +761,8 @@
     "wigglytuff": ["friendguard"],
     "cameruptmega": ["sheerforce"],
     "sharpedomega": ["speedboost"],
-    "pidgeot": ["galewings"],
+    "pidgeot": ["infiltrator"],
+    "talonflame": ["flamebody"],
     "zangoosemega": ["counterclaw"],
     "lycanroc": ["ultrainstinct"],
     "lycanrocmidnight": ["ultraego"],
@@ -771,7 +806,7 @@
       "steadfast"
     ],
     "liepard": [
-      "prankster"
+      "limber"
     ],
     "druddigon": [
       "roughskin"
@@ -2284,6 +2319,14 @@
     "taurospaldeacombat": { "hp": 80, "atk": 115, "def": 115, "spa": 30, "spd": 80, "spe": 100 },
     "ursaluna": { "hp": 130, "atk": 140, "def": 115, "spa": 45, "spd": 95, "spe": 50 },
     "volcarona": { "hp": 95, "atk": 60, "def": 80, "spa": 135, "spd": 105, "spe": 100 },
+    "alakazamrejuv": { "hp": 75, "atk": 115, "def": 90, "spa": 45, "spd": 85, "spe": 120 },
+    "arcanineaevian": { "hp": 105, "atk": 115, "def": 75, "spa": 95, "spd": 75, "spe": 115 },
+    "drapionrejuv": { "hp": 80, "atk": 120, "def": 100, "spa": 60, "spd": 75, "spe": 95 },
+    "druddigonrejuv": { "hp": 96, "atk": 54, "def": 86, "spa": 130, "spd": 90, "spe": 74 },
+    "glalieaevianmega": { "hp": 110, "atk": 135, "def": 105, "spa": 85, "spd": 85, "spe": 80 },
+    "sneasleraevian": { "hp": 80, "atk": 120, "def": 70, "spa": 55, "spd": 60, "spe": 125 },
+    "unfezantrejuv": { "hp": 83, "atk": 120, "def": 100, "spa": 40, "spd": 80, "spe": 102 },
+    "volcaronaaevian": { "hp": 85, "atk": 60, "def": 80, "spa": 135, "spd": 100, "spe": 115 },
     "xatu": { "hp": 65, "atk": 75, "def": 85, "spa": 100, "spd": 85, "spe": 95 },
     "araquanid": { "hp": 83, "atk": 80, "def": 92, "spa": 50, "spd": 137, "spe": 43 },
     "hariyama": { "hp": 144, "atk": 120, "def": 75, "spa": 40, "spd": 75, "spe": 50 },

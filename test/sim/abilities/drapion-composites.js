@@ -41,7 +41,7 @@ describe('Drapion approved composites', () => {
 		hit(p, t);
 		assert.equal(t.hp, hp);
 	});
-	it('Razor Reach uses Sharpness, contact-only Long Reach and independent Keen Eye', () => {
+	it('Razor Reach uses Sharpness, Mountain Long Reach and independent Keen Eye', () => {
 		const [p, t] = setup('Razor Reach'); assert.equal(p.boosts.accuracy, 0);
 		for (const id of ['tackle', 'poisonjab']) {
 			const move = battle.dex.getActiveMove(id);
@@ -53,7 +53,7 @@ describe('Drapion approved composites', () => {
 		const coldPower = battle.runEvent('BasePower', p, t, move, 100);
 		p.setAbility('No Ability'); assert.equal(battle.runEvent('BasePower', p, t, move, 100), coldPower);
 		p.setAbility('Razor Reach');
-		battle.field.changeTerrain('mountainterrain', p); assert.equal(battle.runEvent('BasePower', p, t, move, 100), 150);
+		battle.field.changeTerrain('mountainterrain', p); assert.equal(battle.runEvent('BasePower', p, t, move, 100), 225);
 		p.addVolatile('gastroacid'); assert.equal(battle.runEvent('BasePower', p, t, move, 100), 100);
 	});
 });

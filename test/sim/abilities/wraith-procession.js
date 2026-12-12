@@ -81,102 +81,73 @@ describe('Wraith Procession and Infernal Parade', () => {
 			[]
 		);
 	});
-	for (const mode of ['singles', 'doubles', 'freeforall'])
-		for (const id of ['flamethrower', 'shadowball']) {
-			it(`${mode}: ${id} hits the same target twice with a half-damage follow-up`, () => {
-				const [p, q] = setup(mode);
-				const hits = hit(p, q, id);
-				assert.equal(hits.length, 2);
-				assert(hits.every(h => h.target === q));
-				assert(
-					Math.abs(hits[1].result - hits[0].result / 2) <= 2,
-					JSON.stringify(hits.map(h => h.result))
-				);
-				for (const other of battle.getAllActive())
-					if (other !== q) assert.equal(other.hp, other.maxhp);
-			});
-		}
-	it('burning on the first Infernal Parade strike doubles the second strike base power', () => {
-		const [p, q] = setup();
-		battle.random = () => 0;
-		const hits = hit(p, q, 'infernalparade');
-		assert.equal(hits.length, 2);
-		assert.equal(hits[0].status, '');
-		assert.equal(hits[1].status, 'brn');
-		assert(Math.abs(hits[1].result - hits[0].result) <= 3);
-	});
-	it('allows target secondary effects on both strikes', () => {
-		const [p, q] = setup();
-		battle.random = () => 0;
-		hit(p, q, 'shadowball');
-		assert.equal(q.boosts.spd, -2);
-	});
-	it('uses one PP for the pair', () => {
-		const [p] = setup();
-		const before = p.moveSlots[0].pp;
-		battle.makeChoices('move infernalparade', 'move splash');
-		assert.equal(p.moveSlots[0].pp, before - 1);
-		assert(battle.log.some(line => line.startsWith('|-hitcount|') && line.endsWith('|2')));
-	});
-	it('applies user costs and self secondary effects once while retaining both target strikes', () => {
-		const [p, q] = setup();
-		battle.random = () => 0;
-		assert.equal(
-			hit(p, q, 'flamethrower', {
-				self: { boosts: { def: -1 } },
-				secondaries: [{ chance: 100, self: { boosts: { spe: 1 } } }],
-			}).length,
-			2
-		);
-		assert.equal(p.boosts.def, -1);
-		assert.equal(p.boosts.spe, 1);
-	});
-	it('Shield Dust blocks both target secondary effects', () => {
-		const [p, q] = setup('singles', 'Wraith Procession', 'Shield Dust');
-		battle.random = () => 0;
-		assert.equal(hit(p, q, 'shadowball').length, 2);
-		assert.equal(q.boosts.spd, 0);
-	});
-	it('does not carry the additional strike into a later use after ability loss', () => {
-		const [p, q] = setup();
-		assert.equal(hit(p, q).length, 2);
-		p.setAbility('No Ability');
-		assert.equal(hit(p, q).length, 1);
-		assert(!Dex.moves.get('flamethrower').multihit);
-	});
-	for (const ability of ['Sturdy', 'No Ability'])
-		it(`finishes a target surviving the first hit with ${ability === 'Sturdy' ? ability : 'Focus Sash'}`, () => {
-			const [p, q] = setup('singles', 'Wraith Procession', ability);
-			q.hp = q.maxhp = q.baseMaxhp = 100;
-			if (ability === 'No Ability') q.setItem('focussash');
-			const hits = hit(p, q, 'flamethrower', { basePower: 1000 });
-			assert.equal(hits.length, 2);
-			assert.equal(q.hp, 0);
+	for (const [form, ability, build, base, stage, signature] of [
+		['Gardevoir-Void-Mega', 'Envious Shadow', 'darkpulse', 'swift', 'envy', 'Void Volley'],
+		['Mismagius-Mega', 'Void Craft', 'shadowball', 'moonblast', 'knell', 'Witch Moon'],
+		['Typhlosion-Hisui', 'Wraith Procession', 'flamethrower', 'infernalparade', 'lantern', 'Lantern Wake'],
+	]) {
+		it(form + ' banks two separate hits and spends them only on its signature', () => {
+			const set = (species, ability, moves) => ({ species, ability, moves });
+			const bench = set('Mew', 'No Ability', ['splash']);
+			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
+				[set(form, ability, [base, build, 'splash']), bench], [bench],
+			]);
+			battle.makeChoices('team 12', 'team 1');
+			const p = battle.p1.active[0], q = battle.p2.active[0];
+			p.maxhp = p.baseMaxhp = q.maxhp = q.baseMaxhp = q.hp = 4096;
+			p.hp = 1000;
+			const use = (id, props = {}) => battle.actions.useMove(Object.assign(Dex.getActiveMove(id),
+				{ accuracy: true, willCrit: false, secondaries: null }, props), p, { target: q });
+			assert.equal(p.getMoves().find(m => m.id === base).move, signature);
+			q.addVolatile('protect');
+			use(build);
+			assert(!p.volatiles[stage + 'charge']);
+			q.removeVolatile('protect');
+			q.addVolatile('substitute');
+			use(build);
+			assert(!p.volatiles[stage + 'charge']);
+			q.removeVolatile('substitute');
+			use(build, { multihit: 2 });
+			assert(p.volatiles[stage + 'charge']);
+			assert.equal(p.hp, 1256);
+			use(build);
+			assert(p.volatiles[stage + 'ready']);
+			battle.makeChoices('switch 2', 'move splash');
+			battle.makeChoices('switch 2', 'move splash');
+			assert(p.volatiles[stage + 'ready']);
+			use(build);
+			assert(p.volatiles[stage + 'ready']);
+			q.addVolatile('protect');
+			use(base);
+			assert(p.volatiles[stage + 'ready']);
+			q.removeVolatile('protect');
+			q.boosts.atk = 2;
+			p.hp = 1000;
+			use(base);
+			assert(!p.volatiles[stage + 'ready']);
+			if (stage === 'envy') {
+				assert.equal(q.boosts.atk, 1);
+				assert.equal(p.boosts.atk, 1);
+			} else if (stage === 'knell') {
+				assert.equal(q.volatiles.healblock.duration, 3);
+				assert.equal(p.hp, 1512);
+			} else {
+				assert.equal(p.hp, 2024);
+			}
 		});
-	it('breaks Substitute and reaches the original holder on strike two', () => {
-		const [p, q] = setup();
-		q.addVolatile('substitute');
-		q.volatiles.substitute.hp = 1;
-		hit(p, q);
-		assert(!q.volatiles.substitute);
-		assert(q.hp < q.maxhp);
-	});
-	for (const mode of ['doubles', 'freeforall'])
-		it(`${mode}: a first-strike knockout never spills into another Pokemon`, () => {
+	}
+	for (const mode of ['singles', 'doubles', 'freeforall']) {
+		it(mode + ': Wraith Procession no longer grants an extra strike', () => {
 			const [p, q] = setup(mode);
-			q.hp = 1;
-			const hits = hit(p, q);
-			assert.equal(hits.length, 1);
-			for (const other of battle.getAllActive())
-				if (other !== q) assert.equal(other.hp, other.maxhp);
+			for (const id of ['flamethrower', 'shadowball', 'infernalparade']) assert.equal(hit(p, q, id).length, 1);
 		});
-	it('scales fixed Ghost damage as well', () => {
+	}
+	it('leaves an intact Focus Sash holder at 1 HP', () => {
 		const [p, q] = setup();
-		const hits = hit(p, q, 'nightshade');
-		assert.deepEqual(
-			hits.map(h => h.result),
-			[100, 50]
-		);
+		q.hp = q.maxhp = q.baseMaxhp = 100;
+		q.setItem('focussash');
+		assert.equal(hit(p, q, 'flamethrower', { basePower: 1000 }).length, 1);
+		assert.equal(q.hp, 1);
 	});
 	it('leaves coverage, spread attacks and existing multi-hit moves unchanged', () => {
 		const [p, q] = setup();

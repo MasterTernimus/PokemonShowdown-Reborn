@@ -8,33 +8,36 @@ describe('Global Strong Winds bonuses', () => {
 		it('applies exactly one global named and special Flying factor on ' + field, () => {
 			const { battle: b, mons: [p, q] } = setup(field);
 			try {
-				for (const [id, factor] of [['gust', 2.25], ['heavenlywing', 2.25], ['airstreamassault', 2.25], ['fairywind', 1.5], ['hurricane', 1.5], ['tackle', 1]]) {
+				for (const [id, factor] of [['gust', 2.25], ['razorwind', 1.5], ['heavenlywing', 2.25], ['airstreamassault', 2.25], ['fairywind', 1.5], ['hurricane', 1.5], ['tackle', 1]]) {
 					const m = Dex.getActiveMove(id);
 					const wind = b.field.getWeather();
 					const ctx = Object.create(b);
 					ctx.chainModify = x => x;
 					const value = wind.onBasePower.call(ctx, m.basePower, p, q, m);
-					assert.equal(value || 1, factor);
+					assert.equal(value || 1, ['mountainterrain', 'snowymountainterrain', 'volcanictopterrain'].includes(field) ? 1 : factor);
 				}
 			} finally {
 				b.destroy();
 			}
 		});
-		for (const ability of ['Wind Power', 'Wind Rider'])it(ability + ' gains both stats once on ' + field, () => {
+		for (const ability of ['Wind Power', 'Wind Rider'])it(ability + ' applies its field bonus once on ' + field, () => {
 			const { battle: b, mons: [p] } = setup(field, ability);
 			try {
 				b.fieldEvent('Residual');
-				assert.equal(p.boosts.atk, 1);
-				assert.equal(p.boosts.spa, 1);
+				const mountain = ['mountainterrain', 'snowymountainterrain', 'volcanictopterrain'].includes(field);
+				assert.equal(p.boosts.atk, mountain && ability === 'Wind Power' ? 0 : 1);
+				assert.equal(p.boosts.spa, mountain && ability === 'Wind Rider' ? 0 : 1);
+				assert.equal(!!p.volatiles.charge, false);
 			} finally {
 				b.destroy();
 			}
 		});
-		it('Gale Wings gives all moves priority even at low HP on ' + field, () => {
+		it('Gale Wings uses the correct priority even at low HP on ' + field, () => {
 			const { battle: b, mons: [p, q] } = setup(field, 'Gale Wings');
 			try {
 				p.hp = 1;
-				assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), 1);
+				assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), ['mountainterrain', 'snowymountainterrain', 'volcanictopterrain'].includes(field) ? 0 : 1);
+				assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('gust'), 0), 1);
 			} finally {
 				b.destroy();
 			}
@@ -120,13 +123,13 @@ describe('Strong Winds damage and availability parity', () => {
 			assert(!errors?.length, JSON.stringify(errors));
 		}
 	});
-	it('keeps Mountain free of duplicate wind hooks and Snowy storm exceptions local', () => {
+	it('applies both Strong Winds bonuses on each mountain without a third weather boost', () => {
 		for (const field of ['mountainterrain', 'snowymountainterrain']) {
 			const { battle: b, mons: [p, q] } = setup(field);
 			try {
 				const m = Dex.getActiveMove('gust'), ctx = Object.create(b);
 				ctx.chainModify = x => x;
-				assert.equal(b.field.getTerrain().onBasePower.call(ctx, 40, p, q, m), 1.5);
+				assert.equal(b.field.getTerrain().onBasePower.call(ctx, 40, p, q, m), 5.0625);
 			} finally {
 				b.destroy();
 			}

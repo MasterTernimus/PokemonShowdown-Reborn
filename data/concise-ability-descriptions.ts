@@ -1,3 +1,4 @@
+import { PrimarinaApprovedDescriptions } from './primarina-approved';
 import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import { BurningSpiritDescription, UltraInstinctDescription } from './ultra-instinct-description';
 /** Display-only audit; callbacks and component metadata remain unchanged. */
@@ -260,10 +261,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"desc": "Updraft: Competitive: opposing stat drops raise Special Attack by 2 outside Chessboard; on Chessboard, instead boosts damage with missing HP up to 2x at 20% HP. Flying moves ignore evasion boosts. Once per switch-in, the first Flying attack dealing opposing HP damage raises the living adjacent ally with the lowest HP percentage by 1 Speed stage, or the holder if no such ally exists. Only one recipient is boosted; ability restarts and Mega Evolution do not reset the entry allowance.",
 		"shortDesc": "Competitive; Flying ignores evasion; one ally Speed boost per entry.",
 	},
-	"encorearia": {
-		"desc": "Serene Grace doubles secondary-effect chances, including chance-based self effects. On genuine switch-in, grants the team Safeguard for 5 turns, preserving any longer duration. Ending suppression or restarting/copying the ability does not refresh Safeguard.",
-		"shortDesc": "Serene Grace; genuine switch-in grants at least 5-turn team Safeguard.",
-	},
+	"encorearia": PrimarinaApprovedDescriptions.encorearia,
 	"sushitrick": {
 		"desc": "On entry, heals each adjacent active ally by 1/4 max HP and removes its confusion. If there is no adjacent active ally to serve, instead clears its own confusion and negative accuracy stages, preserving positive accuracy, without self-healing.",
 		"shortDesc": "Entry heals adjacent allies 1/4 HP and clears confusion; alone, clears own confusion and negative accuracy.",

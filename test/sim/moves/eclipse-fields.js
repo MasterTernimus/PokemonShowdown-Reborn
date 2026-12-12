@@ -119,7 +119,7 @@ describe('Eclipse field rework', () => {
 		battle.makeChoices('move eruption', 'move protect');
 		assert.equal(battle.field.terrain, 'infernaleclipseterrain');
 	});
-	for (const [start, result] of [['coldeclipseterrain', 'icyterrain'], ['infernaleclipseterrain', 'volcanicterrain']]) {
+	for (const [start, result] of [['coldeclipseterrain', 'icyterrain'], ['infernaleclipseterrain', 'volcanictopterrain']]) {
 		it(`Purify makes ${result} permanent without requiring a status target`, () => {
 			setup(['purify', 'splash']); field(start, 2);
 			battle.makeChoices('move purify', 'move splash');
@@ -145,12 +145,13 @@ describe('Eclipse field rework', () => {
 		assert(battle.field.terrainState.permanent);
 		assert(!battle.field.terrainStack.some(s => s.id.includes('eclipse')));
 	});
-	it('purified volcanic field retains its normal Cave transitions', () => {
-		setup(['purify', 'surf']); field('infernaleclipseterrain');
+	it('purified summit stays hot through steam and cools only with ice', () => {
+		setup(['purify', 'surf', 'mountaingale']); field('infernaleclipseterrain');
 		battle.makeChoices('move purify', 'move splash');
 		battle.makeChoices('move surf', 'move splash');
-		battle.makeChoices('move surf', 'move splash');
-		assert.equal(battle.field.terrain, 'caveterrain');
+		assert.equal(battle.field.terrain, 'volcanictopterrain');
+		battle.makeChoices('move mountaingale', 'move splash');
+		assert.equal(battle.field.terrain, 'mountainterrain');
 		assert(battle.field.terrainState.permanent);
 	});
 	it('cancels Rift Eclipse back to its underlying field', () => {

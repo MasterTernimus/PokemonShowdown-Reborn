@@ -40,7 +40,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	ultraego: 'Bypasses abilities. Foe hits can raise Atk/SpA twice per entry. Combat heals 1/16 HP once per turn.',
 	territorial: 'Blocks Berries/forced switching; HP hits heal 1/16, +1 Defense once/turn; Intimidate: +1 Attack.',
 	ultrainstinct: UltraInstinctDescription.shortDesc,
-	empress: 'Queenly Majesty + Royal Decree; once-battle half-HP rally cures allies and sets Safeguard.',
+	empress: 'Royal Decree + Long Reach.',
 	toxiccocoon: 'Shield Dust; halves first Special HP attack each entry; poisons first contact attacker.',
 	sushitrick: 'Entry: allies heal 1/4 HP and clear confusion; alone, clears own confusion/negative accuracy.',
 	railsight: 'Inner Focus; once/entry, surviving a foe HP attack powers the next Electric attack by 1.5x.',
@@ -55,7 +55,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	crescentrend: 'Flying attacks: no contact, ignore screens; excess Substitute damage reaches its owner.',
 	familyguardian: 'Friend Guard + Healer; once/entry heals self or a nearby ally 1/4 HP after crossing half HP.',
 	revealinggaze: 'Entry uses Miracle Eye; Psychic ignores marked foes’ positive Sp. Def. Keeps Miracle Eye bonuses.',
-	exaltedaether: 'Intimidate. Flying then Dragon hits ready a two-turn Tailwind.',
+	exaltedaether: 'Intimidate. Flying and Dragon hits in either order ready a two-turn Tailwind.',
 };
 
 /** Plain-language explanations, shared by battle data, reference text and client exports. */

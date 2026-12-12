@@ -1,3 +1,4 @@
+import { installMegaMeters } from './mega-meters';
 import { clearEntryHazards } from './dune-carver';
 import { getShogunRoute } from './samurott-shogun';
 import type { AbilityDataTable } from '../sim/dex-abilities';
@@ -90,6 +91,48 @@ function installIllOmen(omen: AbilityDataTable[ID]) {
 	};
 }
 
+function installSpiritPressure(abilities: AbilityDataTable) {
+	for (const [id, form, stage, type1, type2, signature] of [
+		['enviousshadow', 'gardevoirvoidmega', 'envy', 'Dark', 'Fairy', 'Void Volley'],
+		['voidcraft', 'mismagiusmega', 'knell', 'Ghost', 'Fairy', 'Witch Moon'],
+		['wraithprocession', 'typhlosionhisui', 'lantern', 'Fire', 'Ghost', 'Lantern Wake'],
+	] as const) {
+		const ability = abilities[id];
+		const charge = stage + 'charge', ready = stage + 'ready';
+		installPressureBank(ability, charge, ready);
+		const previous = ability.onSourceAfterDamageApplied;
+		ability.onSourceAfterDamageApplied = function (damage, target, holder, move: PressureAttack) {
+			previous?.call(this, damage, target, holder, move);
+			if (damage <= 0 || !holder.hp || holder.species.id !== form || holder.isAlly(target) ||
+				move.category === 'Status' || move.isZ || move.isMax || move.flags.futuremove ||
+				move.signaturePressureUser === holder || !this.movehasType(move, [type1, type2])) return;
+			move.signaturePressureUser = holder;
+			if (!holder.volatiles[ready]) {
+				buildPressure(this, holder, charge, ready);
+				return;
+			}
+			if (move.name !== signature) return;
+			holder.removeVolatile(ready);
+			this.add('-activate', holder, 'ability: ' + ability.name);
+			if (id === 'wraithprocession') {
+				this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
+			} else if (id === 'voidcraft') {
+				if (target.hp && !target.getVolatile('healblock') && target.addVolatile('healblock', holder, move)) {
+					target.volatiles.healblock.duration = 3;
+				}
+				this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
+			} else if (Math.max(target.boosts.atk, target.boosts.spa) > 0) {
+				const stat = target.boosts.atk >= target.boosts.spa ? 'atk' : 'spa';
+				target.boosts[stat]--;
+				this.add('-unboost', target, stat, 1, '[from] ability: Envious Shadow');
+				this.boost({ [stat]: 1 }, holder, holder, this.effect);
+			} else if (target.hp) {
+				this.boost({ spa: -1 }, target, holder, this.effect);
+			}
+		};
+	}
+}
+
 function installJohtoPressure(abilities: AbilityDataTable) {
 	for (const [id, species, stage, signature] of [
 		['draconicforce', 'feraligatrmega', 'lockjaw', 'Crush Bite'],
@@ -145,7 +188,9 @@ function installJohtoPressure(abilities: AbilityDataTable) {
 }
 
 export function installSignaturePressure(abilities: AbilityDataTable) {
+	installMegaMeters(abilities, installPressureBank);
 	installJohtoPressure(abilities);
+	installSpiritPressure(abilities);
 	for (const [id, species, charge, ready] of [
 		['verdantdrake', 'sceptilemega', 'canopycharge', 'canopyready'],
 		['blazingtempo', 'blazikenmega', 'footworkcharge', 'footworkready'],
@@ -174,6 +219,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 				if (recipient) this.heal(recipient.baseMaxhp / 4, recipient, holder, this.effect);
 			} else if (id === 'blazingtempo') {
 				holder.addVolatile('footworkguard');
+				this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
 			} else {
 				holder.side.addSideCondition('mudbank', holder, this.effect);
 				if (!holder.side.getSideCondition('mist') && holder.side.addSideCondition('mist', holder, this.effect)) {
@@ -193,6 +239,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 		if (holder.removeVolatile('highnoonready')) {
 			this.add('-activate', holder, 'High Noon');
 			for (const ally of holder.alliesAndSelf()) {
+				if (ally.hp && ally.status) ally.cureStatus();
 				if (ally.hp) this.heal(ally.baseMaxhp / 8, ally, holder, this.effect);
 			}
 		} else {
@@ -306,24 +353,24 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 	}
 }
 
-function installPressureBank(ability: AbilityDataTable[ID], charge: string, ready: string) {
+function installPressureBank(ability: AbilityDataTable[ID], charge: string, ready: string, alternate?: string) {
+	const markers = alternate ? [ready, charge, alternate] : [ready, charge];
 	const end = ability.onEnd;
 	ability.onEnd = function (holder) {
 		end?.call(this, holder);
 		if (ready === 'seismicready') holder.removeVolatile('aftershockguard');
 		if (holder.beingCalledBack && holder.hp) {
-			holder.m.bankedSignaturePressure = holder.volatiles[ready] ? ready : holder.volatiles[charge] ? charge : undefined;
+			holder.m.bankedSignaturePressure = markers.find(marker => holder.volatiles[marker]);
 		} else {
 			delete holder.m.bankedSignaturePressure;
 		}
-		holder.removeVolatile(ready);
-		holder.removeVolatile(charge);
+		for (const marker of markers) holder.removeVolatile(marker);
 	};
 	const start = ability.onStart;
 	ability.onStart = function (holder) {
 		start?.call(this, holder);
 		const bank = holder.m.bankedSignaturePressure;
-		if (bank === charge || bank === ready) holder.addVolatile(bank);
+		if (bank && markers.includes(bank)) holder.addVolatile(bank);
 		delete holder.m.bankedSignaturePressure;
 	};
 }
@@ -331,7 +378,8 @@ function installPressureBank(ability: AbilityDataTable[ID], charge: string, read
 function installAttackSequence(
 	ability: AbilityDataTable[ID], charge: string, ready: string, cycle: 'forge' | 'flight'
 ) {
-	installPressureBank(ability, charge, ready);
+	const dragonFirst = cycle === 'flight' ? 'jetstreamdragoncharge' : undefined;
+	installPressureBank(ability, charge, ready, dragonFirst);
 	ability.onSourceAfterDamageApplied = function (damage, target, holder, move) {
 		if (damage > 0 && move.effectType === 'Move' && !holder.isAlly(target) && move.category !== 'Status') {
 			(move as PressureAttack).signaturePressureUser = holder;
@@ -342,16 +390,20 @@ function installAttackSequence(
 		delete (move as PressureAttack).signaturePressureUser;
 		if (!holder.hp || !holder.isActive) return;
 		const primed = !!holder.volatiles[ready];
-		const partial = !!holder.volatiles[charge];
+		const partial = holder.volatiles[charge] ? charge :
+			dragonFirst && holder.volatiles[dragonFirst] ? dragonFirst : undefined;
+		let firstMarker = charge;
 		if (cycle === 'forge') {
 			if (!this.movehasType(move, ['Fire', 'Fighting'])) return;
 		} else {
-			const required = primed ? ['Flying', 'Dragon'] : partial ? 'Dragon' : 'Flying';
-			if (!this.movehasType(move, required)) return;
+			const flying = this.movehasType(move, 'Flying');
+			const dragon = this.movehasType(move, 'Dragon');
+			if (partial ? (partial === charge ? !dragon : !flying) : !flying && !dragon) return;
+			if (!flying && dragonFirst) firstMarker = dragonFirst;
 		}
 		if (!primed) {
-			if (partial) holder.removeVolatile(charge);
-			holder.addVolatile(partial ? ready : charge);
+			if (partial) holder.removeVolatile(partial);
+			holder.addVolatile(partial ? ready : firstMarker);
 			return;
 		}
 		if (cycle === 'forge') {
@@ -364,7 +416,6 @@ function installAttackSequence(
 		} else {
 			if (holder.side.getSideCondition('tailwind') ||
 				!holder.side.addSideCondition('tailwind', holder, this.effect)) return;
-			holder.side.sideConditions.tailwind.duration = 2;
 		}
 		holder.removeVolatile(ready);
 	};

@@ -1,5 +1,5 @@
 {
-  "fingerprint": "1f7fff385afe044cdd92edb0c751fe850dd9f9df2c5b71da23371528da029c68",
+  "fingerprint": "5eeff0533a8345be9b2c15f9192196a1f9ef15f1b74b55b8a9c03415e2d6a4ee",
   "fields": {
     "flowergarden1": {
       "abilities": [
@@ -546,14 +546,14 @@
         "magmaarmor",
         "marvelscale",
         "mimicry",
-        "relentlesshunt",
         "shedskin",
         "shellarmor",
         "thermalexchange",
         "wellbakedbody",
         "whitesmoke",
         "smolderingshroud",
-        "constrictingheat"
+        "constrictingheat",
+        "relentlesshunt"
       ],
       "moves": [
         "bounce",
@@ -574,6 +574,7 @@
         "surf",
         "muddywater",
         "blizzard",
+        "mountaingale",
         "sparklingaria",
         "waterpledge",
         "glaciate",
@@ -922,15 +923,79 @@
         "syntheticseed"
       ]
     },
+    "skyterrain": {
+      "abilities": [
+        "aerilate",
+        "cloudnine",
+        "galewings",
+        "mimicry",
+        "windpower",
+        "windrider"
+      ],
+      "moves": [
+        "bounce",
+        "camouflage",
+        "dig",
+        "fly",
+        "flyingpress",
+        "hurricane",
+        "mirrormove",
+        "razorwind",
+        "secretpower",
+        "skyattack",
+        "snowscape",
+        "tailwind",
+        "terrainpulse",
+        "thunder",
+        "naturepower"
+      ],
+      "items": [
+        "elementalseed"
+      ]
+    },
+    "volcanictopterrain": {
+      "abilities": [
+        "coalfurnace",
+        "firemane",
+        "galewings",
+        "iceface",
+        "magmaarmor",
+        "mimicry",
+        "rockypayload",
+        "steamengine",
+        "windpower",
+        "windrider"
+      ],
+      "moves": [
+        "camouflage",
+        "poisongas",
+        "secretpower",
+        "smokescreen",
+        "snowscape",
+        "stealthrock",
+        "tailwind",
+        "terrainpulse",
+        "thunder",
+        "naturepower"
+      ],
+      "items": [
+        "telluricseed"
+      ]
+    },
     "mountainterrain": {
       "abilities": [
         "aerilate",
         "echofiend",
         "windysurge",
+        "galewings",
         "hyperdrill",
         "mimicry",
         "powerdrill",
         "predator",
+        "rockypayload",
+        "windpower",
+        "windrider",
+        "longreach",
         "relentlesshunt"
       ],
       "moves": [
@@ -938,12 +1003,15 @@
         "mountaingale",
         "razorwind",
         "rockclimb",
+        "secretpower",
+        "snowscape",
         "tailwind",
         "terrainpulse",
         "thunder",
         "wildboltstorm",
         "naturepower",
-        "unboundrefrain"
+        "unboundrefrain",
+        "vorpalblade"
       ],
       "items": [
         "telluricseed"
@@ -1152,6 +1220,7 @@
         "relicarmor",
         "windysurge",
         "forecast",
+        "galewings",
         "hyperdrill",
         "icebody",
         "icescales",
@@ -1159,19 +1228,26 @@
         "powerdrill",
         "predator",
         "refrigerate",
-        "relentlesshunt",
+        "rockypayload",
         "slushrush",
         "snowcloak",
         "sinisterblaze",
         "pulseblockade",
-        "zenmode",
-        "amethystglow"
+        "windpower",
+        "windrider",
+        "amethystglow",
+        "relentlesshunt",
+        "zenmode"
       ],
       "moves": [
         "auroraveil",
+        "bittermalice",
         "bleakwindstorm",
         "camouflage",
+        "matchagotcha",
         "mountaingale",
+        "secretpower",
+        "snowscape",
         "tailwind",
         "terrainpulse",
         "thunder",
@@ -1182,6 +1258,8 @@
         "coldshoulder"
       ],
       "items": [
+        "empoleoncrest",
+        "castformcrest",
         "telluricseed"
       ]
     },
@@ -1427,6 +1505,7 @@
         "surf",
         "muddywater",
         "blizzard",
+        "mountaingale",
         "sparklingaria",
         "waterpledge",
         "glaciate",
@@ -1755,8 +1834,14 @@
     "icyterrain": [
       "The field is covered in ice."
     ],
+    "skyterrain": [
+      "The sky is filled with clouds."
+    ],
+    "volcanictopterrain": [
+      "The mountain could erupt any time!"
+    ],
     "mountainterrain": [
-      "Adieu to disappointment and spleen; What are men to rocks and mountains?"
+      "High up!"
     ],
     "murkwatersurfaceterrain": [
       "The water is tainted..."

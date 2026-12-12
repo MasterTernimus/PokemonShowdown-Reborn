@@ -8874,7 +8874,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Kricketune',
 		types: ['Bug'],
 		baseStats: { hp: 85, atk: 105, def: 75, spa: 80, spd: 75, spe: 80 },
-		abilities: { '0': 'Opening Overture', '1': 'Resonant Blade', H: 'Final Note' },
+		abilities: { 0: 'Technician', 1: 'Sharpness', H: 'Opening Overture' },
 		heightm: 1,
 		weightkg: 25.5,
 		color: 'Red',
@@ -17162,7 +17162,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Golisopod',
 		types: ['Bug', 'Water'],
 		baseStats: { hp: 75, atk: 125, def: 140, spa: 60, spd: 90, spe: 40 },
-		abilities: { 0: 'Emergency Exit', 1: 'Inner Focus', H: 'Shell Armor' },
+		abilities: { 0: 'Emergency Exit', 1: 'Tough Claws', H: 'Shell Armor' },
 		heightm: 2,
 		weightkg: 108,
 		color: 'Gray',
@@ -19472,7 +19472,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Dark', 'Fairy'],
 		gender: 'M',
 		baseStats: { hp: 95, atk: 120, def: 65, spa: 95, spd: 75, spe: 60 },
-		abilities: { 0: 'Prankster', 1: 'Tangling Hair', H: 'Frisk' },
+		abilities: { 0: 'Guts', 1: 'Prankster', H: 'Frisk' },
 		heightm: 1.5,
 		weightkg: 61,
 		color: 'Purple',
@@ -24343,7 +24343,7 @@ const latestSpeciesUpdates: { [id: string]: any } = {
 	octillery: { baseStats: { hp: 100, atk: 60, def: 110, spa: 125, spd: 105, spe: 40 } },
 	mantine: {
 		baseStats: { hp: 95, atk: 95, def: 80, spa: 100, spd: 115, spe: 65 },
-		abilities: { 0: 'Island Current', 1: 'Regenerator', H: 'Oceanic Wings' },
+		abilities: { 0: 'Swift Swim', 1: 'Regenerator', H: 'Oceanic Wings' },
 	},
 	masquerain: { baseStats: { hp: 80, atk: 50, def: 80, spa: 110, spd: 90, spe: 100 } },
 	volbeat: { baseStats: { spa: 90 } },
@@ -24619,8 +24619,9 @@ for (const [id, abilities] of Object.entries({
 		H: 'Herd Shelter',
 	},
 	talonflame: {
-		'0': 'Open Sky',
-		'1': 'Scorch Sweep',
+		'0': 'Gale Wings',
+		'1': 'Wind Rider',
+		H: 'Scorch Sweep',
 	},
 	primarina: {
 		H: 'Tidal Voice',
@@ -24777,9 +24778,9 @@ Object.assign(Pokedex.volcarona.abilities!, {
 	H: 'Dawn Herald',
 });
 Object.assign(Pokedex.magcargo.abilities!, {
-	'0': 'Evaporate',
-	'1': 'Pressure Kiln',
-	H: 'Shattercrust',
+	'0': 'Flame Body',
+	'1': 'Weak Armor',
+	H: 'Evaporate',
 });
 Object.assign(Pokedex.armaldo.abilities!, { H: 'Primeval Hunt' });
 Object.assign(Pokedex.walrein.abilities!, { '0': 'Rimebreaker' });
@@ -25081,8 +25082,8 @@ Pokedex.kingler.abilities!['1'] = 'Hyper Cutter';
 Pokedex.cloyster.abilities!['H'] = 'Shell Armor';
 Pokedex.garganacl.abilities!['1'] = 'Inner Focus';
 Pokedex.vikavolt.abilities!['H'] = 'Swarm';
-Pokedex.jellicent.abilities!['0'] = 'Water Absorb';
-Pokedex.jellicentazzy.abilities!['0'] = 'Water Absorb';
+Pokedex.jellicent.abilities!['0'] = 'Regenerator';
+Pokedex.jellicentazzy.abilities!['0'] = 'Regenerator';
 Pokedex.pinsir.abilities!['0'] = 'Hyper Cutter';
 Pokedex.hariyama.abilities = { 0: 'Grit Grappler', 1: 'Sheer Force', H: 'Stamina' };
 Pokedex.drednaw.abilities!['0'] = 'Hyper Cutter';
@@ -25132,7 +25133,6 @@ Pokedex.tinkaton.abilities!['1'] = 'Apocalyptic Flame';
 Pokedex.gallade.abilities!['S'] = 'Ruptured Heaven';
 Pokedex.skarmory.abilities!['H'] = 'Burning Quake';
 Pokedex.corviknight.abilities!['S'] = 'Burning Quake';
-Pokedex.talonflame.abilities!['S'] = 'Burning Quake';
 // Independent regional record: unresolved abilities and evolution are deliberately omitted.
 Pokedex.arbolivaaevian = {
 	num: 930,
@@ -25248,8 +25248,8 @@ Pokedex.mrrime.abilities!['1'] = 'Curtain Call';
 Pokedex.gorebyss.types = ['Water', 'Fairy'];
 Pokedex.huntail.types = ['Water', 'Dark'];
 
-Pokedex.gorebyss.abilities = { 0: 'Swift Swim', 1: 'Pearl Siphon', H: 'Pearl Tide' };
-Pokedex.huntail.abilities = { 0: 'Swift Swim', 1: 'Abyssal Fang', H: 'Abyssal Current' };
+Pokedex.gorebyss.abilities = { 0: 'Swift Swim', 1: 'Hydration', H: 'Pearl Siphon' };
+Pokedex.huntail.abilities = { 0: 'Swift Swim', 1: 'Water Absorb', H: 'Abyssal Fang' };
 
 Pokedex.marowak.abilities!.H = 'Misaligned Stars';
 Pokedex.marowakalola.abilities![1] = 'Misaligned Stars';
@@ -25334,9 +25334,6 @@ Pokedex.staraptor.baseStats!.spe = 105;
 Pokedex.staraptormega.baseStats!.atk = 145;
 
 Pokedex.annihilape.abilities = { 0: 'Unbound Spirit', 1: 'Raging Heart', H: 'Defiant' };
-
-// Gale Wings is supplied by Talonflame's passive; Flame Body is selectable.
-Pokedex.talonflame.abilities!.H = 'Flame Body';
 
 Pokedex.donphan.abilities = { 0: 'Sturdy', 1: 'Rolling Fortress', H: 'Siege Tusks', S: 'Aevian Frost' };
 
@@ -25696,7 +25693,8 @@ Pokedex.lucario.abilities[1] = 'Convergence';
 Pokedex.metagross.abilities![0] = 'Convergence';
 Pokedex.bronzong.abilities!.S = 'Reflector';
 Pokedex.bronzongrejuv.abilities = { ...Pokedex.bronzong.abilities! };
-Pokedex.claydol.abilities![0] = 'Misaligned Stars';
+Pokedex.claydol.abilities = { 0: 'Misaligned Stars', 1: 'Relic Beam', H: 'Filter' };
+Pokedex.pidgeot.abilities![1] = 'Gale Wings';
 Pokedex.dusknoir.abilities![1] = 'Misaligned Stars';
 Pokedex.mienshao.abilities![0] = 'Frame Perfect';
 Pokedex.ninjask.abilities![1] = 'Frame Perfect';
@@ -25793,6 +25791,21 @@ for (const id of ['magby', 'magmar'] as const) {
 }
 Pokedex.magmortar.abilities = { 0: 'Magma Armor', 1: 'Mega Launcher', H: 'Furnace Heart' };
 
+for (const id of ['mightyena', 'mightyenadeso', 'granbull', 'zangoose'] as const) {
+	Pokedex[id].abilities!.S = 'Cornered Instinct';
+}
+for (const id of ['bastiodon', 'chesnaught', 'zamazenta'] as const) {
+	Pokedex[id].abilities!.S = 'Hold the Line';
+}
+for (const id of ['crustle', 'forretress', 'drednaw'] as const) {
+	Pokedex[id].abilities!.S = 'Emergency Shell';
+}
+for (const id of ['stoutland', 'falinks'] as const) Pokedex[id].abilities!.S = 'Rear Guard';
+for (const id of ['throh', 'grapploct'] as const) Pokedex[id].abilities!.S = 'Turnabout';
+Pokedex.bastiodon.abilities![1] = 'Rampart Watch';
+Pokedex.scrafty.abilities![1] = 'Gang Leader';
+Pokedex.hypno.abilities!.H = 'Forewarn';
+
 // Replace direct roster assignments; Misaligned Stars still delegates to Anticipation.
 for (const species of Object.values(Pokedex)) {
 	const slots = species.abilities;
@@ -25801,3 +25814,15 @@ for (const species of Object.values(Pokedex)) {
 		if (slots[slot] === 'Anticipation') slots[slot] = 'Misaligned Stars';
 	}
 }
+
+// Keep Void forms in step with the final balanced Houndoom data.
+Pokedex.houndoom.otherFormes!.push('Houndoom-Void', 'Houndoom-Void-Mega');
+Pokedex.houndoom.formeOrder!.push('Houndoom-Void', 'Houndoom-Void-Mega');
+Pokedex.houndoomvoid = {
+	...Pokedex.houndoom, name: 'Houndoom-Void', baseSpecies: 'Houndoom', forme: 'Void',
+	changesFrom: 'Houndoom', spriteid: 'houndoom-void', otherFormes: ['Houndoom-Void-Mega'], formeOrder: ['Houndoom-Void', 'Houndoom-Void-Mega'], gen: 9, isNonstandard: 'Custom',
+};
+Pokedex.houndoomvoidmega = {
+	...Pokedex.houndoommega, name: 'Houndoom-Void-Mega', forme: 'Void-Mega',
+	changesFrom: 'Houndoom-Void', battleOnly: 'Houndoom-Void', gen: 9, spriteid: 'houndoomvoid-mega',
+};

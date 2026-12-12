@@ -10,6 +10,24 @@ function eeviumDefense(this: Battle, stat: number, pokemon: Pokemon) {
 }
 
 export const Items: import('../sim/dex-items').ItemDataTable = {
+	empoleoncrest: {
+		name: 'Empoleon Crest', num: 15521, gen: 9,
+		desc: 'Doubles Empoleon’s Speed on Snowy Mountain, in hail or in snow. Does not stack with Slush Rush.',
+		shortDesc: 'Doubles Empoleon’s Speed on Snowy Mountain or in hail or snow.',
+		onModifySpe(spe, pokemon) {
+			if (pokemon.species.baseSpecies === 'Empoleon' && !pokemon.hasAbilityOrPassive('slushrush') &&
+				(this.field.isTerrain('snowymountainterrain') || this.field.isWeather(['hail', 'snow', 'snowscape']))) return this.chainModify(2);
+		},
+	},
+	castformcrest: {
+		name: 'Castform Crest', num: 15522, gen: 9,
+		desc: 'Doubles snowy Castform’s Speed on Snowy Mountain, in hail or in snow. Does not stack with Slush Rush.',
+		shortDesc: 'Doubles snowy Castform’s Speed on Snowy Mountain or in hail or snow.',
+		onModifySpe(spe, pokemon) {
+			if (pokemon.species.id === 'castformsnowy' && !pokemon.hasAbilityOrPassive('slushrush') &&
+				(this.field.isTerrain('snowymountainterrain') || this.field.isWeather(['hail', 'snow', 'snowscape']))) return this.chainModify(2);
+		},
+	},
 	hydreigonite: {
 		name: "Hydreigonite",
 		spritenum: 0,
@@ -2146,12 +2164,16 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 			basePower: 10,
 		},
 		onStart(pokemon) {
-			const fields = ['grassyterrain', 'electricterrain', 'mistyterrain', 'burningterrain', 'corrosivemistterrain', 'watersurfaceterrain', 'underwaterterrain', 'midnightzoneterrain', 'icyterrain', 'murkwatersurfaceterrain', 'dragonsdenterrain', 'coldeclipseterrain', 'volcanicterrain', 'snowyterrain', 'infernaleclipseterrain'];
+			const fields = ['grassyterrain', 'electricterrain', 'mistyterrain', 'burningterrain', 'corrosivemistterrain', 'watersurfaceterrain', 'underwaterterrain', 'midnightzoneterrain', 'icyterrain', 'murkwatersurfaceterrain', 'dragonsdenterrain', 'coldeclipseterrain', 'volcanicterrain', 'snowyterrain', 'infernaleclipseterrain', 'skyterrain'];
 			if (!pokemon.ignoringItem() && this.field.isTerrain(fields)) {
 				pokemon.useItem();
 			}
 		},
 		onUseItem(item, pokemon) {
+			if (this.field.isTerrain('skyterrain')) {
+				this.boost({ def: 1, spd: 1 }, pokemon, pokemon, item);
+				return;
+			}
 			if (this.field.isTerrain('midnightzoneterrain')) {
 				this.boost({ spa: 1 });
 				pokemon.addVolatile('aquaring');
@@ -2223,7 +2245,7 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 			}
 		},
 		onTerrainChange(pokemon) {
-			const fields = ['grassyterrain', 'electricterrain', 'mistyterrain', 'burningterrain', 'corrosivemistterrain', 'watersurfaceterrain', 'underwaterterrain', 'midnightzoneterrain', 'icyterrain', 'murkwatersurfaceterrain', 'dragonsdenterrain', 'coldeclipseterrain', 'volcanicterrain', 'snowyterrain', 'infernaleclipseterrain'];
+			const fields = ['grassyterrain', 'electricterrain', 'mistyterrain', 'burningterrain', 'corrosivemistterrain', 'watersurfaceterrain', 'underwaterterrain', 'midnightzoneterrain', 'icyterrain', 'murkwatersurfaceterrain', 'dragonsdenterrain', 'coldeclipseterrain', 'volcanicterrain', 'snowyterrain', 'infernaleclipseterrain', 'skyterrain'];
 			if (!pokemon.ignoringItem() && this.field.isTerrain(fields)) {
 				pokemon.useItem();
 			}
@@ -3289,8 +3311,8 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 	houndoominite: {
 		name: "Houndoominite",
 		spritenum: 591,
-		megaStone: { "Houndoom": "Houndoom-Mega" },
-		itemUser: ["Houndoom"],
+		megaStone: { "Houndoom": "Houndoom-Mega", "Houndoom-Void": "Houndoom-Void-Mega" },
+		itemUser: ["Houndoom", "Houndoom-Void"],
 		onTakeItem(item, source) {
 			return !item.megaStone?.[source.baseSpecies.baseSpecies];
 		},
@@ -6837,12 +6859,17 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 			basePower: 10,
 		},
 		onStart(pokemon) {
-			const fields = ['corrosiveterrain', 'swampterrain', 'rockyterrain', 'desertterrain', 'forestterrain', 'ashenbeachterrain', 'wastelandterrain', 'caveterrain', 'burningterrain', 'superheatedterrain', 'mountainterrain', 'snowymountainterrain'];
+			const fields = ['corrosiveterrain', 'swampterrain', 'rockyterrain', 'desertterrain', 'forestterrain', 'ashenbeachterrain', 'wastelandterrain', 'caveterrain', 'burningterrain', 'superheatedterrain', 'mountainterrain', 'snowymountainterrain', 'volcanictopterrain'];
 			if (!pokemon.ignoringItem() && fields.includes(this.field.terrain)) {
 				pokemon.useItem();
 			}
 		},
 		onUseItem(item, pokemon) {
+			if (this.field.isTerrain('volcanictopterrain')) {
+				this.boost({ def: 1 }, pokemon, pokemon, item);
+				pokemon.addVolatile('summittrap', pokemon, item);
+				return;
+			}
 			if (this.field.isTerrain('corrosiveterrain')) {
 				pokemon.addVolatile('banefulbunker');
 				return;
@@ -6902,7 +6929,7 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 			}
 		},
 		onTerrainChange(pokemon) {
-			const fields = ['corrosiveterrain', 'swampterrain', 'rockyterrain', 'desertterrain', 'forestterrain', 'ashenbeachterrain', 'wastelandterrain', 'caveterrain', 'burningterrain', 'superheatedterrain', 'mountainterrain', 'snowymountainterrain'];
+			const fields = ['corrosiveterrain', 'swampterrain', 'rockyterrain', 'desertterrain', 'forestterrain', 'ashenbeachterrain', 'wastelandterrain', 'caveterrain', 'burningterrain', 'superheatedterrain', 'mountainterrain', 'snowymountainterrain', 'volcanictopterrain'];
 			if (!pokemon.ignoringItem() && fields.includes(this.field.terrain)) {
 				pokemon.useItem();
 			}

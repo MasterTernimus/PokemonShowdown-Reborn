@@ -154,14 +154,22 @@ export const RemainingFieldGuide: { [id: string]: { [section: string]: string[] 
 	},
 	snowymountainterrain: {
 		Transitions: [
-			'Eruption, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Mind Blown, Searing Shot, Inferno Overdrive or a Fire-type Max move melts it into Mountain. Infernal Rage does so only when its own field-clearing condition succeeded.',
-			'Ordinary sunlight does not melt this field into Mountain.',
+			'Burning Jealousy, Raging Fury, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Mind Blown, Searing Shot, Inferno Overdrive or a Fire-type Max move melts it into Mountain. Infernal Rage does so only when its own field-clearing condition succeeded.',
+			'Eruption or Magma Drift creates Volcanic Top. Fly or Bounce creates Sky Field. Sunlight and the end of hail or snow do not melt this field. Natural shifts have no timer.',
 		],
-		'Boosts and general effects': ['Primary Rock, Ice and Flying attacks gain 1.5× power; Fire attacks have 0.5×. Rock attacks add Ice typing.'],
+		'Boosts and general effects': ['Primary Rock, Ice and Flying attacks gain 1.5× power; Fire attacks have 0.5×. Rock attacks add Ice effectiveness without extra Ice STAB.'],
 		Moves: [
-			'Vital Throw, Circle Throw, Storm Throw, Ominous Wind, Silver Wind, Twister, Razor Wind, Fairy Wind, Avalanche, Powder Snow, Hyper Voice, Glaciate and Bitter Malice gain 1.5×. Icy Wind gains 2×. Scald, Steam Eruption and Hydro Steam have 0.5× power.',
-			'Strong Winds globally boosts Ominous Wind, Icy Wind, Silver Wind, Twister, Razor Wind, Fairy Wind, Gust, Heavenly Wing and Airstream Assault by 1.5×, and special Flying attacks independently by 1.5×. On this field only, Bleakwind Storm, Sandsear Storm and Wildbolt Storm gain another 1.5× during Strong Winds. Named and type modifiers stack.',
-			'The listed melting attacks gain 1.3× before the field changes.',
+			'Vital Throw, Circle Throw, Storm Throw, Ominous Wind, Silver Wind, Twister, Razor Wind, Fairy Wind, Avalanche, Powder Snow, Hyper Voice, Glaciate, Mountain Gale, Gust, Chilling Water and Bitter Malice gain 1.5×. Icy Wind gains 2×. Scald, Steam Eruption and Hydro Steam have 0.5× power.',
+			'Tailwind and the Strong Winds it starts last 6 turns. Strong Winds cancel Flying weaknesses.',
+			'Transition attacks gain 1.3× when able to shift the field. Sun, hail and snow last 8 turns. Ice types gain 1.5× Defense in hail or snow.',
+			'Thunder bypasses accuracy. Aurora Veil works without weather for 5 turns, or 8 with Light Clay. Matcha Gotcha drains 65%. Bitter Malice lowers Attack and has a 10% freeze chance.',
+			'Terrain Pulse is Ice with 100 BP. Shelter halves Ice damage.',
+		],
+		Abilities: [
+			'Wind Rider raises Attack by 1 and Wind Power raises Sp. Atk by 1 when allied Tailwind starts and at each turn end in Strong Winds.',
+			'Ice Body heals 1/16 HP plus weather recovery. Ice Scales cancels Ice weaknesses. Slush Rush doubles Speed. Snow Cloak multiplies incoming accuracy by 0.8.',
+			'Rocky Payload doubles Rock power. Long Reach, Aerilate and Refrigerate give 1.5×. Gale Wings gives Flying moves +1 priority at any HP in Strong Winds.',
+			'Ball Fetch grants an itemless winner a Snowball. Empoleon Crest and snowy Castform Crest double Speed.',
 		],
 		'Seeds and other effects': ['Telluric Seed raises Special Attack by two stages and lowers accuracy by one.'],
 		'Battle messages': ['The snow melted away!', 'The snow glows white on the mountain...'],

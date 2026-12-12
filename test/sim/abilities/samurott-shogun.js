@@ -151,7 +151,7 @@ describe('Shogun Stance', () => {
 			battle.boost({ atk: -1 }, holder, foe, Dex.moves.get('growl'));
 			assert.equal(holder.boosts.spd, 2);
 			battle.field.startTerrain('dragonsdenterrain');
-			assert.equal(damage(), 100);
+			assert.equal(damage(), 80);
 			assert.equal(crit(), false);
 			attack.ignoreAbility = true;
 			battle.setActiveMove(attack, foe, holder);

@@ -17,13 +17,13 @@ describe('Approved Gorebyss and Huntail typing/passives', () => {
 		battle = null;
 	});
 	for (const [species, passive, type, power, slots] of [
-		['Gorebyss', 'pixilate', 'Fairy', 120, { 0: 'Swift Swim', 1: 'Pearl Siphon', H: 'Pearl Tide' }],
+		['Gorebyss', 'pixilate', 'Fairy', 120, { 0: 'Swift Swim', 1: 'Hydration', H: 'Pearl Siphon' }],
 		[
 			'Huntail',
 			'duskilate',
 			'Dark',
 			130,
-			{ 0: 'Swift Swim', 1: 'Abyssal Fang', H: 'Abyssal Current' },
+			{ 0: 'Swift Swim', 1: 'Water Absorb', H: 'Abyssal Fang' },
 		],
 	]) {
 		it(species + ' preserves Swift Swim and other slots with exact typing/passive', () => {

@@ -4,7 +4,6 @@ import { qualifiesForRelicBeam } from './relic-beam';
 import { isUltraSuppressedTerrain, recordUltraEgoCombat } from '../sim/ultra-rivalry';
 import { UnstableEvoMoveForms } from './unstable-evo';
 import { whiteSmokeFieldEntry } from './field-messages';
-import { fieldDisablesArmorReduction } from './armor-reductions';
 import { markDualWieldScale } from '../sim/dual-wield-power';
 import { absorbHit } from './absorption';
 import { getRKSSystemMemoryAbilities } from './rks-system-memory';
@@ -479,6 +478,50 @@ function flareStep(this: Battle, damage: number, target: Pokemon, source: Pokemo
 }
 
 export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
+	gravitycontrol: {
+		name: 'Gravity Control', num: 15521, rating: 3, flags: {},
+		desc: 'Sets Gravity on entry. In Sky Field, gains one Speed stage before Gravity changes the field to Mountain.',
+		shortDesc: 'Starts Gravity on entry. In Sky Field, gains Speed before descending to Mountain.',
+		onStart(pokemon) {
+			this.field.addPseudoWeather('gravity', pokemon, this.effect);
+		},
+	},
+	coalfurnace: {
+		name: 'Coal Furnace', num: 15522, rating: 3, flags: {},
+		desc: 'On Volcanic Top, Fire attacks deal 1.5× damage and Speed rises by one stage at the end of every turn.',
+		shortDesc: 'On Volcanic Top, gains 1 Speed each turn and powers up Fire attacks by 50%.',
+		onResidual(pokemon) {
+			if (this.field.isTerrain('volcanictopterrain')) this.boost({ spe: 1 }, pokemon);
+		},
+		onBasePower(power, source, target, move) {
+			if (this.field.isTerrain('volcanictopterrain') && move.type === 'Fire') return this.chainModify(1.5);
+		},
+	},
+	corneredinstinct: {
+		name: 'Cornered Instinct',
+		num: -4501,
+		rating: 3,
+		flags: {},
+		onModifyPriority(priority, pokemon, target, move) {
+			if (move.category === 'Status' || !pokemon.volatiles['corneredinstinctready']) return;
+			move.corneredPriority = true;
+			return priority + 1;
+		},
+	},
+	holdtheline: {
+		name: 'Hold the Line', num: -4502, rating: 3, flags: { breakable: 1 },
+		onSourceModifyDamage(damage, source, target) {
+			if (!this.crossfireActive && (this.gameType === 'singles' || this.gameType === 'freeforall') &&
+				!target.isAlly(source) && target.hp * 2 <= target.maxhp) return this.chainModify(0.9);
+		},
+	},
+	emergencyshell: {
+		name: 'Emergency Shell', num: -4503, rating: 2.5, flags: {},
+	},
+	rearguard: { name: 'Rear Guard', num: -4504, rating: 2.5, flags: {} },
+	turnabout: { name: 'Turnabout', num: -4505, rating: 3, flags: {} },
+	rampartwatch: { name: 'Rampart Watch', num: -4506, rating: 3.5, flags: {} },
+	gangleader: { name: 'Gang Leader', num: -4507, rating: 3.5, flags: {} },
 	sushisavvy: {
 		name: 'Sushi Savvy',
 		num: 32660,
@@ -3470,7 +3513,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onBasePower(basePower, pokemon, target, move) {
 			if (move.typeChangerBoosted === this.effect) {
 				if (
-					this.field.isTerrain('mountainterrain') ||
+					this.field.isTerrain(['mountainterrain', 'skyterrain']) ||
 					this.field.isTerrain('snowymountainterrain')
 				) {
 					return this.chainModify(1.5);
@@ -3566,7 +3609,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (source && source.activeTurns <= 1) return 5;
 		},
 		onSourceModifyDamage(damage, source, target, move) {
-			if (move.category !== 'Status') return this.chainModify(0.7);
+			if (move.category !== 'Status') return this.chainModify(0.9);
 		},
 		flags: { breakable: 1 },
 		name: 'Wild Spirit',
@@ -3699,7 +3742,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	armortail: {
 		onSourceModifyDamage() {
-			if (fieldDisablesArmorReduction(this.field.terrain, 'armortail')) return;
 			if (skipPassiveComponent(this, this.effectState.target, 'armortail')) return;
 			return this.chainModify(0.8);
 		},
@@ -3917,7 +3959,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onCriticalHit: false,
 		flags: { breakable: 1 },
 		onSourceModifyDamage(damage, source, target, move) {
-			if (fieldDisablesArmorReduction(this.field.terrain, 'battlearmor')) return;
 			if (skipPassiveComponent(this, this.effectState.target, 'battlearmor')) return;
 			return this.chainModify(0.8);
 		},
@@ -4504,7 +4545,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (
 				move &&
 				this.movehasType(move, 'Fire') &&
-				(attacker.hp <= attacker.maxhp / 3 ||
+				(attacker.hp <= attacker.maxhp / 3 || attacker.volatiles.summitblaze ||
 					this.field.isTerrain(['burningterrain', 'volcanicterrain', 'infernaleclipseterrain'])) &&
 					!this.field.isTerrain('coldeclipseterrain')
 			) {
@@ -4519,7 +4560,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (
 				move &&
 				this.movehasType(move, 'Fire') &&
-				(attacker.hp <= attacker.maxhp / 3 ||
+				(attacker.hp <= attacker.maxhp / 3 || attacker.volatiles.summitblaze ||
 					this.field.isTerrain(['burningterrain', 'volcanicterrain', 'infernaleclipseterrain'])) &&
 					!this.field.isTerrain('coldeclipseterrain')
 			) {
@@ -4741,6 +4782,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			this.effectState.switchingIn = true;
 		},
 		onStart(pokemon) {
+			if (this.field.isTerrain('skyterrain') && this.field.weather) this.field.clearWeather();
 			// Cloud Nine does not activate when Skill Swapped or when Neutralizing Gas leaves the field
 			if (this.effectState.switchingIn) {
 				this.add('-ability', pokemon, 'Cloud Nine');
@@ -10040,7 +10082,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	filter: {
 		onSourceModifyDamage(damage, source, target, move) {
-			if (fieldDisablesArmorReduction(this.field.terrain, 'filter')) return;
 			if (skipPassiveComponent(this, target, 'filter')) return;
 			let modifier = 0.9;
 			if (target.getMoveHitData(move).typeMod > 0) {
@@ -10551,8 +10592,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.add('-sidestart', pokemon.side, 'move: Tailwind', '[turns] 2');
 				for (const ally of pokemon.side.active) {
 					if (!ally || ally.fainted) continue;
-					if (ally.hasAbility(['windpower', 'hisuianvanguard']))
+					if (ally.hasAbility(['windpower', 'hisuianvanguard'])) {
 						this.boost({ spa: 1 }, ally, pokemon);
+					}
 					if (ally.hasAbility(['windrider', 'unovavanguard', 'scarecrow']))
 						this.boost({ atk: 1 }, ally, pokemon);
 				}
@@ -10766,7 +10808,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onBasePowerPriority: 8,
 		onBasePower(basePower, attacker, defender, move) {
 			if (skipPassiveComponent(this, attacker, 'firemane')) return;
-			if (move.category !== 'Status' && this.movehasType(move, 'Fire')) return this.chainModify(1.5);
+			if (move.category !== 'Status' && this.movehasType(move, 'Fire')) return this.chainModify(this.field.isTerrain('volcanictopterrain') ? 2 : 1.5);
 		},
 		flags: {},
 		name: 'Fire Mane',
@@ -11845,8 +11887,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifyPriority(priority, pokemon, target, move) {
 			if (skipPassiveComponent(this, pokemon, 'galewings')) return;
 			if (
-				(move?.type === 'Flying' && pokemon.hp >= 0.75 * pokemon.maxhp) ||
-				this.field.isWeather('deltastream')
+				(move?.type === 'Flying' && (pokemon.hp >= 0.75 * pokemon.maxhp || this.field.isTerrain('skyterrain'))) ||
+				(this.field.isWeather('deltastream') && (move?.type === 'Flying' || !this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])))
 			)
 				return priority + 1;
 		},
@@ -12932,7 +12974,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		onWeather(target, source, effect) {
-			if (effect.id === 'hail' || effect.id === 'snow') {
+			if (effect.id === 'hail' || effect.id === 'snow' || effect.id === 'snowscape') {
 				if (effect.id === 'hail' && this.field.isTerrain('coldeclipseterrain')) {
 					this.heal(target.baseMaxhp / 8);
 					return;
@@ -12941,10 +12983,13 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		onResidual(pokemon) {
+			if (this.field.isTerrain('snowymountainterrain')) {
+				if (this.heal(pokemon.maxhp / 16)) this.add('-message', pokemon.name + ' was healed a little by the snow!');
+				return;
+			}
 			if (
 				this.field.isTerrain([
 					'icyterrain',
-					'snowymountainterrain',
 					'coldeclipseterrain',
 					'snowyterrain',
 				]) &&
@@ -12964,6 +13009,11 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	iceface: {
 		onSwitchInPriority: -2,
 		onStart(pokemon) {
+			if (this.field.isTerrain('volcanictopterrain') && pokemon.species.id === 'eiscue') {
+				this.effectState.busted = true;
+				pokemon.formeChange('Eiscue-Noice', this.effect, true);
+				return;
+			}
 			if (this.field.isTerrain(['volcanicterrain', 'infernaleclipseterrain'])) {
 				this.effectState.busted = true;
 				return;
@@ -12975,7 +13025,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		onTerrainChange(pokemon) {
-			if (this.field.isTerrain('infernaleclipseterrain') && pokemon.species.id === 'eiscue') {
+			if (this.field.isTerrain(['infernaleclipseterrain', 'volcanictopterrain']) && pokemon.species.id === 'eiscue') {
 				this.effectState.busted = true;
 				pokemon.formeChange('Eiscue-Noice', this.effect, true);
 			}
@@ -13023,13 +13073,13 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			return 0;
 		},
 		onUpdate(pokemon) {
-			if (this.field.isTerrain('infernaleclipseterrain')) this.effectState.busted = true;
+			if (this.field.isTerrain(['infernaleclipseterrain', 'volcanictopterrain'])) this.effectState.busted = true;
 			if (pokemon.species.id === 'eiscue' && this.effectState.busted) {
 				pokemon.formeChange('Eiscue-Noice', this.effect, true);
 			}
 		},
 		onWeatherChange(pokemon, source, sourceEffect) {
-			if (this.field.isTerrain('infernaleclipseterrain')) return;
+			if (this.field.isTerrain(['infernaleclipseterrain', 'volcanictopterrain'])) return;
 			// snow/hail resuming because Cloud Nine/Air Lock ended does not trigger Ice Face
 			if ((sourceEffect as Ability)?.suppressWeather) return;
 			if (!pokemon.hp) return;
@@ -14242,7 +14292,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (
 				target !== source &&
 				this.movehasType(move, 'Fire') &&
-				this.field.isTerrain(['dragonsdenterrain', 'infernaleclipseterrain'])
+				this.field.isTerrain(['dragonsdenterrain', 'infernaleclipseterrain', 'volcanictopterrain'])
 			) {
 				move.accuracy = true;
 				this.add('-immune', target, '[from] ability: Magma Armor');
@@ -14607,6 +14657,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				['mirrorarenaterrain', 'Steel'],
 				['mistyterrain', 'Fairy'],
 				['mountainterrain', 'Rock'],
+				['volcanictopterrain', 'Fire'],
+				['skyterrain', 'Flying'],
 				['murkwatersurfaceterrain', 'Poison'],
 				['psychicterrain', 'Psychic'],
 				['rainbowterrain', 'Dragon'],
@@ -17274,12 +17326,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifyAtkPriority: 5,
 		onModifyAtk(atk, attacker, defender, move) {
 			if (skipPassiveComponent(this, attacker, 'rockypayload')) return;
-			if (this.movehasType(move, 'Rock')) return this.chainModify(1.5);
+			if (this.movehasType(move, 'Rock')) return this.chainModify(this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain']) ? 2 : 1.5);
 		},
 		onModifySpAPriority: 5,
 		onModifySpA(spa, attacker, defender, move) {
 			if (skipPassiveComponent(this, attacker, 'rockypayload')) return;
-			if (this.movehasType(move, 'Rock')) return this.chainModify(1.5);
+			if (this.movehasType(move, 'Rock')) return this.chainModify(this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain']) ? 2 : 1.5);
 		},
 		flags: {},
 		name: 'Rocky Payload',
@@ -18255,7 +18307,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onCriticalHit: false,
 		flags: { breakable: 1 },
 		onSourceModifyDamage(damage, source, target, move) {
-			if (fieldDisablesArmorReduction(this.field.terrain, 'shellarmor')) return;
 			if (skipPassiveComponent(this, this.effectState.target, 'shellarmor')) return;
 			return this.chainModify(0.8);
 		},
@@ -18663,7 +18714,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	solidrock: {
 		onSourceModifyDamage(damage, source, target, move) {
-			if (fieldDisablesArmorReduction(this.field.terrain, 'solidrock')) return;
 			if (skipPassiveComponent(this, this.effectState.target, 'solidrock')) return;
 			let modifier = 0.9;
 			if (target.getMoveHitData(move).typeMod > 0) {
@@ -19262,7 +19312,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.onSourceModifyDamage?.call(this, damage, source, target, move);
 		},
 		onModifyMove(move) {
-			move.accuracy = true;
+			if (move.category !== 'Status') move.accuracy = true;
 		},
 		flags: {},
 		name: 'Pendulum Swing',
@@ -19316,8 +19366,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('pendulumswing')
 				.onSetStatus?.call(this, status, target, source, effect);
 		},
-		onModifyMove(move, pokemon, target) {
-			this.dex.abilities.get('pendulumswing').onModifyMove?.call(this, move, pokemon, target);
+		onModifyMove(move) {
+			move.accuracy = true;
 		},
 		onDamagingHit(damage, target, source, move) {
 			this.dex.abilities.get('cursedbody').onDamagingHit?.call(this, damage, target, source, move);
@@ -20288,6 +20338,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		onResidual(pokemon) {
+			if (this.field.isTerrain('volcanictopterrain') && pokemon.activeTurns > 0) this.boost({ spe: 1 }, pokemon);
 			if (this.field.isTerrain(['volcanicterrain', 'underwaterterrain', 'watersurfaceterrain'])) {
 				if (
 					this.field.isTerrain([
@@ -23066,12 +23117,13 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onSideConditionStart(side, source, sideCondition) {
 			const pokemon = this.effectState.target;
-			if (sideCondition.id === 'tailwind') {
-				this.boost({ spa: 1 }, pokemon, pokemon);
+			if (sideCondition.id === 'tailwind' && this.boost({ spa: 1 }, pokemon, pokemon) &&
+				this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) {
+				this.add('-message', 'The wind charged ' + pokemon.name + ' with power!');
 			}
 		},
 		onResidual(pokemon) {
-			if (this.field.isWeather('deltastream')) {
+			if (this.field.isWeather('deltastream') && !this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) {
 				this.boost({ spa: 1 });
 				this.boost({ atk: 1 });
 			}
@@ -23107,7 +23159,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		onResidual(pokemon) {
-			if (this.field.isWeather('deltastream')) {
+			if (this.field.isWeather('deltastream') && !this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) {
 				this.boost({ atk: 1 });
 				this.boost({ spa: 1 });
 			}
@@ -23426,40 +23478,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10252,
 	},
 	empress: {
-		onModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('queenlymajesty')
-				.onModifyDamage?.call(this, damage, source, target, move);
-		},
-		onEffectiveness(typeMod, target, type, move) {
-			if (type === 'Fairy' && move && ['Poison', 'Steel'].includes(move.type)) return typeMod - 1;
-		},
-		onModifySTAB(stab, source, target, move) {
-			if (move.type === 'Fighting' && stab === 1) return 1.5;
-		},
-		onFoeTryMove(target, source, move) {
-			return this.dex.abilities
-				.getHandler('queenlymajesty', 'onFoeTryMove')
-				?.call(this, target, source, move);
-		},
-		onStart(pokemon) {
-			return this.dex.abilities.get('royaldecree').onStart?.call(this, pokemon);
-		},
-		onAnyTryBoost(boost, target, source, effect) {
-			return this.dex.abilities
-				.get('royaldecree')
-				.onAnyTryBoost?.call(this, boost, target, source, effect);
-		},
-		onModifyDef(def, pokemon, source, move) {
-			return this.dex.abilities
-				.get('royaldecree')
-				.onModifyDef?.call(this, def, pokemon, source, move);
-		},
-		onModifySpD(spd, pokemon, source, move) {
-			return this.dex.abilities
-				.get('royaldecree')
-				.onModifySpD?.call(this, spd, pokemon, source, move);
-		},
 		flags: {},
 		name: 'Empress',
 		rating: 5,
@@ -26537,6 +26555,8 @@ for (const id of ['guidinggallop', 'pastelveil'] as const) {
 
 Abilities.racingspirit = { name: 'Racing Spirit', num: 11519, rating: 4, flags: {} };
 composeSelectedAbility(Abilities, 'racingspirit', ['rockhead', 'flashfire'], true);
+composeSelectedAbility(Abilities, 'rampartwatch', ['stalwart', 'rearguard'], true);
+composeSelectedAbility(Abilities, 'gangleader', ['moxie', 'turnabout'], true);
 
 import { installAlcremie } from './alcremie-approved';
 installAlcremie(Abilities);

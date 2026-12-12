@@ -2171,6 +2171,8 @@ export const ReviewedReferenceDetails = {
 	},
 	"mountainterrain": {
 		"abilities": {
+			"longreach": ["All attacks gain 1.5× power."],
+			"rockypayload": ["Rock attacks get a 2× ability bonus instead of 1.5×."],
 			"echofiend": [
 				"Eligible sound attacks become Fire on Volcanic, Crystal on Crystal Cavern, and Flying otherwise. Sound attacks receive 2× power on Cave, Volcanic and Crystal Cavern; Mountain and Snowy Mountain use its ordinary 1.5× bonus. Type-changing exclusions still apply to special variable-type moves, damaging Z moves and a Terastallized Tera Blast. The sound immunity and allied sound protection remain.",
 			],
@@ -2184,27 +2186,32 @@ export const ReviewedReferenceDetails = {
 				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
 			],
 			"windysurge": [
-				"On Mountain, Snowy Mountain or Cold Eclipse entry, also attempts to summon strong winds, unless Desolate Land or Primordial Sea is active. Its two-turn Tailwind still applies. Refreshing an existing Tailwind attempts +1 Special Attack for Wind Power/Hisuian Vanguard allies and +1 Attack for Wind Rider/Unova Vanguard/Scarecrow allies.",
+				"On Mountain, Snowy Mountain or Cold Eclipse entry, also attempts to summon strong winds, unless Desolate Land or Primordial Sea is active. Its two-turn Tailwind still applies. Refreshing an existing Tailwind grants +1 Sp. Atk for Wind Power/Hisuian Vanguard allies and +1 Attack for Wind Rider/Unova Vanguard/Scarecrow allies.",
 			],
 			"galewings": [
-				"During unsuppressed Strong Winds on any field, Gale Wings gives +1 priority to all moves at any HP. Otherwise, only Flying moves at 75% HP or higher receive the bonus.",
+				"In Strong Winds, Flying moves get +1 priority at any HP. Otherwise the usual 75% HP threshold applies.",
 			],
 			"aerilate": [
 				"On Mountain and Snowy Mountain, eligible Normal moves converted to Flying gain 1.5× power instead of 1.2×. The ordinary variable-type, Z-Move and Terastallized Tera Blast exclusions remain.",
 			],
 			"windpower": [
-				"During effective Strong Winds on any field, gains +1 Attack and +1 Special Attack at turn end. Its wind-move absorption and Tailwind activation are independent triggers.",
+				"Gains +1 Sp. Atk when allied Tailwind starts or a turn ends in Strong Winds.",
 			],
 			"windrider": [
-				"During effective Strong Winds on any field, gains +1 Attack and +1 Special Attack at turn end. Its wind-move absorption and Tailwind activation are independent triggers.",
+				"Gains +1 Attack when allied Tailwind starts or a turn ends in Strong Winds.",
 			],
 			"predator": [
 				"Predator gives 1.3× power against foes that just switched in or have yet to act, rising to 1.5× on Mountain, Snowy Mountain and Rocky. Against Neutralization, Royal Decree or Empress, its bonus is 1.5×.",
 			],
 		},
 		"moves": {
+			"terrainpulse": ["100 BP Rock before the field bonus. An aura supplies its own type instead."],
+			"mountaingale": ["1.5× power plus 1.3× for a shift to Snowy Mountain."],
+			"shelter": ["Halves incoming Rock damage."],
+			"snowscape": ["Starts snow weather and counts toward Snowy Mountain."],
+			"vorpalblade": ["30% chance to flinch."],
 			"tailwind": [
-				"After use on Mountain, Snowy Mountain or Cold Eclipse, attempts to start Strong Winds unless harsh sun or heavy rain is active. Mountain and Snowy Mountain extend Tailwind to six turns; this field extension displays a Persistent message even without that ability.",
+				"Tailwind lasts six turns and sets six turns of Strong Winds.",
 			],
 			"rockclimb": [
 				"On Mountain, Rocky Field, Cave or Desert, gains one critical-rate stage. Its independent Attack/Speed boost against an already confused target remains.",

@@ -21,6 +21,13 @@ describe('November 16 approved balance changes', () => {
 			const a = Dex.abilities.get(id);
 			const { AbilityDescriptionOverrides } = require('../../../dist/data/ability-descriptions');
 			const expected = AbilityDescriptionOverrides[id] || text;
+			const meter = require('../../../dist/data/mega-meters').megaMeters.find(([key]) => key === id);
+			if (meter) {
+				assert(a.desc.startsWith(expected.desc), id);
+				assert(a.desc.includes(meter[4]), id);
+				assert(a.shortDesc.startsWith(expected.shortDesc), id);
+				continue;
+			}
 			assert.equal(a.desc, expected.desc, id);
 			assert.equal(a.shortDesc, expected.shortDesc, id);
 		}
@@ -261,7 +268,7 @@ describe('November 16 approved balance changes', () => {
 			p.getMoveHitData(m).typeMod = 1;
 			assert(Math.abs(battle.runEvent('ModifyDamage', q, p, m, 10000) - 6750) <= 2);
 			battle.field.terrain = 'dragonsdenterrain';
-			assert.equal(battle.runEvent('ModifyDamage', q, p, m, 10000), 10000);
+			assert(Math.abs(battle.runEvent('ModifyDamage', q, p, m, 10000) - 6750) <= 2);
 		});
 	for (const ability of ['Tidal Monarch', 'Bombardment', 'Tidal Crown'])
 		it(ability + ' has only its intended armor and redirection', () => {

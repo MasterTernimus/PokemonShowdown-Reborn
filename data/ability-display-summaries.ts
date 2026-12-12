@@ -308,7 +308,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	venomheal: 'Poison moves get 1.5x STAB.',
 	resuscitation:
 		'Revives Parasect as Parasite; healing and status recovery; no indirect/weather damage.',
-	pendulumswing: 'Moves cannot miss.',
+	pendulumswing: 'Damaging moves cannot miss.',
 	nightmarepulse: November16BalanceDescriptions.nightmarepulse.shortDesc,
 	pulsewaste: 'Once per battle, attempts to set 5-turn Swamp Field; uses a fixed moveset.',
 	glacialmass: 'Halves physical and Fire/Ice damage; hail immunity.',
@@ -371,8 +371,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'Summons 8-turn Strong Winds; Flying priority; accuracy protection; moves never miss.',
 	coldlogic: 'Opponents cannot lower accuracy; Aftermath also triggers on noncontact KOs.',
 	layeredcoat: 'Doubles Defense; immune to powder effects, sandstorm and hail damage.',
-	empress:
-		'Blocks foe priority; resets and controls stat changes/screens; Fighting STAB; Fairy weakness protection. Allows holder self boosts and move costs.',
+	empress: 'Royal Decree + Long Reach.',
 	imperialprincess:
 		'Stronger kicks/Fighting moves; no sleep; 20% less attack damage; KOs boost Attack; Fairy weakness protection.',
 	loyalguard: 'Combines the listed abilities.',
@@ -480,7 +479,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	primevalhunt: 'Final scheduled hit of 3+ hit moves critically hits.',
 	rimebreaker: 'Ice HP hits clear own Stealth Rock and one Spikes layer once per turn.',
 	evaporate:
-		'Ends ordinary rain; once per stay, ending rain or absorbing Water gives a special-hit veil.',
+		'Ends ordinary rain on entry and takes 25% less damage from the next special hit.',
 	shattercrust: 'First opposing physical HP hit each stay deals half damage and adds Spikes.',
 	gravehunger:
 		'Ghost HP hits drain 25%; halves foe healing and takes prevented HP (combined cap 1/8 per turn).',

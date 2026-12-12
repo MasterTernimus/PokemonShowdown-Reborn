@@ -22,7 +22,7 @@ describe('Primeval fossil pair', () => {
 		const rampardos = Dex.species.get('Rampardos'), bastiodon = Dex.species.get('Bastiodon');
 		assert.deepEqual(rampardos.types, ['Rock', 'Steel']);
 		assert.deepEqual(rampardos.abilities, { 0: 'Intrepid Sword', 1: 'Mold Breaker', H: 'Primeval Skull' });
-		assert.deepEqual(bastiodon.abilities, { 0: 'Dauntless Shield', 1: 'Stalwart', H: 'Primeval Shield' });
+		assert.deepEqual(bastiodon.abilities, { 0: 'Dauntless Shield', 1: 'Rampart Watch', H: 'Primeval Shield', S: 'Hold the Line' });
 		assert.deepEqual(bastiodon.baseStats, { hp: 80, atk: 65, def: 168, spa: 49, spd: 138, spe: 30 });
 		assert.equal(rampardos.bst, 530); assert.equal(bastiodon.bst, 530);
 		assert.deepEqual(rampardos.passives, ['relicarmor']); assert.deepEqual(bastiodon.passives, ['relicarmor']);
@@ -110,8 +110,11 @@ describe('Primeval fossil pair', () => {
 	});
 	it('Shield recognizes every attacker in Free-for-All', () => {
 		const [p] = setup('Primeval Shield', 'No Ability', 'freeforall');
-		for (const side of [battle.p2, battle.p3, battle.p4]) { hit(side.active[0], p); assert.equal(side.active[0].hp, 900); }
-		assert.equal(p.hp, 580);
+		for (const [index, side] of [battle.p2, battle.p3, battle.p4].entries()) {
+			hit(side.active[0], p);
+			assert.equal(side.active[0].hp, [900, 925, 940][index]);
+		}
+		assert.equal(p.hp, 671);
 	});
 	it('Shield rounds odd damage down and retains a minimum of one', () => {
 		const [p, q] = setup('Primeval Shield');

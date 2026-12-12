@@ -372,18 +372,19 @@ describe('Approved signature batch', () => {
 		assert.equal(source.hp, before + stored);
 		assert.equal(source.m.approvedSignatures.pressure, 0);
 	});
-	it('Evaporate preserves Dry Skin and grants a single special veil after Water absorption', () => {
+	it('Evaporate takes Water damage and spends its rain veil on one special hit', () => {
 		const [source, target] = start('Evaporate');
-		source.hp -= 100;
+		const initial = source.hp;
 		use(target, source, 'watergun');
-		assert(source.m.approvedSignatures.steamVeil);
+		assert(source.hp < initial);
+		assert(!source.hasAbility('dryskin'));
+		battle.field.setWeather('raindance', source);
+		battle.singleEvent('Start', source.getAbility(), source.abilityState, source);
 		const hp = source.hp;
 		use(target, source, 'nightshade');
 		assert.equal(hp - source.hp, 75);
-		assert(!source.m.approvedSignatures.steamVeil);
-		use(target, source, 'watergun');
-		assert(!source.m.approvedSignatures.steamVeil);
-		assert(source.hasAbility('dryskin'));
+		use(target, source, 'nightshade');
+		assert.equal(hp - source.hp, 175);
 	});
 	it('Evaporate ends ordinary rain but never Primordial Sea', () => {
 		const [source] = start('Evaporate');

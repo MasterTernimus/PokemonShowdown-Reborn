@@ -7,6 +7,7 @@ import { tidalSoundproofSource } from './primarina-approved';
 import { prepareMeloettaMove } from './meloetta-encore';
 import { allOutChance } from './hydreigon-approved';
 import { grandStrategyPrepared } from './grand-strategy';
+import { releaseBide, turnaboutScreen } from '../sim/ffa-responses';
 import { radiantTarget } from '../sim/radiant-target';
 import { accumulationState } from './swalot-vespiquen-approved';
 import { skywardenDefog } from './approved-support-reworks';
@@ -1014,6 +1015,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		condition: {
 			duration: 5,
 			durationCallback(target, source, effect) {
+				if (this.field.isTerrain('snowymountainterrain') && effect?.id === 'auroraveil') return source?.hasItem('lightclay') ? 8 : 5;
 				if (this.field.getPseudoWeather('magicroom')) return 8;
 				if (effect && ['gmaxresonance', 'gmaxechoresonance'].includes(effect.id)) return 4;
 				if (source?.hasAbility(['mourningsnow', 'frostsovereign'])) return 8;
@@ -1035,6 +1037,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 						}
 						this.debug('Aurora Veil weaken');
 						if (crescentRendApplies(source, move)) return;
+						if (turnaboutScreen(source, target, move)) return;
 						if (this.activePerHalf > 1) return this.chainModify([2732, 4096]);
 						return this.chainModify(0.5);
 					}
@@ -1622,6 +1625,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onLockMove: 'bide',
 			onStart(pokemon) {
 				this.effectState.totalDamage = 0;
+				if (this.crossfireActive) {
+					const chosen = pokemon.lastMoveTargetLoc && pokemon.getAtLoc(pokemon.lastMoveTargetLoc);
+					this.effectState.chosenFoe = chosen && !pokemon.isAlly(chosen) ? chosen :
+						this.getRandomTarget(pokemon, this.dex.moves.get('tackle'));
+					this.effectState.chosenDamage = 0;
+					this.effectState.attackers = [];
+				}
 				this.add('-start', pokemon, 'move: Bide');
 			},
 			onDamagePriority: -101,
@@ -1632,6 +1642,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onBeforeMove(pokemon, target, move) {
 				if (this.effectState.duration === 1) {
+					if (this.effectState.chosenFoe) {
+						releaseBide(pokemon);
+						return false;
+					}
 					this.add('-end', pokemon, 'move: Bide');
 					target = this.effectState.lastDamageSource;
 					if (!target || !this.effectState.totalDamage) {
@@ -1729,6 +1743,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onModifyMove(move) {
+			if (this.field.isTerrain('snowymountainterrain')) {
+				move.secondaries = [{ chance: 100, boosts: { atk: -1 } }, { chance: 10, status: 'frz' }];
+			}
 			if (this.field.isTerrain('hauntedterrain')) {
 				move.secondaries = [];
 				move.secondaries.push({
@@ -2103,6 +2120,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (pokemon.side.sideConditions['tailwind'] || this.field.isWeather('deltastream')) move.critRatio = (move.critRatio ?? 1) + 1;
 		},
 		onTryMove(attacker, defender, move) {
+			if (this.field.isTerrain('skyterrain')) {
+				attacker.removeVolatile(move.id);
+				return;
+			}
 			if (attacker.removeVolatile(move.id)) {
 				return;
 			}
@@ -2604,6 +2625,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				['mirrorarenaterrain', 'Steel'],
 				['mistyterrain', 'Fairy'],
 				['mountainterrain', 'Rock'],
+				['skyterrain', 'Flying'],
+				['volcanictopterrain', 'Fire'],
 				['murkwatersurfaceterrain', 'Poison'],
 				['psychicterrain', 'Psychic'],
 				['rainbowterrain', 'Dragon'],
@@ -2746,7 +2769,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onStart(pokemon, source, effect) {
 				if (effect && ['Electromorphosis', 'Wind Power'].includes(effect.name)) {
-					this.add('-start', pokemon, 'Charge', this.activeMove!.name, '[from] ability: ' + effect.name);
+					this.add('-start', pokemon, 'Charge', this.activeMove?.name || 'Strong Winds', '[from] ability: ' + effect.name);
 				} else if (effect && effect.id === 'elementalseed') {
 					this.add('-start', pokemon, 'Charge', 'Battle', '[from] Elemental Seed: ');
 				} else {
@@ -2755,7 +2778,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onRestart(pokemon, source, effect) {
 				if (effect && ['Electromorphosis', 'Wind Power'].includes(effect.name)) {
-					this.add('-start', pokemon, 'Charge', this.activeMove!.name, '[from] ability: ' + effect.name);
+					this.add('-start', pokemon, 'Charge', this.activeMove?.name || 'Strong Winds', '[from] ability: ' + effect.name);
 				} else {
 					this.add('-start', pokemon, 'Charge');
 				}
@@ -2768,12 +2791,14 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				}
 			},
 			onMoveAborted(pokemon, target, move) {
-				if (move.type === 'Electric' && move.id !== 'charge') {
+				if (move.type === 'Electric' && move.id !== 'charge' &&
+					(move.category !== 'Status' || this.effectState.sourceEffect?.id !== 'windpower')) {
 					pokemon.removeVolatile('charge');
 				}
 			},
 			onAfterMove(pokemon, target, move) {
-				if (move.type === 'Electric' && move.id !== 'charge') {
+				if (move.type === 'Electric' && move.id !== 'charge' &&
+					(move.category !== 'Status' || this.effectState.sourceEffect?.id !== 'windpower')) {
 					pokemon.removeVolatile('charge');
 				}
 			},
@@ -3229,6 +3254,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 0,
 		damageCallback(pokemon) {
+			const focus = this.crossfireActive && pokemon.volatiles.crossfirecount;
+			if (focus && focus.sides.length >= 2) return Math.floor(focus.hardestDamage * 1.5);
 			const lastDamagedBy = pokemon.getLastDamagedBy(true);
 			if (lastDamagedBy !== undefined) {
 				return (lastDamagedBy.damage * 1.5) || 1;
@@ -3245,6 +3272,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (!lastDamagedBy?.thisTurn) return false;
 		},
 		onModifyTarget(targetRelayVar, source, target, move) {
+			const focus = this.crossfireActive && source.volatiles.crossfirecount;
+			if (focus && focus.sides.length >= 2) {
+				targetRelayVar.target = this.getAtSlot(focus.hardestSlot);
+				return;
+			}
 			const lastDamagedBy = source.getLastDamagedBy(true);
 			if (lastDamagedBy) {
 				targetRelayVar.target = this.getAtSlot(lastDamagedBy.slot);
@@ -4252,6 +4284,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			nonsky: 1, metronome: 1, nosleeptalk: 1, noassist: 1, failinstruct: 1,
 		},
 		onTryMove(attacker, defender, move) {
+			if (this.field.isTerrain('skyterrain')) return; // The field rejects Dig before it can charge.
 			if (attacker.removeVolatile(move.id)) {
 				return;
 			}
@@ -6061,7 +6094,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 2,
 		flags: { mirror: 1, noassist: 1, failcopycat: 1 },
 		breaksProtect: true,
-		// Breaking protection implemented in scripts.js
+		basePowerCallback(source, target, move) {
+			return move.basePower * (target.getMoveHitData(move).feintBrokeProtection ? 2 : 1);
+		},
 		target: "normal",
 		type: "Normal",
 		contestType: "Clever",
@@ -6820,6 +6855,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (pokemon.side.sideConditions['tailwind'] || this.field.isWeather('deltastream')) move.critRatio = (move.critRatio ?? 1) + 1;
 		},
 		onTryMove(attacker, defender, move) {
+			if (this.field.isTerrain('skyterrain')) {
+				attacker.removeVolatile(move.id);
+				return;
+			}
 			if (attacker.removeVolatile(move.id)) {
 				return;
 			}
@@ -6863,7 +6902,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 10,
 		flags: { contact: 1, protect: 1, mirror: 1, gravity: 1, distance: 1, nonsky: 1, metronome: 1 },
 		onEffectiveness(typeMod, target, type, move) {
-			return typeMod + this.dex.getEffectiveness('Flying', type);
+			const flying = this.dex.getEffectiveness('Flying', type);
+			return typeMod + (this.field.isTerrain('skyterrain') ? Math.max(0, flying) : flying);
 		},
 		priority: 0,
 		target: "any",
@@ -6940,8 +6980,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: {
 			contact: 1, protect: 1, punch: 1, failmefirst: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failinstruct: 1,
 		},
-		onModifyMove(move) {
+		onModifyMove(move, source) {
 			delete move.flags['protect'];
+			if (this.crossfireActive && source.volatiles.focuspunch?.lostFocus && !source.volatiles.focusenergy &&
+				source.volatiles.crossfirecount?.sides.length >= 2) move.basePower = 75;
 		},
 		onBasePower(basePower, source, target) {
 			if (['protect', 'kingsshield', 'spikyshield', 'banefulbunker', 'obstruct', 'silktrap', 'burningbulwark']
@@ -6954,7 +6996,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		},
 		beforeMoveCallback(pokemon) {
 			if (this.field.isTerrain('electricterrain') ||
-				(pokemon.volatiles['focuspunch']?.lostFocus && !pokemon.volatiles['focusenergy'])) {
+				(pokemon.volatiles['focuspunch']?.lostFocus && !pokemon.volatiles['focusenergy'] &&
+					!(this.crossfireActive && pokemon.volatiles.crossfirecount?.sides.length >= 2))) {
 				this.add('cant', pokemon, 'Focus Punch', 'Focus Punch');
 				return true;
 			}
@@ -10504,6 +10547,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				move.accuracy = 50;
 				break;
 			}
+			if (this.field.isTerrain('skyterrain')) move.accuracy = true;
 			if (typeof move.accuracy === 'number' && move.accuracy < 70 && adaptiveEnvironment(pokemon, 'weather')) move.accuracy = 70;
 		},
 		secondary: {
@@ -11979,6 +12023,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 						if (move.name === 'Cell Division' && (source.boosts.def > 0 || source.boosts.spd > 0)) return;
 						this.debug('Light Screen weaken');
 						if (crescentRendApplies(source, move)) return;
+						if (turnaboutScreen(source, target, move)) return;
 						if (this.activePerHalf > 1) return this.chainModify([2732, 4096]);
 						return this.chainModify(0.5);
 					}
@@ -12773,6 +12818,12 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, defrost: 1, heal: 1, metronome: 1 },
 		drain: [1, 2],
+		onModifyMove(move) {
+			if (this.field.isTerrain('snowymountainterrain')) {
+				move.drain = [13, 20];
+				this.add('-message', 'Warm tea tastes best in the cold!');
+			}
+		},
 		thawsTarget: true,
 		secondary: {
 			chance: 20,
@@ -13864,6 +13915,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (!move?.flags['mirror'] || move.isZ || move.isMax) {
 				return false;
 			}
+			if (this.field.isTerrain('skyterrain')) this.boost({ atk: 1, spa: 1, spe: 1 }, pokemon);
 			this.actions.useMove(move.id, pokemon, { target });
 			if (this.field.isTerrain('mirrorarenaterrain')) {
 				this.boost({ atk: 1, spa: 1, evasion: 1 }, pokemon);
@@ -15602,6 +15654,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, reflectable: 1, mirror: 1, metronome: 1 },
 		status: 'psn',
+		onModifyMove(move) { if (this.field.isTerrain('volcanictopterrain')) move.status = 'tox' as ID; },
 		target: "allAdjacentFoes",
 		type: "Poison",
 		zMove: { boost: { def: 1 } },
@@ -16804,6 +16857,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			return !!this.queue.willAct();
 		},
 		onHitSide(side, source) {
+			if (this.crossfireActive) {
+				side.sideConditions['quickguard'].crossfireGuard = !!this.runEvent('StallMove', source);
+				if (side.sideConditions['quickguard'].crossfireGuard) source.addVolatile('crossfirebrace');
+			}
 			source.addVolatile('stall');
 		},
 		condition: {
@@ -17168,6 +17225,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { charge: 1, protect: 1, mirror: 1, metronome: 1, nosleeptalk: 1, failinstruct: 1 },
 		onTryMove(attacker, defender, move) {
+			if (this.field.isTerrain('skyterrain')) {
+				attacker.removeVolatile(move.id);
+				return;
+			}
 			if (attacker.removeVolatile(move.id)) {
 				return;
 			}
@@ -17258,6 +17319,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 						}
 						this.debug('Reflect weaken');
 						if (crescentRendApplies(source, move)) return;
+						if (turnaboutScreen(source, target, move)) return;
 						if (this.activePerHalf > 1) return this.chainModify([2732, 4096]);
 						return this.chainModify(0.5);
 					}
@@ -17424,10 +17486,19 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 5,
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
-		onBasePower(basePower, pokemon) {
+		onBasePower(basePower, pokemon, target, move) {
 			if (pokemon.side.faintedLastTurn) {
 				this.debug('Boosted for a faint last turn');
 				return this.chainModify(2);
+			}
+			if (move.retaliateResponse) return this.chainModify(1.5);
+		},
+		onAfterHit(target, source, move) {
+			if (!move.retaliateResponse || !target.getMoveHitData(move).damage || target.isAlly(source)) return;
+			for (const stat of ['def', 'spd'] as const) {
+				if (source.boosts[stat] >= 0) continue;
+				source.boosts[stat] = 0;
+				this.add('-setboost', source, stat, 0, '[from] move: Retaliate');
 			}
 		},
 		target: "normal",
@@ -18448,6 +18519,12 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 20,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
+		onPrepareHit() {
+			if (this.field.isTerrain('mountainterrain')) this.attrLastMove('[anim] Rock Blast');
+			if (this.field.isTerrain('snowymountainterrain')) this.attrLastMove('[anim] Ice Ball');
+			if (this.field.isTerrain('volcanictopterrain')) this.attrLastMove('[anim] Flame Burst');
+			if (this.field.isTerrain('skyterrain')) this.attrLastMove('[anim] Wing Attack');
+		},
 		onModifyMove(move, pokemon) {
 			if (this.field.isTerrain('flowergarden5')) {
 				Object.assign(move, this.dex.getActiveMove('petaldance'));
@@ -18513,6 +18590,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				mirrorarenaterrain: [{ chance: 30, boosts: { evasion: -1 } }],
 				mistyterrain: [{ chance: 30, boosts: { spa: -1 } }],
 				mountainterrain: [{ chance: 30, volatileStatus: 'flinch' }],
+				volcanictopterrain: [{ chance: 30, status: 'brn' }],
+				skyterrain: [{ chance: 30, volatileStatus: 'confusion' }],
 				murkwatersurfaceterrain: [{ chance: 30, status: 'psn' }],
 				newworldterrain: [{
 					chance: 30,
@@ -19041,6 +19120,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== this.effectState.target || !move || move.category === 'Status') return;
 				this.effectState.target.removeVolatile('shelter');
+				const guard: Record<string, string> = {
+					mountainterrain: 'Rock', snowymountainterrain: 'Ice', skyterrain: 'Flying', volcanictopterrain: 'Fire',
+				};
+				if (guard[this.field.terrain] && this.movehasType(move, guard[this.field.terrain])) return this.chainModify(0.5);
 				this.debug('Shelter guard');
 				return this.chainModify(0.8);
 			},
@@ -19451,9 +19534,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		secondary: {
 			chance: 100,
-			boosts: {
-				spa: -1,
-			},
+			boosts: { spa: -1 },
 		},
 		target: "normal",
 		type: "Bug",
@@ -19519,6 +19600,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			}
 		},
 		onTryMove(attacker, defender, move) {
+			if (this.field.isTerrain('skyterrain')) {
+				attacker.removeVolatile(move.id);
+				return;
+			}
 			if (attacker.removeVolatile(move.id)) {
 				return;
 			}
@@ -20021,7 +20106,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, reflectable: 1, mirror: 1, metronome: 1 },
 		onModifyMove(move) {
-			if (this.field.isTerrain(['burningterrain', 'corrosivemistterrain', 'volcanicterrain'])) {
+			if (this.field.isTerrain(['burningterrain', 'corrosivemistterrain', 'volcanicterrain', 'volcanictopterrain'])) {
 				move.boosts = {
 					accuracy: -2,
 				};
@@ -20187,6 +20272,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		num: 883, accuracy: true, basePower: 0, category: "Status", name: "Snowscape", pp: 10,
 		priority: 0, flags: {}, target: "all", type: "Ice",
 		onHitField(target, source, move) {
+			if (this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) return this.field.setWeather('snowscape', source, move);
 			if (this.field.isTerrain('snowyterrain')) { this.field.setTerrainDuration(5); return true; }
 			return this.field.setFieldOrAura('snowyterrain', 5, source, move, true);
 		},
@@ -20756,14 +20842,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 10,
 		priority: 0,
 		flags: { protect: 1, reflectable: 1, mirror: 1, bypasssub: 1, metronome: 1 },
-		onHit(target) {
+		onHit(target, source) {
 			let move: Move | ActiveMove | null = target.lastMove;
 			if (!move || move.isZ) return false;
 			if (move.isMax && move.baseMove) move = this.dex.moves.get(move.baseMove);
-			let toDeduct = 4;
-			if (this.field.isTerrain('hauntedterrain')) {
-				toDeduct = 6;
-			}
+			const hits = target.lastMoveDamage;
+			const struckUser = this.gen === 9 && hits?.turn === this.turn && hits.targets.includes(source);
+			const toDeduct = struckUser || this.field.isTerrain('hauntedterrain') ? 6 : 4;
 			const ppDeducted = target.deductPP(move.id, toDeduct);
 			if (!ppDeducted) return false;
 			this.add("-activate", target, 'move: Spite', move.name, ppDeducted);
@@ -20989,13 +21074,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 					this.CrystalCavernCounter %= 4;
 				} else if (this.field.isTerrain('rockyterrain') || this.field.isTerrain('caveterrain')) {
 					typeMod *= 2;
-				} else if (this.field.isTerrain(['dragonsdenterrain', 'volcanicterrain', 'infernaleclipseterrain'])) {
+				} else if (this.field.isTerrain(['dragonsdenterrain', 'volcanicterrain', 'infernaleclipseterrain', 'volcanictopterrain'])) {
 					if (!pokemon.runImmunity('Fire')) {
 						return;
 					}
 					typeMod = this.dex.getEffectiveness('Fire', pokemon.getTypes());
 					typeMod = this.clampIntRange(typeMod, -6, 6);
-					this.add('-message', `${pokemon.name} was hurt by the molten rocks!`);
+					this.add('-message', this.field.isTerrain('volcanictopterrain') ? 'Molten stones dug into ' + pokemon.name + '!' : pokemon.name + ' was hurt by the molten rocks!');
 				} else if (this.field.isTerrain('coldeclipseterrain')) {
 					if (!pokemon.runImmunity('Ice')) {
 						return;
@@ -22249,22 +22334,37 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { snatch: 1, metronome: 1, wind: 1 },
 		sideCondition: 'tailwind',
 		onAfterMove(source, target, move) {
-			if ((this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'coldeclipseterrain'])) && (this.field.weather !== 'desolateland' && this.field.weather !== 'primordialsea')) {
+			if ((this.field.isTerrain('coldeclipseterrain')) && (this.field.weather !== 'desolateland' && this.field.weather !== 'primordialsea')) {
 				this.field.setWeather('deltastream');
 			}
 		},
 		condition: {
 			duration: 4,
 			durationCallback(target, source, effect) {
-				if (effect?.id === 'windysurge') return 2;
+				if (effect?.id === 'tailwind' && this.field.isTerrain('skyterrain')) return 8;
+				if (effect?.id === 'windysurge' || effect?.id === 'exaltedaether') return 2;
 				const baseDuration = effect?.id === 'razorwind' ? 2 : 4;
-				if (source?.hasAbility('persistent') || this.field.isTerrain('mountainterrain') || this.field.isTerrain('snowymountainterrain')) {
+				if (source?.hasAbility('persistent')) {
 					this.add('-activate', source, 'ability: Persistent', '[move] Tailwind');
 					return 6;
 				}
-				return baseDuration;
+				return this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain']) ? 6 : baseDuration;
 			},
-			onSideStart(side, source) {
+			onSideStart(side, source, effect) {
+				const windSource = effect?.id === 'tailwind' || effect?.id === 'exaltedaether';
+				if (windSource && this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain']) &&
+					!this.field.isWeather(['desolateland', 'primordialsea'])) {
+					const wind = this.dex.getActiveMove('tailwind');
+					if (this.field.weather === 'deltastream' && this.field.weatherState.duration) {
+						// Jetstream's two-turn side condition still triggers the full field weather.
+						const duration = this.field.isTerrain('skyterrain') ? 8 : 6;
+						this.field.weatherState.duration = Math.max(this.field.weatherState.duration, duration);
+						this.add('-weather', 'DeltaStream', '[from] move: Tailwind',
+							`[of] ${source}`, `[turns] ${this.field.weatherState.duration}`);
+					} else {
+						this.field.setWeather('deltastream', source, wind);
+					}
+				}
 				const turns = `[turns] ${this.effectState.duration}`;
 				if (source?.hasAbility('persistent')) {
 					this.add('-sidestart', side, 'move: Tailwind', '[persistent]', turns);
@@ -22692,7 +22792,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, mirror: 1, metronome: 1, pulse: 1 },
 		onBasePower(basePower, source, target) {
 			if (adaptiveEnvironment(target, 'fields')) return;
-			if (!this.field.getAura() && this.field.isTerrain(['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain', 'rainbowterrain'])) return this.chainModify(2);
+			if (!this.field.getAura() && this.field.isTerrain(['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain', 'rainbowterrain', 'mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) return this.chainModify(2);
 		},
 		onModifyType(move, pokemon) {
 			const aura = this.field.getAura();
@@ -22734,6 +22834,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				["mirrorarenaterrain", "Ice"],
 				["mistyterrain", "Fairy"],
 				["mountainterrain", "Rock"],
+				["skyterrain", "Flying"],
+				["volcanictopterrain", "Fire"],
 				["murkwatersurfaceterrain", "Poison"],
 				["midnightzoneterrain", "Water"],
 				["newworldterrain", "Random"],
@@ -22928,7 +23030,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				move.accuracy = 50;
 				break;
 			}
-			if (this.field.isTerrain('mountainterrain') || this.field.isTerrain('snowymountainterrain')) move.accuracy = true;
+			if (this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) move.accuracy = true;
 			if (typeof move.accuracy === 'number' && move.accuracy < 70 && adaptiveEnvironment(pokemon, 'weather')) move.accuracy = 70;
 		},
 		secondary: {
@@ -25498,6 +25600,7 @@ const signatureVariants = {
 	hypervoice: { name: 'Guard Song', basePower: 80, accuracy: 100 },
 	slash: { name: 'Veil Slash', basePower: 90, accuracy: 100 },
 	swift: { name: 'Void Volley', basePower: 70, accuracy: true, target: 'normal' },
+	infernalparade: { name: 'Lantern Wake', basePower: 70 },
 } as const;
 for (const [index, [base, variant]] of Object.entries(signatureVariants).entries()) {
 	const baseMove = Moves[base as keyof typeof signatureVariants];
@@ -25607,6 +25710,8 @@ Moves.veilslash.onModifyMove = function (move, source, target) {
 
 import { installStoneSignatures } from './stone-signatures';
 import { installShogunCuts } from './samurott-shogun';
+import { installPerformerMoves } from './alola-signatures';
+installPerformerMoves(Moves);
 installShogunCuts(Moves);
 installStoneSignatures(Moves);
 for (const name of MegaSignatureNames) {

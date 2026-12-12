@@ -871,7 +871,7 @@ SpeciesPassives.kecleon = Object.freeze(['protean']);
 ThematicPassiveIds.add('protean');
 SpeciesPassives.drifblim = Object.freeze(['flareboost']);
 ThematicPassiveIds.add('flareboost');
-SpeciesPassives.golisopod = Object.freeze(['toughclaws']);
+SpeciesPassives.golisopod = Object.freeze(['innerfocus']);
 ThematicPassiveIds.add('toughclaws');
 SpeciesPassives.mightyenagrim = Object.freeze([...(SpeciesPassives.mightyena || [])]);
 SpeciesPassives.mightyenamegagrim = Object.freeze([...(SpeciesPassives.mightyenamega || [])]);
@@ -986,7 +986,7 @@ ThematicPassiveIds.add('eternalflower');
 ThematicPassiveIds.add('scarecrow');
 SpeciesPassives.annihilape = Object.freeze(['beyondfear']);
 ThematicPassiveIds.add('beyondfear');
-SpeciesPassives.talonflame = Object.freeze(['galewings']);
+SpeciesPassives.talonflame = Object.freeze(['flamebody']);
 ThematicPassiveIds.add('galewings');
 /** Approved ordinary replacements; Bellibolt-Mega keeps its distinct Levitate passive. */
 export const GuardPassiveGroups = {
@@ -1076,15 +1076,15 @@ for (const id of ['scolipedemega', 'scolipedemegaazzy'])
 	SpeciesPassives[id] = Object.freeze(['shellarmor']);
 SpeciesPassives.krookodile = Object.freeze(['angerpoint']);
 ThematicPassiveIds.add('angerpoint');
-SpeciesPassives.grimmsnarl = Object.freeze(['prankster']);
+SpeciesPassives.grimmsnarl = Object.freeze(['tanglinghair']);
 SpeciesPassives.raichualola = Object.freeze(['surgesurfer']);
 ThematicPassiveIds.add('surgesurfer');
 SpeciesPassives.vanilluxe = Object.freeze(['icebody']);
 SpeciesPassives.skarmory = Object.freeze(['thorntempered']);
 ThematicPassiveIds.add('thorntempered');
 SpeciesPassives.houndoommega = Object.freeze(['solarpower']);
-SpeciesPassives.pelipper = Object.freeze(['drizzle']);
-SpeciesPassives.pidgeot = Object.freeze(['galewings']);
+SpeciesPassives.pelipper = Object.freeze(['hydration']);
+SpeciesPassives.pidgeot = Object.freeze(['infiltrator']);
 for (const id of [
 	'tauros',
 	'taurospaldeacombat',
@@ -1390,4 +1390,6 @@ for (const [id, passives] of Object.entries(SpeciesPassives)) {
 		SpeciesPassives[id] = Object.freeze(passives.map(p => p === 'anticipation' ? 'misalignedstars' : p));
 	}
 }
+SpeciesPassives.houndoomvoid = SpeciesPassives.houndoom;
+SpeciesPassives.houndoomvoidmega = SpeciesPassives.houndoommega;
 Object.freeze(SpeciesPassives);

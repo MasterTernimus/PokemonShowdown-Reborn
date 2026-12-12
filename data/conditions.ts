@@ -14,6 +14,76 @@ function isFreeRagingFury(battle: Battle, move: string) {
 }
 
 export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
+	summitblaze: { name: 'Summit Blaze', noCopy: true },
+	summittrap: {
+		name: 'Summit Trap', duration: 1, noCopy: true,
+		onStart(pokemon) {
+			this.add('-singleturn', pokemon, 'move: Shell Trap');
+			this.add('-message', pokemon.name + ' primed a trap!');
+		},
+		onDamagingHit(damage, holder, source, move) {
+			if (damage && !holder.isAlly(source) && move.category === 'Physical') this.effectState.trigger = source;
+		},
+		onAnyAfterMove(source) {
+			const holder = this.effectState.target;
+			if (!holder.hp || this.effectState.trigger !== source) return;
+			holder.removeVolatile('summittrap');
+			const trap = this.dex.getActiveMove('shelltrap');
+			delete trap.onTryMove;
+			delete trap.priorityChargeCallback;
+			trap.basePower = 150;
+			trap.category = 'Special';
+			trap.target = 'allAdjacentFoes';
+			this.actions.useMove(trap, holder, { sourceEffect: this.dex.items.get('telluricseed') });
+		},
+		onEnd(holder) {
+			if (!this.effectState.trigger && holder.hp) this.add('-message', holder.name + "'s shell trap didn't work!");
+		},
+	},
+	shadowsky: {
+		name: 'Shadow Sky', effectType: 'Weather', duration: 5,
+		durationCallback() { return this.field.isTerrain('skyterrain') ? 8 : 5; },
+		onFieldStart() { this.add('-weather', 'Shadow Sky', `[turns] ${this.effectState.duration}`); },
+		onFieldResidualOrder: 1,
+		onFieldResidual() { this.add('-weather', 'Shadow Sky', '[upkeep]'); this.eachEvent('Weather'); },
+		onFieldEnd() { this.add('-weather', 'none'); },
+	},
+	crossfirecount: {
+		name: 'Crossfire Count', duration: 1, noCopy: true,
+		onEnd(target) {
+			if (this.effectState.reduction) this.add('-end', target, 'Crossfire Guard ' + this.effectState.reduction, '[silent]');
+		},
+	},
+	rearguard: {
+		name: 'Rear Guard', duration: 1, noCopy: true,
+		onSetStatus(status, target, source) {
+			if (source && source === this.effectState.secondarySource) return false;
+		},
+		onTryAddVolatile(status, target, source) {
+			if (source && source === this.effectState.secondarySource && status.id === 'flinch') return false;
+		},
+		onTryBoost(boost, target, source) {
+			if (!source || source !== this.effectState.secondarySource) return;
+			for (const stat of Object.keys(boost) as BoostID[]) if ((boost[stat] || 0) < 0) delete boost[stat];
+		},
+		onStart(holder) { this.add('-start', holder, 'Rear Guard'); },
+		onEnd(holder) { this.add('-end', holder, 'Rear Guard', '[silent]'); },
+	},
+	turnaboutfoes: { name: 'Turnabout Foes', duration: 1, noCopy: true },
+	turnaboutused: { name: 'Turnabout Used', noCopy: true },
+	crossfirebrace: {
+		name: 'Crossfire Brace', duration: 1, noCopy: true,
+		onStart(target) { this.add('-start', target, 'Crossfire Brace'); },
+		onEnd(target) { this.add('-end', target, 'Crossfire Brace', '[silent]'); },
+	},
+	retaliatewindow: { name: 'Retaliate Window', noCopy: true },
+	corneredinstinctused: { name: 'Cornered Instinct Used', noCopy: true },
+	crossfirerecoveryused: { name: 'Crossfire Recovery Used', noCopy: true },
+	corneredinstinctready: {
+		name: 'Cornered Instinct Ready', duration: 2, noCopy: true,
+		onStart(target) { this.add('-start', target, 'Cornered Instinct Ready'); },
+		onEnd(target) { this.add('-end', target, 'Cornered Instinct Ready', '[silent]'); },
+	},
 	...JackpotConditions,
 	ultraegocombat: {
 		name: 'Ultra Ego Combat',
@@ -1362,6 +1432,11 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			this.effectState.trueDuration--;
 		},
 		onStart(target, source, effect) {
+			if (this.field.isTerrain('volcanictopterrain') &&
+				['outrage', 'petaldance', 'thrash', 'ragingfury'].includes(effect.id)) {
+				if (effect.id !== 'ragingfury') target.addVolatile('confusion');
+				return false;
+			}
 			if (isFreeRagingFury(this, effect.id)) return false;
 			this.effectState.trueDuration = effect.name === 'Blazing Fury' ? 2 : this.random(2, 4);
 			this.effectState.move = effect.id;
@@ -1774,6 +1849,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		effectType: 'Weather',
 		duration: 5,
 		durationCallback(source, target, effect) {
+			if (this.field.isTerrain('skyterrain')) return 8;
 			if (effect?.id === 'climatereserve' && effect.effectType === 'Ability') return 5;
 			if (source?.hasItem('damprock') || this.field.isTerrain(['bigtopterrain', 'snowyterrain'])) {
 				return 8;
@@ -1799,11 +1875,12 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 					this.field.setTerrain('rainbowterrain', source, this.dex.conditions.get('raindance'));
 				}
 			}
+			const turns = this.field.isTerrain('skyterrain') ? ['[turns] 8'] : [];
 			if (effect?.effectType === 'Ability') {
 				if (this.gen <= 5) this.effectState.duration = 0;
-				this.add('-weather', 'RainDance', '[from] ability: ' + effect.name, `[of] ${source}`);
+				this.add('-weather', 'RainDance', '[from] ability: ' + effect.name, `[of] ${source}`, ...turns);
 			} else {
-				this.add('-weather', 'RainDance');
+				this.add('-weather', 'RainDance', ...turns);
 			}
 			this.field.terrainState.terrainChanges?.set('raindance', 1);
 		},
@@ -1854,10 +1931,11 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		effectType: 'Weather',
 		duration: 5,
 		durationCallback(source, target, effect) {
+			if (this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'skyterrain'])) return 8;
 			if (effect?.id === 'climatereserve' && effect.effectType === 'Ability') return 5;
 			if (
 				source?.hasItem('heatrock') ||
-				this.field.isTerrain(['desertterrain', 'mountainterrain', 'snowymountainterrain'])
+				this.field.isTerrain(['desertterrain', 'snowymountainterrain'])
 			) {
 				return 8;
 			}
@@ -1886,11 +1964,12 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 					this.field.setTerrain('rainbowterrain', source, this.dex.conditions.get('sunnyday'));
 				}
 			}
+			const turns = this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'skyterrain']) ? ['[turns] 8'] : [];
 			if (effect?.effectType === 'Ability') {
 				if (this.gen <= 5) this.effectState.duration = 0;
-				this.add('-weather', 'SunnyDay', '[from] ability: ' + effect.name, `[of] ${source}`);
+				this.add('-weather', 'SunnyDay', '[from] ability: ' + effect.name, `[of] ${source}`, ...turns);
 			} else {
-				this.add('-weather', 'SunnyDay');
+				this.add('-weather', 'SunnyDay', ...turns);
 			}
 		},
 		onImmunity(type, pokemon) {
@@ -1947,6 +2026,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		effectType: 'Weather',
 		duration: 5,
 		durationCallback(source, target, effect) {
+			if (this.field.isTerrain('skyterrain')) return 8;
 			if (effect?.id === 'climatereserve' && effect.effectType === 'Ability') return 5;
 			if (
 				source?.hasItem('smoothrock') ||
@@ -1966,11 +2046,12 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			}
 		},
 		onFieldStart(field, source, effect) {
+			const turns = this.field.isTerrain('skyterrain') ? ['[turns] 8'] : [];
 			if (effect?.effectType === 'Ability') {
 				if (this.gen <= 5) this.effectState.duration = 0;
-				this.add('-weather', 'Sandstorm', '[from] ability: ' + effect.name, `[of] ${source}`);
+				this.add('-weather', 'Sandstorm', '[from] ability: ' + effect.name, `[of] ${source}`, ...turns);
 			} else {
-				this.add('-weather', 'Sandstorm');
+				this.add('-weather', 'Sandstorm', ...turns);
 			}
 		},
 		onFieldResidualOrder: 1,
@@ -1997,6 +2078,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		effectType: 'Weather',
 		duration: 5,
 		durationCallback(source, target, effect) {
+			if (this.field.isTerrain(['snowymountainterrain', 'skyterrain'])) return 8;
 			if (effect?.id === 'climatereserve' && effect.effectType === 'Ability') return 5;
 			if (this.field.isTerrain('fairytaleterrain')) return 0;
 			if (effect?.id === 'mourningsnow') return 8;
@@ -2030,14 +2112,12 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 						'fortressshell',
 					]));
 			if (iceBeneficiary && this.field.isWeather('hail')) {
-				if (this.field.isTerrain('snowymountainterrain')) {
-					return this.modify(def, 2.25);
-				} else {
-					return this.modify(def, 1.5);
-				}
+				return this.modify(def, 1.5);
 			}
 		},
 		onModifyMove(move) {
+			if (this.field.isTerrain('snowymountainterrain') &&
+				['secretpower', 'vorpalblade', 'bittermalice'].includes(move.id)) return;
 			if (move.secondaries) {
 				this.debug('doubling frostbite chance');
 				for (const secondary of move.secondaries) {
@@ -2046,11 +2126,12 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			}
 		},
 		onFieldStart(field, source, effect) {
+			const turns = this.field.isTerrain(['skyterrain', 'snowymountainterrain']) ? ['[turns] 8'] : [];
 			if (effect?.effectType === 'Ability') {
 				if (this.gen <= 5) this.effectState.duration = 0;
-				this.add('-weather', 'Hail', '[from] ability: ' + effect.name, `[of] ${source}`);
+				this.add('-weather', 'Hail', '[from] ability: ' + effect.name, `[of] ${source}`, ...turns);
 			} else {
-				this.add('-weather', 'Hail');
+				this.add('-weather', 'Hail', ...turns);
 			}
 		},
 		onFieldResidualOrder: 1,
@@ -2080,6 +2161,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		effectType: 'Weather',
 		duration: 5,
 		durationCallback(source, effect) {
+			if (this.field.isTerrain(['snowymountainterrain', 'skyterrain'])) return 8;
 			if (source?.hasItem('icyrock')) {
 				return 8;
 			}
@@ -2095,11 +2177,12 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			}
 		},
 		onFieldStart(field, source, effect) {
+			const turns = this.field.isTerrain(['skyterrain', 'snowymountainterrain']) ? ['[turns] 8'] : [];
 			if (effect?.effectType === 'Ability') {
 				if (this.gen <= 5) this.effectState.duration = 0;
-				this.add('-weather', 'Snowscape', '[from] ability: ' + effect.name, `[of] ${source}`);
+				this.add('-weather', 'Snowscape', '[from] ability: ' + effect.name, `[of] ${source}`, ...turns);
 			} else {
-				this.add('-weather', 'Snowscape');
+				this.add('-weather', 'Snowscape', ...turns);
 			}
 		},
 		onFieldResidualOrder: 1,
@@ -2117,14 +2200,15 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		duration: 0,
 		durationCallback(target, source, effect) {
 			if (effect?.id === 'tailwind') {
-				return 6;
+				return this.field.isTerrain('skyterrain') ? 8 : 6;
 			}
 			if (effect?.id === 'supersonicskystrike') return 3;
 			return 0;
 		},
 		onBasePowerPriority: 6,
 		onBasePower(basePower, source, target, move) {
-			if (!this.field.isWeather('deltastream')) return;
+			if (!this.field.isWeather('deltastream') ||
+				this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) return;
 			let modifier = 1;
 			if (
 				[
@@ -2132,7 +2216,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 					'gust',
 					'icywind',
 					'ominouswind',
-					'razorwind',
 					'silverwind',
 					'twister',
 					'heavenlywing',
@@ -2165,6 +2248,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 				'DeltaStream',
 				'[from] ' + (effect.effectType === 'Move' ? 'move: ' : 'ability: ') + effect.name,
 				`[of] ${source}`,
+				...(effect.id === 'tailwind' ? [`[turns] ${this.effectState.duration}`] : []),
 				...(effect.id === 'supersonicskystrike' ? ['[turns] 3'] : []),
 			);
 		},

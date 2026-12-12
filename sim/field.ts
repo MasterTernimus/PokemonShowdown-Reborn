@@ -81,7 +81,7 @@ export class Field {
 			if (changed) this.battle.add('-message', 'The rift was purified!');
 			return changed;
 		}
-		const destination = this.terrain === 'coldeclipseterrain' ? 'icyterrain' : 'volcanicterrain';
+		const destination = this.terrain === 'coldeclipseterrain' ? 'icyterrain' : 'volcanictopterrain';
 		if (!this.changeTerrain(destination, source, effect)) return false;
 		this.terrainState.purifiedEclipse = true;
 		this.terrainState.prevTerrain = 'caveterrain';
@@ -89,7 +89,7 @@ export class Field {
 		this.terrainState.zMoveTerrain = false;
 		this.terrainState.zMoveExpired = false;
 		this.setTerrainDuration(undefined);
-		this.battle.add('-message', 'The eclipse was purified, leaving a permanent natural field!');
+		this.battle.add('-message', destination === 'volcanictopterrain' ? 'The hellish landscape was purified!' : 'The eclipse was purified, leaving a permanent natural field!');
 		return true;
 	}
 
@@ -304,6 +304,7 @@ export class Field {
 		turns: number,
 		source: Pokemon | null = null,
 		sourceEffect: Effect | null = null,
+		preserveField = false,
 	) {
 		const aura = Auras[toID(id)];
 		if (!sourceEffect) sourceEffect = this.battle.effect;
@@ -313,7 +314,7 @@ export class Field {
 			['iondeluge', 'plasmafists'].includes(sourceEffect.id);
 		// Same-Aura refreshes cannot launder move-created Aura provenance into a promotable Aura.
 		const noTerrainPromotion =
-			fromElectricMove || (this.auraField === aura?.id && !!this.auraState.noTerrainPromotion);
+			preserveField || fromElectricMove || (this.auraField === aura?.id && !!this.auraState.noTerrainPromotion);
 		if (
 			!this.aurasEnabled ||
 			!aura ||
@@ -693,6 +694,12 @@ export class Field {
 		sourceEffect: Effect | null = null,
 	) {
 		status = this.battle.dex.conditions.get(status);
+		if (this.terrain === 'skyterrain' &&
+			this.battle.getAllActive().some(p => p.hp && p.hasAbilityOrPassive('cloudnine'))) return false;
+		if (this.terrain === 'volcanictopterrain' && ['hail', 'snow', 'snowscape'].includes(status.id)) {
+			this.battle.add('-message', status.id === 'hail' ? 'The hail melted away!' : 'The snow melted away!');
+			return false;
+		}
 		if (this.terrain === 'dragonsdenterrain' && ['hail', 'snow', 'snowscape'].includes(status.id)) {
 			this.battle.add('-message', 'The ice melted in the heat!');
 			return false;
@@ -1075,6 +1082,12 @@ export class Field {
 	}
 
 	applyGravityTerrainChange(source: Pokemon, sourceEffect: Effect) {
+		if (this.isTerrain('skyterrain')) {
+			if (!this.changeTerrain('mountainterrain', source, sourceEffect)) return false;
+			this.setTerrainDuration(undefined);
+			this.battle.add('-message', 'The battle has been brought down to the mountains!');
+			return true;
+		}
 		if (this.isTerrain('newworldterrain')) return false;
 		if (this.isTerrain('watersurfaceterrain')) {
 			this.battle.add('-message', 'The battle sank into the depths!');

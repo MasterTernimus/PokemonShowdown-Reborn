@@ -503,8 +503,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	bide: {
 		name: 'Bide',
-		desc: "The user spends two turns locked into this move and then, on the second turn after using this move, the user attacks the last Pokemon that hit it, inflicting double the damage in HP it lost to attacks during the two turns. If the last Pokemon that hit it is no longer active, the user attacks a random opposing Pokemon instead. If the user is prevented from moving during this move's use, the effect ends. This move does not check accuracy and does not ignore type immunity.",
-		shortDesc: 'Waits 2 turns; deals double the damage taken.',
+		desc: "The user spends two turns locked into this move and then, on the second turn after using this move, the user attacks the last Pokemon that hit it, inflicting double the damage in HP it lost to attacks during the two turns. If the last Pokemon that hit it is no longer active, the user attacks a random opposing Pokemon instead. If the user is prevented from moving during this move's use, the effect ends. This move does not check accuracy and does not ignore type immunity. In FFAs, choose a foe. Bide returns twice the HP lost to that foe alone. If a second opponent damages the user while storing, release immediately once the chosen foe has contributed damage.",
+		shortDesc: "FFA: choose one foe. Two attackers can trigger an early release.",
 		gen4: {
 			desc: "The user spends two turns locked into this move and then, on the second turn after using this move, the user attacks the last Pokemon that hit it, inflicting double the damage in HP it lost to attacks during the two turns. If the last Pokemon that hit it is no longer active, the user attacks a random opposing Pokemon instead. If the user is prevented from moving during this move's use, the effect ends. This move does not check accuracy and ignores type immunity.",
 		},
@@ -1065,8 +1065,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	comeuppance: {
 		name: 'Comeuppance',
-		desc: "Deals damage to the last opposing Pokemon to hit the user with a physical or special attack this turn equal to 1.5 times the HP lost by the user from that attack, rounded down. If the user did not lose HP from that attack, this move deals 1 HP of damage instead. If that opposing Pokemon's position is no longer in use and there is another opposing Pokemon on the field, the damage is done to it instead. Only the last hit of a multi-hit attack is counted. Fails if the user was not hit by an opposing Pokemon's physical or special attack this turn.",
-		shortDesc: 'If hit by an attack, returns 1.5x damage.',
+		desc: "Deals damage to the last opposing Pokemon to hit the user with a physical or special attack this turn equal to 1.5 times the HP lost by the user from that attack, rounded down. If the user did not lose HP from that attack, this move deals 1 HP of damage instead. If that opposing Pokemon's position is no longer in use and there is another opposing Pokemon on the field, the damage is done to it instead. Only the last hit of a multi-hit attack is counted. Fails if the user was not hit by an opposing Pokemon's physical or special attack this turn. When two or more FFA opponents damage the user in one turn, counters the hardest hitter's position for 1.5 times the HP lost to its strongest move, counting all hits. Later moves win ties.",
+		shortDesc: "Returns 1.5× damage. Under crossfire, answers the strongest move, counting all hits.",
 	},
 	confide: {
 		name: 'Confide',
@@ -1243,8 +1243,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	craftyshield: {
 		name: 'Crafty Shield',
-		desc: "The user and its party members are protected from non-damaging attacks made by other Pokemon, including allies, during this turn. Fails if the user moves last this turn or if this move is already in effect for the user's side.",
-		shortDesc: 'Protects allies from Status moves this turn.',
+		desc: "The user and its party members are protected from non-damaging attacks made by other Pokemon, including allies, during this turn. Fails if the user moves last this turn or if this move is already in effect for the user's side. Also blocks the first opposing attack secondary that rolls successfully against each protected Pokémon. In FFAs, each opposing player has a separate allowance. Attacker self-effects still work.",
+		shortDesc: "Guards against status moves and one attack secondary per Pokémon, once per foe in FFAs.",
 
 		start: '  Crafty Shield protected [TEAM]!',
 		block: '  Crafty Shield protected [POKEMON]!',
@@ -2010,8 +2010,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	feint: {
 		name: 'Feint',
-		desc: "If this move is successful, it breaks through the target's Baneful Bunker, Detect, King's Shield, Protect, or Spiky Shield for this turn, allowing other Pokemon to attack the target normally. If the target's side is protected by Crafty Shield, Mat Block, Quick Guard, or Wide Guard, that protection is also broken for this turn and other Pokemon may attack the target's side normally.",
-		shortDesc: 'Nullifies Detect, Protect, and Quick/Wide Guard.',
+		desc: "Breaks protection on the target or its side. Power doubles from 30 to 60 when protection is broken.",
+		shortDesc: "30 BP, or 60 when it breaks protection.",
 		gen6: {
 			desc: "If this move is successful, it breaks through the target's Detect, King's Shield, Protect, or Spiky Shield for this turn, allowing other Pokemon to attack the target normally. If the target's side is protected by Crafty Shield, Mat Block, Quick Guard, or Wide Guard, that protection is also broken for this turn and other Pokemon may attack the target's side normally.",
 		},
@@ -2308,8 +2308,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	focuspunch: {
 		name: 'Focus Punch',
-		desc: 'Fails if the user is hit by a damaging move before attacking, unless Focus Energy is active. With Focus Energy, it keeps its full 150 power even when hit first. Hits through Protect and similar guards at half power (75). Works with Parental Bond. Fails on Electric Terrain.',
-		shortDesc: 'Hit first: fails unless Focus Energy; 75 BP through Protect.',
+		desc: "Fails if the user is hit by a damaging move before attacking, unless Focus Energy is active. With Focus Energy, it keeps its full 150 power even when hit first. Hits through Protect and similar guards at half power (75). Works with Parental Bond. Fails on Electric Terrain. Under crossfire, surviving two different attackers lets it strike at 75 power after losing focus. Focus Energy retains full power. Protection still halves the resulting power.",
+		shortDesc: "150 BP with focus. Two FFA attackers can restore a weakened 75 BP punch.",
 		gen4: {
 			desc: 'The user loses its focus and does nothing if it is hit by a damaging attack this turn before it can execute the move, but it still loses PP.',
 		},
@@ -3411,6 +3411,11 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		},
 
 		removeItem: "  [POKEMON]'s [ITEM] was burned up!",
+	},
+	lanternwake: {
+		name: 'Lantern Wake',
+		desc: 'Wraith Procession turns Infernal Parade into this 70-power adaptive Ghost move. Keeps Infernal Parade’s burn chance, status bonus and field effects. At full charge, damaging a foe heals the user by 1/4 max HP.',
+		shortDesc: 'Adaptive Infernal Parade. At full charge a hit restores 1/4 max HP.',
 	},
 	infernalparade: {
 		name: 'Infernal Parade',
@@ -4579,8 +4584,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	nobleroar: {
 		name: 'Noble Roar',
-		desc: "Lowers the target's Attack and Special Attack by 1 stage.",
-		shortDesc: "Lowers the target's Attack and Sp. Atk by 1.",
+		desc: "Lowers Attack and Sp. Atk by 1, or by 2 in Fairy Tale and Dragon's Den. In an FFA, if two different foes hit the user this turn, one other attacker also loses 1 from its higher attacking stat.",
+		shortDesc: "Lowers both offenses. In FFAs it can weaken a second attacker.",
 	},
 	noretreat: {
 		name: 'No Retreat',
@@ -5157,8 +5162,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	quickguard: {
 		name: 'Quick Guard',
-		desc: "The user and its party members are protected from attacks with original or altered priority greater than 0 made by other Pokemon, including allies, during this turn. This move modifies the same 1/X chance of being successful used by other protection moves, where X starts at 1 and triples each time this move is successfully used, but does not use the chance to check for failure. X resets to 1 if this move fails, if the user's last move used is not Baneful Bunker, Burning Bulwark, Detect, Endure, King's Shield, Max Guard, Obstruct, Protect, Quick Guard, Silk Trap, Spiky Shield, or Wide Guard, or if it was one of those moves and the user's protection was broken. Fails if the user moves last this turn or if this move is already in effect for the user's side.",
-		shortDesc: 'Protects allies from priority attacks this turn.',
+		desc: "The user and its party members are protected from attacks with original or altered priority greater than 0 made by other Pokemon, including allies, during this turn. This move modifies the same 1/X chance of being successful used by other protection moves, where X starts at 1 and triples each time this move is successfully used, but does not use the chance to check for failure. X resets to 1 if this move fails, if the user's last move used is not Baneful Bunker, Burning Bulwark, Detect, Endure, King's Shield, Max Guard, Obstruct, Protect, Quick Guard, Silk Trap, Spiky Shield, or Wide Guard, or if it was one of those moves and the user's protection was broken. Fails if the user moves last this turn or if this move is already in effect for the user's side. In a Free-for-All with at least three players, also braces the user against later attackers: the second and third players deal 60% less direct damage that turn. Only this extra protection checks the usual consecutive Protect odds.",
+		shortDesc: 'Blocks priority. In FFAs, Crossfire Guard reduces follow-up damage by 60%.',
 		gen8: {
 			desc: "The user and its party members are protected from attacks with original or altered priority greater than 0 made by other Pokemon, including allies, during this turn. This move modifies the same 1/X chance of being successful used by other protection moves, where X starts at 1 and triples each time this move is successfully used, but does not use the chance to check for failure. X resets to 1 if this move fails, if the user's last move used is not Baneful Bunker, Detect, Endure, King's Shield, Max Guard, Obstruct, Protect, Quick Guard, Spiky Shield, or Wide Guard, or if it was one of those moves and the user's protection was broken. Fails if the user moves last this turn or if this move is already in effect for the user's side.",
 		},
@@ -5377,8 +5382,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	retaliate: {
 		name: 'Retaliate',
-		desc: "Power doubles if one of the user's party members fainted last turn.",
-		shortDesc: 'Power doubles if an ally fainted last turn.',
+		desc: "Power doubles if a teammate fainted last turn. In an FFA with at least three players, if two different opponents damaged the user since its previous action, power rises to at least 105 and landing a hit restores its lowered Defense and Sp. Def stages.",
+		shortDesc: '140 power after a teammate faints. 105 after two foes focus the user in an FFA.',
 	},
 	return: {
 		name: 'Return',
@@ -5866,8 +5871,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	shelltrap: {
 		name: 'Shell Trap',
-		desc: "Fails unless the user is hit by a physical attack from an opponent this turn before it can execute the move. If the user was hit and has not fainted, it attacks immediately after being hit, and the effect ends. If the opponent's physical attack had a secondary effect removed by the Sheer Force Ability, it does not count for the purposes of this effect.",
-		shortDesc: 'User must take physical damage before moving.',
+		desc: "Fails unless the user is hit by a physical attack from an opponent this turn before it can execute the move. If the user was hit and has not fainted, it attacks immediately after being hit, and the effect ends. If the opponent's physical attack had a secondary effect removed by the Sheer Force Ability, it does not count for the purposes of this effect. In a Free-for-All with at least three players, taking direct damage from two different opponents before acting also triggers the trap, even if both use special attacks.",
+		shortDesc: 'Triggered by a physical hit, or by two different attackers in an FFA.',
 
 		start: '  [POKEMON] set a shell trap!',
 		prepare: '  [POKEMON] set a shell trap!',
@@ -5981,8 +5986,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	skittersmack: {
 		name: 'Skitter Smack',
-		desc: "Has a 100% chance to lower the target's Special Attack by 1 stage.",
-		shortDesc: "100% chance to lower target's Sp. Atk by 1.",
+		desc: "Lowers the target's higher attacking stat by 1 stage. Ties lower Attack.",
+		shortDesc: "Lowers the higher of Attack and Sp. Atk by 1.",
 	},
 	skullbash: {
 		name: 'Skull Bash',
@@ -6383,8 +6388,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 
 	spite: {
 		name: 'Spite',
-		desc: "Causes the target's last move used to lose 4 PP. Fails if the target has not made a move, if the move has 0 PP, or if it no longer knows the move.",
-		shortDesc: "Lowers the PP of the target's last move by 4.",
+		desc: "Removes 4 PP from the target's last move, or 6 if it damaged the user this turn. Always removes up to 6 PP on Haunted Field.",
+		shortDesc: "Drains 4 PP, or 6 on Haunted Field or after the move hits the user this turn.",
 		gen3: {
 			desc: "Causes the target's last move used to lose 2 to 5 PP, at random. Fails if the target has not made a move, if the move has 0 or 1 PP, or if it no longer knows the move.",
 			shortDesc: "Lowers the PP of the target's last move by 2-5.",
@@ -8074,3 +8079,6 @@ MovesText.moonlesscut = { name: 'Moonless Cut', ...ShogunMoveText.moonlesscut };
 for (const { name, desc, shortDesc = desc } of Object.values({ ...StoneSignatures, ...RetiredStoneSignatures })) {
 	MovesText[name.toLowerCase().replace(/[^a-z0-9]/g, '') as ID] = { name, shortDesc, desc };
 }
+
+import { PerformerText } from '../alola-signatures';
+Object.assign(MovesText, PerformerText);

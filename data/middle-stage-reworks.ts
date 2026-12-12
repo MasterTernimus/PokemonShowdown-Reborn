@@ -64,13 +64,23 @@ export function installMiddleStageReworks(abilities: AbilityDataTable) {
 	};
 	abilities.weatherweave = {
 		name: 'Weather Weave', num: 12071, rating: 3, flags: {},
-		shortDesc: 'Weather moves gain +1 priority; Weather Ball gains 30% power. No weather damage.',
-		desc: 'Rain Dance, Sunny Day, Sandstorm, Hail and Snowscape gain +1 priority. Weather Ball has 1.3x power. Prevents weather damage.',
+		shortDesc: 'Weather moves gain +1 priority; Weather Ball gains STAB and 30% power. Restores HP in weather.',
+		desc: 'Rain Dance, Sunny Day, Sandstorm, Hail and Snowscape gain +1 priority. Weather Ball gains STAB in every type and keeps its 1.3x power bonus. Prevents weather damage and heals 1/16 max HP each turn in effective sun, rain, sand, hail or snow.',
 		onModifyPriority(priority, pokemon, target, move) {
 			if (['raindance', 'sunnyday', 'sandstorm', 'hail', 'snowscape'].includes(move.id)) return priority + 1;
 		},
 		onBasePower(power, source, target, move) {
 			if (move.id === 'weatherball') return this.chainModify(1.3);
+		},
+		onModifyMove(move) {
+			if (move.id === 'weatherball') move.forceSTAB = true;
+		},
+		onResidualOrder: 6,
+		onResidual(pokemon) {
+			const weather = pokemon.effectiveWeather();
+			if (['sunnyday', 'desolateland', 'raindance', 'primordialsea', 'sandstorm', 'hail', 'snowscape'].includes(weather)) {
+				this.heal(pokemon.baseMaxhp / 16, pokemon, pokemon, this.effect);
+			}
 		},
 		onDamage(damage, target, source, effect) {
 			if (effect.effectType === 'Weather') return false;

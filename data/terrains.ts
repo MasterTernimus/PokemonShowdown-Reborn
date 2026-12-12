@@ -1,3 +1,5 @@
+import { resolveEruption, summitSteam, warnEruption } from './summit-eruption';
+import { mountainWindTurn } from './mountain-wind';
 import { categoryPower } from '../sim/signature-category-power';
 import { SnowyField } from './snowy-field';
 import { installFieldArrivalMessages } from './field-messages';
@@ -9,6 +11,59 @@ import { FieldCoolingMoves } from './field-cooling';
 export const denCooling = FieldCoolingMoves;
 /* eslint-disable @stylistic/max-len */
 import { type TerrainData } from "../sim/dex-terrains";
+
+export function mountainDestination(id: string, field = 'mountainterrain', fireMax = false) {
+	if (field === 'skyterrain') {
+		return ['gravity', 'ingrain', 'thousandarrows', 'smackdown', 'gravapple', 'defog', 'heavyslam', 'anchorshot', 'thousandwaves'].includes(id) ? 'mountainterrain' : '';
+	}
+	if (['fly', 'bounce'].includes(id)) return 'skyterrain';
+	if (field === 'snowymountainterrain') {
+		if (['eruption', 'magmadrift'].includes(id)) return 'volcanictopterrain';
+		if (fireMax || ['heatwave', 'searingshot', 'flameburst', 'lavaplume', 'firepledge', 'mindblown',
+			'incinerate', 'infernooverdrive', 'burningjealousy', 'ragingfury', 'infernalrage'].includes(id)) return 'mountainterrain';
+		return '';
+	}
+	if (['blizzard', 'glaciate', 'subzeroslammer', 'mountaingale'].includes(id)) {
+		return field === 'volcanictopterrain' ? 'mountainterrain' : 'snowymountainterrain';
+	}
+	if (field === 'mountainterrain' && ['lavaplume', 'magmadrift', 'eruption', 'infernooverdrive'].includes(id)) return 'volcanictopterrain';
+	return '';
+}
+
+/** The named move and special Flying checks each contribute once. Also exported to client previews. */
+export function strongWindAttack(battle: Battle, source: Pokemon, target: Pokemon, move: ActiveMove) {
+	if (!battle.field.isWeather('deltastream') || move.category === 'Status') return 1;
+	const named = ['silverwind', 'twister', 'heatwave', 'hurricane', 'aeroblast', 'aircutter', 'gust', 'ominouswind',
+		'blizzard', 'icywind', 'fairywind', 'petalblizzard', 'springtidestorm', 'bleakwindstorm', 'wildboltstorm',
+		'sandsearstorm', 'etherealtempest', 'heavenlywing', 'airstreamassault'].includes(move.id);
+	const specialFlying = move.type === 'Flying' && move.category === 'Special';
+	if (!named && !specialFlying) return 1;
+	const boost = adaptiveFieldMultiplier(battle, source, target, named && specialFlying ? 2.25 : 1.5);
+	if (boost > 1) {
+		battle.add('-message', boost === 2.25 ? 'The windy weather strengthened the attack twice!' : 'The windy weather strengthened the attack!');
+	}
+	return boost;
+}
+
+function shiftMountain(battle: Battle, next: string, source?: Pokemon, move?: ActiveMove) {
+	const from = battle.field.terrain;
+	if (!next || source?.volatiles.fly || source?.volatiles.bounce) return;
+	if (!battle.field.changeTerrain(next, source, move)) return;
+	battle.field.setTerrainDuration(undefined);
+	battle.add('-message', next === 'snowymountainterrain' ? 'The mountain was covered in snow!' :
+		next === 'volcanictopterrain' ? 'The mountain erupted!' : next === 'skyterrain' ? 'The battle was taken to the skies!' :
+		from === 'skyterrain' ? 'The battle has been brought down to the mountains!' :
+		from === 'volcanictopterrain' ? 'The field cooled off!' : 'The snow melted away!');
+}
+
+function skyEntry(battle: Battle, pokemon: Pokemon) {
+	if (!pokemon?.hp || !pokemon.isActive) return;
+	if (pokemon.hasAbilityOrPassive('cloudnine') && battle.field.weather) battle.field.clearWeather();
+	if (pokemon.hasAbilityOrPassive('bigpecks')) battle.boost({ def: 1 }, pokemon, pokemon, battle.dex.abilities.get('bigpecks'));
+	if (pokemon.hasAbilityOrPassive(['levitate', 'elevate', 'solaridol', 'lunaridol', 'gravitywell', 'gravitycontrol'])) {
+		battle.boost({ spe: 1 }, pokemon, pokemon, battle.field.getTerrain());
+	}
+}
 
 function flowerGardenStage(stage: number): TerrainData {
 	const name = `Flower Garden ${stage}`;
@@ -1950,58 +2005,206 @@ export const Terrains: { [k: string]: TerrainData } = {
 			},
 		},
 	},
+	skyterrain: {
+		num: 43,
+		name: 'Sky Terrain',
+		condition: {
+			effectType: 'Terrain',
+			onFieldStart() {
+				this.add('-fieldstart', 'Sky Terrain');
+				this.add('-message', 'The sky is filled with clouds.');
+				for (const p of this.getAllActive()) skyEntry(this, p);
+			},
+			onSwitchInPriority: 3,
+			onSwitchIn(pokemon) {
+				for (const id of ['spikes', 'toxicspikes', 'stickyweb']) pokemon.side.removeSideCondition(id);
+				skyEntry(this, pokemon);
+			},
+			onSetStatus(status, target) {
+				if (status.id === 'slp' && target.hasAbilityOrPassive('earlybird')) {
+					this.add('-immune', target, '[from] ability: Early Bird');
+					return false;
+				}
+			},
+			onTryMove(source, target, move) {
+				if (['earthquake', 'magnitude', 'bulldoze', 'dig', 'rototiller', 'spikes', 'toxicspikes', 'stickyweb'].includes(move.id)) {
+					this.add('-message', 'But there is no solid ground!');
+					return false;
+				}
+			},
+			onEffectivenessPriority: 1,
+			onEffectiveness(typeMod, target, type, move) {
+				if (!move || move.category === 'Status') return;
+				if (type === 'Flying' && (move.id === 'bonemerang' || this.activePokemon?.hasAbilityOrPassive('longreach'))) return 1;
+				if (move.id === 'dive' || move.id === 'twister') return typeMod + this.dex.getEffectiveness('Flying', type);
+			},
+			onBasePowerPriority: 6,
+			onBasePower(basePower, source, target, move) {
+				if (move.category === 'Status') return;
+				let modifier = 1;
+				if (move.type === 'Flying') {
+					this.add('-message', 'The open air strengthened the attack!');
+					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				}
+				const boosted = ['icywind', 'silverwind', 'ominouswind', 'fairywind', 'aeroblast', 'flyingpress',
+					'skyuppercut', 'thundershock', 'thunderbolt', 'steelwing', 'dragondarts', 'gravapple', 'dragonascent',
+					'thunder', 'twister', 'razorwind', 'dive', 'esperwing', 'bleakwindstorm', 'airstreamassault'];
+				const power = boosted.includes(move.id) ? 1.5 :
+					['springtidestorm', 'wildboltstorm', 'sandsearstorm'].includes(move.id) ? 1.3 : 1;
+				if (power > 1) {
+					modifier *= adaptiveFieldMultiplier(this, source, target, power);
+					this.add('-message', 'The open skies strengthened the attack!');
+				}
+				if (source.hasAbilityOrPassive('longreach')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= strongWindAttack(this, source, target, move);
+				const finishDescent = move.id === 'rocktomb' && this.field.terrainState.terrainChanges?.get('skyDescent') === 1;
+				if ((finishDescent || mountainDestination(move.id, 'skyterrain')) && !this.field.moveTransitionBlocked(source, move)) {
+					modifier *= adaptiveFieldMultiplier(this, source, target, 1.3);
+				}
+				return this.chainModify(modifier);
+			},
+			onAfterMove(source, target, move) {
+				if (move.id === 'gravity' || (move.id === 'ingrain' && !source.volatiles.ingrain)) return;
+				// A shield can absorb all damage without preventing a successful hit.
+				if (['heavyslam', 'anchorshot', 'thousandwaves', 'rocktomb', 'defog'].includes(move.id) && !source.moveThisTurnResult) return;
+				if (move.id === 'rocktomb' || move.id === 'whirlwind') {
+					if (move.id === 'whirlwind' && !target?.forceSwitchFlag) return;
+					if (this.field.moveTransitionBlocked(source, move)) return;
+					const changes = this.field.terrainState.terrainChanges!;
+					if (!changes.get('skyDescent')) {
+						changes.set('skyDescent', 1);
+						this.add('-message', 'The battle dipped closer to the mountains! (Grounding 1/2)', '[skygrounding] 1');
+						return;
+					}
+					shiftMountain(this, 'mountainterrain', source, move);
+					return;
+				}
+				shiftMountain(this, mountainDestination(move.id, 'skyterrain'), source, move);
+			},
+			onFieldResidualOrder: -1,
+			onFieldResidual() {
+				const changes = this.field.terrainState.terrainChanges!;
+				if (!this.field.isWeather('sandstorm')) {
+					changes.delete('skySand');
+				} else if (changes.get('skySand')) {
+					shiftMountain(this, 'mountainterrain');
+				} else {
+					changes.set('skySand', 1);
+					this.add('-message', 'Sand filled the sky! (Sandstorm 1/2)');
+				}
+			},
+			onFieldEnd() { this.add('-fieldend', 'Sky Terrain'); },
+		},
+	},
+	volcanictopterrain: {
+		num: 16,
+		name: 'Volcanic Top Terrain',
+		condition: {
+			effectType: 'Terrain',
+			onFieldStart() {
+				this.add('-fieldstart', 'Volcanic Top Terrain');
+				this.add('-message', 'The mountain could erupt any time!');
+				if (['snow', 'snowscape', 'hail'].includes(this.field.weather)) {
+					this.add('-message', this.field.weather === 'hail' ? 'The hail melted away!' : 'The snow melted away!');
+					this.field.clearWeather();
+				}
+			},
+			onEffectivenessPriority: 1,
+			onEffectiveness(typeMod, target, type, move) {
+				if (!move || move.category === 'Status' || move.type === 'Fire' || move.types?.includes('Fire')) return;
+				if (move.type === 'Rock' || ['ominouswind', 'silverwind', 'razorwind', 'icywind', 'gust', 'twister',
+					'smog', 'clearsmog', 'precipiceblades', 'explosion', 'selfdestruct', 'dig', 'dive', 'seismictoss',
+					'magnetbomb', 'eggbomb'].includes(move.id)) return typeMod + this.dex.getEffectiveness('Fire', type);
+			},
+			onBasePowerPriority: 6,
+			onBasePower(basePower, source, target, move) {
+				if (move.category === 'Status') return;
+				let modifier = 1;
+				const boost = (amount: number, text: string) => {
+					this.add('-message', text);
+					modifier *= adaptiveFieldMultiplier(this, source, target, amount);
+				};
+				const hotWater = ['scald', 'steameruption', 'hydrosteam'].includes(move.id);
+				if (move.type === 'Fire') boost(1.5, 'The attack was super-heated!');
+				if (move.type === 'Flying' || move.type === 'Rock') boost(1.5, 'The mountain strengthened the attack!!');
+				if (move.type === 'Ice' || (move.type === 'Water' && !hotWater)) {
+					boost(move.type === 'Ice' ? 0.5 : 0.9, 'The extreme heat softened the attack...');
+				}
+				if (hotWater || ['ominouswind', 'silverwind', 'razorwind', 'icywind', 'gust', 'twister', 'smog',
+					'clearsmog', 'precipiceblades'].includes(move.id)) boost(1.5, 'The field super-heated the attack!');
+				if (move.id === 'thunder') boost(1.5, 'The field powers up the attack!');
+				if (['eruption', 'heatwave', 'magmastorm', 'lavaplume', 'magmadrift', 'infernalparade'].includes(move.id)) {
+					boost(move.id === 'infernalparade' ? 1.5 : 1.2, 'The field powers up the flaming attacks!');
+				}
+				if (['surf', 'muddywater', 'waterpledge', 'waterspout', 'hydropump', 'sparklingaria', 'hydrovortex',
+					'oceanicoperetta'].includes(move.id)) modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= strongWindAttack(this, source, target, move);
+				if (source.hasAbilityOrPassive('longreach')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				if (mountainDestination(move.id, 'volcanictopterrain') && !this.field.moveTransitionBlocked(source, move)) {
+					modifier *= adaptiveFieldMultiplier(this, source, target, 1.3);
+				}
+				return this.chainModify(modifier);
+			},
+			onAfterMove(source, target, move) {
+				if (['surf', 'muddywater', 'waterpledge', 'waterspout', 'hydropump', 'sparklingaria', 'hydrovortex',
+					'oceanicoperetta', 'watersport'].includes(move.id)) summitSteam(this, source, move);
+				if (['bulldoze', 'earthquake', 'magnitude', 'eruption', 'precipiceblades', 'lavaplume', 'magmadrift',
+					'earthpower', 'feverpitch'].includes(move.id)) warnEruption(this);
+				shiftMountain(this, mountainDestination(move.id, 'volcanictopterrain'), source, move);
+			},
+			onFieldResidualOrder: -1,
+			onFieldResidual() {
+				mountainWindTurn(this);
+				resolveEruption(this);
+			},
+			onFieldEnd() { this.add('-fieldend', 'Volcanic Top Terrain'); },
+		},
+	},
 	mountainterrain: {
+		num: 27,
 		name: "Mountain Terrain",
 		condition: {
 			effectType: "Terrain",
 			duration: 9999,
 			onBasePowerPriority: 6,
 			onBasePower(basePower, source, target, move) {
-				const moveToMessageMap = new Map<string, string>([
-					["vitalthrow", target.name + " was thrown partway down the mountain!"],
-					["circlethrow", target.name + " was thrown partway down the mountain!"],
-					["stormthrow", target.name + " was thrown partway down the mountain!"],
-					["mountaingale", "The whole mountain is moving!"],
-					["thunder", "The mountain strengthened the attack!"],
-					["eruption", "The mountain strengthened the attack!"],
-					["avalanche", "The mountain strengthened the attack!"],
-					["hypervoice", "Yodelayheehoo~"],
-				]);
-				if (moveToMessageMap.has(move.id)) {
-					this.add('-message', moveToMessageMap.get(move.id));
-				}
+				if (move.category === 'Status') return;
 				let modifier = 1;
-				const boost = ["vitalthrow", "circlethrow", "stormthrow", "ominouswind", "icywind", "silverwind", "twister", "razorwind", "fairywind", "thunder", "eruption", "avalanche", "hypervoice"];
-				const snow = ['blizzard', 'glaciate', 'subzeroslammer', 'mountaingale'];
-				if (move.type === 'Rock' || move.type === 'Flying') {
-					this.add('-message', 'The field strengthened the move\'s ' + move.type + ' typing');
+				const boost = (message: string) => {
+					this.add('-message', message);
 					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				};
+				if (move.type === 'Rock') boost('The mountain strengthened the attack!');
+				if (move.type === 'Flying') boost('The open air strengthened the attack!');
+				if (['vitalthrow', 'circlethrow', 'stormthrow'].includes(move.id)) {
+					boost(target.name + ' was thrown partway down the mountain!');
+				} else if (['ominouswind', 'icywind', 'silverwind', 'twister', 'razorwind', 'fairywind', 'mountaingale', 'gust'].includes(move.id)) {
+					boost('The mountain winds strengthened the attack!');
+				} else if (['thunder', 'eruption', 'avalanche'].includes(move.id)) {
+					boost('The mountain strengthened the attack!');
+				} else if (move.id === 'hypervoice') {
+					boost('Yodelayheehoo~');
 				}
-				if (boost.includes(move.id)) {
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
-				}
-				if (snow.includes(move.id)) {
+				modifier *= strongWindAttack(this, source, target, move);
+				if (source.hasAbilityOrPassive('longreach')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				if (mountainDestination(move.id) && !this.field.moveTransitionBlocked(source, move)) {
 					modifier *= adaptiveFieldMultiplier(this, source, target, 1.3);
 				}
 				return this.chainModify(modifier);
 			},
 			onAfterMove(source, target, move) {
-				const snow = ['blizzard', 'glaciate', 'subzeroslammer'];
-				if (snow.includes(move.id)) {
-					this.add('-message', 'The mountain was covered in snow!');
-					this.field.changeTerrain('snowymountainterrain');
-				}
+				const next = mountainDestination(move.id);
+				if (!next || source.volatiles['fly'] || source.volatiles['bounce']) return;
+				shiftMountain(this, next, source, move);
 			},
+			// Count the last turn of weather before the weather timer expires.
+			onFieldResidualOrder: -1,
 			onFieldResidual() {
-				if (this.field.weather === 'hail') {
-					this.field.terrainState.hail === undefined ? this.field.terrainState.hail = 0 : this.field.terrainState.hail += 1;
-				} else {
-					this.field.terrainState.hail = 0;
-				}
-				if (this.field.terrainState?.hail === 2) {
-					this.add('-message', 'The mountain was covered in snow!');
-					this.field.changeTerrain('snowymountainterrain');
-				}
+				mountainWindTurn(this);
+				if (!this.field.isWeather(['hail', 'snow', 'snowscape'])) return;
+				const state = this.field.terrainState;
+				state.hail = (state.hail || 0) + 1;
+				if (state.hail >= 2) shiftMountain(this, 'snowymountainterrain');
 			},
 			onFieldStart() {
 				this.add('-fieldstart', 'Mountain Terrain');
@@ -2410,86 +2613,58 @@ export const Terrains: { [k: string]: TerrainData } = {
 		},
 	},
 	snowymountainterrain: {
-		name: "Snowy Mountain Terrain",
+		num: 28,
+		name: 'Snowy Mountain Terrain',
 		condition: {
-			effectType: "Terrain",
+			effectType: 'Terrain',
 			duration: 9999,
-			onModifyMove(move) {
-				if (move.type === 'Rock') {
-					move.types = ['Rock', 'Ice'];
+			onEffectivenessPriority: 1,
+			onEffectiveness(typeMod, target, type, move) {
+				if (move?.type === 'Rock' && move.category !== 'Status' && !move.types?.includes('Ice')) {
+					return typeMod + this.dex.getEffectiveness('Ice', type);
 				}
 			},
 			onBasePowerPriority: 6,
 			onBasePower(basePower, source, target, move) {
-				const moveToMessageMap = new Map<string, string>([
-					["vitalthrow", "{1} was thrown partway down the mountain!"],
-					["circlethrow", "{1} was thrown partway down the mountain!"],
-					["stormthrow", "{1} was thrown partway down the mountain!"],
-					["avalanche", "The snow strengthened the attack!"],
-					["powdersnow", "The snow strengthened the attack!"],
-					["icywind", "The frigid wind strengthened the attack!"],
-					["hypervoice", "Yodelayheehoo~"],
-				]);
-				if (moveToMessageMap.has(move.id)) {
-					this.add('-message', moveToMessageMap.get(move.id));
-				}
+				if (move.category === 'Status') return;
 				let modifier = 1;
-				const boostTypes = ['Rock', 'Ice', 'Flying'];
-				const boost = ["vitalthrow", "circlethrow", "stormthrow", "ominouswind", "silverwind", "twister", "razorwind", "fairywind", "avalanche", "powdersnow", "hypervoice", "glaciate", 'bittermalice'];
-				const igniteMoves = ['infernalrage', 'eruption', 'firepledge', 'flameburst', 'heatwave', 'incinerate', 'lavaplume', 'mindblown', 'searingshot', 'infernooverdrive'];
-				if (boostTypes.includes(move.type)) {
-					this.add('-message', 'The field strengthened the move\'s ' + move.type + ' typing');
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				const boost = (amount: number, text: string) => {
+					this.add('-message', text);
+					modifier *= adaptiveFieldMultiplier(this, source, target, amount);
+				};
+				if (move.type === 'Ice' || move.type === 'Rock') boost(1.5, 'The snowy mountain strengthened the attack!');
+				if (move.type === 'Flying') boost(1.5, 'The open air strengthened the attack!');
+				if (move.type === 'Fire') boost(0.5, 'The cold softened the attack!');
+				if (['vitalthrow', 'circlethrow', 'stormthrow'].includes(move.id)) {
+					boost(1.5, target.name + ' was thrown partway down the mountain!');
+				} else if (['ominouswind', 'silverwind', 'twister', 'razorwind', 'fairywind', 'mountaingale', 'gust'].includes(move.id)) {
+					boost(1.5, 'The mountain winds strengthened the attack!');
+				} else if (['avalanche', 'powdersnow', 'glaciate', 'bittermalice', 'chillingwater'].includes(move.id)) {
+					boost(1.5, 'The snow strengthened the attack!');
+				} else if (move.id === 'hypervoice') {
+					boost(1.5, 'Yodelayheehoo~');
+				} else if (move.id === 'icywind') {
+					boost(2, 'The frigid wind strengthened the attack!');
+				} else if (['scald', 'steameruption', 'hydrosteam'].includes(move.id)) {
+					boost(0.5, 'The cold softened the attack...');
 				}
-				if (move.type === 'Fire') {
-					this.add('-message', 'The cold softened the attack');
-					modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
-				}
-				if (boost.includes(move.id)) {
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
-				}
-				if (['scald', 'steameruption', 'hydrosteam'].includes(move.id)) {
-					this.add('-message', 'The cold softened the attack...');
-					modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
-				}
-				if (igniteMoves.includes(move.id) || (move.isMax && move.type === 'Fire')) {
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.3);
-				}
-				if (this.field.isWeather('deltastream') && ['bleakwindstorm', 'sandsearstorm', 'wildboltstorm'].includes(move.id)) {
-					this.add('-message', 'The wind strengthened the attack!');
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
-				}
-				if (move.id === 'icywind') {
-					modifier *= adaptiveFieldMultiplier(this, source, target, 2);
-				}
+				modifier *= strongWindAttack(this, source, target, move);
+				if (source.hasAbilityOrPassive('longreach')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				if (mountainDestination(move.id, 'snowymountainterrain', !!move.isMax && move.type === 'Fire') &&
+					!this.field.moveTransitionBlocked(source, move)) modifier *= adaptiveFieldMultiplier(this, source, target, 1.3);
 				return this.chainModify(modifier);
 			},
 			onAfterMove(source, target, move) {
 				if (move.id === 'infernalrage' && !(move as ActiveMove & { infernalFieldCleared?: boolean }).infernalFieldCleared) return;
-				const igniteMoves = ['infernalrage', 'eruption', 'firepledge', 'flameburst', 'heatwave', 'incinerate', 'lavaplume', 'mindblown', 'searingshot', 'infernooverdrive'];
-				if (igniteMoves.includes(move.id) || (move.isMax && move.type === 'Fire')) {
-					this.add('-message', 'The snow melted away!');
-					this.field.changeTerrain('mountainterrain');
-				}
+				shiftMountain(this, mountainDestination(move.id, 'snowymountainterrain', !!move.isMax && move.type === 'Fire'), source, move);
 			},
-			onFieldResidual() {
-				if (this.field.weather === 'sunnyday') {
-					this.field.terrainState.sunnyday === undefined ? this.field.terrainState.sunnyday = 0 : this.field.terrainState.sunnyday += 1;
-				} else {
-					this.field.terrainState.sunnyday = 0;
-				}
-				if (this.field.terrainState?.sunnyday === 2) {
-					this.add('-message', 'The snow melted away!');
-					this.field.changeTerrain('mountainterrain');
-				}
-			},
+			onFieldResidualOrder: -1,
+			onFieldResidual() { mountainWindTurn(this); },
 			onFieldStart() {
 				this.add('-fieldstart', 'Snowy Mountain Terrain');
 				this.add('-message', 'The snow glows white on the mountain...');
 			},
-			onFieldEnd() {
-				this.add('-fieldend', 'Snowy Mountain Terrain');
-			},
+			onFieldEnd() { this.add('-fieldend', 'Snowy Mountain Terrain'); },
 		},
 	},
 	snowyterrain: SnowyField,

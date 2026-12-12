@@ -7,5 +7,5 @@ describe('Full Competitive in Updraft and Storm Sovereign', () => {
 		battle.boost({ atk: -1 }, p, mode === 'ally' ? p : q, Dex.moves.get('confide')); assert.equal(p.boosts.spa, mode === 'opponent' ? 2 : 0);
 		p.hp = p.baseMaxhp / 5; assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('airslash'), 100), (mode === 'chessboard' ? 200 : 100) * (ability === 'Storm Sovereign' ? 1.5 : 1));
 	});
-	it('retains the separate native passives', () => { assert.deepEqual(Dex.species.get('pidgeot').passives, ['galewings']); assert.deepEqual(Dex.species.get('pidgeotmega').passives, ['noguard']); });
+	it('retains the separate native passives', () => { assert.deepEqual(Dex.species.get('pidgeot').passives, ['infiltrator']); assert.deepEqual(Dex.species.get('pidgeotmega').passives, ['noguard']); });
 });

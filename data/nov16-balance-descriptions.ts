@@ -5,8 +5,8 @@ export const misalignedStarsEffect = 'Includes Anticipation. Opposing attacks de
 /** Current wording for the approved November 16 balance pass. */
 export const November16BalanceDescriptions: Record<string, { name?: string, desc: string, shortDesc: string }> = {
 	enviousshadow: {
-		shortDesc: 'Void Veil + Misaligned Stars.',
-		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect,
+		shortDesc: 'Void Veil + Misaligned Stars. Dark/Fairy hits charge Void Volley to steal an offensive stage.',
+		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect + ' Dark or Fairy attacks that damage opposing HP build Envy once per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges.',
 	},
 	racingspirit: {
 		shortDesc: "Rock Head + Flash Fire.",
@@ -94,8 +94,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		"shortDesc": "Half attack damage at full HP. Immune to indirect damage.",
 	},
 	"voidcraft": {
-		"desc": 'Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. ' + misalignedStarsEffect + ' Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse.',
-		"shortDesc": 'Temporal Shift with Misaligned Stars, Shadow Shield, and Fairy STAB.',
+		"desc": 'Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. ' + misalignedStarsEffect + ' Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.',
+		"shortDesc": 'Temporal Shift, Shadow Shield and Fairy STAB. Ghost/Fairy hits charge Witch Moon to block healing.',
 	},
 	temporalshift: {
 		shortDesc: 'Misaligned Stars. Blocks opposing stat drops. Attacking queues a 100-power Future Sight.',
@@ -152,12 +152,12 @@ November16BalanceDescriptions.voidpromise = November16BalanceDescriptions.moonve
 
 Object.assign(November16BalanceDescriptions, {
 	"solidrock": {
-		"desc": "Takes 10% less attack damage, or 32.5% less from super-effective attacks. Its damage reduction is inactive on New World, Dragon’s Den, Mountain, Holy, Haunted, Starlight Arena, Snowy Mountain and all Flower Garden stages. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
-		"shortDesc": "10% less attack damage; 32.5% less from super-effective hits. Field restrictions apply.",
+		"desc": "Takes 10% less attack damage, or 32.5% less from super-effective attacks. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
+		"shortDesc": "10% less attack damage; 32.5% less from super-effective hits. Applies on all fields.",
 	},
 	"filter": {
-		"desc": "Takes 10% less attack damage, or 32.5% less from super-effective attacks. Its damage reduction is inactive on New World, Dragon’s Den, Mountain, Holy, Haunted, Starlight Arena, Snowy Mountain and all Flower Garden stages. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
-		"shortDesc": "10% less attack damage; 32.5% less from super-effective hits. Field restrictions apply.",
+		"desc": "Takes 10% less attack damage, or 32.5% less from super-effective attacks. With Solid Rock, Filter or Prism Armor, only the strongest damage cut from abilities, passives, Mist, Safeguard or Lucky Chant applies.",
+		"shortDesc": "10% less attack damage; 32.5% less from super-effective hits. Applies on all fields.",
 	},
 	"primalego": {
 		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after surviving a move that deals direct damage to or from a foe. On Ashen Beach and Fairy Tale, the first qualifying physical and special hits also give +1 Defense and Sp. Def respectively. These effects stop on Bewitched Woods, Haunted and Holy Field." + UltraEgoRivalryDescription + " Hospitality heals each adjacent ally by 1/4 max HP on entry.",

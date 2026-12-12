@@ -1,8 +1,11 @@
+import { AlolaSignatures } from './alola-signatures';
 /** Form-bound signatures keep the original move slot and its PP. */
 import { StoneSignatures } from './stone-signatures';
 import { SamurottSignatures } from './samurott-shogun';
 export const FormSignatures = {
 	...SamurottSignatures,
+	...AlolaSignatures,
+	typhlosionhisui: { base: 'infernalparade', name: 'Lantern Wake', ability: 'wraithprocession' },
 	gallademega: { base: 'psychocut', name: 'Saber Parry', ability: '' },
 	gallademegaazzy: { base: 'psychocut', name: 'Saber Parry', ability: '' },
 	gardevoirmega: { base: 'hypervoice', name: 'Guard Song', ability: '' },
@@ -14,6 +17,7 @@ export const FormSignatures = {
 	steelixmega: { base: 'irontail', name: 'Anchor Slam', ability: '' },
 	beedrillmega: { base: 'twineedle', name: 'Triple Sting', ability: '' },
 	aerodactylmega: { base: 'stoneedge', name: 'Talon Dive', ability: '' },
+	houndoomvoidmega: { base: 'darkpulse', name: 'Dread Howl', ability: '' },
 	houndoommega: { base: 'darkpulse', name: 'Dread Howl', ability: '' },
 	ampharosmega: { base: 'discharge', name: 'Beacon Beam', ability: '' },
 	banettemega: { base: 'shadowclaw', name: 'Hex Stitch', ability: '' },
@@ -36,7 +40,9 @@ export const FormSignatures = {
 // These four conversions are applied in their original move or ability hooks.
 const megaSignatureBases = new Map<string, string>([
 	...[
-		...Object.entries(FormSignatures).filter(([form]) => form.includes('mega')).map(([, route]) => route),
+		...Object.entries(FormSignatures)
+			.filter(([form]) => form in AlolaSignatures || form.includes('mega') || form === 'typhlosionhisui')
+			.map(([, route]) => route),
 		...Object.values(StoneSignatures), ...Object.values(SamurottSignatures),
 	].map(({ name, base }) => [name, base] as const),
 	['Snare Vine', 'powerwhip'], ['F.M. Impression', 'firstimpression'],

@@ -1650,6 +1650,8 @@ export const FormatsData: { [k: string]: SpeciesFormatsData } = {
 		doublesTier: "(DUU)",
 		natDexTier: "RU",
 	},
+	houndoomvoid: { tier: "ZU", doublesTier: "(DUU)", natDexTier: "RU" },
+	houndoomvoidmega: { isNonstandard: "Past", tier: "Illegal", natDexTier: "RU" },
 	houndoommega: {
 		isNonstandard: "Past",
 		tier: "Illegal",

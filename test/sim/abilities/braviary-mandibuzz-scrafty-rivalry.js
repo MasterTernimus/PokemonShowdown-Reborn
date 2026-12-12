@@ -6,7 +6,7 @@ const selected = {
 	braviary: { 0: 'Contrary', 1: 'Unova Vanguard', H: 'Defiant' },
 	braviaryhisui: { 0: 'Hisuian Vanguard', 1: 'Sheer Force', H: 'Tinted Lens' },
 	mandibuzz: { 0: 'Scavenger', 1: 'Stamina', H: 'Carrion Watch' },
-	scrafty: { 0: 'Shed Skin', 1: 'Moxie', H: 'Intimidate', S: 'Hot Streak' },
+	scrafty: { 0: 'Shed Skin', 1: 'Gang Leader', H: 'Intimidate', S: 'Hot Streak' },
 };
 describe('Explicit Braviary, Mandibuzz and Scrafty Rivalry passives', () => {
 	for (const [id, abilities] of Object.entries(selected)) {
@@ -35,7 +35,7 @@ describe('Explicit Braviary, Mandibuzz and Scrafty Rivalry passives', () => {
 	it('gives non-Mega Mightyena Rivalry while preserving selected slots and both Megas', () => {
 		for (const id of ['mightyena', 'mightyenagrim', 'mightyenadeso']) {
 			assert.deepEqual(Dex.species.get(id).passives, ['rivalry']);
-			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Stakeout' });
+			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Stakeout', S: 'Cornered Instinct' });
 		}
 		for (const id of ['mightyenamega', 'mightyenamegagrim']) {
 			assert.deepEqual(Dex.species.get(id).passives, ['darkaura']);

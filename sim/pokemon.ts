@@ -237,6 +237,7 @@ export class Pokemon {
 	beingCalledBack: boolean;
 
 	lastMove: ActiveMove | null;
+	lastMoveDamage?: { turn: number, targets: Pokemon[] };
 	// Gen 2 only
 	lastMoveEncore?: ActiveMove | null;
 	lastMoveUsed: ActiveMove | null;
@@ -1014,6 +1015,19 @@ export class Pokemon {
 			}
 		}
 
+		if (move.id === 'nobleroar' && this.battle.crossfireActive) {
+			const count = this.volatiles.crossfirecount;
+			if (count?.sides?.length >= 2 && count.attackers) {
+				const echo = (count.attackers as Pokemon[]).slice().reverse().find(foe =>
+					foe !== target && foe.hp && foe.isActive && !foe.isAlly(this)
+				);
+				if (echo) {
+					echo.getMoveHitData(move).nobleRoarEcho = true;
+					targets.push(echo);
+				}
+			}
+		}
+
 		// Resolve apparent targets for Pressure.
 		let pressureTargets = targets;
 		if (move.target === 'foeSide') {
@@ -1116,6 +1130,7 @@ export class Pokemon {
 
 	moveUsed(move: ActiveMove, targetLoc?: number) {
 		this.lastMove = move;
+		delete this.lastMoveDamage;
 		if (this.battle.gen === 2) this.lastMoveEncore = move;
 		this.lastMoveTargetLoc = targetLoc;
 		this.moveThisTurn = move.id;
@@ -1189,6 +1204,7 @@ export class Pokemon {
 	}
 
 	signatureMoveTarget(move: Move) {
+		if (formSignature(this, move.id)?.name === 'Tide Aria') return 'allAdjacentFoes';
 		return signatureTarget(this.species.id, move.id) || move.target;
 	}
 
@@ -1261,8 +1277,9 @@ export class Pokemon {
 			const move = this.battle.dex.moves.get(moveSlot.id);
 			let target = this.usesFallenStarTarget(move) ?
 				'adjacentFoe' :
-				signatureTarget(this.species.id, move.id) || moveSlot.target;
+				moveName === 'Tide Aria' ? 'allAdjacentFoes' : signatureTarget(this.species.id, move.id) || moveSlot.target;
 			if (moveSlot.id === 'decorate' && this.hasAbility('masterpatissier')) target = 'normalOrSelf';
+			if (moveSlot.id === 'bide' && this.battle.crossfireActive) target = 'adjacentFoe';
 			switch (moveSlot.id) {
 			case 'expandingforce':
 				if (this.battle.field.isAura('psychicterrain') ||
@@ -3355,7 +3372,9 @@ export class Pokemon {
 	runEffectiveness(move: ActiveMove) {
 		let totalTypeMod = 0;
 		// Bone moves that pierce an immunity use one neutral matchup for the whole target.
-		const piercesImmunity = move.flags.bone && (
+		const piercesImmunity = move.flags.bone &&
+			!(this.battle.field.isTerrain('skyterrain') && this.hasType('Flying') &&
+				(move.id === 'bonemerang' || this.battle.activePokemon?.hasAbilityOrPassive('longreach'))) && (
 			(move.type === 'Ground' && !this.isGrounded()) ||
 			(move.type === 'Ghost' && this.hasType('Normal'))
 		);
@@ -3437,6 +3456,9 @@ export class Pokemon {
 				throw new Error('Use runStatusImmunity for ' + type);
 			}
 
+			if (type === 'Ground' && this.hasType('Flying') && this.battle.field.isTerrain('skyterrain') &&
+				this.battle.activePokemon?.hasAbilityOrPassive('longreach') &&
+				typeof source !== 'string' && source.category !== 'Status') continue;
 			const negateImmunity = !this.battle.runEvent('NegateImmunity', this, type);
 			const notImmune =
 				type === 'Ground' ?

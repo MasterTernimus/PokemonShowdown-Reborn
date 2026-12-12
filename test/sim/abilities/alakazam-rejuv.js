@@ -16,8 +16,9 @@ describe('Alakazam Rejuv', () => {
 		const p = setup();
 		assert.equal(p.species.id, 'alakazamrejuv');
 		assert.deepEqual(p.getTypes(), ['Fighting']);
-		assert.deepEqual(p.species.baseStats, { hp: 80, atk: 120, def: 95, spa: 45, spd: 95, spe: 123 });
-		assert.equal(p.species.bst, 558);
+		assert.deepEqual(p.species.baseStats, { hp: 75, atk: 115, def: 90, spa: 45, spd: 85, spe: 120 });
+		assert.equal(p.species.bst, 530);
+		assert.equal(p.baseMaxhp, battle.statModify(p.species.baseStats, p.set, 'hp'));
 		assert.deepEqual(p.getPassives(), ['composed']);
 		assert(p.hasAbility('ironfist')); assert(p.hasAbility('owntempo'));
 		assert(!p.addVolatile('confusion', battle.p2.active[0]));

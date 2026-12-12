@@ -39,22 +39,15 @@ describe('Approved Primarina abilities', () => {
 			]);
 			assert(s.passives.includes('torrent'));
 		});
-	it('Encore grants five-turn Safeguard only on genuine entry and preserves longer screens', () => {
+	it('Encore never grants Safeguard or refreshes an existing screen', () => {
 		const [p, , q] = setup('Encore Aria');
-		assert.equal(p.side.sideConditions.safeguard.duration, 5);
+		assert(!p.side.sideConditions.safeguard);
+		p.side.addSideCondition('safeguard', p);
 		p.side.sideConditions.safeguard.duration = 2;
-		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
-		assert.equal(p.side.sideConditions.safeguard.duration, 2);
 		p.addVolatile('gastroacid', q);
 		p.removeVolatile('gastroacid');
-		assert.equal(p.side.sideConditions.safeguard.duration, 2);
-		p.side.sideConditions.safeguard.duration = 8;
 		battle.singleEvent('SwitchIn', p.getAbility(), p.abilityState, p);
-		assert.equal(p.side.sideConditions.safeguard.duration, 8);
-		battle.actions.switchIn(p.side.pokemon[2], 0);
-		battle.actions.switchIn(p, 0);
-		battle.actions.runSwitch(p);
-		assert(p.side.sideConditions.safeguard.duration >= 5);
+		assert.equal(p.side.sideConditions.safeguard.duration, 2);
 	});
 	it('Encore retains secondary/self chances and preserves charge without secondary-triggered Safeguard', () => {
 		const [p, , q] = setup('Encore Aria');

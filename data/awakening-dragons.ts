@@ -3,8 +3,8 @@ import { composeSelectedAbility } from './selected-mega-simplifications';
 
 export const AwakeningDragonDescriptions = {
 	exaltedaether: {
-		shortDesc: 'Intimidate. Flying then Dragon hits ready a two-turn Tailwind.',
-		desc: 'On entry, Intimidate lowers adjacent foes’ Attack by one stage. Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Jetstream Pressure builds once per move that damages opposing HP. Land a Flying attack, then a Dragon attack, then either to start Tailwind for two turns. Aerilate-converted attacks count. Switching banks progress. While Tailwind is active, the ready charge waits.',
+		shortDesc: 'Intimidate. Flying and Dragon hits in either order ready a two-turn Tailwind.',
+		desc: 'On entry, Intimidate lowers adjacent foes’ Attack by one stage. Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Jetstream Pressure builds once per move that damages opposing HP. Land a Flying hit and a Dragon hit in either order, then either to start Tailwind for two turns. This also calls Strong Winds for six turns on Mountain, Snowy Mountain or Volcanic Top, or eight on Sky Field. Aerilate-converted attacks count. Switching banks progress. While Tailwind is active, the ready charge waits.',
 	},
 	rightfulexalt: {
 		shortDesc: 'Serene Grace + Inner Focus.',

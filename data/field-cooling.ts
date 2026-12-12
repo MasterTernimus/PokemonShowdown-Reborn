@@ -3,6 +3,7 @@ export const FieldCoolingMoves: Readonly<Record<string, number>> = {
 	surf: 1,
 	muddywater: 1,
 	blizzard: 1,
+	mountaingale: 1,
 	sparklingaria: 1,
 	waterpledge: 1,
 	glaciate: 2,

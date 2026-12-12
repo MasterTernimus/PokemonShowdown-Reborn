@@ -40,7 +40,7 @@ describe('Ruined Sky approved signature', () => {
 						corviknight: { 1: 'Skywarden', H: 'Steelwing Escort', S: 'Burning Quake' },
 						dusknoir: { H: 'Iron Fist' },
 						overqwil: { 1: 'Swift Venom' },
-						talonflame: { S: 'Burning Quake' },
+
 					}[old.id] || {}),
 				},
 				old.id
@@ -48,7 +48,7 @@ describe('Ruined Sky approved signature', () => {
 			assert.deepEqual(
 				s.passives,
 				{
-					golisopod: ['toughclaws'],
+					golisopod: ['innerfocus'],
 					overqwil: ['aftermath'],
 					beartic: ['thickfat'],
 					corviknight: ['mirrorarmor'],

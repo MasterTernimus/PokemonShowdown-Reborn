@@ -28,8 +28,8 @@ describe('Aevian Toxin Drapion-Rejuv', () => {
 		assert.equal(drapion.ability, 'aeviantoxin');
 		assert.deepEqual(drapion.species.abilities, { 0: 'Aevian Toxin' });
 		assert.deepEqual(drapion.species.types, ['Poison', 'Ice']);
-		assert.deepEqual(drapion.species.baseStats, { hp: 80, atk: 125, def: 110, spa: 60, spd: 80, spe: 95 });
-		assert.equal(Object.values(drapion.species.baseStats).reduce((sum, stat) => sum + stat, 0), 550);
+		assert.deepEqual(drapion.species.baseStats, { hp: 80, atk: 120, def: 100, spa: 60, spd: 75, spe: 95 });
+		assert.equal(Object.values(drapion.species.baseStats).reduce((sum, stat) => sum + stat, 0), 530);
 		for (const component of ['strongjaw', 'layeredcoat', 'furcoat', 'overcoat', 'merciless']) {
 			assert(drapion.hasAbility(component), `missing ${component}`);
 		}
