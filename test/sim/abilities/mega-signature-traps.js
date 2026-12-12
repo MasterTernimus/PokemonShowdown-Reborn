@@ -39,11 +39,11 @@ describe('Mega signature moves and Dodrio', () => {
 		b.faintMessages();
 		assert.equal(p.hp, 2100);
 	});
-	it('forces super effectiveness for Fire and Steel dual types while preserving stronger matchups', () => {
+	it('combines Fire and Steel weaknesses with Water resistance and preserves stronger matchups', () => {
 		const [p, t] = start('Empoleon', 'Imperial Ascendant', ['wavecrash']);
 		const m = hit(p, t, 'wavecrash');
 		for (const types of [['Water', 'Steel'], ['Fire', 'Water'], ['Ground', 'Dragon']]) {
-			t.setType(types); assert.equal(t.runEffectiveness(m), types[0] === 'Ground' ? 2 : 1);
+			t.setType(types); assert.equal(t.runEffectiveness(m), types[0] === 'Ground' ? 2 : 0);
 		}
 	});
 	for (const [base, form, alt, weak] of [['Golisopod', 'Golisopod-Mega', 'Steel', 'Fairy'], ['Golisopod-Aevian', 'Golisopod-Aevian-Mega', 'Ground', 'Electric']]) {
