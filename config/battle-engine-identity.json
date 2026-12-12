@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "2f00e5b84bd23ece941a23d32450a9ef8a29d3887659f50f365647978d386921",
-  "packageManifestSHA256": "3a9919f0c65d30ceed01970f2a2d018752b94f4fb429cd7bd8833b8e26340836",
-  "mechanicsSHA256": "79bb147d4373dd2aec00afc479f6465580a37ed3b1ca54e5bb4fc92bf58d03cb",
+  "packageEngineRevision": "058fc9e1487b47093daab2cb3e14e2bca7e55b42499584b21f4707bc869589ca",
+  "packageManifestSHA256": "782efea5aa72aafc3d98c0a223f772912e0185491b73eb8529925f880a72cbfb",
+  "mechanicsSHA256": "268babda1828db4fa21aae748f02576374a8ded167b2b416677ee8f66bc7ae92",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "e5310e1d009d445fb7607ec0917edc4f3d630cb1f285781641747de891ca9c34"
+      "sha256": "887cfb69770fdcd244b6a7776345d2c1558f3612252762ef067539891f1f2e74"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "a36f975014166014738fe53b2e2fb9d4f0b8ae81b39fb15eb17b13f502be93bf"
+      "sha256": "603b3fdd5525e4ce76f21a6a93da1e74f97ddc5f9064521fef18e51a9cd40acd"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -747,7 +747,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "470e4370ea8660a7303628e27d64583710657f2012f223705d92a5a33d703a3f"
+      "sha256": "bc9479e032a79c74dea23dfdc698f7b4e9ed1a3967891ec310e52b9fc7f3e883"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -1470,7 +1470,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "a54e6fd47c4382f16a210f6370548b3ebe645123475394b123c2a83b2bcdbcbe",
+      "sha256": "8d2ef5f7e70d91747b25cf846408604fcc806e50dc207271b25cf9873a1fc6eb",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
