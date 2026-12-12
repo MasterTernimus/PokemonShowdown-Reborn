@@ -3,6 +3,7 @@
 const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
+const { mountainDestination } = require('../../../dist/data/terrains');
 
 const mountain = 'mountainterrain', snowy = 'snowymountainterrain', summit = 'volcanictopterrain', sky = 'skyterrain';
 describe('Mountain chain', () => {
@@ -22,8 +23,25 @@ describe('Mountain chain', () => {
 		battle.runEvent('ModifyType', user, foe, m, m);
 		return battle.runEvent('BasePower', user, foe, m, 100);
 	}
+	it('uses exactly the Mountain freezing move pool to cool Volcanic Top', () => {
+		const routes = (from, to) => Dex.moves.all().filter(m => mountainDestination(m.id, from) === to).map(m => m.id);
+		assert.deepEqual(routes(summit, mountain), routes(mountain, snowy));
+	});
+	for (const move of ['blizzard', 'glaciate', 'mountaingale', 'subzeroslammer']) {
+		it(move + ' cools the summit by one permanent step before Mountain can freeze', () => {
+			const z = move === 'subzeroslammer';
+			setup(summit, z ? 'blizzard' : move, 'No Guard', z ? 'iciumz' : '');
+			battle.makeChoices(z ? 'move 1 zmove' : 'move 1', 'move 1');
+			assert.equal(battle.field.terrain, mountain);
+			assert.equal(battle.field.terrainState.duration, undefined);
+			assert.equal(battle.log.filter(line => line.includes('The field cooled off!')).length, 1);
+			// After spending Icium Z, the same slot uses ordinary Blizzard.
+			battle.makeChoices('move 1', 'move 1');
+			assert.equal(battle.field.terrain, snowy);
+			assert.equal(battle.field.terrainState.duration, undefined);
+		});
+	}
 	for (const [field, move, destination] of [
-		[summit, 'mountaingale', mountain], [summit, 'glaciate', mountain], [summit, 'blizzard', mountain],
 		[snowy, 'eruption', summit], [snowy, 'magmadrift', summit], [snowy, 'lavaplume', mountain],
 		[snowy, 'burningjealousy', mountain], [snowy, 'ragingfury', mountain],
 		[sky, 'gravity', mountain], [sky, 'ingrain', mountain], [sky, 'thousandarrows', mountain],
