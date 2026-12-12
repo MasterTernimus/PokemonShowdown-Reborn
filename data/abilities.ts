@@ -20684,11 +20684,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onBasePowerPriority: 19,
 		onBasePower(basePower, attacker, defender, move) {
-			// Nested composite calls must not apply Proficient twice.
-			if (this.effect.id === 'mightyjaw')
-				this.dex.abilities
-					.get('proficient')
-					.onBasePower?.call(this, basePower, attacker, defender, move);
 			return this.dex.abilities
 				.get('strongjaw')
 				.onBasePower?.call(this, basePower, attacker, defender, move);

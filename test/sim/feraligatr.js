@@ -46,7 +46,23 @@ describe('Feraligatr custom data', () => {
 		assert(!inheritedLearnset.has('gmaxdeathroll'), 'G-Max Death Roll should be a battle-time signature move');
 	});
 
-	it('only gives Mighty Jaw priority to biting moves on its first action', () => {
+	it('Tidal Awakening gives only Strong Jaw power to bites and still activates Intimidate', () => {
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
+			{ species: 'Feraligatr', ability: 'Tidal Awakening', moves: ['riptidefang', 'bite', 'surf'] },
+		], [
+			{ species: 'Mew', ability: 'No Ability', moves: ['splash'] },
+		]]);
+		battle.makeChoices('team 1', 'team 1');
+		const user = battle.p1.active[0];
+		const foe = battle.p2.active[0];
+		assert.equal(foe.boosts.atk, -1);
+		assert(!user.hasAbilityOrPassive('proficient'));
+		for (const [id, power] of [['riptidefang', 150], ['bite', 150], ['surf', 100]]) {
+			assert.equal(battle.runEvent('BasePower', user, foe, battle.dex.getActiveMove(id), 100), power, id);
+		}
+	});
+
+	it('only gives Tidal Awakening priority to biting moves on its first action', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Feraligatr', ability: 'mightyjaw', moves: ['bite', 'surf'] },
 		], [

@@ -2151,7 +2151,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 	mightyjaw: {
 		desc: "Biting moves have 1.5x power. On entry, lowers adjacent foes' Attack by 1. Substitute and Intimidate protections still apply. On its first action after switching in, its biting moves have 2 higher priority.",
 		shortDesc:
-			"Bites have 1.5x power; Entry lowers adjacent foes' Attack by 1 — Proficient; biting moves gain +2 priority on first action.",
+			"Strong Jaw + Intimidate. Biting moves gain +2 priority on the first action after entry.",
 	},
 	sturdy: {
 		desc: 'Prevents OHKO moves. At full HP, survives an otherwise fatal attack hit with 1 HP.',

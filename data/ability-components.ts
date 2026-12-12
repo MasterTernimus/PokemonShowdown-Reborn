@@ -30,7 +30,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	terragift: ['hospitality', 'unaware', 'proficient'],
 	blazingtempo: ['earlybird'],
 	verdantdrake: ['proficient', 'dualwield', 'regenerator', 'lightningrod', 'limber'],
-	mightyjaw: ['proficient'],
+	mightyjaw: ['strongjaw', 'intimidate'],
 	blazingmane: ['flashfire'],
 	coronafurnace: ['flamebody'],
 	furnacehide: ['flamebody'],

@@ -245,6 +245,6 @@ Object.assign(November16BalanceDescriptions, rosterDescriptions);
 November16BalanceDescriptions.verdanthospitality.name = 'Verdant Awakening';
 
 November16BalanceDescriptions.mightyjaw = {
-	shortDesc: '1.3x same-type power, 1.5x bite power, Intimidate. Opening bites gain +2 priority.',
-	desc: 'On entry, lowers adjacent foes’ Attack with Intimidate. Same-type attacks have 1.3x power and biting attacks have 1.5x power. Both apply to a same-type bite. Biting moves gain +2 priority on its first action after switching in.',
+	shortDesc: 'Strong Jaw + Intimidate. Biting moves gain +2 priority on the first action after entry.',
+	desc: 'On entry, lowers adjacent foes’ Attack with Intimidate. Strong Jaw gives biting moves 1.5x power. Biting moves gain +2 priority on the first action after switching in.',
 };

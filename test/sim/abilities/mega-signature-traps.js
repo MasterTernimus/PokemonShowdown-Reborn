@@ -96,7 +96,7 @@ describe('Mega signature moves and Dodrio', () => {
 		assert.equal(p.moveSlots[0].pp, oldPP - 1);
 	});
 	for (const [species, ability, move, bonus] of [
-		['Feraligatr', 'Tidal Awakening', 'riptidefang', 127],
+		['Feraligatr', 'Tidal Awakening', 'riptidefang', 98],
 		['Sharpedo', 'Strong Jaw', 'riptidefang', 98],
 		['Ledian', 'Dazzling', 'carapacejab', 105],
 		['Buzzwole', 'Iron Fist', 'carapacejab', 105],
