@@ -12,7 +12,9 @@ function sequence(pokemon: Pokemon, key: string) {
 }
 type SequenceMove = ActiveMove & {
 	convergenceAttack?: boolean, convergencePrepared?: boolean, convergenceCharged?: boolean,
-	framePrepared?: boolean, frameMomentum?: number, };
+	framePrepared?: boolean, frameMomentum?: number, frameHits?: string[], frameFaster?: boolean,
+	frameTarget?: Pokemon,
+};
 
 function recordOpposingMove(this: Battle, target: Pokemon, source: Pokemon, move: ActiveMove) {
 	if (!target.hp || target.isAlly(source)) return;
@@ -57,28 +59,38 @@ function gainCharge(this: Battle, damage: number, target: Pokemon, source: Pokem
 }
 function frameState(battle: Battle, pokemon: Pokemon) {
 	const state = sequence(pokemon, 'framePerfect');
-	state.momentum ||= 0;
+	state.frames ||= 0;
 	// Keep turn order stable even when the engine recalculates Speed between actions.
 	if (state.speedTurn !== battle.turn) {
 		state.speedTurn = battle.turn;
-		state.speedMomentum = state.momentum;
+		state.speedFrames = state.frames;
 	}
 	return state;
 }
 function resetFrame(this: Battle, pokemon: Pokemon) {
 	const state = frameState(this, pokemon);
-	state.momentum = 0;
-	state.move = '';
-	state.hits = [];
+	if (state.marker) pokemon.removeVolatile(state.marker);
+	state.frames = state.speedFrames = 0;
+	state.projected = false;
+	state.marker = '';
 }
-function frameHit(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: ActiveMove) {
+function frameHit(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: SequenceMove, sub = false) {
 	if (move.effectType !== 'Move' || damage <= 0 || source.isAlly(target) || move.category === 'Status' ||
 		skipPassiveComponent(this, source, 'frameperfect')) return;
-	const state = frameState(this, source);
-	// All spread targets in the same hit share the hit number.
-	const hit = move.hit || 1;
-	state.hits ||= [];
-	if (!state.hits.includes(hit)) state.hits.push(hit);
+	const active = (this.activeMove || move) as SequenceMove;
+	const hit = `${target.getSlot()}/${move.hit || 1}`;
+	active.frameHits ||= [];
+	if (active.frameHits.includes(hit)) return;
+	active.frameHits.push(hit);
+	if (active.frameMomentum === 24) {
+		// A full sequence projects one surviving foe, only after the whole attack resolves.
+		if (!sub && target.hp && !active.frameTarget && !target.volatiles.freezeframe &&
+			!frameState(this, source).projected && this.checkMoveMakesContact(move, source, target)) {
+			active.frameTarget = target;
+		}
+	} else if (!active.frameFaster && source.getStat('spe') > target.getStat('spe')) {
+		active.frameFaster = true;
+	}
 }
 
 export const CombatSequenceDescriptions = {
@@ -91,8 +103,12 @@ export const CombatSequenceDescriptions = {
 		desc: misalignedStarsEffect,
 	},
 	frameperfect: {
-		shortDesc: 'Inner Focus; any attacks build up to +50% Speed, +30% damage and 10% attack protection.',
-		desc: 'Includes Inner Focus. Each successful opposing hit adds one momentum after the move finishes, up to 10. Each point grants 5% Speed, 3% damage and 1% less attack damage. Multihits count separately; spread targets count once per hit. Speed changes take effect next turn. Changing attacks, misses and blocked attacks preserve momentum. Status moves, inability to attack and switching clear momentum. Stacks normally with Metronome.',
+		shortDesc: 'Inner Focus. Hits build Speed and damage. At 24 frames, the next contact hit sets up Freeze Frame.',
+		desc: 'Gain 4 frames per hit on a foe or its Substitute, plus 4 once per move if faster than a foe hit. ' +
+			'Each 4 frames adds 8% Speed next turn and 4% damage after the move, up to 24 frames. ' +
+			'Once per sequence at 24, the next contact attack to damage a surviving foe halves its Speed through ' +
+			'the following turn. The next opposing hit deals 25% more damage and breaks the frame. ' +
+			'Changing attacks, misses and blocked attacks preserve momentum. Status moves, inability to act and switching reset it.',
 	},
 };
 
@@ -222,35 +238,45 @@ export function installCombatSequences(
 		const state = frameState(this, pokemon);
 		if (move.category === 'Status') resetFrame.call(this, pokemon);
 		move.framePrepared = true;
-		move.frameMomentum = state.momentum;
-		state.move = move.id;
-		state.hits = [];
+		move.frameMomentum = state.frames;
 	};
-	abilities.frameperfect.onSourceAfterDamageApplied = frameHit;
-	abilities.frameperfect.onSourceAfterSubDamage = frameHit;
-	abilities.frameperfect.onAnyAfterAttackResolved = function (pokemon, target, move) {
-		if (pokemon !== this.effectState.target) return;
+	abilities.frameperfect.onSourceAfterDamageApplied = function (damage, target, source, move) {
+		frameHit.call(this, damage, target, source, move);
+	};
+	abilities.frameperfect.onSourceAfterSubDamage = function (damage, target, source, move) {
+		frameHit.call(this, damage, target, source, move, true);
+	};
+	abilities.frameperfect.onAnyAfterAttackResolved = function (pokemon, target, move: SequenceMove) {
+		if (pokemon !== this.effectState.target || !pokemon.hp || !move?.frameHits?.length) return;
 		if (skipPassiveComponent(this, pokemon, 'frameperfect')) return;
 		const state = frameState(this, pokemon);
-		if (move.category === 'Status') resetFrame.call(this, pokemon);
-		else state.momentum = Math.min(10, state.momentum + state.hits.length);
-		state.hits = [];
+		state.frames = Math.min(24, state.frames + 4 * (move.frameHits.length + Number(!!move.frameFaster)));
+		const foe = move.frameTarget;
+		delete move.frameHits;
+		delete move.frameTarget;
+		if (foe?.hp && foe.isActive && !state.projected && foe.addVolatile('freezeframe', pokemon, move)) {
+			state.projected = true;
+		}
+		const marker = state.projected ? 'projectionspeed' : 'projection' + state.frames;
+		if (state.marker === marker) return;
+		if (state.marker) pokemon.removeVolatile(state.marker);
+		if (pokemon.addVolatile(marker, pokemon)) state.marker = marker;
 	};
 	abilities.frameperfect.onMoveAborted = resetFrame;
 	abilities.frameperfect.onModifySpe = function (spe, pokemon) {
 		if (!skipPassiveComponent(this, pokemon, 'frameperfect')) {
-			return this.chainModify(1 + 0.05 * frameState(this, pokemon).speedMomentum);
+			return this.chainModify(1 + 0.02 * frameState(this, pokemon).speedFrames);
 		}
 	};
 	abilities.frameperfect.onModifyDamage = function (damage, source, target, move: SequenceMove) {
-		if (!skipPassiveComponent(this, source, 'frameperfect')) return this.chainModify(1 + 0.03 * (move.frameMomentum ?? 0));
-	};
-	abilities.frameperfect.onSourceModifyDamage = function (damage, source, target) {
-		if (!skipPassiveComponent(this, target, 'frameperfect')) {
-			return this.chainModify(1 - 0.01 * frameState(this, target).momentum);
-		}
+		if (!skipPassiveComponent(this, source, 'frameperfect')) return this.chainModify(1 + 0.01 * (move.frameMomentum ?? 0));
 	};
 	abilities.frameperfect.onSwitchOut = function (pokemon) { delete pokemon.m.framePerfect; };
+	abilities.frameperfect.onEnd = function (pokemon) {
+		if (!pokemon.m.framePerfect || skipPassiveComponent(this, pokemon, 'frameperfect')) return;
+		resetFrame.call(this, pokemon);
+		delete pokemon.m.framePerfect;
+	};
 
 	composeSelectedAbility(abilities, 'insight', ['convergence', 'ultrainstinct'], true);
 	// These abilities keep their custom hooks alongside the component's hooks.

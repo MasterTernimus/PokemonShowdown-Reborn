@@ -187,7 +187,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 			};
 			battle.damage(10, foe, p, Dex.abilities.get('roughskin'));
 			assert(!p.m.convergence);
-			assert(!p.m.framePerfect?.hits?.length);
+			assert(!p.m.framePerfect?.frames);
 			assert(!p.volatiles.jackpot);
 			assert.equal(rolls, 0);
 		});
@@ -418,39 +418,39 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.equal(foe.boosts.atk, 2);
 		assert.equal(foe.item, '');
 	});
-	it('applies momentum only after the entire multihit move and caps at ten', () => {
+	it('applies momentum only after the entire multihit move and caps at 24 frames', () => {
 		const [p, foe] = start('Frame Perfect');
 		const first = hit(p, foe, 'tackle', { multihit: 5 });
-		assert.equal(p.m.framePerfect.momentum, 5);
+		assert.equal(p.m.framePerfect.frames, 20);
 		const second = hit(p, foe, 'tackle', { multihit: 5 });
-		assert(second > first * 1.12 && second < first * 1.18);
-		assert.equal(p.m.framePerfect.momentum, 10);
+		assert(second > first * 1.18 && second < first * 1.22);
+		assert.equal(p.m.framePerfect.frames, 24);
 		hit(p, foe);
-		assert.equal(p.m.framePerfect.momentum, 10);
-		assert.equal(battle.runEvent('ModifyDamage', foe, p, Dex.getActiveMove('tackle'), 100), 90);
+		assert.equal(p.m.framePerfect.frames, 24);
+		assert.equal(battle.runEvent('ModifyDamage', foe, p, Dex.getActiveMove('tackle'), 100), 100);
 	});
-	it('counts one momentum per spread hit and maintains a partly blocked spread move', () => {
+	it('counts each opposing hit of a spread attack and skips protected targets', () => {
 		const [p, foe, , other] = start('Frame Perfect', true);
-		hit(p, foe, 'tackle', { multihit: 3, target: 'allAdjacentFoes' });
-		assert.equal(p.m.framePerfect.momentum, 3);
+		hit(p, foe, 'heatwave');
+		assert.equal(p.m.framePerfect.frames, 8, battle.log.slice(-12).join(' '));
 		other.addVolatile('protect');
-		hit(p, foe, 'tackle', { target: 'allAdjacentFoes' });
-		assert.equal(p.m.framePerfect.momentum, 4);
+		hit(p, foe, 'heatwave');
+		assert.equal(p.m.framePerfect.frames, 12);
 	});
 	it('keeps momentum through different attacks, misses and blocks; clears on status', () => {
 		const [p, foe] = start('Frame Perfect');
 		hit(p, foe, 'tackle', { multihit: 5 });
 		hit(p, foe, 'watergun');
-		assert.equal(p.m.framePerfect.momentum, 6);
+		assert.equal(p.m.framePerfect.frames, 24);
 		hit(p, foe, 'splash');
-		assert.equal(p.m.framePerfect.momentum, 0);
+		assert.equal(p.m.framePerfect.frames, 0);
 		hit(p, foe);
 		hit(p, foe, 'tackle', { accuracy: 0 });
-		assert.equal(p.m.framePerfect.momentum, 1);
+		assert.equal(p.m.framePerfect.frames, 4);
 		hit(p, foe);
 		foe.addVolatile('protect');
 		hit(p, foe);
-		assert.equal(p.m.framePerfect.momentum, 2);
+		assert.equal(p.m.framePerfect.frames, 8);
 	});
 	it('clears when unable to act while retaining Inner Focus', () => {
 		const [p, foe] = start('Frame Perfect');
@@ -460,7 +460,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.equal(p.boosts.atk, 0);
 		p.setStatus('slp');
 		hit(p, foe);
-		assert.equal(p.m.framePerfect.momentum, 0);
+		assert.equal(p.m.framePerfect.frames, 0);
 	});
 	it('defers Speed changes until next turn and stacks normally with Metronome', () => {
 		const [p, foe] = start('Frame Perfect', false, 'Mew', 'Metronome');
@@ -468,16 +468,80 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		hit(p, foe, 'tackle', { multihit: 5 });
 		assert.equal(p.getStat('spe'), speed);
 		battle.turn++;
-		assert(Math.abs(p.getStat('spe') - speed * 1.25) <= 1);
+		assert(Math.abs(p.getStat('spe') - speed * 1.40) <= 1);
 		p.moveLastTurnResult = true;
 		const first = foe.hp;
 		hit(p, foe);
 		const boosted = first - foe.hp;
 		assert.equal(p.volatiles.metronome.numConsecutive, 1);
 		assert(boosted > 0);
-		assert.equal(p.m.framePerfect.momentum, 6);
+		assert.equal(p.m.framePerfect.frames, 24);
 		const move = prepare(p, 'tackle');
-		assert.equal(battle.runEvent('ModifyDamage', p, foe, move, 100), 142);
+		assert.equal(battle.runEvent('ModifyDamage', p, foe, move, 100), 149);
+	});
+	it('rewards outspeeding once per move and projects only after the next contact attack', () => {
+		const [p, foe] = start('Frame Perfect', false, 'Mienshao');
+		const speed = foe.getStat('spe');
+		hit(p, foe, 'tackle', { multihit: 3 });
+		assert(p.volatiles.projection16);
+		hit(p, foe);
+		assert(p.volatiles.projection24 && !p.volatiles.projection16);
+		assert(!foe.volatiles.freezeframe);
+		hit(p, foe, 'watergun');
+		assert(!foe.volatiles.freezeframe);
+		const full = hit(p, foe);
+		assert(p.volatiles.projectionspeed && !p.volatiles.projection24);
+		assert(foe.volatiles.freezeframe);
+		assert(Math.abs(foe.getStat('spe') - speed / 2) <= 1);
+		const total = hit(p, foe, 'tackle', { multihit: 3 });
+		assert(Math.abs(total - full * 3.25) <= 4, total + ' vs ' + full);
+		assert(!foe.volatiles.freezeframe);
+		assert.equal(foe.getStat('spe'), speed);
+		hit(p, foe);
+		assert(!foe.volatiles.freezeframe);
+		hit(p, foe, 'splash');
+		assert(!p.volatiles.projectionspeed);
+		hit(p, foe, 'tackle', { multihit: 5 });
+		assert(p.volatiles.projection24);
+	});
+	it('does not spend the ready frame on a miss, Protect, Substitute or a knockout', () => {
+		const [p, foe, , other] = start('Frame Perfect', true);
+		hit(p, foe, 'tackle', { multihit: 6 });
+		hit(p, foe, 'tackle', { accuracy: 0 });
+		foe.addVolatile('protect');
+		hit(p, foe);
+		foe.removeVolatile('protect');
+		foe.addVolatile('substitute');
+		foe.volatiles.substitute.hp = 1000;
+		hit(p, foe);
+		assert(!foe.volatiles.freezeframe);
+		foe.removeVolatile('substitute');
+		foe.hp = 1;
+		hit(p, foe);
+		assert(p.volatiles.projection24);
+		hit(p, other);
+		assert(other.volatiles.freezeframe);
+	});
+	it('allows an ally to shatter a frame and ignores indirect damage', () => {
+		const [p, foe, ally] = start('Frame Perfect', true);
+		const normal = hit(ally, foe);
+		hit(p, foe, 'tackle', { multihit: 6 });
+		hit(p, foe);
+		battle.damage(10, foe, p, Dex.abilities.get('roughskin'));
+		assert(foe.volatiles.freezeframe);
+		assert(Math.abs(hit(ally, foe) - normal * 1.25) <= 2);
+		assert(!foe.volatiles.freezeframe);
+	});
+	it('lets the framed target act and releases it at the end of the following turn', () => {
+		const [p, foe] = start('Frame Perfect');
+		hit(p, foe, 'tackle', { multihit: 6 });
+		hit(p, foe);
+		const before = p.hp;
+		battle.makeChoices('move splash', 'move tackle');
+		assert(p.hp < before);
+		assert.equal(foe.volatiles.freezeframe.duration, 1);
+		battle.makeChoices('move splash', 'move splash');
+		assert(!foe.volatiles.freezeframe);
 	});
 	it('clears Frame Perfect on switching', () => {
 		const [p, foe] = start('Frame Perfect');
@@ -546,9 +610,9 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 	it('runs passive Frame Perfect once even when it is also selected', () => {
 		const [p, foe] = start('Frame Perfect', false, 'Accelgor');
 		hit(p, foe, 'tackle', { multihit: 3 });
-		assert.equal(p.m.framePerfect.momentum, 3);
+		assert.equal(p.m.framePerfect.frames, 16);
 		const move = prepare(p, 'tackle');
-		assert.equal(battle.runEvent('ModifyDamage', p, foe, move, 100), 109);
+		assert.equal(battle.runEvent('ModifyDamage', p, foe, move, 100), 116);
 		assert.deepEqual(AbilityComponents.frameperfect, ['innerfocus']);
 	});
 	it('preserves recorded protection through battle serialization', () => {
@@ -567,14 +631,14 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		hit(p, foe);
 		p.moveSlots[0].pp = 0;
 		battle.actions.runMove('tackle', p, 1);
-		assert.equal(p.m.framePerfect.momentum, 0);
+		assert.equal(p.m.framePerfect.frames, 0);
 		hit(p, foe);
 		hit(p, foe, 'tackle', {
 			beforeMoveCallback() {
 				return true;
 			},
 		});
-		assert.equal(p.m.framePerfect.momentum, 0);
+		assert.equal(p.m.framePerfect.frames, 0);
 	});
 	it('preserves Convergence charges when unable to act without an uncharged defensive-stage bypass', () => {
 		const [p, foe] = start('Insight');

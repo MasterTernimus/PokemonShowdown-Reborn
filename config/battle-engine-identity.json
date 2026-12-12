@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "058fc9e1487b47093daab2cb3e14e2bca7e55b42499584b21f4707bc869589ca",
-  "packageManifestSHA256": "782efea5aa72aafc3d98c0a223f772912e0185491b73eb8529925f880a72cbfb",
-  "mechanicsSHA256": "268babda1828db4fa21aae748f02576374a8ded167b2b416677ee8f66bc7ae92",
+  "packageEngineRevision": "9363d30540ac4a6c65bfd63c3fb1669c2f36876f09ff28578566fba7e0487b76",
+  "packageManifestSHA256": "705c9d30d11e8819003702498f43f8e00ce7d869e42a0f243cc42aefce191df3",
+  "mechanicsSHA256": "fd7e2ad29759d78a9a5033d34577fa9848016661760213421afd319377bdbc78",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -187,7 +187,7 @@
     },
     {
       "file": "dist/data/combat-sequences.js",
-      "sha256": "7294b987068405f7f09675e3b34c345f7ac1e4d75e46dcc4d160b0730c5e1e41"
+      "sha256": "cb9c7985314f608f4dc1a97dcc379aefca945222005a668f0d06e3d8f381d385"
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
@@ -195,7 +195,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "217b993ae085dc4b2190d81b8a59945455c9b601243747ffa2538d2bef128e6c"
+      "sha256": "df756ef75e8b7bff64787e5003ac892c1eb2e36e4f5101525564c896dd34d3d0"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",

@@ -2888,3 +2888,34 @@ Object.assign(Conditions, TechniqueConditions);
 
 import { PrideConditions } from './pride-if';
 Object.assign(Conditions, PrideConditions);
+
+for (const stage of [4, 8, 12, 16, 20, 24, 'Speed']) {
+	const name = `Projection ${stage}`;
+	Conditions[toID(name)] = {
+		name, noCopy: true,
+		onStart(holder) {
+			this.add('-start', holder, name, '[speedframes] ' + (holder.m.framePerfect?.speedFrames || 0), '[silent]');
+		},
+		onEnd(holder) { this.add('-end', holder, name, '[silent]'); },
+	};
+}
+Conditions.freezeframe = {
+	name: 'Freeze Frame', duration: 2, noCopy: true,
+	onStart(target) {
+		this.add('-start', target, 'Freeze Frame', '[silent]');
+		this.add('-message', target.name + ' was caught in a single frame!');
+	},
+	onModifySpe() { return this.chainModify(0.5); },
+	onSourceModifyDamage(damage, source, target, move) {
+		if (!source.isAlly(target) && move.category !== 'Status') return this.chainModify(1.25);
+	},
+	onAfterDamageApplied(damage, target, source, move) {
+		if (damage > 0 && source && !source.isAlly(target) && move?.effectType === 'Move' && move.category !== 'Status') {
+			target.removeVolatile('freezeframe');
+		}
+	},
+	onAfterSubDamage(damage, target, source, move) {
+		if (damage > 0 && source && !source.isAlly(target) && move.category !== 'Status') target.removeVolatile('freezeframe');
+	},
+	onEnd(target) { this.add('-end', target, 'Freeze Frame', '[silent]'); },
+};

@@ -127,7 +127,7 @@ describe('Dual Wield actual offensive ability boost family', () => {
 			});
 			battle.runEvent('ModifyMove', p, q, move, move);
 			move.convergenceAttack = ability !== 'Frame Perfect' && boosted;
-			move.frameMomentum = ability === 'Frame Perfect' && boosted ? 10 : 0;
+			move.frameMomentum = ability === 'Frame Perfect' && boosted ? 24 : 0;
 			const actual = [1, 2].map(hit => {
 				move.hit = hit;
 				return battle.actions.getDamage(p, q, move, true);
