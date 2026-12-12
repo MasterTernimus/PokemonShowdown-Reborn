@@ -99,6 +99,8 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 				}
 				side.pokemon[side.pokemon.length - 1].Role = 'Queen';
 				const newPokemon = side.pokemon.filter(newpokemon => !newpokemon.Role);
+				// Small teams can have only pawns and a queen, with no remaining king candidate.
+				if (!newPokemon.length) continue;
 				const kingsRockHolder = newPokemon.find(p => p.item === 'kingsrock');
 				const king =
 					kingsRockHolder ??

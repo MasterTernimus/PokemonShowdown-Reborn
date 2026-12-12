@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "7f9a60b978eaf79e7b02efc29d843e294544b1b1ded990ac7d9a8be1bcdc07bc",
-  "packageManifestSHA256": "fdac5d04e4bf1eb66e8364921d532bed23cd845692566589582899632c8f44fd",
-  "mechanicsSHA256": "2971a148cd8cb5f14dd5275c0b39db85030458c68e0a5f73589400ede0e2a8af",
+  "packageEngineRevision": "2f00e5b84bd23ece941a23d32450a9ef8a29d3887659f50f365647978d386921",
+  "packageManifestSHA256": "3a9919f0c65d30ceed01970f2a2d018752b94f4fb429cd7bd8833b8e26340836",
+  "mechanicsSHA256": "79bb147d4373dd2aec00afc479f6465580a37ed3b1ca54e5bb4fc92bf58d03cb",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -955,7 +955,7 @@
     },
     {
       "file": "dist/data/rulesets.js",
-      "sha256": "8d8c6df601df229e2a5a827cfcfa4b72509c45cd2a91f33335860f7e52e13db4"
+      "sha256": "5688343ae51b174f5b7d9e98f9906c2768c34cc9c993dca79dd2cedf48d4e14d"
     },
     {
       "file": "dist/data/samurott-shogun.js",

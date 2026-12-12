@@ -38,6 +38,17 @@ describe('Private training', () => {
 		assert.throws(() => runTraining({ ...setup, teams: ['UnknownSpecies\n- Splash', 'Mew'] }), /Choose|Unknown/);
 		assert.throws(() => runTraining({ ...setup, history: Array(41).fill([]) }), /Invalid/);
 	});
+	it('starts and plays a turn with small teams on every training field, including Doubles Chessboard', function () {
+		this.timeout(30000);
+		const { calculatorFormats } = require('../../dist/sim/custom-calculator');
+		for (const format of calculatorFormats().filter(f => f.gameType !== 'freeforall')) {
+			const input = { ...setup, format: format.id };
+			const start = runTraining(input);
+			assert.equal(start.turn, 1, format.id);
+			const next = runTraining({ ...input, history: [step(start)] });
+			assert(next.turn >= 1 && next.log.some(line => line.startsWith('|move|')), format.id);
+		}
+	});
 	it('uses the isolated calculator worker', async function () {
 		this.timeout(20000);
 		const result = await queryCalculator(JSON.stringify({ training: true, ...setup }));
