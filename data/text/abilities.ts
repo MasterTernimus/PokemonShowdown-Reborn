@@ -5709,7 +5709,10 @@ import { MeloettaDescriptions } from '../meloetta-encore';
 Object.assign(AbilitiesText, MeloettaDescriptions);
 
 import { AbilityProseAudit } from '../ability-prose-audit';
-Object.assign(AbilitiesText, AbilityProseAudit);
+// Description edits must preserve battle messages referenced by other abilities (e.g. Cloud Nine → Air Lock).
+for (const [id, descriptions] of Object.entries(AbilityProseAudit)) {
+	AbilitiesText[id] = { ...AbilitiesText[id], ...descriptions };
+}
 
 import { MewtwoDescriptions } from '../mewtwo-approved';
 Object.assign(AbilitiesText, MewtwoDescriptions);

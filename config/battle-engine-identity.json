@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "9363d30540ac4a6c65bfd63c3fb1669c2f36876f09ff28578566fba7e0487b76",
-  "packageManifestSHA256": "705c9d30d11e8819003702498f43f8e00ce7d869e42a0f243cc42aefce191df3",
-  "mechanicsSHA256": "fd7e2ad29759d78a9a5033d34577fa9848016661760213421afd319377bdbc78",
+  "packageEngineRevision": "b102e6a80563c474ab0d0be5487a2354324eba5ad6634b519df8a0e4359127db",
+  "packageManifestSHA256": "c757596f1a30eb1f95cdff12d4a21bd12ba6e048628f604c74ae160d32d51c9b",
+  "mechanicsSHA256": "bc80b37002dc38ad04ba0b542aaaa41bfff4334dfc0b0f09c6f4a993b949d7b8",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -1099,7 +1099,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "80990d0518a5138bc8ec79570db5ba83ada4d6cfed11244b7fbc62cf8814bd35"
+      "sha256": "e2651ec22189e7e189e8d2b18fae764d134a72b7bb80b2531353da1f575c90da"
     },
     {
       "file": "dist/data/text/default.js",
