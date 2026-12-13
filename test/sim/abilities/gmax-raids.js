@@ -44,6 +44,21 @@ describe('Gigantamax raid classes', () => {
 			[...raidRoles.values()].filter(r => r === role).length), [13, 13, 16]);
 	});
 	for (const [id, role] of raidRoles) {
+		it('announces the signature attack once for ' + id, () => {
+			const [p, q] = setup(id, true);
+			const signature = Dex.moves.get(p.canGigantamax);
+			assert.equal(typeof signature.onUseMoveMessage, 'function', signature.name);
+			const lines = [];
+			signature.onUseMoveMessage.call({ add: (tag, text) => lines.push('|' + tag + '|' + text) });
+			assert.equal(lines.length, 1);
+			assert.match(lines[0], /^\|-message\|[^|]+!$/);
+			const start = b.log.length;
+			hit(p, q, signature.id);
+			const log = b.log.slice(start);
+			assert.equal(log.filter(line => line === lines[0]).length, 1, log.join('\n'));
+			const moveIndex = log.findIndex(line => line.startsWith('|move|') && line.includes('|' + signature.name + '|'));
+			assert(moveIndex >= 0 && moveIndex < log.indexOf(lines[0]));
+		});
 		it('initializes and awakens ' + id, () => {
 			const [p, q] = setup(id);
 			assert.equal(p.m.raid.role, role);
@@ -56,6 +71,16 @@ describe('Gigantamax raid classes', () => {
 		});
 	}
 
+	it('announces a spread G-Max use once, and leaves ordinary Max attacks alone', () => {
+		const [p, q, other] = setup('Charizard-Gmax', true);
+		const announcements = () => b.log.filter(line => line.includes('the horizon caught fire')).length;
+		hit(p, q, 'maxflare');
+		assert.equal(announcements(), 0);
+		const hp = q.hp;
+		hit(p, q, 'gmaxwildfire', { target: 'allAdjacentFoes', basePower: 100 });
+		assert(q.hp < hp && other.hp < other.maxhp);
+		assert.equal(announcements(), 1);
+	});
 	it('charges the actual transformation and persists through a switch', () => {
 		b = common.createBattle({ formatid: 'gen9mistyfieldadrienn' }, [[
 			{ species: 'Charizard', gigantamax: true, moves: ['ember'] }, { species: 'Mew', moves: ['splash'] },
@@ -64,6 +89,7 @@ describe('Gigantamax raid classes', () => {
 		const p = b.p1.active[0];
 		assert(!p.m.raid);
 		b.makeChoices('move 1 dynamax', 'move 1');
+		assert.equal(b.log.filter(line => line.includes('the horizon caught fire')).length, 1);
 		assert.equal(p.m.raid.charge, 1);
 		b.makeChoices('switch 2', 'move 1');
 		b.makeChoices('switch 2', 'move 1');

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "1645f60025de0b0e2356fe8c4267b04e81b1b39b30dca88ebb6337a59ca439fa",
-  "packageManifestSHA256": "fbd5f36d1d1b77f505daeb26daae14b4462046520d90d842986b7e8192481c24",
-  "mechanicsSHA256": "49d2f42eb294d550d7dfb8922088d9c9f0e2d815f22ebd70bfbc5cfce45d434f",
+  "packageEngineRevision": "ef3562a4cbaa6f5d4c2760fe0a0968d8a1b6c67903e044350bd5443a862f89ea",
+  "packageManifestSHA256": "952a406193b2de66bcd2d01bb40217af96f248ab675a49b5c91a4b8a752e960a",
+  "mechanicsSHA256": "30f9e5c45a42b16be22c64c30fc4cb7329e6639f726267bc9de4e07aa88c2bb0",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -735,7 +735,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "bf68acc801620402a7520bae71209705dbbb31df1bda51d1da4f076cd584459e"
+      "sha256": "ccdebb8da15876b1359336a2a404748c4ef05be9829a83970926b2fb079ff7a7"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",

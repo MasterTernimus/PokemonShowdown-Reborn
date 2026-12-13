@@ -25732,3 +25732,52 @@ for (const name of MegaSignatureNames) {
 import { installPrideMoves } from './pride-signatures';
 import { ignorePackReflect } from './pride-if';
 installPrideMoves(Moves);
+
+// Announce the windup once per use, before the hit checks. A guarded hit
+// still has a windup, so these lines never promise a secondary effect.
+const gmaxWindups: Record<string, string> = {
+	gmaxbefuddle: 'A storm of shimmering scales spilled from Butterfree’s wings!',
+	gmaxcannonade: 'Every cannon on Blastoise’s shell took aim!',
+	gmaxcentiferno: 'Centiskorch coiled into a blazing spiral!',
+	gmaxchistrike: 'Machamp raised four fists in a single salute!',
+	gmaxcuddle: 'Eevee fluffed up for a giant hug!',
+	gmaxdepletion: 'The lights on Duraludon’s spire went out one by one!',
+	gmaxdrumsolo: 'Rillaboom counted in with a thunderous drumroll!',
+	gmaxfinale: 'Alcremie put the finishing touch on a towering cake!',
+	gmaxfireball: 'Cinderace lined up a shot with a ball of living fire!',
+	gmaxfoamburst: 'A tide of bubbles rose from Kingler’s claws!',
+	gmaxgoldrush: 'Meowth’s coin gleamed brighter than the sun!',
+	gmaxgravitas: 'A beam of light shone from beneath Orbeetle!',
+	gmaxhydrosnipe: 'From high above, Inteleon lined up a single drop!',
+	gmaxmalodor: 'A foul cloud seeped from Garbodor’s towering heap!',
+	gmaxmeltdown: 'Molten metal surged through Melmetal’s fists!',
+	gmaxoneblow: 'Urshifu drew one breath. The battlefield fell silent!',
+	gmaxrapidflow: 'Urshifu’s fists flowed like a rushing river!',
+	gmaxreplenish: 'The berry tree on Snorlax’s belly began to shake!',
+	gmaxresonance: 'A crystalline note rang out from Lapras’s shell!',
+	gmaxsandblast: 'Sandaconda unwound into a towering sandstorm!',
+	gmaxsmite: 'Hatterene’s hair lashed out like a giant whip!',
+	gmaxsnooze: 'Grimmsnarl whispered a lullaby from the shadows!',
+	gmaxsteelsurge: 'Copperajah stamped its feet in a shower of steel!',
+	gmaxstonesurge: 'Drednaw heaved a reef of jagged rocks above the waves!',
+	gmaxstunshock: 'Toxtricity cranked the volume past eleven!',
+	gmaxflareshock: 'Aevian Toxtricity struck a chord that spat sparks and flame!',
+	gmaxechoresonance: 'A distant chorus answered Aevian Lapras’s call!',
+	gmaxsyrupfall: 'Dipplin tipped a whole orchard’s worth of syrup overhead!',
+	gmaxsweetness: 'The scent of warm apple pie drifted from Appletun!',
+	gmaxtartness: 'Flapple squeezed out a blast of face-puckering nectar!',
+	gmaxterror: 'Gengar opened its mouth to the other side!',
+	gmaxvinelash: 'Giant vines burst from beneath Venusaur’s bloom!',
+	gmaxvolcalith: 'Coalossal’s furnace spat boulders of molten rock!',
+	gmaxvoltcrash: 'Lightning raced up Pikachu’s towering tail!',
+	gmaxwildfire: 'Charizard spread its wings and the horizon caught fire!',
+	gmaxwindrage: 'Corviknight’s blade birds swept into formation!',
+	gmaxfinalverdict: 'Aegislash raised its blade to pass judgment!',
+	gmaxspiritvolley: 'A squadron of Dreepy launched from Dragapult’s horns!',
+	gmaxdeathroll: 'Feraligatr snapped its jaws and twisted into a death roll!',
+};
+for (const [id, line] of Object.entries(gmaxWindups)) {
+	Moves[id as ID].onUseMoveMessage = function () {
+		this.add('-message', line);
+	};
+}
