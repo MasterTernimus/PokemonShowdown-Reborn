@@ -27606,7 +27606,7 @@ import { LycanrocAbilities } from './lycanroc-abilities';
 Object.assign(Abilities, LycanrocAbilities);
 
 composeSelectedAbility(Abilities, 'malicewell', ['flamebody']);
-composeSelectedAbility(Abilities, 'soulcremation', ['soulsiphon', 'flamebody', 'berserk']);
+composeSelectedAbility(Abilities, 'soulcremation', ['soulsiphon', 'flamebody']);
 
 for (const id of StarterPackageTextIds) Object.assign(Abilities[id as ID], NovemberFinalDescriptions[id]);
 

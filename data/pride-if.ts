@@ -341,7 +341,7 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 
 export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
 	for (const [id, extra, short] of [
-		['soulcremation', pride, 'Soul Siphon + Flame Body + Berserk + World in Ashes.'],
+		['soulcremation', pride, 'Soul Siphon + Flame Body + World in Ashes.'],
 		['sirius', smile, 'Whiplash, Strong Jaw, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],
 		['omenedge', smile, 'Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.'],
 		['froststalker', tamer,

@@ -731,8 +731,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	soulcremation: {
 		passive: 'infiltrator',
-		shortDesc: 'Soul Siphon + Flame Body + Berserk.',
-		desc: 'Combines Soul Siphon, Flame Body and Berserk.',
+		shortDesc: 'Soul Siphon + Flame Body + World in Ashes.',
+		desc: 'Combines Soul Siphon, Flame Body and World in Ashes.',
 	},
 	phantomfist: {
 		passive: 'noguard',

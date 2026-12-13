@@ -1,9 +1,28 @@
 'use strict';
 const assert = require('assert').strict,
 	common = require('../../common');
-describe('Soul Cremation with Soul Pyre', () => {
+describe('Soul Cremation', () => {
 	let b;
 	afterEach(() => b?.destroy());
+	it('does not gain Berserk boosts on Mega Evolution or crossing half HP in Dragon’s Den', () => {
+		b = common.createBattle({ formatid: 'gen9dragonsden' }, [
+			[{ species: 'Chandelure', ability: 'Soul Siphon', item: 'Chandelurite', moves: ['splash'] }],
+			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
+		]);
+		b.makeChoices('team 1', 'team 1');
+		b.makeChoices('move splash mega', 'move splash');
+		const holder = b.p1.active[0], foe = b.p2.active[0];
+		assert.equal(holder.species.id, 'chandeluremega');
+		for (const id of ['soulsiphon', 'flamebody', 'worldinashes', 'cursedbody']) {
+			assert(holder.hasAbilityOrPassive(id), id);
+		}
+		assert(!holder.hasAbilityOrPassive('berserk'));
+		assert.deepEqual([holder.boosts.atk, holder.boosts.spa], [0, 0]);
+		const hit = Object.assign(b.dex.getActiveMove('watergun'), { damage: Math.ceil(holder.maxhp / 2), willCrit: false });
+		b.actions.runMove(hit, foe, foe.getLocOf(holder), { externalMove: true });
+		assert(holder.hp > 0 && holder.hp <= holder.maxhp / 2);
+		assert.deepEqual([holder.boosts.atk, holder.boosts.spa], [0, 0]);
+	});
 	function setup(ffa = false) {
 		const p = { species: 'Mew', ability: 'Soul Cremation', moves: ['splash'] },
 			t = { species: 'Blissey', ability: 'No Ability', moves: ['splash'] };
@@ -125,10 +144,11 @@ describe('Soul Cremation with Soul Pyre', () => {
 		b.runEvent('DamagingHit', opposing, holder, move, 5);
 		b.runEvent('DamagingHit', opposing, holder, move, 5);
 		assert.equal(opposing.boosts.spd, heals ? -1 : 0);
-		const boosted = ability === 'Soul Cremation';
+		assert(!holder.hasAbilityOrPassive('berserk'));
 		holder.hp = Math.floor(holder.maxhp / 2) + 1;
 		b.actions.runMove('watergun', b.p2.active[0], b.p2.active[0].getLocOf(holder), { externalMove: true });
 		assert(holder.hp > 0);
-		assert.equal(holder.boosts.spa, boosted ? 1 : 0);
+		assert.equal(holder.boosts.atk, 0);
+		assert.equal(holder.boosts.spa, 0);
 	});
 });
