@@ -226,7 +226,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 	},
 	"pulsetriad": {
 		"desc": "Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Prevents opposing stat drops. On entry, sets Factory Field for 3 turns. Eligible single-target attacks hit three times, it is ungrounded, and opponents cannot lower its stats. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Magnezone-Pulse automatically receives Flash Cannon, Discharge, Recover, and Autotomize in that order. Its field creation, refresh and conversion last exactly 3 turns; Amplifield Rock does not extend them.",
-		"shortDesc": "5-turn Factory Field on entry.",
+		"shortDesc": "Once per battle, tries to set Factory Field for 3 turns on entry.",
 	},
 	"ultrainstinct": UltraInstinctDescription,
 	"duskdrive": {
@@ -308,7 +308,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 	},
 	"pulseeruption": {
 		"desc": "Camerupt-Pulse automatically receives Eruption, Snarl, Shadow Ball, and Earth Power in that order. Sturdy: OHKO moves fail, and direct move damage cannot KO it from full HP. On entry, attempts to create or refresh Super-Heated Terrain for 3 turns, respecting normal field restrictions. Skill Swap fails. At Camerupt-Pulse's fixed 1 HP, Sturdy can prevent repeated direct hits; indirect damage and ability bypass remain effective. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Camerupt must be at full HP immediately before Pulse Evolution or it faints before its HP is converted to 1. Its field creation, refresh and conversion last exactly 3 turns; Amplifield Rock does not extend them.",
-		"shortDesc": "5-turn Super-Heated field on entry; no Skill Swap.",
+		"shortDesc": "Once per battle, tries to set Super-Heated Field for 3 turns. Blocks Skill Swap.",
 	},
 	"toxicsignature": {
 		"desc": "Unnerve, including its field effects. Poison attacks dealing opposing HP damage place one Toxic Spikes layer on that side only if none exists. Damaging attacks against poisoned targets ignore accuracy and evasion stages but retain their base accuracy and other accuracy modifiers.",

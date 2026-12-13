@@ -67,7 +67,7 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		num: 2661,
 		gen: 9,
 		desc: "If held by a Bellibolt, this item allows it to Mega Evolve in battle.",
-		shortDesc: "If held by a Bellibolt, this item allows it to Mega Evolve in battle.",
+		shortDesc: "Bellibolt can Mega Evolve.",
 		onTakeItem(item, source) { return !item.megaStone?.[source.baseSpecies.baseSpecies]; },
 	},
 	sunflorite: {
@@ -78,7 +78,7 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		num: 2660,
 		gen: 9,
 		desc: "If held by a Sunflora, this item allows it to Mega Evolve in battle.",
-		shortDesc: "If held by a Sunflora, this item allows it to Mega Evolve in battle.",
+		shortDesc: "Sunflora can Mega Evolve.",
 		onTakeItem(item, source) {
 			return !item.megaStone?.[source.baseSpecies.baseSpecies];
 		},
@@ -91,7 +91,7 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		num: 2659,
 		gen: 9,
 		desc: "If held by a Claydol, this item allows it to Mega Evolve in battle.",
-		shortDesc: "If held by a Claydol, this item allows it to Mega Evolve in battle.",
+		shortDesc: "Claydol can Mega Evolve.",
 		onTakeItem(item, source) {
 			return !item.megaStone?.[source.baseSpecies.baseSpecies];
 		},

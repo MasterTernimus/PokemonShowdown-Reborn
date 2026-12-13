@@ -240,6 +240,27 @@ export function installMegaMeters(
 	}
 }
 
+const meterSummaries: Record<Meter, string> = {
+	woolyconductor: 'Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.',
+	hellfireeclipse: 'Dark Aura + Agony Flame. Fire or Dark hits build to a burn or 1/4 HP heal. Sun speeds this up.',
+	stormfright: 'Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.',
+	ironvise: 'Tough Claws + Decoy Pincers. Bug or Steel hits build up to heal 1/4 HP and cure burn.',
+	bogbody: 'Rain healing and Fire/Ice protection. Electric or Water hits charge paralysis and a 1/8 HP heal.',
+	worldaxis: 'Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
+	heavyartillery: 'Unaware. 2x pulse and bullet power. Salvo heals 1/8 HP and lowers the foe’s higher offense.',
+	rimeknuckle: 'Frostbite chance; KO healing. Punches charge a drop to Defense and Speed.',
+	phalanxform: 'Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.',
+	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',
+	froststalker: 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.',
+	absolutezero: 'Snow Warning + Mold Breaker + Filter. Ice or Electric hits charge snow or Aurora Veil.',
+	stormcalling: 'Drizzle + Liquid Voice. Water or Grass hits build to summon rain or heal active allies in rain.',
+	desertshell: 'Skill Link + Sand Stream. Ground or Bug hits charge sand or a 3-turn Reflect and heal in sand.',
+	helios: 'Summons sun and ignores abilities. Fire or Dragon hits charge sun or a burn and heal in sun.',
+	adaptivecore: 'Download + Defragment. Two damaging hits rearm Laser Focus and Lock-On for the next entry.',
+	cursedmarionette: 'Misaligned Stars. Curses foes and deals 30% more to them. Grudge can disable their last move.',
+	dunecarver: 'Takes 20% less physical damage. Slices clear hazards. Fault Line breaks screens and heals 1/8 HP.',
+};
+
 export function addMeterText(
 	entry: { desc?: string, shortDesc?: string }, id: Meter, title: string, types: string, reward: string,
 ) {
@@ -248,6 +269,5 @@ export function addMeterText(
 		'The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. ' + reward;
 	entry.desc = (entry.desc || entry.shortDesc || '') + ' ' + title + ' Pressure: ' + types +
 		' attacks build once per foe damaged per move. Switching banks progress. ' + description;
-	const short = (entry.shortDesc || '').trimEnd() + ' ' + title + ': ' + types + ' hits.';
-	if (short.length <= 100) entry.shortDesc = short;
+	entry.shortDesc = meterSummaries[id];
 }

@@ -1,4 +1,73 @@
 export const ItemsText: { [id: IDEntry]: ItemText } = {
+	cinderite: {
+		name: 'Cinderite',
+		shortDesc: 'Cinderace can Mega Evolve.',
+	},
+	ledianite: {
+		name: 'Ledianite',
+		shortDesc: 'Ledian can Mega Evolve.',
+	},
+	aridiate: {
+		name: 'Aridiate',
+		shortDesc: 'Ariados can Mega Evolve.',
+	},
+	clawitzerite: {
+		name: 'Clawitzerite',
+		shortDesc: 'Clawitzer can Mega Evolve.',
+	},
+	zangoosite: {
+		name: 'Zangoosite',
+		shortDesc: 'Zangoose can Mega Evolve.',
+	},
+	sevipite: {
+		name: 'Sevipite',
+		shortDesc: 'Seviper can Mega Evolve.',
+	},
+	salazzite: {
+		name: 'Salazzite',
+		shortDesc: 'Salazzle can Mega Evolve.',
+	},
+	arbolivite: {
+		name: 'Arbolivite',
+		shortDesc: 'Arboliva can Mega Evolve.',
+	},
+	tyrantrumite: {
+		name: 'Tyrantrumite',
+		shortDesc: 'Tyrantrum can Mega Evolve.',
+	},
+	torterranite: {
+		name: 'Torterranite',
+		shortDesc: 'Torterra can Mega Evolve into either Mega Torterra X or Mega Torterra Y.',
+	},
+	infernite: {
+		name: 'Infernite',
+		shortDesc: 'Infernape can Mega Evolve.',
+	},
+	aurorite: {
+		name: 'Aurorite',
+		shortDesc: 'Aurorus can Mega Evolve.',
+	},
+	miloticide: {
+		name: 'Miloticide',
+		shortDesc: 'Milotic can Mega Evolve.',
+	},
+	emboarite: {
+		name: 'Emboarite',
+		shortDesc: 'Emboar, Emboar-Reborn and Emboar-Ego can Mega Evolve into their matching forms.',
+	},
+	roseradite: {
+		name: 'Roseradite',
+		shortDesc: 'Roserade can Mega Evolve.',
+	},
+	jirachite: {
+		name: 'Jirachite',
+		shortDesc: 'Jirachi can Mega Evolve.',
+	},
+	primordialorb: {
+		name: 'Primordial Orb',
+		shortDesc: 'Regigigas becomes Primordial and powers up Dragon, Electric, Ice, Rock and Steel attacks by 50%.',
+		desc: 'On entry, Regigigas becomes Primordial. Its Dragon, Electric, Ice, Rock and Steel attacks gain 50% power. The orb cannot be taken from Regigigas.',
+	},
 	grimyinite: {
 		name: 'Grimyinite',
 		desc: 'Allows Mightyena, Mightyena-Deso and Mightyena-Grim to Mega Evolve into Mightyena-Mega.',
@@ -26,15 +95,15 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	abomasite: {
 		name: 'Abomasite',
-		shortDesc: 'If held by an Abomasnow, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Abomasnow can Mega Evolve.',
 	},
 	absolite: {
 		name: 'Absolite',
-		shortDesc: 'If held by an Absol, this item allows it to Mega Evolve into Mega Absol in battle.',
+		shortDesc: 'Absol can Mega Evolve.',
 	},
 	absolitez: {
 		name: 'Absolite Z',
-		shortDesc: 'If held by an Absol, this item allows it to Mega Evolve into Mega Absol Z in battle.',
+		shortDesc: 'Absol can Mega Evolve into Mega Absol Z.',
 	},
 	absorbbulb: {
 		name: 'Absorb Bulb',
@@ -55,11 +124,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	aerodactylite: {
 		name: 'Aerodactylite',
-		shortDesc: 'If held by an Aerodactyl, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Aerodactyl can Mega Evolve.',
 	},
 	aggronite: {
 		name: 'Aggronite',
-		shortDesc: 'If held by an Aggron, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Aggron can Mega Evolve.',
 	},
 	aguavberry: {
 		name: 'Aguav Berry',
@@ -80,7 +149,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	alakazite: {
 		name: 'Alakazite',
-		shortDesc: 'If held by an Alakazam, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Alakazam can Mega Evolve.',
 	},
 	aloraichiumz: {
 		name: 'Aloraichium Z',
@@ -88,11 +157,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	altarianite: {
 		name: 'Altarianite',
-		shortDesc: 'If held by an Altaria, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Altaria can Mega Evolve.',
 	},
 	ampharosite: {
 		name: 'Ampharosite',
-		shortDesc: 'If held by an Ampharos, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Ampharos can Mega Evolve.',
 	},
 	amplifieldrock: {
 		name: 'Amplifield Rock',
@@ -117,7 +186,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	audinite: {
 		name: 'Audinite',
-		shortDesc: 'If held by an Audino, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Audino can Mega Evolve.',
 	},
 	auspiciousarmor: {
 		name: 'Auspicious Armor',
@@ -129,15 +198,15 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	banettite: {
 		name: 'Banettite',
-		shortDesc: 'If held by a Banette, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Banette can Mega Evolve.',
 	},
 	barbaracite: {
 		name: 'Barbaracite',
-		shortDesc: 'If held by a Barbaracle, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Barbaracle can Mega Evolve.',
 	},
 	baxcalibrite: {
 		name: 'Baxcalibrite',
-		shortDesc: 'If held by a Baxcalibur, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Baxcalibur can Mega Evolve.',
 	},
 	beastball: {
 		name: 'Beast Ball',
@@ -145,7 +214,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	beedrillite: {
 		name: 'Beedrillite',
-		shortDesc: 'If held by a Beedrill, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Beedrill can Mega Evolve.',
 	},
 	belueberry: {
 		name: 'Belue Berry',
@@ -196,11 +265,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	blastoisinite: {
 		name: 'Blastoisinite',
-		shortDesc: 'If held by a Blastoise, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Blastoise can Mega Evolve.',
 	},
 	blazikenite: {
 		name: 'Blazikenite',
-		shortDesc: 'If held by a Blaziken, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Blaziken can Mega Evolve.',
 	},
 	blueorb: {
 		name: 'Blue Orb',
@@ -250,7 +319,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	cameruptite: {
 		name: 'Cameruptite',
-		shortDesc: 'If held by a Camerupt, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Camerupt can Mega Evolve.',
 	},
 	cellbattery: {
 		name: 'Cell Battery',
@@ -258,7 +327,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	chandelurite: {
 		name: 'Chandelurite',
-		shortDesc: 'If held by a Chandelure, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Chandelure can Mega Evolve.',
 	},
 	charcoal: {
 		name: 'Charcoal',
@@ -270,12 +339,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	charizarditex: {
 		name: 'Charizardite X',
 		shortDesc:
-			'If held by a Charizard, this item allows it to Mega Evolve into either Mega Charizard X or Mega Charizard Y.',
+			'Charizard can Mega Evolve into either Mega Charizard X or Mega Charizard Y.',
 	},
 	charizarditey: {
 		name: 'Charizardite Y',
 		shortDesc:
-			'If held by a Charizard, this item allows it to Mega Evolve into either Mega Charizard X or Mega Charizard Y.',
+			'Charizard can Mega Evolve into either Mega Charizard X or Mega Charizard Y.',
 	},
 	chartiberry: {
 		name: 'Charti Berry',
@@ -291,7 +360,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	chesnaughtite: {
 		name: 'Chesnaughtite',
-		shortDesc: 'If held by a Chesnaught, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Chesnaught can Mega Evolve.',
 	},
 	chestoberry: {
 		name: 'Chesto Berry',
@@ -308,17 +377,17 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	chimechite: {
 		name: 'Chimechite',
 		shortDesc:
-			'If held by a Chimecho, this item allows it to Mega Evolve into either Chimecho-Mega or Chimecho-Mega-Y in battle.',
+			'Chimecho can Mega Evolve into either Mega Chimecho or Mega Chimecho Y.',
 	},
 	haxorite: {
 		name: 'Haxorite',
 		shortDesc:
-			'If held by a Haxorus, this item allows it to Mega Evolve into Haxorus-Mega in battle.',
+			'Haxorus can Mega Evolve.',
 	},
 	arbokite: {
 		name: 'Arbokite',
 		shortDesc:
-			'If held by an Arbok, this item allows it to Mega Evolve into either Arbok-Mega-X or Arbok-Mega-Y in battle.',
+			'Arbok can Mega Evolve into either Mega Arbok X or Mega Arbok Y.',
 	},
 	chippedpot: {
 		name: 'Chipped Pot',
@@ -352,7 +421,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	clefablite: {
 		name: 'Clefablite',
-		shortDesc: 'If held by a Clefable, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Clefable can Mega Evolve.',
 	},
 	cloversweet: {
 		name: 'Clover Sweet',
@@ -380,12 +449,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	covertcloak: {
 		name: 'Covert Cloak',
-		desc: "The holder is not affected by the secondary effect of another Pokemon's attack. Attacks with secondary effects that are prevented include those with a chance (even 100%) to paralyze, sleep, freeze, burn, poison, confuse, cause the holder to flinch, cause the holder's stat stages to be lowered, as well as Anchor Shot, Eerie Spell, Fling, Psychic Noise, Salt Cure, Spirit Shackle, Syrup Bomb, and Throat Chop. The effect of Sparkling Aria is prevented if the holder is the only target. Secondary effects added by King's Rock, Razor Fang, and the Poison Touch, Stench, and Toxic Chain Abilities are also prevented against the holder.",
-		shortDesc: "Holder is not affected by the secondary effect of another Pokemon's attack.",
+		shortDesc: 'Blocks secondary effects from attacks, even those with a 100% chance.',
+		desc: 'Blocks secondary effects from other Pokémon’s attacks, even at 100% chance. This includes status, flinching, stat drops, trapping, PP loss and healing restrictions. It also blocks effects from items and abilities such as King’s Rock and Poison Touch. It blocks Sparkling Aria’s effect only when the holder is the sole target.',
 	},
 	crabominite: {
 		name: 'Crabominite',
-		shortDesc: 'If held by a Crabominable, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Crabominable can Mega Evolve.',
 	},
 	crackedpot: {
 		name: 'Cracked Pot',
@@ -418,7 +487,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	darkranite: {
 		name: 'Darkranite',
-		shortDesc: 'If held by a Darkrai, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Darkrai can Mega Evolve.',
 	},
 	dawnstone: {
 		name: 'Dawn Stone',
@@ -441,7 +510,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	delphoxite: {
 		name: 'Delphoxite',
-		shortDesc: 'If held by a Delphox, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Delphox can Mega Evolve.',
 	},
 	destinyknot: {
 		name: 'Destiny Knot',
@@ -449,7 +518,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	diancite: {
 		name: 'Diancite',
-		shortDesc: 'If held by a Diancie, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Diancie can Mega Evolve.',
 	},
 	diveball: {
 		name: 'Dive Ball',
@@ -469,7 +538,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	dragalgite: {
 		name: 'Dragalgite',
-		shortDesc: 'If held by a Dragalge, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Dragalge can Mega Evolve.',
 	},
 	dragonfang: {
 		name: 'Dragon Fang',
@@ -490,7 +559,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	dragoninite: {
 		name: 'Dragoninite',
-		shortDesc: 'If held by a Dragonite, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Dragonite can Mega Evolve.',
 	},
 	dragoniumz: {
 		name: 'Dragonium Z',
@@ -509,7 +578,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	drampanite: {
 		name: 'Drampanite',
-		shortDesc: 'If held by a Drampa, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Drampa can Mega Evolve.',
 	},
 	dreadplate: {
 		name: 'Dread Plate',
@@ -545,7 +614,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	eelektrossite: {
 		name: 'Eelektrossite',
-		shortDesc: 'If held by an Eelektross, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Eelektross can Mega Evolve.',
 	},
 	eeviumz: {
 		name: 'Eevium Z',
@@ -578,7 +647,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	electricmemory: {
 		name: 'Electric Memory',
-		desc: "Holder's Multi-Attack is Electric type. RKS System gives Lightning Rod.",
+		shortDesc: "Holder's Multi-Attack is Electric type. RKS System gives Lightning Rod.",
 	},
 	electriumz: {
 		name: 'Electrium Z',
@@ -586,10 +655,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	elementalseed: {
 		name: 'Elemental Seed',
-		desc: 'If the terrain is a Elemental Terrain, boosts the holder in a unique way. Single use.',
+		shortDesc: 'Triggers once on a matching Elemental field. The effect depends on the field.',
 	},
 	enigmaberry: {
 		name: 'Enigma Berry',
+		shortDesc: 'Heals 1/4 max HP after a super-effective hit. Single use.',
 		desc: 'Restores 1/4 max HP after holder is hit by a supereffective move. Single use.',
 		gen3: {
 			desc: 'No competitive use.',
@@ -601,7 +671,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	excadrite: {
 		name: 'Excadrite',
-		shortDesc: 'If held by an Excadrill, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Excadrill can Mega Evolve.',
 	},
 	expertbelt: {
 		name: 'Expert Belt',
@@ -625,7 +695,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	falinksite: {
 		name: 'Falinksite',
-		shortDesc: 'If held by a Falinks, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Falinks can Mega Evolve.',
 	},
 	fastball: {
 		name: 'Fast Ball',
@@ -633,7 +703,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	feraligite: {
 		name: 'Feraligite',
-		shortDesc: 'If held by a Feraligatr, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Feraligatr can Mega Evolve.',
 	},
 	fightinggem: {
 		name: 'Fighting Gem',
@@ -698,7 +768,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	floettite: {
 		name: 'Floettite',
-		shortDesc: 'If held by an Eternal Flower Floette, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Eternal Flower Floette can Mega Evolve.',
 	},
 	flowersweet: {
 		name: 'Flower Sweet',
@@ -765,7 +835,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	froslassite: {
 		name: 'Froslassite',
-		shortDesc: 'If held by a Froslass, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Froslass can Mega Evolve.',
 	},
 	fullincense: {
 		name: 'Full Incense',
@@ -781,7 +851,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	galladite: {
 		name: 'Galladite',
-		shortDesc: 'If held by a Gallade, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Gallade can Mega Evolve.',
 	},
 	ganlonberry: {
 		name: 'Ganlon Berry',
@@ -793,15 +863,15 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	garchompitez: {
 		name: 'Garchompite Z',
-		shortDesc: 'If held by a Garchomp, this item allows it to Mega Evolve into Mega Garchomp Z.',
+		shortDesc: 'Garchomp can Mega Evolve into Mega Garchomp Z.',
 	},
 	gardevoirite: {
 		name: 'Gardevoirite',
-		shortDesc: 'If held by a Gardevoir, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Gardevoir can Mega Evolve.',
 	},
 	gengarite: {
 		name: 'Gengarite',
-		shortDesc: 'If held by a Gengar, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Gengar can Mega Evolve.',
 	},
 	ghostgem: {
 		name: 'Ghost Gem',
@@ -820,11 +890,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	glalitite: {
 		name: 'Glalitite',
-		shortDesc: 'If held by a Glalie, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Glalie can Mega Evolve.',
 	},
 	glimmoranite: {
 		name: 'Glimmoranite',
-		shortDesc: 'If held by a Glimmora, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Glimmora can Mega Evolve.',
 	},
 	goldbottlecap: {
 		name: 'Gold Bottle Cap',
@@ -836,11 +906,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	megagolisopite: {
 		name: 'Mega Golisopite',
-		shortDesc: 'If held by a regular Golisopod, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'regular Golisopod can Mega Evolve.',
 	},
 	golurkite: {
 		name: 'Golurkite',
-		shortDesc: 'If held by a Golurk, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Golurk can Mega Evolve.',
 	},
 	grassgem: {
 		name: 'Grass Gem',
@@ -867,7 +937,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	greninjite: {
 		name: 'Greninjite',
-		shortDesc: 'If held by a Greninja, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Greninja can Mega Evolve.',
 	},
 	grepaberry: {
 		name: 'Grepa Berry',
@@ -905,7 +975,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	gyaradosite: {
 		name: 'Gyaradosite',
-		shortDesc: 'If held by a Gyarados, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Gyarados can Mega Evolve.',
 	},
 	habanberry: {
 		name: 'Haban Berry',
@@ -920,7 +990,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	hawluchanite: {
 		name: 'Hawluchanite',
-		shortDesc: 'If held by a Hawlucha, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Hawlucha can Mega Evolve.',
 	},
 	healball: {
 		name: 'Heal Ball',
@@ -932,7 +1002,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	heatranite: {
 		name: 'Heatranite',
-		shortDesc: 'If held by a Heatran, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Heatran can Mega Evolve.',
 	},
 	heatrock: {
 		name: 'Heat Rock',
@@ -952,7 +1022,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	heracronite: {
 		name: 'Heracronite',
-		shortDesc: 'If held by a Heracross, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Heracross can Mega Evolve.',
 	},
 	hondewberry: {
 		name: 'Hondew Berry',
@@ -960,7 +1030,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	houndoominite: {
 		name: 'Houndoominite',
-		shortDesc: 'If held by a Houndoom, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Houndoom can Mega Evolve.',
 	},
 	hydreigonite: {
 		name: 'Hydreigonite',
@@ -1039,7 +1109,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	kangaskhanite: {
 		name: 'Kangaskhanite',
-		shortDesc: 'If held by a Kangaskhan, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Kangaskhan can Mega Evolve.',
 	},
 	kasibberry: {
 		name: 'Kasib Berry',
@@ -1076,11 +1146,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	latiasite: {
 		name: 'Latiasite',
-		shortDesc: 'If held by a Latias, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Latias can Mega Evolve.',
 	},
 	latiosite: {
 		name: 'Latiosite',
-		shortDesc: 'If held by a Latios, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Latios can Mega Evolve.',
 	},
 	laxincense: {
 		name: 'Lax Incense',
@@ -1151,7 +1221,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	lopunnite: {
 		name: 'Lopunnite',
-		shortDesc: 'If held by a Lopunny, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Lopunny can Mega Evolve.',
 	},
 	loveball: {
 		name: 'Love Ball',
@@ -1164,12 +1234,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	lucarionite: {
 		name: 'Lucarionite',
 		shortDesc:
-			'If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario in battle.',
+			'Lucario can Mega Evolve.',
 	},
 	lucarionitez: {
 		name: 'Lucarionite Z',
 		shortDesc:
-			'If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario Z in battle.',
+			'Lucario can Mega Evolve into Mega Lucario Z.',
 	},
 	luckypunch: {
 		name: 'Lucky Punch',
@@ -1181,10 +1251,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	lumberry: {
 		name: 'Lum Berry',
+		shortDesc: 'Cures a major status or confusion. Single use.',
 		desc: 'Holder cures itself if it has a non-volatile status or is confused. Single use.',
 	},
 	luminousmoss: {
 		name: 'Luminous Moss',
+		shortDesc: 'A Water hit raises Sp. Def by 1. Single use.',
 		desc: "Raises holder's Sp. Def by 1 stage if hit by a Water-type attack. Single use.",
 	},
 	lunaliumz: {
@@ -1193,19 +1265,21 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	lureball: {
 		name: 'Lure Ball',
-		desc: 'A Poke Ball for catching Pokemon hooked by a Rod when fishing.',
+		shortDesc: 'A Poke Ball for catching Pokemon hooked by a Rod when fishing.',
 	},
 	lustrousglobe: {
 		name: 'Lustrous Globe',
+		shortDesc: 'Palkia gains 20% more power on Water and Dragon attacks.',
 		desc: 'If held by a Palkia, its Water- and Dragon-type attacks have 1.2x power.',
 	},
 	lustrousorb: {
 		name: 'Lustrous Orb',
+		shortDesc: 'Palkia gains 20% more power on Water and Dragon attacks.',
 		desc: 'If held by a Palkia, its Water- and Dragon-type attacks have 1.2x power.',
 	},
 	luxuryball: {
 		name: 'Luxury Ball',
-		desc: 'A comfortable Poke Ball that makes a caught wild Pokemon quickly grow friendly.',
+		shortDesc: 'A comfortable Poke Ball that makes a caught wild Pokemon quickly grow friendly.',
 	},
 	lycaniumz: {
 		name: 'Lycanium Z',
@@ -1213,22 +1287,24 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	machobrace: {
 		name: 'Macho Brace',
+		shortDesc: 'Halves Speed, even with Klutz.',
 		desc: "Holder's Speed is halved. The Klutz Ability does not ignore this effect.",
 	},
 	magicalseed: {
 		name: 'Magical Seed',
-		desc: 'If the terrain is a Magical Terrain, boosts the holder in a unique way. Single use.',
+		shortDesc: 'Triggers once on a matching Magical field. The effect depends on the field.',
 	},
 	magearnite: {
 		name: 'Magearnite',
-		shortDesc: 'If held by a Magearna, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Magearna can Mega Evolve.',
 	},
 	magmarizer: {
 		name: 'Magmarizer',
-		desc: 'Evolves Magmar into Magmortar when traded.',
+		shortDesc: 'Evolves Magmar into Magmortar when traded.',
 	},
 	magnet: {
 		name: 'Magnet',
+		shortDesc: 'Electric attacks deal 20% more damage.',
 		desc: "Holder's Electric-type attacks have 1.2x power.",
 		gen3: {
 			desc: "Holder's Electric-type attacks have 1.1x power.",
@@ -1254,7 +1330,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	malamarite: {
 		name: 'Malamarite',
-		shortDesc: 'If held by a Malamar, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Malamar can Mega Evolve.',
 	},
 	maliciousarmor: {
 		name: 'Malicious Armor',
@@ -1262,7 +1338,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	manectite: {
 		name: 'Manectite',
-		shortDesc: 'If held by a Manectric, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Manectric can Mega Evolve.',
 	},
 	marangaberry: {
 		name: 'Maranga Berry',
@@ -1282,7 +1358,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	mawilite: {
 		name: 'Mawilite',
-		shortDesc: 'If held by a Mawile, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Mawile can Mega Evolve.',
 	},
 	meadowplate: {
 		name: 'Meadow Plate',
@@ -1290,12 +1366,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	medichamite: {
 		name: 'Medichamite',
-		shortDesc: 'If held by a Medicham, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Medicham can Mega Evolve.',
 	},
 	meganiumite: {
 		name: 'Meganiumite',
 		shortDesc:
-			'If held by a Meganium, this item allows it to Mega Evolve into either Meganium-Mega or Meganium-Mega-Y in battle.',
+			'Meganium can Mega Evolve into either Mega Meganium or Mega Meganium Y.',
 	},
 	mentalherb: {
 		name: 'Mental Herb',
@@ -1306,11 +1382,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	meowsticite: {
 		name: 'Meowsticite',
-		shortDesc: 'If held by a Meowstic, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Meowstic can Mega Evolve.',
 	},
 	metagrossite: {
 		name: 'Metagrossite',
-		shortDesc: 'If held by a Metagross, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Metagross can Mega Evolve.',
 	},
 	metalalloy: {
 		name: 'Metal Alloy',
@@ -1346,12 +1422,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	mewtwonitex: {
 		name: 'Mewtwonite X',
 		shortDesc:
-			'If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo X in battle.',
+			'Mewtwo can Mega Evolve into Mega Mewtwo X.',
 	},
 	mewtwonitey: {
 		name: 'Mewtwonite Y',
 		shortDesc:
-			'If held by a Mewtwo, this item allows it to Mega Evolve into Mega Mewtwo Y in battle.',
+			'Mewtwo can Mega Evolve into Mega Mewtwo Y.',
 	},
 	micleberry: {
 		name: 'Micle Berry',
@@ -1486,7 +1562,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	pidgeotite: {
 		name: 'Pidgeotite',
-		shortDesc: 'If held by a Pidgeot, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Pidgeot can Mega Evolve.',
 	},
 	pikaniumz: {
 		name: 'Pikanium Z',
@@ -1502,7 +1578,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	pinsirite: {
 		name: 'Pinsirite',
-		shortDesc: 'If held by a Pinsir, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Pinsir can Mega Evolve.',
 	},
 	pixieplate: {
 		name: 'Pixie Plate',
@@ -1623,7 +1699,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	pyroarite: {
 		name: 'Pyroarite',
-		shortDesc: 'If held by a Pyroar, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Pyroar can Mega Evolve.',
 	},
 	qualotberry: {
 		name: 'Qualot Berry',
@@ -1653,12 +1729,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	raichunitex: {
 		name: 'Raichunite X',
 		shortDesc:
-			'If held by a Raichu, this item allows it to Mega Evolve into Mega Raichu X in battle.',
+			'Raichu can Mega Evolve into Mega Raichu X.',
 	},
 	raichunitey: {
 		name: 'Raichunite Y',
 		shortDesc:
-			'If held by a Raichu, this item allows it to Mega Evolve into Mega Raichu Y in battle.',
+			'Raichu can Mega Evolve into Mega Raichu Y.',
 	},
 	rarebone: {
 		name: 'Rare Bone',
@@ -1767,7 +1843,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	sablenite: {
 		name: 'Sablenite',
-		shortDesc: 'If held by a Sableye, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Sableye can Mega Evolve.',
 	},
 	sachet: {
 		name: 'Sachet',
@@ -1793,19 +1869,19 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	salamencite: {
 		name: 'Salamencite',
-		shortDesc: 'If held by a Salamence, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Salamence can Mega Evolve.',
 	},
 	sceptilite: {
 		name: 'Sceptilite',
-		shortDesc: 'If held by a Sceptile, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Sceptile can Mega Evolve.',
 	},
 	scizorite: {
 		name: 'Scizorite',
-		shortDesc: 'If held by a Scizor, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Scizor can Mega Evolve.',
 	},
 	scolipite: {
 		name: 'Scolipite',
-		shortDesc: 'If held by a Scolipede, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Scolipede can Mega Evolve.',
 	},
 	scopelens: {
 		name: 'Scope Lens',
@@ -1813,11 +1889,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	scovillainite: {
 		name: 'Scovillainite',
-		shortDesc: 'If held by a Scovillain, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Scovillain can Mega Evolve.',
 	},
 	scraftinite: {
 		name: 'Scraftinite',
-		shortDesc: 'If held by a Scrafty, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Scrafty can Mega Evolve.',
 	},
 	seaincense: {
 		name: 'Sea Incense',
@@ -1835,7 +1911,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	sharpedonite: {
 		name: 'Sharpedonite',
-		shortDesc: 'If held by a Sharpedo, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Sharpedo can Mega Evolve.',
 	},
 	shedshell: {
 		name: 'Shed Shell',
@@ -1883,7 +1959,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	skarmorite: {
 		name: 'Skarmorite',
-		shortDesc: 'If held by a Skarmory, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Skarmory can Mega Evolve.',
 	},
 	skullfossil: {
 		name: 'Skull Fossil',
@@ -1895,7 +1971,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	slowbronite: {
 		name: 'Slowbronite',
-		shortDesc: 'If held by a Slowbro, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Slowbro can Mega Evolve.',
 	},
 	smoothrock: {
 		name: 'Smooth Rock',
@@ -1952,7 +2028,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	staraptite: {
 		name: 'Staraptite',
-		shortDesc: 'If held by a Staraptor, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Staraptor can Mega Evolve.',
 	},
 	starfberry: {
 		name: 'Starf Berry',
@@ -1960,7 +2036,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	starminite: {
 		name: 'Starminite',
-		shortDesc: 'If held by a Starmie, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Starmie can Mega Evolve.',
 	},
 	amuletcoin: {
 		name: 'Amulet Coin',
@@ -1979,7 +2055,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	steelixite: {
 		name: 'Steelixite',
-		shortDesc: 'If held by a Steelix, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Steelix can Mega Evolve.',
 	},
 	steelmemory: {
 		name: 'Steel Memory',
@@ -2016,19 +2092,19 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	swampertite: {
 		name: 'Swampertite',
-		desc: 'If held by a Swampert, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Swampert can Mega Evolve.',
 	},
 	sweetapple: {
 		name: 'Sweet Apple',
-		desc: 'Evolves Applin into Appletun when used.',
+		shortDesc: 'Evolves Applin into Appletun when used.',
 	},
 	syntheticseed: {
 		name: 'Synthetic Seed',
-		desc: 'If the terrain is a Synthetic Terrain, boosts the holder in a unique way. Single use.',
+		shortDesc: 'Triggers once on a matching Synthetic field. The effect depends on the field.',
 	},
 	syrupyapple: {
 		name: 'Syrupy Apple',
-		desc: 'Evolves Applin into Dipplin when used.',
+		shortDesc: 'Evolves Applin into Dipplin when used.',
 	},
 	tamatoberry: {
 		name: 'Tamato Berry',
@@ -2036,6 +2112,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	tangaberry: {
 		name: 'Tanga Berry',
+		shortDesc: 'Halves the damage of one super-effective Bug hit.',
 		desc: 'Halves damage taken from a supereffective Bug-type attack. Single use.',
 	},
 	tapuniumz: {
@@ -2044,15 +2121,15 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	tartapple: {
 		name: 'Tart Apple',
-		desc: 'Evolves Applin into Flapple when used.',
+		shortDesc: 'Evolves Applin into Flapple when used.',
 	},
 	telluricseed: {
 		name: 'Telluric Seed',
-		desc: 'If the terrain is a Telluric Terrain, boosts the holder in a unique way. Single use.',
+		shortDesc: 'Triggers once on a matching Telluric field. The effect depends on the field.',
 	},
 	tatsugirinite: {
 		name: 'Tatsugirinite',
-		shortDesc: 'If held by a Tatsugiri, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Tatsugiri can Mega Evolve.',
 	},
 	terrainextender: {
 		name: 'Terrain Extender',
@@ -2060,10 +2137,12 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	thickclub: {
 		name: 'Thick Club',
+		shortDesc: 'Doubles Attack for Cubone and Marowak.',
 		desc: 'If held by a Cubone or a Marowak, its Attack is doubled.',
 	},
 	throatspray: {
 		name: 'Throat Spray',
+		shortDesc: 'Using a sound move raises Sp. Atk by 1. Single use.',
 		desc: "Raises holder's Special Attack by 1 stage after it uses a sound move. Single use.",
 	},
 	thunderstone: {
@@ -2495,7 +2574,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	tyranitarite: {
 		name: 'Tyranitarite',
-		shortDesc: 'If held by a Tyranitar, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Tyranitar can Mega Evolve.',
 	},
 	typhlosionite: {
 		name: 'Typhlosionite',
@@ -2530,11 +2609,11 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	venusaurite: {
 		name: 'Venusaurite',
-		shortDesc: 'If held by a Venusaur, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Venusaur can Mega Evolve.',
 	},
 	victreebelite: {
 		name: 'Victreebelite',
-		shortDesc: 'If held by a Victreebel, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Victreebel can Mega Evolve.',
 	},
 	wacanberry: {
 		name: 'Wacan Berry',
@@ -2618,7 +2697,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	},
 	zeraorite: {
 		name: 'Zeraorite',
-		shortDesc: 'If held by a Zeraora, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Zeraora can Mega Evolve.',
 	},
 	zoomlens: {
 		name: 'Zoom Lens',
@@ -2627,7 +2706,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 	zygardite: {
 		name: 'Zygardite',
 		shortDesc:
-			'If held by a Zygarde in Complete Forme, this item allows it to Mega Evolve in battle.',
+			'Zygarde in Complete Forme can Mega Evolve.',
 	},
 
 	// Gen 2 items
@@ -2691,7 +2770,7 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 
 	crucibellite: {
 		name: 'Crucibellite',
-		shortDesc: 'If held by a Crucibelle, this item allows it to Mega Evolve in battle.',
+		shortDesc: 'Crucibelle can Mega Evolve.',
 	},
 	vilevial: {
 		name: 'Vile Vial',
@@ -2825,3 +2904,7 @@ ItemsText.empoleonitey = {
 	desc: 'Allows Empoleon to Mega Evolve into Mega Empoleon Y.',
 	shortDesc: 'Empoleon: Mega Evolves into Mega Empoleon Y.',
 };
+
+// Keep the complete move names and usage limits in the expanded text.
+ItemsText.ultranecroziumz.shortDesc = 'Dusk Mane or Dawn Wings Necrozma can Ultra Burst, then use its Z-Move with Photon Geyser.';
+ItemsText.lunaliumz.shortDesc = 'Lunala or Dawn Wings Necrozma can turn Moongeist Beam into Menacing Moonraze Maelstrom.';

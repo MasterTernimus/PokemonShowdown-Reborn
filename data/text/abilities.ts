@@ -1841,7 +1841,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	pulsetriad: {
 		name: 'Pulse Triad',
 		desc: 'Hydra Bond + Levitate + Clear Body. On entry, sets Factory Field for 5 turns. Eligible single-target attacks hit three times, it is ungrounded, and opponents cannot lower its stats.',
-		shortDesc: 'Hydra Bond + Levitate + Clear Body; 5-turn Factory Field on entry.',
+		shortDesc: 'Hydra Bond + Levitate + Clear Body; Once per battle, tries to set Factory Field for 3 turns on entry.',
 	},
 	razorreach: {
 		name: 'Razor Reach',
@@ -2182,7 +2182,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	froststalker: {
 		name: 'Frost Stalker',
-		desc: 'Stakeout + Sharpness + Refrigerate. Doubles attacking stats against foes that just entered battle. Slicing moves have 1.5x power except on Cold Eclipse. Eligible Normal moves become Ice with 1.2x power, or 1.5x on Icy and Snowy Mountain fields.',
+		desc: 'Stakeout + Sharpness + Refrigerate.',
 		shortDesc: 'Stakeout + Sharpness + Refrigerate.',
 	},
 	frisk: {
@@ -5081,7 +5081,7 @@ AbilitiesText.agonyflame = {
 AbilitiesText.pulseeruption = {
 	name: 'Pulse Eruption',
 	desc: "Camerupt-Pulse automatically receives Eruption, Snarl, Shadow Ball, and Earth Power in that order. Full Sturdy: OHKO moves fail, and direct move damage cannot KO this Pokemon from full HP. On entry, attempts to create or refresh Super-Heated Terrain for 5 turns, respecting normal field restrictions. Skill Swap fails. At Camerupt-Pulse's fixed 1 HP, Sturdy can prevent repeated direct hits; indirect damage and ability bypass remain effective.",
-	shortDesc: 'Sturdy; 5-turn Super-Heated field on entry; no Skill Swap.',
+	shortDesc: 'Sturdy; Once per battle, tries to set Super-Heated Field for 3 turns. Blocks Skill Swap.',
 };
 
 // Approved October signature follow-ups.
@@ -5312,7 +5312,7 @@ AbilitiesText.desertrift.desc = (AbilitiesText.desertrift.desc || '') +
 	' Its Desert Field creation or refresh is attempted once per battle; switching or ability changes do not reset it. Mountain Rift retains its explicit field-transition exceptions.';
 
 AbilitiesText.pulsewaste.shortDesc =
-	'Muk-Pulse: 5-turn Swamp; Protean + Poison Touch + Regenerator; fixed moves.';
+	'Muk-Pulse: 3-turn Swamp. Protean + Poison Touch + Regenerator; fixed moves.';
 AbilitiesText.pulseblockade.desc = (AbilitiesText.pulseblockade.desc || '') +
 	' Avalugg-Pulse always uses Avalanche, Earthquake, Hammer Arm, and Heavy Slam; it cannot use Recover.';
 AbilitiesText.pulseeruption.desc = (AbilitiesText.pulseeruption.desc || '') +

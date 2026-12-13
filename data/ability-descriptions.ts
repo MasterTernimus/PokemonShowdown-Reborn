@@ -2088,7 +2088,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Attackers are burned after hitting its HP; heals 1/16 HP each turn.',
 	},
 	froststalker: {
-		desc: 'Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Doubles attacking stats against foes that just entered battle. Slicing moves have 1.5x power except on Cold Eclipse. Eligible Normal moves become Ice with 1.2x power, or 1.5x on Icy and Snowy Mountain fields.',
+		desc: 'Attacks use double the offensive stat against targets that entered this turn. Slicing moves have 1.5x power, except on Cold Eclipse. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast.',
 		shortDesc:
 			'Double attacking stats against newly entered targets; Slicing moves have 1.5x power except on Cold Eclipse; Normal moves become Ice with 1.2x power; icy-field boost.',
 	},
@@ -2274,7 +2274,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 	pulsetriad: {
 		desc: "Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Other Pokemon cannot lower its stat stages. On entry, sets Factory Field for 5 turns. Eligible single-target attacks hit three times, it is ungrounded, and opponents cannot lower its stats. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Magnezone-Pulse automatically receives Flash Cannon, Discharge, Recover, and Autotomize in that order.",
 		shortDesc:
-			'Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; Airborne; immune to Ground attacks unless grounded; Other Pokemon cannot lower its stats — 5-turn Factory Field on entry.',
+			'Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; Airborne; immune to Ground attacks unless grounded; Other Pokemon cannot lower its stats — Once per battle, tries to set Factory Field for 3 turns on entry.',
 	},
 	longreach: {
 		desc: 'Removes contact and raises critical-hit rate by one stage. Also raises Accuracy on entry and has field bonuses. No triple critical-hit damage. Keen Eye prevents opposing accuracy drops, ignores evasion boosts and reveals opposing Illusions on activation. Mirror Arena grants +1 accuracy and Laser Focus; shared accuracy entry rewards apply once.',
@@ -2870,7 +2870,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 	},
 	pulseeruption: {
 		desc: "Camerupt-Pulse automatically receives Eruption, Snarl, Shadow Ball, and Earth Power in that order. Full Sturdy: OHKO moves fail, and direct move damage cannot KO it from full HP. On entry, attempts to create or refresh Super-Heated Terrain for 5 turns, respecting normal field restrictions. Skill Swap fails. At Camerupt-Pulse's fixed 1 HP, Sturdy can prevent repeated direct hits; indirect damage and ability bypass remain effective. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Camerupt must be at full HP immediately before Pulse Evolution or it faints before its HP is converted to 1.",
-		shortDesc: '5-turn Super-Heated field on entry; no Skill Swap.',
+		shortDesc: 'Once per battle, tries to set Super-Heated Field for 3 turns. Blocks Skill Swap.',
 	},
 	scrapbreaker: {
 		desc: "Moves ignore bypassable abilities. A connecting Gigaton Hammer removes the target side's Reflect, Light Screen and Aurora Veil before damage. Actual opposing HP damage also grounds the target as Smack Down; Substitute-only damage does not ground it. Normal accuracy, protection and consecutive-use restrictions remain.",

@@ -191,7 +191,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	divineintervention:
 		'Emergency team healing and cleansing with priority recovery and ally protection.',
 	mountainhunger: 'Absorbs Grass for attacking boosts; no hail damage; shorter sleep.',
-	irondominion: 'Entry and Gigantamax activation trigger its stat effects and ally healing.',
+	irondominion: 'Pressure + Mirror Armor. On entry or Gigantamax, heals its ally with Sworn Duty.',
 	astralwatcher:
 		'Reveals opposing Illusions/items; 30% Embargo chance per item holder; +1 status-move priority.',
 	treasuretitan: "Lowers foes' Attack; absorbs Ground; 25% less super-effective damage.",
@@ -213,7 +213,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	eternalflower: '2x damage to Pulse; Grass offenses 1.5x; weakens opposing gimmicks.',
 	ange: 'Ignores abilities/indirect damage; double damage to Pulse; boosts Grass/Fairy; weakens special opposing forms.',
 	fluffyevo: '1.5x off-type move power; attacks bypass type immunities; no powder/weather damage.',
-	riotamp: 'Normal moves become Electric; stronger sound moves spare allies.',
+	riotamp: 'Turns Normal moves Electric. Team sound moves gain 50% power and spare allies. Absorbs Electric.',
 	tyrantdomain: 'Combines the listed abilities.',
 	auroradomain:
 		'Summons hail; Rock/critical-hit protection; stronger Ice moves; field and Veil on fainting.',
@@ -310,7 +310,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'Revives Parasect as Parasite; healing and status recovery; no indirect/weather damage.',
 	pendulumswing: 'Damaging moves cannot miss.',
 	nightmarepulse: November16BalanceDescriptions.nightmarepulse.shortDesc,
-	pulsewaste: 'Once per battle, attempts to set 5-turn Swamp Field; uses a fixed moveset.',
+	pulsewaste: 'Once per battle, tries to set Swamp Field for 3 turns. Uses a fixed moveset.',
 	glacialmass: 'Halves physical and Fire/Ice damage; hail immunity.',
 	riftdancer:
 		'Sun Speed boost; copies dances; stronger Grass moves; once-battle half-HP guard and growing Flower Garden.',
@@ -352,7 +352,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	surgeconduit:
 		'Creates Electric Terrain; absorbs Electric for +1 Sp. Atk; no recoil; 20%/40% less attack damage.',
 	solartrap: 'Automatic Stockpiles/releases; Poison drain; draining moves hurt their user.',
-	pulsetriad: '5-turn Factory Field on entry.',
+	pulsetriad: 'Once per battle, tries to set Factory Field for 3 turns on entry.',
 	razorreach: 'All attacks non-contact; +1 accuracy on entry.',
 	witheringtouch: 'Poison HP hits on already-poisoned foes lower Attack once/turn.',
 	vendetta: 'Critical hits: +12 Attack; one roll per battle; immune to sandstorm and hail damage.',
@@ -468,7 +468,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	darkdominion: 'Dark hits Heal Block surviving foes for 2 turns.',
 	savageresolve: 'Surviving a qualifying foe move while statused gives +1 Speed once per entry.',
 	pulsefiltration: 'Also absorbs Poison moves; transforms Underwater into Murkwater.',
-	pulseeruption: '5-turn Super-Heated field on entry; no Skill Swap.',
+	pulseeruption: 'Once per battle, tries to set Super-Heated Field for 3 turns. Blocks Skill Swap.',
 	scrapbreaker: 'Ignores abilities; Gigaton Hammer removes screens and grounds foes after HP damage.',
 	toxicsignature: 'Poison HP hits lay a first Toxic Spikes layer; ignores stages vs poisoned foes.',
 	wickedweave: 'Successful status moves ready a contact-hit Speed drop through the next turn.',

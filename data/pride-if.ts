@@ -344,7 +344,7 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 		['soulcremation', pride, 'Soul Siphon + Flame Body + Berserk + World in Ashes.'],
 		['sirius', smile, 'Whiplash, Strong Jaw, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],
 		['omenedge', smile, 'Sharpness + Beast Fang + Bloodstained Smile. Bites and slices ready Ill Omen.'],
-		['froststalker', tamer, 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Ice and Dark hits build Cold Snap.'],
+		['froststalker', tamer, 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.'],
 	] as const) {
 		const entry = entries[id];
 		if (!entry?.shortDesc) continue;

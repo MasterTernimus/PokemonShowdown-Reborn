@@ -27299,7 +27299,7 @@ Abilities.blazemastery.shortDesc = 'Striker + Flying STAB + Flame Body.';
 Abilities.blazemastery.desc = 'Includes Striker, grants Flying-type moves STAB, and burns an attacker that makes contact, subject to Flame Body’s usual immunities.';
 Abilities.sunsovereign.shortDesc = 'Infernal Dominion + White Smoke; Drought is its passive.';
 Abilities.sunsovereign.desc = 'Includes Infernal Dominion and White Smoke. Drought is supplied by its passive.';
-Abilities.plasmaeruption.shortDesc = 'Fire/Electric attacks charge its core; Galvanize is its passive.';
+Abilities.plasmaeruption.shortDesc = 'Fire and Electric attacks can swap types. Charge hits heal. Discharge adds damage and flight.';
 Abilities.plasmaeruption.desc = Abilities.plasmaeruption.desc?.replace('Galvanize converts eligible Normal moves to Electric. These attacks can also change to Fire and keep the Galvanize power bonus either way. ', 'Galvanize is supplied by the passive; its power boost remains when Plasma Eruption changes the move to Fire. ');
 
 // Masquerade Bloom keeps its custom seed effect and gains Prankster priority.
