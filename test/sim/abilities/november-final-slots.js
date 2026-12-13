@@ -20,9 +20,24 @@ describe('November final ability slots', () => {
 		q.hp = 1; assert.equal(power(p, q), 133, 'no old extra low-HP multiplier');
 		q.setItem('Sitrus Berry'); assert(!q.eatItem()); assert.equal(q.item, 'sitrusberry');
 	});
-	it('Sylveon replaces Fairy Aura with Aroma Veil and preserves Pixilate', () => {
-		assert.deepEqual(Dex.species.get('sylveon').abilities, { 0: 'Competitive', 1: 'Soothing Presence', H: 'Aroma Veil' });
+	it('Sylveon can use Natural Cure with Pixilate without gaining Aroma Veil', () => {
+		assert.deepEqual(Dex.species.get('sylveon').abilities, { 0: 'Competitive', 1: 'Soothing Presence', H: 'Natural Cure' });
 		assert.deepEqual(Dex.species.get('sylveon').passives, ['pixilate']);
-		const [p, q] = setup('Sylveon', 'Aroma Veil'); assert(!p.addVolatile('taunt', q, Dex.moves.get('taunt')));
+		const ally = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
+			[{ species: 'Sylveon', ability: 'Natural Cure', moves: ['splash'] }, ally], [ally],
+		]);
+		battle.makeChoices('team 12', 'team 1');
+		const p = battle.p1.active[0];
+		assert(p.addVolatile('taunt', battle.p2.active[0], Dex.moves.get('taunt')));
+		assert(p.setStatus('brn'));
+		const hp = p.hp = Math.floor(p.maxhp / 2);
+		battle.makeChoices('switch 2', 'move 1');
+		assert.equal(p.status, '');
+		assert.equal(p.hp, hp + Math.floor(p.baseMaxhp / 8));
+		battle.makeChoices('switch 2', 'move 1');
+		const healthy = p.hp;
+		battle.makeChoices('switch 2', 'move 1');
+		assert.equal(p.hp, healthy, 'Switching without status gives no extra healing');
 	});
 });

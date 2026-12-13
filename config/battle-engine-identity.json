@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "c776e2d6bd2af33cb9bdbe3f18d017e36581a85dba4040735726c66e420db65f",
-  "packageManifestSHA256": "d4cd5c99051cb7a052883cccba54808375af016b43adf8665fc0dd42e31ac719",
-  "mechanicsSHA256": "144a4836bc9fd5bf6ac31bbb94ac9b2f254a3e3742723d1625c11bdeab267f4b",
+  "packageEngineRevision": "cf6492155a13ab1c49ea4548964abb23c787116e0cc1040f96f3deb594873113",
+  "packageManifestSHA256": "c29b069a314dcb49b5aadf0f82ce92ee9764ec9aa6fae6cc5d15b03d8cd03e9e",
+  "mechanicsSHA256": "efb3eca7a55be583ebea0d93fbbe5ab3bfa1ef6680a97cc69029ac91d31478b8",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -799,7 +799,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "fcdb701032e72d6829008011ecb523d70b4edcdb5259fafc5fbf041558872095"
+      "sha256": "2bd400d048b30f3e5d50090e3fde714149ffb202787e62e41ed0bdd003b287ce"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1482,12 +1482,12 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "f543f233152df33a0b9c8990b425349a8d81c727c9d471e2a4a109c3b16017db",
+      "sha256": "80836aa20b02bd070b7711cfab0b6c43c720c4d0ad24edee71904cf90f8f4551",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
       "file": "dist/data/ability-prose-audit.js",
-      "sha256": "4d3467cb4d8775aeb886cabe128eeb7e5dcd92553ebf8b99fda723ddcae7ccd7",
+      "sha256": "47fd1d1a108fa755e879fad210cd83d2f9fc2dcf8536c1ce03975050e9293c9c",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

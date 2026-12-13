@@ -1268,9 +1268,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Airborne; move KOs boost highest stat; once per entry, Heal Bell curing status clears negative Sp. Def.',
 	},
 	soothingpresence: {
-		desc: "Allies take 25% less attack damage; this does not protect the holder. Protects itself and allies from Attract, Disable, Encore, Heal Block, Taunt and Torment. Other allies take 25% less attack damage; this does not reduce the holder's damage taken. The holder and its allies are protected from Attract, Disable, Encore, Heal Block, Taunt, and Torment.",
-		shortDesc:
-			'Allies take 25% less attack damage; Team protection from attraction and move restrictions — Other allies take 25% less attack damage. Holder and allies have Aroma Veil protection.',
+		desc: 'Allies take 25% less attack damage. The user takes normal damage. Aroma Veil shields the user and allies from Attract, Disable, Encore, Heal Block, Taunt and Torment.',
+		shortDesc: 'Allies take 25% less attack damage. Aroma Veil protects the user and allies.',
 	},
 	friendguard: {
 		desc: 'Allies take 25% less attack damage. Once per entry, the holder heals 1/8 max HP after surviving a second FFA attacker in one turn. In singles or the final FFA duel it instead heals 1/16 after an attack drops it from above one quarter HP to one quarter or less.',

@@ -27,11 +27,11 @@ describe('Soothing Presence', () => {
 		battle.makeChoices(...teams.map(t => (t.length === 2 ? 'team 12' : 'team 1')));
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('changes only Sylveon slot 1 and exposes both components', () => {
+	it('keeps Aroma Veil in Soothing Presence and offers Natural Cure separately', () => {
 		assert.deepEqual(Dex.species.get('Sylveon').abilities, {
 			0: 'Competitive',
 			1: 'Soothing Presence',
-			H: 'Aroma Veil',
+			H: 'Natural Cure',
 		});
 		assert(abilityIncludesComponent('Soothing Presence', 'Friend Guard'));
 		assert(abilityIncludesComponent('Soothing Presence', 'Aroma Veil'));

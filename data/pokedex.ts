@@ -15620,7 +15620,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Fairy'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 95, atk: 65, def: 65, spa: 110, spd: 130, spe: 60 },
-		abilities: { 0: 'Competitive', 1: 'Soothing Presence', H: 'Pixilate' },
+		abilities: { 0: 'Competitive', 1: 'Soothing Presence', H: 'Natural Cure' },
 		heightm: 1,
 		weightkg: 23.5,
 		color: 'Pink',
@@ -25342,7 +25342,6 @@ for (const id of ['sandslash', 'sandslashalt', 'sandslashreborn'] as const)
 Pokedex.sandslashalola.abilities = { 0: 'Glacier Claws', 1: 'Slush Rush', H: 'Ice Body' };
 
 Pokedex.umbreon.abilities!['1'] = 'Lunar Ward';
-Pokedex.sylveon.abilities!.H = 'Healer';
 
 Pokedex.aggron.abilities = { 0: 'Lightning Rod', 1: 'Brute Force', H: 'Soundproof' };
 for (const id of ['mimikyu', 'mimikyubusted', 'mimikyutotem', 'mimikyubustedtotem'] as const)
@@ -25480,7 +25479,6 @@ Pokedex.mienshao.abilities!.H = 'Infiltrator';
 Pokedex.pelipper.abilities![1] = 'Rain Dish';
 // Emboar-Ego intentionally shares this ordinary ability table; Reborn and Megas do not.
 Pokedex.emboar.abilities![0] = 'Controlled Fury';
-Pokedex.sylveon.abilities!.H = 'Aroma Veil';
 
 for (const id of ['palafin', 'palafinhero'] as const)
 	Pokedex[id].abilities = { 0: 'Sworn Duty', 1: 'Friend Guard', H: 'Hydration' };

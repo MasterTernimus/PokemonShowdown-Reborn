@@ -258,8 +258,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "This side's Grass types can't have stats lowered or status inflicted by other Pokemon.",
 	},
 	"soothingpresence": {
-		"desc": "Allies take 25% less attack damage; this does not protect the holder. Protects itself and allies from Attract, Disable, Encore, Heal Block, Taunt and Torment. Other allies take 25% less attack damage; this does not reduce the holder's damage taken. The holder and its allies are protected from Attract, Disable, Encore, Heal Block, Taunt, and Torment.",
-		"shortDesc": "Allies take 25% less attack damage; this does not protect the holder.",
+		"desc": "Allies take 25% less attack damage. The user takes normal damage. Aroma Veil shields the user and allies from Attract, Disable, Encore, Heal Block, Taunt and Torment.",
+		"shortDesc": "Allies take 25% less attack damage. Aroma Veil protects the user and allies.",
 	},
 	"fullmetalbody": {
 		"desc": "Prevents other Pokemon from lowering its stat stages.",

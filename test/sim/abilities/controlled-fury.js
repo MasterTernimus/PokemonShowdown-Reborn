@@ -195,12 +195,12 @@ describe('Controlled Fury approved scope and rampages', () => {
 		});
 		assert(!p.hasAbilityOrPassive('overcoat'));
 	});
-	it('Sylveon offers Aroma Veil and retains its Pixilate passive', () => {
-		const [p, q] = setup('Sylveon', 'Aroma Veil');
+	it('Sylveon keeps Aroma Veil through Soothing Presence and retains its Pixilate passive', () => {
+		const [p, q] = setup('Sylveon', 'Soothing Presence');
 		assert.deepEqual(p.species.abilities, {
 			0: 'Competitive',
 			1: 'Soothing Presence',
-			H: 'Aroma Veil',
+			H: 'Natural Cure',
 		});
 		assert.deepEqual(p.getPassives(), ['pixilate']);
 		assert.equal(b.runEvent('BasePower', q, p, Dex.getActiveMove('moonblast'), 120), 120);
