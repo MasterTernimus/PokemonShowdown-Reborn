@@ -1,12 +1,4 @@
-import type { MoveData } from '../sim/dex-moves';
 import type { Signature } from './stone-signatures';
-
-function minimumPower(base: string, minimum: number): NonNullable<MoveData['basePowerCallback']> {
-	return function (user, target, move) {
-		const power = this.dex.moves.get(base).basePowerCallback!.call(this, user, target, move);
-		return typeof power === 'number' ? Math.max(power, minimum) : power;
-	};
-}
 
 function damagesFoe(target: Pokemon, source: Pokemon, move: ActiveMove) {
 	return !source.isAlly(target) && (target.getMoveHitData(move).damage || 0) > 0;
@@ -18,8 +10,13 @@ function higherAttackStat(user: Pokemon): 'atk' | 'spa' {
 
 const furnaceCrash: Signature = {
 	base: 'heatcrash', name: 'Furnace Crash', num: 32934,
-	desc: 'Power scales with the user’s weight relative to its target, with a minimum of 70 power.',
-	changes: { basePowerCallback: minimumPower('heatcrash', 70) },
+	desc: 'Power scales with relative weight. Minimum 70 BP, or 100 BP when Forge is ready.',
+	changes: {
+		basePowerCallback(user, target, move) {
+			const power = this.dex.moves.get('heatcrash').basePowerCallback!.call(this, user, target, move);
+			return typeof power === 'number' ? Math.max(power, user.volatiles.forgeready ? 100 : 70) : power;
+		},
+	},
 };
 
 export const MegaSignaturesWaveThree: Record<string, Signature> = {

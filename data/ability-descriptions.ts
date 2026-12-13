@@ -5184,7 +5184,7 @@ const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
 	primalego: ['Heals adjacent allies on entry and protects the team from move restrictions.', 'hospitality', 'aromaveil'],
 	terraresolve: ['Prevents forced switching and reduces attack damage.', 'suctioncups', 'solidrock'],
 	burningspirit: ['Magma Armor + Flame Body.', 'magmaarmor', 'flamebody'],
-	burningego: ['Magma Armor. Fire/Fighting hits ready a recovery of lost defenses.', 'magmaarmor'],
+	burningego: ['Magma Armor. Fire/Fighting hits reduce recoil, repair drops and guard the next attack.', 'magmaarmor'],
 	queensguard: ['Shed Skin + Intimidate.', 'shedskin', 'intimidate'],
 	shadowcurrent: ['Anticipation + Infiltrator.', 'anticipation', 'infiltrator'],
 	perfectstriker: ['Kicks have 1.4x power. Libero changes its type before it moves.', 'striker', 'libero'],
@@ -5224,7 +5224,7 @@ AbilityDescriptionOverrides.shadowcurrent.desc += ' Mist Pressure counts Water o
 AbilityDescriptionOverrides.wrathshield.shortDesc += ' Block twice to ready a team Reflect.';
 AbilityDescriptionOverrides.wrathshield.desc += ' Bastion Pressure builds when Protect or Bramble Guard fully blocks a damaging enemy attack. The first block heals 1/16 max HP. After two blocks, the next Grass or Fighting attack that damages opposing HP sets Reflect for 3 turns if absent. Switching banks charges.';
 
-AbilityDescriptionOverrides.burningego.desc += ' Forge Pressure builds once per Fire or Fighting move that damages opposing HP. After two such moves, the next qualifying attack restores one lost Defense and Sp. Def stage after the move resolves. Each stat can recover up to neutral. Switching banks progress, and the charge waits if neither defense is lowered.';
+AbilityDescriptionOverrides.burningego.desc += ' Forge Pressure gains one charge per foe damaged by each Fire or Fighting move. Switching saves charges. One charge prevents forced switching and halves recoil. At two, recoil is blocked and Furnace Crash has at least 100 BP. The next Fire or Fighting hit spends both charges after the move, restoring one lost stage each of Atk, Def, Sp. Def and Speed, up to neutral. Tempered Hide then reduces all hits of the next opposing attack by 30% and pauses charging until used or the end of the following turn.';
 
 export const circuitRosterTextIds = [
 	'royalsun', 'silksights', 'pridecall', 'stormcircuit', 'waterbubble', 'vitalcircuit', 'currentcoil', 'livenet',

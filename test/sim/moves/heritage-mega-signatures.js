@@ -74,7 +74,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 
 	it('Furnace Crash keeps Heat Crash’s weight calculation above the 70-power minimum', () => {
 		const { user, target } = start('emboarmega');
-		const move = hit('heatcrash', user, target);
+		const move = user.lastMoveUsed;
 		const normal = Dex.moves.get('heatcrash').basePowerCallback;
 		user.weighthg = 750;
 		for (const weight of [650, 200, 120]) {
@@ -82,6 +82,15 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 			const power = normal.call(battle, user, target, move);
 			assert.equal(move.basePowerCallback.call(battle, user, target, move), Math.max(70, power));
 		}
+		hit('heatcrash', user, target);
+		assert(user.volatiles.forgeready);
+		for (const weight of [650, 200, 120]) {
+			target.weighthg = weight;
+			const power = normal.call(battle, user, target, move);
+			assert.equal(move.basePowerCallback.call(battle, user, target, move), Math.max(100, power));
+		}
+		hit('heatcrash', user, target);
+		assert(user.volatiles.temperedhide && !user.volatiles.forgeready);
 	});
 
 	it('Glacier Glaive keeps guaranteed accuracy but grants opponents a smaller damage bonus until the next action', () => {

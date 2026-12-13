@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "87b42816107adb446366c0fd47b6191d49bac108dea694ca0516d1876df82f7c",
-  "packageManifestSHA256": "8a5f4ceb346ae715df93c5b41c2ba2bf8f0dc9d879d2c8d96841917d13a2a461",
-  "mechanicsSHA256": "ca01e2a4f96b095ba9c7e6ccf80eb3b61cccfc1fa65cf733268d08faebf63dfe",
+  "packageEngineRevision": "d9ac7373ea11beaaf261040f75d411136a7ceccc0140631de5d232b8068dce42",
+  "packageManifestSHA256": "db5bdc07bac6811f79e6f004b9f6c787429be87303ecbdde7d4adeced782d1b7",
+  "mechanicsSHA256": "c47b50c648ec6b5ef3a77189731a4f8893fb27c9c650451a3614781684bdd552",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -515,7 +515,7 @@
     },
     {
       "file": "dist/data/mega-charge-perks.js",
-      "sha256": "b668358d6818ae331caaf6b1b32da5a2a3131079f7eb1b5639ffbc2f10e3e02b"
+      "sha256": "14606a6abf3a2a3e359ac0bd8777e7b2c8716fb41ad9e28c283cf90cc80d1e92"
     },
     {
       "file": "dist/data/mega-hydreigon.js",
@@ -555,7 +555,7 @@
     },
     {
       "file": "dist/data/mega-signatures-wave-three.js",
-      "sha256": "b8fa6fb4903ae0df1dff9ecf450524069ace350390359075d3a03d120ddbbc8c"
+      "sha256": "eab7a0a499a7773cf6eec3f48b89ece5966d3ccd49c40775c23c9ca53695e54e"
     },
     {
       "file": "dist/data/mega-signatures-wave-two.js",
@@ -1027,7 +1027,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "1f8954682ce3a41b30a48f0416c6f72bc3bf0ef4c1b1d07bb453d17caf7881ac"
+      "sha256": "c10a807056724e8a2d4cbdda6153256023c41e38be263d283591b9f53dd1506f"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
@@ -1490,7 +1490,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "dea841e390b60d731902e4a4d28b93d6a031a884439eb3923ce612f4316d5578",
+      "sha256": "9c5bd9234fe0747d1def16f1859b2868dcf6b55f4e20bc6523bd85b2dcc4e49a",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

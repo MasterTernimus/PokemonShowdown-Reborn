@@ -175,7 +175,7 @@ describe('Signature pressure and roster updates', () => {
 		});
 	}
 	for (const form of ['emboarmega', 'emboarmegareborn', 'emboarmegaego']) {
-		it(form + ' banks Forge Pressure and repairs only lost defenses after Close Combat', () => {
+		it(form + ' banks Forge Pressure and repairs only lost stages after Close Combat', () => {
 			const [p, t] = setup(form);
 			assert(p.hasAbility('magmaarmor'));
 			assert(!p.hasAbility('flamebody'));
@@ -187,7 +187,7 @@ describe('Signature pressure and roster updates', () => {
 			hit(p, t, 'ember', { multihit: 3 });
 			assert(p.volatiles.forgecharge);
 			hit(p, t, 'ember');
-			hit(p, t, 'ember');
+			hit(p, t, 'tackle');
 			assert(p.volatiles.forgeready);
 			battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 			battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
@@ -200,9 +200,56 @@ describe('Signature pressure and roster updates', () => {
 			assert.equal(p.boosts.spd, 1);
 			assert.equal(p.boosts.atk, atk);
 			assert.equal(p.boosts.spa, spa);
+			assert(p.volatiles.temperedhide);
 			assert(!p.volatiles.forgeready && !p.volatiles.forgecharge);
 		});
 	}
+	it('Forge counts two Heat Wave targets, repairs four stats and guards a full attack only once', () => {
+		const [p, t, ally] = setup('emboarmega');
+		hit(p, t, 'heatwave');
+		assert(p.volatiles.forgeready && !p.volatiles.temperedhide);
+		p.setBoost({ atk: -2, def: -1, spa: -1, spd: -2, spe: -1 });
+		hit(p, t, 'ember');
+		assert.deepEqual([p.boosts.atk, p.boosts.def, p.boosts.spa, p.boosts.spd, p.boosts.spe], [-1, 0, -1, -1, 0]);
+		assert(p.volatiles.temperedhide && !p.volatiles.forgeready);
+		hit(p, t, 'heatwave');
+		assert(!p.volatiles.forgecharge && !p.volatiles.forgeready);
+		hit(ally, p, 'seismictoss');
+		assert(p.volatiles.temperedhide);
+		p.addVolatile('protect');
+		hit(t, p, 'tackle');
+		p.removeVolatile('protect');
+		assert(p.volatiles.temperedhide);
+		p.hp = p.maxhp;
+		hit(t, p, 'seismictoss', { multihit: 3 });
+		assert.equal(p.maxhp - p.hp, 210);
+		assert(!p.volatiles.temperedhide);
+		hit(t, p, 'seismictoss');
+		assert.equal(p.maxhp - p.hp, 310);
+		hit(p, t, 'ember');
+		assert(p.volatiles.forgecharge);
+	});
+	it('Forge halves recoil, blocks phazing and releases even at neutral stages with no recoil', () => {
+		const [p, t] = setup('emboarmega');
+		hit(p, t, 'ember');
+		hit(t, p, 'roar');
+		assert(!p.forceSwitchFlag && p.volatiles.forgecharge);
+		const hp = t.hp;
+		hit(p, t, 'flareblitz');
+		const recoil = battle.actions.calcRecoilDamage(hp - t.hp, p.lastMoveUsed, p);
+		assert.equal(p.maxhp - p.hp, battle.modify(recoil, 0.5));
+		assert(p.volatiles.forgeready);
+		hit(t, p, 'roar');
+		assert(!p.forceSwitchFlag);
+		const before = p.hp;
+		hit(p, t, 'flareblitz');
+		assert.equal(p.hp, before);
+		assert(p.volatiles.temperedhide && !p.volatiles.forgeready);
+		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
+		assert(p.volatiles.temperedhide);
+		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
+		assert(!p.volatiles.temperedhide);
+	});
 	it('Salamence banks Dragon first, ignores repeat Dragon hits and readies on Aerilate', () => {
 		const [p, t] = setup('salamencemega');
 		hit(p, t, 'dragonclaw');

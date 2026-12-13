@@ -410,7 +410,19 @@ function installAttackSequence(
 ) {
 	const dragonFirst = cycle === 'flight' ? 'jetstreamdragoncharge' : undefined;
 	installPressureBank(ability, charge, ready, dragonFirst);
+	if (cycle === 'forge') {
+		ability.onDragOut = function (holder) {
+			if (holder.volatiles[charge] || holder.volatiles[ready]) return null;
+		};
+		// Recoil resolves before AfterAttackResolved, so use the stage at move start.
+		ability.onDamage = function (damage, holder, source, effect) {
+			if (effect.id !== 'recoil') return;
+			if (holder.volatiles[ready]) return false;
+			if (holder.volatiles[charge]) return this.modify(damage, 0.5);
+		};
+	}
 	ability.onSourceAfterDamageApplied = function (damage, target, holder, move) {
+		if (cycle === 'forge' && holder.volatiles.temperedhide) return;
 		if (damage > 0 && move.effectType === 'Move' && !holder.isAlly(target) && move.category !== 'Status') {
 			(move as PressureAttack).signaturePressureUser = holder;
 			((move as PressureAttack).signatureVictims ||= new Set()).add(target);
@@ -439,8 +451,7 @@ function installAttackSequence(
 			return;
 		}
 		if (cycle === 'forge') {
-			if (holder.boosts.def >= 0 && holder.boosts.spd >= 0) return;
-			for (const stat of ['def', 'spd'] as const) {
+			for (const stat of ['atk', 'def', 'spd', 'spe'] as const) {
 				if (holder.boosts[stat] >= 0) continue;
 				holder.setBoost({ [stat]: holder.boosts[stat] + 1 });
 				this.add('-setboost', holder, stat, holder.boosts[stat], '[from] ability: Burning Ego');
@@ -450,5 +461,6 @@ function installAttackSequence(
 				!holder.side.addSideCondition('tailwind', holder, this.effect)) return;
 		}
 		holder.removeVolatile(ready);
+		if (cycle === 'forge') holder.addVolatile('temperedhide');
 	};
 }
