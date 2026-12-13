@@ -1,4 +1,5 @@
 import { AbilityComponents } from './ability-components';
+import { chargeRaid } from '../sim/gmax-raid';
 import { getAbilityComponentAdditions, skipPassiveComponent } from './passive-ability-cleanup';
 import {
 	SignaturePassiveComponents,
@@ -83,6 +84,7 @@ export function absorbHit(
 				},
 			);
 			if (!applied) continue;
+			if (component === 'lightningrod' && id === 'gigavolt') chargeRaid(target);
 			absorbed = true;
 			break;
 		}

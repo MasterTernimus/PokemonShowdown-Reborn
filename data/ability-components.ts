@@ -1135,3 +1135,8 @@ AbilityComponents.soulcremation.push('worldinashes');
 AbilityComponents.sirius.push('bloodstainedsmile');
 AbilityComponents.omenedge.push('bloodstainedsmile');
 AbilityComponents.froststalker.push('witchbeasttamer');
+AbilityComponents.goldentyrant = ['technician', 'unnerve'];
+AbilityComponents.liquidfortress = ['sheerforce', 'heatproof'];
+AbilityComponents.unseentyrant = ['guts', 'unseenfist'];
+AbilityComponents.endlesstorrent = ['quickfeet', 'unseenfist'];
+AbilityComponents.bakedbliss.push('ripen');

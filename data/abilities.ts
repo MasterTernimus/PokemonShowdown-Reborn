@@ -27650,3 +27650,6 @@ installTechniques(Abilities);
 
 import { installPrideAbilities } from './pride-if';
 installPrideAbilities(Abilities);
+
+import { installRaidAbilities } from './raid-abilities';
+installRaidAbilities(Abilities);

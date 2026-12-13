@@ -25848,3 +25848,8 @@ for (const [id, slot, name] of [
 	const species = Pokedex[id as ID];
 	species.abilities = { ...species.abilities!, [slot]: name };
 }
+
+Pokedex.meowthgmax.abilities = { 0: 'Golden Tyrant' };
+Pokedex.melmetalgmax.abilities = { 0: 'Liquid Fortress' };
+Pokedex.urshifugmax.abilities = { 0: 'Unseen Tyrant' };
+Pokedex.urshifurapidstrikegmax.abilities = { 0: 'Endless Torrent' };

@@ -21,6 +21,7 @@ import { passiveEffect, passiveState, startGainedPassives, thematicPassives } fr
 import { RKSSystemMemoryAbilities } from '../data/rks-system-memory';
 import { SignaturePassiveComponents } from '../data/signature-passive-data';
 import { getGigantamaxForm, getGigantamaxSignature } from './gigantamax';
+import { raidStatus } from './gmax-raid';
 /**
  * Simulator Pokemon
  * Pokemon Showdown - http://pokemonshowdown.com/
@@ -2568,6 +2569,7 @@ export class Pokemon {
 		if (status.id && !this.battle.runEvent('AfterSetStatus', this, source, sourceEffect, status)) {
 			return false;
 		}
+		if (status.id && this.status === status.id && source?.m.raid) raidStatus(this, source);
 		return true;
 	}
 
@@ -3090,6 +3092,7 @@ export class Pokemon {
 			return result;
 		}
 		adaptiveStatus(this, status.id, sourceEffect);
+		if (status.id === 'confusion' && source?.m.raid) raidStatus(this, source, true);
 		if (linkedStatus && source) {
 			if (!source.volatiles[linkedStatus.toString()]) {
 				source.addVolatile(linkedStatus, this, sourceEffect);

@@ -5,6 +5,7 @@ import { updateRelicArmorIndicator } from './relic-armor';
 import { protectsWarnedMove } from './warned-moves';
 import { ShelterConditions } from './shelter-audit-reworks';
 import { JackpotConditions } from './jackpot-salvation';
+import { startRaid } from '../sim/gmax-raid';
 import { resolveForesight } from './foresight-memory';
 
 import { toID } from '../sim/dex-data';
@@ -2302,6 +2303,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 					(pokemon as any).gmaxTransformHealed = true;
 					this.heal(pokemon.baseMaxhp / 10, pokemon, pokemon);
 				}
+				startRaid(pokemon);
 			}
 			pokemon.removeVolatile('minimize');
 			pokemon.removeVolatile('substitute');
@@ -2319,6 +2321,12 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		},
 		onTryAddVolatile(status, pokemon) {
 			if (status.id === 'flinch') return null;
+		},
+		onTryBoost(boost, target, source) {
+			if (!target.m.raid?.barrier || !source || target.isAlly(source)) return;
+			for (const stat of Object.keys(boost) as BoostID[]) {
+				if ((boost[stat] || 0) < 0) delete boost[stat];
+			}
 		},
 		onSourceModifyDamage(damage, source, target, move) {
 			if (move.id === 'behemothbash' || move.id === 'behemothblade' || move.id === 'dynamaxcannon') {
@@ -2918,4 +2926,24 @@ Conditions.freezeframe = {
 		if (damage > 0 && source && !source.isAlly(target) && move.category !== 'Status') target.removeVolatile('freezeframe');
 	},
 	onEnd(target) { this.add('-end', target, 'Freeze Frame', '[silent]'); },
+};
+
+Conditions.raid = { name: 'Raid' };
+Conditions.raidmark = {
+	name: 'Raid Mark', noCopy: true,
+	onStart(target, source) {
+		this.effectState.marks = [{ owner: source, expires: this.turn + 1 }];
+		this.add('-start', target, 'Raid Mark', '[silent]');
+	},
+	onRestart(target, source) {
+		const marks = this.effectState.marks as { owner: Pokemon, expires: number }[];
+		const mark = marks.find(m => m.owner === source);
+		if (mark) mark.expires = this.turn + 1;
+		else marks.push({ owner: source, expires: this.turn + 1 });
+	},
+	onResidual(target) {
+		this.effectState.marks = this.effectState.marks.filter((m: { expires: number }) => m.expires > this.turn);
+		if (!this.effectState.marks.length) target.removeVolatile('raidmark');
+	},
+	onEnd(target) { this.add('-end', target, 'Raid Mark', '[silent]'); },
 };

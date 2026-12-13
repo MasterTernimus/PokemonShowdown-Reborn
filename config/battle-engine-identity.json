@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "1e28fd421de49df8b0988b2147a3b170b99a91cab7519715ab33f3fd55234b09",
-  "packageManifestSHA256": "ae15eeb33af035e035549369ab6de83ddbce6faca500aea9a04d419ab9feef87",
-  "mechanicsSHA256": "730d474046fdaca37dfbce41986f2fbd2afc1300779e4f6ddaddd6b6762ec26f",
+  "packageEngineRevision": "cb19756bd2272d7277aef673957a1241bf93b87e47d9274e7eed1533077c00ce",
+  "packageManifestSHA256": "8ad2b7044f66dac4b9086e71a2d510d4daa61ee45b98c1553e63cced6ab0ee40",
+  "mechanicsSHA256": "6c81344b098ea384f46183c4e8f7c7d29d7f174e8bf7cd68ade0c9e2c36f6909",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "887cfb69770fdcd244b6a7776345d2c1558f3612252762ef067539891f1f2e74"
+      "sha256": "592842f3027e77bf446ba7a01484339b43b9f4c8dcfb49d4f7f821a82d51fa66"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "603b3fdd5525e4ce76f21a6a93da1e74f97ddc5f9064521fef18e51a9cd40acd"
+      "sha256": "9ab77cead8f5650b62541eaf441ae715d342c4f4e5a912a001c5b4d62c2486d8"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -31,7 +31,7 @@
     },
     {
       "file": "dist/data/absorption.js",
-      "sha256": "f6e866a1424adc09d2ccaf7074da090898f8eed98f5270aa5f8ae99129ecbe2a"
+      "sha256": "840f230c29a5a724e406f5bd2e6ecb7a8f90bb24c704982de629b1c4620722e4"
     },
     {
       "file": "dist/data/adaptive-arsenal-approved.js",
@@ -186,6 +186,10 @@
       "sha256": "f62d1c257fab7a3d920e845a07ffb522dbee78cc56b688a8cd4221f49a727e0a"
     },
     {
+      "file": "dist/data/cleanse-ailments.js",
+      "sha256": "44e6516723492ebba4b2f6d0760feb50c2069968efc0869b5d7ecfd47edeb3ff"
+    },
+    {
       "file": "dist/data/combat-sequences.js",
       "sha256": "cb9c7985314f608f4dc1a97dcc379aefca945222005a668f0d06e3d8f381d385"
     },
@@ -195,7 +199,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "df756ef75e8b7bff64787e5003ac892c1eb2e36e4f5101525564c896dd34d3d0"
+      "sha256": "7702bab6712ac79896e459d4b99412c7f42635916b8250167de802aeaa62d002"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -403,7 +407,7 @@
     },
     {
       "file": "dist/data/jackpot-salvation.js",
-      "sha256": "2dd45bd701f44bae5f3b3b3c91e0d22592e4b334a8ea5ebdafb1de3e9be64a2e"
+      "sha256": "cddc0f487d70b46b1420dbcb1ba7e08f241cf0db61e77f0e95cd10cd8983b9c7"
     },
     {
       "file": "dist/data/jirachi-approved.js",
@@ -795,7 +799,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "1e78936d2396ef25cdb7817699edae30e969972fb72976316e7767a8525c9f5f"
+      "sha256": "fcdb701032e72d6829008011ecb523d70b4edcdb5259fafc5fbf041558872095"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -852,6 +856,10 @@
     {
       "file": "dist/data/raging-crowns-approved.js",
       "sha256": "edcbc7b4d3ec9570dad81214508240a986f5314d2a8db46dd6355320f3be75e2"
+    },
+    {
+      "file": "dist/data/raid-abilities.js",
+      "sha256": "3290f97e29ec8045a0761cd3b6f165dfed3e16d2c206e4d0d4a78ae1c79437ed"
     },
     {
       "file": "dist/data/random-doubles-sets.json",
@@ -1099,7 +1107,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "e2651ec22189e7e189e8d2b18fae764d134a72b7bb80b2531353da1f575c90da"
+      "sha256": "65cc75b8e9afd9e01f9012e22afd563ba2ec595b57d0c9cb9207bb537f269b9a"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1267,7 +1275,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "90357497dfa2adab9136d4c6454f46542db93960468026142d74db64b53349b7"
+      "sha256": "6c9eac2a1be404c47ccc47d1f22aa4c1eed7789ec0becf2aac145305c04679ea"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1279,7 +1287,7 @@
     },
     {
       "file": "dist/sim/battle.js",
-      "sha256": "a52e27e3d21ea3fc7acc54fb3814dfbc6ad68baaffbc5570d07fe747b5a91e5a"
+      "sha256": "1721b53f56ff1d5105ebe4e6edb6f97014756327abc919fab6c92a5a0b52a4ca"
     },
     {
       "file": "dist/sim/beast-hunter.js",
@@ -1370,12 +1378,16 @@
       "sha256": "e8fbdf95a73228b8728e425f2a763046fc03bd72ae423c308351b089dea700fb"
     },
     {
+      "file": "dist/sim/gmax-raid.js",
+      "sha256": "dc748a34474b09e453e335f20753978f4f99fb0c8c33334a949df87067f81cb8"
+    },
+    {
       "file": "dist/sim/index.js",
       "sha256": "9f45e9b8f8574c00ceef424ccd84298ce09aab9f17854839767612d38307f4e6"
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "6e79dd4c46c5fd63eabc7210c3a088014761945a812eeed7ad5c9d414df67d45"
+      "sha256": "3ddc99229bcb90c65a0c2ae462793c941f9393769f1f7ce5215e699cb59909f5"
     },
     {
       "file": "dist/sim/prng.js",

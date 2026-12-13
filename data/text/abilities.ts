@@ -5711,7 +5711,7 @@ Object.assign(AbilitiesText, MeloettaDescriptions);
 import { AbilityProseAudit } from '../ability-prose-audit';
 // Description edits must preserve battle messages referenced by other abilities (e.g. Cloud Nine → Air Lock).
 for (const [id, descriptions] of Object.entries(AbilityProseAudit)) {
-	AbilitiesText[id] = { ...AbilitiesText[id], ...descriptions };
+	AbilitiesText[id as ID] = { ...AbilitiesText[id as ID], ...descriptions };
 }
 
 import { MewtwoDescriptions } from '../mewtwo-approved';
@@ -6081,3 +6081,7 @@ for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion'] as const) {
 import { PrideText, addPrideText } from '../pride-if';
 Object.assign(AbilitiesText, PrideText);
 addPrideText(AbilitiesText);
+
+import { RaidAbilityText, raidDescriptions } from '../raid-abilities';
+Object.assign(AbilitiesText, RaidAbilityText);
+raidDescriptions(AbilitiesText);

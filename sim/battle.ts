@@ -13,6 +13,7 @@ import { RipenSeedItems } from '../data/ripen-seeds';
 import { replaceFalseSalvationBoosts } from '../data/jackpot-salvation';
 import { recordFinisherKO } from './finisher-cost';
 import { crossfireReduction, crossfireTier, recordAttack } from './crossfire';
+import { raidDamage, raidResistance, recordRaidHit, tickRaids } from './gmax-raid';
 import { recordResponseHit } from './ffa-responses';
 import { recordRechargeKO } from './recharge';
 import { passiveEffect, passiveState, thematicPassives } from './species-passives';
@@ -3072,8 +3073,16 @@ export class Battle {
 				targetDamage = this.modify(targetDamage, 0.85);
 			}
 			if (directAttack && this.crossfireActive) {
-				const reduction = crossfireReduction(target, crossfireTier(target, source));
+				const tier = crossfireTier(target, source);
+				const reduction = Math.max(crossfireReduction(target, tier), raidResistance(target, attack, tier));
 				if (reduction) targetDamage = this.modify(targetDamage, (100 - reduction) / 100);
+			}
+			if (directAttack && target.m.raid && targetDamage > 0) {
+				targetDamage = raidDamage(target, source, attack, targetDamage);
+				if (!targetDamage) {
+					retVals[i] = 0;
+					continue;
+				}
 			}
 			if (effect.id !== 'struggle-recoil') {
 				// Struggle recoil is not affected by effects
@@ -3120,6 +3129,9 @@ export class Battle {
 				targetDamage = Math.min(targetDamage, Math.max(0, target.hp - 1));
 			}
 			retVals[i] = targetDamage = target.damage(targetDamage, source, effect);
+			if (directAttack && targetDamage > 0 && (target.m.raid || source.m.raid)) {
+				recordRaidHit(target, source, attack);
+			}
 			if (directAttack && target.hp && targetDamage > 0) recordAttack(this, target, source, attack, targetDamage);
 			if (directAttack && targetDamage > 0) recordResponseHit(target, source, attack, targetDamage);
 			recordFinisherKO(this, source, target, effect, targetDamage);
@@ -4182,6 +4194,7 @@ export class Battle {
 				pokemon => [pokemon, pokemon.getUndynamaxedHP()] as const,
 			);
 			this.fieldEvent('Residual');
+			tickRaids(this);
 			adaptiveCheckpoint(this);
 			if (this.field.terrainState.gardenBurnStage) {
 				this.field.terrainState.gardenBurnTurns++;

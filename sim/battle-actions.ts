@@ -1,5 +1,6 @@
 import { dualWieldContext, setDualWieldContext, restoreDualWieldContext } from './dual-wield-power';
 import { finishCorneredAttack } from './crossfire';
+import { finishRaidMove, raidCriticalGuard, raidMarked, raidPower, raidRampage, raidSecondary } from './gmax-raid';
 import { finishResponseMove, shieldSecondary } from './ffa-responses';
 import { recordRegiEntry } from '../data/regi-approved';
 import { takeFarewellGift, resolveFarewellGift } from '../data/field-setter-reductions';
@@ -895,6 +896,7 @@ export class BattleActions {
 		}
 		move = this.battle.runEvent('ModifyType', pokemon, target, move, move);
 		move = this.battle.runEvent('ModifyMove', pokemon, target, move, move);
+		if (move && raidRampage(pokemon)) move.ignoreScreens = true;
 		if (baseTarget !== move.target) {
 			// Heavy Artillery keeps the selected primary when it expands into a spread move.
 			target = move.heavyArtilleryPrimary ?
@@ -1938,6 +1940,7 @@ export class BattleActions {
 				this.secondaries((move as any).starBoxerSecondaryTargets, pokemon, move, move);
 		}
 		finishCorneredAttack(move);
+		finishRaidMove(pokemon, move);
 		finishResponseMove(pokemon, move);
 		// hit is 1 higher than the actual hit count
 		if (hit === 1) return damage.fill(false);
@@ -2619,7 +2622,7 @@ export class BattleActions {
 				const secondaryRoll = this.battle.random(100);
 				// User stat boosts or target stat drops can possibly overflow if it goes beyond 256 in Gen 8 or prior
 				const secondaryOverflow = (secondary.boosts || secondary.self) && this.battle.gen <= 8;
-				let chance = secondary.chance;
+				let chance = raidSecondary(source, secondary.chance);
 				if (
 					((move.id === 'zapcannon' && secondary.status === 'par') ||
 						(move.id === 'dynamicpunch' && secondary.volatileStatus === 'confusion')) &&
@@ -3110,7 +3113,7 @@ export class BattleActions {
 		}
 
 		if (moveHit.crit) {
-			moveHit.crit = this.battle.runEvent('CriticalHit', target, null, move);
+			moveHit.crit = !raidCriticalGuard(target) && this.battle.runEvent('CriticalHit', target, null, move);
 		}
 
 		const dualContext = dualWieldContext(this.battle);
@@ -3220,6 +3223,7 @@ export class BattleActions {
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
+			raidMarked(source, target) ||
 			grandStrategyPrepared(source, target, move) ||
 			((move as any).aimAssistTarget ?
 				(move as any).aimAssistTarget === target :
@@ -3578,6 +3582,7 @@ export class BattleActions {
 		if (!move.isZ && targetIsGmax) {
 			baseDamage = this.battle.modify(baseDamage, 0.9);
 		}
+		if (sourceIsGmax) baseDamage = this.battle.modify(baseDamage, raidPower(pokemon, target, move));
 
 		const bypassProtect = target.getMoveHitData(move).bypassProtect;
 		if (bypassProtect) {

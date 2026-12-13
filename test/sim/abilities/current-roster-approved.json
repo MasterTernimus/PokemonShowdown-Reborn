@@ -334,6 +334,10 @@
     "greninja": {"H":"Infiltrator"}
   },
   "exactSlots": {
+    "meowthgmax": { "0": "Golden Tyrant" },
+    "melmetalgmax": { "0": "Liquid Fortress" },
+    "urshifugmax": { "0": "Unseen Tyrant" },
+    "urshifurapidstrikegmax": { "0": "Endless Torrent" },
     "grimmsnarl": {"0": "Guts", "1": "Prankster", "H": "Frisk"},
     "grimmsnarlazzy": {"0": "Guts", "1": "Prankster", "H": "Frisk"},
     "huntail": {"0": "Swift Swim", "1": "Water Absorb", "H": "Abyssal Fang"},
