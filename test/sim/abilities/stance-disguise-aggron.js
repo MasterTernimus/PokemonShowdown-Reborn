@@ -45,9 +45,9 @@ describe('Approved Aggron Mimikyu and Aegislash', () => {
 		assert.deepEqual(Dex.species.get('aegislashgmax').abilities, { 0: 'Imperial Mandate' });
 		for (const id of ['aegislash', 'aegislashblade'])
 			assert.deepEqual(Dex.species.get(id).abilities, {
-				0: 'Stalwart',
-				1: 'Cursed Body',
-				H: 'Misaligned Stars',
+				0: 'Convergence',
+				1: 'Divine Favor',
+				H: 'Stalwart',
 			});
 	});
 	for (const species of ['Mimikyu', 'Mimikyu-Totem'])

@@ -2,7 +2,7 @@
 const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
-const approved = { ...require('./hoenn-mega-approved.json'), ...require('./sinnoh-unova-mega-approved.json'), sevipermega: 'rivalmalice', haxorusmega: 'twinfang', chandeluremega: 'infiltrator' };
+const approved = { ...require('./hoenn-mega-approved.json'), ...require('./sinnoh-unova-mega-approved.json'), sevipermega: 'rivalmalice', haxorusmega: 'twinfang', chandeluremega: 'cursedbody' };
 let battle;
 function setup(species, ability, doubles = false) {
 	const set = (species = 'Mew', ability = 'No Ability') => ({ species, ability, moves: ['splash', 'tackle', 'protect', 'poisonfang'] });

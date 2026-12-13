@@ -78,7 +78,8 @@ describe('Approved scouting distribution', () => {
 		assert(!p.hasAbility('anticipation'));
 		assert.deepEqual(p.getPassives(), ['omensight']);
 		assert(p.hasAbility('magicbounce'));
-		assert(p.hasAbility('magicguard'));
+		assert(p.hasAbility('disastercall'));
+		assert(!p.hasAbility('magicguard'));
 	});
 	it('Calculated Shot gets one Frisk roll per item holder and retains its Water modifier', () => {
 		const p = setup('Inteleon'), rolls = [];

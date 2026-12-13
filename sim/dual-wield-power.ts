@@ -71,9 +71,9 @@ export function finishDualWieldPower(battle: Battle) {
 export const DualWieldFinalDamageHooks = new Set([
 	'voidpromise', 'corrosiveburn', 'abysssniper', 'freezerburn', 'voidvoice', 'eternalflower', 'neuroforce',
 	'pastelveil', 'queenlymajesty', 'rkssystem', 'sniper', 'tintedlens', 'prismwings', 'spentforce', 'venomignition',
-	'patientmarksman', 'guidinggallop', 'crushingdepths', 'ruinedsky', 'pastelsanctuary',
-	'witchbeasttamer', 'froststalker', 'beastfang', 'omenedge', 'apocalypticflame', 'burningquake',
-	'convergence', 'insight', 'coldlogic', 'frameperfect', 'signaturedrive',
+	'patientmarksman', 'guidinggallop', 'crushingdepths', 'pastelsanctuary',
+	'witchbeasttamer', 'froststalker',
+	'convergence', 'limitless', 'malevolentshrine', 'insight', 'coldlogic', 'frameperfect', 'signaturedrive',
 ]);
 export function dualWieldFinalDamageBoost(
 	battle: Battle, id: string, source: Pokemon, target: Pokemon, move: ActiveMove
@@ -81,17 +81,13 @@ export function dualWieldFinalDamageBoost(
 	const custom = (battle.dex.abilities.get(id) as any).dualWieldDamageBoost;
 	if (typeof custom === 'function') return !!custom.call(battle, source, target, move);
 	switch (id) {
-	case 'convergence': case 'insight': case 'coldlogic':
+	case 'malevolentshrine':
+		return !!(move as ActiveMove & { shrineAttack?: boolean }).shrineAttack;
+	case 'convergence': case 'limitless': case 'insight': case 'coldlogic':
 		return !!(move as ActiveMove & { convergenceAttack?: boolean }).convergenceAttack;
 	case 'frameperfect':
 		return ((move as ActiveMove & { frameMomentum?: number }).frameMomentum ?? 0) > 0;
 	case 'witchbeasttamer': case 'froststalker': return source.m.huntedFoe === target;
-	case 'beastfang': case 'omenedge':
-		return move.category === 'Physical' && !!(move.flags.bite || move.flags.slicing) && target.hasType('Dragon');
-	case 'apocalypticflame':
-		return battle.movehasType(move, 'Steel') && target.hasType(['Flying', 'Dragon']);
-	case 'burningquake':
-		return move.category === 'Physical' && target.hasType('Dragon');
 	case 'corrosiveburn': case 'venomignition':
 		return battle.movehasType(move, 'Fire') && ['psn', 'tox'].includes(target.status);
 	case 'freezerburn': return target.status === 'brn' && battle.movehasType(move, 'Ice');
@@ -105,7 +101,6 @@ export function dualWieldFinalDamageBoost(
 
 	case 'crushingdepths':
 		return move.category === 'Physical' && battle.movehasType(move, 'Steel') && target.boosts.def < 0;
-	case 'ruinedsky': return target.hasType(['Flying', 'Dragon']);
 	case 'rkssystem': {
 		const ability = battle.dex.abilities.get('rkssystem') as any;
 		return ability.memoryAbilities.call(battle, source).some((part: string) =>

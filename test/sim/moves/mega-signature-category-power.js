@@ -60,11 +60,15 @@ describe('Learned category and Technician for Mega signatures', () => {
 		assert(hit() < both);
 	});
 	it('selects the stronger combined category even across power and final damage hooks', () => {
-		const { user, target, hit } = start('zygardemega', 'thousandarrows');
-		target.setType('Dragon');
+		const { user, target, hit } = start('steelixmega', 'irontail');
+		user.storedStats.atk = 100;
+		user.storedStats.spa = 300;
+		target.setBoost({ def: -1 });
 		user.setItem('wiseglasses');
 		const specialBonus = hit();
-		user.setAbility('Burning Quake', null, null, true);
+		assert.equal(user.lastMoveUsed.category, 'Special');
+		assert.equal(user.lastMoveUsed.signatureLearnedCategory, 'Physical');
+		user.setAbility('Crushing Depths', null, null, true);
 		const both = hit();
 		user.takeItem();
 		const physicalBonus = hit();

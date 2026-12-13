@@ -15,9 +15,9 @@ describe('Klefki passive Prankster and Adhesive Armor', () => {
 	}
 	it('has exactly the requested passive and preserves the other selectable slots', () => {
 		assert.deepEqual(Dex.species.get('Klefki').passives, ['prankster']);
-		assert.deepEqual(Dex.species.get('Klefki').abilities, { 0: 'Adhesive Armor', 1: 'Master Key', H: 'Magician' });
+		assert.deepEqual(Dex.species.get('Klefki').abilities, { 0: 'Adhesive Armor', 1: 'Immutable', H: 'Magician' });
 	});
-	for (const ability of ['Adhesive Armor', 'Master Key', 'Magician']) it(ability + ' receives one status-priority boost and no damaging-move boost', () => {
+	for (const ability of ['Adhesive Armor', 'Immutable', 'Magician']) it(ability + ' receives one status-priority boost and no damaging-move boost', () => {
 		const p = start(ability), foe = battle.p2.active[0];
 		assert.equal(battle.runEvent('ModifyPriority', p, foe, Dex.getActiveMove('splash'), 0), 1);
 		assert.equal(battle.runEvent('ModifyPriority', p, foe, Dex.getActiveMove('tackle'), 0), 0);

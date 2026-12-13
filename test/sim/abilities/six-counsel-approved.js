@@ -54,7 +54,7 @@ describe('Six approved Counsel and Psychic follow-ups', () => {
 	});
 	it('has exact replacements and preserves named alternatives and other variants', () => {
 		for (const [id, slots] of Object.entries({
-			sableye: { 0: 'Gem Eye', 1: 'Last Laugh', H: 'Acquired Taste' },
+			sableye: { 0: 'Immutable', 1: 'Last Laugh', H: 'Acquired Taste' },
 			togekiss: { 0: 'Void Omen', 1: 'Pixilate', H: 'Fortunate Wing' },
 			malamar: { 0: 'Contrary', 1: 'Neutralization', H: 'Disorienting Mind' },
 			oranguru: { 0: 'Wise Counsel', 1: 'Primal Tactics', H: 'Symbiosis' },

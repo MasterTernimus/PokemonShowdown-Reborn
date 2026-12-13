@@ -4,8 +4,8 @@ import { applyMegaSignatureCategory } from './form-signatures';
 export const EmpoleonDescriptions = {
 	monarchofice: {
 		shortDesc:
-			'Competitive + Ice STAB/field benefits. 30% frostbite; crits frostbitten foes, then thaws.',
-		desc: 'Includes Competitive. Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness with a 2x weakness for each Fire or Steel typing and a single 0.5x resistance for Water. Other types still count. Deals 10% recoil and ignores target abilities. Remains Water/Steel.',
+			'Ice STAB and field benefits. 30% frostbite; crits frostbitten foes, then thaws.',
+		desc: 'Gains Ice STAB and Ice-type field and weather benefits. Damaging moves have a 30% frostbite chance, subject to normal secondary-effect modifiers. Attacks critically hit frostbitten foes unless critical hits are prevented, then thaw damaged foes after the attack. Wave Crash becomes Crown Crash: Water/Ice effectiveness with a 2x weakness for each Fire or Steel typing and a single 0.5x resistance for Water. Other types still count. Deals 10% recoil and ignores target abilities. Remains Water/Steel.',
 	},
 	emperorsresolve: {
 		shortDesc: 'Flying STAB + Competitive.',
@@ -32,7 +32,6 @@ export function installEmpoleonMegas(abilities: AbilityDataTable) {
 		flags: {},
 		...EmpoleonDescriptions.monarchofice,
 	};
-	composeSelectedAbility(abilities, 'monarchofice', ['competitive'], true);
 	abilities.monarchofice.onImmunity = function (type) {
 		if (type === 'hail') return false;
 		if (

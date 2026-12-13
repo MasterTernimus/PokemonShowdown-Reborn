@@ -60,10 +60,10 @@ describe('Crest Cleave / Sharpness Dual Wield / base weather approval', () => {
 			assert.deepEqual(values, [150, 15]);
 			assert.deepEqual(power(p, q).values, [150, 15]);
 		});
-		it(label + ' keeps Cold Eclipse unboosted at 60% per hit', () => {
+		it(label + ' disables Sharpness on Cold Eclipse but retains other slicing boosts', () => {
 			const [p, q] = setup(species, ability, passives);
 			battle.field.terrain = 'coldeclipseterrain';
-			assert.deepEqual(power(p, q).values, [60, 60]);
+			assert.deepEqual(power(p, q).values, ability === 'Sacred Edge' ? [120, 15] : [60, 60]);
 		});
 		it(label + ' keeps the boosted-first-hit rule in FFA', () => {
 			const [p, q] = setup(species, ability, passives);

@@ -295,12 +295,7 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 		shortDesc:
 			'Dealing HP damage with a Water move heals 1/8 max HP once per turn, without stacking across hits or targets. Normal healing restrictions apply.',
 	},
-	doomwarning: {
-		passive: 'anticipation',
-		desc: 'Reflects eligible status moves and hazards once. On Mirror Arena, reflecting a directly targeted move gives its original user +1 evasion. Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, schedules a special, 140-power Steel Doom Desire against each foe. Its own pending Ill Omen is strengthened on schedule; another delayed attack is postponed two turns.',
-		shortDesc:
-			'Magic Bounce + Magic Guard. Bites and slices foretell a delayed Steel hit.',
-	},
+
 	palmmastery: {
 		passive: 'thickfat',
 		desc: 'Force Palm always inflicts paralysis when it lands, subject to status immunities. Its paralysis becomes a primary effect rather than a secondary roll.',
@@ -573,8 +568,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	sacrededge: {
 		passive: 'sharpness',
-		desc: 'Dual Wield and entry healing for adjacent allies, including the Fairy Tale bonus.',
-		shortDesc: 'Dual Wield and entry healing for adjacent allies, including the Fairy Tale bonus.',
+		desc: 'Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale. Sharpness supplies the slicing multiplier.',
+		shortDesc: 'Divine Favor + Dual Wield. Heals adjacent allies on entry.',
 	},
 });
 
@@ -988,7 +983,7 @@ for (const [id, text] of Object.entries(AuditCleanupDescriptions))
 
 SharedPassiveAbilityDescriptions.witheringshell.passive = 'naturalrecovery';
 
-// Absol's sensing belongs to Omen Sight; Doom Warning retains Magic Bounce and Magic Guard.
+// Absol's sensing belongs to Omen Sight; Doom Warning combines Magic Bounce with Disaster Call.
 SharedPassiveComponents.doomwarning = ['magicbounce'];
 delete SharedPassiveComponentAdditions.doomwarning;
 delete SharedPassiveAbilityDescriptions.doomwarning;

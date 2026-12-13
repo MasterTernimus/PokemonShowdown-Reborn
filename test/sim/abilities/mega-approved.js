@@ -92,7 +92,7 @@ describe('Approved Mega component/passive splits', () => {
 		// No ModifyMove here: isolate the slicing bonus from the independent multi-hit modifier.
 		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 150);
 		battle.field.terrain = 'coldeclipseterrain';
-		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 120);
 	});
 	it('retains selected Limber while Scrappy is passive', () => {
 		const [p] = setup('Lopunny-Mega', 'Unchecked Assault');

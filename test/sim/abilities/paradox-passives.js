@@ -111,8 +111,8 @@ describe('Paradox passives and Farigiraf', () => {
 		battle.runEvent('ModifyMove', p, q, move, move);
 		assert.equal(move.secondaries[0].chance, 20);
 	});
-	it('Slowking-Galar replaces only Telepathy with Own Tempo', () => {
-		assert.deepEqual(Object.values(Dex.species.get('slowkinggalar').abilities), ['Neutralization', 'Own Tempo', 'Regenerator']);
+	it('Slowking-Galar has Sticky Hold alongside Neutralization and Regenerator', () => {
+		assert.deepEqual(Object.values(Dex.species.get('slowkinggalar').abilities), ['Neutralization', 'Sticky Hold', 'Regenerator']);
 	});
 	it('Volt Tackle has no special Electric Terrain multiplier and retains recoil removal', () => {
 		const [p, q] = setup('Mew', 'No Ability');

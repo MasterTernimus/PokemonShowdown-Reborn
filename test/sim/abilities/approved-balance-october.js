@@ -65,7 +65,8 @@ describe('Approved Soul Cremation, Dread Maw and Star Boxer balance', () => {
 		assert(battle.p2.active.every(x => x.volatiles.soulsiphonblock));
 	});
 	it('does not siphon substitutes, allies, residuals or add siphon to native drain', () => {
-		const [p, t] = setup('Soul Cremation', true);
+		// Test the drain component alone. Soul Cremation now bypasses the substitute via World in Ashes.
+		const [p, t] = setup('Soul Siphon', true);
 		p.hp = 1;
 		t.addVolatile('substitute');
 		hit(p, t, 'flamethrower', { basePower: 1 });

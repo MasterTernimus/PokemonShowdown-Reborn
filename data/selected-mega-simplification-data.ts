@@ -56,7 +56,8 @@ export const SelectedExactComponents: { [id: string]: string[] } = {
 	neurotoxin: ['hydrabond', 'regenerator'],
 	surgeconduit: ['lightningrod', 'rockhead'],
 	railguncircuit: ['lightningrod'],
-	enlightenment: ['innerfocus', 'limber'],
+	apophyllmind: ['innerfocus'],
+	enlightenment: ['limber', 'apophyllmind'],
 	stormfright: ['stormpower', 'lightningrod'],
 	apexcleave: ['dualwield', 'moxie'],
 	streettyrant: ['intimidate', 'moldbreaker'],
@@ -187,9 +188,13 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		shortDesc: 'Super-effective protection; one defensive boost/heal per turn.',
 		desc: 'Takes 25% less damage from super-effective attacks. Once per turn, an opposing HP hit gives +1 Defense and heals 1/16 max HP.',
 	},
+	apophyllmind: {
+		shortDesc: 'Inner Focus. Once per entry, a Fighting or Psychic hit cures the user’s status.',
+		desc: 'Kiki’s training at Apophyll prevents flinching and Intimidate. Once per entry, damaging a foe with a Fighting or Psychic move while afflicted cures the user’s major status.',
+	},
 	enlightenment: {
-		shortDesc: 'Inner Focus + Limber. Blocking flinch or paralysis primes Mantra Palm against that foe.',
-		desc: "Prevents flinching and Intimidate's Attack drop. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed. Blocking a foe’s flinch or paralysis focuses on that foe through the end of the next turn. Mantra Palm breaks its Reflect before damage during that time.",
+		shortDesc: 'Limber + Apophyll Mind. Fighting and Psychic hits build Mantra.',
+		desc: 'Limber prevents paralysis and outside Speed drops. Apophyll Mind blocks flinching and Intimidate. Once per entry, damaging a foe with a Fighting or Psychic move while afflicted cures the user’s major status.',
 	},
 	stormfright: {
 		shortDesc: 'Storm Power + Lightning Rod.',

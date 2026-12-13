@@ -1,3 +1,4 @@
+import { disasterAttack } from './fire-emblem-signatures';
 import { installMegaMeters } from './mega-meters';
 import { clearEntryHazards } from './dune-carver';
 import { getShogunRoute } from './samurott-shogun';
@@ -85,13 +86,39 @@ export function resolveAbsolDoom(battle: Battle, holder: Pokemon, id: 'omenedge'
 	}
 }
 
+function installForbiddenKnowledge(tome: AbilityDataTable[ID]) {
+	const charge = 'forbiddenknowledgecharge', ready = 'forbiddenknowledgeready';
+	installPressureBank(tome, charge, ready);
+	const record = tome.onDamagingHit!;
+	tome.onDamagingHit = function (damage, holder, attacker, move) {
+		const known = holder.m.tomeOfAvariceMoves?.length || 0;
+		record.call(this, damage, holder, attacker, move);
+		if (holder.species.id !== 'sableyemega' || !holder.hp || holder.volatiles[ready] ||
+			!(holder.m.tomeOfAvariceMoves?.length > known)) return;
+		holder.addVolatile(holder.removeVolatile(charge) ? ready : charge);
+	};
+	tome.onSourceDamagingHit = function (damage, foe, holder, move) {
+		if (!holder.volatiles[ready] || !holder.hp || !foe.hp || !damage || holder.isAlly(foe) ||
+			move.category === 'Status' || move.flags.futuremove || !this.movehasType(move, ['Dark', 'Ghost'])) return;
+		const recorded: ID[] = holder.m.tomeOfAvariceMoves || [];
+		let drained = 0;
+		for (const slot of foe.moveSlots) {
+			if (slot.pp && recorded.includes(slot.id)) drained += foe.deductPP(slot.id, 2);
+		}
+		if (!drained) return;
+		holder.removeVolatile(ready);
+		this.add('-activate', holder, 'ability: Tome of Avarice');
+		this.add('-message', 'Forbidden Knowledge drained ' + String(drained) + ' PP from ' + foe.name + '’s recorded moves!');
+	};
+}
+
 function installIllOmen(omen: AbilityDataTable[ID]) {
 	installPressureBank(omen, 'illomencharge', 'illomenready');
 	omen.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
-		if (!damage || !holder.hp || holder.isAlly(target) || move.category !== 'Physical' ||
-			!(move.flags.bite || move.flags.slicing) || !countTarget(move, holder, target, 'illomenready')) return;
+		if (!damage || !holder.hp || holder.isAlly(target) || move.category === 'Status' ||
+			!disasterAttack(move) || !countTarget(move, holder, target, 'illomenready')) return;
 		if (holder.volatiles.illomenready) {
-			if (!target.hp || !queueAbsolDoom(this, holder, target, 'Physical', 60)) return;
+			if (!target.hp || !queueAbsolDoom(this, holder, target, move.category, 60)) return;
 			if (target.addVolatile('embargo', holder, this.effect)) target.volatiles.embargo.duration = 2;
 			this.add('-message', holder.name + ' foresaw a disaster in ' + target.name + '’s position!');
 			holder.removeVolatile('illomenready');
@@ -273,6 +300,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 			this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
 		}
 	};
+	installForbiddenKnowledge(abilities.tomeofavarice);
 	installIllOmen(abilities.omenedge);
 	installIllOmen(abilities.doomwarning);
 	installAttackSequence(abilities.burningego, 'forgecharge', 'forgeready', 'forge');

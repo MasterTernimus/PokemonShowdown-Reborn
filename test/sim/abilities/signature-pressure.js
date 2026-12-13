@@ -22,10 +22,35 @@ describe('Signature pressure and roster updates', () => {
 		battle.actions.useMove(move, p, { target: t });
 		battle.clearActiveMove();
 	}
+	for (const [id, category] of [['absolmega', 'Special'], ['absolmegaz', 'Physical']]) {
+		it(id + ' Razor Wind adapts, gets STAB, targets both lower defenses and charges Ill Omen', () => {
+			const [p, foe] = setup(id);
+			const other = battle.p2.active[1];
+			assert(p.hasAbility('disastercall'));
+			foe.boosts.def = 5; other.boosts.spd = 5;
+			battle.randomizer = n => n;
+			hit(p, foe, 'razorwind');
+			assert(p.side.sideConditions.tailwind);
+			assert.equal(p.lastMoveUsed.category, category);
+			assert(p.lastMoveUsed.forceSTAB);
+			assert(foe.hp < foe.maxhp);
+			assert.equal(foe.hp, other.hp);
+			assert(p.volatiles.illomenready);
+			hit(p, foe, 'razorwind');
+			assert(!p.volatiles.illomenready && !p.volatiles.illomencharge);
+			const slot = foe.side.slotConditions.find(s => s.futuremove);
+			assert.equal(slot.futuremove.moveData.category, category);
+			p.side.removeSideCondition('tailwind');
+			const hp = foe.hp;
+			hit(p, foe, 'razorwind');
+			assert.equal(foe.hp, hp);
+			assert(p.volatiles.twoturnmove);
+		});
+	}
 	it('Mega Absol Z banks Ill Omen and disables one surviving foe’s item for two turns', () => {
 		const [p, t, ally] = setup('absolmegaz');
 		const other = battle.p2.active[1];
-		assert(p.hasAbility('beastfang')); assert(p.hasAbility('sharpness')); assert(!p.hasAbility('pressure'));
+		assert(p.hasAbility('disastercall')); assert(p.hasAbility('sharpness')); assert(!p.hasAbility('pressure'));
 		t.setItem('leftovers'); other.setItem('leftovers');
 		hit(p, ally, 'bite'); hit(p, t, 'tackle'); hit(p, t, 'darkpulse');
 		t.addVolatile('protect'); hit(p, t, 'bite'); t.removeVolatile('protect');
@@ -79,7 +104,7 @@ describe('Signature pressure and roster updates', () => {
 			assert(t.hp < hp); assert(!slot.futuremove);
 		});
 	}
-	it('Omen Edge uses Beast Fang’s defense choice and Dragon matchup for physical bites and slices', () => {
+	it('Omen Edge uses Disaster Call’s defense choice without Dragon bonuses for physical bites and slices', () => {
 		const [p, t] = setup('absolmegaz');
 		t.setType('Dragon'); t.boosts.def = 4; t.boosts.spd = -2;
 		for (const id of ['bite', 'slash', 'darkpulse']) {
@@ -87,8 +112,8 @@ describe('Signature pressure and roster updates', () => {
 			battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, p, t, move, move);
 			if (id === 'darkpulse') { assert(!move.overrideDefensiveStat); continue; }
 			assert.equal(move.overrideDefensiveStat, 'spd');
-			assert.equal(t.runEffectiveness(move), 1);
-			assert.equal(battle.runEvent('ModifyDamage', p, t, move, 1000), 1300);
+			assert.equal(t.runEffectiveness(move), 0);
+			assert.equal(battle.runEvent('ModifyDamage', p, t, move, 1000), 1000);
 		}
 	});
 	for (const [form, move, charge, ready] of [

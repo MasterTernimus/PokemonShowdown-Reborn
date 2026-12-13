@@ -38,7 +38,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 	for (const [species, slot] of [
 		['Typhlosion-Hisui', 'H'], ['Gengar-Mega', '0'], ['Banette-Mega', '0'], ['Banette-Mega-Z', '0'],
 		['Froslass-Mega', '0'], ['Dragapult', '1'], ['Wishiwashi-Sevii', '0'], ['Starmie-Mega', '0'],
-		['Spiritomb', 'H'], ['Aegislash', 'H'], ['Mimikyu', '1'],
+		['Spiritomb', 'H'], ['Mimikyu', '1'],
 	]) {
 		it(species + ' announces the stars on entry and blocks repeated opposing moves', () => {
 			const ability = Dex.species.get(species).abilities[slot];
@@ -60,7 +60,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 	it('keeps the new slots through stance, disguise and schooling changes', () => {
 		for (const species of ['mimikyubusted', 'mimikyutotem', 'mimikyubustedtotem'])
 			assert.equal(Dex.species.get(species).abilities[1], 'Misaligned Stars');
-		assert.equal(Dex.species.get('aegislashblade').abilities.H, 'Misaligned Stars');
+		assert.equal(Dex.species.get('aegislashblade').abilities[1], 'Divine Favor');
 		assert.deepEqual(Dex.species.get('wishiwashiseviischooling').passives, ['misalignedstars']);
 		assert.deepEqual(Dex.species.get('dragapultgmax').passives, ['levitate']);
 	});

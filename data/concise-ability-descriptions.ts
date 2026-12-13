@@ -579,8 +579,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Friend Guard + Healer; once/entry, rescues self or an adjacent ally crossing half HP with 1/4 healing.",
 	},
 	"apocalypticflame": {
-		"desc": "Steel moves are super effective against Dragon targets and deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).",
-		"shortDesc": "Steel is super effective against Dragons; single-target hits weaken the foe’s next attack by 30%.",
+		"desc": "A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).",
+		"shortDesc": "Single-target hits weaken the foe’s next attack by 30%.",
 	},
 	"rupturedheaven": {
 		"desc": "Sharpness boosts slicing moves by 1.5, except on Cold Eclipse Terrain. Only slicing moves become non-contact. Other contact moves remain contact moves.",
@@ -639,8 +639,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Liquid Ooze; Poison attacks have 1.3x power.",
 	},
 	"royalpresence": {
-		"desc": "Pressure and Unnerve. Opposing moves targeting it cost extra PP (2 extra in Midnight Zone); entry lowers opposing Defense and Sp. Def, and Underwater becomes Midnight Zone. Unnerve prevents opposing berry use and has its field effects. Outside Cold Eclipse, its Defense and Sp. Def drop is attempted only once per opposing Pokemon per battle for each Pressure user. Switching, Transform and ability loss or regain do not reset that allowance; a blocked or reflected attempt spends it. Cold Eclipse has repeatable -2 drops on entry and neither spends nor resets the ordinary allowance.",
-		"shortDesc": "Pressure + Unnerve.",
+		"desc": "Targeting it costs 1 extra PP (2 in Midnight Zone). Entry lowers foes' Defense and Sp. Def by 1 once per foe per battle, or by 2 every entry on Cold Eclipse. Underwater becomes Midnight Zone. Blocks critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats.",
+		"shortDesc": "Pressure + Battle Armor.",
 	},
 	"hivesanctuary": {
 		"desc": "Sweet Veil prevents sleep and Yawn on the holder and its allies, including Rest, without curing sleep. Friend Guard reduces attack damage to allies by 25%; it does not reduce damage to the holder.",

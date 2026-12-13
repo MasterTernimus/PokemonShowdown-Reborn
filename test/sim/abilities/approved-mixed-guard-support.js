@@ -103,7 +103,7 @@ describe('Approved mixed attacker and guardian abilities', () => {
 		assert.deepEqual(holder.species.abilities, {
 			0: 'Dual Wield',
 			1: 'Blade Guardian',
-			H: 'Inner Focus',
+			H: 'Divine Favor',
 			S: 'Ruptured Heaven',
 		});
 		assert.equal(holder.hasAbility('swornduty'), true);

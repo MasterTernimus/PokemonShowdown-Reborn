@@ -127,7 +127,7 @@ describe('Approved eleven-species batch', () => {
 
 	it('keeps current selectable slots separate from native passives', () => {
 		for (const [id, slot, name] of [
-			['slowkinggalar', '1', 'Own Tempo'],
+			['slowkinggalar', '1', 'Sticky Hold'],
 			['charizard', '1', 'Rivalry'],
 			['blastoise', 'H', 'Hydration'],
 			['gengar', '1', 'Haunting Presence'],

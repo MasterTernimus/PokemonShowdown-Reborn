@@ -919,7 +919,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Raichu',
 		types: ['Electric'],
 		baseStats: { hp: 60, atk: 90, def: 55, spa: 90, spd: 80, spe: 120 },
-		abilities: { 0: 'Static', 1: 'Grounding Tail', H: 'Lightning Rod' },
+		abilities: { 0: 'Quick Feet', 1: 'Grounding Tail', H: 'Lightning Rod' },
 		heightm: 0.8,
 		weightkg: 30,
 		color: 'Yellow',
@@ -1575,7 +1575,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Persian',
 		types: ['Normal', 'Fairy'],
 		baseStats: { hp: 80, atk: 105, def: 70, spa: 120, spd: 70, spe: 125 },
-		abilities: { 0: 'Competitive', 1: 'Technician', H: 'Gilded Grace' },
+		abilities: { 0: 'Immutable', 1: 'Technician', H: 'Gilded Grace' },
 		heightm: 1,
 		weightkg: 32,
 		color: 'Yellow',
@@ -4902,7 +4902,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Galar',
 		types: ['Poison', 'Psychic'],
 		baseStats: { hp: 95, atk: 65, def: 80, spa: 110, spd: 110, spe: 30 },
-		abilities: { 0: 'Neutralization', 1: 'Own Tempo', H: 'Regenerator' },
+		abilities: { 0: 'Neutralization', 1: 'Sticky Hold', H: 'Regenerator' },
 		heightm: 1.8,
 		weightkg: 79.5,
 		color: 'Pink',
@@ -6728,7 +6728,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Sableye',
 		types: ['Dark', 'Ghost'],
 		baseStats: { hp: 70, atk: 75, def: 80, spa: 65, spd: 70, spe: 50 },
-		abilities: { '0': 'Gem Eye', '1': 'Last Laugh', H: 'Acquired Taste' },
+		abilities: { '0': 'Immutable', '1': 'Last Laugh', H: 'Acquired Taste' },
 		heightm: 0.5,
 		weightkg: 11,
 		color: 'Purple',
@@ -6849,7 +6849,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Medicham',
 		types: ['Fighting', 'Psychic'],
 		baseStats: { hp: 80, atk: 100, def: 75, spa: 60, spd: 75, spe: 80 },
-		abilities: { 0: 'Pure Power', 1: 'Unburden', H: 'Limber' },
+		abilities: { 0: 'Limber', 1: 'Telepathy', H: 'Apophyll Mind' },
 		heightm: 1.3,
 		weightkg: 31.5,
 		color: 'Red',
@@ -7907,8 +7907,8 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		num: 359,
 		name: 'Absol',
 		types: ['Dark', 'Fairy'],
-		baseStats: { hp: 65, atk: 130, def: 65, spa: 75, spd: 65, spe: 100 },
-		abilities: { 0: 'Pressure', 1: 'Beast Fang', H: 'Magic Bounce' },
+		baseStats: { hp: 65, atk: 105, def: 65, spa: 100, spd: 65, spe: 100 },
+		abilities: { 0: 'Pressure', 1: 'Disaster Call', H: 'Magic Bounce' },
 		heightm: 1.2,
 		weightkg: 47,
 		color: 'White',
@@ -10342,7 +10342,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Psychic', 'Fighting'],
 		gender: 'M',
 		baseStats: { hp: 75, atk: 125, def: 65, spa: 60, spd: 115, spe: 100 },
-		abilities: { 0: 'Dual Wield', 1: "Knight's Guard", H: 'Inner Focus' },
+		abilities: { 0: 'Dual Wield', 1: "Knight's Guard", H: 'Divine Favor' },
 		heightm: 1.6,
 		weightkg: 52,
 		color: 'White',
@@ -13223,7 +13223,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel'],
 		gender: 'N',
 		baseStats: { hp: 40, atk: 55, def: 70, spa: 45, spd: 60, spe: 30 },
-		abilities: { 0: 'Plus', 1: 'Minus', H: 'Clear Body' },
+		abilities: { 0: 'Plus', 1: 'Sturdy', H: 'Clear Body' },
 		heightm: 0.3,
 		weightkg: 21,
 		color: 'Gray',
@@ -13236,7 +13236,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel'],
 		gender: 'N',
 		baseStats: { hp: 60, atk: 80, def: 95, spa: 70, spd: 85, spe: 50 },
-		abilities: { 0: 'Plus', 1: 'Minus', H: 'Clear Body' },
+		abilities: { 0: 'Plus', 1: 'Sturdy', H: 'Clear Body' },
 		heightm: 0.6,
 		weightkg: 51,
 		color: 'Gray',
@@ -13501,7 +13501,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Ice', 'Ghost'],
 		gender: 'N',
 		baseStats: { hp: 80, atk: 50, def: 65, spa: 100, spd: 135, spe: 105 },
-		abilities: { 0: 'Levitate', 1: 'Mirror Armor', H: 'Purifying Frost' },
+		abilities: { 0: 'Levitate', 1: 'Mirror Armor', H: 'Immutable' },
 		heightm: 1.1,
 		weightkg: 148,
 		color: 'Blue',
@@ -20367,7 +20367,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Wyrdeer',
 		types: ['Normal', 'Psychic'],
 		baseStats: { hp: 103, atk: 105, def: 82, spa: 105, spd: 85, spe: 70 },
-		abilities: { 0: 'Intimidate', 1: 'Magic Guard', H: 'Hisuian Path' },
+		abilities: { 0: 'Intimidate', 1: 'Magic Guard', H: 'Hisuian Path', S: 'Limitless' },
 		heightm: 1.8,
 		weightkg: 95.1,
 		color: 'Gray',
@@ -24767,7 +24767,7 @@ for (const [id, abilities] of Object.entries({
 Object.assign(Pokedex.tinkaton.abilities!, { '0': 'Scrapbreaker' });
 Object.assign(Pokedex.grafaiai.abilities!, { '1': 'Toxic Signature' });
 Object.assign(Pokedex.grimmsnarl.abilities!, { '0': 'Wicked Weave' });
-Object.assign(Pokedex.klefki.abilities!, { '0': 'Vault Keeper', '1': 'Master Key' });
+Object.assign(Pokedex.klefki.abilities!, { '0': 'Vault Keeper', '1': 'Immutable' });
 Object.assign(Pokedex.kleavor.abilities!, { '0': 'Flint Fracture' });
 Object.assign(Pokedex.glalie.abilities!, { '1': 'Frozen Feast' });
 Object.assign(Pokedex.chimecho.abilities!, { '1': 'Restorative Chime', H: 'Dissonant Chime' });
@@ -24807,9 +24807,6 @@ Pokedex.vespiquen.abilities![0] = 'Royal Escort';
 Pokedex.greninja.abilities![0] = 'Liquid Arsenal';
 Pokedex.chesnaught.abilities!.H = "Knight's Reprisal";
 Pokedex.ninetalesalola.abilities!.H = 'Void Sanctum';
-Pokedex.raichu.abilities![0] = 'Charged Tail';
-
-Pokedex.slowkinggalar.abilities!['1'] = 'Eldritch Remedy';
 
 Pokedex.charizard.abilities!['1'] = 'Infernal Dominion';
 
@@ -25074,9 +25071,7 @@ Pokedex.avalugg.abilities!['0'] = 'Scrappy';
 Pokedex.cursola.abilities!['0'] = 'Cursed Body';
 Pokedex.veluza.abilities!['E'] = 'Unburden';
 
-Pokedex.slowkinggalar.abilities!['1'] = 'Own Tempo';
 Pokedex.mrmime.abilities!['1'] = 'Soundproof';
-Pokedex.raichu.abilities!['0'] = 'Static';
 Pokedex.fearow.abilities!['0'] = 'Keen Eye';
 Pokedex.kingler.abilities!['1'] = 'Hyper Cutter';
 Pokedex.cloyster.abilities!['H'] = 'Shell Armor';
@@ -25131,6 +25126,8 @@ Pokedex.sirfetchd.abilities!['S'] = 'Ruined Sky';
 // Approved Fire Emblem choices; distinct forms retain their own kits.
 Pokedex.tinkaton.abilities!['1'] = 'Apocalyptic Flame';
 Pokedex.gallade.abilities!['S'] = 'Ruptured Heaven';
+Pokedex.leavanny.abilities!.S = 'Divine Favor';
+Pokedex.ceruledge.abilities!.S = 'Divine Favor';
 Pokedex.skarmory.abilities!['H'] = 'Burning Quake';
 Pokedex.corviknight.abilities!['S'] = 'Burning Quake';
 // Independent regional record: unresolved abilities and evolution are deliberately omitted.
@@ -25347,7 +25344,7 @@ Pokedex.aggron.abilities = { 0: 'Lightning Rod', 1: 'Brute Force', H: 'Soundproo
 for (const id of ['mimikyu', 'mimikyubusted', 'mimikyutotem', 'mimikyubustedtotem'] as const)
 	Pokedex[id].abilities = { 0: 'Cursed Body', 1: 'Misaligned Stars', H: 'Infiltrator' };
 for (const id of ['aegislash', 'aegislashblade'] as const)
-	Pokedex[id].abilities = { 0: 'Stalwart', 1: 'Cursed Body', H: 'Misaligned Stars' };
+	Pokedex[id].abilities = { 0: 'Convergence', 1: 'Divine Favor', H: 'Stalwart' };
 
 Pokedex.hydreigon.abilities = { 0: 'Intimidate', 1: 'Puppet Strings', H: 'Dark Aura' };
 

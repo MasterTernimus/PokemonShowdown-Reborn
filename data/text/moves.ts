@@ -5275,7 +5275,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	razorwind: {
 		name: 'Razor Wind',
-		desc: "Has a higher chance for a critical hit. This attack charges on the first turn and executes on the second. On the charge turn, it creates Tailwind for 2 turns, with normal field interactions. If Tailwind is already active on the user's side, the move completes in one turn. If the user is holding a Power Herb, the move completes in one turn.",
+		desc: "Absol and its Megas use their higher attacking stat and gain STAB. High critical-hit chance. This attack charges on the first turn and executes on the second. On the charge turn, it creates Tailwind for 2 turns, with normal field interactions. If Tailwind is already active on the user's side, the move completes in one turn. If the user is holding a Power Herb, the move completes in one turn.",
 		shortDesc: 'Charges with 2-turn Tailwind; fires immediately in Tailwind.',
 		gen4: {
 			desc: 'Has a higher chance for a critical hit. This attack charges on the first turn and executes on the second.',

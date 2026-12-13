@@ -205,10 +205,11 @@ describe('Mega signature move effects', () => {
 		const { user, foe } = start('Empoleon-Mega-Y', 'flashcannon');
 		foe.boosts.atk = foe.boosts.spa = 2;
 		const move = use('flashcannon', user, foe);
-		assert.equal(move.basePower, 85);
+		assert.equal(move.basePower, 90);
+		assert(move.secondaries.some(effect => effect.chance === 10 && effect.boosts?.spd === -1));
 		assert.equal(Dex.moves.get('Crest Cannon').basePower, move.basePower);
 		assert(move.flags.pulse);
-		assert.equal(move.secondaries, null);
+		assert.equal(move.secondaries.length, 1);
 		assert.deepEqual([foe.boosts.atk, foe.boosts.spa], [1, 2]);
 		use('flashcannon', user, foe);
 		assert.deepEqual([foe.boosts.atk, foe.boosts.spa], [1, 1]);

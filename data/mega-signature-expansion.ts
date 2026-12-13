@@ -94,9 +94,9 @@ export const MegaSignatureExpansion: Record<string, Signature> = {
 	},
 	empoleonmegay: {
 		base: 'flashcannon', name: 'Crest Cannon', num: 32827,
-		desc: 'Removes one stage from the foe’s larger positive Attack or Sp. Atk boost. Ties favor Attack.',
+		desc: 'Removes one stage from the foe’s larger positive Attack or Sp. Atk boost. Ties favor Attack. Also has a 10% chance to lower Sp. Def.',
 		changes: {
-			basePower: 85, secondary: null,
+			basePower: 90,
 			onAfterHit(target, source, move) {
 				if (source.isAlly(target)) return;
 				const stat = target.boosts.atk >= target.boosts.spa ? 'atk' : 'spa';

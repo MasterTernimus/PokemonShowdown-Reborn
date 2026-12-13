@@ -1752,8 +1752,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	doomwarning: {
 		name: 'Doom Warning',
-		desc: 'This Pokemon has Magic Bounce and Magic Guard. When it faints, Doom Desire is cast on every opposing Pokemon.',
-		shortDesc: 'Magic Bounce + Magic Guard; faint casts Doom Desire.',
+		...AbilityDescriptionOverrides.doomwarning,
 	},
 	perfectego: {
 		name: 'Perfect Ego',
@@ -5493,6 +5492,7 @@ for (const id of ['ultraego', 'burningego', 'perfectego', 'unleashedego', 'prima
 
 AbilitiesText.ruinedsky = { name: 'Ruined Sky', ...AbilityDescriptionOverrides.ruinedsky };
 for (const [id, name] of Object.entries({
+	disastercall: 'Disaster Call',
 	apocalypticflame: 'Apocalyptic Flame',
 	rupturedheaven: 'Ruptured Heaven',
 	burningquake: 'Burning Quake',
@@ -6085,3 +6085,16 @@ addPrideText(AbilitiesText);
 import { RaidAbilityText, raidDescriptions } from '../raid-abilities';
 Object.assign(AbilitiesText, RaidAbilityText);
 raidDescriptions(AbilitiesText);
+
+import { favorText, sacredFavorText } from '../divine-favor';
+AbilitiesText.divinefavor = favorText;
+Object.assign(AbilitiesText.sacrededge, sacredFavorText);
+
+import { limitlessText, mirroredText } from '../mirrored-techniques';
+Object.assign(AbilitiesText, mirroredText);
+for (const id of ['coldlogic', 'insight'] as const) {
+	AbilitiesText[id] = {
+		...AbilitiesText[id], name: id === 'coldlogic' ? 'Cold Logic' : 'Insight',
+		...limitlessText(id, AbilityDescriptionOverrides[id].desc),
+	};
+}

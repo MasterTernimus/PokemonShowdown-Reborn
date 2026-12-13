@@ -17225,6 +17225,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 10,
 		priority: 0,
 		flags: { charge: 1, protect: 1, mirror: 1, metronome: 1, nosleeptalk: 1, failinstruct: 1 },
+		onModifyMove(move, user) {
+			if (user.species.baseSpecies !== 'Absol') return;
+			useHigherOffensiveStat(user, move);
+			move.forceSTAB = true;
+		},
 		onTryMove(attacker, defender, move) {
 			if (this.field.isTerrain('skyterrain')) {
 				attacker.removeVolatile(move.id);

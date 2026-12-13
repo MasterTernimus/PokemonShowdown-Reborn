@@ -166,7 +166,7 @@ describe('Approved Vespiquen stance and packages', () => {
 		assert.equal(battle.runEvent('ModifyDamage', q, p.side.active[1], m, 100), 75);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 100);
 	});
-	it('Royal Presence retains Pressure per-identity budget and Midnight PP, plus Unnerve', () => {
+	it('Royal Presence retains Pressure per-identity budget and Midnight PP, plus Battle Armor', () => {
 		const [p, q] = setup('Vespiquen', 'Royal Presence');
 		assert.equal(q.boosts.def, -1);
 		assert.equal(q.boosts.spd, -1);
@@ -177,6 +177,7 @@ describe('Approved Vespiquen stance and packages', () => {
 		battle.field.terrain = 'midnightzoneterrain';
 		assert.equal(battle.runEvent('DeductPP', p, q, Dex.getActiveMove('tackle')), 2);
 		q.setItem('Sitrus Berry');
-		assert(!q.eatItem());
+		assert(q.eatItem());
+		assert.equal(p.getAbility().onCriticalHit, false);
 	});
 });

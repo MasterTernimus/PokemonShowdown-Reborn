@@ -1,6 +1,5 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { skipPassiveComponent } from './passive-ability-cleanup';
-import { PressureLimitText } from './pressure-memory';
 
 /** Passive budgets survive active ability replacement; other users retain their existing state. */
 export function accumulationState(pokemon: Pokemon): any {
@@ -31,10 +30,8 @@ export const SwalotVespiquenDescriptions = {
 	},
 	royalpresence: {
 		name: 'Royal Presence',
-		shortDesc: 'Full local Pressure + Unnerve.',
-		desc:
-			'Full local Pressure and Unnerve. Opposing moves targeting it cost extra PP (2 extra in Midnight Zone); entry lowers opposing Defense and Sp. Def, and Underwater becomes Midnight Zone. Unnerve prevents opposing berry use and retains its field effects.' +
-			PressureLimitText,
+		shortDesc: 'Pressure + Battle Armor.',
+		desc: "Targeting it costs 1 extra PP (2 in Midnight Zone). Entry lowers foes' Defense and Sp. Def by 1 once per foe per battle, or by 2 every entry on Cold Eclipse. Underwater becomes Midnight Zone. Blocks critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats.",
 	},
 	hivesanctuary: {
 		name: 'Hive Sanctuary',
@@ -70,13 +67,13 @@ export function installSwalotVespiquen(abilities: AbilityDataTable) {
 	};
 	abilities.royalpresence = {
 		...abilities.pressure,
-		...abilities.unnerve,
+		...abilities.battlearmor,
 		name: 'Royal Presence',
 		num: abilities.royalescort.num,
 		rating: 4,
 		onStart(pokemon) {
 			abilities.pressure.onStart!.call(this, pokemon);
-			abilities.unnerve.onStart!.call(this, pokemon);
+			abilities.battlearmor.onStart!.call(this, pokemon);
 		},
 	};
 	delete abilities.royalescort;

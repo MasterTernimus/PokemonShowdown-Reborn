@@ -2,6 +2,7 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 import { composeSelectedAbility } from './selected-mega-simplifications';
 import { SharedPassiveAbilityDescriptions, skipPassiveComponent } from './passive-ability-cleanup';
 import { misalignedStarsEffect } from './nov16-balance-descriptions';
+import { convergenceText, installMirroredTechniques } from './mirrored-techniques';
 import { starsCompositeIds } from './ability-components';
 
 /** Entry identity survives Mega Evolution but changes on a genuine switch-in. */
@@ -94,10 +95,7 @@ function frameHit(this: Battle, damage: number, target: Pokemon, source: Pokemon
 }
 
 export const CombatSequenceDescriptions = {
-	convergence: {
-		shortDesc: 'Keen Eye; physical + special hits charge a 1.5× attack that pierces resistances, screens and boosts.',
-		desc: 'Includes Keen Eye. Land a physical and a special attack in either order to charge the next attack: 1.5× damage, ignoring positive defensive stages, type resistances and screens. Weaknesses and immunities still apply. Each move grants one charge. The charged attack consumes both charges even on a miss or block and earns no charge. Charges persist through switching.',
-	},
+	convergence: convergenceText,
 	misalignedstars: {
 		shortDesc: 'Takes 10% less damage. Once per turn, halves a repeat attack and heals, or blocks a repeat status.',
 		desc: misalignedStarsEffect,
@@ -278,13 +276,14 @@ export function installCombatSequences(
 		delete pokemon.m.framePerfect;
 	};
 
-	composeSelectedAbility(abilities, 'insight', ['convergence', 'ultrainstinct'], true);
+	installMirroredTechniques(abilities);
+	composeSelectedAbility(abilities, 'insight', ['limitless', 'ultrainstinct'], true);
 	// These abilities keep their custom hooks alongside the component's hooks.
 	for (const [id, component] of [
-		['coldlogic', 'convergence'], ['reapersgrip', 'misalignedstars'],
+		['coldlogic', 'limitless'], ['reapersgrip', 'misalignedstars'],
 		['enviousshadow', 'misalignedstars'],
 		...starsCompositeIds.map(ability => [ability, 'misalignedstars'] as const),
-		['temporalshift', 'misalignedstars'], ['tomeofavarice', 'misalignedstars'],
+		['temporalshift', 'misalignedstars'], ['tomeofavarice', 'misalignedstars'], ['tomeofavarice', 'immutable'],
 	] as const) {
 		const ability = abilities[id] as any;
 		for (const [key, handler] of Object.entries(abilities[component])) {

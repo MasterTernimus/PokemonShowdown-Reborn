@@ -2881,18 +2881,9 @@ Conditions.riposteready = {
 	onEnd(holder) { this.add('-end', holder, 'Riposte Ready'); },
 };
 
-Conditions.martialfocus = {
-	name: 'Martial Focus', duration: 2, noCopy: true,
-	onStart(holder) { this.add('-start', holder, 'Martial Focus'); },
-	onRestart(holder, foe) {
-		this.effectState.source = foe;
-		this.effectState.duration = 2;
-	},
-	onEnd(holder) { this.add('-end', holder, 'Martial Focus'); },
-};
-
 import { TechniqueConditions } from './technique-abilities';
-Object.assign(Conditions, TechniqueConditions);
+import { favorConditions } from './divine-favor';
+Object.assign(Conditions, TechniqueConditions, favorConditions);
 
 import { PrideConditions } from './pride-if';
 Object.assign(Conditions, PrideConditions);

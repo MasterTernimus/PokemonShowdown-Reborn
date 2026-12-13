@@ -37,7 +37,7 @@ describe('Final approved passive migrations', () => {
 		],
 		['porygon2', 'download', { 0: 'Trace', 1: 'Defragment', H: 'Memory Leak' }],
 		['porygonz', 'download', { 0: 'Defragment', 1: 'Adaptability', H: 'Memory Leak' }],
-		['medicham', 'purepower', { 0: 'Still Mind', 1: 'Unburden', H: 'Limber' }],
+		['medicham', 'purepower', { 0: 'Limber', 1: 'Telepathy', H: 'Apophyll Mind' }],
 	])
 		it(id + ' exact passive and selected slots', () => {
 			const s = Dex.species.get(id);
@@ -84,6 +84,33 @@ describe('Final approved passive migrations', () => {
 		assert(q.volatiles.laserfocus);
 		assert(q.m.downloadLaserFocusUsed);
 		assert.equal(q.abilityState.downloadFirstHit, undefined);
+	});
+	it('shares the Apophyll cure across Mega Evolution and refreshes it only on re-entry', () => {
+		const [p, q] = setup('Medicham', 'Apophyll Mind');
+		q.hp = q.maxhp = 5000;
+		const hit = id => battle.actions.useMove(id, p, { target: q });
+		hit('psychic');
+		p.setStatus('brn', q);
+		hit('tackle');
+		assert.equal(p.status, 'brn');
+		q.addVolatile('protect');
+		hit('chistrike');
+		assert.equal(p.status, 'brn');
+		q.removeVolatile('protect');
+		hit('chistrike');
+		assert.equal(p.status, '');
+		assert(!p.volatiles.mantracharge);
+		p.formeChange('Medicham-Mega', Dex.items.get('medichamite'), true);
+		p.setStatus('psn', q);
+		hit('psychic');
+		assert.equal(p.status, 'psn');
+		assert(p.volatiles.mantracharge);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(p.getSwitchRequestData().bankedPressure, 1);
+		battle.makeChoices('switch 2', 'move splash');
+		hit('psychic');
+		assert.equal(p.status, '');
+		assert(p.volatiles.mantraready);
 	});
 	it('Medicham Pure Power stays active while Still Mind is suppressed and switches offense on Psychic Terrain', () => {
 		const [p, q] = setup('Medicham', 'Still Mind');

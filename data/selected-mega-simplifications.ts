@@ -64,24 +64,20 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 		target.side.removeSideCondition('lightscreen');
 		target.side.removeSideCondition('auroraveil');
 	};
-	compose('enlightenment', ['innerfocus', 'limber']);
-	const focus = abilities.enlightenment;
-	const preventFlinch = focus.onTryAddVolatile!;
-	const preventParalysis = focus.onSetStatus!;
-	focus.onTryAddVolatile = function (status, holder, foe, effect) {
-		const result = preventFlinch.call(this, status, holder, foe, effect);
-		if (result === null && status.id === 'flinch' && foe && !holder.isAlly(foe)) {
-			holder.addVolatile('martialfocus', foe, this.effect);
-		}
-		return result;
+	abilities.apophyllmind = {
+		...abilities.innerfocus,
+		name: 'Apophyll Mind',
+		num: 33993,
+		rating: 3.5,
+		onSourceAfterDamageApplied(damage, target, holder, move) {
+			if (!holder.hp || !holder.status || damage <= 0 || holder.isAlly(target) ||
+				move.effectType !== 'Move' || move.category === 'Status' || move.flags.futuremove ||
+				!this.movehasType(move, ['Fighting', 'Psychic']) ||
+				holder.m.apophyllCureEntry === holder.m.ultraRivalryEntryToken) return;
+			if (holder.cureStatus()) holder.m.apophyllCureEntry = holder.m.ultraRivalryEntryToken;
+		},
 	};
-	focus.onSetStatus = function (status, holder, foe, effect) {
-		const result = preventParalysis.call(this, status, holder, foe, effect);
-		if (result === false && status.id === 'par' && foe && !holder.isAlly(foe)) {
-			holder.addVolatile('martialfocus', foe, this.effect);
-		}
-		return result;
-	};
+	compose('enlightenment', ['limber', 'apophyllmind']);
 	compose('stormfright', ['stormpower', 'lightningrod']);
 	compose('apexcleave', ['dualwield', 'moxie']);
 	compose('streettyrant', ['intimidate', 'moldbreaker']);

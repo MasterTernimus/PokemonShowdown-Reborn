@@ -23,7 +23,8 @@ describe('Mega Pressure cycles', () => {
 	}
 	afterEach(() => battle?.destroy());
 	const attacks = {
-		woolyconductor: 'dragonpulse', hellfireeclipse: 'darkpulse', stormfright: 'thundershock',
+		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun', streettyrant: 'bite',
+		enlightenment: 'psychic', woolyconductor: 'dragonpulse', hellfireeclipse: 'darkpulse', stormfright: 'thundershock',
 		ironvise: 'bulletpunch', bogbody: 'watergun', worldaxis: 'confusion', heavyartillery: 'waterpulse',
 		rimeknuckle: 'icepunch', phalanxform: 'machpunch', familyguardian: 'tackle', froststalker: 'iceshard',
 		absolutezero: 'thundershock', stormcalling: 'watergun', desertshell: 'mudslap', helios: 'ember',
@@ -36,7 +37,8 @@ describe('Mega Pressure cycles', () => {
 			setup(form, Dex.abilities.get(id).name, move);
 			const charge = key + 'charge', ready = key + 'ready';
 			const accelerated = ['absolutezero', 'stormcalling', 'desertshell', 'helios'].includes(id);
-			if (id === 'worldaxis') user.side.addSideCondition('stealthrock', foe);
+			if (id === 'expiration') foe.side.addSideCondition('lightscreen', foe);
+			if (id === 'worldaxis' || id === 'astralcore') user.side.addSideCondition('stealthrock', foe);
 			if (id === 'dunecarver') foe.side.addSideCondition('reflect', foe);
 			if (id === 'phalanxform') user.setBoost({ def: -2, spd: 1 });
 			if (id === 'ironvise') user.setStatus('brn');
@@ -75,11 +77,25 @@ describe('Mega Pressure cycles', () => {
 				return;
 			}
 			const hp = user.hp;
+			const oldAttack = foe.boosts.atk;
+			if (id === 'enlightenment') user.setBoost({ def: -2, spe: 1, accuracy: -1 });
 			if (id === 'familyguardian') user.setStatus('psn');
 			hit(move);
 			assert(!user.volatiles[charge] && !user.volatiles[ready]);
 			const sides = user.side.sideConditions;
 			switch (id) {
+			case 'voidvoice':
+				assert.equal(sides.safeguard.duration, 3);
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
+			case 'expiration':
+				assert(!foe.side.sideConditions.lightscreen);
+				assert.equal(foe.volatiles.taunt.duration, 2); break;
+			case 'astralcore': assert(!sides.stealthrock); assert.equal(user.boosts.spe, 1); break;
+			case 'streettyrant': assert.equal(foe.boosts.atk, oldAttack - 1); assert.equal(foe.boosts.def, -1); break;
+			case 'enlightenment':
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 6));
+				assert.equal(user.boosts.def, 0); assert.equal(user.boosts.accuracy, 0);
+				assert.equal(user.boosts.spe, 1); break;
 			case 'hellfireeclipse': case 'helios': assert.equal(foe.status, 'brn'); break;
 			case 'stormfright': case 'bogbody': assert.equal(foe.status, 'par'); break;
 			case 'ironvise': assert.equal(user.status, ''); assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 4)); break;

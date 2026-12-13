@@ -858,8 +858,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Stronger slicing moves; eligible moves hit twice; entry heals allies by 1/4 HP, or 1/3 on Fairy Tale.',
 	},
 	omenedge: {
-		desc: 'Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Beast Fang makes physical bites and slices target the weaker defense and deal super-effective damage with a 1.3x bonus against Dragons. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, its own pending omen becomes a 140-power physical Doom Desire with the same deadline. Other opposing slots receive its usual Doom Desire or delay an existing future attack by two turns.',
-		shortDesc: 'Sharpness + Beast Fang. Bites and slices ready Embargo and a delayed Steel hit.',
+		desc: 'Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power physical Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns.',
+		shortDesc: 'Sharpness + Disaster Call. Bites, slices and Razor Wind build Ill Omen.',
 	},
 	invigorate: {
 		desc: "Healing received by it and its allies is multiplied by 1.3. At turn end, it has a 50% chance to cure each adjacent ally's status condition.",
@@ -986,8 +986,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Insomnia + ability copy; Miracle Eye; stored attacks; once-per-battle Mega screens.',
 	},
 	doomwarning: {
-		desc: "Magic Bounce + Magic Guard. Two physical biting or slicing attacks that damage opposing HP ready Ill Omen. The next such hit on a surviving foe applies Embargo for two turns and marks its slot. At the end of the following turn, a 60-power physical Steel hit strikes the occupant. Switching banks charges. A pending future attack in that slot preserves the charge. On fainting, its own pending omen becomes a 140-power special Doom Desire at the same time. Other opposing slots receive its usual special Doom Desire or delay an existing future attack by two turns. On Mirror Arena, reflecting a targeted move raises its original user's evasion by 1.",
-		shortDesc: 'Magic Bounce + Magic Guard. Bites and slices foretell a delayed Steel hit.',
+		desc: 'Magic Bounce reflects status moves and hazards. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power special Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. On Mirror Arena, reflecting a targeted move raises its original user’s evasion by 1.',
+		shortDesc: 'Magic Bounce + Disaster Call. Bites, slices and Razor Wind build Ill Omen.',
 	},
 	perfectego: {
 		desc: November16BalanceDescriptions.perfectego.desc,
@@ -4385,27 +4385,21 @@ Object.assign(AbilityDescriptionOverrides, LateDisplayClarifications);
 import { UltraEgoRivalryDescription, UltraEgoRivalryAbilities } from './ultra-rivalry-description';
 for (const id of UltraEgoRivalryAbilities)
 	AbilityDescriptionOverrides[id].desc += UltraEgoRivalryDescription;
-AbilityDescriptionOverrides.beastfang = {
-	shortDesc: 'Physical bites and slices target the lower defense; super effective and 1.3x vs Dragons.',
-	desc: 'Physical biting and slicing moves target whichever of the foe’s Defense or Sp. Def would take more damage. These moves are super effective against Dragon types and deal 1.3x damage to them.',
+AbilityDescriptionOverrides.disastercall = {
+	shortDesc: 'Bites, slices and Razor Wind hit the lower defense. First Razor Wind skips charging.',
+	desc: 'Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB.',
 };
 AbilityDescriptionOverrides.ruinedsky = {
-	shortDesc: 'Mold Breaker; 1.3x damage against Flying or Dragon targets (once).',
-	desc: "This Pokemon's moves have the effects of Mold Breaker. Damage is multiplied by 1.3 if the target is currently Flying-type or Dragon-type; the bonus applies only once against Flying/Dragon targets. This does not bypass type immunities, including Flying's Ground immunity.",
+	shortDesc: 'Mold Breaker. Damaging a foe ends Tailwind on its side.',
+	desc: 'Mold Breaker lets moves ignore breakable abilities. It does not bypass type immunities. Direct HP damage ends Tailwind on the target’s side.',
 };
 AbilityDescriptionOverrides.apocalypticflame = {
-	shortDesc:
-		"Steel hits are super effective against Dragon foes. Single-target hits weaken the foe’s next attack by 30%.",
-	desc: 'Steel moves are super effective against Dragon targets and deal 1.3x damage to Flying or Dragon targets. A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).',
+	shortDesc: 'Single-target hits weaken the foe’s next attack by 30%.',
+	desc: 'A damaging single-target hit marks the foe through the following turn. Its next damaging attack deals 30% less damage to every target on every hit, then the mark clears. Gigaton Hammer also lowers the foe’s higher attacking stat by 1 stage (Attack on ties).',
 };
 AbilityDescriptionOverrides.rupturedheaven = {
 	shortDesc: 'Sharpness; slicing moves become non-contact.',
 	desc: 'Full local Sharpness boosts slicing moves by 1.5, except on Cold Eclipse Terrain. Only slicing moves become non-contact. Other contact moves remain contact moves.',
-};
-AbilityDescriptionOverrides.burningquake = {
-	shortDesc:
-		'Physical hits are super effective against Dragons. +1 crit ratio; damaging crits grant +1 Speed once per turn.',
-	desc: 'Physical attacks are super effective against Dragon types and deal 1.3x damage to them. Raises the critical-hit ratio by 1 stage. Once per turn, after a move finishes landing a critical hit that damages an opponent’s HP, raises the user’s Speed by 1 stage. Multi-hit and spread moves trigger once. Ally and Substitute-only damage do not qualify. The user must survive the move.',
 };
 AbilityDescriptionOverrides.swiftvenom = {
 	shortDesc: 'Swift Swim + Merciless.',
@@ -4982,8 +4976,8 @@ AbilityDescriptionOverrides.royalscales = {
 	desc: 'Marvel Scale boosts Defense while statused or on supported fields. Swift Swim boosts Speed in rain and supported water fields. Normal moves become Dragon-type with 1.2× power.',
 };
 AbilityDescriptionOverrides.burningquake = {
-	shortDesc: 'Super Luck; physical attacks are super effective and deal 1.3x damage to Dragons.',
-	desc: 'Raises the critical-hit ratio by 1 stage. Physical attacks are super effective against Dragon types and deal 1.3x damage to them.',
+	shortDesc: 'Super Luck raises the critical-hit ratio. Once per entry, a critical hit burns a foe.',
+	desc: 'Super Luck raises the critical-hit ratio by 1 stage. Once per switch-in, a direct critical hit that damages a surviving foe’s HP burns it. Only a successful burn spends this effect, even against multiple foes.',
 };
 AbilityDescriptionOverrides.voidcommand = {
 	shortDesc: 'Insomnia + Super Luck; first successful Z-Move gives +1 higher offense.',

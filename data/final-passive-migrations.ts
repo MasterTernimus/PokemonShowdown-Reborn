@@ -18,7 +18,6 @@ export const FinalPassiveSlotChanges: { [id: string]: { [slot: string]: string }
 	rhydon: { 0: 'Grand Strategy', 1: 'Lightning Rod', H: 'Brute Force' },
 	ursalunabloodmoon: { 0: 'Bloodmoon Gaze' },
 	porygonz: { 1: 'Adaptability' },
-	medicham: { 0: 'Still Mind' },
 };
 export const FinalPassiveComponents: { [id: string]: string[] } = {
 	bloodmoongaze: ['infiltrator', 'competitive'],

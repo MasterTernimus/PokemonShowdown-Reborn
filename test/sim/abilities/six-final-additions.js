@@ -70,7 +70,7 @@ describe('Six additions to the approved 28-family batch', () => {
 			1: 'Measured Counsel',
 			H: 'Regenerator',
 		});
-		assert.equal(Dex.species.get('slowkinggalar').abilities[1], 'Own Tempo');
+		assert.equal(Dex.species.get('slowkinggalar').abilities[1], 'Sticky Hold');
 		assert.equal(Dex.species.get('metagrossmega').abilities[0], 'Cold Logic');
 		const m = require('../../../dist/sim/custom-calculator').calculatorMetadata();
 		for (const id of ['rillaboom', 'sinistchamasterpiece', 'slowking'])

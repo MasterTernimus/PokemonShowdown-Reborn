@@ -13,10 +13,11 @@ describe('Omen Sight', () => {
 	}
 	const reports = (from = 0) => battle.log.slice(from).filter(line => /(?:ability|passive): Omen Sight\|/.test(line));
 	const damage = (holder, foe, move) => battle.runEvent('Damage', holder, foe, battle.dex.getActiveMove(move), 1000);
-	it('Doom Warning reflects status moves without sensing, while retaining Magic Guard and its faint effect', () => {
+	it('Doom Warning reflects status moves without sensing, keeps its faint effect and takes indirect damage', () => {
 		const p = start([[mon('Mew', ['splash'], 'Doom Warning')], [mon('Magikarp', ['toxic', 'shadowball', 'splash']), mon('Magikarp', ['shadowball', 'splash'])]], 'gen9nofieldsinglesgame');
 		assert(p.hasAbility('magicbounce'));
-		assert(p.hasAbility('magicguard'));
+		assert(!p.hasAbility('magicguard'));
+		assert(p.hasAbility('disastercall'));
 		assert(!p.hasAbility('anticipation'));
 		assert(!battle.log.some(line => /(?:Anticipation|Forewarn)\|/.test(line)));
 		battle.makeChoices('move splash', 'move toxic');
@@ -24,7 +25,7 @@ describe('Omen Sight', () => {
 		assert.equal(battle.p2.active[0].status, 'tox');
 		const hp = p.hp;
 		battle.damage(20, p, battle.p2.active[0], battle.dex.conditions.get('brn'));
-		assert.equal(p.hp, hp);
+		assert.equal(p.hp, hp - 20);
 		const mark = battle.log.length;
 		battle.makeChoices('move splash', 'switch 2');
 		assert(!battle.log.slice(mark).some(line => /(?:Anticipation|Forewarn)\|/.test(line)));
@@ -43,7 +44,7 @@ describe('Omen Sight', () => {
 		const p = start([[mon('Absol-Mega-Z', ['nightslash'], 'Omen Edge')], [mon('Mew', ['watergun'])]], 'gen9nofieldsinglesgame');
 		const foe = battle.p2.active[0];
 		assert(p.hasAbilityOrPassive('misalignedstars'));
-		assert(p.hasAbility('sharpness') && p.hasAbility('beastfang'));
+		assert(p.hasAbility('sharpness') && p.hasAbility('disastercall'));
 		assert(!p.hasAbility('pressure'));
 		assert(!p.hasAbilityOrPassive('dualwield'));
 		assert.equal(battle.log.filter(line => line.includes('the stars traced')).length, 1);

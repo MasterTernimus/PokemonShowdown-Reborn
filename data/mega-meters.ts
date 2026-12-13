@@ -3,6 +3,16 @@ import { clearEntryHazards } from './dune-carver';
 
 // Ability, eligible form, meter, qualifying attacks, payoff.
 export const megaMeters = [
+	['voidvoice', 'gardevoirmega', 'Devotion', 'Fairy or Psychic',
+		'Heal the user and active allies by 1/8 max HP and set Safeguard for 3 turns.'],
+	['expiration', 'hydreigonmega', 'Threefold Ruin', 'Dark or Dragon',
+		'Break Reflect, Light Screen and Aurora Veil after damage and Taunt one surviving foe for 2 turns.'],
+	['astralcore', 'starmiemega', 'Cosmic Spin', 'Water or Psychic',
+		'Clear entry hazards from the user’s side and raise Speed by one stage.'],
+	['streettyrant', 'scraftymega', 'Shakedown', 'Dark or Fighting',
+		'Lower one surviving foe’s Attack and Defense by one stage each.'],
+	['enlightenment', 'medichammega', 'Mantra', 'Fighting or Psychic',
+		'Clear the user’s negative stat stages and heal 1/6 max HP.'],
 	['woolyconductor', 'ampharosmega', 'Tempest', 'Electric or Dragon',
 		'Tempest Dragon heals 1/16 on each of two hits, then summons rain and Electric Aura for 5 turns ' +
 		'without changing the field.'],
@@ -85,6 +95,38 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		battle.heal(recipient.baseMaxhp / fraction, recipient, holder, battle.effect);
 	const weather = (name: string) => battle.field.setWeather(name, holder, battle.effect);
 	switch (id) {
+	case 'voidvoice':
+		for (const ally of holder.alliesAndSelf()) {
+			if (ally.hp) heal(8, ally);
+		}
+		screen(battle, holder, 'safeguard');
+		break;
+	case 'expiration':
+		for (const barrier of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(barrier);
+		if (foe.hp && !foe.getVolatile('taunt') && foe.addVolatile('taunt', holder, battle.effect)) {
+			foe.volatiles.taunt.duration = 2;
+		}
+		break;
+	case 'astralcore':
+		clearEntryHazards(battle, holder, 'ability: Astral Core');
+		battle.boost({ spe: 1 }, holder, holder, battle.effect);
+		break;
+	case 'streettyrant':
+		if (!foe.hp) return false;
+		battle.boost({ atk: -1, def: -1 }, foe, holder, battle.effect);
+		break;
+	case 'enlightenment': {
+		let cleared = false;
+		let stat: BoostID;
+		for (stat in holder.boosts) {
+			if (holder.boosts[stat] >= 0) continue;
+			holder.boosts[stat] = 0;
+			cleared = true;
+		}
+		if (cleared) battle.add('-clearnegativeboost', holder, '[from] ability: Enlightenment');
+		heal(6);
+		break;
+	}
 	case 'woolyconductor':
 		heal(16);
 		if (weather('raindance') || battle.field.weather === 'raindance') {
@@ -207,7 +249,9 @@ export function installMegaMeters(
 		const oldHit = ability.onSourceAfterDamageApplied;
 		ability.onSourceAfterDamageApplied = function (damage, target, source, move: MeterMove) {
 			oldHit?.call(this, damage, target, source, move);
-			if (source.species.id !== species && !(id === 'hellfireeclipse' && source.species.id === 'houndoomvoidmega')) return;
+			if (source.species.id !== species &&
+				!(id === 'hellfireeclipse' && source.species.id === 'houndoomvoidmega') &&
+				!(id === 'voidvoice' && source.species.id === 'gardevoirmegaalt')) return;
 			if (move.packStrike || !source.hp || damage <= 0 || source.isAlly(target) || move.effectType !== 'Move' ||
 				move.category === 'Status' || move.flags.futuremove || !qualifies(this, id, move, types)) return;
 			(move.pressureVictims ||= new Set()).add(target);
@@ -241,6 +285,11 @@ export function installMegaMeters(
 }
 
 const meterSummaries: Record<Meter, string> = {
+	voidvoice: 'Sky Fold, Queenly Majesty and Void Veil. Devotion heals allies and sets Safeguard.',
+	expiration: 'Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.',
+	astralcore: 'Star Lens, Misaligned Stars and Victory Star. Cosmic Spin clears hazards and raises Speed.',
+	streettyrant: 'Intimidate + Mold Breaker. Dark and Fighting hits build to lower Attack and Defense.',
+	enlightenment: 'Limber + Apophyll Mind. Fighting and Psychic hits build to heal 1/6 HP and clear stat drops.',
 	woolyconductor: 'Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.',
 	hellfireeclipse: 'Dark Aura + Agony Flame. Fire or Dark hits build to a burn or 1/4 HP heal. Sun speeds this up.',
 	stormfright: 'Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.',

@@ -106,8 +106,10 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 	},
 	tomeofavarice: {
 		name: 'Tome of Avarice',
-		shortDesc: 'Misaligned Stars. Attacks that previously damaged the user deal 30% less, even after switching.',
-		desc: 'Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. ' + misalignedStarsEffect,
+		shortDesc: 'Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.',
+		desc: 'Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. ' +
+			'Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. ' +
+			'Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. ' + misalignedStarsEffect,
 	},
 	"curseddoll": {
 		"desc": "Contact moves have 1.3x power. Takes half attack damage at full HP. This protection cannot be bypassed by ability-ignoring moves, but suppression disables it. Once per battle, surviving an opposing attack at half HP or less grants +1 Attack. Immune to hail on Cold Eclipse.",

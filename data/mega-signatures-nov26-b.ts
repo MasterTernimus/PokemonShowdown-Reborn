@@ -108,15 +108,9 @@ export const MegaSignaturesNov26B: Record<string, Signature> = {
 		} },
 	},
 	medichammega: {
-		base: 'forcepalm', name: 'Mantra Palm', num: 33252,
-		desc: '60 power. Breaks Reflect before damage against a foe that hit the user this turn or triggered its Martial Focus. Keeps Force Palm’s paralysis chance.',
-		changes: { onBasePower(_, source, target) {
-			const focused = source.hasAbility('enlightenment') && source.volatiles.martialfocus?.source === target;
-			const struck = source.attackedBy.some(hit => hit.thisTurn && hit.damage > 0 && hit.source === target);
-			if (!source.isAlly(target) && (focused || struck)) {
-				target.side.removeSideCondition('reflect');
-			}
-		} },
+		base: 'chistrike', name: 'Ashen Palm', num: 33252,
+		desc: 'Kiki’s Chi Strike perfected. Never misses, ignores positive defensive stages and deals double damage on critical hits.',
+		changes: { basePower: 85, ignorePositiveDefensive: true },
 	},
 	meowsticfmega: {
 		base: 'psyshock', name: 'Fracture Pulse', num: 33253,

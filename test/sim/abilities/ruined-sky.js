@@ -81,13 +81,25 @@ describe('Ruined Sky approved signature', () => {
 				null
 			);
 		});
+		it(species + ' ends only enemy Tailwind, and only after HP damage', () => {
+			const [p, q] = setup(species);
+			p.side.addSideCondition('tailwind', p);
+			q.side.addSideCondition('tailwind', q);
+			q.addVolatile('protect');
+			hit(p, q, 'tackle');
+			assert(q.side.sideConditions.tailwind);
+			q.removeVolatile('protect');
+			hit(p, q, 'tackle');
+			assert(!q.side.sideConditions.tailwind);
+			assert(p.side.sideConditions.tailwind);
+		});
 		for (const types of [['Flying'], ['Dragon'], ['Flying', 'Dragon'], ['Water'], ['Steel', 'Bug']])
 			it(species + ' bonus on current ' + types.join('/'), () => {
 				const [p, q] = setup(species);
 				q.setType(types);
 				assert.equal(
 					battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('tackle'), 100),
-					types.some(t => ['Flying', 'Dragon'].includes(t)) ? 130 : 100
+					100
 				);
 				q.setType(['Normal']);
 				assert.equal(battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('tackle'), 100), 100);
@@ -139,7 +151,7 @@ describe('Ruined Sky approved signature', () => {
 			const da = ah - a.hp,
 				db = bh - b.hp;
 			assert(da > 0 && db > 0);
-			assert(Math.abs(da * 2 - db * 1.3) <= 3, da + '/' + db);
+			assert(Math.abs(da * 2 - db) <= 3, da + '/' + db);
 		});
 	}
 });

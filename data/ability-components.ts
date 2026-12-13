@@ -75,7 +75,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	celestialheart: ['soulheart', 'friendguard', 'serenegrace'],
 	phalanxform: ['hydrabond', 'friendguard', 'battlearmor'],
 	astralcore: ['starlens', 'misalignedstars', 'victorystar'],
-	doomwarning: ['magicbounce', 'magicguard'],
+	doomwarning: ['magicbounce', 'disastercall'],
 	ancientbloom: ['effectspore', 'selfsufficient', 'proficient'],
 	furnaceengine: ['steamengine', 'flamebody', 'selfsufficient', 'solidrock'],
 	apexflytrap: ['levitate'],
@@ -196,8 +196,9 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	phantomfist: ['unseenfist', 'selfrepair', 'shadowshield', 'aftermath'],
 	alloycore: ['magicguard', 'selfsufficient', 'stalwart'],
 	hellfireeclipse: ['solarpower', 'darkaura'],
-	sacrededge: ['sharpness', 'swornduty'],
-	omenedge: ['sharpness', 'beastfang'],
+	sacrededge: ['sharpness', 'dualwield', 'swornduty', 'divinefavor'],
+	divinefavor: ['innerfocus'],
+	omenedge: ['sharpness', 'disastercall'],
 	dreadmaw: ['hugepower', 'frisk', 'invigorate'],
 	cursedkeepsake: ['frisk'],
 	cursedmarionette: ['prankster', 'frisk'],
@@ -609,6 +610,7 @@ Object.assign(AbilityComponents, {
 	silentreprisal: ['soundproof', 'anticipation'],
 	dreamrefuge: ['telepathy'],
 	closedcircuit: ['clearbody'],
+	immutable: ['clearbody'],
 });
 
 Object.assign(AbilityComponents, {
@@ -783,7 +785,7 @@ AbilityComponents.magneticcommand = ['frisk', 'stalwart'];
 
 AbilityComponents.adhesivearmor = ['stickyhold'];
 AbilityComponents.causticooze = ['liquidooze'];
-AbilityComponents.royalpresence = ['pressure', 'unnerve'];
+AbilityComponents.royalpresence = ['pressure', 'battlearmor'];
 AbilityComponents.hivesanctuary = ['sweetveil', 'friendguard'];
 delete AbilityComponents.royalescort;
 
@@ -962,7 +964,7 @@ AbilityComponents.primalego = ['hospitality', 'aromaveil'];
 AbilityComponents.terraresolve = ['suctioncups', 'solidrock'];
 AbilityComponents.burningspirit = ['magmaarmor', 'flamebody'];
 AbilityComponents.exaltedaether = ['intimidate'];
-AbilityComponents.monarchofice = ['competitive'];
+AbilityComponents.monarchofice = [];
 AbilityComponents.emperorsresolve = ['competitive'];
 AbilityComponents.queensguard = ['shedskin', 'intimidate'];
 AbilityComponents.shadowcurrent = ['anticipation', 'infiltrator'];
@@ -1089,16 +1091,17 @@ AbilityComponents.bewitchingmajesty = ['queenlymajesty'];
 AbilityComponents.solareruption = ['flamebody'];
 
 AbilityComponents.convergence = ['keeneye'];
+AbilityComponents.limitless = ['convergence'];
 AbilityComponents.misalignedstars = ['anticipation'];
 export const starsCompositeIds = [
 	'wraithprocession', 'shadowdouble', 'cursedmarionette', 'cursedarmament', 'mourningsnow',
 ] as const;
 for (const id of starsCompositeIds) (AbilityComponents[id] ??= []).push('misalignedstars');
 AbilityComponents.temporalshift = ['misalignedstars'];
-AbilityComponents.tomeofavarice = ['misalignedstars'];
+AbilityComponents.tomeofavarice = ['misalignedstars', 'immutable'];
 AbilityComponents.frameperfect = ['innerfocus'];
-AbilityComponents.insight = ['convergence', 'ultrainstinct'];
-AbilityComponents.coldlogic = [...AbilityComponents.coldlogic, 'convergence'];
+AbilityComponents.insight = ['limitless', 'ultrainstinct'];
+AbilityComponents.coldlogic = [...AbilityComponents.coldlogic, 'limitless'];
 
 AbilityComponents.starlens = ['illuminate'];
 AbilityComponents.splintershell = ['aftermath'];

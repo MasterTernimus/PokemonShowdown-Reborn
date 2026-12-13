@@ -719,7 +719,7 @@ Object.assign(MegaMigrationPassives, {
 	reuniclusmega: ['regenerator'],
 	eelektross: ['elevate'],
 	eelektrossmega: ['elevate'],
-	chandeluremega: ['infiltrator'],
+	chandeluremega: ['cursedbody'],
 	golurkmega: ['noguard'],
 	lucariomegaz: ['auraguard'],
 	haxorusmega: ['entrenched'],

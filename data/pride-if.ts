@@ -327,9 +327,9 @@ function extend(base: AbilityDataTable[ID], addition: AbilityDataTable[ID]) {
 }
 
 export function installPrideAbilities(abilities: AbilityDataTable) {
-	extend(abilities.soulcremation, pride);
 	abilities.worldinashes = { ...pride };
 	extend(abilities.worldinashes, abilities.infiltrator);
+	extend(abilities.soulcremation, abilities.worldinashes);
 	extend(abilities.sirius, smile); // Whiplash already supplies Super Luck.
 	abilities.bloodstainedsmile = { ...smile, onModifyCritRatio: abilities.superluck.onModifyCritRatio };
 	extend(abilities.omenedge, abilities.bloodstainedsmile);
@@ -343,7 +343,7 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 	for (const [id, extra, short] of [
 		['soulcremation', pride, 'Soul Siphon + Flame Body + Berserk + World in Ashes.'],
 		['sirius', smile, 'Whiplash, Strong Jaw, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],
-		['omenedge', smile, 'Sharpness + Beast Fang + Bloodstained Smile. Bites and slices ready Ill Omen.'],
+		['omenedge', smile, 'Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.'],
 		['froststalker', tamer,
 			'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.'],
 	] as const) {

@@ -95,12 +95,12 @@ describe('Dual Wield actual offensive ability boost family', () => {
 	it('lists every current final-damage ability hook for explicit pure eligibility coverage', () => {
 		for (const ability of Dex.abilities.all()) if (ability.onModifyDamage) assert(DualWieldFinalDamageHooks.has(ability.id), ability.id);
 	});
-	it('recognizes Omen Edge’s Beast Fang bonus for physical bites against Dragons', () => {
+	it('does not invent an Omen Edge bonus for physical bites against Dragons', () => {
 		const [p, q] = setup('Omen Edge', ['dualwield'], 'bite');
 		const { dualWieldFinalDamageBoost } = require('../../../dist/sim/dual-wield-power');
 		const qualifies = id => dualWieldFinalDamageBoost(battle, 'omenedge', p, q, Dex.getActiveMove(id));
 		q.setType('Dragon');
-		assert(qualifies('bite'));
+		assert(!qualifies('bite'));
 		assert(!qualifies('dragonpulse'));
 		q.setType('Normal');
 		assert(!qualifies('bite'));
@@ -142,7 +142,7 @@ describe('Dual Wield actual offensive ability boost family', () => {
 		});
 	}
 	for (const [ability, moveid, qualifyingType] of [
-		['Beast Fang', 'sacredsword', 'Dragon'],
+		['Disaster Call', 'sacredsword', 'Dragon'],
 		['Apocalyptic Flame', 'metalclaw', 'Flying'],
 		['Burning Quake', 'sacredsword', 'Dragon'],
 	]) for (const qualifies of [true, false]) it(`${ability} scales both hits correctly against ${qualifies ? 'qualifying' : 'ordinary'} targets`, () => {
@@ -157,13 +157,13 @@ describe('Dual Wield actual offensive ability boost family', () => {
 			return battle.actions.getDamage(p, q, move, true);
 		});
 		// A normal single hit supplies an independent damage reference, including
-		// Beast Fang's defensive-stat override and ordinary type effectiveness.
+		// Disaster Call's defensive-stat override and ordinary type effectiveness.
 		const first = battle.actions.getDamage(p, q, { ...move, multihitType: undefined,
-			hit: 1, basePower: qualifies ? 100 : 60 }, true);
+			hit: 1, basePower: 60 }, true);
 		p.setAbility('No Ability');
 		p.getPassives = () => [];
 		const second = battle.actions.getDamage(p, q, { ...move, multihitType: undefined,
-			hit: 1, basePower: qualifies ? 15 : 60 }, true);
+			hit: 1, basePower: 60 }, true);
 		assert.deepEqual(damage, [first, second]);
 	});
 	it('Sniper final-damage callback executes once per hit after BasePower, with full first and unboosted follow-up', () => {

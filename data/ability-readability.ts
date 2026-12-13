@@ -1,8 +1,10 @@
+import { limitlessSummaries } from './mirrored-techniques';
 import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import { UltraInstinctDescription } from './ultra-instinct-description';
 
 /** Player-facing wording only. Full rules remain available in the ability details. */
 export const ReadableAbilitySummaries: Record<string, string> = {
+	...limitlessSummaries,
 	slipstream: 'Airborne; first landed Flying attack each entry sets 3-turn Tailwind.',
 	silkward: 'First super-effective hit each entry: half damage; surviving clears negative Speed.',
 	bruteforce: 'Reckless + Rock Head.',
@@ -16,12 +18,12 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	fallenstar: 'Arrows gain priority at 1/4 HP. Takes 25% less after an arrow or 20% less at half HP.',
 	voidcommand: 'Insomnia + Super Luck; first successful Z-Move gives +1 higher offense.',
 	bewitchingmajesty: 'Sets Bewitched Woods; reflects targeted status moves; blocks foe priority for its side.',
-	omenedge: 'Sharpness + Beast Fang + Bloodstained Smile. Bites and slices ready Ill Omen.',
+	omenedge: 'Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.',
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',
 	sacredpower: 'Normal becomes Dark (1.3x power); Dark/Ghost power 1.3x; Fairy Tale entry: +1 Sp. Def.',
 	enviousshadow: 'Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.',
-	voidvoice: 'Sky Fold, Queenly Majesty and Void Veil. Blocks priority and avoids allied attacks.',
+	voidvoice: 'Sky Fold, Queenly Majesty and Void Veil. Devotion heals allies and sets Safeguard.',
 	forewarn: 'Reveals strongest moves; takes 20% less move damage, or 25% less from the latest warning.',
 	galewings: 'Flying: +1 priority at 75%+ HP. In effective Strong Winds: all moves +1 priority at any HP.',
 	gulpmissile: 'Surf/Dive loads a counterattack: 1/4 attacker HP plus -1 Defense or paralysis. Field variants.',

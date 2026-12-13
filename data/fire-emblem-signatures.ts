@@ -1,63 +1,45 @@
-import { categoryPower } from '../sim/signature-category-power';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
-function isBeastFangAttack(move: ActiveMove) {
-	return move.category === 'Physical' && (move.flags.bite || move.flags.slicing);
-}
-
-function makeDragonSuperEffective(move: ActiveMove) {
-	const previous = move.onEffectiveness;
-	move.onEffectiveness = function (typeMod, target, type, activeMove) {
-		const current = previous?.call(this, typeMod, target, type, activeMove) ?? typeMod;
-		if (type !== 'Dragon' || !target) return current;
-		const otherTypes = target.getTypes().filter(targetType => targetType !== 'Dragon');
-		if (otherTypes.length && !this.dex.getImmunity(move.type, otherTypes)) return current;
-		const otherTypeMod = this.dex.getEffectiveness(move.type, otherTypes);
-		return Math.max(current, 1 - otherTypeMod);
-	};
+export function disasterAttack(move: ActiveMove) {
+	return move.category !== 'Status' && (move.id === 'razorwind' || move.flags.bite || move.flags.slicing);
 }
 
 export function installFireEmblemSignatures(abilities: AbilityDataTable) {
-	abilities.beastfang = {
-		name: 'Beast Fang',
+	const disaster = {
+		name: 'Disaster Call',
 		num: 12192,
 		rating: 4,
 		flags: {},
-		shortDesc: 'Physical bites and slices target the lower defense and are super effective against Dragons.',
-		desc: 'Physical biting and slicing moves target whichever of the foe’s Defense or Sp. Def would take more damage. These moves are super effective against Dragon types and deal 1.3x damage to them.',
 		onModifyMove(move, source, target) {
-			if (!isBeastFangAttack(move)) return;
-			if (target) {
-				move.overrideDefensiveStat =
-					target.getStat('def', false, true) <= target.getStat('spd', false, true) ? 'def' : 'spd';
+			if (!disasterAttack(move)) return;
+			if (move.id !== 'razorwind' && target) {
+				move.overrideDefensiveStat = target.getStat('def', false, true) <= target.getStat('spd', false, true) ?
+					'def' : 'spd';
 			}
-			makeDragonSuperEffective(move);
 		},
-		onModifyDamage(damage, source, target, move) {
-			if (!isBeastFangAttack(move) || !target.hasType('Dragon')) return;
-			if (
-				source.m.beastFangAnnouncedEntry !== source.m.ultraRivalryEntryToken &&
-				this.activeMove?.id === move.id &&
-				this.activePokemon === source
-			) {
-				source.m.beastFangAnnouncedEntry = source.m.ultraRivalryEntryToken;
-				this.add('-message', source.name + "'s horn gleamed with the Crest of the Beast!");
-			}
-			return this.chainModify([5325, 4096]);
+		onBasePower(power, source, target, move) {
+			// Razor Wind hits both foes. Each target needs its own defense choice.
+			if (move.id !== 'razorwind') return;
+			move.overrideDefensiveStat = target.getStat('def', false, true) <= target.getStat('spd', false, true) ?
+				'def' : 'spd';
 		},
-	};
+		onChargeMovePriority: 1,
+		onChargeMove(holder, target, move) {
+			// Razor Wind already set Tailwind. Skip only a charge it would actually need.
+			if (move.id !== 'razorwind' || holder.m.disasterEntry === holder.m.ultraRivalryEntryToken) return;
+			holder.m.disasterEntry = holder.m.ultraRivalryEntryToken;
+			this.add('-message', holder.name + ' sensed disaster on the wind!');
+			return false;
+		},
+	} satisfies AbilityDataTable[ID];
+	abilities.disastercall = disaster;
+	// Preserve Doom Warning's reflection, Omen Pulse and delayed attack hooks.
+	abilities.doomwarning = { ...disaster, ...abilities.doomwarning };
 	abilities.apocalypticflame = {
 		flags: {},
 		name: 'Apocalyptic Flame',
 		num: 11454,
 		rating: 3.5,
-		onModifyMove(move) {
-			if (this.movehasType(move, 'Steel')) makeDragonSuperEffective(move);
-		},
-		onModifyDamage(damage, source, target, move) {
-			if (this.movehasType(move, 'Steel') && target.hasType(['Flying', 'Dragon']))
-				return this.chainModify([5325, 4096]);
-		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (
 				!damage ||
@@ -104,11 +86,13 @@ export function installFireEmblemSignatures(abilities: AbilityDataTable) {
 		name: 'Burning Quake',
 		num: 11456,
 		rating: 3.5,
-		onModifyMove(move) {
-			if (move.category === 'Physical' && move.basePower) makeDragonSuperEffective(move);
-		},
-		onModifyDamage(damage, source, target, move) {
-			if (target.hasType('Dragon')) return this.chainModify(categoryPower(move, 'Physical', 5325 / 4096));
+		onSourceDamagingHit(damage, target, holder, move) {
+			if (damage <= 0 || !target.hp || target.status || holder.isAlly(target) ||
+				move.category === 'Status' || move.flags.futuremove || !target.getMoveHitData(move).crit ||
+				holder.m.burningQuakeEntry === holder.m.ultraRivalryEntryToken) return;
+			if (target.trySetStatus('brn', holder, this.effect)) {
+				holder.m.burningQuakeEntry = holder.m.ultraRivalryEntryToken;
+			}
 		},
 	};
 }

@@ -8493,12 +8493,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	doomwarning: {
 		onStart(pokemon) {
 			this.dex.abilities.get('magicbounce').onStart?.call(this, pokemon);
-			this.dex.abilities.get('magicguard').onStart?.call(this, pokemon);
-		},
-		onDamage(damage, target, source, effect) {
-			return this.dex.abilities
-				.get('magicguard')
-				.onDamage?.call(this, damage, target, source, effect);
 		},
 		onTryHitPriority: 1,
 		onTryHit(target, source, move) {
@@ -25004,6 +24998,23 @@ Abilities.silentreprisal = {
 	num: 11268,
 };
 Abilities.dreamrefuge = { ...Abilities.telepathy, name: 'Dream Refuge', rating: 4, num: 11269 };
+Abilities.immutable = {
+	...Abilities.clearbody,
+	name: 'Immutable',
+	num: 33991,
+	rating: 4,
+	shortDesc: 'Clear Body. Ignores Defense and Sp. Def boosts. Takes 20% less attack damage at neutral stages.',
+	desc: 'Clear Body blocks stat drops from other Pokémon. Attacks ignore positive Defense and Sp. Def stages. ' +
+		'Takes 20% less attack damage while all seven stat stages are at zero. Even self-inflicted drops disable this protection until all stages return to zero. Divine Favor and Immutable bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
+	onModifyMove(move) {
+		if (move.category !== 'Status') move.ignorePositiveDefensive = true;
+	},
+	onSourceModifyDamage(damage, source, target) {
+		if (!source.hasAbilityOrPassive('divinefavor') && Object.values(target.boosts).every(stage => stage === 0)) {
+			return this.chainModify(0.8);
+		}
+	},
+};
 Abilities.closedcircuit = {
 	...Abilities.clearbody,
 	onSourceDamagingHit(damage, target, source, move) {
@@ -26461,8 +26472,11 @@ Abilities.ruinedsky = {
 	onStart(pokemon) {
 		this.add('-ability', pokemon, 'Ruined Sky');
 	},
-	onModifyDamage(damage, source, target) {
-		if (target.hasType(['Flying', 'Dragon'])) return this.chainModify([5325, 4096]);
+	onSourceDamagingHit(damage, target, holder, move) {
+		if (damage > 0 && !holder.isAlly(target) && move.category !== 'Status' && !move.flags.futuremove &&
+			target.side.removeSideCondition('tailwind')) {
+			this.add('-activate', holder, 'ability: Ruined Sky');
+		}
 	},
 };
 
@@ -27631,7 +27645,7 @@ composeSelectedAbility(Abilities, 'zen', ['waterabsorb', 'soundproof'], true);
 composeSelectedAbility(Abilities, 'stormsong', ['drizzle', 'liquidvoice'], true);
 composeSelectedAbility(Abilities, 'wingedwraith', ['infiltrator', 'merciless']);
 const omenOnFaint = Abilities.omenedge.onFaint;
-composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'beastfang'], true);
+composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'disastercall'], true);
 Abilities.omenedge.onFaint = omenOnFaint;
 
 import { installSignaturePressure, resolveAbsolDoom } from './signature-pressure';
@@ -27653,3 +27667,11 @@ installPrideAbilities(Abilities);
 
 import { installRaidAbilities } from './raid-abilities';
 installRaidAbilities(Abilities);
+
+import { installDivineFavor } from './divine-favor';
+installDivineFavor(Abilities);
+
+import { limitlessText } from './mirrored-techniques';
+for (const id of ['coldlogic', 'insight'] as const) {
+	Object.assign(Abilities[id], limitlessText(id, NovemberFinalDescriptions[id].desc));
+}

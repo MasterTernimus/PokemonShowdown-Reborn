@@ -8,7 +8,11 @@ export function crossfireTier(target: Pokemon, source: Pokemon) {
 
 export function crossfireReduction(target: Pokemon, tier: number) {
 	if (!tier) return 0;
-	if (target.side.sideConditions['quickguard']?.crossfireGuard) return 60;
+	const quickGuard = target.side.sideConditions['quickguard']?.crossfireGuard;
+	if (target.hasAbilityOrPassive(['immutable', 'divinefavor']) && !target.battle.suppressingAbility(target)) {
+		return tier === 1 ? (quickGuard ? 60 : 50) : 70;
+	}
+	if (quickGuard) return 60;
 	if (target.hasAbilityOrPassive('holdtheline') && !target.battle.suppressingAbility(target)) return tier === 1 ? 40 : 50;
 	return tier === 1 ? 25 : 40;
 }

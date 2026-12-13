@@ -39,7 +39,7 @@ describe('Final approved starter selected abilities', () => {
 			sunsovereign: ['infernaldominion', 'whitesmoke'],
 			toxicbloom: ['pollenbloom', 'selfsufficient'],
 			blazemastery: ['striker', 'flyingstab', 'flamebody'],
-			monarchofice: ['competitive'],
+			monarchofice: [],
 			emperorsresolve: ['competitive'],
 			shadowcurrent: ['anticipation', 'infiltrator'],
 			wrathshield: ['dauntlessshield', 'selfrepair'],

@@ -150,17 +150,18 @@ describe('Approved Guiding Light and Royal Escort', () => {
 			assert.equal(ability[key], undefined, key);
 	});
 	for (const mode of ['singles', 'doubles', 'ffa'])
-		it('Royal Presence retains Pressure and Unnerve in ' + mode, () => {
+		it('Royal Presence retains Pressure and Battle Armor in ' + mode, () => {
 			const [p, t] = start('Royal Presence', mode);
 			assert(p.hasAbility('pressure'));
-			assert(p.hasAbility('unnerve'));
+			assert(p.hasAbility('battlearmor'));
+			assert(!p.hasAbility('unnerve'));
 			assert(!p.hasAbility('sweetveil'));
 			assert.equal(t.boosts.def, -1);
 			assert.equal(t.boosts.spd, -1);
 			t.setItem('Sitrus Berry');
 			t.hp = 100;
-			assert(!t.eatItem());
-			assert.equal(t.item, 'sitrusberry');
+			assert(t.eatItem());
+			assert.equal(t.item, '');
 			assert.equal(
 				battle.singleEvent(
 					'DeductPP',
@@ -181,7 +182,7 @@ describe('Approved Guiding Light and Royal Escort', () => {
 			fruitfulbough: ['Harvest'],
 			soulanchor: ['Steelworker'],
 			guidinglight: ['Dazzling', 'Healer'],
-			royalpresence: ['Pressure', 'Unnerve'],
+			royalpresence: ['Pressure', 'Battle Armor'],
 		})) {
 			assert.deepEqual([...meta.abilityComponents[id]].sort(), parts.sort());
 			assert(Dex.abilities.get(id).shortDesc.length < 150);

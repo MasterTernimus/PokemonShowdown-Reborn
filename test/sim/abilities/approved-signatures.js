@@ -70,7 +70,7 @@ describe('Approved signature batch', () => {
 		});
 		assert.deepEqual(Dex.species.get('klefki').abilities, {
 			0: 'Adhesive Armor',
-			1: 'Master Key',
+			1: 'Immutable',
 			H: 'Magician',
 		});
 		assert.deepEqual(Dex.species.get('chimecho').abilities, {

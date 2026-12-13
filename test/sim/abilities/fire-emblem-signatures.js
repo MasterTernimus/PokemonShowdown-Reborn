@@ -81,8 +81,24 @@ describe('Approved Fire Emblem signatures', () => {
 			p.addVolatile('gastroacid', q);
 			assert.deepEqual(p.getPassives(), Dex.species.get(species).passives);
 		});
-	it('Beast Fang targets the lower defense with physical bites and slices', () => {
-		const [p, q] = setup('Absol', 'Beast Fang');
+	it('Absol learns adaptive STAB Razor Wind with any ability and Disaster Call saves Power Herb', () => {
+		const [p, q] = setup('Absol', 'Disaster Call');
+		assert.deepEqual(p.species.baseStats, { hp: 65, atk: 105, def: 65, spa: 100, spd: 65, spe: 100 });
+		p.setItem('powerherb');
+		battle.actions.useMove('razorwind', p, { target: q });
+		assert.equal(p.item, 'powerherb');
+		assert.equal(p.lastMoveUsed.category, 'Physical');
+		assert(p.lastMoveUsed.forceSTAB && p.side.sideConditions.tailwind);
+		p.setAbility('Pressure');
+		p.boosts.spa = 1;
+		battle.actions.useMove('razorwind', p, { target: q });
+		assert.equal(p.lastMoveUsed.category, 'Special');
+		assert(p.lastMoveUsed.forceSTAB);
+		battle.actions.useMove('razorwind', q, { target: p });
+		assert(!q.lastMoveUsed.forceSTAB);
+	});
+	it('Disaster Call targets the lower defense with physical bites and slices', () => {
+		const [p, q] = setup('Absol', 'Disaster Call');
 		const hit = (id, extra = {}) => {
 			const before = q.hp;
 			battle.actions.useMove(
@@ -106,21 +122,21 @@ describe('Approved Fire Emblem signatures', () => {
 		}
 		q.setType(['Dragon', 'Flying']);
 		const mod = id => battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove(id), 100);
-		assert.equal(mod('nightslash'), 130);
-		assert.equal(mod('bite'), 130);
+		assert.equal(mod('nightslash'), 100);
+		assert.equal(mod('bite'), 100);
 		assert.equal(mod('tackle'), 100);
 		assert.equal(mod('airslash'), 100);
 		hit('bite');
 		hit('nightslash');
-		assert.equal(battle.log.filter(line => line.includes('Crest of the Beast')).length, 1);
+		assert.equal(battle.log.filter(line => line.includes('Crest of the Beast')).length, 0);
 		p.addVolatile('gastroacid', q);
 		assert.equal(mod('bite'), 100);
-		assert.equal(Dex.species.get('absol').abilities[1], 'Beast Fang');
+		assert.equal(Dex.species.get('absol').abilities[1], 'Disaster Call');
 		assert.deepEqual(Dex.species.get('absol').passives, ['omensight']);
 	});
-	it('makes Beast Fang, Burning Quake and Apocalyptic Flame attacks super effective against Dragons', () => {
+	it('keeps ordinary Dragon matchups for Disaster Call, Burning Quake and Apocalyptic Flame', () => {
 		for (const [species, ability, id] of [
-			['Absol', 'Beast Fang', 'bite'],
+			['Absol', 'Disaster Call', 'bite'],
 			['Skarmory', 'Burning Quake', 'rockslide'],
 			['Tinkaton', 'Apocalyptic Flame', 'ironhead'],
 		]) {
@@ -128,22 +144,22 @@ describe('Approved Fire Emblem signatures', () => {
 			q.setType('Dragon');
 			const mark = battle.log.length;
 			battle.actions.useMove(id, p, { target: q });
-			assert(battle.log.slice(mark).some(line => line.includes('-supereffective')), ability);
-			if (ability === 'Beast Fang') {
+			assert(!battle.log.slice(mark).some(line => line.includes('-supereffective')), ability);
+			if (ability === 'Disaster Call') {
 				q.setType(['Dragon', 'Fairy']);
 				const dualTypeMark = battle.log.length;
 				battle.actions.useMove(id, p, { target: q });
-				assert(battle.log.slice(dualTypeMark).some(line => line.includes('-supereffective')), 'Dragon/Fairy target');
+				assert(battle.log.slice(dualTypeMark).some(line => line.includes('-resisted')), 'Dragon/Fairy target');
 			}
 			battle.destroy();
 			battle = null;
 		}
 	});
-	it('Burning Quake applies one damage bonus to physical attacks against Dragon targets', () => {
+	it('Burning Quake applies no damage bonus to physical attacks against Dragon targets', () => {
 		const [p, q] = setup('Skarmory', 'Burning Quake');
 		const mod = id => battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove(id), 100);
 		q.setType(['Flying', 'Dragon']);
-		assert.equal(mod('rockslide'), 130);
+		assert.equal(mod('rockslide'), 100);
 		assert.equal(mod('airslash'), 100);
 		q.setType('Flying');
 		assert.equal(mod('rockslide'), 100);
@@ -224,9 +240,9 @@ describe('Approved Fire Emblem signatures', () => {
 		assert(!q.volatiles.apocalypticflame);
 		assert(!battle.p2.active[1].volatiles.apocalypticflame);
 		for (const [type, expected] of [
-			[['Flying'], 130],
-			[['Dragon'], 130],
-			[['Flying', 'Dragon'], 130],
+			[['Flying'], 100],
+			[['Dragon'], 100],
+			[['Flying', 'Dragon'], 100],
 			[['Water'], 100],
 		]) {
 			q.setType(type);
@@ -294,6 +310,63 @@ describe('Approved Fire Emblem signatures', () => {
 			});
 			assert.equal(p.boosts.spe, 0);
 		});
+	for (const species of ['Skarmory', 'Corviknight']) {
+		it(species + ' burns once on a direct critical hit and recharges on re-entry', () => {
+			const mon = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
+				[{ species, ability: 'Burning Quake', moves: ['drillpeck'] }, mon], [mon],
+			]);
+			battle.makeChoices('team 12', 'team 1');
+			const p = battle.p1.active[0], q = battle.p2.active[0];
+			q.hp = q.maxhp = q.baseMaxhp = 5000;
+			const crit = () => move(p, q, 'drillpeck', { willCrit: true });
+			move(p, q, 'drillpeck', { willCrit: false });
+			assert.equal(q.status, '');
+			q.setType('Fire');
+			crit();
+			assert.equal(q.status, '');
+			q.setType('Normal');
+			q.setStatus('psn', p);
+			crit();
+			assert.equal(q.status, 'psn');
+			q.cureStatus();
+			crit();
+			assert.equal(q.status, 'brn');
+			q.cureStatus();
+			battle.turn++;
+			crit();
+			assert.equal(q.status, '');
+			battle.makeChoices('switch 2', 'move splash');
+			battle.makeChoices('switch 2', 'move splash');
+			crit();
+			assert.equal(q.status, 'brn');
+		});
+	}
+	it('Burning Quake spends one burn across a multihit spread move', () => {
+		const [p, q] = setup('Corviknight', 'Burning Quake', 'No Ability', true);
+		move(p, q, 'rockslide', { willCrit: true, multihit: 3 });
+		assert.equal(p.foes().filter(foe => foe.status === 'brn').length, 1);
+	});
+	for (const scenario of ['substitute', 'ally', 'suppression', 'knockout', 'safeguard']) {
+		it('Burning Quake retains the burn after ' + scenario, () => {
+			const [p, q] = setup('Skarmory', 'Burning Quake', 'No Ability', true);
+			const target = scenario === 'ally' ? battle.p1.active[1] : q;
+			if (scenario === 'substitute') {
+				q.addVolatile('substitute');
+				q.volatiles.substitute.hp = 4000;
+			}
+			if (scenario === 'suppression') p.addVolatile('gastroacid', q);
+			if (scenario === 'knockout') q.hp = 1;
+			if (scenario === 'safeguard') q.side.addSideCondition('safeguard', q);
+			move(p, target, 'tackle', { willCrit: true });
+			assert.equal(target.status, '');
+			p.removeVolatile('gastroacid');
+			q.side.removeSideCondition('safeguard');
+			const foe = battle.p2.active[1];
+			battle.actions.useMove(Object.assign(Dex.getActiveMove('watergun'), { willCrit: true }), p, { target: foe });
+			assert.equal(foe.status, 'brn', battle.log.slice(-10).join('\n'));
+		});
+	}
 	it('Burning Quake never adds a faster-than-target damage multiplier', () => {
 		const [p, q] = setup('Skarmory', 'Burning Quake');
 		p.boosts.spe = 6;

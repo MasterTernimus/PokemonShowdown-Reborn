@@ -687,8 +687,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Aroma Veil + Infiltrator.",
 	},
 	"ruinedsky": {
-		"desc": "Its moves have the effects of Mold Breaker. Damage is multiplied by 1.3 if the target is currently Flying-type or Dragon-type; the bonus applies only once against Flying/Dragon targets. This does not bypass type immunities, including Flying's Ground immunity.",
-		"shortDesc": "Mold Breaker; 1.3x damage against Flying or Dragon targets (once).",
+		"desc": "Mold Breaker lets moves ignore breakable abilities. It does not bypass type immunities. Direct HP damage ends Tailwind on the target’s side.",
+		"shortDesc": "Mold Breaker. Damaging a foe ends Tailwind on its side.",
 	},
 	"adhesivearmor": {
 		"desc": "Sticky Hold protects the held item. Opposing moves and effects cannot force it to switch. Voluntary switches and its own pivot moves remain available.",
