@@ -1379,6 +1379,9 @@ export class Pokemon {
 	getDynamaxRequest(skipChecks?: boolean) {
 		// {gigantamax?: string, maxMoves: {[k: string]: string} | null}[]
 		if (!skipChecks) {
+			// Directly loaded G-Max forms already have their signature moves on entry.
+			// Offering another transformation makes clients target the base moves instead.
+			if (this.volatiles['dynamax']) return;
 			if (!this.side.canDynamaxNow() || !this.canDynamax || !this.canGigantamax) return;
 			// Some pokemon species are unable to dynamax
 			if (this.species.cannotDynamax || this.illusion?.species.cannotDynamax) return;

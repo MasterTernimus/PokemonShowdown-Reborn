@@ -12,6 +12,9 @@
     "sockjs": "^0.3.21",
     "ts-chacha20": "^1.2.0"
   },
+  "overrides": {
+    "websocket-driver": "0.8.3"
+  },
   "optionalDependencies": {
     "better-sqlite3": "^11.10.0",
     "cloud-env": "^0.2.3",

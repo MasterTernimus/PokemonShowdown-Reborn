@@ -7,6 +7,32 @@ const { Runner } = require('../../../dist/sim/tools/runner');
 const common = require('../../common');
 
 describe('Simulation runner choices', () => {
+	it('uses the spread signature when Dipplin starts doubles already G-Max', () => {
+		const partner = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+		const dipplin = { species: 'Dipplin-Gmax', moves: ['flyingpress', 'syrupbomb'] };
+		const battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [
+			[dipplin, partner], [partner, partner],
+		]);
+		try {
+			battle.makeChoices('team 12', 'team 12');
+			const request = battle.getRequests('move')[0];
+			const active = request.active[0];
+			assert.equal(active.canDynamax, undefined);
+			assert.equal(active.maxMoves.maxMoves[0].target, active.moves[0].target);
+			assert.equal(active.maxMoves.maxMoves[1].move, 'gmaxsyrupfall');
+			assert.equal(active.maxMoves.maxMoves[1].target, 'allAdjacentFoes');
+			let choice;
+			const ai = new RandomPlayerAI({ write(text) { choice = text; } }, { seed: [1, 2, 3, 4] });
+			ai.chooseMove = (user, moves) => moves[moves.length - 1].choice;
+			ai.receiveRequest(request);
+			assert.equal(choice, 'move 2, move 1');
+			battle.makeChoices(choice, 'move 1, move 1');
+			for (const foe of battle.p2.active) assert(foe.volatiles.syrupbomb);
+		} finally {
+			battle.destroy();
+		}
+	});
+
 	it('targets the Rift moves offered on the transformation turn', () => {
 		const partner = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 		const lumineon = {
