@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d9ac7373ea11beaaf261040f75d411136a7ceccc0140631de5d232b8068dce42",
-  "packageManifestSHA256": "db5bdc07bac6811f79e6f004b9f6c787429be87303ecbdde7d4adeced782d1b7",
-  "mechanicsSHA256": "c47b50c648ec6b5ef3a77189731a4f8893fb27c9c650451a3614781684bdd552",
+  "packageEngineRevision": "1645f60025de0b0e2356fe8c4267b04e81b1b39b30dca88ebb6337a59ca439fa",
+  "packageManifestSHA256": "fbd5f36d1d1b77f505daeb26daae14b4462046520d90d842986b7e8192481c24",
+  "mechanicsSHA256": "49d2f42eb294d550d7dfb8922088d9c9f0e2d815f22ebd70bfbc5cfce45d434f",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -199,7 +199,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "5c20d062210197e201bdae1c6899f677931e2da54bd9c66f24fc2d9c2d25fea8"
+      "sha256": "b4d5b9e81526bcaa7373cc90af15de9f0f916156efdc9d4f6beaa1adb6d8acf8"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -727,7 +727,7 @@
     },
     {
       "file": "dist/data/mountain-wind.js",
-      "sha256": "e8952ed0df6ceda3257fcfe100072cb986d2a4a77bce11e579bd82a038e33da7"
+      "sha256": "3fcee93815598d0c1bd5ff2a0eba3389d79938bf723d8a8f985c41fda2687139"
     },
     {
       "file": "dist/data/move-distribution-approved.js",
@@ -735,7 +735,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "682c0ac1a7c5d27ae0c028c8d6d8807f26015e089024e7aade7122af637f6247"
+      "sha256": "bf68acc801620402a7520bae71209705dbbb31df1bda51d1da4f076cd584459e"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/public-field-guide-remaining.js",
-      "sha256": "550b5bf9623354534ea0edc7f8c90ed01311ba4eab435c7e74779c29455bd124"
+      "sha256": "5a1062d30d1bb290752df530d2de3eb61fee3a3b9e91ddad83c4248179d9c78f"
     },
     {
       "file": "dist/data/public-field-guide-shared.js",
@@ -851,7 +851,7 @@
     },
     {
       "file": "dist/data/public-field-guide.js",
-      "sha256": "f9140053636d091a458e6489dfbe0ac3eb04432c7e52f961b243e88ba88a148d"
+      "sha256": "4aa11dc3c81ed13272ae9e67b71cb4bd6960f000a9e2ae08ef8a384f8ca67475"
     },
     {
       "file": "dist/data/pulse-fixed-moves.js",
@@ -1195,7 +1195,7 @@
     },
     {
       "file": "dist/data/yang-bonus-descriptions.js",
-      "sha256": "58dfb5f527353df8c2f81e2301f84eac721e93db92f066fb4fefe972374ddeff"
+      "sha256": "13bcb17d8e8f806d4b8fcde22dead711c9e394381808164726688473cbd6d9b1"
     },
     {
       "file": "dist/data/yang-field-bonuses.js",
@@ -1211,7 +1211,7 @@
     },
     {
       "file": "dist/data/yang-signature-moves-b.js",
-      "sha256": "e0c6a159c376569de1a08a44f0f30ce1d9f02e10b65bb9501453b9cda13c9731"
+      "sha256": "7ae7b6fa23173319b47961f73a6cf76e1a958473922fc82209c7ea007ed13550"
     },
     {
       "file": "dist/data/yang-signature-moves.js",

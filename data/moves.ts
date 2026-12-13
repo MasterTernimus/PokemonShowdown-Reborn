@@ -22348,7 +22348,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		condition: {
 			duration: 4,
 			durationCallback(target, source, effect) {
-				if (effect?.id === 'slipstream') return 3;
+				if (effect?.id === 'slipstream' || effect?.id === 'airstreamassault') return 3;
 				if (effect?.id === 'tailwind' && this.field.isTerrain('skyterrain')) return 8;
 				if (effect?.id === 'windysurge' || effect?.id === 'exaltedaether') return 2;
 				const baseDuration = effect?.id === 'razorwind' ? 2 : 4;

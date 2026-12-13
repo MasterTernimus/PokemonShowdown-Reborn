@@ -131,18 +131,49 @@ describe('Yang B approved field additions', () => {
 		use('rocknroll', p, q);
 		assert(!q.side.sideConditions.stealthrock);
 	});
-	for (const field of ['mountainterrain', 'snowymountainterrain'])
-		it('Airstream clears hazards and creates three-turn Tailwind without weather: ' + field, () => {
+	for (const field of ['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])
+		it('Airstream clears hazards and starts three turns of Strong Winds: ' + field, () => {
 			const [p, q] = setup(field);
+			const mountain = ['mountainterrain', 'snowymountainterrain'].includes(field);
 			p.side.addSideCondition('stealthrock', q);
 			use('airstreamassault', p, q);
 			assert(!p.side.sideConditions.stealthrock);
-			assert.equal(p.side.sideConditions.tailwind.duration, 3);
-			assert.equal(battle.field.weather, '');
-			p.side.sideConditions.tailwind.duration = 2;
+			assert.equal(p.side.sideConditions.tailwind?.duration, mountain ? 3 : undefined);
+			assert.equal(battle.field.weather, 'deltastream');
+			assert.equal(battle.field.weatherState.duration, 3);
+			assert.equal(battle.log.filter(line => line.includes('|-weather|DeltaStream|[from] move: Airstream Assault') &&
+				line.includes('[turns] 3')).length, 1);
+			battle.makeChoices('move splash', 'move splash');
 			use('airstreamassault', p, q);
-			assert.equal(p.side.sideConditions.tailwind.duration, 2);
+			assert.equal(p.side.sideConditions.tailwind?.duration, mountain ? 2 : undefined);
+			assert.equal(battle.field.weatherState.duration, 2);
+			battle.makeChoices('move splash', 'move splash');
+			battle.makeChoices('move splash', 'move splash');
+			assert.equal(battle.field.weather, '');
+			assert(!p.side.sideConditions.tailwind);
 		});
+	it('Airstream needs damage, works through Substitute with existing Tailwind and respects longer winds', () => {
+		const [p, q] = setup('mountainterrain');
+		q.addVolatile('protect');
+		use('airstreamassault', p, q);
+		assert(!battle.field.weather && !p.side.sideConditions.tailwind);
+		q.removeVolatile('protect');
+		p.side.addSideCondition('tailwind', p, Dex.getActiveMove('tailwind'));
+		battle.field.clearWeather();
+		q.addVolatile('substitute', q);
+		q.volatiles.substitute.hp = 2000;
+		use('airstreamassault', p, q);
+		assert.equal(battle.field.weatherState.duration, 3);
+		assert.equal(p.side.sideConditions.tailwind.duration, 6);
+		battle.field.weatherState.duration = 7;
+		use('airstreamassault', p, q);
+		assert.equal(battle.field.weatherState.duration, 7);
+	});
+	it('Airstream leaves unrelated fields alone', () => {
+		const [p, q] = setup('caveterrain');
+		use('airstreamassault', p, q);
+		assert(!battle.field.weather && !p.side.sideConditions.tailwind);
+	});
 	it('Airstream respects primal weather', () => {
 		const [p, q] = setup('mountainterrain');
 		battle.field.setWeather('primordialsea', q);

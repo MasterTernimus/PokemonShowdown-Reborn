@@ -42,7 +42,7 @@ export const YangBonusDescriptions: Record<string, string> = {
 	dragonrend:
 		'Dragon’s Den, Mountain, Fairy Tale, Volcanic or New World: ignores Reflect, Light Screen and Aurora Veil for this attack without removing them.',
 	airstreamassault:
-		'Mountain or Snowy Mountain: a damaging hit creates 3-turn Tailwind if absent, without refresh or extension. Opposing HP damage also frees the user from binding.',
+		'A hit starts 3 turns of Strong Winds on Mountain, Snowy Mountain, Volcanic Top or Sky Field. On Mountain and Snowy Mountain it also starts 3 turns of Tailwind and frees the user from binding on direct HP damage. Existing timers stay unchanged.',
 	wisteriamaelstrom:
 		'Flower Garden: opposing HP damage also heals active allied Grass/Bug Pokémon by 1/16 maximum HP, or 1/8 if the attack began at stage 5, once per use.',
 	deiludicium:
@@ -77,7 +77,7 @@ export function describeYangBonuses(text: Record<string, { desc: string, shortDe
 		"Amaria's move. Adaptive; ignores abilities; next attack taken deals 25–35% less.";
 	text.rocknroll.shortDesc = 'Lowers Defense; sets Stealth Rock. Stronger on rocky fields.';
 	text.airstreamassault.shortDesc =
-		'Adaptive; clears own hazards. Mountains: 3-turn Tailwind if absent.';
+		'Adaptive. Clears own hazards. Field bonuses include 3-turn Strong Winds and Tailwind.';
 	text.swarmsnare.shortDesc =
 		'Adaptive; binds for 2 turns (3 on Forest/Garden); field-based recovery.';
 }

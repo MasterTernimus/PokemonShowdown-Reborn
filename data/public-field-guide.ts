@@ -175,6 +175,7 @@ Object.assign(ReviewedFieldGuide, {
 			'Icy Wind, Silver Wind, Ominous Wind, Fairy Wind, Aeroblast, Flying Press, Sky Uppercut, Thunder Shock, Thunderbolt, Steel Wing, Dragon Darts, Grav Apple, Dragon Ascent, Thunder, Twister, Razor Wind, Dive, Esper Wing and Bleakwind Storm gain 1.5×.',
 			'Springtide Storm, Wildbolt Storm and Sandsear Storm gain 1.3×.',
 			'Airstream Assault gains 1.5× in either category. With Flying and Strong Winds bonuses included, its total is 3.375× physical or 5.0625× special.',
+			'Airstream Assault starts 3 turns of Strong Winds on hit if absent. It does not set Tailwind here.',
 			'Earthquake, Magnitude, Bulldoze, Dig and Rototiller fail. Fly, Bounce, Razor Wind and Sky Attack strike immediately.',
 			'Thunder and Hurricane bypass accuracy. Weather Ball is Flying with 100 BP in Strong Winds. Terrain Pulse is Flying with 100 BP.',
 			'Bonemerang exploits Flying weakness. Flying Press ignores resistance to its Flying component. Mirror Move raises Attack, Sp. Atk and Speed by 1 before copying.',
@@ -201,6 +202,7 @@ Object.assign(ReviewedFieldGuide, {
 			'Fire, Rock and Flying gain 1.5×. Water deals 0.9× and Ice deals 0.5×. Hail and snow end immediately.',
 			'Rock attacks add Fire effectiveness, as do Ominous Wind, Silver Wind, Razor Wind, Icy Wind, Gust, Twister, Smog, Clear Smog, Precipice Blades, Explosion, Self-Destruct, Dig, Dive, Seismic Toss, Magnet Bomb and Egg Bomb.',
 			'Tailwind and the Strong Winds it starts last 6 turns. Strong Winds cancel Flying weaknesses.',
+			'Airstream Assault starts 3 turns of Strong Winds on hit if absent. It does not set Tailwind here.',
 		],
 		Moves: [
 			'Ominous Wind, Silver Wind, Razor Wind, Icy Wind, Gust, Twister, Smog, Clear Smog, Precipice Blades, Infernal Parade and Thunder gain 1.5×. Thunder bypasses accuracy.',
@@ -226,6 +228,7 @@ Object.assign(ReviewedFieldGuide, {
 		'Boosts and general effects': [
 			'Rock and Flying attacks gain 1.5×. Type, move, weather and transition bonuses stack.',
 			'Tailwind and the Strong Winds it summons last 6 turns. Sunlight lasts 8 turns.',
+			'Airstream Assault starts 3 turns of Strong Winds and Tailwind on hit. Existing timers stay unchanged.',
 			'Strong Winds remove weaknesses from Flying typing.',
 		],
 		Moves: [

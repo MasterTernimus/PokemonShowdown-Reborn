@@ -16,7 +16,8 @@ describe('Signature move descriptions and adaptive Spectral Scream', () => {
 			assert(!/inspired by|custom implementation|undefined/i.test(move.desc + move.shortDesc), id);
 		}
 		assert(Dex.moves.get('airstreamassault').desc.includes('clears own-side entry hazards'));
-		assert(Dex.moves.get('airstreamassault').desc.includes('Mountain or Snowy Mountain: a damaging hit creates 3-turn Tailwind'));
+		assert.match(Dex.moves.get('airstreamassault').desc, /3 turns of Strong Winds on Mountain, Snowy Mountain, Volcanic Top or Sky Field/);
+		assert.match(Dex.moves.get('airstreamassault').desc, /On Mountain and Snowy Mountain it also starts 3 turns of Tailwind/);
 		assert(!Dex.moves.get('airstreamassault').desc.includes('6 turns'));
 		assert(Dex.moves.get('corrosivestrike').desc.startsWith("Corey's move."));
 	});

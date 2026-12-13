@@ -161,6 +161,7 @@ export const RemainingFieldGuide: { [id: string]: { [section: string]: string[] 
 		Moves: [
 			'Vital Throw, Circle Throw, Storm Throw, Ominous Wind, Silver Wind, Twister, Razor Wind, Fairy Wind, Avalanche, Powder Snow, Hyper Voice, Glaciate, Mountain Gale, Gust, Chilling Water and Bitter Malice gain 1.5×. Icy Wind gains 2×. Scald, Steam Eruption and Hydro Steam have 0.5× power.',
 			'Tailwind and the Strong Winds it starts last 6 turns. Strong Winds cancel Flying weaknesses.',
+			'Airstream Assault starts 3 turns of Strong Winds and Tailwind on hit. Existing timers stay unchanged.',
 			'Transition attacks gain 1.3× when able to shift the field. Sun, hail and snow last 8 turns. Ice types gain 1.5× Defense in hail or snow.',
 			'Thunder bypasses accuracy. Aurora Veil works without weather for 5 turns, or 8 with Light Clay. Matcha Gotcha drains 65%. Bitter Malice lowers Attack and has a 10% freeze chance.',
 			'Terrain Pulse is Ice with 100 BP. Shelter halves Ice damage.',

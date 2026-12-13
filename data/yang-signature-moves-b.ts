@@ -2,6 +2,7 @@ import { yangMessage, type YangMove } from './yang-field-bonuses';
 import { announceYangImpact } from './yang-field-context';
 import { adaptiveFieldMultiplier } from '../sim/adaptive-cycle';
 import { signatureMoveText } from './signature-move-summaries';
+import { isMountainWindField } from './mountain-wind';
 function adaptiveCategory(move: ActiveMove, source: Pokemon) {
 	move.category =
 		source.getStat('atk', false, true) > source.getStat('spa', false, true) ? 'Physical' : 'Special';
@@ -67,13 +68,15 @@ const hazards = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteel
 function airstream(this: Battle, target: Pokemon, source: Pokemon, move: ActiveMove) {
 	clearMoveAura.call(this, source, move);
 	if (!source.hp) return;
+	// The weather is independent of Heather's two-field Tailwind bonus.
+	if (isMountainWindField(this.field) && !['primordialsea', 'desolateland', 'deltastream'].includes(this.field.weather)) {
+		this.field.setWeather('deltastream', source, move);
+	}
 	if (
 		(move as YangMove).yang?.eligible &&
 		!source.side.getSideCondition('tailwind') &&
 		source.side.addSideCondition('tailwind', source, move)
 	) {
-		source.side.sideConditions.tailwind.duration = 3;
-		this.add('-sidestart', source.side, 'move: Tailwind', '[turns] 3', '[silent]');
 		yangMessage(this, move, 'Heather’s mountain gale carried the team forward!');
 	}
 	for (const hazard of hazards) {

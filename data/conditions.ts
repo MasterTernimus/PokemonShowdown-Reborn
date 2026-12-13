@@ -2203,7 +2203,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			if (effect?.id === 'tailwind') {
 				return this.field.isTerrain('skyterrain') ? 8 : 6;
 			}
-			if (effect?.id === 'supersonicskystrike') return 3;
+			if (effect?.id === 'supersonicskystrike' || effect?.id === 'airstreamassault') return 3;
 			return 0;
 		},
 		onBasePowerPriority: 6,
@@ -2249,8 +2249,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 				'DeltaStream',
 				'[from] ' + (effect.effectType === 'Move' ? 'move: ' : 'ability: ') + effect.name,
 				`[of] ${source}`,
-				...(effect.id === 'tailwind' ? [`[turns] ${this.effectState.duration}`] : []),
-				...(effect.id === 'supersonicskystrike' ? ['[turns] 3'] : []),
+				...(this.effectState.duration ? [`[turns] ${this.effectState.duration}`] : []),
 			);
 		},
 		onFieldResidualOrder: 1,
