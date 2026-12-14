@@ -46,7 +46,7 @@ describe('Annihilape, Vital Spirit and Staraptor approvals', () => {
 	});
 	it('exact Annihilape slots, Controlled Fury passive and stats', () => {
 		const s = Dex.species.get('annihilape');
-		assert.deepEqual(s.abilities, { 0: 'Unbound Spirit', 1: 'Raging Heart', H: 'Defiant' });
+		assert.deepEqual(s.abilities, { 0: 'Unbound Spirit', 1: 'Raging Heart', H: 'Defiant', S: 'Shared Anguish' });
 		assert.deepEqual(s.passives, ['controlledfury']);
 		assert.deepEqual(s.baseStats, { hp: 110, atk: 120, def: 85, spa: 50, spd: 95, spe: 90 });
 		assert(!s.passives.includes('beyondfear'));

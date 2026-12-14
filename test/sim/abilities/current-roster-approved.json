@@ -1,6 +1,14 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "swalot": {"1":"Memory Feast"},
+    "guzzlord": {"S":"Memory Feast"},
+    "hatterene": {"H":"Tinted Lens"},
+    "annihilape": {"S":"Shared Anguish"},
+    "wobbuffet": {"S":"Shared Anguish"},
+    "salazzle": {"H":"Mutable Flesh"},
+    "milotic": {"S":"Mutable Flesh"},
+    "zoroark": {"S":"Mutable Flesh"},
     "umbreon": { "0": "Dark Aura", "H": "Defiant" },
     "umbreonperfect": { "0": "Dark Aura", "H": "Defiant" },
     "espeon": { "1": "Competitive" },
@@ -759,6 +767,7 @@
     }
   },
   "passives": {
+    "hypno": ["memoryfeast"],
     "salamence": ["moxie"],
     "kommooaevian": ["poisontouch"],
     "houndoomvoid": ["flashfire"],

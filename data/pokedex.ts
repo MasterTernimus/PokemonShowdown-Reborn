@@ -25852,3 +25852,14 @@ Pokedex.meowthgmax.abilities = { 0: 'Golden Tyrant' };
 Pokedex.melmetalgmax.abilities = { 0: 'Liquid Fortress' };
 Pokedex.urshifugmax.abilities = { 0: 'Unseen Tyrant' };
 Pokedex.urshifurapidstrikegmax.abilities = { 0: 'Endless Torrent' };
+
+for (const [ability, users] of [
+	['Memory Feast', ['guzzlord']],
+	['Shared Anguish', ['annihilape', 'wobbuffet']],
+	['Mutable Flesh', ['milotic', 'zoroark']],
+] as const) {
+	for (const id of users) Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: ability };
+}
+Pokedex.swalot.abilities = { ...Pokedex.swalot.abilities, 1: 'Memory Feast' };
+Pokedex.hatterene.abilities = { ...Pokedex.hatterene.abilities!, H: 'Tinted Lens' };
+Pokedex.salazzle.abilities = { ...Pokedex.salazzle.abilities!, H: 'Mutable Flesh' };

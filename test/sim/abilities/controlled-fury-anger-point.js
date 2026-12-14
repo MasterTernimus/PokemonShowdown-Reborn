@@ -177,6 +177,7 @@ describe('Controlled Fury Anger Point and Raging Heart Inner Focus', () => {
 			0: 'Unbound Spirit',
 			1: 'Raging Heart',
 			H: 'Defiant',
+			S: 'Shared Anguish',
 		});
 		assert.deepEqual(Dex.species.get('mankey').abilities, {
 			0: 'Vital Spirit',

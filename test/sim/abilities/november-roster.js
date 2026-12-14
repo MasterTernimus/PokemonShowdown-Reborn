@@ -50,13 +50,14 @@ describe('November roster and starter families', () => {
 		assert.equal(Dex.species.get('eeveestarteralt').baseStats.hp, 100);
 		assert.equal(Dex.species.get('eeveegmax').baseStats.hp, 150);
 	});
-	it('keeps stable IDs for all renamed abilities and exposes three UB slots', () => {
+	it('keeps stable IDs for all renamed abilities and keeps the three UB slots and Guzzlord’s event choice', () => {
 		for (const [id, name] of Object.entries(NovemberAbilityNames)) {
 			assert.equal(Dex.abilities.get(name).id, id);
 			assert.equal(Dex.abilities.get(id).name, name);
 		}
 		for (const [id, slots] of Object.entries(UltraBeastSlots)) {
-			assert.deepEqual(Dex.species.get(id).abilities, slots);
+			const expected = id === 'guzzlord' ? { ...slots, S: 'Memory Feast' } : slots;
+			assert.deepEqual(Dex.species.get(id).abilities, expected);
 			assert.equal(Object.keys(slots).length, 3);
 		}
 	});

@@ -4,6 +4,8 @@ import { PressureSignatures } from './pressure-signatures';
 
 // Ability, eligible form, meter, qualifying attacks, payoff.
 export const megaMeters = [
+	['goldentalons', 'skarmorymega', 'Razor Plume', 'Steel, Flying or slicing',
+		'Scatter one layer of Spikes on the target’s side and heal 1/8 HP even if Spikes are full.'],
 	['slowclamp', 'slowbromega', 'Slow Boil', 'Water or Psychic',
 		'Cure the user’s major status and lower one surviving foe’s Sp. Atk by 1.'],
 	['atrocity', 'charizardmegax', 'Cinderheart', 'Fire or Dragon',
@@ -105,6 +107,7 @@ type MeterMove = ActiveMove & {
 
 function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 	switch (id) {
+	case 'goldentalons': return move.flags.slicing || battle.movehasType(move, ['Steel', 'Flying']);
 	case 'crushingvenom': return !!move.flags.bite || battle.movehasType(move, ['Dark', 'Poison', 'Bug']);
 	case 'wingedwraith': return !!move.drain || battle.movehasType(move, ['Flying', 'Poison']);
 	case 'perfectform':
@@ -150,6 +153,10 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		battle.heal(recipient.baseMaxhp / fraction, recipient, holder, battle.effect);
 	const weather = (name: string) => battle.field.setWeather(name, holder, battle.effect);
 	switch (id) {
+	case 'goldentalons':
+		foe.side.addSideCondition('spikes', holder, battle.effect);
+		heal(8);
+		break;
 	case 'slowclamp':
 		if (holder.status) holder.cureStatus();
 		if (foe.hp) battle.boost({ spa: -1 }, foe, holder, battle.effect);
@@ -462,6 +469,7 @@ export function installMegaMeters(
 }
 
 const meterSummaries: Record<Meter, string> = {
+	goldentalons: 'Good as Gold + Sharpness. Razor Plume sets Spikes and heals 1/8 HP.',
 	slowclamp: 'Own Tempo + Analytic. Slow Boil cures status and lowers one foe’s Sp. Atk by 1.',
 	atrocity: 'Blazing Monarch + Magma Armor. Cinderheart heals 1/6 HP and clears Speed drops.',
 	sunsovereign: 'Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears rocks and sets Light Screen.',

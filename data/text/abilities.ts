@@ -6104,3 +6104,7 @@ for (const id of ['coldlogic', 'insight'] as const) {
 import { addContractText, contractText } from '../spirit-contracts';
 Object.assign(AbilitiesText, contractText);
 addContractText(AbilitiesText);
+
+import { archbishopText, addArchbishopText } from '../archbishop-abilities';
+Object.assign(AbilitiesText, archbishopText);
+addArchbishopText(AbilitiesText);

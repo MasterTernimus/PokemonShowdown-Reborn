@@ -23,6 +23,7 @@ describe('Mega Pressure cycles', () => {
 	}
 	afterEach(() => battle?.destroy());
 	const attacks = {
+		goldentalons: 'steelwing',
 		slowclamp: 'scald',
 		atrocity: 'dragonclaw', sunsovereign: 'airslash', siegelauncher: 'waterpulse', toxicbloom: 'vinewhip',
 		monarchofice: 'icebeam', emperorsresolve: 'flashcannon',
@@ -101,6 +102,10 @@ describe('Mega Pressure cycles', () => {
 			assert(!user.volatiles[charge] && !user.volatiles[ready]);
 			const sides = user.side.sideConditions;
 			switch (id) {
+			case 'goldentalons':
+				assert.equal(user.lastMoveUsed.name, 'Gilded Wing');
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
+				assert.equal(foe.side.sideConditions.spikes.layers, 1); break;
 			case 'slowclamp':
 				assert.equal(user.lastMoveUsed.name, 'Shell Kettle');
 				assert.equal(user.status, '');

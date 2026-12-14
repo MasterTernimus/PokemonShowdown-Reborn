@@ -68,7 +68,9 @@ describe('Venom Ignition and Corrosive Burn', () => {
 	});
 	it('changes only base Salazzle Dragonize slot', () => {
 		setup();
-		assert.deepEqual(battle.dex.species.get('salazzle').abilities, { 0: 'Corrosion', 1: 'Venom Ignition', H: 'Aroma Veil' });
+		assert.deepEqual(battle.dex.species.get('salazzle').abilities, {
+			0: 'Corrosion', 1: 'Venom Ignition', H: 'Mutable Flesh',
+		});
 		assert.deepEqual(battle.dex.species.get('salazzletotem').abilities, { 0: 'Corrosion' });
 		assert.deepEqual(battle.dex.species.get('salazzlemega').abilities, { 0: 'Corrosive Burn' });
 	});

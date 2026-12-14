@@ -1005,7 +1005,7 @@ SharedPassiveAbilityDescriptions.heavenlychorus = {
 import { megaChargePerks } from './mega-charge-perks';
 import { addMeterText, megaMeters } from './mega-meters';
 for (const [id, , title, types, reward] of megaMeters) {
-	if (id === 'windchime' || id === 'hauntedchime') {
+	if (id === 'windchime' || id === 'hauntedchime' || id === 'goldentalons') {
 		addMeterText(SharedPassiveAbilityDescriptions[id], id, title, types, reward);
 	}
 }

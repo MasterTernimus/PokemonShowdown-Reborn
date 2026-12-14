@@ -54,7 +54,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	tyrantdomain: ['tyrantstream', 'supremeoverlord'],
 	tyrantstream: ['sandstream'],
 	auroradomain: ['auroracurrent', 'refrigerate'],
-	royalscales: ['marvelscale', 'oblivious', 'swiftswim', 'dragonize', 'selfsufficient'],
+	royalscales: ['mutableflesh', 'swiftswim', 'dragonize'],
 	aeviandream: ['baddreams', 'shedskin', 'toughclaws'],
 	wingedwraith: ['infiltrator', 'merciless'],
 	toxicsink: ['effectspore', 'invigorate'],
@@ -315,7 +315,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	patternshift: ['protean', 'shedskin', 'unaware'],
 	venomarmor: ['poisonheal', 'dualwield'],
 	toxicarmor: ['toxicboost', 'battlearmor'],
-	corrosiveburn: ['corrosion', 'oblivious', 'venomignition'],
+	corrosiveburn: ['corrosion', 'oblivious', 'venomignition', 'mutableflesh'],
 	solarrush: ['sandrush', 'chlorophyll'],
 	ultrainstinct: ['innerfocus'],
 	unovawing: ['superluck', 'competitive'],
@@ -608,7 +608,7 @@ Object.assign(AbilityComponents, {
 	patientmarksman: ['sniper'],
 	cradleward: ['sweetveil'],
 	sunreserve: ['flashfire'],
-	silentreprisal: ['soundproof', 'anticipation'],
+	silentreprisal: ['misalignedstars', 'sharedanguish'],
 	dreamrefuge: ['telepathy'],
 	closedcircuit: ['clearbody'],
 	immutable: ['clearbody'],
@@ -1088,7 +1088,7 @@ import { NovemberRosterComponents, NovemberAbilityNames } from './november-roste
 Object.assign(AbilityComponents, NovemberRosterComponents);
 AbilityComponents.ironmountain = ['stamina', 'bruteforce'];
 
-AbilityComponents.bewitchingmajesty = ['queenlymajesty'];
+AbilityComponents.bewitchingmajesty = ['queenlymajesty', 'silentreprisal'];
 AbilityComponents.solareruption = ['flamebody'];
 
 AbilityComponents.convergence = ['keeneye'];

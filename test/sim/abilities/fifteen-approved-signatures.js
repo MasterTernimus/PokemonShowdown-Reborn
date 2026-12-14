@@ -53,7 +53,7 @@ describe('Fifteen newly approved signatures', () => {
 			inteleon: { 0: 'Infiltrator', 1: 'Rising Marksman', H: 'Calculated Shot' },
 			rabsca: { 0: 'Cradle Ward', 1: 'Elevate', H: 'Telepathy' },
 			sunflora: { 0: 'Sun Reserve', 1: 'Solar Power', H: 'Grassy Surge' },
-			hatterene: { 0: 'Invigorate', 1: 'Silent Reprisal', H: 'Healer' },
+			hatterene: { 0: 'Invigorate', 1: 'Silent Reprisal', H: 'Tinted Lens' },
 			musharna: { 0: 'Neutralization', 1: 'Dream Refuge', H: 'False Salvation', S: 'Aevian Dream' },
 			klinklang: { 0: 'Closed Circuit', 1: 'Galvanize', H: 'Light Metal' },
 		};
@@ -389,14 +389,17 @@ describe('Fifteen newly approved signatures', () => {
 		hit(t, p, 'ember');
 		assert(p.hp < 2000);
 	});
-	it('Silent Reprisal keeps all Anticipation callbacks and full Soundproof', () => {
+	it('Silent Reprisal warns through Misaligned Stars and shares damage from sound attacks', () => {
 		const [p, t] = start('Silent Reprisal');
-		assert.equal(p.getAbility().onStart, Dex.abilities.get('anticipation').onStart);
 		assert(p.hasAbility('anticipation'));
-		assert(p.hasAbility('soundproof'));
+		assert(p.hasAbility('misalignedstars'));
+		assert(p.hasAbility('sharedanguish'));
+		assert(!p.hasAbility('soundproof'));
 		const hp = p.hp;
+		const before = t.hp;
 		hit(t, p, 'hypervoice');
-		assert.equal(p.hp, hp);
+		assert(p.hp < hp);
+		assert(t.hp < before);
 		battle.field.terrain = 'psychicterrain';
 		entry(p);
 		assert.equal(p.boosts.spa, 2);

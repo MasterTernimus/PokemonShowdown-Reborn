@@ -1158,3 +1158,8 @@ for (const id of circuitRosterTextIds) AbilityDisplaySummaries[id] = AbilityDesc
 for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion']) {
 	AbilityDisplaySummaries[id] = ReadableAbilitySummaries[id];
 }
+
+AbilityDisplaySummaries.silentreprisal = 'Misaligned Stars + Shared Anguish.';
+AbilityDisplaySummaries.bewitchingmajesty = 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura.';
+AbilityDisplaySummaries.royalscales = 'Mutable Flesh + Swift Swim + Dragonize.';
+AbilityDisplaySummaries.corrosiveburn = 'Corrosion + Venom Ignition + Mutable Flesh. Fire and Poison hits build Fever.';

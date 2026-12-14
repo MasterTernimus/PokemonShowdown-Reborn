@@ -44,12 +44,13 @@ describe('Approved Prism Scale and Hitmontop revisions', () => {
 		battle.field.setWeather('raindance');
 		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
 	});
-	it('Prism Scale has no Marvel Scale on nonrecipients; Royal Scales keeps it without Friend Guard', () => {
+	it('Prism Scale and Royal Scales leave Marvel Scale to the Milotic passive', () => {
 		const [p, a, q] = setup('Mew');
 		p.status = 'brn';
 		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 100);
 		p.setAbility('Royal Scales');
-		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 150);
+		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 100);
+		assert(p.hasAbility('mutableflesh'));
 		assert.equal(battle.runEvent('ModifyDamage', q, a, Dex.getActiveMove('tackle'), 100), 100);
 		assert.deepEqual(require('../../../dist/data/ability-components').AbilityComponents.prismscale, [
 			'friendguard',

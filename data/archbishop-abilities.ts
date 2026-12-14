@@ -1,0 +1,119 @@
+import type { AbilityDataTable } from '../sim/dex-abilities';
+
+export const archbishopText = {
+	memoryfeast: {
+		name: 'Memory Feast',
+		shortDesc: 'Once per entry, a hit disables the foe’s last move for two actions and heals 1/8 HP.',
+		desc: 'Once per entry, after damaging a foe, disable its last move for two turns and heal ' +
+			'1/8 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe.',
+	},
+	sharedanguish: {
+		name: 'Shared Anguish',
+		shortDesc: 'Survive an attack to share 1/3 of the damage with all foes once per turn, up to 1/8 of their HP.',
+		desc: 'Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that ' +
+			'attack, capped at 1/8 of that foe’s max HP. Multi-hit moves count as one attack.',
+	},
+	mutableflesh: {
+		name: 'Mutable Flesh',
+		shortDesc: 'Survive a super-effective hit to heal 1/4 HP and halve later damage of that type until switching.',
+		desc: 'Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. ' +
+			'Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.',
+	},
+};
+
+export function addArchbishopText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
+	const silent = entries.silentreprisal;
+	silent.shortDesc = 'Misaligned Stars + Shared Anguish. Remembers moves and shares damage with foes.';
+	silent.desc = 'Misaligned Stars: ' + entries.misalignedstars.desc! + ' Shared Anguish: ' + archbishopText.sharedanguish.desc;
+	const majesty = entries.bewitchingmajesty;
+	majesty.shortDesc = 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.';
+	majesty.desc = majesty.desc! + ' Silent Reprisal: ' + silent.desc;
+	const scales = entries.royalscales;
+	scales.shortDesc = 'Mutable Flesh + Swift Swim + Dragonize.';
+	scales.desc = 'Mutable Flesh: ' + archbishopText.mutableflesh.desc +
+		' Swift Swim doubles Speed in rain and supported water fields. Normal attacks become Dragon and gain 20% power.';
+	const burn = entries.corrosiveburn;
+	// Corrosive Burn loads its Fever details from the translation table.
+	if (burn.desc) {
+		burn.shortDesc = 'Corrosion + Venom Ignition + Mutable Flesh. Fever badly poisons or blocks healing and heals.';
+		burn.desc += ' Mutable Flesh: ' + archbishopText.mutableflesh.desc;
+	}
+}
+
+type SinMove = ActiveMove & {
+	feastTargets?: Set<Pokemon>,
+	anguishLoss?: Map<Pokemon, number>,
+	mutableTargets?: Set<Pokemon>,
+};
+
+function direct(damage: number, holder: Pokemon, attacker: Pokemon, move: Effect): move is SinMove {
+	return damage > 0 && attacker && !holder.isAlly(attacker) && move.effectType === 'Move' &&
+		move.category !== 'Status' && !move.flags.futuremove;
+}
+
+export const archbishopAbilities: AbilityDataTable = {
+	memoryfeast: {
+		...archbishopText.memoryfeast, num: 33998, rating: 3.5, flags: {},
+		onSourceAfterDamageApplied(damage, foe, holder, move: SinMove) {
+			if (!direct(damage, foe, holder, move) || holder.m.feastEntry === holder.previouslySwitchedIn) return;
+			(move.feastTargets ||= new Set()).add(foe);
+		},
+		onAnyAfterAttackResolved(holder, target, move: SinMove) {
+			if (holder !== this.effectState.target || !move?.feastTargets || !holder.hp || !holder.isActive) return;
+			const foes = move.feastTargets;
+			delete move.feastTargets;
+			for (const foe of foes) {
+				const last = foe.lastMove;
+				if (!foe.hp || !foe.isActive || !last || last.isZOrMaxPowered || last.isMax || last.id === 'struggle' ||
+					!foe.getMoveData(last.id)?.pp || foe.getVolatile('disable') || !foe.addVolatile('disable', holder, this.effect)) {
+					continue;
+				}
+				holder.m.feastEntry = holder.previouslySwitchedIn;
+				foe.volatiles.disable.duration = this.queue.willMove(foe) ? 2 : 3;
+				this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
+				break;
+			}
+		},
+	},
+	sharedanguish: {
+		...archbishopText.sharedanguish, num: 33999, rating: 3.5, flags: { breakable: 1 },
+		onAfterDamageApplied(damage, holder, source, move) {
+			if (!direct(damage, holder, source, move) || holder.m.anguishTurn === this.turn) return;
+			const losses = move.anguishLoss ||= new Map();
+			losses.set(holder, (losses.get(holder) || 0) + damage);
+		},
+		onAnyAfterAttackResolved(source, target, move: SinMove) {
+			const holder = this.effectState.target as Pokemon;
+			const loss = move?.anguishLoss?.get(holder);
+			if (!loss || !holder.hp || !holder.isActive || holder.m.anguishTurn === this.turn) return;
+			move.anguishLoss!.delete(holder);
+			holder.m.anguishTurn = this.turn;
+			this.add('-activate', holder, 'ability: Shared Anguish');
+			for (const foe of holder.foes()) {
+				if (foe.hp) this.damage(Math.max(1, Math.floor(Math.min(loss / 3, foe.baseMaxhp / 8))), foe, holder, this.effect);
+			}
+		},
+	},
+	mutableflesh: {
+		...archbishopText.mutableflesh, num: 34000, rating: 4, flags: { breakable: 1 },
+		onAfterDamageApplied(damage, holder, source, move) {
+			if (!direct(damage, holder, source, move) || holder.m.mutableEntry === holder.previouslySwitchedIn ||
+				!(holder.getMoveHitData(move).typeMod > 0)) return;
+			(move.mutableTargets ||= new Set()).add(holder);
+		},
+		onAnyAfterAttackResolved(source, target, move: SinMove) {
+			const holder = this.effectState.target as Pokemon;
+			if (!move?.mutableTargets?.delete(holder) || !holder.hp || !holder.isActive) return;
+			holder.m.mutableEntry = holder.previouslySwitchedIn;
+			holder.m.mutableType = move.type;
+			this.add('-activate', holder, 'ability: Mutable Flesh');
+			this.add('-message', holder.name + ' adapted to ' + move.type + '-type attacks!');
+			this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
+		},
+		onSourceModifyDamage(damage, source, holder, move) {
+			if (holder.m.mutableEntry === holder.previouslySwitchedIn && move.type === holder.m.mutableType) {
+				return this.chainModify(0.5);
+			}
+		},
+	},
+};

@@ -24953,8 +24953,6 @@ Abilities.sunreserve = {
 	num: 11267,
 };
 Abilities.silentreprisal = {
-	...Abilities.soundproof,
-	...Abilities.anticipation,
 	flags: { breakable: 1 },
 	name: 'Silent Reprisal',
 	rating: 4,
@@ -27645,3 +27643,29 @@ for (const id of ['coldlogic', 'insight'] as const) {
 
 import { installSpiritContracts } from './spirit-contracts';
 installSpiritContracts(Abilities);
+
+import { archbishopAbilities, addArchbishopText } from './archbishop-abilities';
+Object.assign(Abilities, archbishopAbilities);
+composeSelectedAbility(Abilities, 'silentreprisal', AbilityComponents.silentreprisal, true);
+composeSelectedAbility(Abilities, 'royalscales', AbilityComponents.royalscales, true);
+
+// Keep the G-Max aura and the Mega's Fever cycle alongside the new components.
+const majesty = Abilities.bewitchingmajesty;
+Abilities.bewitchingmajesty = {
+	...Abilities.silentreprisal, ...majesty,
+	onStart(holder) {
+		majesty.onStart!.call(this, holder);
+		Abilities.silentreprisal.onStart!.call(this, holder);
+	},
+};
+const burn = Abilities.corrosiveburn;
+Abilities.corrosiveburn = {
+	...burn,
+	onAfterDamageApplied: Abilities.mutableflesh.onAfterDamageApplied,
+	onSourceModifyDamage: Abilities.mutableflesh.onSourceModifyDamage,
+	onAnyAfterAttackResolved(source, target, move) {
+		burn.onAnyAfterAttackResolved!.call(this, source, target, move);
+		Abilities.mutableflesh.onAnyAfterAttackResolved!.call(this, source, target, move);
+	},
+};
+addArchbishopText(Abilities);
