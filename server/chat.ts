@@ -2824,10 +2824,10 @@ export const Chat = new (class {
 		buf += `</li><li style="clear:both"></li></ul>`;
 		return buf;
 	}
-	getDataAbilityHTML(ability: Ability) {
+	getDataAbilityHTML(ability: Ability, summary?: string) {
 		let buf = `<ul class="utilichart"><li class="result">`;
 		buf += `<span class="col namecol"><a href="https://${Config.routes.dex}/abilities/${ability.id}">${ability.name}</a></span> `;
-		buf += `<span class="col abilitydesccol">${ability.shortDesc || ability.desc}</span> `;
+		buf += `<span class="col abilitydesccol">${Utils.escapeHTML(summary || ability.shortDesc || ability.desc)}</span> `;
 		buf += `</li><li style="clear:both"></li></ul>`;
 		return buf;
 	}

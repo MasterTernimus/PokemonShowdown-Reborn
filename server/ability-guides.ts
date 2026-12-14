@@ -1,0 +1,142 @@
+/** Player-facing Gen 9 previews. The Dex still supplies the complete rules and field exceptions. */
+export interface AbilityGuide {
+	summary: string;
+	points?: string[];
+}
+
+const summaries: Record<string, string> = {
+	heavyartillery: 'Pulse and bullet attacks hit all foes at 2× power and break screens.',
+	maximumoutput: 'Beams, pulses and blasts gain 20% power, or 50% after taking a hit.',
+	thundergod: 'Two contact hits prime a sure-hit Electric attack at 1.5× power.',
+	plasmaeruption: 'Fire and Electric attacks can swap types. Build two charges to unleash a discharge.',
+	misalignedstars: 'Takes 10% less damage. Halves repeat attacks and heals, or blocks repeat status moves.',
+	silentreprisal: 'Punishes repeat moves and shares damage with all foes.',
+	bewitchingmajesty: 'Blocks priority, sets Bewitched Aura and shares damage with foes.',
+	sharedanguish: 'Once per turn, survive a hit to share ⅓ of its damage with foes. Caps at ⅛ of their HP.',
+	memoryfeast: 'Once per entry, hit a foe to disable its last move for two turns and heal ⅛ HP.',
+	mutableflesh: 'Survive a super-effective hit to heal ¼ HP and halve that type’s damage until switching.',
+	royalscales: 'Adapts to a weakness, doubles Speed in rain and turns Normal moves into Dragon.',
+	corrosiveburn: 'Adapts to a weakness. Fire and Poison hits build Fever. Fire punishes poisoned foes.',
+	goldentalons: 'Steel, Flying and slicing hits charge Razor Plume for Spikes and healing.',
+	frozenpromise: 'Takes 25% less on the first hit. Ice and Fairy attacks build Glaciation.',
+	spiritknight: 'Slicing moves gain 20% power. Change attack types to ready Rainbow Sword.',
+	argentdevotion: 'The first slicing hit readies a contact parry. Change types to charge Rainbow Sword.',
+	cursedarmament: 'Ghost and Steel attacks gain 20% power, or 40% after stealing PP.',
+	astralcore: 'Water and Psychic hits charge Cosmic Spin to clear hazards and raise Speed.',
+	insight: 'Land physical and special hits to charge a 1.5× attack and halve one incoming attack.',
+	mourningsnow: 'Summons hail, heals in snow or hail and adds a 30% frostbite chance to attacks.',
+	enviousshadow: 'Immune to Ground and allied attacks. Dark and Fairy hits charge Void Volley.',
+	unleashedego: 'Floats, ignores opposing abilities and gains both offenses from surviving hits.',
+	cursedmarionette: 'Curses foes and deals 30% more to them. Grudge can disable their last move.',
+	coldlogic: 'Scouts threats. Physical and special hits charge a 1.5× attack and a one-hit guard.',
+	tomeofavarice: 'Remembers attacks, takes 30% less from them and can drain their PP.',
+	truehydra: 'Eligible moves hit three times. Heals on switching and at turn end.',
+	shadowdouble: 'Once per entry, a Ghost hit cuts the next incoming attack’s damage by 25%.',
+	wraithprocession: 'Fire and Ghost hits charge Lantern Wake to restore ¼ HP.',
+	froststalker: 'Ice and Dark hits charge Cold Snap to slow a foe and block healing.',
+	soulcremation: 'Fire and Ghost hits drain HP and block healing. Burns build Obsession.',
+	voidcraft: 'Gains Fairy STAB. Ghost and Fairy hits charge Witch Moon to block healing.',
+	phalanxform: 'Eligible attacks hit three times. Fighting and Steel hits charge Reflect.',
+	omensight: 'Scouts threats, weakens repeated attacks and blocks repeated status moves.',
+	ultraego: 'Ignores abilities. Surviving hits can raise both offenses twice per entry.',
+	ultrainstinct: 'Takes 30% less from the first attack each turn. Hitting first can add 20% power.',
+	convergence: 'Land one physical and one special hit to charge a 1.5× attack that pierces defenses.',
+	limitless: 'Charge with physical and special hits to halve one incoming attack and strike at 1.5×.',
+	skyfold: 'Cuts a ranged hit by 40%. Your next attack bypasses screens and defensive boosts.',
+	relentlesshunt: 'Attacks up to 60 BP gain +1 priority. The limit is 80 BP on Cold Eclipse.',
+	berserk: 'At half HP, +1 to both offenses. Dragon’s Den gives +1 on entry and +2 at half to the higher.',
+	commander: 'Hides in allied Dondozo, boosts five stats by 2 and redirects hits to Dondozo.',
+	sunsovereign: 'Starts 8 turns of sun. Suncrest clears Stealth Rock and sets Light Screen.',
+	solarbud: 'Once per entry, end a turn in sun then land a Grass hit to cure status and heal ⅛ HP.',
+	soulsiphon: 'Absorbs Fire. Fire and Ghost hits drain HP and block healing. Foe burns heal you.',
+	pulsebulwark: 'Sets Short Circuit for 3 turns. Screens gain priority and the first cures allies.',
+	imperialprincess: 'Kicks bypass Defense boosts. The first qualifying kick per entry lowers Defense.',
+	rootediron: 'Heal 1/16 HP per attack taken. The first hit each turn also raises Defense by 1.',
+	secondbrew: 'Once per turn, draining HP also heals your weakest adjacent ally by ⅛ of its HP.',
+	bloodchallenge: 'Takes 35% less from the first attack each turn. Counter also works on special hits.',
+	siegemagnet: 'The first Electric hit blocks healing for 2 turns. Volt Switch can clear Sticky Web.',
+	adaptivearsenal: 'Matches its attack’s type and form. Can resist one hit per entry.',
+	stormmemory: 'Survive a super-effective hit to charge a 1.5× Electric attack.',
+	starlens: 'Special moves on the /relicbeam list, Photon Geyser and Lumina Crash hit the lower defense.',
+	stratosphericforce: 'Flying and Dragon attacks gain 20% power. A Flying hit can clear offensive boosts.',
+	eononslaught: 'Psychic and Dragon attacks bypass screens and break them once per entry.',
+	nebuladrift: 'Guards before Teleport once per entry. Teleport heals the incoming ally.',
+	victorylap: 'The first V-create that hits a foe each battle skips its Speed drop.',
+	moonlitreprisal: 'Rock attacks gain 30% power against foes that hurt you this turn. Counterhits heal.',
+};
+
+const points: Record<string, string[]> = {
+	heavyartillery: [
+		'In FFA, the chosen foe takes full damage and the others take half.',
+		'Both defenses gain +1 after an idle turn or switch to −1 when attacking, even on a miss.',
+		'Counter Battery reloads both defenses and readies Full Output on the first super-effective hit survived each entry.',
+		'Salvo charges per foe hit. After two charges, the next pulse or bullet hit heals ⅛ HP and lowers the foe’s higher offense.',
+	],
+	maximumoutput: [
+		'Inner Focus prevents flinching and Intimidate. Special attacks ignore Sp. Atk drops.',
+		'Full Output boosts the next eligible attack. It can recharge every other turn.',
+		'Focus Blast becomes Granite Blast. At Full Output it bypasses screens and targets the lower defense.',
+	],
+	thundergod: [
+		'Contact gains 15% power. Mark the same foe twice, or once if paralyzed. Marks survive switching.',
+		'Discharge spends the marks and has a 30% paralysis chance. Thunder Punch becomes Lightning Rend.',
+		'Once per battle after discharging, half HP or less awakens Amber. Cure status and gain +1 Speed and higher offense.',
+		'For 3 turns, Electric attacks always hit at 1.3× power (1.5× on discharge). No healing. Lose ⅛ HP per turn. Switching ends Amber.',
+	],
+	plasmaeruption: [
+		'Fire and Electric attacks have a 50% chance to swap types. Electric can burn and Fire can paralyze.',
+		'Each charge heals 1/16 HP. The first raises your higher offense and the second raises Speed.',
+		'Discharge heals ⅛ HP on a hit and starts flight. A spread move can trigger it immediately.',
+		'During flight, Electric moves gain 20% power. Landing boosts the next Fire attack by 30%.',
+	],
+	misalignedstars: [
+		'Scouts threats on entry. The last warned attack usually deals 25% less damage.',
+		'Once per turn, halve a repeat attack and heal ¼ HP if you survive, or block a repeated status move.',
+		'Memory survives switching. The first repeat after returning heals ⅛ HP instead.',
+	],
+	silentreprisal: [
+		'Misaligned Stars remembers moves across switches. Once per turn, halve a repeat attack and heal, or block a repeated status move.',
+		'Shared Anguish echoes ⅓ of the damage you actually took to each foe, capped at ⅛ of their max HP.',
+	],
+	bewitchingmajesty: [
+		'Bewitched Aura boosts Psychic and Fairy attacks by 20% for 5 turns.',
+		'G-Max Smite can turn the aura into Bewitched Woods if the foe was already confused.',
+		'Silent Reprisal punishes repeat moves and echoes damage to every foe.',
+	],
+	goldentalons: [
+		'Each foe hit gives one charge. The first restores 1/16 HP. Switching keeps charges.',
+		'After two charges, the next qualifying hit adds one layer of Spikes and heals ⅛ HP even at full layers.',
+	],
+	frozenpromise: [
+		'Ice and Fairy attacks have at least a 20% frostbite chance. Each foe hit gives a charge. Frostbite adds one extra per turn.',
+		'At three charges, summon snow once per battle. For 3 turns, Ice attacks gain 25% power and special hits deal 20% less to you.',
+	],
+	spiritknight: [
+		'The first hit and each type change add two spirits. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops.',
+		'At six, the next successful slice gains 50% power instead, picks the best available type and bypasses defensive boosts.',
+	],
+	ultraego: [
+		'Survive a direct hit to gain +1 Attack and Sp. Atk. Skip the next turn before another hit can boost you.',
+		'Once per turn, deal or take direct attack damage and survive to recover 1/16 HP.',
+	],
+	ultrainstinct: [
+		'Your attacks gain 20% power against foes waiting to move or switching in this turn.',
+		'Once per turn, damaging a foe restores 1/16 HP. Inner Focus stops flinching and Intimidate.',
+	],
+	relentlesshunt: [
+		'Only attacks boosted by this priority effect get 30% more power on eligible fields.',
+		'Rough Skin damages foes that make contact.',
+	],
+	royalscales: [
+		'Survive a super-effective attack to heal ¼ HP once per entry. Later hits of that type deal half damage.',
+		'Dragonize converts Normal moves to Dragon and boosts them by 20%.',
+	],
+	corrosiveburn: [
+		'Survive a super-effective attack to heal ¼ HP and halve later damage of that type until switching.',
+		'After two charges, Fever badly poisons a healthy foe. Against a poisoned foe it blocks healing and restores ⅙ HP.',
+	],
+};
+
+export const abilityGuides: Record<string, AbilityGuide> = Object.fromEntries(
+	Object.entries(summaries).map(([id, summary]) => [id, { summary, points: points[id] }])
+);
