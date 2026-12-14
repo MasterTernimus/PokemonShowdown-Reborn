@@ -282,7 +282,7 @@ CheckedFieldReferences.coldeclipseterrain = {
 			'On Cold Eclipse, halves incoming Ice move power while its guard is active. Its independent next-damaging-hit guard reduces damage by 20% and then removes Shelter.',
 		],
 		tailwind: [
-			'After use on Mountain, Snowy Mountain or Cold Eclipse, attempts to start Strong Winds unless harsh sun or heavy rain is active. Mountain and Snowy Mountain extend Tailwind to six turns; this field extension displays a Persistent message even without that ability.',
+			'Tailwind calls Strong Winds for 6 turns. Reusing it can restore missing Strong Winds without extending Tailwind or repeating its activation effects.',
 		],
 		auroraveil: [
 			'Can be used without hail or snow on Rainbow, Icy, Mirror Arena, Dark Crystal Cavern, Crystal Cavern, Snowy Mountain, Starlight Arena and Cold Eclipse. Mirror Arena extends ordinary Aurora Veil to eight turns and after use it grants one evasion stage if a successful move has been recorded that turn. Royal Decree can still prevent the screen. G-Max-generated veil keeps its separate four-turn duration.',
@@ -430,10 +430,12 @@ for (const [move, profile] of Object.entries(CharacterMoveProfiles)) {
 	}
 }
 
-const summitTailwind = ['Tailwind lasts 6 turns and sets Strong Winds for 6 turns.'];
+const summitTailwind = [
+	'Tailwind lasts 6 turns and sets Strong Winds for 6 turns. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects.',
+];
 CheckedFieldReferences.skyterrain = {
 	moves: {
-		tailwind: ['Tailwind lasts 8 turns and sets Strong Winds for 8 turns.'],
+		tailwind: ['Tailwind lasts 8 turns and sets Strong Winds for 8 turns. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects.'],
 		snowscape: ['Starts snow for 8 turns.'],
 	},
 };

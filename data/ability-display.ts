@@ -23,7 +23,6 @@ export function abilityDescriptionLines(description: string): string[] {
 // Do not alter battle identity when filling omissions in the mechanical registry.
 const AdditionalDisplayComponents: { [id: string]: string[] } = {
 	selfrepair: ['naturalcure', 'selfsufficient'],
-	scarecrow: ['windrider', 'steelworker', 'stakeout'],
 	bruteforce: ['reckless', 'rockhead'],
 	fightingfiend: ['vitalspirit', 'multiscale'],
 	kickfiend: ['striker', 'violentrush', 'limber'],
@@ -54,7 +53,6 @@ const AdditionalDisplayComponents: { [id: string]: string[] } = {
 	loyalguard: ['friendguard', 'guarddog', 'intimidate'],
 	frostsiren: ['refrigerate', 'forewarn', 'dryskin'],
 	amethystglow: ['icebody', 'refrigerate'],
-	islandcurrent: ['swiftswim', 'windrider'],
 	oceanicwings: ['waterabsorb', 'hydration', 'friendguard'],
 	ruinjaw: ['strongjaw', 'eartheater'],
 	triplethreat: ['innerfocus', 'keeneye', 'earlybird'],

@@ -6883,8 +6883,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	tailwind: {
 		name: 'Tailwind',
-		desc: "For 4 turns, the user and its party members have their Speed doubled. Fails if this move is already in effect for the user's side.",
-		shortDesc: "For 4 turns, allies' Speed is doubled.",
+		desc: "Doubles the team's Speed for 4 turns. On Mountain, Snowy Mountain and Volcanic Top, both Tailwind and Strong Winds last 6 turns. On Sky Field, both last 8 turns. Cold Eclipse adds 6 turns of Strong Winds. Reusing Tailwind on these fields restores missing Strong Winds without extending Tailwind or repeating its activation effects.",
+		shortDesc: "Doubles team Speed for 4 turns, 6 on mountain fields or 8 on Sky Field.",
 		gen4: {
 			desc: "For 3 turns, the user and its party members have their Speed doubled. Fails if this move is already in effect for the user's side.",
 			shortDesc: "For 3 turns, allies' Speed is doubled.",

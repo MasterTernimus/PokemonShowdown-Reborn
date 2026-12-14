@@ -1,4 +1,4 @@
-import { callTailwindWeather } from './mountain-wind';
+import { callTailwindWeather, restoreTailwindWeather } from './mountain-wind';
 import { removeSpikesLayer } from './dune-carver';
 import { rewardFirstDraft, rewardTeamCure, rewardWideGuard } from './legendary-abilities';
 import { adaptiveFieldMultiplier, adaptiveEnvironment } from '../sim/adaptive-cycle';
@@ -22344,9 +22344,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { snatch: 1, metronome: 1, wind: 1 },
 		sideCondition: 'tailwind',
 		onAfterMove(source, target, move) {
-			if ((this.field.isTerrain('coldeclipseterrain')) && (this.field.weather !== 'desolateland' && this.field.weather !== 'primordialsea')) {
-				this.field.setWeather('deltastream');
-			}
+			if (this.field.isTerrain('coldeclipseterrain')) restoreTailwindWeather(this, source);
 		},
 		condition: {
 			duration: 4,
@@ -22360,6 +22358,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 					return 6;
 				}
 				return this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain']) ? 6 : baseDuration;
+			},
+			onSideRestart(side, source, effect) {
+				return effect?.id === 'tailwind' && !!restoreTailwindWeather(this, source);
 			},
 			onSideStart(side, source, effect) {
 				const windSource = ['tailwind', 'skytyrant', 'slipstream'].includes(effect?.id || '');

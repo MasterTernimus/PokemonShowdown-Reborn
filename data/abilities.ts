@@ -1,4 +1,4 @@
-import { callTailwindWeather } from './mountain-wind';
+import { callTailwindWeather, hasWindEffect } from './mountain-wind';
 import { AbilityComponents, unstableEvoComponents } from './ability-components';
 import { categoryPower } from '../sim/signature-category-power';
 import { qualifiesForRelicBeam } from './relic-beam';
@@ -10554,10 +10554,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.add('-sidestart', pokemon.side, 'move: Tailwind', '[turns] 2');
 				for (const ally of pokemon.side.active) {
 					if (!ally || ally.fainted) continue;
-					if (ally.hasAbility(['windpower', 'hisuianvanguard'])) {
+					if (hasWindEffect(ally, 'windpower') || ally.hasAbility('hisuianvanguard')) {
 						this.boost({ spa: 1 }, ally, pokemon);
 					}
-					if (ally.hasAbility(['windrider', 'unovavanguard', 'scarecrow']))
+					if (hasWindEffect(ally, 'windrider') || ally.hasAbility('unovavanguard'))
 						this.boost({ atk: 1 }, ally, pokemon);
 				}
 			}
@@ -27102,7 +27102,7 @@ Abilities.shelteringbreeze = {
 	rating: 4,
 	flags: {},
 	shortDesc: 'Friend Guard + Wind Rider.',
-	desc: 'Allies take 25% less attack damage. Wind moves from other Pokémon raise its Attack by 1 instead of hitting it. Gains +1 Attack when its side starts Tailwind or it enters Tailwind. In Strong Winds, gains +1 Attack and Sp. Atk each turn.',
+	desc: 'Allies take 25% less attack damage. Absorbs wind moves for +1 Attack. Gains +1 Attack when its side starts Tailwind or it enters Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.',
 };
 composeSelectedAbility(Abilities, 'shelteringbreeze', ['friendguard', 'windrider'], true);
 

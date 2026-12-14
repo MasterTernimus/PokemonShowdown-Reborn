@@ -168,7 +168,7 @@ Object.assign(ReviewedFieldGuide, {
 	skyterrain: {
 		'Boosts and general effects': [
 			'Flying attacks gain 1.5×. Dive and Twister add Flying effectiveness.',
-			'Sun, rain, sandstorm, hail, snow and Shadow Sky last 8 turns. Tailwind and the Strong Winds it starts last 8 turns. Strong Winds cancel Flying weaknesses.',
+			'Sun, rain, sandstorm, hail, snow and Shadow Sky last 8 turns. Tailwind and the Strong Winds it starts last 8 turns. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects. Strong Winds cancel Flying weaknesses.',
 			'Spikes, Toxic Spikes and Sticky Web fail and clear on switch-in. Stealth Rock still works.',
 		],
 		Moves: [
@@ -201,7 +201,7 @@ Object.assign(ReviewedFieldGuide, {
 		'Boosts and general effects': [
 			'Fire, Rock and Flying gain 1.5×. Water deals 0.9× and Ice deals 0.5×. Hail and snow end immediately.',
 			'Rock attacks add Fire effectiveness, as do Ominous Wind, Silver Wind, Razor Wind, Icy Wind, Gust, Twister, Smog, Clear Smog, Precipice Blades, Explosion, Self-Destruct, Dig, Dive, Seismic Toss, Magnet Bomb and Egg Bomb.',
-			'Tailwind and the Strong Winds it starts last 6 turns. Strong Winds cancel Flying weaknesses.',
+			'Tailwind and the Strong Winds it starts last 6 turns. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects. Strong Winds cancel Flying weaknesses.',
 			'Airstream Assault starts 3 turns of Strong Winds on hit if absent. It does not set Tailwind here.',
 		],
 		Moves: [
@@ -214,7 +214,7 @@ Object.assign(ReviewedFieldGuide, {
 			'Outrage, Thrash and Petal Dance cause immediate confusion. Raging Fury avoids confusion. None lock the user in.',
 		],
 		Abilities: [
-			'Wind Rider raises Attack by 1 and Wind Power raises Sp. Atk by 1 when allied Tailwind starts and at each turn end in Strong Winds.',
+			'Wind Rider gives +1 Attack and Wind Power gives +1 Sp. Atk when allied Tailwind starts and at each turn end in Strong Winds. This includes composite abilities and passives.',
 			'Long Reach boosts damage by 1.5×. Rocky Payload doubles Rock power. Gale Wings gives Flying moves +1 priority at any HP in Strong Winds.',
 			'Steam Engine gains +1 Speed each turn after its turn counter starts. Coal Furnace gains +1 Speed each turn. Coal Furnace boosts Fire by 1.5× and Fire Mane by 2×. Ice Face breaks.',
 			'Fire types, Aqua Ring, Wide Guard, Arenite Wall, Magma Armor, Flash Fire, Flare Boost, Blaze, Flame Body, Solid Rock, Sturdy, Battle Armor, Shell Armor, Water Bubble, Magic Guard, Wonder Guard and Prism Armor prevent eruption damage.',
@@ -227,7 +227,7 @@ Object.assign(ReviewedFieldGuide, {
 	mountainterrain: {
 		'Boosts and general effects': [
 			'Rock and Flying attacks gain 1.5×. Type, move, weather and transition bonuses stack.',
-			'Tailwind and the Strong Winds it summons last 6 turns. Sunlight lasts 8 turns.',
+			'Tailwind and the Strong Winds it summons last 6 turns. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects. Sunlight lasts 8 turns.',
 			'Airstream Assault starts 3 turns of Strong Winds and Tailwind on hit. Existing timers stay unchanged.',
 			'Strong Winds remove weaknesses from Flying typing.',
 		],
@@ -239,7 +239,7 @@ Object.assign(ReviewedFieldGuide, {
 		Abilities: [
 			'Long Reach boosts attacks by 1.5×. Aerilate boosts converted moves by 1.5×. Rocky Payload doubles Rock damage.',
 			'Strong Winds give Gale Wings +1 priority on Flying moves at any HP.',
-			'Wind Rider raises Attack by 1 and Wind Power raises Sp. Atk by 1 when allied Tailwind starts and at each turn end in Strong Winds.',
+			'Wind Rider gives +1 Attack and Wind Power gives +1 Sp. Atk when allied Tailwind starts and at each turn end in Strong Winds. This includes composite abilities and passives.',
 		],
 		Transitions: [
 			'Snowy Mountain → Blizzard, Glaciate, Subzero Slammer, Mountain Gale or 2 turns of hail or snow in total.',

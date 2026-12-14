@@ -160,14 +160,14 @@ export const RemainingFieldGuide: { [id: string]: { [section: string]: string[] 
 		'Boosts and general effects': ['Primary Rock, Ice and Flying attacks gain 1.5× power; Fire attacks have 0.5×. Rock attacks add Ice effectiveness without extra Ice STAB.'],
 		Moves: [
 			'Vital Throw, Circle Throw, Storm Throw, Ominous Wind, Silver Wind, Twister, Razor Wind, Fairy Wind, Avalanche, Powder Snow, Hyper Voice, Glaciate, Mountain Gale, Gust, Chilling Water and Bitter Malice gain 1.5×. Icy Wind gains 2×. Scald, Steam Eruption and Hydro Steam have 0.5× power.',
-			'Tailwind and the Strong Winds it starts last 6 turns. Strong Winds cancel Flying weaknesses.',
+			'Tailwind and the Strong Winds it starts last 6 turns. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects. Strong Winds cancel Flying weaknesses.',
 			'Airstream Assault starts 3 turns of Strong Winds and Tailwind on hit. Existing timers stay unchanged.',
 			'Transition attacks gain 1.3× when able to shift the field. Sun, hail and snow last 8 turns. Ice types gain 1.5× Defense in hail or snow.',
 			'Thunder bypasses accuracy. Aurora Veil works without weather for 5 turns, or 8 with Light Clay. Matcha Gotcha drains 65%. Bitter Malice lowers Attack and has a 10% freeze chance.',
 			'Terrain Pulse is Ice with 100 BP. Shelter halves Ice damage.',
 		],
 		Abilities: [
-			'Wind Rider raises Attack by 1 and Wind Power raises Sp. Atk by 1 when allied Tailwind starts and at each turn end in Strong Winds.',
+			'Wind Rider gives +1 Attack and Wind Power gives +1 Sp. Atk when allied Tailwind starts and at each turn end in Strong Winds. This includes composite abilities and passives.',
 			'Ice Body heals 1/16 HP plus weather recovery. Ice Scales cancels Ice weaknesses. Slush Rush doubles Speed. Snow Cloak multiplies incoming accuracy by 0.8.',
 			'Rocky Payload doubles Rock power. Long Reach, Aerilate and Refrigerate give 1.5×. Gale Wings gives Flying moves +1 priority at any HP in Strong Winds.',
 			'Ball Fetch grants an itemless winner a Snowball. Empoleon Crest and snowy Castform Crest double Speed.',

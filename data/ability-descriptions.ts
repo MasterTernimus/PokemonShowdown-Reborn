@@ -2468,7 +2468,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Moves never miss; stronger Ice moves; Ice healing/protection; reflects status moves.',
 	},
 	islandcurrent: {
-		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs wind moves for +1 Attack. Gains +1 Attack when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn.',
+		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs wind moves for +1 Attack. Gains +1 Attack when allied Tailwind starts or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky.',
 		shortDesc:
 			'Double Speed in rain and water fields; Absorbs wind; Tailwind/Strong Winds raise Attack.',
 	},

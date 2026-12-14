@@ -510,10 +510,10 @@ export const ReviewedReferenceDetails = {
 				"On Mountain and Snowy Mountain, eligible Normal moves converted to Flying gain 1.5× power instead of 1.2×. The ordinary variable-type, Z-Move and Terastallized Tera Blast exclusions remain.",
 			],
 			"windpower": [
-				"During effective Strong Winds on any field, gains +1 Attack and +1 Special Attack at turn end. Its wind-move absorption and Tailwind activation are independent triggers.",
+				"Gains +1 Sp. Atk when allied Tailwind starts or a turn ends in Strong Winds.",
 			],
 			"windrider": [
-				"During effective Strong Winds on any field, gains +1 Attack and +1 Special Attack at turn end. Its wind-move absorption and Tailwind activation are independent triggers.",
+				"Gains +1 Attack when allied Tailwind starts or a turn ends in Strong Winds.",
 			],
 			"refrigerate": [
 				"On Icy and Snowy Mountain, eligible Normal moves converted to Ice gain 1.5× power instead of 1.2×. Its ordinary variable-type, damaging Z-Move and Terastallized Tera Blast exclusions remain.",
@@ -533,7 +533,7 @@ export const ReviewedReferenceDetails = {
 		},
 		"moves": {
 			"tailwind": [
-				"After use on Mountain, Snowy Mountain or Cold Eclipse, attempts to start Strong Winds unless harsh sun or heavy rain is active. Mountain and Snowy Mountain extend Tailwind to six turns; this field extension displays a Persistent message even without that ability.",
+				"Tailwind lasts 6 turns and sets Strong Winds for 6 turns. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects.",
 			],
 			"auroraveil": [
 				"Can be used without hail or snow on Rainbow, Icy, Mirror Arena, Dark Crystal Cavern, Crystal Cavern, Snowy Mountain, Starlight Arena and Cold Eclipse. Mirror Arena extends ordinary Aurora Veil to eight turns and after use it grants one evasion stage if a successful move has been recorded that turn. Royal Decree can still prevent the screen. G-Max-generated veil keeps its separate four-turn duration.",
@@ -2211,7 +2211,7 @@ export const ReviewedReferenceDetails = {
 			"snowscape": ["Starts snow weather and counts toward Snowy Mountain."],
 			"vorpalblade": ["30% chance to flinch."],
 			"tailwind": [
-				"Tailwind lasts six turns and sets six turns of Strong Winds.",
+				"Tailwind lasts six turns and sets six turns of Strong Winds. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects.",
 			],
 			"rockclimb": [
 				"On Mountain, Rocky Field, Cave or Desert, gains one critical-rate stage. Its independent Attack/Speed boost against an already confused target remains.",

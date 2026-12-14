@@ -788,8 +788,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	scarecrow: {
 		name: 'Scarecrow',
-		desc: "This Pokemon has Wind Rider, Steelworker, and Stakeout's effects.",
-		shortDesc: 'Wind Rider + Steelworker + Stakeout.',
+		desc: "This Pokemon has Wind Rider and Steelworker's effects.",
+		shortDesc: 'Wind Rider + Steelworker.',
 	},
 	bruteforce: {
 		name: 'Brute Force',

@@ -38,7 +38,7 @@ export const LoreDescriptions: Record<string, { name: string, shortDesc: string,
 		desc: 'Once per entry, the first super-effective opposing attack that deals HP damage is weakened by 25% for the whole attack. Surviving stores one Storm Charge: the next damaging Electric move gains 50% power and heals the user for 25% of actual damage dealt to foes. Attempting that Electric attack consumes the charge, even on a miss or block. Switching or losing the ability clears the charge; ability changes do not refresh the guard.' },
 	jetstreamballet: { name: 'Jetstream Ballet',
 		shortDesc: 'Wind Rider; Tailwind boosts physical Water attacks by 20% and removes contact.',
-		desc: 'Full Wind Rider: absorbs wind moves for +1 Attack, gains +1 Attack on entering or starting Tailwind, and gains +1 Attack/Sp. Atk each turn in Strong Winds. During its side\'s Tailwind, physical Water attacks gain 20% power and do not make contact.' },
+		desc: 'Absorbs wind moves for +1 Attack. Gains +1 Attack when allied Tailwind starts or it enters during Tailwind. Strong Winds raise Attack each turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. During allied Tailwind, physical Water attacks gain 20% power and do not make contact.' },
 };
 
 type LoreMove = ActiveMove & {
