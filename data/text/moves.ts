@@ -2578,8 +2578,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxchistrike: {
 		name: 'G-Max Chi Strike',
-		desc: "Power is equal to the base move's Max Move power. If this move is successful, each Pokemon on the user's side has their critical hit ratio raised by 1 stage, even if they have a substitute.",
-		shortDesc: 'Base move affects power. Allies: Crit Ratio +1.',
+		desc: "Uses the base move's Max power. Raises the user’s and active allies’ critical-hit ratio by 1 stage, up to 3. G-Max Machamp also restores 1/8 max HP to each of them.",
+		shortDesc: 'Team crit rate +1, up to +3. G-Max Machamp heals the active team by 1/8 HP.',
 
 		start: '#focusenergy',
 	},
@@ -8082,6 +8082,8 @@ for (const { name, desc, shortDesc = desc } of Object.values({ ...StoneSignature
 
 import { PerformerText } from '../alola-signatures';
 Object.assign(MovesText, PerformerText);
+import { PressureMoveText } from '../pressure-signatures';
+Object.assign(MovesText, PressureMoveText);
 
 import { TechniqueMoveText } from '../technique-signatures';
 Object.assign(MovesText, TechniqueMoveText);

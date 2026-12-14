@@ -11,7 +11,7 @@ describe('Eeveelution ability order, Verdant Edge, and Permafrost', () => {
 		battle = null;
 	});
 
-	it('puts the custom abilities first without changing Espeon or Umbreon', () => {
+	it('checks the Eeveelution abilities and Umbreon’s reduced setup options', () => {
 		assert.deepEqual(Dex.species.get('Flareon').abilities,
 			{ 0: 'Kindled Fury', 1: 'Flame Body', H: 'Adaptability' });
 		assert.deepEqual(Dex.species.get('Leafeon').abilities,
@@ -21,7 +21,9 @@ describe('Eeveelution ability order, Verdant Edge, and Permafrost', () => {
 		assert.equal(Dex.species.get('Vaporeon').abilities[0], 'Tidal Wave');
 		assert.equal(Dex.species.get('Jolteon').abilities[0], 'Livewire');
 		assert.equal(Dex.species.get('Espeon').abilities[0], 'Trace');
-		assert.equal(Dex.species.get('Umbreon').abilities[0], 'Poison Heal');
+		assert.equal(Dex.species.get('Umbreon').abilities[0], 'Dark Aura');
+		assert(!Dex.species.getMovePool('umbreon', true).has('cosmicpower'));
+		assert(!Dex.species.getMovePool('umbreonperfect', true).has('cosmicpower'));
 	});
 
 	it('applies Verdant Edge speed, slicing, and Defense without Invigorate healing', () => {

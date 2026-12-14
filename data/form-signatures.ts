@@ -1,6 +1,7 @@
 import { prideRoute } from './pride-signatures';
 import { techniqueSignature, TechniqueSignatures } from './technique-signatures';
 import { AlolaSignatures } from './alola-signatures';
+import { PressureSignatures } from './pressure-signatures';
 /** Form-bound signatures keep the original move slot and its PP. */
 import { StoneSignatures } from './stone-signatures';
 import { SamurottSignatures } from './samurott-shogun';
@@ -47,6 +48,7 @@ const megaSignatureBases = new Map<string, string>([
 			.filter(([form]) => !(form in TechniqueSignatures))
 			.filter(([form]) => form in AlolaSignatures || form.includes('mega') || form === 'typhlosionhisui')
 			.map(([, route]) => route),
+		...Object.values(PressureSignatures),
 		...Object.values(StoneSignatures), ...Object.values(SamurottSignatures),
 	].map(({ name, base }) => [name, base] as const),
 	['Snare Vine', 'powerwhip'], ['F.M. Impression', 'firstimpression'],
@@ -86,6 +88,8 @@ export function formSignature(pokemon: Pokemon, move: string) {
 	if (pride) return pride;
 	const stone = StoneSignatures[pokemon.species.id];
 	if (stone?.base === move) return stone;
+	const pressure = PressureSignatures[pokemon.species.id as keyof typeof PressureSignatures];
+	if (pressure?.base === move && pokemon.hasAbility(pressure.ability)) return pressure;
 	const entry = techniqueSignature(pokemon.species.id, move) ??
 		FormSignatures[pokemon.species.id as keyof typeof FormSignatures];
 	if (entry?.base !== move || (entry.ability && (!pokemon.hasAbility(entry.ability) ||

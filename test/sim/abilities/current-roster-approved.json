@@ -1,6 +1,9 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "umbreon": { "0": "Dark Aura", "H": "Defiant" },
+    "umbreonperfect": { "0": "Dark Aura", "H": "Defiant" },
+    "espeon": { "1": "Competitive" },
     "wyrdeer": {"S": "Limitless"},
     "medicham": {"0": "Limber", "1": "Telepathy", "H": "Apophyll Mind"},
     "sableye": {"0": "Immutable"},
@@ -753,6 +756,7 @@
     }
   },
   "passives": {
+    "salamence": ["moxie"],
     "kommooaevian": ["poisontouch"],
     "houndoomvoid": ["flashfire"],
     "houndoomvoidmega": ["solarpower"],

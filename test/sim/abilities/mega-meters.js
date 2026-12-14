@@ -23,6 +23,11 @@ describe('Mega Pressure cycles', () => {
 	}
 	afterEach(() => battle?.destroy());
 	const attacks = {
+		abysssniper: 'snipeshot', patriarchswrath: 'poisonjab', matriarchsvigil: 'earthpower',
+		wingedwraith: 'airslash', gentleembrace: 'dragonpulse', shellboundfury: 'flashcannon',
+		deepbore: 'drillrun', corrosiveburn: 'venoshock', crushingvenom: 'crunch',
+		perfectform: 'chistrike', titansknuckles: 'brickbreak', dynamoheart: 'thunderpunch', furnaceheart: 'flamethrower',
+		windchime: 'flashcannon', hauntedchime: 'shadowball',
 		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun', streettyrant: 'bite',
 		enlightenment: 'psychic', woolyconductor: 'dragonpulse', hellfireeclipse: 'darkpulse', stormfright: 'thundershock',
 		ironvise: 'bulletpunch', bogbody: 'watergun', worldaxis: 'confusion', heavyartillery: 'waterpulse',
@@ -39,7 +44,8 @@ describe('Mega Pressure cycles', () => {
 			const accelerated = ['absolutezero', 'stormcalling', 'desertshell', 'helios'].includes(id);
 			if (id === 'expiration') foe.side.addSideCondition('lightscreen', foe);
 			if (id === 'worldaxis' || id === 'astralcore') user.side.addSideCondition('stealthrock', foe);
-			if (id === 'dunecarver') foe.side.addSideCondition('reflect', foe);
+			if (id === 'dunecarver' || id === 'patriarchswrath') foe.side.addSideCondition('reflect', foe);
+			if (id === 'shellboundfury') user.setBoost({ atk: -2, spa: 1 });
 			if (id === 'phalanxform') user.setBoost({ def: -2, spd: 1 });
 			if (id === 'ironvise') user.setStatus('brn');
 			if (id === 'hellfireeclipse') battle.field.setWeather('sunnyday', user);
@@ -84,6 +90,52 @@ describe('Mega Pressure cycles', () => {
 			assert(!user.volatiles[charge] && !user.volatiles[ready]);
 			const sides = user.side.sideConditions;
 			switch (id) {
+			case 'abysssniper':
+				assert(user.volatiles.laserfocus); break;
+			case 'patriarchswrath':
+				assert(!foe.side.sideConditions.reflect);
+				assert.equal(foe.boosts.def, -1); assert.equal(foe.boosts.spd, -1); break;
+			case 'matriarchsvigil':
+				assert.equal(sides.mist.duration, 3);
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 6)); break;
+			case 'wingedwraith':
+				assert.equal(foe.status, 'psn'); assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
+			case 'gentleembrace':
+				assert.equal(sides.safeguard.duration, 3);
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
+			case 'shellboundfury':
+				assert.equal(sides.reflect.duration, 3);
+				assert.equal(user.boosts.atk, 0); assert.equal(user.boosts.spa, 1); break;
+			case 'deepbore':
+				assert.equal(sides.reflect.duration, 3); assert.equal(foe.boosts.spe, -1); break;
+			case 'corrosiveburn':
+				assert.equal(foe.status, 'tox');
+				hit(move); hit(move);
+				user.hp = hp;
+				hit(move);
+				assert.equal(foe.volatiles.healblock.duration, 3);
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 6)); break;
+			case 'crushingvenom':
+				assert.equal(foe.boosts.spe, -1); assert.equal(foe.boosts.def, -1);
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
+			case 'perfectform':
+				assert(user.volatiles.laserfocus);
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
+				hit('bulletpunch');
+				assert(!user.volatiles.laserfocus); break;
+			case 'titansknuckles':
+				assert.equal(sides.reflect.duration, 3); assert.equal(sides.mist.duration, 3);
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
+			case 'dynamoheart':
+				assert.equal(foe.status, 'par'); assert.equal(sides.lightscreen.duration, 3); break;
+			case 'furnaceheart':
+				assert.equal(foe.status, 'brn'); assert.equal(sides.reflect.duration, 3); break;
+			case 'windchime':
+				assert(sides.safeguard);
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
+			case 'hauntedchime':
+				assert.equal(sides.lightscreen.duration, 3);
+				assert.equal(sides.mist.duration, 3); break;
 			case 'voidvoice':
 				assert.equal(sides.safeguard.duration, 3);
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
@@ -120,6 +172,42 @@ describe('Mega Pressure cycles', () => {
 			}
 		});
 	}
+	it('banks Peal and rings Heal Bell for the party with no Heal Bell moveslot', () => {
+		setup('Chimecho-Mega', 'Wind Chime', 'hypervoice');
+		hit('psychic');
+		assert(!user.volatiles.pealcharge);
+		hit('hypervoice');
+		assert(user.volatiles.pealcharge);
+		hit('flashcannon');
+		assert(user.volatiles.pealready);
+		battle.makeChoices('switch 2', 'move 1');
+		assert.equal(user.getSwitchRequestData().bankedPressure, 2);
+		battle.makeChoices('switch 2', 'move 1');
+		const bench = user.side.pokemon[1];
+		assert(bench.setStatus('brn'));
+		assert(user.setStatus('par'));
+		const hp = user.hp;
+		hit('hypervoice');
+		assert.equal(user.status, '');
+		assert.equal(bench.status, '');
+		assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 4));
+		assert(user.side.sideConditions.safeguard);
+		assert(!user.volatiles.pealready);
+	});
+	it('charges Requiem per foe but heals adjacent allies only once per turn', () => {
+		setup('Chimecho-Mega-Y', 'Haunted Chime', 'hypervoice', true);
+		const ally = user.side.active[1];
+		ally.hp = 1;
+		const hp = user.hp;
+		battle.makeChoices('move 1, move 1', 'move 1, move 1');
+		assert(user.volatiles.requiemready);
+		assert.equal(ally.hp, 1 + Math.floor(ally.baseMaxhp / 8));
+		assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8) + Math.floor(user.baseMaxhp / 16));
+		hit('hypervoice');
+		assert.equal(user.side.sideConditions.lightscreen.duration, 3);
+		assert.equal(user.side.sideConditions.mist.duration, 3);
+		assert(!user.volatiles.requiemready && !user.volatiles.requiemcharge);
+	});
 	for (const effect of ['gravity', 'aura']) it('keeps Mountain under ' + effect, () => {
 		setup('Ampharos-Mega', 'Wooly Conductor', 'thundershock');
 		battle.field.startTerrain('mountainterrain');

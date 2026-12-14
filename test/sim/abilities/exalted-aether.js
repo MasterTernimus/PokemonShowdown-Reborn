@@ -27,6 +27,53 @@ describe('Exalted Aether', () => {
 		assert(Dex.species.getFullLearnset('Lunala').some(s => s.learnset.moongeistbeam));
 		assert(Dex.species.getFullLearnset('Ursaluna-Bloodmoon').some(s => s.learnset.bloodmoon));
 	});
+	it('uses the strongest active wind tier on both offenses and defenses without adding stages', () => {
+		const [p, q] = setup('doubles');
+		const ally = battle.p1.active[1];
+		const stats = ['atk', 'spa', 'def', 'spd'];
+		const check = factor => {
+			for (const stat of stats) {
+				assert.equal(p.getStat(stat), battle.modify(p.storedStats[stat], factor), stat);
+				assert.equal(p.boosts[stat], 0);
+				assert.equal(ally.getStat(stat), ally.storedStats[stat]);
+			}
+		};
+		q.side.addSideCondition('tailwind', q, Dex.moves.get('tailwind'));
+		battle.makeChoices('move splash mega, move splash', 'move splash, move splash');
+		check(1);
+		p.side.addSideCondition('tailwind', ally, Dex.moves.get('tailwind'));
+		check(1.2);
+		assert.equal(p.getStat('spe'), p.storedStats.spe * 2);
+		battle.field.setWeather('deltastream', q, Dex.moves.get('tailwind'));
+		check(1.5);
+		p.side.removeSideCondition('tailwind');
+		check(1.5);
+		assert.equal(p.getStat('spe'), p.storedStats.spe);
+		p.addVolatile('gastroacid', q);
+		check(1);
+		p.removeVolatile('gastroacid');
+		check(1.5);
+		battle.field.clearWeather();
+		check(1);
+	});
+	it('applies wind tiers to actual physical and special attacks in both directions', () => {
+		const [p, q] = setup();
+		battle.makeChoices('move splash mega', 'move splash');
+		battle.randomizer = n => n;
+		function damage() {
+			return ['rocksmash', 'waterpulse'].flatMap(id => [[p, q], [q, p]].map(([source, target]) =>
+				battle.actions.getDamage(source, target, Object.assign(Dex.getActiveMove(id), { willCrit: false }))));
+		}
+		const plain = damage();
+		p.side.addSideCondition('tailwind', p, Dex.moves.get('tailwind'));
+		const tail = damage();
+		battle.field.setWeather('deltastream', p, Dex.moves.get('tailwind'));
+		const strong = damage();
+		for (const index of [0, 2]) {
+			assert(strong[index] > tail[index] && tail[index] > plain[index]);
+			assert(strong[index + 1] < tail[index + 1] && tail[index + 1] < plain[index + 1]);
+		}
+	});
 	it('slows once through Aerilate on the Mega turn and refreshes only on re-entry', () => {
 		const [p, q] = setup();
 		battle.makeChoices('move tackle mega', 'move splash');

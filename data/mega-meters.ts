@@ -1,8 +1,39 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { clearEntryHazards } from './dune-carver';
+import { PressureSignatures } from './pressure-signatures';
 
 // Ability, eligible form, meter, qualifying attacks, payoff.
 export const megaMeters = [
+	['abysssniper', 'kingdra', 'Deadeye', 'Water or Dragon',
+		'Gain Laser Focus for the next attack.'],
+	['deepbore', 'excadrillmega', 'Bedrock', 'Ground or Steel',
+		'Set Reflect for 3 turns and lower one surviving foe’s Speed by one stage.'],
+	['corrosiveburn', 'salazzlemega', 'Fever', 'Fire or Poison',
+		'Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP.'],
+	['crushingvenom', 'drapion', 'Pincer', 'Dark, Poison, Bug or biting',
+		'Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP.'],
+	['perfectform', 'machamp', 'Kiai', 'Fighting or punching',
+		'Gain Laser Focus for the next attack and heal 1/8 HP.'],
+	['titansknuckles', 'machampgmax', 'Titan Chi', 'Fighting or punching',
+		'Set Reflect and Mist for 3 turns and heal 1/8 HP.'],
+	['dynamoheart', 'electivire', 'Dynamo', 'Electric or Fighting',
+		'Paralyze one surviving foe and set Light Screen for 3 turns.'],
+	['furnaceheart', 'magmortar', 'Furnace', 'Fire or Fighting',
+		'Burn one surviving foe and set Reflect for 3 turns.'],
+	['patriarchswrath', 'nidoking', 'Siege', 'Poison or Ground',
+		'Break Reflect, Light Screen and Aurora Veil after damage and lower one foe’s Defense and Sp. Def by 1.'],
+	['matriarchsvigil', 'nidoqueen', 'Regency', 'Poison or Ground',
+		'Set Mist for 3 turns and heal the user and active allies by 1/6 HP.'],
+	['wingedwraith', 'crobat', 'Bloodwing', 'Flying, Poison or draining',
+		'Poison one surviving foe and heal 1/8 HP, or heal 1/4 HP if the foe is already poisoned.'],
+	['gentleembrace', 'goodra', 'Dewdrop', 'Dragon or Water',
+		'Heal the user and active allies by 1/8 HP and set Safeguard for 3 turns.'],
+	['shellboundfury', 'goodrahisui', 'Shellguard', 'Dragon or Steel',
+		'Set Reflect for 3 turns and remove the user’s negative stat stages.'],
+	['windchime', 'chimechomega', 'Peal', 'Sound or Steel',
+		'Ring Heal Bell to cure party status, set Safeguard and heal 1/8 HP (1/4 if the user is cured).'],
+	['hauntedchime', 'chimechomegay', 'Requiem', 'Sound or Ghost',
+		'Set Light Screen and Mist for 3 turns to protect the team from special attacks and stat drops.'],
 	['voidvoice', 'gardevoirmega', 'Devotion', 'Fairy or Psychic',
 		'Heal the user and active allies by 1/8 max HP and set Safeguard for 3 turns.'],
 	['expiration', 'hydreigonmega', 'Threefold Ruin', 'Dark or Dragon',
@@ -53,10 +84,18 @@ export const megaMeters = [
 ] as const;
 
 type Meter = typeof megaMeters[number][0];
-type MeterMove = ActiveMove & { pressureVictims?: Set<Pokemon>, packStrike?: boolean };
+type MeterMove = ActiveMove & {
+	pressureVictims?: Set<Pokemon>, pressureSurvivors?: Set<Pokemon>, packStrike?: boolean,
+};
 
 function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 	switch (id) {
+	case 'crushingvenom': return !!move.flags.bite || battle.movehasType(move, ['Dark', 'Poison', 'Bug']);
+	case 'wingedwraith': return !!move.drain || battle.movehasType(move, ['Flying', 'Poison']);
+	case 'perfectform':
+	case 'titansknuckles': return !!move.flags.punch || battle.movehasType(move, 'Fighting');
+	case 'windchime': return !!move.flags.sound || battle.movehasType(move, 'Steel');
+	case 'hauntedchime': return !!move.flags.sound || battle.movehasType(move, 'Ghost');
 	case 'adaptivecore': return true;
 	case 'heavyartillery': return !!(move.flags.pulse || move.flags.bullet);
 	case 'rimeknuckle': return !!move.flags.punch;
@@ -95,6 +134,67 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		battle.heal(recipient.baseMaxhp / fraction, recipient, holder, battle.effect);
 	const weather = (name: string) => battle.field.setWeather(name, holder, battle.effect);
 	switch (id) {
+	case 'patriarchswrath':
+		for (const barrier of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(barrier);
+		if (foe.hp) battle.boost({ def: -1, spd: -1 }, foe, holder, battle.effect);
+		break;
+	case 'matriarchsvigil':
+	case 'gentleembrace':
+		screen(battle, holder, id === 'matriarchsvigil' ? 'mist' : 'safeguard');
+		for (const ally of holder.alliesAndSelf()) if (ally.hp) heal(id === 'matriarchsvigil' ? 6 : 8, ally);
+		break;
+	case 'wingedwraith':
+		if (foe.status === 'psn' || foe.status === 'tox') {
+			heal(4);
+		} else {
+			if (foe.hp && !foe.status) foe.trySetStatus('psn', holder, battle.effect);
+			heal(8);
+		}
+		break;
+	case 'deepbore':
+		screen(battle, holder, 'reflect');
+		if (foe.hp) battle.boost({ spe: -1 }, foe, holder, battle.effect);
+		break;
+	case 'corrosiveburn':
+		if (!foe.hp) return false;
+		if (foe.status === 'psn' || foe.status === 'tox') {
+			if (!foe.getVolatile('healblock') && foe.addVolatile('healblock', holder, battle.effect)) {
+				foe.volatiles.healblock.duration = 3;
+			}
+			heal(6);
+		} else if (foe.status || !foe.trySetStatus('tox', holder, battle.effect)) {
+			return false;
+		}
+		break;
+	case 'crushingvenom':
+		if (foe.hp) battle.boost({ def: -1, spe: -1 }, foe, holder, battle.effect);
+		heal(8);
+		break;
+	case 'perfectform':
+	case 'abysssniper':
+		holder.addVolatile('laserfocus', holder, battle.effect);
+		if (id === 'perfectform') heal(8);
+		break;
+	case 'titansknuckles':
+		screen(battle, holder, 'reflect');
+		screen(battle, holder, 'mist');
+		heal(8);
+		break;
+	case 'dynamoheart':
+	case 'furnaceheart':
+		if (foe.hp && !foe.status) foe.trySetStatus(id === 'dynamoheart' ? 'par' : 'brn', holder, battle.effect);
+		screen(battle, holder, id === 'dynamoheart' ? 'lightscreen' : 'reflect');
+		break;
+	case 'windchime': {
+		// Resolve the existing team effect without starting a second attack or spending PP.
+		const bell = battle.dex.getActiveMove('healbell');
+		battle.singleEvent('Hit', bell, null, holder, holder, bell);
+		break;
+	}
+	case 'hauntedchime':
+		screen(battle, holder, 'lightscreen');
+		screen(battle, holder, 'mist');
+		break;
 	case 'voidvoice':
 		for (const ally of holder.alliesAndSelf()) {
 			if (ally.hp) heal(8, ally);
@@ -115,6 +215,7 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		if (!foe.hp) return false;
 		battle.boost({ atk: -1, def: -1 }, foe, holder, battle.effect);
 		break;
+	case 'shellboundfury':
 	case 'enlightenment': {
 		let cleared = false;
 		let stat: BoostID;
@@ -123,8 +224,9 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 			holder.boosts[stat] = 0;
 			cleared = true;
 		}
-		if (cleared) battle.add('-clearnegativeboost', holder, '[from] ability: Enlightenment');
-		heal(6);
+		if (cleared) battle.add('-clearnegativeboost', holder, '[from] ability: ' + battle.effect.name);
+		if (id === 'shellboundfury') screen(battle, holder, 'reflect');
+		else heal(6);
 		break;
 	}
 	case 'woolyconductor':
@@ -246,10 +348,21 @@ export function installMegaMeters(
 				start.call(this, holder);
 			};
 		}
+		if (id === 'gentleembrace' || id === 'shellboundfury') {
+			// Defer defensive credit until the whole move ends, including multi-hit and spread attacks.
+			ability.onAfterDamageApplied = function (damage, target, source, effect) {
+				if (!source || source.isAlly(target) || target.species.id !== species || damage <= 0 ||
+					effect.effectType !== 'Move' || effect.category === 'Status' || effect.flags.futuremove) return;
+				((effect as MeterMove).pressureSurvivors ||= new Set()).add(target);
+			};
+		}
 		const oldHit = ability.onSourceAfterDamageApplied;
 		ability.onSourceAfterDamageApplied = function (damage, target, source, move: MeterMove) {
 			oldHit?.call(this, damage, target, source, move);
 			if (source.species.id !== species &&
+				!(id === 'wingedwraith' && source.species.id === 'crobatalt') &&
+				!(id === 'perfectform' && source.species.id === 'machampalt') &&
+				!(id === 'titansknuckles' && source.species.id === 'machampgmaxalt') &&
 				!(id === 'hellfireeclipse' && source.species.id === 'houndoomvoidmega') &&
 				!(id === 'voidvoice' && source.species.id === 'gardevoirmegaalt')) return;
 			if (move.packStrike || !source.hp || damage <= 0 || source.isAlly(target) || move.effectType !== 'Move' ||
@@ -259,6 +372,16 @@ export function installMegaMeters(
 		const resolved = ability.onAnyAfterAttackResolved;
 		ability.onAnyAfterAttackResolved = function (holder, target, move: MeterMove) {
 			resolved?.call(this, holder, target, move);
+			const defender = this.effectState.target as Pokemon;
+			if ((id === 'gentleembrace' || id === 'shellboundfury') && move?.pressureSurvivors?.delete(defender) &&
+				defender.hp && defender.isActive && !defender.volatiles[ready]) {
+				if (defender.removeVolatile(charge)) {
+					defender.addVolatile(ready);
+				} else {
+					this.heal(defender.baseMaxhp / 16, defender, defender, this.effect);
+					defender.addVolatile(charge);
+				}
+			}
 			if (holder !== this.effectState.target || !move?.pressureVictims?.size || !holder.hp || !holder.isActive) return;
 			const foes = [...move.pressureVictims];
 			delete move.pressureVictims;
@@ -285,6 +408,21 @@ export function installMegaMeters(
 }
 
 const meterSummaries: Record<Meter, string> = {
+	abysssniper: 'Sniper + Stalwart. Water and Dragon hits build to Laser Focus for the next attack.',
+	deepbore: 'Mold Breaker + Power Drill. Ground and Steel hits charge Reflect and a Speed drop.',
+	corrosiveburn: 'Corrosion + Oblivious. Fever inflicts toxic poison or blocks healing and restores 1/6 HP.',
+	crushingvenom: 'Strong Jaw, Bug STAB and first-bite Heal Block. Pincer lowers Defense and Speed and heals 1/8 HP.',
+	patriarchswrath: 'Power Drill + Whiplash. Siege breaks screens and lowers both defenses.',
+	matriarchsvigil: 'Thick Fat, Power Drill and Friend Guard. Regency heals active allies and sets Mist.',
+	wingedwraith: 'Infiltrator + Merciless. Bloodwing poisons foes and restores HP.',
+	gentleembrace: 'Hydration and 20% less contact damage. Dewdrop heals the active team and sets Safeguard.',
+	shellboundfury: 'Physical hits raise Sp. Atk once a turn. Shellguard clears stat drops and sets Reflect.',
+	perfectform: 'Punches gain 40% power and bypass Defense boosts. Kiai heals 1/8 HP and grants Laser Focus.',
+	titansknuckles: 'Punches gain 40% power and break screens. Crits heal. Titan Chi sets Reflect and Mist.',
+	dynamoheart: 'Vital Spirit and an Electric opening boost. Dynamo charges paralysis and Light Screen.',
+	furnaceheart: 'Vital Spirit and a Fire opening boost. Furnace charges burn and Reflect.',
+	windchime: 'Armorize. Sound or Steel hits charge a free Heal Bell.',
+	hauntedchime: 'Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.',
 	voidvoice: 'Sky Fold, Queenly Majesty and Void Veil. Devotion heals allies and sets Safeguard.',
 	expiration: 'Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.',
 	astralcore: 'Star Lens, Misaligned Stars and Victory Star. Cosmic Spin clears hazards and raises Speed.',
@@ -316,7 +454,11 @@ export function addMeterText(
 	const twoHits = id === 'woolyconductor' || id === 'adaptivecore';
 	const description = twoHits ? reward :
 		'The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. ' + reward;
-	entry.desc = (entry.desc || entry.shortDesc || '') + ' ' + title + ' Pressure: ' + types +
+	const signature = Object.values(PressureSignatures).find(route => route.ability === id);
+	const extra = id === 'crushingvenom' ? ' Bug attacks also get STAB.' :
+		id === 'gentleembrace' || id === 'shellboundfury' ? ' Surviving a direct enemy attack also adds one charge.' : '';
+	entry.desc = (entry.desc || entry.shortDesc || '') + extra + ' ' + title + ' Pressure: ' + types +
 		' attacks build once per foe damaged per move. Switching banks progress. ' + description;
+	if (signature) entry.desc += ' Signature move: ' + signature.name + '.';
 	entry.shortDesc = meterSummaries[id];
 }

@@ -343,7 +343,10 @@ export const YangSignatureMovesA: MoveDataTable = {
 		priority: 0,
 		target: 'normal',
 		flags,
-		overrideOffensiveStat: 'spd',
+		onModifyMove(move) {
+			// Set this before Wonder Room processes defensive attacking stats.
+			move.overrideOffensiveStat = this.field.isTerrain('darkcrystalcavernterrain') ? 'spd' : 'spa';
+		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('darkcrystalcavernterrain'))
 				return this.chainModify(adaptiveFieldMultiplier(this, source, target, 1.5));
@@ -514,7 +517,7 @@ const descriptions: { [id: string]: [string, string] } = {
 		'Radomus',
 		'Uses the higher current Attack or Sp. Atk and corresponding defense; ties use Special. Lowers the user’s Defense and Sp. Def by 1 afterward.',
 	],
-	darkclasp: ['Luna', 'Uses the user’s Sp. Def instead of Sp. Atk against the target’s Sp. Def.'],
+	darkclasp: ['Luna', 'Uses Sp. Atk normally. Only in Dark Crystal Cavern does it attack with the user’s Sp. Def.'],
 	beatdown: [
 		'Samson',
 		"Hits up to three times with a separate 95% accuracy check per hit, stopping on a miss. The first accuracy miss each switch-in raises the user's Attack by 2, even after earlier hits; the opportunity is spent even at the Attack cap. Only the first hit can Taunt, for 4 turns, if it damages the target directly. Protect, immunity and no target grant no boost. Blunder Policy can activate on a later miss unless the target is semi-invulnerable. Z-Move power: 160.",

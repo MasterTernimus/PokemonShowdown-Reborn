@@ -84,8 +84,8 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'First applied secondary each entry wards the holder or an ally against one opposing stat-drop event.',
 	greatmarsh: 'Reveals threats; rain/field healing; stronger STAB; hits may badly poison.',
 	phalanxform: 'Gains Steel STAB and cannot be trapped.',
-	windchime: 'Normal moves become Steel; boosted sound moves; half sound damage.',
-	hauntedchime: 'Combines the listed abilities.',
+	windchime: 'Armorize. Sound or Steel hits charge a free Heal Bell.',
+	hauntedchime: 'Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.',
 	auramaster: 'Takes half damage from contact moves.',
 	patternshift:
 		"Changes type to match each eligible move; Dragon's Den changes the effect; reveals Illusions.",
@@ -687,7 +687,7 @@ Object.assign(AbilityDisplaySummaries, {
 });
 
 Object.assign(AbilityDisplaySummaries, {
-	freeflight: 'Wind Power + Moxie.',
+	freeflight: 'Moxie. Raises Attack by 1 for each direct KO.',
 	entrenched: 'Opposing moves and items cannot force it to switch.',
 });
 AbilityDisplaySummaries.voidomen =

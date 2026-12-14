@@ -4829,9 +4829,9 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 95, atk: 65, def: 110, spa: 60, spd: 130, spe: 65 },
 		abilities: {
-			0: 'Poison Heal',
+			0: 'Dark Aura',
 			1: 'Moonlight Vigil',
-			H: 'Dark Aura',
+			H: 'Defiant',
 			S: 'Eclipse',
 			G: 'Ascendance',
 		},
@@ -4854,9 +4854,9 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 95, atk: 65, def: 110, spa: 60, spd: 130, spe: 65 },
 		abilities: {
-			0: 'Poison Heal',
+			0: 'Dark Aura',
 			1: 'Moonlight Vigil',
-			H: 'Dark Aura',
+			H: 'Defiant',
 			S: 'Eclipse',
 			G: 'Ascendance',
 		},
@@ -25583,7 +25583,7 @@ Pokedex.flygon.abilities = { ...Pokedex.flygon.abilities!, 0: 'Mirage Drift', H:
 Pokedex.krookodile.abilities!.H = 'Dune Hunter';
 Pokedex.dhelmise.abilities![1] = 'Blackwater Anchor';
 Pokedex.dragalge.abilities![1] = 'Blackwater Venom';
-Pokedex.espeon.abilities![1] = 'Remembered Step';
+Pokedex.espeon.abilities![1] = 'Competitive';
 Pokedex.arcanine.abilities![0] = 'Remembered Flame';
 Pokedex.lapras.abilities!.H = 'Storm Memory';
 Pokedex.swanna.abilities![0] = 'Jetstream Ballet';

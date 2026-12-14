@@ -24406,7 +24406,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			confuseray: ["9L29", "8L20", "7L17", "7V", "6L17", "5L17", "4L29", "3L30"],
 			copycat: ["9L11", "8L1"],
 			corrosivegas: ["9M"],
-			cosmicpower: ["9M"],
 			covet: ["9L23", "8L1", "7T", "6T", "5T"],
 			crunch: ["9M", "8M"],
 			curse: ["9M", "7V"],
@@ -59475,6 +59474,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	drapion: {
 		learnset: {
+			uturn: ["9M"],
 			acupressure: ["9L9", "8L49", "7L13", "6L13", "5L13", "4L17"],
 			aerialace: ["9M", "7M", "6M", "5M", "4M"],
 			agility: ["9M", "8M"],

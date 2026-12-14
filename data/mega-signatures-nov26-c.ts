@@ -117,9 +117,9 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 	},
 	salazzlemega: {
 		base: 'venoshock', name: 'Venom Flash', num: 33281,
-		desc: '70 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.',
+		desc: '80 power, doubled by Venoshock’s usual conditions. Damaging a poisoned foe primes the next Fire attack this entry for 15% more power, once per turn. The first charged Fire attack to damage a foe each entry restores 1/8 max HP.',
 		changes: {
-			basePower: 70,
+			basePower: 80,
 			// Resolve the learned move's conditional doubling before Technician checks its power.
 			onBasePowerPriority: 31,
 			onAfterHit(target, user, move) {

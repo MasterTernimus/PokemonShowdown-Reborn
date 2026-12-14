@@ -918,13 +918,13 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	windchime: {
 		name: 'Wind Chime',
-		desc: "This Pokemon has Armorize, Punk Rock, and Levitate's effects.",
-		shortDesc: 'Armorize + Punk Rock + Levitate.',
+		desc: 'Armorize and Levitate. Sound or Steel hits build Peal for a free Heal Bell.',
+		shortDesc: 'Armorize + Levitate. Peal rings Heal Bell.',
 	},
 	hauntedchime: {
 		name: 'Haunted Chime',
-		desc: "This Pokemon has Elevate, Wind Power, and Cursed Body's effects.",
-		shortDesc: 'Elevate + Wind Power + Cursed Body.',
+		desc: 'Cursed Body and Restorative Chime. Sound or Ghost hits build Requiem for Light Screen and Mist.',
+		shortDesc: 'Cursed Body + Restorative Chime. Requiem protects the team.',
 	},
 	auramaster: {
 		name: 'Aura Master',

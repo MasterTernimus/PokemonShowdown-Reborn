@@ -588,7 +588,7 @@ for (const [passive, ids] of Object.entries(LatestPassiveGroups)) {
 export const SettledPassiveGroups = {
 	piercingdrill: ['excadrillmega'],
 	steadyswimmer: ['seaking'],
-	freeflight: ['salamence'],
+	moxie: ['salamence'],
 	forewarn: ['gardevoir'],
 	solidrock: ['rhyperior'],
 	rockypayload: ['conkeldurr'],

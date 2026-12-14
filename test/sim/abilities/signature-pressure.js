@@ -319,6 +319,8 @@ describe('Signature pressure and roster updates', () => {
 			assert(battle.log.some(line => line.includes('move: Tailwind|[turns] 2')));
 			assert.equal(battle.field.weather, turns ? 'deltastream' : '');
 			if (turns) assert.equal(battle.field.weatherState.duration, turns);
+			assert.equal(p.getStat('atk'), battle.modify(p.storedStats.atk, turns ? 1.5 : 1.2));
+			assert.equal(p.getStat('spd'), battle.modify(p.storedStats.spd, turns ? 1.5 : 1.2));
 			assert(!p.volatiles.jetstreamready);
 		});
 	}

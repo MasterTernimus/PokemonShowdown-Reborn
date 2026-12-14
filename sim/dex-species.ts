@@ -472,6 +472,8 @@ export class Learnset {
 // Current custom movepool removals are scoped to the original queried form.
 // Filter inherited sources without deleting access from unlisted ancestors or regional forms.
 export const Gen9MoveLearnsetExclusions: { [id: string]: readonly string[] } = {
+	umbreon: ['cosmicpower'],
+	umbreonperfect: ['cosmicpower'],
 	hippowdon: ['shoreup'],
 	hippowdonrift: ['shoreup'],
 	nidoking: ['shoreup'],

@@ -212,7 +212,10 @@ describe('Mega Excadrill Deep Bore and Piercing Drill split', () => {
 			let id = 'drillrun';
 			const patch = {};
 			const options = {};
-			if (mode === 'miss') patch.accuracy = 0;
+			if (mode === 'miss') {
+				id = 'hornattack'; // Claw Drill sets its own accuracy when Drill Run converts.
+				patch.accuracy = 0;
+			}
 			if (mode === 'immune') q.setType('Flying');
 			if (mode === 'substitute') {
 				id = 'hornattack'; // Mega Excadrill’s Drill Run becomes Claw Drill, which pierces Substitute.

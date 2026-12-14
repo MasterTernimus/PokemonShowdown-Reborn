@@ -184,16 +184,34 @@ describe('Yang signature moves 1–14', () => {
 		assert.equal(p.boosts.def, -1);
 		assert.equal(p.boosts.spd, -1);
 	});
-	it('Dark Clasp uses Sp. Def, not Sp. Atk', () => {
+	it('Dark Clasp previews use Sp. Atk outside Dark Crystal Cavern and Sp. Def inside it', () => {
 		const [p, q] = setup();
 		p.storedStats.spd = 200;
 		p.storedStats.spa = 20;
-		const first = battle.actions.getDamage(p, q, Dex.getActiveMove('darkclasp'));
+		const preview = () => {
+			const move = Dex.getActiveMove('darkclasp');
+			battle.singleEvent('ModifyMove', move, {}, p, q, move, move);
+			battle.runEvent('ModifyMove', p, q, move, move);
+			return battle.actions.getDamage(p, q, move);
+		};
+		const first = preview();
 		p.storedStats.spa = 800;
-		const same = battle.actions.getDamage(p, q, Dex.getActiveMove('darkclasp'));
-		assert.equal(same, first);
+		assert(preview() > first);
+		battle.field.terrain = 'darkcrystalcavernterrain';
+		const cavern = preview();
+		assert.equal(battle.actions.getDamage(p, q, Dex.getActiveMove('darkclasp')), cavern);
+		p.storedStats.spa = 20;
+		assert.equal(preview(), cavern);
 		p.storedStats.spd = 400;
-		assert(battle.actions.getDamage(p, q, Dex.getActiveMove('darkclasp')) > first);
+		assert(preview() > cavern);
+		battle.field.addPseudoWeather('wonderroom', p, Dex.moves.get('wonderroom'));
+		for (const [field, stat] of [['darkcrystalcavernterrain', 'def'], ['', 'spa']]) {
+			battle.field.terrain = field;
+			const move = Dex.getActiveMove('darkclasp');
+			battle.singleEvent('ModifyMove', move, {}, p, q, move, move);
+			battle.runEvent('ModifyMove', p, q, move, move);
+			assert.equal(move.overrideOffensiveStat, stat);
+		}
 	});
 	it('Chi Strike resolves the new move instead of the former G-Max alias', () => {
 		for (const name of ['Chi Strike', 'chistrike']) {

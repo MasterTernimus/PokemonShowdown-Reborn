@@ -31,7 +31,7 @@ export const SignatureMoveSummaries: { [id: string]: string } = {
 	frozenrefractals: 'Damaging hits set Aurora Veil.',
 	nomoswish: '+1 Defense and Sp. Def; sets Wish.',
 	queensgambit: 'Adaptive; lowers user\'s Defense and Sp. Def by 1.',
-	darkclasp: 'Uses user\'s Sp. Def to attack.',
+	darkclasp: 'Uses Sp. Def only in Dark Crystal Cavern.',
 	beatdown: '3 hits. First miss per entry: +2 Atk. Hit 1 can Taunt for 4 turns.',
 	infernalrage: 'Hits foes. Torments, 30% burn per foe. Clears or transforms the field.',
 	m3g4qu4k3: 'Hits all adjacent; damaged foes lose 1 Defense and Sp. Def.',

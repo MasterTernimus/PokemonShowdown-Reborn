@@ -3094,18 +3094,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			return this.dex.abilities.get('armorize').onModifyType?.call(this, move, pokemon, target);
 		},
 		onBasePower(basePower, source, target, move) {
-			const armor = this.dex.abilities
+			return this.dex.abilities
 				.get('armorize')
 				.onBasePower?.call(this, basePower, source, target, move);
-			const punk = this.dex.abilities
-				.get('punkrock')
-				.onBasePower?.call(this, armor ?? basePower, source, target, move);
-			return punk ?? armor;
-		},
-		onSourceModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('punkrock')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
 		},
 		onImmunity(type, pokemon) {
 			if (type === 'Ground') return false;
@@ -3116,31 +3107,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10285,
 	},
 	hauntedchime: {
-		onStart(pokemon) {
-			return this.dex.abilities.get('windpower').onStart?.call(this, pokemon);
-		},
-		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('windpower', 'onTryHit')
-				?.call(this, target, source, move);
-		},
-		onSideConditionStart(side, source, sideCondition) {
-			return this.dex.abilities
-				.get('windpower')
-				.onSideConditionStart?.call(this, side, source, sideCondition);
-		},
-		onResidual(pokemon) {
-			return this.dex.abilities.get('windpower').onResidual?.call(this, pokemon);
-		},
-
-		onDamagingHit(damage, target, source, move) {
-			return this.dex.abilities
-				.get('cursedbody')
-				.onDamagingHit?.call(this, damage, target, source, move);
-		},
-		onFaint(pokemon, source, effect) {
-			return this.dex.abilities.get('cursedbody').onFaint?.call(this, pokemon, source, effect);
-		},
 		flags: {},
 		name: 'Haunted Chime',
 		rating: 4,
@@ -25570,6 +25536,9 @@ Abilities.cactuschorus = {
 };
 Abilities.crushingvenom = {
 	...Abilities.strongjaw,
+	onModifyMove(move) {
+		if (move.category !== 'Status' && this.movehasType(move, 'Bug')) move.forceSTAB = true;
+	},
 	onSourceDamagingHit(damage, target, source, move) {
 		if (
 			damage <= 0 ||
@@ -26966,8 +26935,8 @@ import { installPrimevalFossils } from './primeval-fossils';
 installPrimevalFossils(Abilities);
 import { installWraithProcession } from './wraith-procession';
 installWraithProcession(Abilities);
-// Free Flight is the regular Salamence passive: full local Wind Power and Moxie.
-composeSelectedAbility(Abilities, 'freeflight', ['windpower', 'moxie'], true);
+// Roaring Moon still selects Free Flight. Regular Salamence gets Moxie directly.
+composeSelectedAbility(Abilities, 'freeflight', ['moxie'], true);
 import { installAwakeningDragons } from './awakening-dragons';
 installAwakeningDragons(Abilities);
 
@@ -27644,6 +27613,7 @@ composeSelectedAbility(Abilities, 'stormcircuit', ['electricsurge', 'swiftswim',
 composeSelectedAbility(Abilities, 'zen', ['waterabsorb', 'soundproof'], true);
 composeSelectedAbility(Abilities, 'stormsong', ['drizzle', 'liquidvoice'], true);
 composeSelectedAbility(Abilities, 'wingedwraith', ['infiltrator', 'merciless']);
+composeSelectedAbility(Abilities, 'hauntedchime', ['cursedbody', 'restorativechime'], true);
 const omenOnFaint = Abilities.omenedge.onFaint;
 composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'disastercall'], true);
 Abilities.omenedge.onFaint = omenOnFaint;

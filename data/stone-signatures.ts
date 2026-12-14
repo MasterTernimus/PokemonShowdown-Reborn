@@ -106,7 +106,7 @@ export const StoneSignatures: Record<string, Signature> = {
 		base: 'drillrun', name: 'Claw Drill', num: 32807,
 		desc: 'High critical-hit rate. Drills through Substitute.',
 		changes: {
-			basePower: 85, infiltrates: true,
+			basePower: 95, accuracy: 100, infiltrates: true,
 			flags: { bypasssub: 1, contact: 1, drill: 1, protect: 1, mirror: 1, metronome: 1 },
 		},
 	},

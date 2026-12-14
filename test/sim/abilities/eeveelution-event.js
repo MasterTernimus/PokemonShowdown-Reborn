@@ -12,21 +12,33 @@ describe('Eeveelution event abilities', () => {
 		battle = null;
 	});
 
+	for (const [species, ability, stat] of [['Umbreon', 'Defiant', 'atk'], ['Espeon', 'Competitive', 'spa']]) {
+		it(species + ' retaliates against opposing stat drops only', () => {
+			battle = common.createBattle({}, [[{ species, ability, moves: ['splash'] }],
+				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
+			const user = battle.p1.active[0];
+			battle.boost({ spe: -1 }, user, user, Dex.moves.get('hammerarm'));
+			assert.equal(user.boosts[stat], 0);
+			battle.boost({ spe: -1 }, user, battle.p2.active[0], Dex.moves.get('icywind'));
+			assert.equal(user.boosts[stat], 2);
+		});
+	}
+
 	it('sets the requested regular and Special Event ability slots', () => {
 		assert.deepEqual(Dex.species.get('Eevee-Starter').abilities, {
 			0: 'Z Protean', 1: 'Opportunist', H: 'Unstable Evo', S: 'Mind Freeze', E: 'Sinister Blaze', F: 'Eclipse', G: 'Ascendance',
 		});
 		assert.deepEqual(Dex.species.get('Umbreon').abilities, {
-			0: 'Poison Heal', 1: 'Lunar Ward', H: 'Dark Aura', S: 'Eclipse', G: 'Ascendance',
+			0: 'Dark Aura', 1: 'Lunar Ward', H: 'Defiant', S: 'Eclipse', G: 'Ascendance',
 		});
 		assert.deepEqual(Dex.species.get('Umbreon-Perfect').abilities, {
-			0: 'Poison Heal', 1: 'Moonlight Vigil', H: 'Dark Aura', S: 'Eclipse', G: 'Ascendance',
+			0: 'Dark Aura', 1: 'Moonlight Vigil', H: 'Defiant', S: 'Eclipse', G: 'Ascendance',
 		});
 		assert.deepEqual(Dex.species.get('Glaceon').abilities, {
 			0: 'Permafrost', 1: 'Slush Rush', H: 'Technician', S: 'Mind Freeze',
 		});
 		assert.deepEqual(Dex.species.get('Espeon').abilities, {
-			0: 'Trace', 1: 'Remembered Step', H: 'Psychic Surge', S: 'Mind Freeze', E: 'Eclipse',
+			0: 'Trace', 1: 'Competitive', H: 'Psychic Surge', S: 'Mind Freeze', E: 'Eclipse',
 		});
 	});
 

@@ -143,7 +143,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	absolutezero: ['snowwarning', 'moldbreaker', 'filter'],
 	protectiveward: ['liquidvoice', 'shellarmor', 'waterabsorb'],
 	crystalresonance: ['amethystglow', 'magicbounce'],
-	windchime: ['armorize', 'punkrock', 'levitate'],
+	windchime: ['armorize', 'levitate'],
 	bogbody: ['thickfat', 'levitate', 'dryskin'],
 	solarhydra: [
 		'hydrabond',
@@ -154,7 +154,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 		'naturalcure',
 	],
 	astralengine: ['elevate', 'powerspot', 'analytic'],
-	hauntedchime: ['elevate', 'windpower', 'cursedbody'],
+	hauntedchime: ['cursedbody', 'restorativechime'],
 	auramaster: ['dualwield', 'innerfocus', 'technician'],
 	bloomingsun: ['megasol', 'invigorate', 'naturalcure', 'proficient'],
 	echosense: ['echofiend', 'frisk', 'telepathy', 'infiltrator'],
@@ -997,8 +997,8 @@ AbilityComponents.abyssalrebirth = ['hydrabond', 'levitate'];
 AbilityComponents.primevalskull = ['rockhead'];
 AbilityComponents.primevalshield = [];
 AbilityComponents.wraithprocession = [];
-AbilityComponents.freeflight = ['windpower', 'moxie'];
-AbilityComponents.rightfulexalt = ['serenegrace', 'innerfocus'];
+AbilityComponents.freeflight = ['moxie'];
+AbilityComponents.rightfulexalt = ['serenegrace', 'innerfocus', 'windpower'];
 
 AbilityComponents.royalremedy = ['naturalcure', 'healer'];
 

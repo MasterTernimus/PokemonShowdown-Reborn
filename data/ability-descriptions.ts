@@ -452,13 +452,12 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Eligible moves hit three times; supports allies; armor protection; Steel STAB; cannot be trapped.',
 	},
 	windchime: {
-		desc: "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Sound moves have 1.3x power, or 1.5x on Big Top and Cave. Takes half damage from sound moves. Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit.",
-		shortDesc: 'Normal moves become Steel; boosted sound moves; half sound damage; airborne.',
+		shortDesc: 'Armorize. Sound or Steel hits charge a free Heal Bell.',
+		desc: "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Levitate grants Ground immunity unless grounded.",
 	},
 	hauntedchime: {
-		desc: 'Airborne: immune to Ground attacks and grounded hazards unless grounded. Move KOs raise its highest stat by 1, ignoring stat stages when choosing the stat. Absorbs wind moves for +1 Sp. Atk. Gains +1 Sp. Atk when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends.',
-		shortDesc:
-			'Airborne; move KOs raise its highest stat; Absorbs wind; Tailwind/Strong Winds raise Sp. Atk; 30% chance to disable attacks; curses foes on faint.',
+		shortDesc: 'Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.',
+		desc: 'Successful sound moves heal the user and adjacent allies by 1/8 max HP once per turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two turns of 1/8 max HP damage each.',
 	},
 	auramaster: {
 		desc: "Takes half contact damage. Prevents flinching and Intimidate's Attack drop. Moves with effective power of 60 or less have 1.5x power; the threshold is 80 on Factory Field. Eligible slicing, pulse, bullet, horn, drill, and Arrow moves normally hit twice at 60% power, each with its own accuracy check. If an offensive ability power or damage multiplier applies, the first hit retains its full ability boosts and the second uses 15% of original move power without those offensive ability multipliers. Stat multipliers, items, STAB and ordinary weather or field modifiers remain separate. In Free-for-All, the second hit targets another random living foe when possible; Siege Launcher retains its full-power pair. Existing multi-hit moves do not gain an extra pair.",
@@ -4156,8 +4155,8 @@ AbilityDescriptionOverrides.spiralevolution.desc +=
 
 Object.assign(AbilityDescriptionOverrides, {
 	freeflight: {
-		desc: 'Full local Wind Power and Moxie. Absorbs wind moves for +1 Sp. Atk. Tailwind activation or entry under Tailwind grants +1 Sp. Atk. Strong Winds grant +1 Sp. Atk per turn on Mountain, Snowy Mountain and Volcanic Top, both offenses elsewhere except Sky. Successfully setting its own Tailwind clears confusion and negative accuracy stages. Gains +1 Attack for each Pokemon knocked out by its move.',
-		shortDesc: 'Wind Power + Moxie.',
+		desc: 'Moxie raises Attack by one stage for each Pokémon knocked out by the user’s move.',
+		shortDesc: 'Moxie. Raises Attack by 1 for each direct KO.',
 	},
 	entrenched: {
 		desc: 'Prevents opposing moves and items from forcing the holder to switch. Voluntary switching, self-switching moves and allied effects still work.',

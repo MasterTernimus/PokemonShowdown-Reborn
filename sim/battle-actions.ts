@@ -3194,6 +3194,10 @@ export class BattleActions {
 
 		const isPhysical = move.category === 'Physical';
 		let attackStat: StatIDExceptHP = move.overrideOffensiveStat || (isPhysical ? 'atk' : 'spa');
+		// Direct previews may skip ModifyMove. Preserve any existing Wonder Room swap.
+		if (move.id === 'darkclasp' && !move.overrideOffensiveStat && this.battle.field.isTerrain('darkcrystalcavernterrain')) {
+			attackStat = 'spd';
+		}
 		const defenseStat: StatIDExceptHP = move.overrideDefensiveStat || (isPhysical ? 'def' : 'spd');
 
 		const statTable = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };

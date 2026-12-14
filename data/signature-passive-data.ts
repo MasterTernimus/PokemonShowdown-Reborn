@@ -29,7 +29,7 @@ export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	kickfiend: ['striker', 'limber'],
 	spinfiend: ['technician', 'steadfast'],
 	royalremedy: ['naturalcure', 'healer'],
-	freeflight: ['windpower', 'moxie'],
+	freeflight: ['moxie'],
 	cactuschorus: ['waterabsorb', 'sandrush'],
 	naturalrecovery: ['naturalcure', 'regenerator'],
 	noseformation: ['elevate'],

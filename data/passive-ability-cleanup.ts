@@ -638,8 +638,7 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 });
 
-// Approved Hoenn extraction. Astral Engine and Haunted Chime deliberately retain
-// their complete Elevate component, including the allowed redundant Ground immunity.
+// Approved Hoenn extraction. Chimecho's two Megas both retain passive Levitate.
 Object.assign(SharedPassiveComponents, {
 	corrosivetouch: ['technician'],
 	desertspirit: ['levitate'],
@@ -656,8 +655,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	tremor: { passive: 'levitate', ...FlygonMeowsticText.tremor },
 	windchime: {
 		passive: 'levitate',
-		shortDesc: 'Armorize and Punk Rock.',
-		desc: 'Full local Armorize and Punk Rock, including field interactions.',
+		shortDesc: 'Armorize. Sound or Steel hits charge a free Heal Bell.',
+		desc: "Eligible Normal moves become Steel with 1.2x power, or 1.5x on Factory, Short-Circuit, Fairy Tale, Dragon's Den, Starlight Arena, New World and Holy Field. Levitate grants Ground immunity unless grounded.",
 	},
 	astralengine: {
 		passive: 'levitate',
@@ -666,8 +665,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	hauntedchime: {
 		passive: 'levitate',
-		shortDesc: 'Elevate, Wind Power and Cursed Body.',
-		desc: 'Has complete Elevate, Wind Power and Cursed Body with all local field and fainting effects. Elevate still supplies Ground immunity and one highest-stat increase per move KO. Levitate is also a species passive; the allowed redundant immunity grants no additional KO boost.',
+		shortDesc: 'Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.',
+		desc: 'Successful sound moves heal the user and adjacent allies by 1/8 max HP once per turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two turns of 1/8 max HP damage each.',
 	},
 });
 // Approved Sinnoh/Unova migrations; pending redesigns remain unchanged.
@@ -1004,6 +1003,12 @@ SharedPassiveAbilityDescriptions.heavenlychorus = {
 };
 
 import { megaChargePerks } from './mega-charge-perks';
+import { addMeterText, megaMeters } from './mega-meters';
+for (const [id, , title, types, reward] of megaMeters) {
+	if (id === 'windchime' || id === 'hauntedchime') {
+		addMeterText(SharedPassiveAbilityDescriptions[id], id, title, types, reward);
+	}
+}
 for (const id of ['lunarorbit', 'stormbell'] as const) {
 	const text = SharedPassiveAbilityDescriptions[id];
 	text.shortDesc = megaChargePerks[id].shortDesc;

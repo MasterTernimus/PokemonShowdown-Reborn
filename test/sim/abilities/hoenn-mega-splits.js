@@ -189,14 +189,16 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		battle.runEvent('AfterFaint', q, p, Dex.getActiveMove('tackle'), 1);
 		assert.equal(Object.values(p.boosts).reduce((a, b) => a + b, 0), 0);
 	});
-	it('Wind Chime retains Armorize and Punk Rock, while Haunted Chime keeps Wind Power and Cursed Body', () => {
+	it('Wind Chime retains Armorize, while Haunted Chime combines Restorative Chime and Cursed Body', () => {
 		const [p, q] = setup('Chimecho-Mega');
 		const move = Dex.getActiveMove('hypervoice');
 		battle.runEvent('ModifyType', p, q, move, move);
 		assert.equal(move.type, 'Steel');
-		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 156);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 120);
+		assert(!p.hasAbility('punkrock'));
 		p.formeChange('Chimecho-Mega-Y', null, true);
-		assert(p.hasAbility('windpower'));
+		assert(!p.hasAbility('windpower'));
+		assert(p.hasAbility('restorativechime'));
 		assert(p.hasAbility('cursedbody'));
 		assert(!p.hasAbility('elevate'));
 		assert.deepEqual(p.getPassives(), ['levitate']);

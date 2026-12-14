@@ -41,7 +41,7 @@ describe('Lore partnership reworks', () => {
 		for (const [id, slot, ability, passive] of [
 			['flygon', '0', 'Mirage Drift', 'levitate'], ['flygon', 'H', 'Dune Caller', 'levitate'],
 			['krookodile', 'H', 'Dune Hunter', 'controlledfury'], ['dhelmise', '1', 'Blackwater Anchor', 'steelworker'],
-			['dragalge', '1', 'Blackwater Venom', 'liquidooze'], ['espeon', '1', 'Remembered Step', 'magicbounce'],
+			['dragalge', '1', 'Blackwater Venom', 'liquidooze'], ['espeon', '1', 'Competitive', 'magicbounce'],
 			['arcanine', '0', 'Remembered Flame', 'flashfire'], ['lapras', 'H', 'Storm Memory', 'liquidvoice'],
 			['swanna', '0', 'Jetstream Ballet', 'bigpecks'],
 		]) {

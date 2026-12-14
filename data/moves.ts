@@ -7907,6 +7907,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onHit(source) {
 				for (const pokemon of source.alliesAndSelf()) {
 					pokemon.addVolatile('gmaxchistrike');
+					if (source.species.id === 'machampgmax' || source.species.id === 'machampgmaxalt') {
+						this.heal(pokemon.baseMaxhp / 8, pokemon, source, this.effect);
+					}
 				}
 			},
 		},
@@ -25720,6 +25723,8 @@ import { installStoneSignatures } from './stone-signatures';
 import { installShogunCuts } from './samurott-shogun';
 import { installPerformerMoves } from './alola-signatures';
 import { installTechniqueMoves } from './technique-signatures';
+import { installPressureMoves } from './pressure-signatures';
+installPressureMoves(Moves);
 installPerformerMoves(Moves);
 installTechniqueMoves(Moves);
 installShogunCuts(Moves);

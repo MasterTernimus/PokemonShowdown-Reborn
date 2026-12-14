@@ -213,8 +213,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Marvel Scale boosts Defense while statused or on supported fields. Swift Swim boosts Speed in rain and supported water fields. Its Normal-type moves become Dragon-type moves and have their power multiplied by 1.2. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage.',
 	},
 	hauntedchime: {
-		shortDesc: 'Wind Power + Cursed Body.',
-		desc: 'Airborne: immune to Ground attacks and grounded hazards unless grounded. Absorbs wind moves for +1 Sp. Atk. Gains +1 Sp. Atk when Tailwind starts on its side or it enters during Tailwind. Strong Winds gives +1 Attack and Sp. Atk each turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends.',
+		shortDesc: 'Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.',
+		desc: 'Successful sound moves heal the user and adjacent allies by 1/8 max HP once per turn. Damaging attacks have a 30% chance to be disabled, guaranteed on Haunted and disabled on Holy Field. Excludes Max moves, delayed attacks and Struggle. On fainting, active foes are cursed for two turns of 1/8 max HP damage each.',
 	},
 	freezerburn: {
 		shortDesc: 'Slush Rush + Levitate; Ice damage is 1.2x against burned targets.',

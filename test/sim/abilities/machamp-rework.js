@@ -107,12 +107,18 @@ describe('Machamp rework', () => {
 		for (const id of ['reflect', 'lightscreen', 'auroraveil']) t.side.addSideCondition(id, t);
 		hit(p, t, 'machpunch', { willCrit: true });
 		for (const id of ['reflect', 'lightscreen', 'auroraveil']) assert(!t.side.sideConditions[id]);
-		assert.equal(p.hp, 100 + Math.floor(p.baseMaxhp / 8));
+		const firstCharge = Math.floor(p.baseMaxhp / 16);
+		const criticalHeal = Math.floor(p.baseMaxhp / 8);
+		assert(p.volatiles.titanchicharge);
+		assert.equal(p.hp, 100 + firstCharge + criticalHeal);
 		hit(p, t, 'machpunch', { willCrit: true });
-		assert.equal(p.hp, 100 + Math.floor(p.baseMaxhp / 8));
+		assert(p.volatiles.titanchiready);
+		assert.equal(p.hp, 100 + firstCharge + criticalHeal);
 		b.turn++;
 		hit(p, t, 'machpunch', { willCrit: true });
-		assert.equal(p.hp, 100 + 2 * Math.floor(p.baseMaxhp / 8));
+		const releaseHeal = Math.floor(p.baseMaxhp / 8);
+		assert(!p.volatiles.titanchiready);
+		assert.equal(p.hp, 100 + firstCharge + 2 * criticalHeal + releaseHeal);
 	});
 	it('blocked punches do not shatter screens or heal; suppression removes both effects', () => {
 		const [p, t] = start("Titan's Knuckles", 'Machamp-Gmax');
