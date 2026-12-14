@@ -236,6 +236,8 @@ export function appendReviewedHazards(sections: { [id: string]: { [section: stri
 				'Strong Winds give special Flying attacks 1.5× power. The named wind moves gain a separate 1.5×, for 2.25× when both apply.',
 				'Wind moves include Silver Wind, Twister, Heat Wave, Hurricane, Aeroblast, Air Cutter, Gust, Ominous Wind, Blizzard, Icy Wind, Fairy Wind, Petal Blizzard, Springtide Storm, Bleakwind Storm, Wildbolt Storm, Sandsear Storm, Ethereal Tempest, Heavenly Wing and Airstream Assault.',
 				'Razor Wind keeps its field bonuses and gains only the special Flying bonus from Strong Winds.',
+				`If allied Tailwind was active before Razor Wind began, a hit calls Strong Winds for ${id === 'skyterrain' ? 8 : 6} turns without extending Tailwind. Tailwind created by the same use does not count, even after charging.`,
+				`Mega Salamence’s Jetstream payoff calls Strong Winds for ${id === 'skyterrain' ? 8 : 6} turns even during allied Tailwind. Existing Tailwind keeps its timer.`,
 			);
 		} else {
 			entry['Shared rules and limitations'].push(ordinaryWindRules);

@@ -1,4 +1,4 @@
-import { callTailwindWeather, restoreTailwindWeather } from './mountain-wind';
+import { callTailwindWeather, isMountainWindField, restoreTailwindWeather } from './mountain-wind';
 import { removeSpikesLayer } from './dune-carver';
 import { rewardFirstDraft, rewardTeamCure, rewardWideGuard } from './legendary-abilities';
 import { adaptiveFieldMultiplier, adaptiveEnvironment } from '../sim/adaptive-cycle';
@@ -17234,13 +17234,12 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			move.forceSTAB = true;
 		},
 		onTryMove(attacker, defender, move) {
-			if (this.field.isTerrain('skyterrain')) {
-				attacker.removeVolatile(move.id);
-				return;
-			}
-			if (attacker.removeVolatile(move.id)) {
-				return;
-			}
+			// A charged strike belongs to the original use, which created its own Tailwind.
+			const releasing = attacker.removeVolatile(move.id);
+			(move as ActiveMove & { priorTailwind?: boolean }).priorTailwind =
+				!releasing && !!attacker.side.sideConditions.tailwind && isMountainWindField(this.field);
+			if (releasing) return;
+			if (this.field.isTerrain('skyterrain')) return;
 			if (attacker.side.sideConditions['tailwind'] || this.field.isWeather('deltastream')) {
 				this.attrLastMove('[still]');
 				this.addMove('-anim', attacker, move.name, defender);
@@ -17258,6 +17257,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			}
 			attacker.addVolatile('twoturnmove', defender);
 			return null;
+		},
+		onAfterMoveSecondarySelf(user, target, move) {
+			if ((move as ActiveMove & { priorTailwind?: boolean }).priorTailwind && isMountainWindField(this.field)) {
+				restoreTailwindWeather(this, user, move);
+			}
 		},
 		critRatio: 2,
 		target: "allAdjacentFoes",

@@ -2205,7 +2205,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		effectType: 'Weather',
 		duration: 0,
 		durationCallback(target, source, effect) {
-			if (effect?.id === 'tailwind') {
+			if (effect?.id === 'tailwind' || effect?.id === 'razorwind') {
 				return this.field.isTerrain('skyterrain') ? 8 : 6;
 			}
 			if (effect?.id === 'supersonicskystrike' || effect?.id === 'airstreamassault') return 3;

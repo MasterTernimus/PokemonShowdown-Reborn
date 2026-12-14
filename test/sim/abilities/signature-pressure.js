@@ -311,6 +311,26 @@ describe('Signature pressure and roster updates', () => {
 		assert(!p.side.getSideCondition('tailwind'));
 	});
 	for (const [terrain, turns] of [['mountainterrain', 6], ['snowymountainterrain', 6], ['volcanictopterrain', 6], ['skyterrain', 8], ['', 0]]) {
+		it('Jetstream preserves existing Tailwind and restores eligible winds on ' + (terrain || 'neutral ground'), () => {
+			const [p, t] = setup('salamencemega');
+			if (terrain) battle.field.setTerrain(terrain, p);
+			p.side.addSideCondition('tailwind', p, Dex.moves.get('tailwind'));
+			p.side.sideConditions.tailwind.duration = 1;
+			battle.field.setWeather('sunnyday', p, Dex.moves.get('sunnyday'));
+			hit(p, t, 'dragonclaw');
+			hit(p, t, 'airslash');
+			assert(p.volatiles.jetstreamready);
+			assert.equal(battle.field.weather, 'sunnyday');
+			const atk = t.boosts.atk;
+			const start = battle.log.length;
+			hit(p, t, 'dragonclaw');
+			assert.equal(p.side.sideConditions.tailwind.duration, 1);
+			assert.equal(t.boosts.atk, atk - 1);
+			assert(!battle.log.slice(start).some(line => line.startsWith('|-sidestart|')));
+			assert.equal(battle.field.weather, turns ? 'deltastream' : 'sunnyday');
+			if (turns) assert.equal(battle.field.weatherState.duration, turns);
+			assert(!p.volatiles.jetstreamready);
+		});
 		it('Jetstream gives two turns of Tailwind and the field weather on ' + (terrain || 'neutral ground'), () => {
 			const [p, t] = setup('salamencemega');
 			if (terrain) battle.field.setTerrain(terrain, p);

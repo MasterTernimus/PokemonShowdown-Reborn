@@ -5275,8 +5275,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	razorwind: {
 		name: 'Razor Wind',
-		desc: "Absol and its Megas use their higher attacking stat and gain STAB. High critical-hit chance. This attack charges on the first turn and executes on the second. On the charge turn, it creates Tailwind for 2 turns, with normal field interactions. If Tailwind is already active on the user's side, the move completes in one turn. If the user is holding a Power Herb, the move completes in one turn.",
-		shortDesc: 'Charges with 2-turn Tailwind; fires immediately in Tailwind.',
+		desc: "High critical-hit chance. Absol and its Megas use their higher offense and gain STAB. Sets Tailwind when preparing. Strikes immediately in allied Tailwind, Strong Winds, on Mountain, Grassy or Sky Field, or with Power Herb. On Mountain, Snowy Mountain, Volcanic Top and Sky Field, a hit calls Strong Winds only if allied Tailwind was active before this use began. Its own setup never counts.",
+		shortDesc: 'High crit. With prior Tailwind, a hit calls Strong Winds on mountain fields and Sky.',
 		gen4: {
 			desc: 'Has a higher chance for a critical hit. This attack charges on the first turn and executes on the second.',
 		},

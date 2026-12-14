@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "91244b92410534974abf9c7de397daf44fc2bfa0e8265c816f1e9465437be92a",
-  "packageManifestSHA256": "173577fc95aa0af7514777128d14989d57151b986b17088637211ed350bafcea",
-  "mechanicsSHA256": "b159f480ada2a6bbd8b75df61e2a256b7561a10ff68605e65ebc61fb7c49d9ae",
+  "packageEngineRevision": "40b7ec5861a7fb6bf1632670274b8fdee8ffde73e4446beefbab4c147f4101d7",
+  "packageManifestSHA256": "133c0cac35e9e78a722dc0ceffa9743c2ac3fb34fc30e11e8fcd59e137b63285",
+  "mechanicsSHA256": "77ca3ea56d7207a7ef4bed83ca88b94d9f3b91c559d54865c902044034d69908",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -139,7 +139,7 @@
     },
     {
       "file": "dist/data/awakening-dragons.js",
-      "sha256": "235b5b06f17d4e53ddcfa1908f99d78cd509924eedb36098143d63fd3f64d7ae"
+      "sha256": "e58dac6e02fceddd7e22a9811e452d1269d6d278611b8f6fd309e78c1182c392"
     },
     {
       "file": "dist/data/banked-pressure.js",
@@ -203,7 +203,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "fcc2cbb6065995e6d7621bfa3ad5ed421fd0c03209320740cf3cf7dc05a73525"
+      "sha256": "c439fad923e9db2beba29e95540bd354ccc12ead969deb0debde0f5255e55ced"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -731,7 +731,7 @@
     },
     {
       "file": "dist/data/mountain-wind.js",
-      "sha256": "c3e0040a69848fa3fd0c22aaf1a5adf6057b989849f9dbe4bb52ed4b523db043"
+      "sha256": "94bc6b9e798d84d02d963991128209761a121ddfaea7b2271edbc58cd3fd4e89"
     },
     {
       "file": "dist/data/move-distribution-approved.js",
@@ -739,7 +739,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "8035ad8537f1dc9ba27c0e5c89a23d2ce93ff7f80de7c3c5895b9aaedec3bff4"
+      "sha256": "e803fb1a33c60c7554bc21ba2ad36da29c511cc2648c24256cc95cccb04e3f67"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -855,7 +855,7 @@
     },
     {
       "file": "dist/data/public-field-guide-shared.js",
-      "sha256": "b48c1cc26ef1e99393e2fc36a8a132e63c820cfc447a0c773c840c08fb992790"
+      "sha256": "3d2f8c93f956db89259e255eaa9e99f756672df5951b1b8b73b053a50e69964f"
     },
     {
       "file": "dist/data/public-field-guide.js",
@@ -1035,7 +1035,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "93fcdfd6759b7fee8e866676448bec4bffdcaf70736d3052681d930dbc64f890"
+      "sha256": "31d9ff33b21a49e26316381416c1d7182521d8e47fec28ac1c945d5d7331dd16"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
@@ -1139,7 +1139,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "f4384f59b899e763bff23d145c8728f1077c6724a4280d860250cb9721c7edd6"
+      "sha256": "4be0ec69a3f8c6bcfd97b98c53a198ffde0eaadc2e4dd862b2e5fc9511fcc3df"
     },
     {
       "file": "dist/data/text/pokedex.js",

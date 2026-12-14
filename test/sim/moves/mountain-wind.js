@@ -18,6 +18,80 @@ describe('Mountain wind abilities and Tailwind recasts', () => {
 	}
 
 	const mountains = ['mountainterrain', 'snowymountainterrain', 'volcanictopterrain'];
+	for (const field of [...mountains, 'skyterrain']) {
+		it(field + ' requires Tailwind from before the entire Razor Wind use', () => {
+			battle = common.createBattle({}, [
+				[{ species: 'Mew', ability: 'No Ability', moves: ['razorwind'] }],
+				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
+			]);
+			battle.field.startTerrain(field);
+			const p = battle.p1.active[0], foe = battle.p2.active[0];
+			foe.hp = foe.maxhp = foe.baseMaxhp = 5000;
+			foe.side.addSideCondition('tailwind', foe, Dex.moves.get('tailwind'));
+			battle.field.setWeather('sunnyday', foe, Dex.moves.get('sunnyday'));
+			battle.makeChoices('move 1', 'move 1');
+			assert.equal(battle.field.weather, 'sunnyday');
+			if (field === 'snowymountainterrain' || field === 'volcanictopterrain') {
+				assert.equal(foe.hp, foe.maxhp);
+				assert(p.side.sideConditions.tailwind);
+				battle.makeChoices('move 1', 'move 1');
+				assert.equal(battle.field.weather, 'sunnyday');
+			}
+			assert(foe.hp < foe.maxhp);
+			if (field === 'skyterrain') {
+				assert(!p.side.sideConditions.tailwind);
+				p.side.addSideCondition('tailwind', p, Dex.moves.get('tailwind'));
+				battle.field.setWeather('sunnyday', foe, Dex.moves.get('sunnyday'));
+			}
+			const turns = p.side.sideConditions.tailwind.duration;
+			const start = battle.log.length;
+			battle.makeChoices('move 1', 'move 1');
+			assert.equal(battle.field.weather, 'deltastream');
+			assert.equal(battle.field.weatherState.duration, field === 'skyterrain' ? 7 : 5);
+			assert.equal(p.side.sideConditions.tailwind.duration, turns - 1);
+			const log = battle.log.slice(start);
+			const damage = log.findIndex(line => line.startsWith('|-damage|p2'));
+			assert(damage >= 0 && log.findIndex(line => line.startsWith('|-weather|DeltaStream')) > damage);
+		});
+	}
+	it('sets weather only once after both targets are hit and ignores Power Herb setup', () => {
+		const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+		battle = common.createBattle({ gameType: 'doubles' }, [
+			[{ ...filler, item: 'Power Herb', moves: ['razorwind'] }, filler], [filler, filler],
+		]);
+		battle.field.startTerrain('snowymountainterrain');
+		const p = battle.p1.active[0];
+		for (const foe of battle.p2.active) foe.hp = foe.maxhp = foe.baseMaxhp = 5000;
+		battle.makeChoices('move 1, move 1', 'move 1, move 1');
+		assert(!battle.field.weather);
+		assert(p.side.sideConditions.tailwind);
+		const hp = battle.p2.active.map(foe => foe.hp);
+		assert(hp.every(n => n < 5000));
+		const start = battle.log.length;
+		battle.makeChoices('move 1, move 1', 'move 1, move 1');
+		assert(battle.p2.active.every((foe, i) => foe.hp < hp[i]));
+		const log = battle.log.slice(start);
+		assert.equal(log.filter(line => line.startsWith('|-weather|DeltaStream') && !line.includes('[upkeep]')).length, 1);
+		const wind = log.findIndex(line => line.startsWith('|-weather|DeltaStream'));
+		assert(!log.slice(wind).some(line => line.startsWith('|-damage|p2')));
+	});
+	it('requires a successful Razor Wind and leaves existing winds alone', () => {
+		const p = setup('mountainterrain', 'No Ability'), foe = battle.p2.active[0];
+		battle.actions.runMove('tailwind', p, 0);
+		battle.field.weatherState.duration = 1;
+		battle.actions.runMove('razorwind', p, 0);
+		assert.equal(battle.field.weatherState.duration, 1);
+		battle.field.clearWeather();
+		foe.addVolatile('protect', foe);
+		battle.actions.runMove('razorwind', p, 0);
+		assert(!battle.field.weather);
+		foe.removeVolatile('protect');
+		battle.actions.useMove({ ...Dex.getActiveMove('razorwind'), accuracy: 0 }, p, { target: foe });
+		assert(!battle.field.weather);
+		battle.field.setTerrain('rockyterrain', p);
+		battle.actions.runMove('razorwind', p, 0);
+		assert(!battle.field.weather);
+	});
 	const riders = ['Scarecrow', 'Island Current', 'Jetstream Ballet', 'Sheltering Breeze', 'Sky Warden', 'Apex Predator'];
 	const powers = ['Rightful Exalt', 'Sky Fold', 'Void Voice', 'Envious Shadow', 'Argent Devotion'];
 	for (const field of mountains) {

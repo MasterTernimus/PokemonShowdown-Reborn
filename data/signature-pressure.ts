@@ -1,4 +1,5 @@
 import { disasterAttack } from './fire-emblem-signatures';
+import { isMountainWindField, restoreTailwindWeather } from './mountain-wind';
 import { installMegaMeters } from './mega-meters';
 import { clearEntryHazards } from './dune-carver';
 import { getShogunRoute } from './samurott-shogun';
@@ -478,6 +479,8 @@ function installAttackSequence(
 		} else {
 			if (!holder.side.getSideCondition('tailwind')) {
 				holder.side.addSideCondition('tailwind', holder, this.effect);
+			} else if (isMountainWindField(this.field)) {
+				restoreTailwindWeather(this, holder);
 			}
 			for (const foe of holder.foes()) {
 				if (foe.hp) this.boost({ atk: -1 }, foe, holder, this.effect);

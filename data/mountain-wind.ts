@@ -28,12 +28,12 @@ export function isMountainWindField(field: Battle['field']) {
 	return field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain']);
 }
 
-/** Recasting the move restores only weather, even on the last turn of Tailwind. */
-export function restoreTailwindWeather(battle: Battle, source: Pokemon) {
+/** Restore only the weather, even on the last turn of Tailwind. */
+export function restoreTailwindWeather(battle: Battle, source: Pokemon, move = battle.dex.getActiveMove('tailwind')) {
 	const field = battle.field;
 	if (!isMountainWindField(field) && !field.isTerrain('coldeclipseterrain')) return false;
 	if (['deltastream', 'desolateland', 'primordialsea'].includes(field.weather)) return false;
-	return field.setWeather('deltastream', source, battle.dex.getActiveMove('tailwind'));
+	return field.setWeather('deltastream', source, move);
 }
 
 /** Wind duration is independent of the side condition granted by Slipstream or Jetstream. */
