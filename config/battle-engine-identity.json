@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "40b7ec5861a7fb6bf1632670274b8fdee8ffde73e4446beefbab4c147f4101d7",
-  "packageManifestSHA256": "133c0cac35e9e78a722dc0ceffa9743c2ac3fb34fc30e11e8fcd59e137b63285",
-  "mechanicsSHA256": "77ca3ea56d7207a7ef4bed83ca88b94d9f3b91c559d54865c902044034d69908",
+  "packageEngineRevision": "c0437592d566929f8b7c8d8d2378be2c8b7a43d6914ed9eb151cf8ddf1c7b39b",
+  "packageManifestSHA256": "13442f787e8572c62caa3757e6ea88202cd637876ef7148a96a8301c3e3d45d0",
+  "mechanicsSHA256": "11a79918bac21c775ce92b46056ca1026525b92beefe3c1f979014c89dd1f74f",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -875,7 +875,7 @@
     },
     {
       "file": "dist/data/raid-abilities.js",
-      "sha256": "3290f97e29ec8045a0761cd3b6f165dfed3e16d2c206e4d0d4a78ae1c79437ed"
+      "sha256": "908d5f5752b467e9ed8fda3c5b7c38937625ac6bfc259a770e93c94e1bc5b61c"
     },
     {
       "file": "dist/data/random-doubles-sets.json",
@@ -1399,7 +1399,7 @@
     },
     {
       "file": "dist/sim/gmax-raid.js",
-      "sha256": "dc748a34474b09e453e335f20753978f4f99fb0c8c33334a949df87067f81cb8"
+      "sha256": "1f0e78fc432b85ae62aa1681de35a9df1db08bf1650a4f85f91296515045a603"
     },
     {
       "file": "dist/sim/index.js",

@@ -66,7 +66,7 @@ describe('Gigantamax raid classes', () => {
 			assert.equal(p.m.raid.charge, 0);
 			chargeRaid(p, 3);
 			assert.equal(p.m.raid.turns, 3);
-			assert.equal(p.m.raid.barrier, role === 'titan' ? 800 : 0);
+			assert.equal(p.m.raid.barrier, role === 'titan' ? 400 : 0);
 			assert(b.log.some(line => line.includes('|Raid|[role] ' + role)));
 		});
 	}
@@ -157,17 +157,37 @@ describe('Gigantamax raid classes', () => {
 		q.boosts.def = 3;
 		hit(p, q);
 		assert.equal(q.boosts.def, 3);
-		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.1 * 1.3);
+		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.1 * 1.2);
 		turn();
 		hit(q, p);
 		assert.equal(p.m.raid.turns, 2);
+	});
+	it('Titans heal once only when two distinct opponents damage HP, even during Fortress', () => {
+		const [p, q, t] = setup('Snorlax-Gmax', true);
+		p.hp = 3000;
+		chargeRaid(p, 3);
+		hit(q, p, 'tackle', { damage: 100 });
+		hit(t, p, 'tackle', { damage: 100 });
+		turn();
+		assert.equal(p.hp, 3000);
+		assert.equal(p.m.raid.barrier, 200);
+		hit(q, p, 'tackle', { damage: 300 });
+		hit(q, p, 'tackle', { damage: 100 });
+		turn();
+		assert.equal(p.hp, 2800);
+		hit(q, p, 'tackle', { damage: 100 });
+		hit(t, p, 'tackle', { damage: 100 });
+		turn();
+		assert.equal(p.hp, 2850);
+		turn();
+		assert.equal(p.hp, 2850);
 	});
 	it('Titan barrier takes damage before HP, stops drops, then passes through overflow', () => {
 		const [p, q] = setup('Snorlax-Gmax');
 		chargeRaid(p, 3);
 		hit(q, p);
 		assert.equal(p.hp, 4000);
-		assert(p.m.raid.barrier < 800);
+		assert(p.m.raid.barrier > 0 && p.m.raid.barrier < 400);
 		b.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
 		assert.equal(p.boosts.atk, 0);
 		p.m.raid.barrier = 1;
@@ -184,10 +204,10 @@ describe('Gigantamax raid classes', () => {
 			b.randomizer = d => d;
 			const options = { type: 'Normal', basePower: 50 };
 			hit(q, p, move, options);
-			const special = 800 - p.m.raid.barrier;
-			p.m.raid.barrier = 800;
+			const special = 400 - p.m.raid.barrier;
+			p.m.raid.barrier = 400;
 			hit(q, p, move, { ...options, id: 'tackle' });
-			const normal = 800 - p.m.raid.barrier;
+			const normal = 400 - p.m.raid.barrier;
 			assert(normal && Math.abs(special - 2 * normal) <= 2, special + ' vs ' + normal);
 		});
 	}
@@ -197,7 +217,7 @@ describe('Gigantamax raid classes', () => {
 		p.setStatus('psn', q);
 		p.addVolatile('leechseed', q);
 		hit(q, p);
-		assert.equal(p.m.raid.barrier, 1200);
+		assert.equal(p.m.raid.barrier, 600);
 		assert(!p.volatiles.leechseed && !p.status);
 		hit(q, p, 'tackle', { willCrit: true });
 		assert(!b.log.some(line => line.startsWith('|-crit|')));
@@ -207,7 +227,7 @@ describe('Gigantamax raid classes', () => {
 	});
 	it('Overlord strips opposing screens and boosts, applies Heal Block once and lowers the stronger offense', () => {
 		const [p, q, t] = setup('Venusaur-Gmax', true);
-		assert.equal(raidSecondary(p, 50), 65);
+		assert.equal(raidSecondary(p, 50), 60);
 		assert.equal(raidSecondary(p, 60), 60);
 		q.side.addSideCondition('reflect', q);
 		q.side.addSideCondition('tailwind', q);
@@ -254,19 +274,33 @@ describe('Gigantamax raid classes', () => {
 		const [a] = setup('Appletun-Gmax');
 		a.hp = 3000;
 		chargeRaid(a, 3);
-		a.m.raid.barrier = 300;
+		a.m.raid.barrier = 200;
 		a.setItem('oranberry');
 		a.eatItem();
 		assert.equal(a.hp, 3020);
-		assert.equal(a.m.raid.barrier, 550);
+		assert.equal(a.m.raid.barrier, 325);
+		a.setItem('oranberry');
+		a.eatItem();
+		assert.equal(a.m.raid.barrier, 325);
 	});
 	it('repairs Liquid Fortress and retains the existing component effects', () => {
 		const [p, q] = setup('Melmetal-Gmax');
 		assert(p.hasAbility('sheerforce') && p.hasAbility('heatproof'));
 		chargeRaid(p, 3);
-		p.m.raid.barrier = 400;
-		hit(q, p, 'metalclaw');
-		assert(p.m.raid.barrier > 400);
+		p.m.raid.barrier = 200;
+		const strike = () => hit(q, p, 'metalclaw', { damage: 50, secondaries: null });
+		strike();
+		assert.equal(p.m.raid.barrier, 275);
+		strike();
+		assert.equal(p.m.raid.barrier, 225);
+		turn();
+		strike();
+		assert.equal(p.m.raid.barrier, 300);
+		turn();
+		p.m.raid.barrier = 20;
+		strike();
+		assert.equal(p.m.raid.barrier, 0);
+		assert.equal(p.hp, 3970);
 	});
 	for (const count of [3, 4]) {
 		it('uses one reduction per player in ' + count + '-player FFAs', () => {
@@ -312,7 +346,7 @@ describe('Gigantamax raid classes', () => {
 		assert.equal(p.m.raid.guard, false);
 		const next = p.hp;
 		hit(q, p, 'ember', { multihit: 2, secondaries: null });
-		assert(Math.abs(first - (next - p.hp) * 0.8) <= 2);
+		assert(Math.abs(first - (next - p.hp) * 0.9) <= 2);
 		b.makeChoices('switch 3', 'move 2');
 		b.makeChoices('switch 3', 'move 2');
 		assert(p.m.raid.guard);
@@ -338,10 +372,12 @@ describe('Gigantamax raid classes', () => {
 	it('heals a Ravager only once per KO turn', () => {
 		const [p, q, t] = setup('Machamp-Gmax', true);
 		chargeRaid(p, 3);
+		assert.equal(raidPower(p, q, Dex.getActiveMove('tackle')), 1.1);
+		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.1 * 1.1);
 		p.hp = 2000;
 		q.hp = t.hp = 1;
 		hit(p, q, 'swift');
-		assert.equal(p.hp, 2500);
+		assert.equal(p.hp, 2250);
 	});
 	it('reduces damage only from a statused enemy during Dominion', () => {
 		const [p, q] = setup('Venusaur-Gmax');
@@ -350,7 +386,12 @@ describe('Gigantamax raid classes', () => {
 		assert.equal(p.hp, 3900);
 		q.setStatus('psn', q);
 		hit(q, p, 'swift', { damage: 100 });
-		assert.equal(p.hp, 3820);
+		assert.equal(p.hp, 3810);
+		p.hp = 2000;
+		hit(q, p, 'swift', { damage: 100 });
+		assert(p.m.raid.enraged);
+		hit(q, p, 'swift', { damage: 100 });
+		assert.equal(p.hp, 1830);
 	});
 	it('uses the stronger FFA reduction and excludes Z-Moves from Raid Resistance', () => {
 		const [p] = setup('Melmetal-Gmax');

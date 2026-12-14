@@ -9,7 +9,7 @@ export const RaidAbilityText = {
 	},
 	liquidfortress: {
 		name: 'Liquid Fortress', shortDesc: 'Sheer Force + Heatproof. Steel hits repair a surviving barrier.',
-		desc: 'Combines Sheer Force and Heatproof. A Steel hit that damages but does not break the Raid Barrier restores 1/16 max HP to the barrier, up to its original strength.',
+		desc: 'Sheer Force + Heatproof. Once per turn, a Steel hit that damages the Raid Barrier without breaking it repairs up to 1/32 max HP of the barrier.',
 	},
 	unseentyrant: {
 		name: 'Unseen Tyrant', shortDesc: 'Guts + Unseen Fist. Status boosts Attack and contact pierces Protect.',
@@ -28,7 +28,7 @@ export function raidDescriptions(entries: Record<Lowercase<string>, { desc?: str
 		['mountainhunger', 'Sap Sipper + Thick Fat + Early Bird. Fortress restores a consumed Berry.',
 			'Entering Fortress or Last Bastion restores the last eaten Berry if empty-handed.'],
 		['bakedbliss', 'Fire absorption, Thick Fat, Sweet Veil and Ripen. Berries repair the Raid Barrier.',
-			'Includes Ripen. Eating a Berry repairs a surviving Raid Barrier by 1/16 max HP, up to its original strength.'],
+			'Includes Ripen. Once per turn, eating a Berry repairs up to 1/32 max HP of a surviving Raid Barrier.'],
 	] as const) {
 		const entry = entries[id];
 		entry.shortDesc = short;

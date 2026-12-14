@@ -35,6 +35,7 @@ interface Raid {
 	maxBarrier: number;
 	guard: boolean;
 	attackers: Pokemon[];
+	repairTurn?: number;
 	koTurn?: number;
 	drainTurn?: number;
 	confusionTurn?: number;
@@ -97,7 +98,7 @@ function awaken(p: Pokemon, r: Raid, rage: boolean) {
 		b.add('-message', "The ground trembles beneath " + p.name + "'s rampage!");
 		break;
 	case 'titan':
-		r.barrier = r.maxBarrier = Math.max(1, Math.floor(p.maxhp * (rage ? 0.3 : 0.2)));
+		r.barrier = r.maxBarrier = Math.max(1, Math.floor(p.maxhp * (rage ? 0.15 : 0.1)));
 		b.add('-message', p.name + ' fortified itself behind a colossal barrier!');
 		if (rage) cleanseAilments(b, p);
 		if (p.hasAbility('mountainhunger') && !p.item && p.ateBerry && b.dex.items.get(p.lastItem).isBerry) {
@@ -143,11 +144,11 @@ export function raidRampage(p: Pokemon) {
 export function raidPower(p: Pokemon, target: Pokemon, move: ActiveMove) {
 	const r = state(p);
 	if (r?.role !== 'ravager' || p.isAlly(target)) return 1;
-	return (signature(p, move) ? 1.1 : 1) * (r.enraged ? 1.3 : r.turns ? 1.2 : 1);
+	return (signature(p, move) ? 1.1 : 1) * (r.enraged ? 1.2 : r.turns ? 1.1 : 1);
 }
 
 export function raidSecondary(p: Pokemon, chance: number | undefined) {
-	return chance && chance <= 50 && state(p)?.role === 'overlord' ? chance * 1.3 : chance;
+	return chance && chance <= 50 && state(p)?.role === 'overlord' ? chance * 1.2 : chance;
 }
 
 export function raidStatus(target: Pokemon, source: Pokemon | null | undefined, confusion = false) {
@@ -171,8 +172,9 @@ function heal(p: Pokemon, denominator: number) {
 
 export function repairBarrier(p: Pokemon) {
 	const r = state(p);
-	if (!r?.barrier || r.barrier >= r.maxBarrier) return;
-	r.barrier = Math.min(r.maxBarrier, r.barrier + Math.max(1, Math.floor(p.maxhp / 16)));
+	if (!r?.barrier || r.barrier >= r.maxBarrier || r.repairTurn === p.battle.turn) return;
+	r.repairTurn = p.battle.turn;
+	r.barrier = Math.min(r.maxBarrier, r.barrier + Math.max(1, Math.floor(p.maxhp / 32)));
 	show(p, r);
 }
 
@@ -191,7 +193,7 @@ export function raidDamage(p: Pokemon, source: Pokemon, move: RaidMove, amount: 
 	if (!r || amount <= 0) return amount;
 	const b = p.battle;
 	if (r.role === 'overlord' && r.turns && source.status) {
-		return b.modify(amount, r.enraged ? 0.7 : 0.8);
+		return b.modify(amount, r.enraged ? 0.8 : 0.9);
 	}
 	if (r.role !== 'titan') return amount;
 	if (r.guard && p.getMoveHitData(move).typeMod > 0) {
@@ -199,7 +201,7 @@ export function raidDamage(p: Pokemon, source: Pokemon, move: RaidMove, amount: 
 		(move.raidGuard ||= []).push(p);
 		show(p, r);
 	}
-	if (move.raidGuard?.includes(p)) amount = b.modify(amount, 0.8);
+	if (move.raidGuard?.includes(p)) amount = b.modify(amount, 0.9);
 	if (!r.barrier || (p.volatiles.substitute && !move.infiltrates &&
 		!move.flags.bypasssub && !move.flags.sound)) return amount;
 	// These moves already get their 2x bonus from Dynamax. Never multiply that bonus twice.
@@ -233,7 +235,7 @@ export function finishRaidMove(source: Pokemon, move: RaidMove) {
 		if (r.role === 'ravager' && r.turns) {
 			if (r.koTurn !== b.turn && hits.some(p => !p.hp)) {
 				r.koTurn = b.turn;
-				heal(source, 8);
+				heal(source, 16);
 			}
 			const marked = active.find(p => raidMarked(source, p));
 			if (marked && r.finisher) {
@@ -273,10 +275,7 @@ export function tickRaids(b: Battle) {
 		for (const p of side.pokemon) {
 			const r = state(p);
 			if (!r || !p.hp) continue;
-			if (p.isActive && r.role === 'titan') {
-				if (r.attackers.length > 1) heal(p, 16);
-				if (r.turns) heal(p, 16);
-			}
+			if (p.isActive && r.role === 'titan' && r.attackers.length > 1) heal(p, 16);
 			r.attackers = [];
 			if (r.turns) {
 				if (!--r.turns) {
