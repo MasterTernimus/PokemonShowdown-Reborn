@@ -21,6 +21,10 @@ type PressureAttack = ActiveMove & {
 	aftershockTargets?: Set<Pokemon>,
 };
 
+export function isFootworkAttack(battle: Battle, move: ActiveMove) {
+	return move.category !== 'Status' && (move.flags.kick || battle.movehasType(move, ['Fire', 'Fighting']));
+}
+
 // Lock the release decision to the start of this attack. A spread hit can fill
 // both slots but cannot spend the new meter or refill a spent one.
 function countTarget(move: PressureAttack, holder: Pokemon, target: Pokemon, ready: string) {
@@ -248,7 +252,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 		ability.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
 			originalHit?.call(this, damage, target, holder, move);
 			if (damage <= 0 || !holder.hp || holder.species.id !== species || holder.isAlly(target)) return;
-			const qualifies = id === 'blazingtempo' ? move.flags.kick : id === 'verdantdrake' ?
+			const qualifies = id === 'blazingtempo' ? isFootworkAttack(this, move) : id === 'verdantdrake' ?
 				this.movehasType(move, 'Grass') || move.flags.slicing : this.movehasType(move, ['Water', 'Ground']);
 			if (!qualifies || !countTarget(move, holder, target, ready)) return;
 			if (!holder.removeVolatile(ready)) {

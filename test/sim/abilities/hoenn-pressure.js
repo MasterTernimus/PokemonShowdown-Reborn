@@ -24,6 +24,49 @@ describe('Starter Mega pressure', () => {
 		battle.actions.useMove(move, p, { target: t });
 		battle.clearActiveMove();
 	}
+	for (const id of ['flamethrower', 'aurasphere', 'flareblitz', 'closecombat', 'tropkick']) {
+		it('triggers Flare Step and Footwork with ' + id, () => {
+			const [p, t] = setup('Blaziken', 'Blazikenite');
+			p.side.addSideCondition('spikes', t);
+			attack(p, t, id);
+			assert(!p.side.sideConditions.spikes);
+			assert(p.volatiles.footworkcharge);
+			assert(!p.volatiles.footworkready);
+		});
+	}
+	it('banks both Heat Wave targets, then releases once on a special Fighting hit', () => {
+		const [p, t] = setup('Blaziken', 'Blazikenite');
+		p.hp = 8000;
+		for (let i = 0; i < 3; i++) p.side.addSideCondition('spikes', t);
+		attack(p, t, 'heatwave');
+		assert.equal(p.hp, 9000);
+		assert.equal(p.side.sideConditions.spikes.layers, 2);
+		assert(p.volatiles.footworkready && !p.volatiles.footworkguard);
+		attack(p, t, 'focusblast');
+		assert.equal(p.hp, 11000);
+		assert.equal(p.side.sideConditions.spikes.layers, 2);
+		assert(!p.volatiles.footworkready && p.volatiles.footworkguard);
+		assert.equal(battle.runEvent('ModifyDamage', t, p, Dex.getActiveMove('tackle'), 100), 65);
+		attack(t, p, 'tackle');
+		assert(!p.volatiles.footworkguard);
+		assert.equal(battle.runEvent('ModifyDamage', t, p, Dex.getActiveMove('tackle'), 100), 100);
+	});
+	it('requires enemy HP for Footwork, while Flare Step also works on a Substitute', () => {
+		const [p, t, ally] = setup('Blaziken', 'Blazikenite');
+		p.hp = 8000;
+		p.side.addSideCondition('spikes', t);
+		attack(p, t, 'shadowball');
+		attack(p, ally, 'flamethrower');
+		t.addVolatile('protect');
+		attack(p, t, 'aurasphere');
+		t.removeVolatile('protect');
+		assert(p.side.sideConditions.spikes);
+		t.addVolatile('substitute', t);
+		attack(p, t, 'flamethrower');
+		assert(!p.side.sideConditions.spikes);
+		assert.equal(p.hp, 8000);
+		assert(!p.volatiles.footworkcharge && !p.volatiles.footworkready && !p.volatiles.footworkguard);
+	});
 	for (const [species, stone, move, stage] of [
 		['Sceptile', 'Sceptilite', 'leafblade', 'canopy'],
 		['Blaziken', 'Blazikenite', 'blazekick', 'footwork'],

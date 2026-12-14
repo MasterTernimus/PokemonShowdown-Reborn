@@ -471,7 +471,7 @@ function markDesertPivot(this: Battle, damage: number, target: Pokemon, source: 
 }
 
 function flareStep(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: ActiveMove) {
-	if (damage <= 0 || source.isAlly(target) || !move.flags.kick || !source.side.getSideCondition('spikes') ||
+	if (damage <= 0 || source.isAlly(target) || !isFootworkAttack(this, move) || !source.side.getSideCondition('spikes') ||
 		source.m.flareStepEntry === source.m.ultraRivalryEntryToken) return;
 	source.m.flareStepEntry = source.m.ultraRivalryEntryToken;
 	this.add('-activate', source, 'ability: Raging Flame');
@@ -27613,7 +27613,7 @@ const omenOnFaint = Abilities.omenedge.onFaint;
 composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'disastercall'], true);
 Abilities.omenedge.onFaint = omenOnFaint;
 
-import { installSignaturePressure, resolveAbsolDoom } from './signature-pressure';
+import { installSignaturePressure, isFootworkAttack, resolveAbsolDoom } from './signature-pressure';
 installSignaturePressure(Abilities);
 installKalosCounters(Abilities);
 

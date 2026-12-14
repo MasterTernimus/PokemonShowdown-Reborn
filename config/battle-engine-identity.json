@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "c0437592d566929f8b7c8d8d2378be2c8b7a43d6914ed9eb151cf8ddf1c7b39b",
-  "packageManifestSHA256": "13442f787e8572c62caa3757e6ea88202cd637876ef7148a96a8301c3e3d45d0",
-  "mechanicsSHA256": "11a79918bac21c775ce92b46056ca1026525b92beefe3c1f979014c89dd1f74f",
+  "packageEngineRevision": "9a4b3dd0a2dc08118b1223e12d003957942f7fe1c15073c003d84d599940899b",
+  "packageManifestSHA256": "4b8c2657940d5d5aba6d04ca23d0723449b3e21312532f4fdc050fb88fbb1798",
+  "mechanicsSHA256": "4fd9a39e0e252ad6b1a3d6415d958f60f35d86daad9053c87e79b96bf6b19f75",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,7 +11,7 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "690975a2cda2969dad0766a9e0ca03af609c27c069c33abca2fd07d3e87035c3"
+      "sha256": "2f31169c32e5548eb46c77360b051b1ed5e8ad7bf8dc6c659440cbfd06b67e8a"
     },
     {
       "file": "dist/data/ability-components.js",
@@ -871,7 +871,7 @@
     },
     {
       "file": "dist/data/raging-crowns-approved.js",
-      "sha256": "edcbc7b4d3ec9570dad81214508240a986f5314d2a8db46dd6355320f3be75e2"
+      "sha256": "9b446187af52e0375abfb754fc78ec0c170dab4a77dbd76ea73103e7f6bc769a"
     },
     {
       "file": "dist/data/raid-abilities.js",
@@ -1035,7 +1035,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "31d9ff33b21a49e26316381416c1d7182521d8e47fec28ac1c945d5d7331dd16"
+      "sha256": "8d7068e9fe93e3966470948f98d37f5b145ac8aa8aa42d6384a387ee6b1b60b0"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
