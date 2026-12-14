@@ -190,12 +190,12 @@ describe('Heavy Artillery Neutral Loaded Fired defense', () => {
 		battle.eachEvent('Update');
 		assert(!p.volatiles.artilleryreload);
 	});
-	it('retains Unaware while defending', () => {
+	it('keeps the attacker’s boosts intact even while Loaded', () => {
 		const [p, q] = setup();
 		reload(p);
 		q.boosts.atk = 4;
 		battle.setActiveMove(battle.dex.getActiveMove('tackle'), q, p);
-		assert.equal(stages(q).atk, 0);
+		assert.equal(stages(q).atk, 4);
 	});
 	for (const ability of ['Simple', 'Contrary'])
 		it(ability + ' cannot multiply or invert the separate bonus', () => {

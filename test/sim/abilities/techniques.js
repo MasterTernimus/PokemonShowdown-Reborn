@@ -163,6 +163,43 @@ describe('Technique abilities', () => {
 		use('tackle', foe);
 		assert.equal(rolls, 1);
 	});
+	it('Counter Battery replaces Fired and bypasses the Full Output cooldown only once per entry', () => {
+		setup('Heavy Artillery', ['waterpulse'], 'Clawitzer-Mega', { ...bench(), moves: ['tackle', 'twister'] });
+		user.hp = user.maxhp = foe.hp = foe.maxhp = 10000;
+		const activations = () => battle.log.filter(line => line.includes('activated Counter Battery')).length;
+		use('tackle', foe);
+		assert(user.volatiles.fulloutput && !user.volatiles.artilleryreload);
+		use('waterpulse');
+		assert(user.volatiles.artilleryfired && !user.volatiles.fulloutput);
+		use('twister', foe);
+		assert.equal(activations(), 1);
+		assert(user.volatiles.fulloutput && user.volatiles.artilleryreload && !user.volatiles.artilleryfired);
+		const boosts = battle.runEvent('ModifyBoost', user, null, null, { ...user.boosts });
+		assert.deepEqual([boosts.def, boosts.spd], [1, 1]);
+		use('waterpulse');
+		assert(battle.activeMove.fullOutput);
+		assert(!user.volatiles.fulloutput && user.volatiles.artilleryfired);
+		use('twister', foe);
+		assert.equal(activations(), 1);
+		assert(!user.volatiles.fulloutput && !user.volatiles.artilleryreload);
+		switchBoth();
+		use('twister', foe);
+		assert.equal(activations(), 2);
+		assert(user.volatiles.fulloutput && user.volatiles.artilleryreload);
+	});
+	it('does not spend Counter Battery on protected, suppressed or lethal hits', () => {
+		setup('Heavy Artillery', ['splash'], 'Clawitzer-Mega', { ...bench(), moves: ['twister'] });
+		user.addVolatile('protect');
+		use('twister', foe);
+		user.removeVolatile('protect');
+		user.addVolatile('gastroacid');
+		use('twister', foe);
+		user.removeVolatile('gastroacid');
+		user.hp = 1;
+		use('twister', foe);
+		assert.equal(user.hp, 0);
+		assert(!battle.log.some(line => line.includes('activated Counter Battery')));
+	});
 	for (const [species, ability] of [['Clawitzer', 'Maximum Output'], ['Clawitzer-Mega', 'Heavy Artillery']]) {
 		it(species + ' converts Focus Blast, charges on damage and keeps the power bonuses exclusive', () => {
 			setup(ability, ['focusblast'], species, { ...bench(), moves: ['tackle'] });

@@ -2,9 +2,9 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 import { composeSelectedAbility } from './selected-mega-simplifications';
 
 export const AwakeningDragonDescriptions = {
-	exaltedaether: {
-		shortDesc: 'Intimidate + Jetstream. Offenses and defenses rise 1.2x in Tailwind or 1.5x in Strong Winds.',
-		desc: 'Intimidate lowers adjacent foes’ Attack on entry. Its Attack, Sp. Atk, Defense and Sp. Def are 1.2x in allied Tailwind or 1.5x in Strong Winds. Only the larger bonus applies. Once per switch-in, the first single-target Dragon or Flying attack to damage a surviving foe lowers its Speed by one stage. Jetstream Pressure builds once per move that damages opposing HP. Land a Flying hit and a Dragon hit in either order, then either to start Tailwind for two turns. This also calls Strong Winds for six turns on Mountain, Snowy Mountain or Volcanic Top, or eight on Sky Field. Aerilate-converted attacks count. Switching banks progress. While Tailwind is active, the ready charge waits.',
+	skytyrant: {
+		shortDesc: 'Intimidate. Wind raises higher offense. Jetstream starts Tailwind and lowers foes’ Attack.',
+		desc: 'Intimidate lowers adjacent foes’ Attack on entry. Absorbs wind moves for +1 to the higher of Attack and Sp. Atk, including stages (Attack wins ties). During Strong Winds, Dragon and Flying attacks ignore positive defensive stages. Jetstream Pressure: damage opposing HP with Flying and Dragon attacks in either order. The first clears Attack and Sp. Atk drops. After both, the next Dragon or Flying attack ignores screens. On damaging a foe, it lowers all active foes’ Attack by 1 and starts two turns of Tailwind if absent. Starting Tailwind also calls Strong Winds for six turns on Mountain, Snowy Mountain or Volcanic Top, or eight on Sky Field. Aerilate conversions count. Switching banks progress.',
 	},
 	rightfulexalt: {
 		shortDesc: 'Serene Grace + Inner Focus + Wind Power.',
@@ -12,28 +12,24 @@ export const AwakeningDragonDescriptions = {
 	},
 };
 
-function exaltedWindBoost(this: Battle, stat: number, holder: Pokemon) {
-	if (holder.effectiveWeather() === 'deltastream') return this.chainModify(1.5);
-	if (holder.side.getSideCondition('tailwind')) return this.chainModify(1.2);
-}
-
 export function installAwakeningDragons(abilities: AbilityDataTable) {
-	abilities.exaltedaether = {
-		name: 'Exalted Aether', num: 11986, rating: 3, flags: {},
-		...AwakeningDragonDescriptions.exaltedaether,
+	abilities.skytyrant = {
+		name: 'Sky Tyrant', num: 11986, rating: 3, flags: {},
+		...AwakeningDragonDescriptions.skytyrant,
 	};
-	composeSelectedAbility(abilities, 'exaltedaether', ['intimidate'], true);
-	abilities.exaltedaether.onModifyAtk = exaltedWindBoost;
-	abilities.exaltedaether.onModifySpA = exaltedWindBoost;
-	abilities.exaltedaether.onModifyDef = exaltedWindBoost;
-	abilities.exaltedaether.onModifySpD = exaltedWindBoost;
-	abilities.exaltedaether.onSourceDamagingHit = function (damage, target, source, move) {
-		if (!damage || !target.hp || source.isAlly(target) || move.category === 'Status' ||
-			!this.movehasType(move, ['Dragon', 'Flying']) ||
-			!['normal', 'adjacentFoe', 'any', 'randomNormal'].includes(move.target) ||
-			source.m.exaltedAetherEntry === source.previouslySwitchedIn) return;
-		source.m.exaltedAetherEntry = source.previouslySwitchedIn;
-		this.boost({ spe: -1 }, target, source, this.effect);
+	composeSelectedAbility(abilities, 'skytyrant', ['intimidate'], true);
+	abilities.skytyrant.onTryHit = function (target, source, move) {
+		if (target === source || !move.flags.wind) return;
+		const stat = target.getStat('atk', false, true) >= target.getStat('spa', false, true) ? 'atk' : 'spa';
+		if (!this.boost({ [stat]: 1 }, target, target, this.effect)) {
+			this.add('-immune', target, '[from] ability: Sky Tyrant');
+		}
+		return null;
+	};
+	abilities.skytyrant.onModifyMove = function (move, holder) {
+		if (move.category === 'Status' || !this.movehasType(move, ['Dragon', 'Flying'])) return;
+		if (holder.effectiveWeather() === 'deltastream') move.ignorePositiveDefensive = true;
+		if (holder.volatiles.jetstreamready) move.ignoreScreens = true;
 	};
 	abilities.rightfulexalt = {
 		name: 'Rightful Exalt', num: 11985, rating: 4, flags: {},

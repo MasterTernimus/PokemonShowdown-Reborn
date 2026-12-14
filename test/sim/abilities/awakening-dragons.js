@@ -18,7 +18,7 @@ describe('Approved Awakening dragon abilities', () => {
 		const s = Dex.species.get('Salamence');
 		assert.deepEqual(s.abilities, { 0: 'Intimidate', 1: 'Wind Rider', H: 'Rightful Exalt' });
 		assert.deepEqual(s.passives, ['moxie']);
-		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Exalted Aether');
+		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Sky Tyrant');
 		assert.deepEqual(Dex.species.get('Salamence-Mega').passives, ['aerilate']);
 		assert.equal(Dex.species.get('Hydreigon').abilities.H, 'Dark Aura');
 		assert.equal(Dex.species.get('Hydreigon-Mega').abilities[0], 'Expiration');

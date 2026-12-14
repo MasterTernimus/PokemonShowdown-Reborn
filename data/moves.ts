@@ -22353,7 +22353,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			durationCallback(target, source, effect) {
 				if (effect?.id === 'slipstream' || effect?.id === 'airstreamassault') return 3;
 				if (effect?.id === 'tailwind' && this.field.isTerrain('skyterrain')) return 8;
-				if (effect?.id === 'windysurge' || effect?.id === 'exaltedaether') return 2;
+				if (effect?.id === 'windysurge' || effect?.id === 'skytyrant') return 2;
 				const baseDuration = effect?.id === 'razorwind' ? 2 : 4;
 				if (source?.hasAbility('persistent')) {
 					this.add('-activate', source, 'ability: Persistent', '[move] Tailwind');
@@ -22362,7 +22362,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				return this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain']) ? 6 : baseDuration;
 			},
 			onSideStart(side, source, effect) {
-				const windSource = ['tailwind', 'exaltedaether', 'slipstream'].includes(effect?.id || '');
+				const windSource = ['tailwind', 'skytyrant', 'slipstream'].includes(effect?.id || '');
 				if (windSource) callTailwindWeather(this, source);
 				const turns = `[turns] ${this.effectState.duration}`;
 				if (source?.hasAbility('persistent')) {

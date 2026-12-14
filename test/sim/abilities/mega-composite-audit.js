@@ -52,7 +52,7 @@ describe('Mega composite ability components', () => {
 		assert.equal(battle.runEvent('ModifyDamage', foe, gengar, battle.dex.getActiveMove('doublehit'), 100), 68);
 	});
 
-	it('only Heavy Artillery ignores enemy boosts through Unaware', () => {
+	it('Heavy Artillery and Toxic Bloom respect opposing boosts', () => {
 		for (const [species, item, ability] of [
 			['Clawitzer', 'Clawitzerite', 'heavyartillery'],
 			['Venusaur', 'Venusaurite', 'toxicbloom'],
@@ -63,8 +63,15 @@ describe('Mega composite ability components', () => {
 			battle.activePokemon = foe;
 			battle.activeTarget = holder;
 			const boosts = battle.runEvent('ModifyBoost', foe, null, null, { atk: 6, spa: 3, def: 2 });
-			assert.equal(boosts.atk, ability === 'heavyartillery' ? 0 : 6);
-			assert.equal(boosts.spa, ability === 'heavyartillery' ? 0 : 3);
+			assert.equal(boosts.atk, 6);
+			assert.equal(boosts.spa, 3);
+			assert(!holder.hasAbility('unaware'));
+			if (ability === 'heavyartillery') assert(holder.hasAbility('maximumoutput'));
+			battle.activePokemon = holder;
+			battle.activeTarget = foe;
+			const defense = battle.runEvent('ModifyBoost', foe, null, null, { def: 3, spd: 4 });
+			assert.equal(defense.def, 3);
+			assert.equal(defense.spd, 4);
 		}
 	});
 

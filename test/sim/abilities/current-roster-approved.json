@@ -9,8 +9,11 @@
     "sableye": {"0": "Immutable"},
     "gallade": {"H": "Divine Favor"},
     "galladeazzy": {"H": "Divine Favor"},
-    "ceruledge": {"S": "Divine Favor"},
-    "leavanny": {"S": "Divine Favor"},
+    "ceruledge": {"S": "Spirit Knight"},
+    "leavanny": {"S": "Spirit Knight"},
+    "aurorus": {"S": "Frozen Promise"},
+    "ninetalesalola": {"S": "Frozen Promise"},
+    "frosmoth": {"S": "Frozen Promise"},
     "persian": {"0": "Immutable"},
     "cryogonal": {"H": "Immutable"},
     "klefki": {"1": "Immutable"},
@@ -68,7 +71,7 @@
     "flittle": {"0": "Misaligned Stars"},
     "necturine": {"0": "Misaligned Stars"},
     "volkritter": {"0": "Misaligned Stars"},
-    "doublade": {"0": "No Guard", "1": "Sharpness", "H": "Crossguard"},
+    "doublade": {"0": "No Guard", "1": "Sharpness", "H": "Crossguard", "S": "Spirit Knight"},
     "magby": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
     "elekid": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
     "magmortar": {"0": "Magma Armor", "1": "Mega Launcher", "H": "Furnace Heart"},
@@ -559,7 +562,7 @@
     "froslass": {
       "0": "Haunting Veil",
       "1": "Ice Body",
-      "H": "Insomnia",
+      "H": "Frozen Promise",
       "S": "Bad Seeds"
     },
     "cherrim": {

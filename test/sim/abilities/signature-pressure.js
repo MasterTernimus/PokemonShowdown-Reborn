@@ -274,7 +274,7 @@ describe('Signature pressure and roster updates', () => {
 		assert(p.addVolatile('flinch', t));
 		p.removeVolatile('flinch');
 		hit(p, t, 'airslash');
-		assert.equal(t.boosts.spe, -1);
+		assert.equal(t.boosts.spe, 0);
 		assert(p.volatiles.jetstreamcharge);
 		hit(p, ally, 'dragonclaw');
 		assert(!p.volatiles.jetstreamready);
@@ -282,7 +282,7 @@ describe('Signature pressure and roster updates', () => {
 		assert(p.volatiles.jetstreamcharge);
 		hit(p, t, 'airslash');
 		assert(!p.volatiles.jetstreamready);
-		assert.equal(t.boosts.spe, -1);
+		assert.equal(t.boosts.spe, 0);
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 		assert(p.volatiles.jetstreamcharge);
@@ -294,10 +294,14 @@ describe('Signature pressure and roster updates', () => {
 		assert(p.volatiles.jetstreamready);
 		p.side.addSideCondition('tailwind', p);
 		const duration = p.side.sideConditions.tailwind.duration;
+		const stages = p.foes().map(foe => foe.boosts.atk);
 		hit(p, t, 'airslash');
 		assert.equal(p.side.sideConditions.tailwind.duration, duration);
-		assert(p.volatiles.jetstreamready);
+		assert.deepEqual(p.foes().map(foe => foe.boosts.atk), stages.map(stage => stage - 1));
+		assert(!p.volatiles.jetstreamready);
 		p.side.removeSideCondition('tailwind');
+		hit(p, t, 'dragonclaw');
+		hit(p, t, 'airslash');
 		hit(p, t, 'airslash');
 		assert.equal(p.side.sideConditions.tailwind.duration, 2);
 		assert(!p.volatiles.jetstreamready);
@@ -319,8 +323,8 @@ describe('Signature pressure and roster updates', () => {
 			assert(battle.log.some(line => line.includes('move: Tailwind|[turns] 2')));
 			assert.equal(battle.field.weather, turns ? 'deltastream' : '');
 			if (turns) assert.equal(battle.field.weatherState.duration, turns);
-			assert.equal(p.getStat('atk'), battle.modify(p.storedStats.atk, turns ? 1.5 : 1.2));
-			assert.equal(p.getStat('spd'), battle.modify(p.storedStats.spd, turns ? 1.5 : 1.2));
+			assert.equal(p.getStat('atk'), p.storedStats.atk);
+			assert.equal(p.getStat('spd'), p.storedStats.spd);
 			assert(!p.volatiles.jetstreamready);
 		});
 	}

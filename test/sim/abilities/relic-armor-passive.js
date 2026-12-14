@@ -183,6 +183,11 @@ describe('Exact Relic Armor species passive migration', () => {
 			const [p, t] = setup(species, ability);
 			p.formeChange(species);
 			p.setAbility(ability);
+			if (ability === 'Aurora Domain') {
+				assert.equal(mod(p, t), 68);
+				battle.actions.useMove('tackle', t, { target: p });
+				assert(!p.volatiles.iceaegis);
+			}
 			assert.equal(mod(p, t), 90);
 			p.hp = Math.floor(p.maxhp / 2);
 			const hp = p.hp;

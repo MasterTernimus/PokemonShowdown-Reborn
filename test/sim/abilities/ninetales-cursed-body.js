@@ -25,6 +25,7 @@ describe('Alolan Ninetales Cursed Body passive', () => {
 			0: 'Magic Bounce',
 			1: 'Serene Grace',
 			H: 'Void Sanctum',
+			S: 'Frozen Promise',
 		});
 		assert(Dex.abilities.get('crystalward').onAllyTryHit);
 		assert.deepEqual(Dex.species.get('ninetales').passives, ['flashfire']);

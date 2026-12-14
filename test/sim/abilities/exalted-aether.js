@@ -3,7 +3,7 @@ const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 
-describe('Exalted Aether', () => {
+describe('Sky Tyrant', () => {
 	let battle;
 	afterEach(() => {
 		battle?.destroy();
@@ -17,8 +17,8 @@ describe('Exalted Aether', () => {
 		for (const side of battle.sides) for (const p of side.pokemon) p.hp = p.maxhp = p.baseMaxhp = 1000;
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('selects Exalted Aether with Aerilate and removes only Salamence lunar moves', () => {
-		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Exalted Aether');
+	it('selects Sky Tyrant with Aerilate and removes only Salamence lunar moves', () => {
+		assert.equal(Dex.species.get('Salamence-Mega').abilities[0], 'Sky Tyrant');
 		assert.deepEqual(Dex.species.get('Salamence-Mega').passives, ['aerilate']);
 		for (const species of ['Salamence', 'Salamence-Mega'])
 			for (const move of ['bloodmoon', 'moongeistbeam']) {
@@ -27,102 +27,94 @@ describe('Exalted Aether', () => {
 		assert(Dex.species.getFullLearnset('Lunala').some(s => s.learnset.moongeistbeam));
 		assert(Dex.species.getFullLearnset('Ursaluna-Bloodmoon').some(s => s.learnset.bloodmoon));
 	});
-	it('uses the strongest active wind tier on both offenses and defenses without adding stages', () => {
-		const [p, q] = setup('doubles');
-		const ally = battle.p1.active[1];
-		const stats = ['atk', 'spa', 'def', 'spd'];
-		const check = factor => {
-			for (const stat of stats) {
-				assert.equal(p.getStat(stat), battle.modify(p.storedStats[stat], factor), stat);
-				assert.equal(p.boosts[stat], 0);
-				assert.equal(ally.getStat(stat), ally.storedStats[stat]);
-			}
-		};
-		q.side.addSideCondition('tailwind', q, Dex.moves.get('tailwind'));
-		battle.makeChoices('move splash mega, move splash', 'move splash, move splash');
-		check(1);
-		p.side.addSideCondition('tailwind', ally, Dex.moves.get('tailwind'));
-		check(1.2);
-		assert.equal(p.getStat('spe'), p.storedStats.spe * 2);
-		battle.field.setWeather('deltastream', q, Dex.moves.get('tailwind'));
-		check(1.5);
-		p.side.removeSideCondition('tailwind');
-		check(1.5);
-		assert.equal(p.getStat('spe'), p.storedStats.spe);
+	it('absorbs wind moves and raises the higher offense, even outside Strong Winds', () => {
+		const [p, q] = setup();
+		battle.makeChoices('move splash mega', 'move splash');
+		const hp = p.hp;
+		function hit(id) {
+			battle.actions.useMove(Object.assign(Dex.getActiveMove(id), { accuracy: true }), q, { target: p });
+			battle.clearActiveMove();
+		}
+		hit('gust');
+		assert.equal(p.boosts.atk, 1);
+		p.setBoost({ spa: 3 });
+		hit('icywind');
+		assert.equal(p.boosts.spa, 4);
+		assert.equal(p.boosts.spe, 0);
+		p.setBoost({ spa: 6 });
+		hit('hurricane');
+		assert.equal(p.hp, hp);
 		p.addVolatile('gastroacid', q);
-		check(1);
-		p.removeVolatile('gastroacid');
-		check(1.5);
-		battle.field.clearWeather();
-		check(1);
+		hit('gust');
+		assert(p.hp < hp);
 	});
-	it('applies wind tiers to actual physical and special attacks in both directions', () => {
+	it('Tailwind affects Speed only and Strong Winds never grants passive stages', () => {
+		const [p] = setup();
+		battle.makeChoices('move splash mega', 'move splash');
+		p.side.addSideCondition('tailwind', p, Dex.moves.get('tailwind'));
+		battle.field.setWeather('deltastream', p, Dex.moves.get('tailwind'));
+		battle.makeChoices('move splash', 'move splash');
+		for (const stat of ['atk', 'spa', 'def', 'spd']) {
+			assert.equal(p.getStat(stat), p.storedStats[stat]);
+			assert.equal(p.boosts[stat], 0);
+		}
+		assert.equal(p.getStat('spe'), p.storedStats.spe * 2);
+	});
+	it('only bypasses positive defenses on Flying and Dragon attacks in Strong Winds', () => {
 		const [p, q] = setup();
 		battle.makeChoices('move splash mega', 'move splash');
 		battle.randomizer = n => n;
-		function damage() {
-			return ['rocksmash', 'waterpulse'].flatMap(id => [[p, q], [q, p]].map(([source, target]) =>
-				battle.actions.getDamage(source, target, Object.assign(Dex.getActiveMove(id), { willCrit: false }))));
+		q.hp = q.maxhp = 50000;
+		function damage(id, stage) {
+			q.setBoost({ def: stage, spd: stage });
+			const old = q.hp;
+			battle.actions.useMove(Object.assign(Dex.getActiveMove(id), {
+				accuracy: true, willCrit: false, secondaries: null,
+			}), p, { target: q });
+			battle.clearActiveMove();
+			return old - q.hp;
 		}
-		const plain = damage();
-		p.side.addSideCondition('tailwind', p, Dex.moves.get('tailwind'));
-		const tail = damage();
+		assert(damage('tackle', 0) > damage('tackle', 2));
 		battle.field.setWeather('deltastream', p, Dex.moves.get('tailwind'));
-		const strong = damage();
-		for (const index of [0, 2]) {
-			assert(strong[index] > tail[index] && tail[index] > plain[index]);
-			assert(strong[index + 1] < tail[index + 1] && tail[index + 1] < plain[index + 1]);
+		for (const id of ['tackle', 'hypervoice', 'dragonclaw', 'dragonpulse']) {
+			const plain = damage(id, 0);
+			assert.equal(damage(id, 2), plain, id);
+			assert(damage(id, -2) > plain, id);
 		}
-	});
-	it('slows once through Aerilate on the Mega turn and refreshes only on re-entry', () => {
-		const [p, q] = setup();
-		battle.makeChoices('move tackle mega', 'move splash');
-		assert.equal(p.species.id, 'salamencemega');
-		assert(p.hasAbilityOrPassive('aerilate'));
-		assert.equal(q.boosts.spe, -1);
-		p.hp = 500;
-		battle.makeChoices('move dragonclaw', 'move splash');
-		assert.equal(q.boosts.spe, -1);
-		assert.equal(p.hp, 500);
-		assert(!battle.log.some(line => line.startsWith('|-hitcount|')));
-		battle.makeChoices('switch 2', 'move splash');
-		battle.makeChoices('switch 2', 'move splash');
-		battle.makeChoices('move dragonclaw', 'move splash');
-		assert.equal(q.boosts.spe, -2);
-	});
-	it('requires direct damage to a surviving foe; spread and ally hits preserve the use', () => {
-		const [p, q] = setup('doubles');
-		battle.makeChoices('move splash mega, move splash', 'move splash, move splash');
-		const other = battle.p2.active[1];
-		const hit = (id, target) => battle.actions.useMove(id, p, { target });
-		hit('hypervoice', q);
-		hit('tackle', battle.p1.active[1]);
-		q.addVolatile('substitute');
-		hit('dragonclaw', q);
-		q.removeVolatile('substitute');
-		q.addVolatile('protect');
-		hit('dragonclaw', q);
-		q.removeVolatile('protect');
-		other.hp = 1;
-		hit('tackle', other);
-		assert.equal(other.hp, 0);
-		assert.equal(q.boosts.spe, 0);
-		assert.equal(battle.p1.active[1].boosts.spe, 0);
-		hit('dragonpulse', q);
-		assert.equal(q.boosts.spe, -1);
-	});
-	it('respects ability suppression and opposing stat-drop protection', () => {
-		const [p, q] = setup('singles', 'Clear Body');
-		battle.makeChoices('move splash mega', 'move splash');
+		assert(damage('earthquake', 0) > damage('earthquake', 2));
 		p.addVolatile('gastroacid', q);
-		battle.makeChoices('move tackle', 'move splash');
+		assert(damage('dragonclaw', 0) > damage('dragonclaw', 2));
+	});
+	it('clears only negative offenses on charge one and spends its screen bypass on a damaging release', () => {
+		const [p, q] = setup();
+		battle.makeChoices('move splash mega', 'move splash');
+		q.hp = q.maxhp = 50000;
+		p.setBoost({ atk: -2, spa: -3, def: -1, spe: 2 });
+		function hit(id) {
+			battle.actions.useMove(Object.assign(Dex.getActiveMove(id), { willCrit: false }), p, { target: q });
+			const move = battle.activeMove;
+			battle.clearActiveMove();
+			return move;
+		}
+		hit('tackle');
+		assert.deepEqual([p.boosts.atk, p.boosts.spa, p.boosts.def, p.boosts.spe], [0, 0, -1, 2]);
 		assert.equal(q.boosts.spe, 0);
-		assert(p.hasAbilityOrPassive('aerilate'));
-		p.removeVolatile('gastroacid');
-		battle.makeChoices('move tackle', 'move splash');
-		assert.equal(q.boosts.spe, 0);
-		q.setAbility('No Ability');
-		battle.makeChoices('move tackle', 'move splash');
-		assert.equal(q.boosts.spe, 0, 'the qualifying hit already spent the entry use');
+		p.setBoost({ atk: -1 });
+		hit('dragonclaw');
+		assert.equal(p.boosts.atk, -1);
+		assert(p.volatiles.jetstreamready);
+		q.side.addSideCondition('reflect', q);
+		assert(!hit('earthquake').ignoreScreens);
+		q.addVolatile('protect');
+		hit('tackle');
+		assert(p.volatiles.jetstreamready);
+		q.removeVolatile('protect');
+		const atk = q.boosts.atk;
+		assert(hit('tackle').ignoreScreens);
+		assert.equal(q.boosts.atk, atk - 1);
+		assert(q.side.getSideCondition('reflect'));
+		assert.equal(p.side.sideConditions.tailwind.duration, 2);
+		assert(!p.volatiles.jetstreamready);
+		assert(!hit('tackle').ignoreScreens);
 	});
 });

@@ -29,7 +29,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	gulpmissile: 'Surf/Dive loads a counterattack: 1/4 attacker HP plus -1 Defense or paralysis. Field variants.',
 	hydrabond: 'Eligible attacks hit 3 times; maximizes variable hits in singles/doubles; chains after KOs.',
 	imperialmandate: 'Normally doubles attack power at 50% HP or more and Speed below 50%. Field bonuses vary.',
-	argentdevotion: 'Sky Fold and Inner Focus. First slicing hit readies a 30% contact parry and Veil Slash riposte.',
+	argentdevotion: 'Spirit Knight + Sky Fold. First slicing hit readies a 30% contact parry and Veil Slash riposte.',
 	reapersgrip: 'Ignores foe boosts; heals 1/16 HP/turn; boosts Dark moves; sets Haunted at half HP/on fainting.',
 	neutralization: 'Hits lower higher offense by 1; ends Magic and Wonder Room; locks base fields, not Auras.',
 	blademastery: 'Sharpness; low-HP slicing priority; first selected slicing HP hit each entry lowers foe Attack.',
@@ -57,7 +57,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	crescentrend: 'Flying attacks: no contact, ignore screens; excess Substitute damage reaches its owner.',
 	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',
 	revealinggaze: 'Entry uses Miracle Eye; Psychic ignores marked foes’ positive Sp. Def. Keeps Miracle Eye bonuses.',
-	exaltedaether: 'Intimidate + Jetstream. Offenses and defenses rise 1.2x in Tailwind or 1.5x in Strong Winds.',
+	skytyrant: 'Intimidate. Wind raises higher offense. Jetstream starts Tailwind and lowers foes’ Attack.',
 };
 
 /** Plain-language explanations, shared by battle data, reference text and client exports. */

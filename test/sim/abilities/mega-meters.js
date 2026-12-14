@@ -23,6 +23,9 @@ describe('Mega Pressure cycles', () => {
 	}
 	afterEach(() => battle?.destroy());
 	const attacks = {
+		slowclamp: 'scald',
+		atrocity: 'dragonclaw', sunsovereign: 'airslash', siegelauncher: 'waterpulse', toxicbloom: 'vinewhip',
+		monarchofice: 'icebeam', emperorsresolve: 'flashcannon',
 		abysssniper: 'snipeshot', patriarchswrath: 'poisonjab', matriarchsvigil: 'earthpower',
 		wingedwraith: 'airslash', gentleembrace: 'dragonpulse', shellboundfury: 'flashcannon',
 		deepbore: 'drillrun', corrosiveburn: 'venoshock', crushingvenom: 'crunch',
@@ -84,12 +87,47 @@ describe('Mega Pressure cycles', () => {
 			}
 			const hp = user.hp;
 			const oldAttack = foe.boosts.atk;
+			if (id === 'slowclamp') user.setStatus('tox');
+			if (id === 'atrocity') user.setBoost({ spe: -2, atk: 1 });
+			if (id === 'sunsovereign') user.side.addSideCondition('stealthrock', foe);
+			if (id === 'siegelauncher') {
+				foe.side.addSideCondition('reflect', foe);
+				foe.side.addSideCondition('lightscreen', foe);
+				foe.side.addSideCondition('auroraveil', foe);
+			}
 			if (id === 'enlightenment') user.setBoost({ def: -2, spe: 1, accuracy: -1 });
 			if (id === 'familyguardian') user.setStatus('psn');
 			hit(move);
 			assert(!user.volatiles[charge] && !user.volatiles[ready]);
 			const sides = user.side.sideConditions;
 			switch (id) {
+			case 'slowclamp':
+				assert.equal(user.lastMoveUsed.name, 'Shell Kettle');
+				assert.equal(user.status, '');
+				assert.equal(foe.boosts.spa, -1); break;
+			case 'atrocity':
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 6));
+				assert.equal(user.boosts.spe, 0);
+				assert.equal(user.boosts.atk, 1); break;
+			case 'sunsovereign':
+				assert(!sides.stealthrock);
+				assert.equal(sides.lightscreen.duration, 3); break;
+			case 'siegelauncher':
+				assert.equal(foe.boosts.spd, -1);
+				for (const screen of ['reflect', 'lightscreen', 'auroraveil']) assert(!foe.side.sideConditions[screen]);
+				break;
+			case 'toxicbloom':
+				assert.equal(foe.status, 'psn'); break;
+			case 'monarchofice':
+			case 'emperorsresolve': {
+				const snow = id === 'monarchofice';
+				assert.equal(battle.field.weather, snow ? 'snowscape' : 'raindance');
+				assert.equal(battle.field.weatherState.duration, 3);
+				assert(battle.log.some(line => line.includes('|-weather|') && line.includes('[turns] 3')));
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
+				assert.equal(user.getStat('spe'), 2 * user.storedStats.spe);
+				break;
+			}
 			case 'abysssniper':
 				assert(user.volatiles.laserfocus); break;
 			case 'patriarchswrath':
@@ -220,6 +258,118 @@ describe('Mega Pressure cycles', () => {
 		assert.equal(battle.field.terrain, field);
 		assert.equal(battle.field.auraTurns, 5);
 	});
+	it('Slow Boil counts a multihit attack once, banks readiness and only releases on a qualifying hit', () => {
+		setup('Slowbro-Mega', 'Slow Clamp', 'scald');
+		user.hp = 4000;
+		user.baseMaxhp = user.maxhp = 8000;
+		const takeHit = () => {
+			const move = Object.assign(Dex.getActiveMove('tackle'), { multihit: 3, damage: 20, accuracy: true });
+			battle.actions.useMove(move, foe, { target: user });
+			battle.clearActiveMove();
+		};
+		takeHit();
+		assert(user.volatiles.slowboilcharge && !user.volatiles.slowboilready);
+		assert.equal(user.hp, 4000 - 60 + 500);
+		hit('psychic');
+		assert(user.volatiles.slowboilready);
+		battle.makeChoices('switch 2', 'move 1');
+		assert.equal(user.getSwitchRequestData().bankedPressure, 2);
+		battle.makeChoices('switch 2', 'move 1');
+		user.setStatus('psn');
+		takeHit();
+		hit('tackle');
+		foe.addVolatile('protect');
+		hit('scald');
+		assert(user.volatiles.slowboilready && user.status === 'psn');
+		foe.removeVolatile('protect');
+		hit('scald');
+		assert.equal(user.lastMoveUsed.name, 'Shell Kettle');
+		assert.equal(user.lastMoveUsed.basePower, 100);
+		assert(!user.volatiles.slowboilready && !user.status);
+		assert.equal(foe.boosts.spa, -1);
+	});
+	it('Slow Boil ignores friendly fire, counts both Surf foes and weakens only one on release', () => {
+		setup('Slowbro-Mega', 'Slow Clamp', 'surf', true);
+		const ally = user.side.active[1];
+		ally.hp = ally.maxhp = 10000;
+		battle.actions.useMove('tackle', ally, { target: user });
+		battle.clearActiveMove();
+		assert(!user.volatiles.slowboilcharge);
+		hit('surf');
+		assert(user.volatiles.slowboilready);
+		hit('surf');
+		assert.equal(ally.boosts.spa, 0);
+		assert.deepEqual(user.foes().map(p => p.boosts.spa).sort(), [-1, 0]);
+		assert(!user.volatiles.slowboilready && !user.volatiles.slowboilcharge);
+	});
+	it('Slow Boil stays off base Slowbro even if it receives Slow Clamp', () => {
+		setup('Slowbro', 'Slow Clamp', 'scald');
+		hit('scald');
+		battle.actions.useMove('tackle', foe, { target: user });
+		assert(!user.volatiles.slowboilcharge && !user.volatiles.slowboilready);
+	});
+	it('Cinderheart counts Dragonize, banks ready and releases after Cinder Rush without losing positive Speed', () => {
+		setup('Charizard-Mega-X', 'Atrocity', 'flareblitz');
+		user.hp = user.maxhp = user.baseMaxhp = 6000;
+		hit('tackle');
+		assert.equal(user.lastMoveUsed.type, 'Dragon');
+		assert(user.volatiles.cinderheartcharge);
+		hit('dragonclaw');
+		battle.makeChoices('switch 2', 'move 1');
+		assert.equal(user.getSwitchRequestData().bankedPressure, 2);
+		battle.makeChoices('switch 2', 'move 1');
+		assert(user.volatiles.cinderheartready);
+		user.setBoost({ spe: 2 });
+		user.hp = 3000;
+		const before = foe.hp;
+		hit('flareblitz');
+		assert.equal(user.lastMoveUsed.name, 'Cinder Rush');
+		assert.equal(user.hp, 4000 - Math.round((before - foe.hp) / 4));
+		assert.equal(user.boosts.spe, 2);
+		assert(!user.volatiles.cinderheartready);
+	});
+	it('Corona Flare fills Suncrest on two foes and keeps Molten Guard without replacing a longer screen', () => {
+		setup('Charizard-Mega-Y', 'Sun Sovereign', 'heatwave', true);
+		hit('heatwave');
+		assert.equal(user.lastMoveUsed.name, 'Corona Flare');
+		assert(user.volatiles.suncrestready && user.volatiles.moltenguard);
+		user.side.addSideCondition('lightscreen', user);
+		const duration = user.side.sideConditions.lightscreen.duration;
+		user.side.addSideCondition('stealthrock', foe);
+		user.side.addSideCondition('spikes', foe);
+		hit('heatwave');
+		assert(!user.volatiles.suncrestready && !user.volatiles.suncrestcharge);
+		assert(!user.side.sideConditions.stealthrock && user.side.sideConditions.spikes);
+		assert.equal(user.side.sideConditions.lightscreen.duration, duration);
+	});
+	it('Breach counts off-type pulses and bullets once per foe, with no credit through Protect', () => {
+		setup('Blastoise-Mega', 'Bombardment', 'waterpulse');
+		hit('tackle');
+		assert(!user.volatiles.breachcharge);
+		hit('dragonpulse', { multihit: 3 });
+		assert(user.volatiles.breachcharge);
+		hit('shadowball');
+		assert(user.volatiles.breachready);
+		foe.addVolatile('protect');
+		hit('watergun');
+		assert(user.volatiles.breachready);
+		foe.removeVolatile('protect');
+		hit('watergun');
+		assert.equal(foe.boosts.spd, -1);
+		assert(!user.volatiles.breachready);
+	});
+	for (const immune of [true, false]) {
+		it('Wild Bloom weakens a ' + (immune ? 'poison-immune' : 'statused') + ' foe without replacing status', () => {
+			setup('Venusaur-Mega', 'Virulence', 'vinewhip');
+			if (immune) foe.setType('Steel');
+			else foe.setStatus('par');
+			foe.setBoost({ spa: 2 });
+			hit('vinewhip'); hit('vinewhip'); hit('vinewhip');
+			assert.equal(foe.boosts.spa, 1);
+			assert.equal(foe.status, immune ? '' : 'par');
+			assert(!user.volatiles.wildbloomready);
+		});
+	}
 	it('counts each opposing target once per attack and ignores repeated hits', () => {
 		setup('Ampharos-Mega', 'Wooly Conductor', 'discharge', true);
 		hit('electroweb');

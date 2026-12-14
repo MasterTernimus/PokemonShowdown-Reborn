@@ -3031,6 +3031,7 @@ Aliases.faultline = 'Void Wrath';
 Aliases.arcanepilfer = 'Void Guile';
 
 // Display rename only: retain the canonical ability ID and old saved-team spelling.
+Aliases.exaltedaether = 'skytyrant';
 Aliases.royalaegis = 'matriarchsvigil';
 
 Aliases.grapplingclaws = 'Abyssal Claws';

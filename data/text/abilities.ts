@@ -2679,7 +2679,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	heavyartillery: {
 		name: 'Heavy Artillery',
-		desc: "Unaware + Shell Armor. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. After a pulse or bullet move damages an opposing Pokemon's HP, it breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall, then lowers its own Defense and Sp. Def by 1 after the attack. Its own outstanding penalty is capped at 1 stage per stat. At the end of a turn without firing a pulse or bullet move, restores only those outstanding stages. Misses, immunities, Protect and Substitute-only hits cause no penalty or screen removal. Other stat drops remain; stat resets or boosts that already repay the penalty cannot grant extra recovery. On activation, reveals all opposing active Illusions, including itemless foes; this is not a continuous effect.",
+		desc: "Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. After a pulse or bullet move damages an opposing Pokemon's HP, it breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall, then lowers its own Defense and Sp. Def by 1 after the attack. Its own outstanding penalty is capped at 1 stage per stat. At the end of a turn without firing a pulse or bullet move, restores only those outstanding stages. Misses, immunities, Protect and Substitute-only hits cause no penalty or screen removal. Other stat drops remain; stat resets or boosts that already repay the penalty cannot grant extra recovery. On activation, reveals all opposing active Illusions, including itemless foes; this is not a continuous effect.",
 		shortDesc:
 			'Reveals opposing Illusions on activation; Double pulse/bullet power; spread. FFA primary full, others half; -1 Def/SpD after firing.',
 	},
@@ -6070,6 +6070,8 @@ for (const [id, , title, types, reward] of megaMeters) {
 import { TechniqueText } from '../technique-abilities';
 Object.assign(AbilitiesText, TechniqueText);
 AbilitiesText.heavyartillery.desc = (AbilitiesText.heavyartillery.desc || '') +
+	' Counter Battery: Once per entry, surviving a super-effective hit from a foe immediately grants Loaded ' +
+	'and readies Full Output, even during cooldown. Neither effect stacks.' +
 	' Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.';
 
 for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion'] as const) {
@@ -6098,3 +6100,7 @@ for (const id of ['coldlogic', 'insight'] as const) {
 		...limitlessText(id, AbilityDescriptionOverrides[id].desc),
 	};
 }
+
+import { addContractText, contractText } from '../spirit-contracts';
+Object.assign(AbilitiesText, contractText);
+addContractText(AbilitiesText);

@@ -4,6 +4,20 @@ import { PressureSignatures } from './pressure-signatures';
 
 // Ability, eligible form, meter, qualifying attacks, payoff.
 export const megaMeters = [
+	['slowclamp', 'slowbromega', 'Slow Boil', 'Water or Psychic',
+		'Cure the user’s major status and lower one surviving foe’s Sp. Atk by 1.'],
+	['atrocity', 'charizardmegax', 'Cinderheart', 'Fire or Dragon',
+		'Heal 1/6 HP after recoil and clear negative Speed stages.'],
+	['sunsovereign', 'charizardmegay', 'Suncrest', 'Fire or Flying',
+		'Clear Stealth Rock from your side and set Light Screen for 3 turns.'],
+	['siegelauncher', 'blastoisemega', 'Breach', 'Water, pulse or bullet',
+		'After damage, break Reflect, Light Screen and Aurora Veil on the target’s side and lower its Sp. Def by 1.'],
+	['toxicbloom', 'venusaurmega', 'Wild Bloom', 'Grass or Poison',
+		'Poison one surviving foe. If it already has a status or cannot be poisoned, lower its higher attacking stat by 1.'],
+	['monarchofice', 'empoleonmegax', 'Ice Crown', 'Water, Steel or Ice',
+		'Recover 1/8 HP and start 3 turns of snow unless it is already snowing or hailing.'],
+	['emperorsresolve', 'empoleonmegay', 'Tide Crown', 'Water, Steel or Flying',
+		'Recover 1/8 HP and start 3 turns of rain unless it is already raining.'],
 	['abysssniper', 'kingdra', 'Deadeye', 'Water or Dragon',
 		'Gain Laser Focus for the next attack.'],
 	['deepbore', 'excadrillmega', 'Bedrock', 'Ground or Steel',
@@ -84,6 +98,7 @@ export const megaMeters = [
 ] as const;
 
 type Meter = typeof megaMeters[number][0];
+const defensiveMeters = new Set<Meter>(['slowclamp', 'gentleembrace', 'shellboundfury']);
 type MeterMove = ActiveMove & {
 	pressureVictims?: Set<Pokemon>, pressureSurvivors?: Set<Pokemon>, packStrike?: boolean,
 };
@@ -97,10 +112,11 @@ function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 	case 'windchime': return !!move.flags.sound || battle.movehasType(move, 'Steel');
 	case 'hauntedchime': return !!move.flags.sound || battle.movehasType(move, 'Ghost');
 	case 'adaptivecore': return true;
+	case 'siegelauncher': return !!(move.flags.pulse || move.flags.bullet) || battle.movehasType(move, 'Water');
 	case 'heavyartillery': return !!(move.flags.pulse || move.flags.bullet);
 	case 'rimeknuckle': return !!move.flags.punch;
 	case 'dunecarver': return move.flags.slicing || battle.movehasType(move, ['Ground', 'Dragon']);
-	default: return battle.movehasType(move, types.split(' or '));
+	default: return battle.movehasType(move, types.split(/, | or /));
 	}
 }
 
@@ -134,6 +150,42 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		battle.heal(recipient.baseMaxhp / fraction, recipient, holder, battle.effect);
 	const weather = (name: string) => battle.field.setWeather(name, holder, battle.effect);
 	switch (id) {
+	case 'slowclamp':
+		if (holder.status) holder.cureStatus();
+		if (foe.hp) battle.boost({ spa: -1 }, foe, holder, battle.effect);
+		break;
+	case 'atrocity':
+		if (holder.boosts.spe < 0) {
+			holder.setBoost({ spe: 0 });
+			battle.add('-setboost', holder, 'spe', 0, '[from] ability: Atrocity');
+		}
+		heal(6);
+		break;
+	case 'sunsovereign':
+		if (holder.side.removeSideCondition('stealthrock')) {
+			battle.add('-sideend', holder.side, 'move: Stealth Rock', '[from] ability: Sun Sovereign', `[of] ${holder}`);
+		}
+		screen(battle, holder, 'lightscreen');
+		break;
+	case 'siegelauncher':
+		for (const barrier of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(barrier);
+		if (foe.hp) battle.boost({ spd: -1 }, foe, holder, battle.effect);
+		break;
+	case 'toxicbloom':
+		if (!foe.hp) return false;
+		if (foe.status || !foe.trySetStatus('psn', holder, battle.effect)) {
+			const stat = foe.getStat('atk') >= foe.getStat('spa') ? 'atk' : 'spa';
+			battle.boost({ [stat]: -1 }, foe, holder, battle.effect);
+		}
+		break;
+	case 'monarchofice':
+		if (!['hail', 'snow', 'snowscape'].includes(battle.field.weather)) weather('snowscape');
+		heal(8);
+		break;
+	case 'emperorsresolve':
+		if (!['raindance', 'primordialsea'].includes(battle.field.weather)) weather('raindance');
+		heal(8);
+		break;
 	case 'patriarchswrath':
 		for (const barrier of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(barrier);
 		if (foe.hp) battle.boost({ def: -1, spd: -1 }, foe, holder, battle.effect);
@@ -348,7 +400,8 @@ export function installMegaMeters(
 				start.call(this, holder);
 			};
 		}
-		if (id === 'gentleembrace' || id === 'shellboundfury') {
+		const defensive = defensiveMeters.has(id);
+		if (defensive) {
 			// Defer defensive credit until the whole move ends, including multi-hit and spread attacks.
 			ability.onAfterDamageApplied = function (damage, target, source, effect) {
 				if (!source || source.isAlly(target) || target.species.id !== species || damage <= 0 ||
@@ -360,6 +413,7 @@ export function installMegaMeters(
 		ability.onSourceAfterDamageApplied = function (damage, target, source, move: MeterMove) {
 			oldHit?.call(this, damage, target, source, move);
 			if (source.species.id !== species &&
+				!(id === 'atrocity' && source.species.id === 'charizardmegaxalt') &&
 				!(id === 'wingedwraith' && source.species.id === 'crobatalt') &&
 				!(id === 'perfectform' && source.species.id === 'machampalt') &&
 				!(id === 'titansknuckles' && source.species.id === 'machampgmaxalt') &&
@@ -373,7 +427,7 @@ export function installMegaMeters(
 		ability.onAnyAfterAttackResolved = function (holder, target, move: MeterMove) {
 			resolved?.call(this, holder, target, move);
 			const defender = this.effectState.target as Pokemon;
-			if ((id === 'gentleembrace' || id === 'shellboundfury') && move?.pressureSurvivors?.delete(defender) &&
+			if (defensive && move?.pressureSurvivors?.delete(defender) &&
 				defender.hp && defender.isActive && !defender.volatiles[ready]) {
 				if (defender.removeVolatile(charge)) {
 					defender.addVolatile(ready);
@@ -408,6 +462,13 @@ export function installMegaMeters(
 }
 
 const meterSummaries: Record<Meter, string> = {
+	slowclamp: 'Own Tempo + Analytic. Slow Boil cures status and lowers one foe’s Sp. Atk by 1.',
+	atrocity: 'Blazing Monarch + Magma Armor. Cinderheart heals 1/6 HP and clears Speed drops.',
+	sunsovereign: 'Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears rocks and sets Light Screen.',
+	siegelauncher: 'Tidal Monarch + Stalwart. Breach breaks screens and lowers Sp. Def by 1.',
+	toxicbloom: 'Verdant Monarch + Self Sufficient. Wild Bloom poisons or lowers the foe’s higher offense.',
+	monarchofice: 'Ice STAB. 30% frostbite. Crit and thaw frostbitten foes. Ice Crown heals 1/8 HP and starts snow.',
+	emperorsresolve: 'Competitive + Flying STAB. Water, Steel or Flying hits charge Tide Crown for rain and 1/8 HP.',
 	abysssniper: 'Sniper + Stalwart. Water and Dragon hits build to Laser Focus for the next attack.',
 	deepbore: 'Mold Breaker + Power Drill. Ground and Steel hits charge Reflect and a Speed drop.',
 	corrosiveburn: 'Corrosion + Oblivious. Fever inflicts toxic poison or blocks healing and restores 1/6 HP.',
@@ -434,7 +495,7 @@ const meterSummaries: Record<Meter, string> = {
 	ironvise: 'Tough Claws + Decoy Pincers. Bug or Steel hits build up to heal 1/4 HP and cure burn.',
 	bogbody: 'Rain healing and Fire/Ice protection. Electric or Water hits charge paralysis and a 1/8 HP heal.',
 	worldaxis: 'Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
-	heavyartillery: 'Unaware. 2x pulse and bullet power. Salvo heals 1/8 HP and lowers the foe’s higher offense.',
+	heavyartillery: 'Maximum Output. 2x pulse and bullet power. Counter Battery reloads on a weakness hit once per entry.',
 	rimeknuckle: 'Frostbite chance; KO healing. Punches charge a drop to Defense and Speed.',
 	phalanxform: 'Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.',
 	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',
@@ -456,7 +517,7 @@ export function addMeterText(
 		'The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. ' + reward;
 	const signature = Object.values(PressureSignatures).find(route => route.ability === id);
 	const extra = id === 'crushingvenom' ? ' Bug attacks also get STAB.' :
-		id === 'gentleembrace' || id === 'shellboundfury' ? ' Surviving a direct enemy attack also adds one charge.' : '';
+		defensiveMeters.has(id) ? ' Surviving a direct enemy attack also adds one charge.' : '';
 	entry.desc = (entry.desc || entry.shortDesc || '') + extra + ' ' + title + ' Pressure: ' + types +
 		' attacks build once per foe damaged per move. Switching banks progress. ' + description;
 	if (signature) entry.desc += ' Signature move: ' + signature.name + '.';

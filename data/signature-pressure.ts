@@ -304,7 +304,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 	installIllOmen(abilities.omenedge);
 	installIllOmen(abilities.doomwarning);
 	installAttackSequence(abilities.burningego, 'forgecharge', 'forgeready', 'forge');
-	installAttackSequence(abilities.exaltedaether, 'jetstreamcharge', 'jetstreamready', 'flight');
+	installAttackSequence(abilities.skytyrant, 'jetstreamcharge', 'jetstreamready', 'flight');
 	for (const [id, [charge, ready]] of Object.entries(pressureCycles)) {
 		const ability = abilities[id as ID];
 		if (id === 'alchemistsurge') {
@@ -445,6 +445,13 @@ function installAttackSequence(
 			if (!flying && dragonFirst) firstMarker = dragonFirst;
 		}
 		if (!primed) {
+			if (cycle === 'flight' && !partial) {
+				for (const stat of ['atk', 'spa'] as const) {
+					if (holder.boosts[stat] >= 0) continue;
+					holder.setBoost({ [stat]: 0 });
+					this.add('-setboost', holder, stat, 0, '[from] ability: Sky Tyrant');
+				}
+			}
 			if (partial) holder.removeVolatile(partial);
 			const spreadForge = cycle === 'forge' && ((move as PressureAttack).signatureVictims?.size || 0) > 1;
 			holder.addVolatile(partial || spreadForge ? ready : firstMarker);
@@ -457,8 +464,12 @@ function installAttackSequence(
 				this.add('-setboost', holder, stat, holder.boosts[stat], '[from] ability: Burning Ego');
 			}
 		} else {
-			if (holder.side.getSideCondition('tailwind') ||
-				!holder.side.addSideCondition('tailwind', holder, this.effect)) return;
+			if (!holder.side.getSideCondition('tailwind')) {
+				holder.side.addSideCondition('tailwind', holder, this.effect);
+			}
+			for (const foe of holder.foes()) {
+				if (foe.hp) this.boost({ atk: -1 }, foe, holder, this.effect);
+			}
 		}
 		holder.removeVolatile(ready);
 		if (cycle === 'forge') holder.addVolatile('temperedhide');

@@ -66,7 +66,8 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	truedevotion: ['falsedevotion', 'serenegrace', 'naturalrecovery', 'prankster', 'technician'],
 	falsedevotion: ['serenegrace', 'naturalrecovery', 'prankster'],
 	witheringshell: ['crumblingshell', 'naturalrecovery', 'sturdy'],
-	argentdevotion: ['innerfocus'],
+	argentdevotion: ['spiritknight'],
+	spiritknight: ['innerfocus'],
 	fluffyevo: ['overcoat'],
 	bonewarrior: ['battlearmor', 'cursedbody'],
 	seafiend: ['toxicdebris', 'waterbubble', 'waterveil'],
@@ -247,7 +248,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	venombastion: ['stamina', 'selfsufficient', 'merciless'],
 	draconicforce: ['dragonize', 'strongjaw', 'moldbreaker', 'proficient'],
 	tidaljaw: ['strongjaw', 'swiftswim', 'filter', 'proficient'],
-	heavyartillery: ['unaware', 'shellarmor'],
+	heavyartillery: ['shellarmor'],
 	perfectstriker: ['striker', 'noguard', 'libero', 'proficient'],
 	vanguard: ['intimidate'],
 	royalarmament: ['powerdrill'],
@@ -963,7 +964,7 @@ AbilityComponents.flyingstab = [];
 AbilityComponents.primalego = ['hospitality', 'aromaveil'];
 AbilityComponents.terraresolve = ['suctioncups', 'solidrock'];
 AbilityComponents.burningspirit = ['magmaarmor', 'flamebody'];
-AbilityComponents.exaltedaether = ['intimidate'];
+AbilityComponents.skytyrant = ['intimidate'];
 AbilityComponents.monarchofice = [];
 AbilityComponents.emperorsresolve = ['competitive'];
 AbilityComponents.queensguard = ['shedskin', 'intimidate'];
@@ -1143,3 +1144,4 @@ AbilityComponents.liquidfortress = ['sheerforce', 'heatproof'];
 AbilityComponents.unseentyrant = ['guts', 'unseenfist'];
 AbilityComponents.endlesstorrent = ['quickfeet', 'unseenfist'];
 AbilityComponents.bakedbliss.push('ripen');
+AbilityComponents.auroradomain.push('frozenpromise');

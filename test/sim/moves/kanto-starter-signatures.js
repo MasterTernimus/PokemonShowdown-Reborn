@@ -37,6 +37,8 @@ describe('Kanto starter Mega signatures', () => {
 			assert.equal(user.lastMoveUsed.id, base);
 			assert.equal(user.getMoves()[0].pp, before.pp - 1);
 			const move = user.lastMoveUsed;
+			const meter = { flareblitz: 'cinderheart', heatwave: 'suncrest', waterpulse: 'breach', sludgebomb: 'wildbloom' }[base];
+			assert(user.volatiles[meter + 'charge'], name + ' should earn its first charge on Mega Evolution');
 			if (base === 'flareblitz') {
 				assert.deepEqual(move.recoil, [1, 4]);
 				assert(move.flags.defrost);
@@ -126,9 +128,10 @@ describe('Kanto starter Mega signatures', () => {
 		battle.makeChoices('team 12', 'team 12');
 		const user = battle.p1.active[0], [chosen, actual] = battle.p2.active;
 		user.formeChange('Venusaur-Mega', Dex.items.get('venusaurite'), true);
-		const startingHP = user.hp = Math.floor(user.maxhp / 2);
+		user.hp = Math.floor(user.maxhp / 2);
 		actual.addVolatile('followme', actual);
 		for (const poisoned of [false, true]) {
+			const startingHP = user.hp;
 			chosen.status = poisoned ? '' : 'psn';
 			actual.status = poisoned ? 'psn' : '';
 			const oldHP = actual.hp = actual.maxhp = 8000;
@@ -137,7 +140,9 @@ describe('Kanto starter Mega signatures', () => {
 			battle.clearActiveMove();
 			assert.equal(chosen.hp, chosenHP);
 			assert(actual.hp < oldHP);
-			assert.equal(user.hp - startingHP, poisoned ? Math.round((oldHP - actual.hp) / 4) : 0);
+			const firstCharge = poisoned ? 0 : Math.floor(user.baseMaxhp / 16);
+			const drain = poisoned ? Math.round((oldHP - actual.hp) / 4) : 0;
+			assert.equal(user.hp - startingHP, firstCharge + drain);
 		}
 	});
 });

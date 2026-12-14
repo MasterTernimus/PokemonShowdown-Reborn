@@ -49,7 +49,8 @@ describe('Clawitzer custom data', () => {
 		const clawitzer = battle.p1.active[0];
 		assert.species(clawitzer, 'Clawitzer-Mega');
 		assert.equal(clawitzer.ability, 'heavyartillery');
-		assert(clawitzer.hasAbility('unaware'));
+		assert(!clawitzer.hasAbility('unaware'));
+		assert(clawitzer.hasAbility('maximumoutput'));
 		assert(!clawitzer.hasAbility('moldbreaker'));
 		assert(!clawitzer.hasAbility('swiftswim'));
 		assert(!clawitzer.hasAbility('shellarmor'));

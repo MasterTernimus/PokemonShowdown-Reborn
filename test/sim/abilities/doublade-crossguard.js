@@ -17,7 +17,9 @@ describe('Doublade’s paired blades', () => {
 	afterEach(() => battle?.destroy());
 
 	it('offers a legal Crossguard set and gives Doublade passive Dual Wield', () => {
-		assert.deepEqual(Dex.species.get('doublade').abilities, { 0: 'No Guard', 1: 'Sharpness', H: 'Crossguard' });
+		assert.deepEqual(Dex.species.get('doublade').abilities, {
+			0: 'No Guard', 1: 'Sharpness', H: 'Crossguard', S: 'Spirit Knight',
+		});
 		assert.deepEqual(Dex.species.get('doublade').passives, ['dualwield']);
 		assert.deepEqual(Dex.species.get('honedge').passives, []);
 		assert.deepEqual(Dex.species.get('aegislash').passives, ['stancechange']);

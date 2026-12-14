@@ -31,11 +31,12 @@ describe('Toxic Bloom Poison drain', () => {
 		assert(p.hasAbility('thickfat')); assert(p.hasAbility('aromaveil')); assert(!p.hasAbility('unaware'));
 		assert.equal(Dex.species.all().filter(s => Object.values(s.abilities).includes('Virulence')).map(s => s.id).join(','), 'venusaurmega');
 	});
-	it('does not heal from Poison attack damage at any missing-HP amount', () => {
+	it('heals a fixed 1/16 on the first charge only, without damage-based Poison drain', () => {
 		const [p, t] = setup();
 		p.hp = 100;
 		hit(p, t);
-		assert.equal(p.hp, 100);
+		assert(p.volatiles.wildbloomcharge);
+		assert.equal(p.hp, 100 + Math.floor(p.baseMaxhp / 16));
 		p.hp = p.maxhp - 1;
 		t.hp = t.maxhp;
 		hit(p, t);
@@ -44,14 +45,22 @@ describe('Toxic Bloom Poison drain', () => {
 		t.hp = 4;
 		hit(p, t);
 		assert.equal(p.hp, 100);
+		assert(p.volatiles.wildbloomready, 'a KO leaves Wild Bloom ready for a surviving target');
 	});
 	it('has no extra drain interaction with Heal Block, Liquid Ooze or Big Root', () => {
 		for (const mode of ['block', 'ooze', 'root']) {
 			const [p, t] = setup(mode === 'ooze' ? 'Liquid Ooze' : 'No Ability', mode === 'root' ? 'Big Root' : '');
-			p.hp = 100; if (mode === 'block') p.addVolatile('healblock', t);
+			p.hp = 100;
+			if (mode === 'block') {
+				// Aroma Veil normally stops Heal Block. Apply it under suppression to test blocked healing.
+				assert(!p.addVolatile('healblock', t, Dex.moves.get('healblock')));
+				p.addVolatile('gastroacid', t);
+				assert(p.addVolatile('healblock', t, Dex.moves.get('healblock')));
+				p.removeVolatile('gastroacid');
+			}
 			hit(p, t);
-			if (mode === 'block') assert.equal(p.hp, 100);
-			else assert.equal(p.hp, 100);
+			assert(p.volatiles.wildbloomcharge);
+			assert.equal(p.hp, mode === 'block' ? 100 : 100 + Math.floor(p.baseMaxhp / 16), mode);
 			battle.destroy(); battle = null;
 		}
 	});
@@ -63,7 +72,8 @@ describe('Toxic Bloom Poison drain', () => {
 			if (mode === 'immune') t.setType('Steel');
 			const dealt = mode === 'residual' ? battle.damage(20, t, p, battle.dex.conditions.get('psn')) :
 				hit(p, t, mode === 'native' ? { drain: [1, 2] } : mode === 'miss' ? { accuracy: 0 } : {});
-			assert.equal(p.hp, mode === 'native' ? 100 + Math.round(dealt / 2) : 100, mode);
+			assert.equal(p.hp, mode === 'native' ? 100 + Math.round(dealt / 2) + Math.floor(p.baseMaxhp / 16) : 100, mode);
+			assert.equal(!!p.volatiles.wildbloomcharge, mode === 'native', mode);
 			battle.destroy(); battle = null;
 		}
 	});

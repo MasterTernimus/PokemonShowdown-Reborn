@@ -14371,9 +14371,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 178,
 	},
 	heavyartillery: {
-		onAnyModifyBoost(boosts, pokemon) {
-			return this.dex.abilities.get('unaware').onAnyModifyBoost?.call(this, boosts, pokemon);
-		},
 		onBasePowerPriority: 19,
 		onBasePower(basePower, attacker, defender, move) {
 			if (move.category !== 'Status' && (move.flags['pulse'] || move.flags['bullet'])) {
@@ -27645,3 +27642,6 @@ import { limitlessText } from './mirrored-techniques';
 for (const id of ['coldlogic', 'insight'] as const) {
 	Object.assign(Abilities[id], limitlessText(id, NovemberFinalDescriptions[id].desc));
 }
+
+import { installSpiritContracts } from './spirit-contracts';
+installSpiritContracts(Abilities);

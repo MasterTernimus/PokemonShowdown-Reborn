@@ -25054,7 +25054,7 @@ Pokedex.scovillainmega.abilities!['0'] = 'Crossfire';
 
 Pokedex.lucariomega.abilities!['0'] = 'Aura Convergence';
 
-Pokedex.salamencemega.abilities!['0'] = 'Exalted Aether';
+Pokedex.salamencemega.abilities!['0'] = 'Sky Tyrant';
 
 // Explicit Gmax-only selections; no base, Mega, excluded branch or movepool changes.
 Pokedex.kinglergmax.types = ['Water', 'Steel'];
@@ -25126,8 +25126,12 @@ Pokedex.sirfetchd.abilities!['S'] = 'Ruined Sky';
 // Approved Fire Emblem choices; distinct forms retain their own kits.
 Pokedex.tinkaton.abilities!['1'] = 'Apocalyptic Flame';
 Pokedex.gallade.abilities!['S'] = 'Ruptured Heaven';
-Pokedex.leavanny.abilities!.S = 'Divine Favor';
-Pokedex.ceruledge.abilities!.S = 'Divine Favor';
+for (const id of ['leavanny', 'ceruledge', 'doublade'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Spirit Knight' };
+}
+for (const id of ['ninetalesalola', 'aurorus', 'frosmoth'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Frozen Promise' };
+}
 Pokedex.skarmory.abilities!['H'] = 'Burning Quake';
 Pokedex.corviknight.abilities!['S'] = 'Burning Quake';
 // Independent regional record: unresolved abilities and evolution are deliberately omitted.

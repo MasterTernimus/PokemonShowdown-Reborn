@@ -98,6 +98,7 @@ describe('Alolan Ninetales Crystal Ward', () => {
 			0: 'Magic Bounce',
 			1: 'Serene Grace',
 			H: 'Void Sanctum',
+			S: 'Frozen Promise',
 		});
 	});
 });

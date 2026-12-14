@@ -93,8 +93,18 @@ function modifyOutput(move: TechniqueMove, holder: Pokemon) {
 }
 
 function readyOutput(this: Battle, damage: number, holder: Pokemon, foe: Pokemon, effect: Effect) {
-	if (!holder.hp || !damage || effect.effectType !== 'Move' || !foe || holder.isAlly(foe) ||
-		holder.volatiles.fulloutput || this.turn <= (holder.abilityState.outputTurn ?? -2) + 1) return;
+	if (!holder.hp || damage <= 0 || effect.effectType !== 'Move' || !foe || holder.isAlly(foe)) return;
+	const counter = holder.ability === 'heavyartillery' && holder.species.id === 'clawitzermega' &&
+		holder.m.counterBatteryEntry !== holder.previouslySwitchedIn &&
+		holder.getMoveHitData(effect).typeMod > 0;
+	if (counter) {
+		// A real switch resets the exception. Suppression and Haze do not.
+		holder.m.counterBatteryEntry = holder.previouslySwitchedIn;
+		this.add('-message', holder.name + ' activated Counter Battery!');
+		holder.removeVolatile('artilleryfired');
+		if (!holder.volatiles.artilleryreload) holder.addVolatile('artilleryreload', holder, this.effect);
+	}
+	if (holder.volatiles.fulloutput || (!counter && this.turn <= (holder.abilityState.outputTurn ?? -2) + 1)) return;
 	if (holder.addVolatile('fulloutput')) {
 		holder.abilityState.outputTurn = this.turn;
 		this.add('-activate', holder, 'Full Output');

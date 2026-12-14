@@ -473,7 +473,7 @@ const october27Slots = {
 	hariyama: { 0: 'Grit Grappler', 1: 'Sheer Force', H: 'Stamina' },
 	delcatty: { 0: 'Prankster', 1: 'Natural Cure' },
 	salamence: { H: 'Rightful Exalt' },
-	salamencemega: { 0: 'Exalted Aether' },
+	salamencemega: { 0: 'Sky Tyrant' },
 	rampardos: { H: 'Primeval Skull' },
 	bastiodon: { H: 'Primeval Shield' },
 	lucario: { 0: 'Carry On', 1: 'Sworn Duty', H: 'Armorize' },

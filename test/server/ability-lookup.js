@@ -28,7 +28,9 @@ describe('Ability descriptions and full command lookup', function () {
 	it('renders full Heavy Artillery mechanics, format conditions and component lookup buttons', () => {
 		const a = Dex.abilities.get('heavyartillery'), html = getAbilityMechanicsHTML(a, Dex);
 		assert(html.includes('designated primary target')); assert(html.includes('Free-for-All')); assert(html.includes('protection or immunity'));
-		assert(html.includes('value="/dt Unaware, gen9"')); assert(!html.includes('value="/dt Shell Armor, gen9"'));
+		assert(!html.includes('value="/dt Unaware, gen9"'));
+		assert(html.includes('value="/dt Maximum Output, gen9"'));
+		assert(!html.includes('value="/dt Shell Armor, gen9"'));
 		assert(html.includes('Loaded')); assert(html.includes('Fired'));
 		assert(!a.shortDesc.includes('Unaware + Shell Armor'));
 	});

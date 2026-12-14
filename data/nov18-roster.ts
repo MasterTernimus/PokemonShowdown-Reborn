@@ -7,7 +7,7 @@ export const revisedSlots: Record<string, SpeciesData['abilities']> = {
 	...towerSlots, ...skySlots, ...lakeSlots,
 	liepard: { 0: 'Prankster', 1: 'Unburden', H: 'Alley Ambush' },
 	druddigon: { 0: 'Sheer Force', 1: 'Mold Breaker', H: 'Basking Scales', S: 'Aevian Bolt' },
-	froslass: { 0: 'Haunting Veil', 1: 'Ice Body', H: 'Insomnia', S: 'Bad Seeds' },
+	froslass: { 0: 'Haunting Veil', 1: 'Ice Body', H: 'Frozen Promise', S: 'Bad Seeds' },
 	noctowl: { 0: 'Duskilate', 1: 'Night Watch', H: 'Tinted Lens' },
 	togetic: { 0: 'Healer', 1: 'Sweet Veil', H: 'Super Luck' },
 	xatu: { 0: 'Temporal Shift', 1: 'Neutralization', H: 'Forewarn' },

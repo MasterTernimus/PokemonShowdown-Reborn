@@ -1591,6 +1591,12 @@ export class Pokemon {
 				this.m.bankedCaldera || this.m.razorcurrentBanked || this.m.heavenlychorusBanked;
 			const pressure = this.m.bankedPlasma || this.m.delphoxHexPressure || (bank ? (bank.endsWith('ready') ? 2 : 1) : 0);
 			if (pressure === 1 || pressure === 2) entry.bankedPressure = pressure;
+			const spirits = ['spiritknight', 'argentdevotion'].includes(this.ability) ? this.m.spiritTypes?.length :
+				['frozenpromise', 'auroradomain'].includes(this.ability) ? this.m.glaciation : 0;
+			if (spirits) {
+				entry.bankedPressure = spirits;
+				entry.bankedPressureMax = 3;
+			}
 		}
 		if (!forAlly && ['sableye', 'sableyemega'].includes(this.species.id)) {
 			const attackers: Pokemon[] = this.volatiles.greedgospelmemory?.foes || [];

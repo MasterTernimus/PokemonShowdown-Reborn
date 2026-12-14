@@ -32,6 +32,64 @@ describe('Empoleon Mega split', () => {
 		});
 		return p.lastMoveUsed;
 	}
+	for (const [ability, key, move, signature, weather, extra] of [
+		['Imperial Ascendant', 'icecrown', 'wavecrash', 'Crown Crash', 'snowscape', 'icebeam'],
+		['Imperial Eternal', 'tidecrown', 'flashcannon', 'Crest Cannon', 'raindance', 'airslash'],
+	]) {
+		it(ability + ' counts two foes on Surf and pays off once with ' + signature, () => {
+			const [p, q] = setup(ability, 'doubles');
+			p.hp = 5000;
+			hit(p, q, 'surf');
+			assert.equal(p.hp, 5625);
+			assert(p.volatiles[key + 'ready']);
+			assert(!battle.field.weather);
+			const shot = hit(p, q, move);
+			assert.equal(shot.name, signature);
+			assert.equal(battle.field.weather, weather);
+			assert(!p.volatiles[key + 'ready'] && !p.volatiles[key + 'charge']);
+		});
+		it(ability + ' still heals on New World without creating weather', () => {
+			const [p, q] = setup(ability);
+			battle.field.setTerrain('newworldterrain', p);
+			hit(p, q, extra);
+			hit(p, q, extra);
+			p.hp = 5000;
+			hit(p, q, extra);
+			assert.equal(p.hp, 6250);
+			assert(!battle.field.weather && !p.volatiles[key + 'ready']);
+		});
+		it(ability + ' weather ends after three turns including the release turn', () => {
+			const [p, q] = setup(ability);
+			hit(p, q, extra);
+			hit(p, q, extra);
+			battle.makeChoices('move 3', 'move 4');
+			assert.equal(battle.field.weather, weather);
+			assert.equal(battle.field.weatherState.duration, 2);
+			battle.makeChoices('move 4', 'move 4');
+			assert.equal(battle.field.weatherState.duration, 1);
+			battle.makeChoices('move 4', 'move 4');
+			assert(!battle.field.weather);
+		});
+		it(ability + ' banks readiness and respects existing weather', () => {
+			const [p, q] = setup(ability);
+			hit(p, q, 'tackle');
+			assert(!p.volatiles[key + 'charge']);
+			hit(p, q, extra);
+			hit(p, q, 'flashcannon');
+			assert(p.volatiles[key + 'ready']);
+			battle.makeChoices('switch 2', 'move 4');
+			assert.equal(p.getSwitchRequestData().bankedPressure, 2);
+			battle.makeChoices('switch 2', 'move 4');
+			assert(p.volatiles[key + 'ready']);
+			battle.field.setWeather(weather, p);
+			const duration = battle.field.weatherState.duration;
+			p.hp = 5000;
+			hit(p, q, extra);
+			assert.equal(p.hp, 6250);
+			assert.equal(battle.field.weatherState.duration, duration);
+			assert(!p.volatiles[key + 'ready']);
+		});
+	}
 	it('exports both 635 BST Water/Steel Megas and the legacy aliases', () => {
 		assert.deepEqual(Dex.species.get('empoleonmegax').baseStats, {
 			hp: 84,
@@ -98,6 +156,7 @@ describe('Empoleon Mega split', () => {
 	it('Crown Crash keeps the Wave Crash slot and PP, uses dual effectiveness, 10% recoil and ability bypass', () => {
 		const [p, q] = setup('Imperial Ascendant', 'singles', 'Water Absorb');
 		q.setType('Grass');
+		p.hp = 5000; // Leave room for Ice Crown's first-charge heal after recoil.
 		const before = q.hp,
 			pbefore = p.hp;
 		const move = hit(p, q);
@@ -110,7 +169,8 @@ describe('Empoleon Mega split', () => {
 		assert(move.ignoreAbility);
 		assert.equal(q.runEffectiveness(move), 0);
 		assert(q.hp < before);
-		assert.equal(pbefore - p.hp, Math.round((before - q.hp) / 10));
+		assert(p.volatiles.icecrowncharge);
+		assert.equal(pbefore + Math.floor(p.baseMaxhp / 16) - p.hp, Math.round((before - q.hp) / 10));
 		assert.equal(p.getMoves()[0].move, 'Crown Crash');
 		assert.equal(p.getMoves()[0].id, 'wavecrash');
 		p.addVolatile('gastroacid');

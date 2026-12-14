@@ -263,7 +263,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	prismscale: November16BalanceDescriptions.prismscale.shortDesc,
 	anchoredbattery: '1.5x pulse/bullet power; cannot be forced to switch.',
 	heavyartillery:
-		'Unaware; double-power artillery breaks screens; idle turns become Loaded (+1 Def/SpD); attacks become Fired (-1 Def/SpD).',
+		'Maximum Output. Double-power pulse and bullet moves break screens. Idle turns load armor. Firing lowers defenses.',
 	bloomingsun: 'Combines the listed abilities.',
 	stormbell: 'Takes 0.8x damage from attacks; Summons rain on entry; move KOs raise its highest stat.',
 	requiem: November16BalanceDescriptions.requiem.shortDesc,
