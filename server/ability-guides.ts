@@ -32,7 +32,8 @@ const summaries: Record<string, string> = {
 	tomeofavarice: 'Remembers attacks, takes 30% less from them and can drain their PP.',
 	truehydra: 'Eligible moves hit three times. Heals on switching and at turn end.',
 	shadowdouble: 'Once per entry, a Ghost hit cuts the next incoming attack’s damage by 25%.',
-	wraithprocession: 'Fire and Ghost hits charge Lantern Wake to restore ¼ HP.',
+	wraithprocession: 'Fire and Ghost hits charge Lantern Wake. Burns fill it faster. Release to burn and heal ¼ HP.',
+	royalsun: 'Starts sun. Fire hits and Pride Roar in sun charge a team cleanse and heal.',
 	froststalker: 'Ice and Dark hits charge Cold Snap to slow a foe and block healing.',
 	soulcremation: 'Fire and Ghost hits drain HP and block healing. Burns build Obsession.',
 	voidcraft: 'Gains Fairy STAB. Ghost and Fairy hits charge Witch Moon to block healing.',
@@ -65,7 +66,22 @@ const summaries: Record<string, string> = {
 	moonlitreprisal: 'Rock attacks gain 30% power against foes that hurt you this turn. Counterhits heal.',
 };
 
+export const abilityIndicators: Record<string, string> = {
+	wraithprocession: '✦ Lantern 1/2 means one charge. ✦ Lantern ready gives Lantern Wake 90 BP, a 100% burn chance and ¼ HP healing.',
+	royalsun: '☀ Pride 1/2 means one charge. ☀ High Noon is ready to heal the team. Release with Pride Roar to lower each damaged foe’s higher offense by 1.',
+	coldlogic: 'Mega Metagross shows a light ∞ while charging and a filled ∞ when ready. Hover to check the shield.',
+	insight: '∞ appears when Limitless is ready. Hover to check whether the shield is still active.',
+	limitless: 'A filled ∞ means the 1.5× attack is ready. Hover to check the shield. Mega Metagross also shows a light ∞ while charging.',
+};
+
 const points: Record<string, string[]> = {
+	wraithprocession: [
+		'Each foe damaged adds one charge. The first heals 1/16 HP. Hitting a burned foe or burning one fills both.',
+		'Status doubles Lantern Wake’s power. Switching keeps your charges.',
+	],
+	royalsun: [
+		'After two charges, the next sunny Fire hit or Pride Roar cures status and heals ⅛ HP for your active side.',
+	],
 	heavyartillery: [
 		'In FFA, the chosen foe takes full damage and the others take half.',
 		'Both defenses gain +1 after an idle turn or switch to −1 when attacking, even on a miss.',
@@ -138,5 +154,7 @@ const points: Record<string, string[]> = {
 };
 
 export const abilityGuides: Record<string, AbilityGuide> = Object.fromEntries(
-	Object.entries(summaries).map(([id, summary]) => [id, { summary, points: points[id] }])
+	Object.entries(summaries).map(([id, summary]) => [id, {
+		summary, points: abilityIndicators[id] ? [abilityIndicators[id], ...(points[id] || [])] : points[id],
+	}])
 );

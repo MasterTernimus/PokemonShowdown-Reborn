@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "aaa9fd5fb43dfcd5ff8f6f2dcbaea080505c16f2150d5c7ea61176e2a8eb1ae1",
-  "packageManifestSHA256": "8b231b7fb2f63b05e8eb17bacbd6b981a28ecb8cdc159e0b344d8e0377f4634f",
-  "mechanicsSHA256": "ae5c05af6afde1e43ae675d8d4a88cfd71a98e40abcf7b011e4650347a2ede0d",
+  "packageEngineRevision": "a48ec222b1f26eb0ab138000920971da7093a58e422d97aa27f756b726f594eb",
+  "packageManifestSHA256": "5c6eac97e2e23990231efab9729db6d4ba6f0969c8b2a7af74430e02bd695c9f",
+  "mechanicsSHA256": "27d89b4d99e60438c4daf0f8eae7c93e419df0cba0285e4384fe3f2c097f1af2",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -555,7 +555,7 @@
     },
     {
       "file": "dist/data/mega-signatures-nov26-c.js",
-      "sha256": "81062f198780fbfd7a85ca6830c82e90b2f0d97dbe278e4cd5aa837c0e87f73a"
+      "sha256": "6830e0b0e6792f663f78c52ac9ebb90e23e51ecfd9056f857460b7cdce4b787d"
     },
     {
       "file": "dist/data/mega-signatures-wave-three.js",
@@ -1011,7 +1011,7 @@
     },
     {
       "file": "dist/data/selected-mega-simplification-data.js",
-      "sha256": "ac45b84657f12165effa0a5fda5c536f2b590537a970c3aa0c6933799141a409"
+      "sha256": "1aaae841e2ff2dac51035156d3ddb7fd0cc16b1c0db3733a741475e21e52190b"
     },
     {
       "file": "dist/data/selected-mega-simplifications.js",
@@ -1035,7 +1035,7 @@
     },
     {
       "file": "dist/data/signature-pressure.js",
-      "sha256": "8d153872add71936e309d96360850f313dffbad8684cce19ff76d718bc879ffa"
+      "sha256": "93fcdfd6759b7fee8e866676448bec4bffdcaf70736d3052681d930dbc64f890"
     },
     {
       "file": "dist/data/simple-repeatable-abilities.js",
@@ -1139,7 +1139,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "fa806ff3f1158b6ba76cfab2f65e325a2726267433fe2d967b34f6865fff15ce"
+      "sha256": "ba9fd67ac76d163fa30822b6768606a1bc940b74c7a9a8391cf1aafc0d15fa4c"
     },
     {
       "file": "dist/data/text/pokedex.js",
@@ -1199,7 +1199,7 @@
     },
     {
       "file": "dist/data/wraith-procession.js",
-      "sha256": "f8156fad0eceb5c9f4880b3a36705c2abb3ef9be01b4f1ca99649618a31b55e7"
+      "sha256": "5b32e0565a1cb22f04c5a14f4d85e4fced773d4c4e2fc72027fc12945ca7e755"
     },
     {
       "file": "dist/data/yang-aura-clear.js",
@@ -1502,7 +1502,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "d6035ecb57d3a825cf1ff9ee69f5a279ddc65a59592093fcd261befc1674e685",
+      "sha256": "4f1d21ea74b0f8f44bb1f1c5f6eb22bf55b09b10df80a52cafe4eb4cba563dc9",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

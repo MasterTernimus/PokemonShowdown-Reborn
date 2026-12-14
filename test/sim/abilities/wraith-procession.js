@@ -61,6 +61,72 @@ describe('Wraith Procession and Infernal Parade', () => {
 		}
 		return damage;
 	}
+	function lanternBattle(doubles = false) {
+		const user = { species: 'Typhlosion-Hisui', ability: 'Wraith Procession', moves: ['infernalparade', 'heatwave', 'shadowball', 'willowisp'] };
+		const mew = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+		battle = common.createBattle({ formatid: doubles ? 'gen9nofielddoublesbattle' : 'gen9nofieldsinglesgame' }, [
+			[user, mew], [mew, mew],
+		]);
+		battle.makeChoices('team 12', 'team 12');
+		const p = battle.p1.active[0], q = battle.p2.active[0];
+		for (const mon of battle.getAllActive()) mon.hp = mon.maxhp = mon.baseMaxhp = 4096;
+		p.hp = 2200;
+		battle.randomChance = (n, d) => n >= d;
+		const use = (id, props = {}) => {
+			battle.actions.useMove(Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false }, props), p, { target: q });
+			battle.clearActiveMove();
+			return p.lastMoveUsed;
+		};
+		return { p, q, use };
+	}
+	it('charges twice for an existing burn, keeps the status multiplier and never spends on Protect', () => {
+		const { p, q, use } = lanternBattle();
+		use('willowisp');
+		assert.equal(q.status, 'brn');
+		assert(!p.volatiles.lanterncharge && !p.volatiles.lanternready);
+		use('shadowball');
+		assert(p.volatiles.lanternready);
+		assert.equal(p.hp, 2456);
+		q.addVolatile('protect');
+		use('infernalparade');
+		assert(p.volatiles.lanternready);
+		q.removeVolatile('protect');
+		const m = use('infernalparade');
+		assert.equal(m.name, 'Lantern Wake');
+		assert.equal(m.basePower, 90);
+		assert.equal(m.basePowerCallback.call(battle, p, q, m), 180);
+		assert.equal(p.hp, 3480);
+		assert(!p.volatiles.lanternready && !p.volatiles.lanterncharge);
+	});
+	it('fills on an attack that burns, then spends the next Wake without charging from its burn', () => {
+		const { p, q, use } = lanternBattle();
+		use('heatwave', { secondaries: [{ chance: 100, status: 'brn' }] });
+		assert.equal(q.status, 'brn');
+		assert(p.volatiles.lanternready);
+		q.cureStatus();
+		const m = use('infernalparade');
+		assert.equal(m.basePower, 90);
+		assert.equal(q.status, 'brn');
+		assert.equal(p.hp, 3480);
+		assert(!p.volatiles.lanternready && !p.volatiles.lanterncharge);
+		q.cureStatus();
+		const regular = use('infernalparade');
+		assert.equal(regular.basePower, 70);
+		assert.equal(regular.secondaries[0].chance, 30);
+		assert(!q.status);
+		assert(p.volatiles.lanterncharge);
+	});
+	it('counts two foes hit by Heat Wave and respects Shield Dust on release', () => {
+		const { p, q, use } = lanternBattle(true);
+		use('heatwave');
+		assert(p.volatiles.lanternready);
+		assert.equal(p.hp, 2456);
+		q.setAbility('shielddust');
+		use('infernalparade');
+		assert(!q.status);
+		assert(!p.volatiles.lanternready);
+		assert.equal(p.hp, 3480);
+	});
 	it('replaces only Hisuian Typhlosion H and preserves its passive and other choices', () => {
 		const s = Dex.species.get('Typhlosion-Hisui');
 		assert.deepEqual(s.abilities, {

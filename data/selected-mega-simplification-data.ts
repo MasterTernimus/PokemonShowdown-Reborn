@@ -257,8 +257,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Before an eligible damaging move, changes to its type. Technician boosts eligible weak moves. Anticipation reveals a dangerous opposing move and grants 25% damage reduction against that move until switching out; OHKO moves are not reduced. Removes opposing Illusions; if no threat is found, Psychic Terrain grants +2 Sp. Atk.',
 	},
 	royalsun: {
-		shortDesc: 'Drought + Supreme Overlord.',
-		desc: 'Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk.',
+		shortDesc: 'Drought + Supreme Overlord. Sunny Fire hits and Pride Roar charge team healing.',
+		desc: 'Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. In sunlight, Fire attacks and Pride Roar advance the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The next qualifying attack cures the user and its active allies of major status and restores 1/8 of their own max HP. Releasing High Noon with Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1. Switching banks progress.',
 	},
 	toxicrenewal: {
 		shortDesc: 'Adaptability. Each entry, the first eligible single-target Poison hit poisons its foe.',

@@ -145,6 +145,9 @@ function installSpiritPressure(abilities: AbilityDataTable) {
 				!this.movehasType(move, [type1, type2]) || !countTarget(move, holder, target, ready)) return;
 			if (!holder.volatiles[ready]) {
 				buildPressure(this, holder, charge, ready);
+				if (id === 'wraithprocession' && target.status === 'brn') {
+					buildPressure(this, holder, charge, ready);
+				}
 				return;
 			}
 			if (move.name !== signature) return;
@@ -167,6 +170,12 @@ function installSpiritPressure(abilities: AbilityDataTable) {
 			}
 		};
 	}
+	// Burn secondaries resolve after HP damage. Only finish a charge earned by this move.
+	abilities.wraithprocession.onSourceAfterSetStatus = function (status, foe, holder, effect) {
+		if (status.id !== 'brn' || effect?.effectType !== 'Move' || !holder.volatiles.lanterncharge ||
+			!(effect as PressureAttack).signatureVictims?.has(foe)) return;
+		buildPressure(this, holder, 'lanterncharge', 'lanternready');
+	};
 }
 
 function installJohtoPressure(abilities: AbilityDataTable) {
@@ -266,9 +275,12 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 	installPressureBank(sun, 'pridecharge', 'highnoonready');
 	sun.onSourceDamagingHit = function (damage, target, holder, move) {
 		if (damage <= 0 || !holder.hp || holder.isAlly(target) || move.category === 'Status' ||
-			!this.movehasType(move, 'Fire') || !['sunnyday', 'desolateland'].includes(holder.effectiveWeather()) ||
+			!(this.movehasType(move, 'Fire') || move.name === 'Pride Roar') ||
+			!['sunnyday', 'desolateland'].includes(holder.effectiveWeather()) ||
 			!countTarget(move, holder, target, 'highnoonready')) return;
 		if (holder.removeVolatile('highnoonready')) {
+			// Mark this use once. Each damaged foe is processed separately in Pride Roar's AfterHit.
+			if (move.name === 'Pride Roar') (move as ActiveMove & { prideRoarRelease?: boolean }).prideRoarRelease = true;
 			this.add('-activate', holder, 'High Noon');
 			for (const ally of holder.alliesAndSelf()) {
 				if (ally.hp && ally.status) ally.cureStatus();

@@ -5228,5 +5228,3 @@ AbilityDescriptionOverrides.burningego.desc += ' Forge Pressure gains one charge
 export const circuitRosterTextIds = [
 	'royalsun', 'silksights', 'pridecall', 'stormcircuit', 'waterbubble', 'vitalcircuit', 'currentcoil', 'livenet',
 ];
-AbilityDescriptionOverrides.royalsun.shortDesc = 'Drought + Supreme Overlord. Fire hits in sun build High Noon to heal the pride.';
-AbilityDescriptionOverrides.royalsun.desc += ' In sunlight a Fire attack advances the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The third cures the user and its active allies of major status and restores 1/8 of their own max HP. Switching banks progress.';

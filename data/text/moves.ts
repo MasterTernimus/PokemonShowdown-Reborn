@@ -3414,8 +3414,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	lanternwake: {
 		name: 'Lantern Wake',
-		desc: 'Wraith Procession turns Infernal Parade into this 70-power adaptive Ghost move. Keeps Infernal Parade’s burn chance, status bonus and field effects. At full charge, damaging a foe heals the user by 1/4 max HP.',
-		shortDesc: 'Adaptive Infernal Parade. At full charge a hit restores 1/4 max HP.',
+		desc: 'With Wraith Procession, Infernal Parade becomes Lantern Wake. It has 70 power and a 30% burn chance. At full charge it has 90 power, a 100% burn chance and heals 1/4 max HP on hit. Power doubles against a statused target. Infernal Parade’s field effects still apply.',
+		shortDesc: 'Doubles against status. Charged hits have 90 power, burn and heal 1/4 HP.',
 	},
 	infernalparade: {
 		name: 'Infernal Parade',
