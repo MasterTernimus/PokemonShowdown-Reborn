@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "12344163c115c1e8b7400534fe3d3ce33400613c30cb97e7642e4c319ab674f3",
-  "packageManifestSHA256": "4dc39817d04d4538f72a8a422abf0e611df28cdf888dc9cbb3bd6577fadae6e6",
-  "mechanicsSHA256": "05f9fc1c694b824e537a4b7794f0e4217eefb3b3e7c876acfc343255c524c7a8",
+  "packageEngineRevision": "0c82b18aef74d589765271998479e198f59bdce90ae6e9183556469617e72395",
+  "packageManifestSHA256": "f594f7b25f21e883d1a6276c4265781c27a35d809955b66d268121f7449f29e6",
+  "mechanicsSHA256": "84683cc3376644d6811826b24437d4c7fa22afe403b34a247612c56b02b5b9c9",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -1063,7 +1063,7 @@
     },
     {
       "file": "dist/data/spirit-contracts.js",
-      "sha256": "c529de402a362e0f0728bfeac34a3f0d93187a004557a614e8ce3c7976d654a3"
+      "sha256": "e45795de90afd3525348b416aa76d537109cdef6bca3665d70e7a3e4f07d54e3"
     },
     {
       "file": "dist/data/stance-disguise-aggron.js",

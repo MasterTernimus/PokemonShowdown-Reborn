@@ -81,8 +81,9 @@ describe('Spirit contracts', () => {
 		hit('moonblast');
 		assert(p.volatiles.glaciationtwo, battle.log.join('\n'));
 		swap(2);
+		battle.field.setWeather('snowscape', q);
 		hit('icebeam');
-		assert.equal(battle.field.weather, 'snowscape');
+		assert.equal(battle.field.weather, 'hail');
 		assert.equal(battle.field.weatherState.duration, 5);
 		assert.equal(p.volatiles.beastoftheend.duration, 3);
 		q.setType(['Ice', 'Water']);
@@ -96,6 +97,26 @@ describe('Spirit contracts', () => {
 		hit('icebeam');
 		assert(!p.volatiles.glaciationone);
 	});
+	it('deals real hail chip after awakening and protects the holder', () => {
+		setup('Froslass', 'Frozen Promise');
+		for (let i = 0; i < 3; i++) hit('icebeam');
+		assert.equal(battle.field.weather, 'hail');
+		assert(battle.log.some(line => line.includes('|-weather|Hail|[from] ability: Frozen Promise')));
+		const before = q.hp;
+		battle.makeChoices('move 1', 'move 1');
+		assert.equal(before - q.hp, q.baseMaxhp / 16);
+		assert.equal(p.hp, p.maxhp);
+	});
+	for (const [remaining, expected] of [[1, 5], [7, 7], [0, 0]]) {
+		it('refreshes short hail without shortening long or permanent hail (' + remaining + ')', () => {
+			setup('Aurorus-Mega', 'Aurora Domain');
+			battle.field.weatherState.duration = remaining;
+			for (let i = 0; i < 3; i++) hit('icebeam');
+			assert(p.volatiles.beastoftheend);
+			assert.equal(battle.field.weather, 'hail');
+			assert.equal(battle.field.weatherState.duration, expected);
+		});
+	}
 	it('counts each spread victim once and adds one frostbite bonus per turn', () => {
 		setup('Frosmoth', 'Frozen Promise', true);
 		hit('blizzard', p, q, { target: 'allAdjacentFoes' });
@@ -114,10 +135,13 @@ describe('Spirit contracts', () => {
 		assert.equal(battle.field.weather, 'hail');
 		assert.equal(hit('hypervoice').type, 'Ice');
 		assert(p.volatiles.glaciationone, battle.log.join('\n'));
+		battle.field.setWeather('raindance', q);
+		assert.equal(battle.field.weather, 'raindance');
 		p.faint(q);
 		battle.faintMessages();
 		assert.equal(q.boosts.spe, -1);
-		assert.equal(battle.field.weather, 'snowscape');
+		assert.equal(battle.field.weather, 'hail');
+		assert.equal(battle.field.weatherState.duration, 5);
 		assert.equal(p.side.sideConditions.auroraveil.duration, 5);
 	});
 	it('grants two spirits once per type change, restores drops, and banks Rainbow Sword through switches', () => {

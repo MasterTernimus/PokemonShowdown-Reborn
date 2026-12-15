@@ -4,13 +4,13 @@ import type { ConditionDataTable } from '../sim/dex-conditions';
 export const contractText = {
 	frozenpromise: {
 		name: 'Frozen Promise',
-		shortDesc: 'First hit each entry deals 25% less. Ice and Fairy hits can frostbite and awaken Puck.',
+		shortDesc: 'First hit each entry deals 25% less. Ice and Fairy hits can frostbite and build toward hail.',
 		desc: 'Immune to hail damage. The first damaging enemy hit per entry deals 25% less damage. ' +
 			'Later hits from frostbitten foes deal 15% less. Ice and Fairy attacks have at least a 20% frostbite chance. ' +
 			'Glaciation gains one charge per foe damaged by these moves, plus one per turn for inflicting frostbite. ' +
-			'Switching saves charges. At three, Puck summons five turns of snow once per battle. For three turns or ' +
+			'Switching saves charges. At three, Puck summons five turns of hail once per battle. For three turns or ' +
 			'until switching, Ice moves gain 25% power and ignore the Ice type’s resistance, and special attacks deal ' +
-			'20% less damage. Fainting before awakening instead summons snow and lowers all foes’ Speed by 1.',
+			'20% less damage. Fainting before awakening instead summons hail and lowers all foes’ Speed by 1.',
 	},
 	spiritknight: {
 		name: 'Spirit Knight',
@@ -66,15 +66,15 @@ type ContractMove = ActiveMove & {
 	iceVictims?: Set<Pokemon>, harmonyHit?: boolean, rainbowSword?: boolean,
 };
 
-function summonSnow(battle: Battle, p: Pokemon) {
-	if (battle.field.weather === 'snowscape') {
+function summonHail(battle: Battle, p: Pokemon) {
+	if (battle.field.weather === 'hail') {
 		const state = battle.field.weatherState;
 		if (state.duration && state.duration < 5) {
 			state.duration = 5;
-			battle.add('-weather', 'Snowscape', '[turns] 5', '[silent]');
+			battle.add('-weather', 'Hail', '[turns] 5', '[silent]');
 		}
 	} else {
-		battle.field.setWeather('snowscape', p, battle.dex.abilities.get('frozenpromise'));
+		battle.field.setWeather('hail', p, battle.dex.abilities.get('frozenpromise'));
 	}
 }
 
@@ -87,7 +87,7 @@ function addIce(battle: Battle, p: Pokemon, amount: number) {
 	p.m.puckUsed = true;
 	p.addVolatile('beastoftheend');
 	battle.add('-message', 'Puck awakened as the Beast of the End!');
-	summonSnow(battle, p);
+	summonHail(battle, p);
 }
 
 function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auroradomain') {
@@ -160,7 +160,7 @@ function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auro
 			p.m.puckUsed = true;
 			p.m.glaciation = 0;
 			this.add('-message', 'You took away my reason to exist.');
-			summonSnow(this, p);
+			summonHail(this, p);
 			for (const foe of p.foes()) if (foe.hp) this.boost({ spe: -1 }, foe, p, this.effect);
 		},
 	};
