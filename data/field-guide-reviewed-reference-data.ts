@@ -3,7 +3,7 @@ export const ReviewedReferenceDetails = {
 	"flowergarden1": {
 		"abilities": {
 			"swarm": [
-				"On Stage 1 Flower Garden, Bug attacks use 1.5× Attack or Special Attack at any HP. On Forest and Grassy Field, the current condition instead gives that 1.5× offensive-stat multiplier to every attack, regardless of type or HP. This is not a permanent raw-stat increase.",
+				"Swarm boosts Bug attacks at any HP in Flower Garden. Stages 1-2 give 1.5×, stages 3-4 give 1.8× and stage 5 gives 2×. On Forest and Grassy Field, the current condition instead gives that 1.5× offensive-stat multiplier to every attack, regardless of type or HP. This is not a permanent raw-stat increase.",
 			],
 			"riftdancer": [
 				"On its first successful field claim, starts Flower Garden stage 1 for five turns. An existing garden is left alone. The new garden grows each turn without extending its timer.",
@@ -13,10 +13,10 @@ export const ReviewedReferenceDetails = {
 	"forestterrain": {
 		"abilities": {
 			"swarm": [
-				"On Stage 1 Flower Garden, Bug attacks use 1.5× Attack or Special Attack at any HP. On Forest and Grassy Field, the current condition instead gives that 1.5× offensive-stat multiplier to every attack, regardless of type or HP. This is not a permanent raw-stat increase.",
+				"Swarm boosts Bug attacks at any HP in Flower Garden. Stages 1-2 give 1.5×, stages 3-4 give 1.8× and stage 5 gives 2×. On Forest and Grassy Field, the current condition instead gives that 1.5× offensive-stat multiplier to every attack, regardless of type or HP. This is not a permanent raw-stat increase.",
 			],
 			"leafguard": [
-				"Forest, Grassy Field and Stage 2 Flower Garden prevent major status and Yawn without requiring sun. This does not cure an existing status. Rest cannot inflict its required sleep while this protection applies; Utility Umbrella affects the weather alternative, not the field condition.",
+				"Forest, Grassy Field and Flower Garden stages 2-5 prevent major status and Yawn without requiring sun. This does not cure an existing status. Rest cannot inflict its required sleep while this protection applies; Utility Umbrella affects the weather alternative, not the field condition.",
 			],
 			"relentlesshunt": [
 				"Priority-boosted attacks gain 1.3× power only in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon's Den.",
@@ -58,13 +58,13 @@ export const ReviewedReferenceDetails = {
 	"grassyterrain": {
 		"abilities": {
 			"swarm": [
-				"On Stage 1 Flower Garden, Bug attacks use 1.5× Attack or Special Attack at any HP. On Forest and Grassy Field, the current condition instead gives that 1.5× offensive-stat multiplier to every attack, regardless of type or HP. This is not a permanent raw-stat increase.",
+				"Swarm boosts Bug attacks at any HP in Flower Garden. Stages 1-2 give 1.5×, stages 3-4 give 1.8× and stage 5 gives 2×. On Forest and Grassy Field, the current condition instead gives that 1.5× offensive-stat multiplier to every attack, regardless of type or HP. This is not a permanent raw-stat increase.",
 			],
 			"harvest": [
-				"At turn end with an empty item slot and a previously consumed Berry or field Seed, restoration is guaranteed on Grassy Field or Stage 2 Flower Garden. Other fields retain the ordinary 50% roll unless effective sun guarantees restoration. The holder must still be alive.",
+				"At turn end with an empty item slot and a previously consumed Berry or field Seed, restoration is guaranteed on Grassy Field or Flower Garden stages 2-5. Other fields retain the ordinary 50% roll unless effective sun guarantees restoration. The holder must still be alive.",
 			],
 			"leafguard": [
-				"Forest, Grassy Field and Stage 2 Flower Garden prevent major status and Yawn without requiring sun. This does not cure an existing status. Rest cannot inflict its required sleep while this protection applies; Utility Umbrella affects the weather alternative, not the field condition.",
+				"Forest, Grassy Field and Flower Garden stages 2-5 prevent major status and Yawn without requiring sun. This does not cure an existing status. Rest cannot inflict its required sleep while this protection applies; Utility Umbrella affects the weather alternative, not the field condition.",
 			],
 			"cottondown": [
 				"After an attack hits the holder, every other living active Pokémon loses two Speed stages on Bewitched Woods or Grassy Field instead of one. This includes allies; the holder is excluded. Usual stat-drop protections still apply.",
@@ -85,7 +85,7 @@ export const ReviewedReferenceDetails = {
 				"On entry, attempts to establish Grassy Field under the shared field/aura placement rules. The ordinary duration is five turns, extended to eight by Amplifield Rock.",
 			],
 			"overgrow": [
-				"On Grassy Field, Grass attacks use 1.5× Attack or Special Attack at any HP. Flower Garden Stage 2 permits the bonus at two-thirds HP or less; Stages 4 and 5 grant 1.8× and 2× respectively at any HP. Low HP does not stack an additional copy.",
+				"On Grassy Field, Grass attacks use 1.5× Attack or Special Attack at any HP. Flower Garden stage 2 permits the bonus at 67% HP or less. Stages 3, 4 and 5 grant 1.5×, 1.8× and 2× at any HP. Low HP does not stack an additional copy.",
 			],
 			"seedsower": [
 				"After being hit by a damaging attack, attempts to establish Grassy Field under the normal field-setting rules. It is not limited to contact moves.",
@@ -93,7 +93,7 @@ export const ReviewedReferenceDetails = {
 		},
 		"moves": {
 			"floralhealing": [
-				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stage 3; otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
+				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stages 3-5. Otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
 			],
 			"ingrain": [
 				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stages 2-3 heal 1/8 and stages 4-5 heal 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
@@ -141,17 +141,17 @@ export const ReviewedReferenceDetails = {
 	"flowergarden2": {
 		"abilities": {
 			"harvest": [
-				"At turn end with an empty item slot and a previously consumed Berry or field Seed, restoration is guaranteed on Grassy Field or Stage 2 Flower Garden. Other fields retain the ordinary 50% roll unless effective sun guarantees restoration. The holder must still be alive.",
+				"At turn end with an empty item slot and a previously consumed Berry or field Seed, restoration is guaranteed on Grassy Field or Flower Garden stages 2-5. Other fields retain the ordinary 50% roll unless effective sun guarantees restoration. The holder must still be alive.",
 			],
 			"leafguard": [
-				"Forest, Grassy Field and Stage 2 Flower Garden prevent major status and Yawn without requiring sun. This does not cure an existing status. Rest cannot inflict its required sleep while this protection applies; Utility Umbrella affects the weather alternative, not the field condition.",
+				"Forest, Grassy Field and Flower Garden stages 2-5 prevent major status and Yawn without requiring sun. This does not cure an existing status. Rest cannot inflict its required sleep while this protection applies; Utility Umbrella affects the weather alternative, not the field condition.",
 			],
 		},
 	},
 	"flowergarden4": {
 		"abilities": {
 			"chlorophyll": [
-				"Stage 4 Flower Garden doubles Speed without sun. The check names Stage 4 specifically; it is not a blanket bonus for every later garden stage. Effective sun can activate the ordinary weather branch.",
+				"Flower Garden stages 4-5 double Speed without sun. Effective sun can activate the ordinary weather branch.",
 			],
 		},
 	},
@@ -1076,7 +1076,7 @@ export const ReviewedReferenceDetails = {
 		},
 		"moves": {
 			"floralhealing": [
-				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stage 3; otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
+				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stages 3-5. Otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
 			],
 			"acidarmor": [
 				"Raises Defense by three stages on Corrosive Field, Corrosive Mist, Fairy Tale and Murkwater.",
@@ -1190,7 +1190,7 @@ export const ReviewedReferenceDetails = {
 		},
 		"moves": {
 			"sweetscent": [
-				"On Flower Garden stage 3, lowers Defense, Special Defense and evasion by one stage each. On Misty Field, lowers evasion by two and both defenses by one.",
+				"Lowers evasion by 2. At Flower Garden stages 3, 4 and 5, also lowers both defenses by 1, 2 or 3 respectively. On Misty Field, lowers evasion by two and both defenses by one.",
 			],
 			"aquaring": [
 				"Midnight Zone heals 1/8 maximum HP per turn and returns immediately. Misty, Swamp, Water Surface, Underwater and Murkwater first heal 1/8, then also receive the ordinary 1/16 heal: 3/16 total before rounding. The Water Surface/Underwater restoration message accompanies that first heal. Corrosive Mist instead deals 1/16 damage to non-Poison, non-Steel users; Poison and Steel users receive the normal 1/16 heal.",
@@ -1657,7 +1657,7 @@ export const ReviewedReferenceDetails = {
 				"On Big Top and Fairy Tale, raises Attack by three stages.",
 			],
 			"floralhealing": [
-				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stage 3; otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
+				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stages 3-5. Otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
 			],
 			"acidarmor": [
 				"Raises Defense by three stages on Corrosive Field, Corrosive Mist, Fairy Tale and Murkwater.",
@@ -2432,7 +2432,7 @@ export const ReviewedReferenceDetails = {
 		},
 		"moves": {
 			"floralhealing": [
-				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stage 3; otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
+				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stages 3-5. Otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
 			],
 			"acidarmor": [
 				"Raises Defense by three stages on Corrosive Field, Corrosive Mist, Fairy Tale and Murkwater.",
@@ -2725,10 +2725,10 @@ export const ReviewedReferenceDetails = {
 	"flowergarden3": {
 		"moves": {
 			"floralhealing": [
-				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stage 3; otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
+				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stages 3-5. Otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
 			],
 			"sweetscent": [
-				"On Flower Garden stage 3, lowers Defense, Special Defense and evasion by one stage each. On Misty Field, lowers evasion by two and both defenses by one.",
+				"Lowers evasion by 2. At Flower Garden stages 3, 4 and 5, also lowers both defenses by 1, 2 or 3 respectively. On Misty Field, lowers evasion by two and both defenses by one.",
 			],
 		},
 	},

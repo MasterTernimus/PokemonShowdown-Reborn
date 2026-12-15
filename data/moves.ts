@@ -6756,7 +6756,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, reflectable: 1, heal: 1, allyanim: 1, metronome: 1 },
 		onHit(target, source) {
 			let success = false;
-			if (this.field.isTerrain(['grassyterrain', 'fairytaleterrain', 'flowergarden3'])) {
+			if (this.field.isTerrain(['grassyterrain', 'fairytaleterrain']) || this.field.flowerGardenStage() >= 3) {
 				success = !!this.heal(this.modify(target.baseMaxhp, 1));
 			} else {
 				success = !!this.heal(Math.ceil(target.baseMaxhp * 0.5));
@@ -6790,10 +6790,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { distance: 1, metronome: 1 },
 		onHitField(t, source, move) {
 			const stage = this.field.flowerGardenStage();
-			if (stage === 2 || stage === 3) {
+			if (stage >= 2) {
+				const amount = stage >= 3 ? 2 : 1;
 				let success = false;
-				for (const target of this.getAllActive().filter(pokemon => pokemon.isAlly(source))) {
-					success = this.boost({ def: stage - 1, spd: stage - 1 }, target, source, move) || success;
+				for (const target of this.getAllActive()) {
+					if (target !== source && !target.hasType('Grass')) continue;
+					if (target.volatiles['maxguard'] && !this.runEvent('TryHit', target, source, move)) continue;
+					success = this.boost({ def: amount, spd: amount }, target, source, move) || success;
 				}
 				return success;
 			}
@@ -18061,11 +18064,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { distance: 1, nonsky: 1, metronome: 1 },
 		onHitField(target, source) {
-			const flowerGarden = this.field.isTerrain('flowergarden1');
+			const flowerGarden = this.field.flowerGardenStage();
 			const targets: Pokemon[] = [];
 			let anyAirborne = false;
 			for (const pokemon of this.getAllActive()) {
-				if (!pokemon.runImmunity('Ground')) {
+				if (!(flowerGarden && pokemon === source) && !pokemon.runImmunity('Ground')) {
 					this.add('-immune', pokemon);
 					anyAirborne = true;
 					continue;
@@ -18076,9 +18079,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				}
 			}
 			if (!targets.length && !anyAirborne) return false; // Fails when there are no grounded Grass types or airborne Pokemon
+			let success = false;
 			for (const pokemon of targets) {
-				this.boost({ atk: flowerGarden ? 2 : 1, spa: flowerGarden ? 2 : 1 }, pokemon, source);
+				success = this.boost({ atk: flowerGarden ? 2 : 1, spa: flowerGarden ? 2 : 1 }, pokemon, source) || success;
 			}
+			if (flowerGarden) return success;
 		},
 		target: "all",
 		type: "Ground",
@@ -18540,23 +18545,20 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onPrepareHit() {
+			const stage = this.field.flowerGardenStage();
+			if (stage) this.attrLastMove('[anim] ' + (stage === 1 ? 'Sweet Scent' : stage === 5 ? 'Petal Dance' : 'Petal Blizzard'));
 			if (this.field.isTerrain('mountainterrain')) this.attrLastMove('[anim] Rock Blast');
 			if (this.field.isTerrain('snowymountainterrain')) this.attrLastMove('[anim] Ice Ball');
 			if (this.field.isTerrain('volcanictopterrain')) this.attrLastMove('[anim] Flame Burst');
 			if (this.field.isTerrain('skyterrain')) this.attrLastMove('[anim] Wing Attack');
 		},
 		onModifyMove(move, pokemon) {
-			if (this.field.isTerrain('flowergarden5')) {
-				Object.assign(move, this.dex.getActiveMove('petaldance'));
-				move.target = 'allAdjacentFoes';
-				move.secondary = null;
-				move.secondaries = null;
-				return;
-			}
-			if (this.field.isTerrain('flowergarden1')) {
-				Object.assign(move, this.dex.getActiveMove('sweetscent'));
-				move.secondary = null;
-				move.secondaries = null;
+			const stage = this.field.flowerGardenStage();
+			if (stage) {
+				// One roll applies all of the garden's stat drops together.
+				const drop = stage === 5 ? -2 : -1;
+				const boosts = stage >= 3 ? { def: drop, spd: drop, evasion: drop } : { evasion: drop };
+				move.secondaries = [{ chance: 30, boosts }];
 				return;
 			}
 			const currentTerrain = this.field.terrain; // Assuming this gets the ID string
@@ -22063,8 +22065,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, reflectable: 1, mirror: 1, metronome: 1 },
 		onModifyMove(move) {
-			if (this.field.isTerrain('flowergarden3')) {
-				move.boosts = { def: -1, spd: -1, evasion: -1 };
+			const stage = this.field.flowerGardenStage();
+			if (stage >= 3) {
+				move.boosts = { def: 2 - stage, spd: 2 - stage, evasion: -2 };
 				return;
 			}
 			if (this.field.isTerrain('mistyterrain')) {

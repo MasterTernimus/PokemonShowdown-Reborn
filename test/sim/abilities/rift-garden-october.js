@@ -130,16 +130,20 @@ describe('Rift Garden lifetime and components', () => {
 		assert.equal(f.terrainState.duration, before);
 		assert(!f.terrainState.riftGarden);
 	});
-	it('ignition lowers the stage without refreshing the timer or removing Rift ownership', () => {
+	it('ignition and dousing each add the standard two-turn bonus', () => {
 		const [p] = setup();
 		const f = activate(p);
 		grow(p);
 		grow(p);
 		const before = f.terrainState.duration;
 		f.flowerGardenAfterMove(p, battle.dex.getActiveMove('heatwave'));
-		assert.equal(f.terrain, 'flowergarden1');
+		assert.equal(f.terrain, 'burningterrain');
 		assert(f.terrainState.riftGarden);
-		assert.equal(f.terrainState.duration, before);
+		f.douseFlowerGarden(p);
+		assert.equal(f.terrain, 'flowergarden3');
+		assert.equal(f.terrainState.duration, before + 4);
+		grow(p);
+		assert.equal(f.terrainState.duration, before + 4);
 	});
 	it('restores full Chlorophyll Speed conditions and retains Dancer copying without Opportunist', () => {
 		const [p, t] = setup();

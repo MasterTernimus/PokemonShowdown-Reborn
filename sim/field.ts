@@ -785,6 +785,9 @@ export class Field {
 			return false;
 		}
 		this.battle.eachEvent('WeatherChange', sourceEffect);
+		if (['raindance', 'primordialsea'].includes(status.id) && this.terrainState.gardenBurnStage) {
+			this.douseFlowerGarden(source || undefined);
+		}
 		if (this.isAura('frozenaura') && this.weather !== 'hail') this.auraState.hailTurns = 0;
 		return true;
 	}
@@ -1376,6 +1379,10 @@ export class Field {
 		const eclipseTransition = this.isEclipse() || !!prevTerrainState.purifiedEclipse;
 		const zMoveTerrain = !!prevTerrainState.zMoveTerrain;
 		const gardenBase = this.isFlowerGardenBase();
+		const riftGardenTransition =
+			!!prevTerrainState.riftGarden &&
+			gardenTransition &&
+			(/^flowergarden[1-5]$/.test(status.id) || status.id === 'burningterrain');
 		// Preserve the field actually frozen, even when older history remains below it.
 		const underlyingTerrain = status.id === 'icyterrain' ? this.terrain : undefined;
 		this.terrain = status.id;
@@ -1405,7 +1412,14 @@ export class Field {
 				{ previousTerrainState: prevTerrainState } :
 				{}),
 			gardenBase,
+			...(riftGardenTransition ? { riftGarden: true } : {}),
 			...(prevTerrainState.purifiedEclipse ? { purifiedEclipse: true } : {}),
+			...(gardenTransition && status.id === 'burningterrain' ?
+				{
+					gardenBurnStage: Number(prevTerrain.slice(-1)),
+					gardenBurnTurns: 0,
+				} :
+				{}),
 			...(underlyingTerrain ? { underlyingTerrain } : {}),
 		});
 		if (mistBallOverlay) {
@@ -1432,7 +1446,7 @@ export class Field {
 		if (mistBallOverlay) this.setTerrainDuration(this.terrainState.duration);
 		if (
 			!mistBallOverlay &&
-			(prevTerrainState.terrain_type === 'Base' || prevTerrainState.riftGarden || eclipseTransition)
+			(prevTerrainState.terrain_type === 'Base' || prevTerrainState.riftGarden || gardenTransition || eclipseTransition)
 		) {
 			this.terrainStack[0] = this.terrainState;
 		} else {
@@ -1776,7 +1790,45 @@ export class Field {
 		}
 	}
 
+	douseFlowerGarden(source?: Pokemon, grow = false) {
+		if (!this.terrainState.gardenBurnStage) return false;
+		const stage = Math.max(1, this.terrainState.gardenBurnStage - this.terrainState.gardenBurnTurns);
+		const changed = this.changeTerrain(`flowergarden${stage}`, source || null, null, true);
+		if (changed && grow && source) this.growFlowerGarden(source, this.battle.effect);
+		return changed;
+	}
+
 	flowerGardenAfterMove(source: Pokemon, move: ActiveMove) {
+		if (this.terrainState.gardenBurnStage) {
+			const dousing = [
+				'raindance',
+				'waterspout',
+				'watersport',
+				'defog',
+				'gust',
+				'winddance',
+				'airstreamassault',
+				'hurricane',
+				'muddywater',
+				'sandtomb',
+				'razorwind',
+				'sludgewave',
+				'sparklingaria',
+				'surf',
+				'waterpledge',
+				'hydrovortex',
+				'tailwind',
+				'twister',
+				'whirlwind',
+				'oceanicoperetta',
+				'continentalcrush',
+				'supersonicskystrike',
+				'gmaxwindrage',
+			];
+			if (dousing.includes(move.id))
+				this.douseFlowerGarden(source, ['raindance', 'waterspout', 'watersport'].includes(move.id));
+			return;
+		}
 		const stage = this.flowerGardenStage();
 		if (!stage) return;
 		if (
@@ -1810,11 +1862,15 @@ export class Field {
 				'lavaplume',
 				'firepledge',
 				'mindblown',
+				'incinerate',
 				'burningjealousy',
 				'infernooverdrive',
-			].includes(move.id)
+			].includes(move.id) &&
+			!this.isWeather(['raindance', 'primordialsea']) &&
+			!this.pseudoWeather.watersport &&
+			!this.battle.getAllActive().some(pokemon => pokemon.volatiles.watersport)
 		) {
-			if (this.changeTerrain(`flowergarden${stage - 2}`, source, move, true))
+			if (this.changeTerrain('burningterrain', source, move, true))
 				this.battle.add('-message', 'The garden caught fire!');
 		}
 	}

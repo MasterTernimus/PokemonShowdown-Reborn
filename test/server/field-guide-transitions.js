@@ -46,9 +46,11 @@ describe('Field Guide transition directions', () => {
 			const text = Object.values(entry.sections).flat().join(' ');
 			assert(text.includes('Nature Power: ' + (stage === 5 ? 'Petal Blizzard' : 'Growth')));
 			assert(text.includes('Synthetic Seed grants +1 Sp. Def and Ingrain'));
-			assert(!text.includes('changes the garden to Burning'));
+			assert(text.includes('Rototiller gives +2'));
+			assert(text.includes('Swarm boosts Bug attacks'));
+			assert(text.includes('Each completed turn costs one stage'));
 			const ignition = entry.transitions.outgoing.find(route => route.trigger.includes('Heat Wave'));
-			assert.equal(ignition?.to, stage >= 3 ? 'flowergarden' + (stage - 2) : undefined);
+			assert.equal(ignition?.to, stage >= 3 ? 'burningterrain' : undefined);
 		}
 	});
 });

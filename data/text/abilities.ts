@@ -317,7 +317,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	solarstride: {
 		name: 'Solar Stride',
-		desc: 'Full Chlorophyll, including the Flower Garden stage-four Speed boost. While sunlight is effective, damaging Electric attacks remove opposing Reflect, Light Screen and Aurora Veil before damage using normal screen-breaking rules. Does not bypass Protect or immunities, and grants no extra damage multiplier.',
+		desc: 'Full Chlorophyll, including the Flower Garden Speed boost at stages 4-5. While sunlight is effective, damaging Electric attacks remove opposing Reflect, Light Screen and Aurora Veil before damage using normal screen-breaking rules. Does not bypass Protect or immunities, and grants no extra damage multiplier.',
 		shortDesc:
 			'Chlorophyll; in effective sun, Electric attacks break opposing screens before damage.',
 	},
@@ -501,7 +501,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	fruitfulbough: {
 		name: 'Fruitful Bough',
-		desc: "Harvest: at each turn end, has a 50% chance to restore its last consumed Berry or eligible field seed if it has no item; always restores in sun, Grassy Terrain or Flower Garden 2. Consuming its own Berry heals each active ally by 1/8 of that ally's maximum HP once per turn. The holder receives only the Berry's normal benefit. Removed, stolen or restored items and consumed seeds do not trigger ally healing.",
+		desc: "Harvest: at each turn end, has a 50% chance to restore its last consumed Berry or eligible field seed if it has no item; always restores in sun, Grassy Terrain or Flower Garden stages 2-5. Consuming its own Berry heals each active ally by 1/8 of that ally's maximum HP once per turn. The holder receives only the Berry's normal benefit. Removed, stolen or restored items and consumed seeds do not trigger ally healing.",
 		shortDesc:
 			'Harvest; consuming its own Berry heals active allies 1/8 HP once/turn, excluding itself.',
 	},

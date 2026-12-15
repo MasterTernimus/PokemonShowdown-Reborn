@@ -39,13 +39,13 @@ describe('Field audit regressions', () => {
 		});
 	}
 	for (const stage of [3, 4, 5]) for (const [move, item] of [['surf', 'Waterium Z'], ['sparklingaria', 'Primarium Z']]) {
-		it(`${item} leaves Stage ${stage} ignition damage intact`, () => {
+		it(`${item} extinguishes a Stage ${stage} garden with its actual Z-Move`, () => {
 			const pokemon = setup('gen9flowergarden', { species: 'Primarina', moves: [move], item });
 			battle.field.changeTerrain(`flowergarden${stage}`, pokemon, null, true);
-			battle.field.flowerGardenAfterMove(pokemon, battle.dex.getActiveMove('heatwave'));
+			battle.field.changeTerrain('burningterrain', pokemon, null, true);
 			const start = battle.log.length;
 			battle.makeChoices('move 1 zmove', 'move celebrate');
-			assert.equal(battle.field.terrain, `flowergarden${stage - 2}`);
+			assert.equal(battle.field.terrain, `flowergarden${stage}`);
 			assert(battle.p2.active[0].hp < 10000);
 			assert(!battle.log.slice(start).some(line => line.includes('[from] Burning Terrain')));
 			assert(battle.log.slice(start).some(line => line.includes(item === 'Primarium Z' ? '|Oceanic Operetta|' : '|Hydro Vortex|')));

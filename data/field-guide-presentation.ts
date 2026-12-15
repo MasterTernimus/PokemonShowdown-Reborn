@@ -125,7 +125,8 @@ for (let stage = 1; stage <= 5; stage++) {
 		'Grow one stage → Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom. Ripen grows two stages when starting at stages 1–3. Maximum stage: 5.',
 		'Only Rift Dancer gardens grow automatically. Ongoing rain and sun do not add stages.',
 		'Shrink one stage → Cut, X-Scissor or Breaking Swipe. Acid Downpour resets the garden to stage 1.',
-		'Lose two stages immediately at stage 3 or higher → Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Burning Jealousy or Inferno Overdrive.',
+		'From stage 3, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy and Inferno Overdrive start Burning Terrain. Rain and Water Sport prevent ignition.',
+		'Each turn spent burning costs one stage. At stage 1 the garden returns as ash. Dousing restores the remaining stage. Rain Dance, Water Spout and Water Sport also grow it once.',
 	];
 }
 

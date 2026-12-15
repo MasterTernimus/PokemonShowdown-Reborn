@@ -79,13 +79,13 @@ for (let stage = 1; stage <= 5; stage++) {
 	const effects = [
 		'Growth and Rototiller raise Attack and Special Attack by 2; Flower Gift and Swarm activate.',
 		'Grass attacks gain 1.1x power. Cut gains 1.5x power, or 2x against Grass. Harvest and Leaf Guard activate; Ingrain healing doubles.',
-		'Grass attacks gain 1.3x, Bug and Fire attacks 1.5x, and flower moves 1.2x power. Flower Veil protects allies; the garden can ignite.',
+		'Grass attacks gain 1.3x, Bug and Fire attacks 1.5x, and flower moves 1.2x power. Flower Veil protects its holder and Grass allies; the garden can ignite.',
 		'Grass attacks gain 1.5x, Bug attacks 2x, Fire attacks 1.5x, and flower moves 1.5x power. Grass weaknesses are annulled; Ingrain healing is quadrupled.',
 		'Grass and Bug attacks gain 2x power; Fire attacks 1.5x and flower moves 1.5x. Grass weaknesses are annulled; eligible petal and powder moves hit both foes.',
 	];
 	FieldNotes[`flowergarden${stage}`] = [
 		`Flower Garden stage ${stage}/5. ${effects[stage - 1]}`,
-		`Growth raises Attack and Sp. Atk by ${stage < 3 ? 2 : 3} stages and advances the garden. ${stage > 1 ? 'Cut, X-Scissor and Breaking Swipe lower it one stage.' : 'Cut, X-Scissor and Breaking Swipe cannot lower it further.'} ${stage >= 3 ? 'Ignition immediately costs two stages.' : 'This stage cannot ignite.'} Auras are rejected.`,
+		`Growth raises Attack and Sp. Atk by ${stage < 3 ? 2 : 3} stages and advances the garden. ${stage > 1 ? 'Cut, X-Scissor and Breaking Swipe lower it one stage.' : 'Cut, X-Scissor and Breaking Swipe cannot lower it further.'} ${stage >= 3 ? 'Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused.' : 'This stage cannot ignite.'} Auras are rejected.`,
 	];
 }
 

@@ -411,6 +411,7 @@ export const Terrains: { [k: string]: TerrainData } = {
 			},
 			onAfterMove(source, target, move) {
 				const terrainEndMoves = ['defog', 'gust', 'winddance', 'airstreamassault', 'hurricane', 'muddywater', 'sandtomb', 'razorwind', 'sludgewave', 'sparklingaria', 'surf', 'waterpledge', 'watersport', 'waterspout', 'hydrovortex', 'tailwind', 'twister', 'whirlwind', 'oceanicoperetta', 'continentalcrush', 'supersonicskystrike', 'gmaxwindrage'];
+				if (this.field.terrainState.gardenBurnStage) return;
 				if (terrainEndMoves.includes(move.id)) {
 					this.field.restorePreviousTerrain(this.field.terrainState.prevTerrain || '');
 				}
@@ -437,11 +438,15 @@ export const Terrains: { [k: string]: TerrainData } = {
 			},
 			onFieldResidual() {
 				if (this.field.weather === 'raindance' || this.field.weather === 'sandstorm') {
+					if (this.field.terrainState.gardenBurnStage) {
+						if (this.field.isWeather('raindance')) this.field.douseFlowerGarden();
+						return;
+					}
 					this.field.restorePreviousTerrain(this.field.terrainState.prevTerrain || '');
 				}
 			},
 			onFieldStart() {
-				this.add('-fieldstart', 'Burning Terrain');
+				this.add('-fieldstart', 'Burning Terrain', ...(this.field.terrainState.gardenBurnStage ? ['[garden]'] : []));
 				if (this.field.isWeather('hail')) {
 					this.field.clearWeather();
 				}

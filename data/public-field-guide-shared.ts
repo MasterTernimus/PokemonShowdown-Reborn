@@ -330,12 +330,11 @@ export const FieldSecretPowerNotes: { [id: string]: string } = {
 		'Secret Power: separate 7.5% secondary rolls for paralysis, sleep, freeze/frostbite and burn. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
 	wastelandterrain:
 		'Secret Power: separate 7.5% secondary rolls for burn, paralysis, poison and freeze/frostbite. Normal secondary-effect and status protections apply; other move/ability modifiers can alter these chances.',
-	flowergarden1: 'Secret Power becomes Sweet Scent with its secondary effects removed.',
-	flowergarden5:
-		'Secret Power becomes Petal Dance aimed at all adjacent foes, with its secondary effects removed.',
-	flowergarden2: 'Secret Power has no additional effect here.',
-	flowergarden3: 'Secret Power has no additional effect here.',
-	flowergarden4: 'Secret Power has no additional effect here.',
+	flowergarden1: 'Secret Power has a 30% chance to lower evasion by 1.',
+	flowergarden2: 'Secret Power has a 30% chance to lower evasion by 1.',
+	flowergarden3: 'Secret Power has a 30% chance to lower Defense, Sp. Def and evasion by 1 together.',
+	flowergarden4: 'Secret Power has a 30% chance to lower Defense, Sp. Def and evasion by 1 together.',
+	flowergarden5: 'Secret Power has a 30% chance to lower Defense, Sp. Def and evasion by 2 together.',
 	snowyterrain: 'Secret Power has no additional effect here.',
 };
 export function appendSecretPowerGuide(sections: { [id: string]: { [section: string]: string[] } }) {

@@ -4660,7 +4660,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifySpe(spe, pokemon) {
 			if (
 				['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()) ||
-				this.field.isTerrain('flowergarden4')
+				this.field.flowerGardenStage() >= 4
 			) {
 				return this.chainModify(2);
 			}
@@ -5100,7 +5100,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				}
 				if (
 					this.field.isTerrain('bewitchedwoodsterrain') ||
-					this.field.isTerrain('grassyterrain')
+					this.field.isTerrain('grassyterrain') ||
+					this.field.flowerGardenStage() >= 2
 				) {
 					this.boost({ spe: -2 }, pokemon, target, null, true);
 				} else {
@@ -11145,7 +11146,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	flowerveil: {
 		onAnyModifyDamage(damage, source, target, move) {
 			if (skipPassiveComponent(this, this.effectState.target, 'flowerveil')) return;
-			if (this.field.isTerrain('flowergarden3') && target.isAlly(this.effectState.target))
+			const holder = this.effectState.target;
+			if (this.field.flowerGardenStage() >= 3 &&
+				(target === holder || (target.isAlly(holder) && target.hasType('Grass'))))
 				return this.chainModify(0.75);
 		},
 		onAllyTryBoost(boost, target, source, effect) {
@@ -12225,7 +12228,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (
 				this.field.isWeather(['sunnyday', 'desolateland']) ||
 				(this.effect.id === 'evergreen' && this.field.isWeather(['hail', 'snow'])) ||
-				this.field.isTerrain(['grassyterrain', 'flowergarden2']) ||
+				this.field.isTerrain('grassyterrain') || this.field.flowerGardenStage() >= 2 ||
 				this.randomChance(1, 2)
 			) {
 				if (
@@ -13883,7 +13886,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (skipPassiveComponent(this, this.effectState.target, 'leafguard')) return;
 			if (
 				['sunnyday', 'desolateland'].includes(target.effectiveWeather()) ||
-				this.field.isTerrain(['forestterrain', 'grassyterrain', 'flowergarden2'])
+				this.field.isTerrain(['forestterrain', 'grassyterrain']) || this.field.flowerGardenStage() >= 2
 			) {
 				if ((effect as Move)?.status) {
 					this.add('-immune', target, '[from] ability: Leaf Guard');
@@ -13896,7 +13899,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (
 				status.id === 'yawn' &&
 				(['sunnyday', 'desolateland'].includes(target.effectiveWeather()) ||
-					this.field.isTerrain(['forestterrain', 'grassyterrain', 'flowergarden2']))
+					this.field.isTerrain(['forestterrain', 'grassyterrain']) || this.field.flowerGardenStage() >= 2)
 			) {
 				this.add('-immune', target, '[from] ability: Leaf Guard');
 				return null;
@@ -15697,7 +15700,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (
 				move &&
 				this.movehasType(move, 'Grass') &&
-				(stage >= 4 || (stage === 2 && attacker.hp <= (attacker.maxhp * 2) / 3))
+				(stage >= 3 || (stage === 2 && attacker.hp <= Math.floor(attacker.maxhp * 0.67)))
 			) {
 				return this.chainModify(stage === 5 ? 2 : stage === 4 ? 1.8 : 1.5);
 			}
@@ -15719,7 +15722,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (
 				move &&
 				this.movehasType(move, 'Grass') &&
-				(stage >= 4 || (stage === 2 && attacker.hp <= (attacker.maxhp * 2) / 3))
+				(stage >= 3 || (stage === 2 && attacker.hp <= Math.floor(attacker.maxhp * 0.67)))
 			) {
 				return this.chainModify(stage === 5 ? 2 : stage === 4 ? 1.8 : 1.5);
 			}
@@ -19397,7 +19400,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onStart(pokemon) {
 			if (!claimAnomalyField(pokemon)) return;
 			pokemon.m.riftGardenUsed = true;
-			if (this.field.flowerGardenStage()) return;
+			if (this.field.flowerGardenStage() || this.field.terrainState.gardenBurnStage) return;
 			if (!this.field.setTerrain('flowergarden1', pokemon, this.effect, false, true)) return;
 			this.field.terrainState.riftGarden = true;
 			this.field.terrainState.permanent = false;
@@ -20852,12 +20855,13 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifyAtkPriority: 5,
 		onModifyAtk(atk, attacker, defender, move) {
 			if (skipPassiveComponent(this, this.effectState.target, 'swarm')) return;
+			const stage = this.field.flowerGardenStage();
+			const bug = move && this.movehasType(move, 'Bug');
+			if (stage && bug) return this.chainModify(stage === 5 ? 2 : stage >= 3 ? 1.8 : 1.5);
 			if (
-				(move &&
-					this.movehasType(move, 'Bug') &&
-					(attacker.hp <= attacker.maxhp / 3 || this.field.isTerrain('flowergarden1'))) ||
-					this.field.isTerrain('grassyterrain') ||
-					this.field.isTerrain('forestterrain')
+				(bug && attacker.hp <= attacker.maxhp / 3) ||
+				this.field.isTerrain('grassyterrain') ||
+				this.field.isTerrain('forestterrain')
 			) {
 				this.debug('Swarm boost');
 				return this.chainModify(1.5);
@@ -20866,12 +20870,13 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifySpAPriority: 5,
 		onModifySpA(atk, attacker, defender, move) {
 			if (skipPassiveComponent(this, this.effectState.target, 'swarm')) return;
+			const stage = this.field.flowerGardenStage();
+			const bug = move && this.movehasType(move, 'Bug');
+			if (stage && bug) return this.chainModify(stage === 5 ? 2 : stage >= 3 ? 1.8 : 1.5);
 			if (
-				(move &&
-					this.movehasType(move, 'Bug') &&
-					(attacker.hp <= attacker.maxhp / 3 || this.field.isTerrain('flowergarden1'))) ||
-					this.field.isTerrain('grassyterrain') ||
-					this.field.isTerrain('forestterrain')
+				(bug && attacker.hp <= attacker.maxhp / 3) ||
+				this.field.isTerrain('grassyterrain') ||
+				this.field.isTerrain('forestterrain')
 			) {
 				this.debug('Swarm boost');
 				return this.chainModify(1.5);

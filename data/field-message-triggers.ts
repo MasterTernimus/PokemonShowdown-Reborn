@@ -127,22 +127,22 @@ Object.assign(FieldMessageTriggers, {
 	],
 	"flowergarden1": [
 		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
-		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
+		"“The garden caught fire!” — a stage 3 or higher garden became Burning Terrain. Each completed turn costs one stage until doused or reduced to stage 1.",
 	],
 	"flowergarden2": [
 		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
-		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
+		"“The garden caught fire!” — a stage 3 or higher garden became Burning Terrain. Each completed turn costs one stage until doused or reduced to stage 1.",
 	],
 	"flowergarden3": [
 		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
-		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
+		"“The garden caught fire!” — a stage 3 or higher garden became Burning Terrain. Each completed turn costs one stage until doused or reduced to stage 1.",
 	],
 	"flowergarden4": [
 		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
-		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
+		"“The garden caught fire!” — a stage 3 or higher garden became Burning Terrain. Each completed turn costs one stage until doused or reduced to stage 1.",
 	],
 	"flowergarden5": [
 		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
-		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
+		"“The garden caught fire!” — a stage 3 or higher garden became Burning Terrain. Each completed turn costs one stage until doused or reduced to stage 1.",
 	],
 });

@@ -143,9 +143,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Moves ignore bypassable abilities; Redirects/absorbs Electric for +1 Attack and Sp. Atk; 30% contact paralysis; 60% on electric fields.',
 	},
 	verdantedge: {
-		desc: 'Doubles Speed in sun or Stage 4 Flower Garden. Slicing moves have 1.5x power, except on Cold Eclipse. Defense is 1.5x on Grassy and Forest fields. On Corrosive, loses 1/8 max HP each turn unless Poison- or Steel-type.',
+		desc: 'Doubles Speed in sun or Flower Garden stages 4-5. Slicing moves have 1.5x power, except on Cold Eclipse. Defense is 1.5x on Grassy and Forest fields. On Corrosive, loses 1/8 max HP each turn unless Poison- or Steel-type.',
 		shortDesc:
-			'Double Speed in sun or Stage 4 Flower Garden; Slicing moves have 1.5x power except on Cold Eclipse; 1.5x Defense on Grassy/Forest; Corrosive damages non-Poison/Steel.',
+			'Double Speed in sun or Flower Garden stages 4-5; Slicing moves have 1.5x power except on Cold Eclipse; 1.5x Defense on Grassy/Forest; Corrosive damages non-Poison/Steel.',
 	},
 	permafrost: {
 		desc: 'Contact attackers have a 30% chance of frostbite. Heals 1/16 max HP each turn in hail or snow, or on Icy, Snowy Mountain and Cold Eclipse without those weathers; hail on Cold Eclipse heals 1/8 instead. Immune to hail damage. Takes half damage from special attacks and is immune to hail damage. Mirror Arena entry gives +2 evasion. Icy and Snowy Mountain neutralize weaknesses from its Ice typing. Cold Eclipse doubles Defense. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast.',
@@ -592,8 +592,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'No sleep; rain heals 1/8 HP per turn, sun costs 1/8; move KOs give +1 Attack.',
 	},
 	chlorophyll: {
-		desc: 'Doubles Speed in sun or Stage 4 Flower Garden.',
-		shortDesc: 'Double Speed in sun or Stage 4 Flower Garden.',
+		desc: 'Doubles Speed in sun or Flower Garden stages 4-5.',
+		shortDesc: 'Double Speed in sun or Flower Garden stages 4-5.',
 	},
 	solarbud: {
 		desc: 'Once per entry, finishing a turn in effective sun stores one bud. The next Grass attack dealing HP damage to a foe consumes it to cure status and restore 1/8 max HP.',
@@ -1334,7 +1334,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: '1.5x Attack while statused; ignores burn attack penalty.',
 	},
 	harvest: {
-		desc: 'At turn end with an empty item slot, has a 50% chance to restore its last consumed Berry or field seed. Guaranteed in sun or on Grassy Field and Stage 2 Flower Garden.',
+		desc: 'At turn end with an empty item slot, has a 50% chance to restore its last consumed Berry or field seed. Guaranteed in sun or on Grassy Field and Flower Garden stages 2-5.',
 		shortDesc: '50% chance to restore a consumed Berry/seed each turn.',
 	},
 	swornduty: {
@@ -1402,7 +1402,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; Crossing half HP from an attack gives +1 Attack/Sp. Atk — once per battle, Draco Meteor clears its negative stat stages.',
 	},
 	orchardbond: {
-		desc: "Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. At turn end with an empty item slot, has a 50% chance to restore its last consumed Berry or field seed. Guaranteed in sun or on Grassy Field and Stage 2 Flower Garden.",
+		desc: "Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. At turn end with an empty item slot, has a 50% chance to restore its last consumed Berry or field seed. Guaranteed in sun or on Grassy Field and Flower Garden stages 2-5.",
 		shortDesc:
 			'Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; 50% chance to restore a consumed Berry/seed each turn.',
 	},
@@ -1788,9 +1788,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Double Speed in sand or sandy fields; no sand damage.',
 	},
 	solarrush: {
-		desc: 'Doubles Speed in sandstorm or on Desert and Ashen Beach. Immune to sandstorm damage. Doubles Speed in sun or Stage 4 Flower Garden.',
+		desc: 'Doubles Speed in sandstorm or on Desert and Ashen Beach. Immune to sandstorm damage. Doubles Speed in sun or Flower Garden stages 4-5.',
 		shortDesc:
-			'Double Speed in sand or sandy fields; no sand damage; Double Speed in sun or Stage 4 Flower Garden.',
+			'Double Speed in sand or sandy fields; no sand damage; Double Speed in sun or Flower Garden stages 4-5.',
 	},
 	sandstream: {
 		desc: 'On entry, summons sandstorm for 5 turns, or 8 with Smooth Rock.',
@@ -1997,7 +1997,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'At 1/3 or less of its max HP, its offensive stat is 1.5x with Grass attacks.',
 	},
 	riftdancer: {
-		desc: "Doubles Speed in sun or Stage 4 Flower Garden. Copies other Pokemon's dance moves. Grass attacks use 1.5x attacking stats at 1/3 HP or less; Flower Garden stage 2 raises the HP threshold to 2/3, stage 4 gives 1.8x at any HP and stage 5 gives 2x. Grassy Terrain gives 1.5x attacking stats for all attacks. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Changing stages keeps the same timer. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.",
+		desc: "Doubles Speed in sun or Flower Garden stages 4-5. Copies other Pokemon's dance moves. Grass attacks use 1.5x attacking stats at 1/3 HP or less; In Flower Garden, stage 2 raises the threshold to 67% HP. At any HP, stages 3, 4 and 5 give 1.5x, 1.8x and 2x respectively. Grassy Terrain gives 1.5x attacking stats for all attacks. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Changing stages keeps the same timer. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.",
 		shortDesc:
 			'Sun Speed boost; copies dances; stronger Grass moves; once-battle half-HP guard and growing Flower Garden.',
 	},
@@ -2648,9 +2648,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Inner Focus; surviving a foe HP-damaging move once per entry powers the next Electric attack by 1.5x.',
 	},
 	pollenengine: {
-		desc: 'Doubles Speed in sun or Stage 4 Flower Garden. Once per turn, successfully hitting a foe with a powder move or damaging Grass move heals itself and adjacent allies by 1/16 max HP, or 1/8 in sunlight.',
+		desc: 'Doubles Speed in sun or Flower Garden stages 4-5. Once per turn, successfully hitting a foe with a powder move or damaging Grass move heals itself and adjacent allies by 1/16 max HP, or 1/8 in sunlight.',
 		shortDesc:
-			'Double Speed in sun or Stage 4 Flower Garden — Grass or powder hits heal it and its allies, more in sun.',
+			'Double Speed in sun or Flower Garden stages 4-5 — Grass or powder hits heal it and its allies, more in sun.',
 	},
 	titanpincer: {
 		desc: 'Other Pokemon cannot lower its Attack. Crabhammer and physical Steel-type moves use its Defense instead of Attack when its Defense is higher.',
@@ -3020,7 +3020,7 @@ AbilityDescriptionOverrides.nightwatch = {
 };
 
 AbilityDescriptionOverrides.fruitfulbough = {
-	desc: "Harvest: at each turn end, has a 50% chance to restore its last consumed Berry or eligible field seed if it has no item; always restores in sun, Grassy Terrain or Flower Garden 2. Consuming its own Berry heals each active ally by 1/8 of that ally's maximum HP once per turn. The holder receives only the Berry's normal benefit. Removed, stolen or restored items and consumed seeds do not trigger ally healing.",
+	desc: "Harvest: at each turn end, has a 50% chance to restore its last consumed Berry or eligible field seed if it has no item; always restores in sun, Grassy Terrain or Flower Garden stages 2-5. Consuming its own Berry heals each active ally by 1/8 of that ally's maximum HP once per turn. The holder receives only the Berry's normal benefit. Removed, stolen or restored items and consumed seeds do not trigger ally healing.",
 	shortDesc:
 		'Harvest; consuming its own Berry heals active allies 1/8 HP once/turn, excluding itself.',
 };
@@ -3251,7 +3251,7 @@ AbilityDescriptionOverrides.hydroelectric = {
 };
 
 AbilityDescriptionOverrides.solarstride = {
-	desc: 'Full Chlorophyll, including the Flower Garden stage-four Speed boost. While sunlight is effective, damaging Electric attacks remove opposing Reflect, Light Screen and Aurora Veil before damage using normal screen-breaking rules. Does not bypass Protect or immunities, and grants no extra damage multiplier.',
+	desc: 'Full Chlorophyll, including the Flower Garden Speed boost at stages 4-5. While sunlight is effective, damaging Electric attacks remove opposing Reflect, Light Screen and Aurora Veil before damage using normal screen-breaking rules. Does not bypass Protect or immunities, and grants no extra damage multiplier.',
 	shortDesc: 'Chlorophyll; in effective sun, Electric attacks break opposing screens before damage.',
 };
 
@@ -5014,7 +5014,7 @@ AbilityDescriptionOverrides.cosmicanalysis = {
 
 AbilityDescriptionOverrides.evergreen = {
 	shortDesc: 'Harvest also guarantees recovery in hail or snow.',
-	desc: 'At turn end, restores its last consumed Berry or field Seed if its item slot is empty. The chance is 50%, or 100% in sun, harsh sun, hail, snow, Grassy Field or Flower Garden stage 2.',
+	desc: 'At turn end, restores its last consumed Berry or field Seed if its item slot is empty. The chance is 50%, or 100% in sun, harsh sun, hail, snow, Grassy Field or Flower Garden stages 2-5.',
 };
 AbilityDescriptionOverrides.scavenger = {
 	shortDesc: 'Another active Pokemon faints: heals 1/4 max HP, once per turn.',

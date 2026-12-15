@@ -15,8 +15,8 @@ export function updateStarterBoostIndicators(pokemon: Pokemon) {
 		overgrow:
 			lowHP ||
 			field.isTerrain('grassyterrain') ||
-			garden >= 4 ||
-			(garden === 2 && pokemon.hp <= (pokemon.maxhp * 2) / 3),
+			garden >= 3 ||
+			(garden === 2 && pokemon.hp <= Math.floor(pokemon.maxhp * 0.67)),
 	};
 	for (const id of ['blaze', 'torrent', 'overgrow'] as const) {
 		const marker = `${id}active`;

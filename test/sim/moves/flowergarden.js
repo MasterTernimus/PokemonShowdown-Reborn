@@ -29,12 +29,11 @@ describe('Flower Garden Stage 1', () => {
 			assert.equal(target.boosts.atk, move === 'rototiller' ? 2 : 0);
 		});
 	}
-	it('Secret Power becomes Sweet Scent, deals no damage, and spends its own PP', () => {
+	it('Secret Power deals damage and spends its own PP', () => {
 		const [user, target] = setup('secretpower');
 		const pp = user.moveSlots[0].pp;
 		battle.makeChoices();
-		assert.equal(target.hp, target.maxhp);
-		assert.equal(target.boosts.evasion, -2);
+		assert(target.hp < target.maxhp);
 		assert.equal(target.status, '');
 		assert.equal(user.moveSlots[0].pp, pp - 1);
 	});

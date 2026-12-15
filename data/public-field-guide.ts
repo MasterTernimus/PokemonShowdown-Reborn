@@ -309,28 +309,49 @@ const gardenTransitions = [
 	'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport and Bloom Doom grow the garden once. Ripen doubles growth, capped at stage 5.',
 	'Ongoing sun and rain do not grow the garden. Only Rift Dancer gardens grow at turn end. Stage changes keep the same timer.',
 	'Cut, X-Scissor and Breaking Swipe lower the garden by one stage. Acid Downpour resets it to stage 1.',
-	'From stage 3, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Burning Jealousy and Inferno Overdrive immediately remove two stages.',
+	'From stage 3, ignition starts Burning Terrain unless rain or Water Sport prevents it. Each completed turn costs one stage. Dousing restores what remains, down to stage 1.',
 ];
-const gardenAbilities = [
+const gardenAbilities = (stage: number) => [
 	'Drizzle, Drought, Flower Gift, Flower Veil, Orichalcum Pulse, Mega Sol, Searing Petals, Grassy Surge, Forest Surge, Grand Rhythm, Pollen Bloom, Toxic Bloom and Ancient Bloom grow the garden once per entrant.',
 	'Seed Sower grows the garden when hit. Flower Gift works at every stage.',
+	`Swarm boosts Bug attacks by ${stage === 5 ? 2 : stage >= 3 ? 1.8 : 1.5}× at any HP.`,
+	...(stage >= 2 ? [
+		'Harvest always restores eligible Berries and seeds. Leaf Guard prevents status and Yawn. Cotton Down lowers Speed by 2.',
+		stage === 2 ? 'Overgrow boosts Grass attacks by 1.5× at 67% HP or less.' :
+		`Overgrow boosts Grass attacks by ${stage === 5 ? 2 : stage === 4 ? 1.8 : 1.5}× at any HP.`,
+	] : []),
+	...(stage >= 3 ? ['Flower Veil reduces damage to the holder and its Grass allies by 25%.'] : []),
+	...(stage >= 4 ? ['Chlorophyll doubles Speed without sunlight.'] : []),
+];
+const gardenMoves = (stage: number) => [
+	'Rototiller gives +2 Attack and Sp. Atk to the user and all grounded Grass types.',
+	`Growth gives +${stage >= 3 ? 3 : 2} Attack and Sp. Atk. Ingrain heals 1/${stage >= 4 ? 4 : stage >= 2 ? 8 : 16} maximum HP each turn.`,
+	stage === 1 ? 'Flower Shield gives Grass types +1 Defense.' :
+	`Flower Shield gives the user and all Grass types +${stage >= 3 ? 2 : 1} Defense and Sp. Def.`,
+	...(stage >= 3 ? [
+		`Sweet Scent lowers evasion by 2 and both defenses by ${stage - 2}. Floral Healing restores full HP.`,
+		`Infestation deals 1/${stage === 5 ? 3 : stage === 4 ? 4 : 6} maximum HP each turn.`,
+	] : []),
 ];
 ReviewedFieldGuide.flowergarden1 = {
 	'Boosts and general effects': [
 		'Primary Grass attacks have a 1x modifier and primary Bug attacks have a 1x modifier. Named modifiers can stack; adaptive field modifiers apply.',
 	],
-	Moves: [],
+	Moves: gardenMoves(1),
 	Transitions: gardenTransitions,
-	Abilities: gardenAbilities,
+	Abilities: gardenAbilities(1),
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 ReviewedFieldGuide.flowergarden2 = {
 	'Boosts and general effects': [
 		'Primary Grass attacks have a 1.1x modifier and primary Bug attacks have a 1x modifier. Named modifiers can stack; adaptive field modifiers apply.',
 	],
-	Moves: ['Cut gains 2x power against Grass targets, otherwise 1.5x.'],
+	Moves: [
+		...gardenMoves(2),
+		'Cut gains 2x power against Grass targets, otherwise 1.5x.',
+	],
 	Transitions: gardenTransitions,
-	Abilities: gardenAbilities,
+	Abilities: gardenAbilities(2),
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 ReviewedFieldGuide.flowergarden3 = {
@@ -339,11 +360,12 @@ ReviewedFieldGuide.flowergarden3 = {
 		'Primary Fire attacks gain 1.5x power.',
 	],
 	Moves: [
+		...gardenMoves(3),
 		'Cut gains 2x power against Grass targets, otherwise 1.5x.',
 		'Fleur Cannon, Flower Trick, Petal Blizzard, Petal Dance and Springtide Storm gain 1.2x named power.',
 	],
 	Transitions: gardenTransitions,
-	Abilities: gardenAbilities,
+	Abilities: gardenAbilities(3),
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 ReviewedFieldGuide.flowergarden4 = {
@@ -353,11 +375,12 @@ ReviewedFieldGuide.flowergarden4 = {
 		'Super-effective interactions against Grass typing become neutral for that typing. This does not remove weaknesses contributed by the other type. Grassy Glide gains one priority level.',
 	],
 	Moves: [
+		...gardenMoves(4),
 		'Cut gains 2x power against Grass targets, otherwise 1.5x.',
 		'Fleur Cannon, Flower Trick, Petal Blizzard, Petal Dance and Springtide Storm gain 1.5x named power.',
 	],
 	Transitions: gardenTransitions,
-	Abilities: gardenAbilities,
+	Abilities: gardenAbilities(4),
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 ReviewedFieldGuide.flowergarden5 = {
@@ -367,12 +390,13 @@ ReviewedFieldGuide.flowergarden5 = {
 		'Super-effective interactions against Grass typing become neutral for that typing. This does not remove weaknesses contributed by the other type. Grassy Glide gains one priority level.',
 	],
 	Moves: [
+		...gardenMoves(5),
 		'Cut gains 2x power against Grass targets, otherwise 1.5x.',
 		'Fleur Cannon, Flower Trick, Petal Blizzard, Petal Dance and Springtide Storm gain 1.5x named power.',
 		'Petal Dance and Petal Blizzard target all adjacent foes. Powder moves other than Rage Powder also gain that targeting when their original target is normal, adjacent foe, random normal or all adjacent.',
 	],
 	Transitions: gardenTransitions,
-	Abilities: gardenAbilities,
+	Abilities: gardenAbilities(5),
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 
@@ -535,7 +559,7 @@ Object.assign(ReviewedFieldGuide, {
 		],
 		Transitions: [
 			'Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Muddy Water, Sand Tomb, Razor Wind, Sludge Wave, Sparkling Aria, Surf, Water Pledge, Water Sport, Water Spout, Hydro Vortex, Tailwind, Twister, Whirlwind, Continental Crush, Supersonic Skystrike and G-Max Wind Rage restore the previous field or clear Burning. Oceanic Operetta is misspelled in this rule; its clearing behavior still needs verification.',
-			'Ordinary rain or sandstorm also restores the previous field or clears Burning at field residual.',
+			'Ordinary rain or sandstorm clears ordinary Burning Terrain at turn end. Sandstorm does not douse a burning garden. Dousing a garden restores its original stage minus turns spent burning, down to stage 1.',
 		],
 	},
 	corrosiveterrain: {

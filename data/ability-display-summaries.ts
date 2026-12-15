@@ -277,7 +277,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'20%/40% less attack damage; one survival roll; heals each turn; +1 accuracy; 1.5x tail power.',
 	breakwater: 'Water-field Speed boost; first qualifying physical Water hit clears own hazards.',
 	relentlesshunt: 'Moves <=60 BP gain +1 priority; 1.3x power in 10 listed fields.',
-	solarrush: 'No sand damage; Double Speed in sun or Stage 4 Flower Garden.',
+	solarrush: 'No sand damage; Double Speed in sun or Flower Garden stages 4-5.',
 	safeharbor: 'No hail damage; water-field healing; Cures status each turn in rain or water fields.',
 	seablessing: '1.5x Def/SpD; entry heals self/allies 1/4.',
 	schooling: 'Changes form with HP and water fields; its School form gains the listed components.',

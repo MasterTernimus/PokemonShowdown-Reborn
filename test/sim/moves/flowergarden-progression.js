@@ -15,6 +15,81 @@ describe('Flower Garden progression', () => {
 		return battle.p1.active[0];
 	}
 	for (const stage of [1, 2, 3, 4, 5]) {
+		it('Swarm scales physical and special Bug attacks at Stage ' + stage, () => {
+			const user = setup(stage, { ability: 'Swarm' });
+			const foe = battle.p2.active[0];
+			for (const [stat, attack] of [['ModifyAtk', 'xscissor'], ['ModifySpA', 'bugbuzz']]) {
+				const move = battle.dex.getActiveMove(attack);
+				assert.equal(battle.runEvent(stat, user, foe, move, 1000), [1500, 1500, 1800, 1800, 2000][stage - 1]);
+				assert.equal(battle.runEvent(stat, user, foe, battle.dex.getActiveMove('tackle'), 1000), 1000);
+			}
+		});
+		it('Secret Power rolls one set of drops without changing attack at Stage ' + stage, () => {
+			const user = setup(stage, { moves: ['secretpower'] });
+			const foe = battle.p2.active[0];
+			const move = battle.dex.getActiveMove('secretpower');
+			battle.runEvent('ModifyMove', user, foe, move, move);
+			assert.equal(move.secondaries.length, 1);
+			assert.equal(move.secondaries[0].chance, 30);
+			battle.randomChance = () => true;
+			battle.makeChoices();
+			assert(foe.hp < foe.maxhp);
+			assert(!user.volatiles.lockedmove);
+			assert.equal(foe.boosts.evasion, stage === 5 ? -2 : -1);
+			assert.equal(foe.boosts.def, stage >= 3 ? foe.boosts.evasion : 0);
+			assert.equal(foe.boosts.spd, foe.boosts.def);
+		});
+		it('Rototiller boosts even a flying user at Stage ' + stage, () => {
+			const user = setup(stage, { moves: ['rototiller'], ability: 'Levitate' });
+			battle.makeChoices();
+			assert.equal(user.boosts.atk, 2);
+			assert.equal(user.boosts.spa, 2);
+			assert.equal(battle.field.flowerGardenStage(), Math.min(5, stage + 1));
+		});
+		it('Sweet Scent scales both defensive drops at Stage ' + stage, () => {
+			setup(stage, { moves: ['sweetscent'] });
+			battle.makeChoices();
+			const foe = battle.p2.active[0];
+			assert.equal(foe.boosts.evasion, -2);
+			assert.equal(foe.boosts.def, Math.min(0, 2 - stage));
+			assert.equal(foe.boosts.spd, foe.boosts.def);
+		});
+		it('Cotton Down applies the correct Speed drop at Stage ' + stage, () => {
+			setup(stage, { ability: 'Cotton Down' }, { moves: ['tackle'] });
+			battle.makeChoices();
+			assert.equal(battle.p2.active[0].boosts.spe, stage >= 2 ? -2 : -1);
+		});
+		if (stage >= 2) {
+			it('Harvest and Leaf Guard stay active at Stage ' + stage, () => {
+				const user = setup(stage, { ability: 'Leaf Guard' });
+				assert.equal(user.trySetStatus('psn'), false);
+				assert(!user.addVolatile('yawn', battle.p2.active[0]));
+				user.setAbility('Harvest');
+				user.lastItem = 'oranberry';
+				battle.randomChance = () => false;
+				battle.makeChoices();
+				assert.equal(user.item, 'oranberry');
+			});
+		}
+		if (stage >= 3) {
+			it('Floral Healing fully restores HP at Stage ' + stage, () => {
+				setup(stage, { moves: ['floralhealing'] });
+				const foe = battle.p2.active[0];
+				foe.hp = 1;
+				battle.makeChoices();
+				assert.equal(foe.hp, foe.maxhp);
+			});
+			it('burning loses one stage per completed turn from Stage ' + stage, () => {
+				const user = setup(stage, { moves: ['incinerate', 'splash'] });
+				battle.makeChoices('move incinerate', 'move splash');
+				assert.equal(battle.field.terrain, 'burningterrain');
+				assert.equal(battle.field.terrainState.gardenBurnTurns, 1);
+				assert(user.hp < user.maxhp);
+				for (let turns = 2; turns < stage; turns++) battle.makeChoices('move splash', 'move splash');
+				assert.equal(battle.field.terrain, 'flowergarden1');
+				assert.equal(battle.field.terrainStack.length, 1);
+			});
+		}
 		it('Nature Power calls the correct move at Stage ' + stage, () => {
 			const user = setup(stage, { moves: ['naturepower'] });
 			const state = battle.field.terrainState;

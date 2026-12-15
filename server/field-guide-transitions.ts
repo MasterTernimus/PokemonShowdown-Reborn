@@ -109,7 +109,7 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 	add('grassyterrain', 'snowyterrain', 'Blizzard, Avalanche, Subzero Slammer', '1 successful use', 'Snowy lasts 5 turns.');
 	add('grassyterrain', 'snowyterrain', 'Powder Snow', '2 successful uses', 'Snowy lasts 5 turns.');
 	add('burningterrain', 'previous', dousing, '1 use', 'Restores the field underneath; otherwise clears Burning. A garden returns with its stage reduced by the turns spent burning.');
-	add('burningterrain', 'previous', 'Ordinary rain or sandstorm', 'At turn end');
+	add('burningterrain', 'previous', 'Ordinary rain or sandstorm', 'At turn end', 'Only rain douses a burning garden. Sandstorm leaves it burning.');
 	add('swampterrain', 'previous', 'Sun (+1 per turn), harsh sun (+3)', '3 drying points', 'Restores the field underneath; otherwise clears Swamp.');
 	add('holyterrain', 'hauntedterrain', ghosts, '1 use', 'Neutralization prevents this.');
 	add('hauntedterrain', 'holyterrain', 'Origin Pulse, Purify, Sacred Fire, Dazzling Gleam, Flash');
@@ -168,9 +168,9 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 			add(field, 'flowergarden1', 'Acid Downpour');
 		}
 		if (stage >= 3) {
-			add(field, `flowergarden${stage - 2}`,
-				'Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Burning Jealousy, Inferno Overdrive',
-				'1 successful use', 'Loses two stages immediately.');
+			add(field, 'burningterrain',
+				'Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy, Inferno Overdrive',
+				'1 successful use', 'Rain and Water Sport prevent ignition. Lose one stage per turn spent burning.');
 		}
 	}
 	return routes;
