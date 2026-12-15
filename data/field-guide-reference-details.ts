@@ -436,11 +436,11 @@ const summitTailwind = [
 CheckedFieldReferences.skyterrain = {
 	moves: {
 		tailwind: ['Tailwind lasts 8 turns and sets Strong Winds for 8 turns. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects.'],
-		snowscape: ['Starts snow for 8 turns.'],
+		snowscape: ['Starts hail for 8 turns.'],
 	},
 };
 CheckedFieldReferences.volcanictopterrain = {
-	moves: { tailwind: summitTailwind, snowscape: ['Snow cannot start here.'] },
+	moves: { tailwind: summitTailwind, snowscape: ['Hail cannot start here.'] },
 };
 CheckedFieldReferences.snowymountainterrain ??= {};
 Object.assign(CheckedFieldReferences.snowymountainterrain, {
@@ -457,7 +457,7 @@ Object.assign(CheckedFieldReferences.snowymountainterrain, {
 		bleakwindstorm: ['Strong Winds give 1.5× for the named move and 1.5× for special Flying, alongside the field’s Flying bonus.'],
 		wildboltstorm: ['Strong Winds give 1.5× for the named move.'],
 		tailwind: summitTailwind,
-		snowscape: ['Starts snow for 8 turns.'],
+		snowscape: ['Starts hail for 8 turns.'],
 	},
 	items: {
 		...CheckedFieldReferences.snowymountainterrain.items,

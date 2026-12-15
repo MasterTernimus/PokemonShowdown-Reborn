@@ -2081,6 +2081,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		effectType: 'Weather',
 		duration: 5,
 		durationCallback(source, target, effect) {
+			if (effect?.id === 'monarchofice') return 3;
 			if (this.field.isTerrain(['snowymountainterrain', 'skyterrain'])) return 8;
 			if (effect?.id === 'climatereserve' && effect.effectType === 'Ability') return 5;
 			if (this.field.isTerrain('fairytaleterrain')) return 0;
@@ -2129,7 +2130,8 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			}
 		},
 		onFieldStart(field, source, effect) {
-			const turns = this.field.isTerrain(['skyterrain', 'snowymountainterrain']) ? ['[turns] 8'] : [];
+			const turns = effect?.id === 'monarchofice' ? ['[turns] 3'] :
+				this.field.isTerrain(['skyterrain', 'snowymountainterrain']) ? ['[turns] 8'] : [];
 			if (effect?.effectType === 'Ability') {
 				if (this.gen <= 5) this.effectState.duration = 0;
 				this.add('-weather', 'Hail', '[from] ability: ' + effect.name, `[of] ${source}`, ...turns);
@@ -2164,8 +2166,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		effectType: 'Weather',
 		duration: 5,
 		durationCallback(source, target, effect) {
-			if (effect?.id === 'frozenpromise') return 5;
-			if (effect?.id === 'monarchofice') return 3;
 			if (this.field.isTerrain(['snowymountainterrain', 'skyterrain'])) return 8;
 			if (source?.hasItem('icyrock')) {
 				return 8;
@@ -2182,8 +2182,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			}
 		},
 		onFieldStart(field, source, effect) {
-			const turns = effect?.id === 'frozenpromise' ? ['[turns] 5'] : effect?.id === 'monarchofice' ? ['[turns] 3'] :
-				this.field.isTerrain(['skyterrain', 'snowymountainterrain']) ? ['[turns] 8'] : [];
+			const turns = this.field.isTerrain(['skyterrain', 'snowymountainterrain']) ? ['[turns] 8'] : [];
 			if (effect?.effectType === 'Ability') {
 				if (this.gen <= 5) this.effectState.duration = 0;
 				this.add('-weather', 'Snowscape', '[from] ability: ' + effect.name, `[of] ${source}`, ...turns);

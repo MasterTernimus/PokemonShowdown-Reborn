@@ -22,6 +22,14 @@ describe('Mega Pressure cycles', () => {
 		battle.clearActiveMove();
 	}
 	afterEach(() => battle?.destroy());
+	it('Whiteout restores damaging hail after the entry weather is replaced', () => {
+		setup('Ampharos-Aevian-Mega', 'Absolute Zero', 'thundershock');
+		battle.field.setWeather('raindance', foe);
+		for (let i = 0; i < 3; i++) hit('thundershock');
+		assert.equal(battle.field.weather, 'hail');
+		assert.equal(battle.field.weatherState.duration, 5);
+		assert(!user.side.sideConditions.auroraveil);
+	});
 	const attacks = {
 		goldentalons: 'steelwing',
 		slowclamp: 'scald',
@@ -126,7 +134,7 @@ describe('Mega Pressure cycles', () => {
 			case 'monarchofice':
 			case 'emperorsresolve': {
 				const snow = id === 'monarchofice';
-				assert.equal(battle.field.weather, snow ? 'snowscape' : 'raindance');
+				assert.equal(battle.field.weather, snow ? 'hail' : 'raindance');
 				assert.equal(battle.field.weatherState.duration, 3);
 				assert(battle.log.some(line => line.includes('|-weather|') && line.includes('[turns] 3')));
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));

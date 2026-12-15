@@ -33,7 +33,7 @@ describe('Empoleon Mega split', () => {
 		return p.lastMoveUsed;
 	}
 	for (const [ability, key, move, signature, weather, extra] of [
-		['Imperial Ascendant', 'icecrown', 'wavecrash', 'Crown Crash', 'snowscape', 'icebeam'],
+		['Imperial Ascendant', 'icecrown', 'wavecrash', 'Crown Crash', 'hail', 'icebeam'],
 		['Imperial Eternal', 'tidecrown', 'flashcannon', 'Crest Cannon', 'raindance', 'airslash'],
 	]) {
 		it(ability + ' counts two foes on Surf and pays off once with ' + signature, () => {

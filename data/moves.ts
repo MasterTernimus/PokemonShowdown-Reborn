@@ -20286,7 +20286,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		num: 883, accuracy: true, basePower: 0, category: "Status", name: "Snowscape", pp: 10,
 		priority: 0, flags: {}, target: "all", type: "Ice",
 		onHitField(target, source, move) {
-			if (this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) return this.field.setWeather('snowscape', source, move);
+			if (this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) return this.field.setWeather('hail', source, move);
 			if (this.field.isTerrain('snowyterrain')) { this.field.setTerrainDuration(5); return true; }
 			return this.field.setFieldOrAura('snowyterrain', 5, source, move, true);
 		},

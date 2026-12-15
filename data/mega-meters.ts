@@ -17,7 +17,7 @@ export const megaMeters = [
 	['toxicbloom', 'venusaurmega', 'Wild Bloom', 'Grass or Poison',
 		'Poison one surviving foe. If it already has a status or cannot be poisoned, lower its higher attacking stat by 1.'],
 	['monarchofice', 'empoleonmegax', 'Ice Crown', 'Water, Steel or Ice',
-		'Recover 1/8 HP and start 3 turns of snow unless it is already snowing or hailing.'],
+		'Recover 1/8 HP and start 3 turns of hail unless it is already hailing.'],
 	['emperorsresolve', 'empoleonmegay', 'Tide Crown', 'Water, Steel or Flying',
 		'Recover 1/8 HP and start 3 turns of rain unless it is already raining.'],
 	['abysssniper', 'kingdra', 'Deadeye', 'Water or Dragon',
@@ -84,7 +84,7 @@ export const megaMeters = [
 	['froststalker', 'weavilemega', 'Cold Snap', 'Ice or Dark',
 		'Lower Speed by one stage and block healing for 3 turns.'],
 	['absolutezero', 'ampharosaevianmega', 'Whiteout', 'Ice or Electric',
-		'Snow or hail fills both charges. Set a 3-turn Aurora Veil in snow or hail, otherwise start snow.'],
+		'Hail fills both charges. Set a 3-turn Aurora Veil in hail, otherwise start hail.'],
 	['stormcalling', 'froslassaevianmega', 'Monsoon', 'Water or Grass',
 		'Rain fills both charges. Heal the user and active allies by 1/5 HP in rain, otherwise start rain.'],
 	['desertshell', 'golisopodaevianmega', 'Sandwall', 'Ground or Bug',
@@ -186,7 +186,7 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		}
 		break;
 	case 'monarchofice':
-		if (!['hail', 'snow', 'snowscape'].includes(battle.field.weather)) weather('snowscape');
+		if (!['hail', 'snow', 'snowscape'].includes(battle.field.weather)) weather('hail');
 		heal(8);
 		break;
 	case 'emperorsresolve':
@@ -350,7 +350,7 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		break;
 	case 'absolutezero':
 		if (fastCharge(battle, id, holder, foe)) screen(battle, holder, 'auroraveil');
-		else if (!weather('snowscape')) return false;
+		else if (!weather('hail')) return false;
 		break;
 	case 'stormcalling':
 		if (fastCharge(battle, id, holder, foe)) {
@@ -475,7 +475,7 @@ const meterSummaries: Record<Meter, string> = {
 	sunsovereign: 'Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears rocks and sets Light Screen.',
 	siegelauncher: 'Tidal Monarch + Stalwart. Breach breaks screens and lowers Sp. Def by 1.',
 	toxicbloom: 'Verdant Monarch + Self Sufficient. Wild Bloom poisons or lowers the foe’s higher offense.',
-	monarchofice: 'Ice STAB. 30% frostbite. Crit and thaw frostbitten foes. Ice Crown heals 1/8 HP and starts snow.',
+	monarchofice: 'Ice STAB. 30% frostbite. Crit and thaw frostbitten foes. Ice Crown heals 1/8 HP and starts hail.',
 	emperorsresolve: 'Competitive + Flying STAB. Water, Steel or Flying hits charge Tide Crown for rain and 1/8 HP.',
 	abysssniper: 'Sniper + Stalwart. Water and Dragon hits build to Laser Focus for the next attack.',
 	deepbore: 'Mold Breaker + Power Drill. Ground and Steel hits charge Reflect and a Speed drop.',
@@ -508,7 +508,7 @@ const meterSummaries: Record<Meter, string> = {
 	phalanxform: 'Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.',
 	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',
 	froststalker: 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.',
-	absolutezero: 'Snow Warning + Mold Breaker + Filter. Ice or Electric hits charge snow or Aurora Veil.',
+	absolutezero: 'Snow Warning + Mold Breaker + Filter. Ice or Electric hits charge hail or Aurora Veil.',
 	stormcalling: 'Drizzle + Liquid Voice. Water or Grass hits build to summon rain or heal active allies in rain.',
 	desertshell: 'Skill Link + Sand Stream. Ground or Bug hits charge sand or a 3-turn Reflect and heal in sand.',
 	helios: 'Summons sun and ignores abilities. Fire or Dragon hits charge sun or a burn and heal in sun.',

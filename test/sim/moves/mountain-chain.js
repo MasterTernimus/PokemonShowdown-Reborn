@@ -17,7 +17,36 @@ describe('Mountain chain', () => {
 		foe = battle.p2.active[0];
 		battle.field.startTerrain(field);
 	}
-	afterEach(() => battle?.destroy());
+	afterEach(() => {
+		battle?.destroy();
+		battle = null;
+	});
+	for (const method of ['setWeather', 'changeWeather']) {
+		for (const alias of ['snow', 'snowscape']) {
+			it(method + ' treats ' + alias + ' as damaging Hail', () => {
+				setup(mountain);
+				battle.field.setWeather('raindance', user);
+				battle.field[method](alias, user);
+				assert.equal(battle.field.weather, 'hail');
+				user.setType('Ice');
+				const before = foe.hp;
+				battle.makeChoices('move 1', 'move 1');
+				assert.equal(before - foe.hp, Math.floor(foe.baseMaxhp / 16));
+				assert.equal(user.hp, user.maxhp);
+			});
+		}
+	}
+	for (const [field, turns] of [[mountain, 5], [snowy, 8], [sky, 8]]) {
+		it('Snowscape starts damaging hail on ' + field + ' and preserves the field', () => {
+			setup(field, 'snowscape');
+			const before = foe.hp;
+			battle.makeChoices('move 1', 'move 1');
+			assert.equal(battle.field.terrain, field);
+			assert.equal(battle.field.weather, 'hail');
+			assert.equal(battle.field.weatherState.duration, turns - 1);
+			assert.equal(before - foe.hp, Math.floor(foe.baseMaxhp / 16));
+		});
+	}
 	function power(id) {
 		const m = Dex.getActiveMove(id);
 		battle.runEvent('ModifyType', user, foe, m, m);

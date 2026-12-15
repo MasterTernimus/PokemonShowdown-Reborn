@@ -233,7 +233,7 @@ Object.assign(ReviewedFieldGuide, {
 		],
 		Moves: [
 			'Vital Throw, Circle Throw, Storm Throw, Ominous Wind, Icy Wind, Silver Wind, Twister, Razor Wind, Fairy Wind, Thunder, Eruption, Avalanche, Hyper Voice, Mountain Gale and Gust gain 1.5×.',
-			'Thunder skips accuracy checks. Terrain Pulse becomes a 100 BP Rock attack before the Rock bonus. Snowscape starts snow weather here.',
+			'Thunder skips accuracy checks. Terrain Pulse becomes a 100 BP Rock attack before the Rock bonus. Snowscape starts hail here.',
 			'Shelter halves an incoming Rock hit.',
 		],
 		Abilities: [

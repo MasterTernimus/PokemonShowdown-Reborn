@@ -840,8 +840,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Sound moves: Water (Ice on Icy Field), 1.2x power; Absorbs Water for 1/4 HP; water-field healing; 30% contact frostbite; heals in icy weather/fields; no hail damage; Heals 1/16 HP each turn in rain.',
 	},
 	auroracurrent: {
-		desc: 'It has Snow Warning built in. On entry, it summons Snow. It gains STAB on Electric-type moves. During Snow, its Electric-type moves cannot miss and its Defense and Special Defense are boosted by 1.5x.',
-		shortDesc: 'Electric STAB; in Snow, Electric never misses and Def/SpD 1.5x.',
+		desc: 'It has Snow Warning built in. On entry, it summons Hail. It gains STAB on Electric-type moves. During Hail, its Electric-type moves cannot miss and its Defense and Special Defense are boosted by 1.5x.',
+		shortDesc: 'Electric STAB; in Hail, Electric never misses and Def/SpD 1.5x.',
 	},
 	alloycore: {
 		desc: 'Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Moves cannot be redirected. On New World, Starlight Arena, Fairy Tale and Chessboard entry, gains +1 Sp. Atk.',
@@ -1172,8 +1172,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Summons sand; Rock/critical-hit protection; 20% less damage; fallen allies boost power; heals each turn.',
 	},
 	snowwarning: {
-		desc: 'On entry, it summons Snow.',
-		shortDesc: 'On entry, it summons Snow.',
+		desc: 'On entry, it summons Hail.',
+		shortDesc: 'On entry, it summons Hail.',
 	},
 	auroradomain: {
 		desc: "Summons hail on entry. Damaging attacks disable their user on Cold Eclipse, except Max moves, delayed attacks and Struggle; an existing Disable is not replaced. Prevents critical hits and takes 20% less attack damage. Its Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness. Immune to sandstorm and hail damage. Gains +1 Defense and Sp. Def when a foe lowers its stats, and on entry on Desert, Fairy Tale, Cave, Crystal Cavern, New World or Volcanic. Eligible Normal moves become Ice and have 1.2x power, or 1.5x on Icy and Snowy Mountain. Excludes moves whose type is set by their own effect, damaging Z-Moves and Terastallized Tera Blast. Heals 1/16 max HP each turn. On fainting, creates Fairy Tale and sets or refreshes its side's Aurora Veil for 5 turns.",

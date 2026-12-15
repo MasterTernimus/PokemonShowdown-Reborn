@@ -221,7 +221,7 @@ Object.assign(November16BalanceDescriptions, {
 		"shortDesc": "Moves cannot miss; curses foes on faint; Sleeping foes lose 1/8 HP per turn, except on Rainbow.",
 	},
 	"absolutezero": {
-		"desc": "On entry, it summons Snow. Moves ignore bypassable opposing abilities. Takes 10% less attack damage, or 32.5% less from super-effective attacks.",
+		"desc": "On entry, it summons Hail. Moves ignore bypassable opposing abilities. Takes 10% less attack damage, or 32.5% less from super-effective attacks.",
 		"shortDesc": "Snow Warning + Mold Breaker + Filter.",
 	},
 	"anchorbridge": {

@@ -2208,7 +2208,7 @@ export const ReviewedReferenceDetails = {
 			"terrainpulse": ["100 BP Rock before the field bonus. An aura supplies its own type instead."],
 			"mountaingale": ["1.5× power plus 1.3× for a shift to Snowy Mountain."],
 			"shelter": ["Halves incoming Rock damage."],
-			"snowscape": ["Starts snow weather and counts toward Snowy Mountain."],
+			"snowscape": ["Starts hail and counts toward Snowy Mountain."],
 			"vorpalblade": ["30% chance to flinch."],
 			"tailwind": [
 				"Tailwind lasts six turns and sets six turns of Strong Winds. Reusing Tailwind restores missing Strong Winds without extending Tailwind or repeating its activation effects.",

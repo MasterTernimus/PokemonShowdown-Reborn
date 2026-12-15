@@ -81,7 +81,7 @@ describe('Spirit contracts', () => {
 		hit('moonblast');
 		assert(p.volatiles.glaciationtwo, battle.log.join('\n'));
 		swap(2);
-		battle.field.setWeather('snowscape', q);
+		battle.field.setWeather('raindance', q);
 		hit('icebeam');
 		assert.equal(battle.field.weather, 'hail');
 		assert.equal(battle.field.weatherState.duration, 5);
@@ -128,6 +128,14 @@ describe('Spirit contracts', () => {
 		setup('Froslass', 'Frozen Promise', true);
 		for (const target of p.foes()) target.setStatus('frz', p, Dex.moves.get('icebeam'));
 		assert(p.volatiles.glaciationone && !p.volatiles.glaciationtwo);
+	});
+	it('stacks Refrigerate with the Mountain bonus on Mega Aurorus Hyper Voice', () => {
+		setup('Aurorus-Mega', 'Aurora Domain');
+		battle.field.startTerrain('mountainterrain');
+		const move = Dex.getActiveMove('hypervoice');
+		battle.runEvent('ModifyType', p, q, move, move);
+		assert.equal(move.type, 'Ice');
+		assert.equal(battle.runEvent('BasePower', p, q, move, move.basePower), 162);
 	});
 	it('Mega Aurorus retains hail, Refrigerate and Aurora Veil and triggers the faint payoff', () => {
 		setup('Aurorus-Mega', 'Aurora Domain');

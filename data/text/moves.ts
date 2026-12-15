@@ -951,8 +951,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	chillyreception: {
 		name: 'Chilly Reception',
-		desc: 'For 5 turns, the weather becomes Snow. The user switches out even if it is trapped and is replaced immediately by a selected party member. The user does not switch out if there are no unfainted party members.',
-		shortDesc: 'Starts Snow. User switches out.',
+		desc: 'For 5 turns, the weather becomes Hail. The user switches out even if it is trapped and is replaced immediately by a selected party member. The user does not switch out if there are no unfainted party members.',
+		shortDesc: 'Starts Hail. User switches out.',
 
 		prepare: '  [POKEMON] is preparing to tell a chillingly bad joke!',
 	},
@@ -6177,8 +6177,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	snowscape: {
 		name: 'Snowscape',
-		shortDesc: 'Creates Snowy Field for 5 turns. No hail.',
-		desc: 'Creates Snowy Field for 5 turns. Does not summon hail or Frozen Aura. Rain becomes hail at the end of the turn on Snowy Field.',
+		shortDesc: 'Creates Snowy Field for 5 turns. On Mountain, Snowy Mountain or Sky, starts hail instead.',
+		desc: 'On Mountain, Snowy Mountain or Sky Field, starts damaging hail instead of changing the field. Fails on Volcanic Top. Elsewhere, creates Snowy Field for 5 turns. Rain becomes hail at the end of the turn on Snowy Field.',
 	},
 	soak: {
 		name: 'Soak',

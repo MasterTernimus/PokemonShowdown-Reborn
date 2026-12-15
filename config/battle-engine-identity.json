@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "0c82b18aef74d589765271998479e198f59bdce90ae6e9183556469617e72395",
-  "packageManifestSHA256": "f594f7b25f21e883d1a6276c4265781c27a35d809955b66d268121f7449f29e6",
-  "mechanicsSHA256": "84683cc3376644d6811826b24437d4c7fa22afe403b34a247612c56b02b5b9c9",
+  "packageEngineRevision": "06cc8dd29e50325e8d0ec78fc1005582b192e620ebb65e5dc08a757fd2a2d624",
+  "packageManifestSHA256": "79b77e57abd972ffe5d3a97cc9cc7d274788c7cdfe36e38e5140c6764d2c8671",
+  "mechanicsSHA256": "be3d8ed9e43e99951ab46f823140fad1d829055c5467c1c7884eb3aa2bb9445c",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -203,7 +203,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "c439fad923e9db2beba29e95540bd354ccc12ead969deb0debde0f5255e55ced"
+      "sha256": "249b6797a8c9eeceacebcd0c5200b1fc3f83ad5c54f7017b2aeb0e66225a804d"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -287,11 +287,11 @@
     },
     {
       "file": "dist/data/field-guide-reference-details.js",
-      "sha256": "4f7306d71e0b07bdd2761a838776056bb4c2b8329ab3b0ce2a1388470cf77e7b"
+      "sha256": "938d45defa02e2870a4dc79685e8247dce8856414e50aeff5509b7bcd4c38f17"
     },
     {
       "file": "dist/data/field-guide-reviewed-reference-data.js",
-      "sha256": "1f85d58313e563077730d2263b27ebe4be4049fff716027ef1de4af5a79e6661"
+      "sha256": "b0e45d95151b72cef7b58c467954da0ab5f9d0fb3210f7124e31a7238ad522df"
     },
     {
       "file": "dist/data/field-guide.js",
@@ -527,7 +527,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "dc78ee1eaa5eaabd40b5f2a9c005d74bde74a5f12fb9428db174d54760b2d5e0"
+      "sha256": "cfb9379bb0f40d87ee82c6435cf480fbe1e7f3b3cc5fb68e1333767ea29bbb9e"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -739,7 +739,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "e803fb1a33c60c7554bc21ba2ad36da29c511cc2648c24256cc95cccb04e3f67"
+      "sha256": "814389e20e47ddee37e10f0e287032dd9c737c25761a964048134737f9bc6a7b"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -763,7 +763,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "1e0d9cee702b10301c46ad0166d54e1b4d48419f4701ecc35f65654314f2506a"
+      "sha256": "2cfe4113163dc768ba5059e89e9f5722f509a67fe768322e5d61e23c0c8cf959"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -859,7 +859,7 @@
     },
     {
       "file": "dist/data/public-field-guide.js",
-      "sha256": "eed80e89530109538bf4d5dc583edc7d5fd8e70821bbcef3ebe9bafdfa658e38"
+      "sha256": "5ade2b36fdc3997698c2895e9f18fb2397bab0cb97f0444ea1c29c68af609689"
     },
     {
       "file": "dist/data/pulse-fixed-moves.js",
@@ -1127,7 +1127,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "289a90b6e083def12589fd1e7830882d30691e81c2796ee510cf985926f48bb3"
+      "sha256": "465fc7b029d607e3df72ad67f53f5ac3e25f0ac9c6f82d3be6938e23889c5e45"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1139,7 +1139,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "4be0ec69a3f8c6bcfd97b98c53a198ffde0eaadc2e4dd862b2e5fc9511fcc3df"
+      "sha256": "ddcca73b975899dc728abe9f791ee5cf32d2e45f247664f1edad724921db6d4c"
     },
     {
       "file": "dist/data/text/pokedex.js",
@@ -1387,7 +1387,7 @@
     },
     {
       "file": "dist/sim/field.js",
-      "sha256": "86b13aba5a176251b026215c94c45b77981f5927ff35d62637b07f37c4d9e670"
+      "sha256": "eeeb15f3b7dae2df07ae8f60f2765f73d035793cdbb70aa675511c7a19d1327b"
     },
     {
       "file": "dist/sim/finisher-cost.js",
@@ -1502,7 +1502,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "baf2e5c3a52dfbaff07624d30e91481b33d46fcd7c854d6be37d72ec57dde463",
+      "sha256": "29fba90fcd36fa640d82e0f1ac85e673a6e65b082506f226934ae979c9f1974f",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

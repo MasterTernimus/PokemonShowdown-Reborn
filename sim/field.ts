@@ -688,12 +688,21 @@ export class Field {
 		return State.serializeField(this);
 	}
 
+	// In the current ruleset Snow is Hail. Normalize weather only, leaving the move and Snowy Field intact.
+	private resolveWeather(status: string | Effect) {
+		const id = toID(status);
+		if (this.battle.gen === 9 && (id === 'snow' || id === 'snowscape')) {
+			return this.battle.dex.conditions.get('hail');
+		}
+		return this.battle.dex.conditions.get(status);
+	}
+
 	setWeather(
 		status: string | Condition,
 		source: Pokemon | 'debug' | null = null,
 		sourceEffect: Effect | null = null,
 	) {
-		status = this.battle.dex.conditions.get(status);
+		status = this.resolveWeather(status);
 		if (this.terrain === 'skyterrain' &&
 			this.battle.getAllActive().some(p => p.hp && p.hasAbilityOrPassive('cloudnine'))) return false;
 		if (this.terrain === 'volcanictopterrain' && ['hail', 'snow', 'snowscape'].includes(status.id)) {
@@ -788,7 +797,11 @@ export class Field {
 		source: Pokemon | 'debug' | null = null,
 		sourceEffect: Effect | null = null,
 	) {
-		status = this.battle.dex.conditions.get(status);
+		status = this.resolveWeather(status);
+		if (this.terrain === 'volcanictopterrain' && status.id === 'hail') {
+			this.battle.add('-message', 'The hail melted away!');
+			return false;
+		}
 		if (this.terrain === 'dragonsdenterrain' && ['hail', 'snow', 'snowscape'].includes(status.id)) {
 			this.battle.add('-message', 'The ice melted in the heat!');
 			return false;

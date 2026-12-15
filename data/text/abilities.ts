@@ -1893,8 +1893,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	auroracurrent: {
 		name: 'Aurora Current',
-		desc: 'This Pokemon has Snow Warning built in. On switch-in, it summons Snow. It gains STAB on Electric-type moves. During Snow, its Electric-type moves cannot miss and its Defense and Special Defense are boosted by 1.5x.',
-		shortDesc: 'Snow Warning; Electric STAB; in Snow, Electric never misses and Def/SpD 1.5x.',
+		desc: 'This Pokemon has Snow Warning built in. On switch-in, it summons Hail. It gains STAB on Electric-type moves. During Hail, its Electric-type moves cannot miss and its Defense and Special Defense are boosted by 1.5x.',
+		shortDesc: 'Snow Warning; Electric STAB; in Hail, Electric never misses and Def/SpD 1.5x.',
 	},
 	mountainhunger: {
 		name: 'Mountain Hunger',
@@ -3658,7 +3658,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	snowwarning: {
 		name: 'Snow Warning',
-		shortDesc: 'On switch-in, this Pokemon summons Snow.',
+		shortDesc: 'On switch-in, this Pokemon summons Hail.',
 		gen8: {
 			shortDesc: 'On switch-in, this Pokemon summons Hail.',
 		},
