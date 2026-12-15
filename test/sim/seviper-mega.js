@@ -31,7 +31,9 @@ describe('Seviper-Mega', () => {
 		const seviper = battle.p1.active[0];
 		assert.species(seviper, 'Seviper-Mega');
 		assert.equal(seviper.ability, 'sirius');
-		for (const component of ['strongjaw', 'superluck', 'corrosion', 'whiplash']) assert(seviper.hasAbility(component));
+		for (const component of ['bloodstainedsmile', 'superluck', 'corrosion', 'whiplash']) assert(seviper.hasAbility(component));
+		assert.false(seviper.hasAbility('strongjaw'));
+		assert(seviper.hasAbilityOrPassive('strongjaw'));
 		assert.false(seviper.hasAbility('accumulation'));
 		const poisonFang = battle.dex.getActiveMove(seviper.moveSlots[0].id);
 		battle.singleEvent('ModifyMove', seviper.getAbility(), seviper.abilityState, poisonFang, seviper, battle.p2.active[0]);

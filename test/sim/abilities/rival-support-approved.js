@@ -126,11 +126,14 @@ describe('Approved rival and support queue', () => {
 			assert(boosted < baseline);
 		}
 	});
-	it('Fang attacks retain Strong Jaw without a signature multiplier', () => {
+	it('Apex Venom retains Strong Jaw', () => {
 		const [p, q] = setup('Mew', 'Apex Venom');
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('poisonfang'), 100), 150);
-		p.setAbility('Sirius');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('drakefang'), 100), 150);
+	});
+	it('Sirius alone has no Strong Jaw multiplier', () => {
+		const [p, q] = setup('Mew', 'Sirius');
+		assert(!p.hasAbility('strongjaw'));
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('drakefang'), 100), 100);
 	});
 	it('Drake Fang preserves slot and PP through actual Mega form changes', () => {
 		const [p, q] = setup('Seviper', 'Apex Venom', 'singles', ['poisonfang', 'splash']);

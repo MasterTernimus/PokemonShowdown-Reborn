@@ -7380,7 +7380,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Seviper',
 		types: ['Poison', 'Dark'],
 		baseStats: { hp: 75, atk: 110, def: 70, spa: 90, spd: 70, spe: 95 },
-		abilities: { 0: 'Strong Jaw', 1: 'Whiplash', H: "Venam's Strike" },
+		abilities: { 0: 'Bloodstained Smile', 1: 'Whiplash', H: "Venam's Strike" },
 		heightm: 2.7,
 		weightkg: 52.5,
 		color: 'Black',
@@ -25839,9 +25839,9 @@ Pokedex.sigilyph.abilities = { ...Pokedex.sigilyph.abilities!, 0: 'Sky Fold' };
 
 // Variant ability tables may be shared with the base form or frozen by the client exporter.
 for (const [id, slot, name] of [
-	['chandelure', 'H', 'World in Ashes'], ['houndoomvoid', 'S', 'World in Ashes'],
+	['chandelure', 'H', 'World in Ashes'], ['houndoom', 'S', 'World in Ashes'], ['houndoomvoid', 'S', 'World in Ashes'],
 	['weavile', 'H', 'Witchbeast Tamer'],
-	...['absol', 'seviper', 'sneasler', 'banette'].map(form => [form, 'S', 'Bloodstained Smile']),
+	...['absol', 'sneasler', 'banette'].map(form => [form, 'S', 'Bloodstained Smile']),
 	...['thievul', 'honchkrow', 'persianalola', 'vespiquen'].map(form => [form, 'S', 'Witchbeast Tamer']),
 ]) {
 	const species = Pokedex[id as ID];

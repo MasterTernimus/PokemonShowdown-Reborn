@@ -35,7 +35,7 @@ function bondEligible(move: ActiveMove) {
 	);
 }
 export function installRivalSupport(a: AbilityDataTable) {
-	SignaturePassiveComponents.rivalmalice = ['shedskin'];
+	SignaturePassiveComponents.rivalmalice = ['shedskin', 'strongjaw'];
 	SignaturePassiveComponents.rivalresolve = ['poisonheal'];
 	for (const key of Object.keys(a.poisonheal)) {
 		const fn = (a.poisonheal as any)[key];
@@ -91,6 +91,8 @@ export function installRivalSupport(a: AbilityDataTable) {
 		num: 11480,
 		rating: 5,
 		flags: {},
+		onBasePowerPriority: a.strongjaw.onBasePowerPriority,
+		onBasePower: a.strongjaw.onBasePower,
 		onResidualOrder: a.shedskin.onResidualOrder,
 		onResidualSubOrder: a.shedskin.onResidualSubOrder,
 		onResidual(p) { return this.dex.abilities.get('shedskin').onResidual?.call(this, p); },
@@ -126,7 +128,7 @@ export function installRivalSupport(a: AbilityDataTable) {
 		onBasePowerPriority: a.toxicboost.onBasePowerPriority,
 		onBasePower: a.toxicboost.onBasePower,
 	};
-	composeSelectedAbility(a, 'sirius', ['whiplash', 'strongjaw', 'venamsstrike']);
+	composeSelectedAbility(a, 'sirius', ['whiplash', 'venamsstrike']);
 	a.sirius = {
 		...a.sirius,
 		flags: { cantsuppress: 1, failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "9a4b3dd0a2dc08118b1223e12d003957942f7fe1c15073c003d84d599940899b",
-  "packageManifestSHA256": "4b8c2657940d5d5aba6d04ca23d0723449b3e21312532f4fdc050fb88fbb1798",
-  "mechanicsSHA256": "4fd9a39e0e252ad6b1a3d6415d958f60f35d86daad9053c87e79b96bf6b19f75",
+  "packageEngineRevision": "12344163c115c1e8b7400534fe3d3ce33400613c30cb97e7642e4c319ab674f3",
+  "packageManifestSHA256": "4dc39817d04d4538f72a8a422abf0e611df28cdf888dc9cbb3bd6577fadae6e6",
+  "mechanicsSHA256": "05f9fc1c694b824e537a4b7794f0e4217eefb3b3e7c876acfc343255c524c7a8",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -15,7 +15,7 @@
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "22e3b8b400b6fc5e74d7b3b83c9035c956e0219365e76b876e34d229232b6402"
+      "sha256": "753fb9807c7731340a5feaabdf6190cd4d9d9cb145d847b9c708b7a1356261a9"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -811,7 +811,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "5c449005759da43f3a59b306df09d29cd459294cf58857cad2d80f43ce6bd685"
+      "sha256": "3e5e7e13766aa0b3a225e334a91ce38ef9ea3ed4497334c8efc51bb0eedf79b5"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -831,11 +831,11 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "e10b376965603e3b5cc2b833cb4810f6f4ef4763ff012ef3ecf727fc3cc12dcf"
+      "sha256": "bbc03f0f8053d1146dbb974aaa82298c8bf63de2ae397e917b87458becdc1206"
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "1b3cee2b1b7c5ae688b8c00ca67230ea53cf9fb99bc376305b72f07c9943605e"
+      "sha256": "0199817aaaebfbf5c5fddea65a29cfaf9472a21aa64e49d3a949d337e2d8c16b"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -931,11 +931,11 @@
     },
     {
       "file": "dist/data/rival-support-approved.js",
-      "sha256": "188a624ab0ede947366e9aa904a932045221a0912378665558d79ec378418d6d"
+      "sha256": "399a676680be6cce29fc62f8a0d426ddbcbdebf7dfbec1407559ff554df45769"
     },
     {
       "file": "dist/data/rival-support-descriptions.js",
-      "sha256": "2cdc22931c282565a3ab587f7355588563ed1fa63520f5d5bd2c4509fbd7727b"
+      "sha256": "873e78cd886dddb276fc45c591e54a8a1d1c6bea6b791df734bcbc24eea011e9"
     },
     {
       "file": "dist/data/rks-system-memory.js",

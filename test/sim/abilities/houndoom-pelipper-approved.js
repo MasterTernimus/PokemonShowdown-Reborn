@@ -91,12 +91,23 @@ describe('Mega Houndoom composite and Pelipper with Drizzle', () => {
 		assert.equal(hp - p.hp, 600);
 	});
 	it('Agony Flame requires opposing HP damage', () => {
-		const [p, q] = setup();
+		const [p, q] = setup('Houndoom', 'Agony Flame');
 		q.addVolatile('substitute');
 		hit(p, q);
 		assert.equal(q.status, '');
 		assert(!q.volatiles.healblock);
 	});
+	for (const form of ['Houndoom-Mega', 'Houndoom-Void-Mega']) {
+		it(form + ' combines Infiltrator with Agony Flame', () => {
+			const [p, q] = setup(form);
+			q.addVolatile('substitute');
+			hit(p, q);
+			assert(q.volatiles.substitute && q.hp < q.maxhp);
+			assert.equal(q.status, 'brn');
+			assert(q.volatiles.healblock);
+			assert.equal(p.m.obsession, 2);
+		});
+	}
 	for (const item of ['', 'Damp Rock'])
 		it('Pelipper selected Drizzle on entry, item=' + item, () => {
 			const [p] = setup('Pelipper', 'Drizzle', item);

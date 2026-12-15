@@ -203,9 +203,9 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		assert(!p.hasAbility('elevate'));
 		assert.deepEqual(p.getPassives(), ['levitate']);
 	});
-	it('nonrecipient Sirius and direct Ground-immunity packages preserve their original behavior', () => {
+	it('Sirius alone lacks Strong Jaw and direct Ground-immunity packages still work', () => {
 		const [p, q] = setup('Mew', 'Sirius');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('poisonfang'), 100), 150);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('poisonfang'), 100), 100);
 		battle.destroy();
 		const [holder] = setup('Mew', 'Wind Chime');
 		assert(!holder.runImmunity('Ground'));
@@ -266,7 +266,7 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 		assert.equal(p.hp, 120);
 		assert.equal(q.volatiles.healblock.duration, 3);
 		assert.equal(p.ability, 'sirius');
-		assert(p.hasAbility('strongjaw'));
+		assert(p.hasAbilityOrPassive('strongjaw'));
 	});
 	it('Venam drains each hit and preserves native drain', () => {
 		const [p, q] = setup('Seviper-Mega');

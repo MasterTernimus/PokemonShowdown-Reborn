@@ -12,7 +12,7 @@ describe('Apex Venom', () => {
 
 	it('combines Strong Jaw and Shed Skin while keeping Poison Fang Poison-type', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Seviper', ability: 'Apex Venom', moves: ['Poison Fang', 'Poison Jab'] }],
+			[{ species: 'Mew', ability: 'Apex Venom', moves: ['Poison Fang', 'Poison Jab'] }],
 			[{ species: 'Magikarp', moves: ['Splash'] }],
 		]);
 		battle.makeChoices('team 1', 'team 1');

@@ -47,10 +47,10 @@ describe('Approved adaptive Corrosive Strike and signature nerfs', () => {
 	});
 	for (const ability of ['Apex Venom', 'Sirius'])
 		for (const id of ['poisonfang', 'drakefang'])
-			it(ability + ' ' + id + ' has exactly Strong Jaw power', () => {
+			it(ability + ' ' + id + ' without Rival Malice uses only its own bite bonus', () => {
 				const [p, q] = setup(ability);
 				const m = Dex.getActiveMove(id);
-				assert.equal(b.runEvent('BasePower', p, q, m, 100), 150);
+				assert.equal(b.runEvent('BasePower', p, q, m, 100), ability === 'Sirius' ? 100 : 150);
 			});
 	for (const ability of ['Battle Bond', 'Shadow Bond', 'Apex Bond', 'Sacred Bond'])
 		it(ability + ' has no inherited Filter reduction', () => {

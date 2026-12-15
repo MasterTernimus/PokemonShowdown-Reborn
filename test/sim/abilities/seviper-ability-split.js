@@ -25,11 +25,18 @@ describe('Seviper ability split', () => {
 		battle.clearActiveMove();
 	}
 	it('sets the slots, preserves old ability imports and keeps the separate Venam move', () => {
-		assert.deepEqual(Dex.species.get('seviper').abilities, { 0: 'Strong Jaw', 1: 'Whiplash', H: "Venam's Strike", S: 'Bloodstained Smile' });
+		assert.deepEqual(Dex.species.get('seviper').abilities, { 0: 'Bloodstained Smile', 1: 'Whiplash', H: "Venam's Strike" });
 		for (const id of ['seviper', 'sevipermega']) assert.deepEqual(Dex.species.get(id).passives, ['rivalmalice']);
 		assert.equal(Dex.abilities.get("Venam's Kiss").id, 'venamsstrike');
 		assert.equal(Dex.moves.get("Venam's Kiss").id, 'venamskiss');
 	});
+	for (const ability of ['Bloodstained Smile', 'Whiplash', "Venam's Strike"]) {
+		it(ability + ' gets one Strong Jaw boost from Rival Malice', () => {
+			const [p, q] = start(ability);
+			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('crunch'), 100), 150);
+			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
+		});
+	}
 	it('sets Poison Tail power, crit stage and secondary, doubling against major status', () => {
 		const [p, q] = start('Whiplash');
 		const move = Dex.getActiveMove('poisontail');
@@ -42,7 +49,7 @@ describe('Seviper ability split', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, move, 60), 90);
 	});
 	it('tracks poisoned foes with one Speed boost and clears the indicator after switching', () => {
-		const [p, q] = start('Strong Jaw', '', true);
+		const [p, q] = start('Bloodstained Smile', '', true);
 		const ally = battle.p1.active[1], second = battle.p2.active[1];
 		const speed = () => battle.runEvent('ModifySpe', p, null, null, 100);
 		ally.setStatus('psn'); assert.equal(speed(), 100);
@@ -81,7 +88,7 @@ describe('Seviper ability split', () => {
 		assert.equal(p.hp, 90); assert.equal(q.volatiles.healblock.duration, 3);
 	});
 	it('converts Poison Fang on Mega Evolution and gives Drake Fang its bite and Venam effects', () => {
-		const [p, q] = start('Strong Jaw', 'Sevipite');
+		const [p, q] = start('Bloodstained Smile', 'Sevipite');
 		battle.makeChoices('move splash mega', 'move splash');
 		assert.equal(p.species.id, 'sevipermega'); assert.equal(p.moveSlots[2].id, 'drakefang');
 		const m = Dex.getActiveMove('drakefang');

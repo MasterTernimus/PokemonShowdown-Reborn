@@ -56,8 +56,8 @@ describe('Mega Pressure cycles', () => {
 			const before = user.hp;
 			hit(move);
 			if (id !== 'adaptivecore') {
-				const frenzy = id === 'froststalker' ? Math.floor(user.baseMaxhp / 8) : 0;
-				assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16) + frenzy);
+				const extra = ['froststalker', 'hellfireeclipse'].includes(id) ? Math.floor(user.baseMaxhp / 8) : 0;
+				assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16) + extra);
 			}
 			if (!accelerated && id !== 'hellfireeclipse') {
 				assert(user.volatiles[charge]);

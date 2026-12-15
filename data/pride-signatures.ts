@@ -5,7 +5,9 @@ const slice = { base: 'nightslash', name: 'Crimson Carve', ability: 'bloodstaine
 const pack = { base: 'beatup', name: 'Witchbeast Parade', ability: 'witchbeasttamer' };
 
 export const PrideSignatures = {
-	houndoomvoid: fire, chandelure: fire, chandeluremega: { ...fire, ability: 'soulcremation' },
+	houndoom: fire, houndoomvoid: fire,
+	houndoommega: { ...fire, ability: 'hellfireeclipse' }, houndoomvoidmega: { ...fire, ability: 'hellfireeclipse' },
+	chandelure: fire, chandeluremega: { ...fire, ability: 'soulcremation' },
 	sneasler: slice, banette: slice, seviper: slice, absol: slice,
 	sevipermega: { ...slice, ability: 'sirius' }, absolmegaz: { ...slice, ability: 'omenedge' },
 	weavile: pack, weavilemega: { ...pack, ability: 'froststalker' },

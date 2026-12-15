@@ -354,10 +354,10 @@
       "1": "Misaligned Stars",
       "S": "Sky Fold"
     },
-    "seviper": {"S":"Bloodstained Smile","0":"Strong Jaw","1":"Whiplash","H":"Venam's Strike"},
     "greninja": {"H":"Infiltrator"}
   },
   "exactSlots": {
+    "seviper": {"0":"Bloodstained Smile","1":"Whiplash","H":"Venam's Strike"},
     "meowthgmax": { "0": "Golden Tyrant" },
     "melmetalgmax": { "0": "Liquid Fortress" },
     "urshifugmax": { "0": "Unseen Tyrant" },
@@ -548,7 +548,8 @@
     "houndoom": {
       "0": "Agony Flame",
       "1": "Insomnia",
-      "H": "Unnerve"
+      "H": "Unnerve",
+      "S": "World in Ashes"
     },
     "xatu": {
       "0": "Temporal Shift",

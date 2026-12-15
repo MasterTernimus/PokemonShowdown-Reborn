@@ -25,7 +25,11 @@ describe('November 16 approved balance changes', () => {
 			if (meter) {
 				assert(a.desc.startsWith(expected.desc), id);
 				assert(a.desc.includes(meter[4]), id);
-				assert(a.shortDesc.startsWith(expected.shortDesc), id);
+				if (id === 'hellfireeclipse') {
+					assert(a.shortDesc.startsWith('Dark Aura + Agony Flame + World in Ashes.'), id);
+				} else {
+					assert(a.shortDesc.startsWith(expected.shortDesc), id);
+				}
 				continue;
 			}
 			assert.equal(a.desc, expected.desc, id);

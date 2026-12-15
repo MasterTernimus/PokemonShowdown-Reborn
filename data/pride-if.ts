@@ -5,8 +5,11 @@ type Attack = ActiveMove & {
 	obsessionHits?: Set<Pokemon>, packHits?: Set<Pokemon>, frenzyTarget?: Pokemon, frenzySpent?: boolean,
 	firstMark?: Pokemon, packStrike?: boolean, dulled?: boolean, dollCrit?: boolean,
 };
-const family = ' With a Tamer, Pride has a 20% burn chance against Hunted foes and Elsa’s slices bypass Reflect ' +
-	'against them. A fallen Smile ally grants one Obsession. With all three, the last survivor heals 1/4 HP once.';
+function family(attack: string) {
+	return ' Trio: World in Ashes, Bloodstained Smile and Witchbeast Tamer. With another role on the team, ' +
+		`gain 10% power on ${attack} attacks, rising to 15% or 20% as one or both partner roles fall. ` +
+		'With all three, the last survivor heals 1/4 HP once.';
+}
 export const PrideText = {
 	worldinashes: {
 		name: 'World in Ashes',
@@ -14,14 +17,16 @@ export const PrideText = {
 		desc: 'Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and ' +
 			'one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. ' +
 			'Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore ' +
-			'positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/8 HP. Switching ends it.' + family,
+			'positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/16 HP. Switching ends it. ' +
+			'Hits have a 20% chance to burn a Hunted foe. A fallen Smile ally grants one Obsession.' + family('Fire'),
 	},
 	bloodstainedsmile: {
 		name: 'Bloodstained Smile',
-		shortDesc: 'Super Luck. Slices drain 20% or 1/3 on crits. Once below 25% HP, heals half and cures status.',
-		desc: 'Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 20% of damage, or 1/3 on critical hits. ' +
+		shortDesc: 'Super Luck. Slices drain 1/4 or 1/3 on crits. Once below 25% HP, heals half and cures status.',
+		desc: 'Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. ' +
 			'Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP ' +
-			'activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit.' + family,
+			'activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. ' +
+			'Slices bypass Reflect against Hunted foes.' + family('slicing'),
 	},
 	witchbeasttamer: {
 		name: 'Witchbeast Tamer',
@@ -29,7 +34,7 @@ export const PrideText = {
 		desc: 'Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across ' +
 			'switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. ' +
 			'First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one ' +
-			'40-power adaptive Dark strike. Switching banks progress.' + family,
+			'50-power adaptive Dark strike. Switching banks progress.' + family('Dark'),
 	},
 };
 
@@ -55,7 +60,7 @@ export const PrideConditions: ConditionDataTable = {
 			for (const foe of holder.foes()) {
 				if (foe.hp) this.damage(foe.baseMaxhp / (foe.status === 'brn' ? 8 : 16), foe, holder, this.effect);
 			}
-			this.damage(holder.baseMaxhp / 8, holder, holder, this.effect);
+			this.damage(holder.baseMaxhp / 16, holder, holder, this.effect);
 			if (!--this.effectState.remaining) holder.removeVolatile('thegreatfire');
 		},
 	},
@@ -83,10 +88,24 @@ export const PrideConditions: ConditionDataTable = {
 
 function role(mon: Pokemon) {
 	switch (mon.ability) {
-	case 'worldinashes': case 'soulcremation': return 'pride';
+	case 'worldinashes': case 'soulcremation': case 'hellfireeclipse': return 'pride';
 	case 'bloodstainedsmile': case 'sirius': case 'omenedge': return 'smile';
 	case 'witchbeasttamer': case 'froststalker': return 'tamer';
 	}
+}
+
+// A role is lost only after its last user faints. Benched partners count in singles too.
+function familyPower(battle: Battle, holder: Pokemon) {
+	const own = role(holder);
+	const partners = new Set<string>();
+	const living = new Set<string>();
+	for (const member of holder.side.pokemon) {
+		const other = role(member);
+		if (!other || other === own) continue;
+		partners.add(other);
+		if (member.hp) living.add(other);
+	}
+	if (partners.size) return battle.chainModify(1.1 + 0.05 * (partners.size - living.size));
 }
 
 function gain(battle: Battle, holder: Pokemon) {
@@ -107,14 +126,15 @@ function gain(battle: Battle, holder: Pokemon) {
 }
 
 function receive(battle: Battle, mon: Pokemon) {
-	while (mon.m.inheritedObsession > 0 && role(mon) === 'pride') {
-		mon.m.inheritedObsession--;
-		gain(battle, mon);
-	}
 	if (mon.m.familyHeal) {
 		delete mon.m.familyHeal;
 		battle.add('-message', 'Somewhere along the way, they had become a family.');
 		battle.heal(mon.baseMaxhp / 4, mon, mon, mon.getAbility());
+	}
+	// Pay the survivor heal before inherited Obsession can start The Great Fire.
+	while (mon.m.inheritedObsession > 0 && role(mon) === 'pride') {
+		mon.m.inheritedObsession--;
+		gain(battle, mon);
 	}
 }
 
@@ -156,7 +176,9 @@ const pride: AbilityDataTable[ID] = {
 		}
 	},
 	onBasePower(power, holder, target, move) {
-		if (holder.volatiles.thegreatfire && this.movehasType(move, 'Fire')) return this.chainModify(1.3);
+		if (!this.movehasType(move, 'Fire')) return;
+		if (holder.volatiles.thegreatfire) this.chainModify(1.3);
+		return familyPower(this, holder);
 	},
 	onSourceModifyDamage(damage, source, holder) {
 		if (holder.volatiles.obsessionguard && !holder.isAlly(source)) return this.chainModify(0.75);
@@ -187,6 +209,9 @@ const smile: AbilityDataTable[ID] = {
 		receive(this, holder);
 	},
 	onEnd(holder) { holder.removeVolatile('dollrevenge'); },
+	onBasePower(power, holder, target, move) {
+		if (move.flags.slicing) return familyPower(this, holder);
+	},
 	onAfterDamageApplied(damage, holder) {
 		if (damage && holder.hp && holder.hp * 4 < holder.maxhp && !holder.m.dollUsed) holder.m.dollPending = true;
 	},
@@ -213,7 +238,7 @@ const smile: AbilityDataTable[ID] = {
 		}
 		// Native drain and Venam's 1/3 Poison drain already cover these hits.
 		if (move.drain || (holder.ability === 'sirius' && this.movehasType(move, 'Poison'))) return;
-		this.heal(damage / (foe.getMoveHitData(move).crit ? 3 : 5), holder, holder, this.effect);
+		this.heal(damage / (foe.getMoveHitData(move).crit ? 3 : 4), holder, holder, this.effect);
 	},
 };
 
@@ -230,6 +255,9 @@ function refreshHunt(foe: Pokemon, leaving?: Pokemon) {
 const tamer: AbilityDataTable[ID] = {
 	...PrideText.witchbeasttamer, num: 33986, rating: 4, flags: {},
 	onFaint: familyFaint,
+	onBasePower(power, holder, target, move) {
+		if (this.movehasType(move, 'Dark')) return familyPower(this, holder);
+	},
 	onStart(holder) {
 		receive(this, holder);
 		if (holder.m.frenzy) holder.addVolatile(holder.m.frenzy === 2 ? 'frenzyready' : 'frenzycharge');
@@ -296,7 +324,7 @@ const tamer: AbilityDataTable[ID] = {
 		this.add('-message', "Everyone's here now! You weren't thinking of running away, were you?");
 		const strike = this.dex.getActiveMove('witchbeastparade') as Attack;
 		Object.assign(strike, {
-			name: 'Feeding Frenzy', basePower: 40, multihit: undefined, packStrike: true,
+			name: 'Feeding Frenzy', basePower: 50, multihit: undefined, packStrike: true,
 			category: holder.getStat('atk', false, true) > holder.getStat('spa', false, true) ? 'Physical' : 'Special',
 			onModifyMove: undefined, onAfterHit: undefined,
 		});
@@ -330,6 +358,7 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 	abilities.worldinashes = { ...pride };
 	extend(abilities.worldinashes, abilities.infiltrator);
 	extend(abilities.soulcremation, abilities.worldinashes);
+	extend(abilities.hellfireeclipse, abilities.worldinashes);
 	extend(abilities.sirius, smile); // Whiplash already supplies Super Luck.
 	abilities.bloodstainedsmile = { ...smile, onModifyCritRatio: abilities.superluck.onModifyCritRatio };
 	extend(abilities.omenedge, abilities.bloodstainedsmile);
@@ -342,7 +371,8 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
 	for (const [id, extra, short] of [
 		['soulcremation', pride, 'Soul Siphon + Flame Body + World in Ashes.'],
-		['sirius', smile, 'Whiplash, Strong Jaw, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],
+		['hellfireeclipse', pride, 'Dark Aura + Agony Flame + World in Ashes. Fire and Dark build Hellfire.'],
+		['sirius', smile, 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],
 		['omenedge', smile, 'Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.'],
 		['froststalker', tamer,
 			'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.'],

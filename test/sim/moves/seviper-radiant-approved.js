@@ -178,7 +178,7 @@ describe('Approved Seviper sustain, fang-tail move and Radiant Assault', () => {
 		['Whiplash', 150],
 		['Black Viper', 150],
 		['Apex Venom', 150],
-		['Sirius', 225],
+		['Sirius', 150],
 	])
 		it('Venams Kiss bite/tail boost ' + ability, () => {
 			const [p, q] = setup(ability, 'Mew');

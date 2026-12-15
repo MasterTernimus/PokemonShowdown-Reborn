@@ -162,7 +162,7 @@ describe('Rival Malice full local Shed Skin', () => {
 		);
 	});
 	it('publishes the component and complete descriptions without altering the move', () => {
-		assert.deepEqual(AbilityComponents.rivalmalice, ['shedskin']);
+		assert.deepEqual(AbilityComponents.rivalmalice, ['shedskin', 'strongjaw']);
 		assert(Dex.abilities.get('venamsstrike').desc.includes('Corrosion'));
 		assert(Dex.abilities.get('rivalmalice').shortDesc.includes('Shed Skin'));
 		assert.equal(Dex.moves.get('venamskiss').basePower, 60);

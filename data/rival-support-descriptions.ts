@@ -23,8 +23,8 @@ export const RivalSupportDescriptions = {
 	},
 	rivalmalice: {
 		name: "Rival Malice",
-		shortDesc: "Shed Skin. Speed is 1.5x while a poisoned foe is active.",
-		desc: "Has Shed Skin, including its field effects. Speed is multiplied by 1.5 while at least one active opponent is poisoned or badly poisoned.",
+		shortDesc: "Shed Skin + Strong Jaw. Speed is 1.5x while a poisoned foe is active.",
+		desc: "Shed Skin retains its field effects. Strong Jaw boosts biting moves by 50%. Speed is 1.5x while any active foe is poisoned or badly poisoned.",
 	},
 	whiplash: {
 		name: "Whiplash",
@@ -53,8 +53,8 @@ export const RivalSupportDescriptions = {
 	},
 	sirius: {
 		name: "Sirius",
-		shortDesc: "Whiplash, Strong Jaw and Venam's Strike. Poison Fang becomes Drake Fang.",
-		desc: "Combines Whiplash, Strong Jaw and Venam's Strike. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gets Strong Jaw's boost and Venam's Strike's Steel matchup, healing and Heal Block.",
+		shortDesc: "Whiplash, Venam's Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.",
+		desc: "Combines Whiplash, Venam's Strike and Bloodstained Smile. Mega Seviper turns Poison Fang into Drake Fang, an 85-power Dragon bite with separate 30% bad poison and 10% flinch chances. Drake Fang gains Venam's Strike's Steel matchup, healing and Heal Block.",
 	},
 	mycelialbond: {
 		name: 'Mycelial Bond',

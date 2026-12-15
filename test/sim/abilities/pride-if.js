@@ -85,7 +85,7 @@ describe('Pride IF', () => {
 		assert(user.lastMoveUsed.forceSTAB && user.lastMoveUsed.ignorePositiveDefensive);
 		const hp = user.hp;
 		for (let i = 0; i < 3; i++) battle.makeChoices('move splash', 'move splash');
-		assert.equal(user.hp, hp - 600);
+		assert.equal(user.hp, hp - 300);
 		assert(!user.volatiles.thegreatfire);
 		use('heatwave');
 		assert.equal(user.m.obsession, 3);
@@ -115,7 +115,14 @@ describe('Pride IF', () => {
 		const hunted = user.m.huntedFoe;
 		assert(hunted.volatiles.hunted && hunted.volatiles.packfear);
 		assert.equal(battle.runEvent('ModifyDamage', user, hunted, Dex.getActiveMove('surf'), 1000), 1200);
+		const strikes = [];
+		const original = battle.actions.useMove.bind(battle.actions);
+		battle.actions.useMove = (move, ...args) => {
+			if (move.name === 'Feeding Frenzy') strikes.push(move.basePower);
+			return original(move, ...args);
+		};
 		use('tackle', {}, hunted);
+		assert.deepEqual(strikes, [50]);
 		assert.equal(battle.log.filter(line => line.includes('|Feeding Frenzy|')).length, 1);
 		assert.equal(user.m.frenzy, 0);
 	});
@@ -126,6 +133,70 @@ describe('Pride IF', () => {
 		battle.makeChoices('switch 2', 'switch 2');
 		assert.equal(user.m.huntedFoe, foe);
 		assert(foe.volatiles.hunted && user.volatiles.frenzycharge);
+	});
+	for (const form of ['houndoom', 'houndoomvoid']) {
+		it(form + ' banks Obsession through Mega Evolution and has both Hellfire and Capital Ablaze', () => {
+			setup(form);
+			user.setItem('houndoominite');
+			user.canMegaEvo = battle.actions.canMegaEvo(user);
+			use('tackle');
+			assert.equal(user.m.obsession, 1);
+			assert(battle.actions.runMegaEvo(user));
+			assert.equal(user.species.id, form + 'mega');
+			assert.equal(user.ability, 'hellfireeclipse');
+			for (const id of ['agonyflame', 'darkaura', 'worldinashes', 'infiltrator']) assert(user.hasAbility(id), id);
+			assert(user.volatiles.obsessioncharge);
+			assert.equal(user.getMoves()[0].move, 'Capital Ablaze');
+			battle.actions.runMove('willowisp', user, 1);
+			assert.equal(user.lastMoveUsed.name, 'Capital Ablaze');
+			assert(foe.volatiles.healblock);
+			assert(user.volatiles.hellfirecharge || user.volatiles.hellfireready);
+			if (!user.volatiles.thegreatfire) use('tackle');
+			assert(user.volatiles.thegreatfire);
+		});
+	}
+	const trio = [
+		['houndoom', 'World in Ashes', 'ember'],
+		['seviper', 'Bloodstained Smile', 'slash'],
+		['honchkrow', 'Witchbeast Tamer', 'darkpulse'],
+	];
+	for (const [species, ability, id] of trio) {
+		it(ability + ' counts distinct partner roles on the bench and after each falls', () => {
+			const partners = trio.filter(([s]) => s !== species).map(([s, a]) => ({ species: s, ability: a, moves: ['splash'] }));
+			setup(species, true, partners);
+			const power = move => battle.runEvent('BasePower', user, foe, Dex.getActiveMove(move), 100);
+			assert.equal(power(id), 110);
+			assert.equal(power('tackle'), 100);
+			user.side.active[1].faint();
+			battle.faintMessages();
+			assert.equal(power(id), 115);
+			battle.actions.switchIn(user.side.pokemon[2], 1);
+			user.side.active[1].faint();
+			battle.faintMessages();
+			assert.equal(power(id), 120);
+			assert.equal(power('tackle'), 100);
+		});
+	}
+	it('does not award extra power for duplicate roles or a lost duplicate with a surviving partner', () => {
+		const partner = { species: 'Honchkrow', ability: 'Witchbeast Tamer', moves: ['splash'] };
+		setup('seviper', true, [partner, partner]);
+		user.side.active[1].faint();
+		battle.faintMessages();
+		assert.equal(battle.runEvent('BasePower', user, foe, Dex.getActiveMove('slash'), 100), 110);
+	});
+	it('drains a quarter on ordinary slices without adding a second drain to draining moves', () => {
+		setup('seviper');
+		use('slash', { damage: 200, willCrit: false });
+		assert.equal(user.hp, 850);
+		use('slash', { damage: 200, willCrit: false, drain: [1, 2] });
+		assert.equal(user.hp, 950);
+	});
+	it('keeps ability descriptions free of character references', () => {
+		for (const id of new Set(Object.values(PrideSignatures).map(route => route.ability))) {
+			const ability = Dex.abilities.get(id);
+			assert(!/\bElsa\b/i.test(ability.desc + ability.shortDesc));
+			assert(ability.desc.includes('Trio:'), id);
+		}
 	});
 	it('credits the fallen Smile ally and heals the last family member only once', () => {
 		setup('houndoomvoid', true, [

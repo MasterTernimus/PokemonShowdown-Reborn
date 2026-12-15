@@ -800,9 +800,9 @@ AbilityComponents.taptempo = ['owntempo'];
 
 AbilityComponents.venomarmor = ['dualwield', 'battlearmor'];
 AbilityComponents.toxicarmor = ['toxicboost', 'battlearmor'];
-AbilityComponents.sirius = ['whiplash', 'strongjaw', 'venamsstrike'];
+AbilityComponents.sirius = ['whiplash', 'venamsstrike'];
 AbilityComponents.whiplash = ['superluck'];
-AbilityComponents.rivalmalice = ['shedskin'];
+AbilityComponents.rivalmalice = ['shedskin', 'strongjaw'];
 AbilityComponents.mycelialbond = ['dryskin'];
 AbilityComponents.scrapbreaker = [];
 
@@ -1137,6 +1137,7 @@ AbilityComponents.worldinashes = ['infiltrator'];
 AbilityComponents.bloodstainedsmile = ['superluck'];
 AbilityComponents.witchbeasttamer = ['unnerve'];
 AbilityComponents.soulcremation.push('worldinashes');
+AbilityComponents.hellfireeclipse.push('worldinashes');
 AbilityComponents.sirius.push('bloodstainedsmile');
 AbilityComponents.omenedge.push('bloodstainedsmile');
 AbilityComponents.froststalker.push('witchbeasttamer');
