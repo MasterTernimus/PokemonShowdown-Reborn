@@ -126,23 +126,23 @@ Object.assign(FieldMessageTriggers, {
 		"“...Poison needles shot up from the ground!” — swallowed Toxic Spikes are recorded for its side. A grounded, non-semi-invulnerable, non-Poison/non-Steel Pokémon then faces poison plus one-eighth-max-HP damage. The message is printed before these eligibility checks.",
 	],
 	"flowergarden1": [
-		"“The garden grew a little!” — a successful garden-stage increase after Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom, or an eligible growth-triggering entry ability. Ripen raises growth by two stages through stage 3; growth stops at stage 5. The message is printed only if the stage change succeeds.",
-		"“The garden caught fire!” — at stage 3 or higher, a successful qualifying Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy or Inferno Overdrive use changes the garden to Burning. Rain, heavy rain and active Water Sport prevent this ignition. The message requires the transition to succeed.",
+		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
+		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
 	],
 	"flowergarden2": [
-		"“The garden grew a little!” — a successful garden-stage increase after Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom, or an eligible growth-triggering entry ability. Ripen raises growth by two stages through stage 3; growth stops at stage 5. The message is printed only if the stage change succeeds.",
-		"“The garden caught fire!” — at stage 3 or higher, a successful qualifying Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy or Inferno Overdrive use changes the garden to Burning. Rain, heavy rain and active Water Sport prevent this ignition. The message requires the transition to succeed.",
+		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
+		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
 	],
 	"flowergarden3": [
-		"“The garden grew a little!” — a successful garden-stage increase after Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom, or an eligible growth-triggering entry ability. Ripen raises growth by two stages through stage 3; growth stops at stage 5. The message is printed only if the stage change succeeds.",
-		"“The garden caught fire!” — at stage 3 or higher, a successful qualifying Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy or Inferno Overdrive use changes the garden to Burning. Rain, heavy rain and active Water Sport prevent this ignition. The message requires the transition to succeed.",
+		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
+		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
 	],
 	"flowergarden4": [
-		"“The garden grew a little!” — a successful garden-stage increase after Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom, or an eligible growth-triggering entry ability. Ripen raises growth by two stages through stage 3; growth stops at stage 5. The message is printed only if the stage change succeeds.",
-		"“The garden caught fire!” — at stage 3 or higher, a successful qualifying Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy or Inferno Overdrive use changes the garden to Burning. Rain, heavy rain and active Water Sport prevent this ignition. The message requires the transition to succeed.",
+		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
+		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
 	],
 	"flowergarden5": [
-		"“The garden grew a little!” — a successful garden-stage increase after Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom, or an eligible growth-triggering entry ability. Ripen raises growth by two stages through stage 3; growth stops at stage 5. The message is printed only if the stage change succeeds.",
-		"“The garden caught fire!” — at stage 3 or higher, a successful qualifying Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy or Inferno Overdrive use changes the garden to Burning. Rain, heavy rain and active Water Sport prevent this ignition. The message requires the transition to succeed.",
+		"“The garden grew a little!” — a move, ability or Synthetic Seed successfully raised the stage.",
+		"“The garden caught fire!” — an ignition move immediately lowered the garden by two stages. This requires stage 3 or higher.",
 	],
 });

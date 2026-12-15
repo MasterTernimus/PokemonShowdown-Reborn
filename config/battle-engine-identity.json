@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "e736afae88259282a72f02d3e50be695bd65fcaa7f7d65b1f846251eab7d418d",
-  "packageManifestSHA256": "bdf2c0c076ec8ab8d954562de652095fd906dff16dbdd3aa58302d1f6e859205",
-  "mechanicsSHA256": "6678694ee13f0609527d2602188942ae4c75e4cf0ecd4f043ff67e0a911bc7f5",
+  "packageEngineRevision": "b73069f0ac0daebb62d1a2fd05192832c360b06b3ca046502b5ca03a3cdddb11",
+  "packageManifestSHA256": "369ada3b78b08b5860cc6b189e50314d393dd6c14b31e158e1f15f9269670b1e",
+  "mechanicsSHA256": "077dca1d4215af3c24320840813a7c5c4853c607fc14f7867076beb5413e8e3b",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -299,7 +299,7 @@
     },
     {
       "file": "dist/data/field-message-triggers.js",
-      "sha256": "7a81a7d72876c2330b0da50b0a479b56b656f57ef37a817d5ac47991b8ed9533"
+      "sha256": "aedca889c45161ffc13a025e317ba683417965caf4f29432c59b6b11aa01dd34"
     },
     {
       "file": "dist/data/field-messages.js",

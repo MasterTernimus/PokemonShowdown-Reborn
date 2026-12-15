@@ -40,4 +40,15 @@ describe('Field Guide transition directions', () => {
 		assert(growth.some(route => route.to === 'flowergarden5' && route.uses === '1 use with Ripen'));
 		assert(growth.some(route => route.to === 'flowergarden4' && route.note === 'Without Ripen.'));
 	});
+	it('keeps Flower Garden notes and stage routes consistent', () => {
+		for (let stage = 1; stage <= 5; stage++) {
+			const entry = byID.get('flowergarden' + stage);
+			const text = Object.values(entry.sections).flat().join(' ');
+			assert(text.includes('Nature Power: ' + (stage === 5 ? 'Petal Blizzard' : 'Growth')));
+			assert(text.includes('Synthetic Seed grants +1 Sp. Def and Ingrain'));
+			assert(!text.includes('changes the garden to Burning'));
+			const ignition = entry.transitions.outgoing.find(route => route.trigger.includes('Heat Wave'));
+			assert.equal(ignition?.to, stage >= 3 ? 'flowergarden' + (stage - 2) : undefined);
+		}
+	});
 });
