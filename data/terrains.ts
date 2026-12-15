@@ -97,8 +97,8 @@ function flowerGardenStage(stage: number): TerrainData {
 			},
 			onFieldResidualOrder: 26,
 			onFieldResidual() {
-				if (this.field.terrainState.gardenGrowthTurn === this.turn ||
-					!(this.field.terrainState.riftGarden || this.field.isWeather(['sunnyday', 'desolateland', 'raindance', 'primordialsea']))) return;
+				// Ordinary weather never grows the garden. Rift Dancer has its own timed growth.
+				if (!this.field.terrainState.riftGarden || this.field.terrainState.gardenGrowthTurn === this.turn) return;
 				const source = this.field.terrainState.source || this.getAllActive().find(p => p.hp);
 				if (source) this.field.growFlowerGarden(source, this.field.getTerrain());
 				this.field.terrainState.gardenGrowthTurn = this.turn;
@@ -411,7 +411,6 @@ export const Terrains: { [k: string]: TerrainData } = {
 			},
 			onAfterMove(source, target, move) {
 				const terrainEndMoves = ['defog', 'gust', 'winddance', 'airstreamassault', 'hurricane', 'muddywater', 'sandtomb', 'razorwind', 'sludgewave', 'sparklingaria', 'surf', 'waterpledge', 'watersport', 'waterspout', 'hydrovortex', 'tailwind', 'twister', 'whirlwind', 'oceanicoperetta', 'continentalcrush', 'supersonicskystrike', 'gmaxwindrage'];
-				if (this.field.terrainState.gardenBurnStage) return;
 				if (terrainEndMoves.includes(move.id)) {
 					this.field.restorePreviousTerrain(this.field.terrainState.prevTerrain || '');
 				}
@@ -438,15 +437,11 @@ export const Terrains: { [k: string]: TerrainData } = {
 			},
 			onFieldResidual() {
 				if (this.field.weather === 'raindance' || this.field.weather === 'sandstorm') {
-					if (this.field.terrainState.gardenBurnStage) {
-						if (this.field.isWeather('raindance')) this.field.douseFlowerGarden();
-						return;
-					}
 					this.field.restorePreviousTerrain(this.field.terrainState.prevTerrain || '');
 				}
 			},
 			onFieldStart() {
-				this.add('-fieldstart', 'Burning Terrain', ...(this.field.terrainState.gardenBurnStage ? ['[garden]'] : []));
+				this.add('-fieldstart', 'Burning Terrain');
 				if (this.field.isWeather('hail')) {
 					this.field.clearWeather();
 				}

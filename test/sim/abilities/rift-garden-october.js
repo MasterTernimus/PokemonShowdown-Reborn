@@ -38,7 +38,7 @@ describe('Rift Garden lifetime and components', () => {
 			assert.equal(battle.field.terrain, 'flowergarden2');
 			assert.equal(battle.field.auraField, '');
 			assert(p.m.riftGardenUsed);
-			assert.equal(battle.field.terrainState.duration, 6);
+			assert.equal(battle.field.terrainState.duration, 4);
 		});
 	it('replaces an eligible full field rather than creating an aura, and restores it on expiry', () => {
 		const [p] = setup('Lilligant', 'gen9freeforall4pmistyfieldadrienn');
@@ -73,23 +73,23 @@ describe('Rift Garden lifetime and components', () => {
 		assert.equal(battle.field.terrainState.duration, 3);
 		assert(p.m.riftGardenUsed);
 	});
-	it('adds two turns per stage change, without refreshing max stage', () => {
+	it('keeps the same lifetime through growth and cuts', () => {
 		const [p, t] = setup();
 		const f = activate(p);
 		grow(p);
-		assert.equal(f.terrainState.duration, 7);
+		assert.equal(f.terrainState.duration, 5);
 		t.setAbility('Ripen');
 		grow(t);
 		assert.equal(f.terrain, 'flowergarden4');
-		assert.equal(f.terrainState.duration, 9);
+		assert.equal(f.terrainState.duration, 5);
 		grow(p);
-		assert.equal(f.terrainState.duration, 11);
+		assert.equal(f.terrainState.duration, 5);
 		assert.equal(grow(p), false);
-		assert.equal(f.terrainState.duration, 11);
+		assert.equal(f.terrainState.duration, 5);
 		f.changeTerrain('flowergarden3', p, null, true);
-		assert.equal(f.terrainState.duration, 13);
+		assert.equal(f.terrainState.duration, 5);
 		grow(p);
-		assert.equal(f.terrainState.duration, 15);
+		assert.equal(f.terrainState.duration, 5);
 		assert.equal(f.terrainStack.length, 1);
 	});
 	it('keeps the field-owned growth bonus after the setter leaves and never resets its creation budget', () => {
@@ -98,7 +98,7 @@ describe('Rift Garden lifetime and components', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		const before = f.terrainState.duration;
 		grow(t);
-		assert.equal(f.terrainState.duration, before + 2);
+		assert.equal(f.terrainState.duration, before);
 		battle.makeChoices('switch 2', 'move splash');
 		p.setAbility('No Ability');
 		p.setAbility('Rift Dancer');
@@ -112,13 +112,13 @@ describe('Rift Garden lifetime and components', () => {
 		const f = activate(p);
 		grow(p);
 		grow(p);
-		assert.equal(f.terrainState.duration, 9);
+		assert.equal(f.terrainState.duration, 5);
 		assert.equal(f.terrainStack.filter(s => s.riftGarden).length, 1);
 		for (let i = 0; i < 13; i++)
 			battle.makeChoices('move splash', 'move splash', 'move splash', 'move splash');
 		assert.equal(f.terrain, 'mistyterrain');
 	});
-	it('uses the standard transition bonus for unrelated gardens without leaking Rift ownership', () => {
+	it('keeps unrelated garden stages on their original timer without leaking Rift ownership', () => {
 		const [p] = setup();
 		const f = activate(p);
 		grow(p);
@@ -127,23 +127,19 @@ describe('Rift Garden lifetime and components', () => {
 		f.changeTerrain('flowergarden1', p, null, false);
 		const before = f.terrainState.duration;
 		grow(p);
-		assert.equal(f.terrainState.duration, before + 2);
+		assert.equal(f.terrainState.duration, before);
 		assert(!f.terrainState.riftGarden);
 	});
-	it('ignition and dousing each add the standard two-turn bonus', () => {
+	it('ignition lowers the stage without refreshing the timer or removing Rift ownership', () => {
 		const [p] = setup();
 		const f = activate(p);
 		grow(p);
 		grow(p);
 		const before = f.terrainState.duration;
 		f.flowerGardenAfterMove(p, battle.dex.getActiveMove('heatwave'));
-		assert.equal(f.terrain, 'burningterrain');
+		assert.equal(f.terrain, 'flowergarden1');
 		assert(f.terrainState.riftGarden);
-		f.douseFlowerGarden(p);
-		assert.equal(f.terrain, 'flowergarden3');
-		assert.equal(f.terrainState.duration, before + 4);
-		grow(p);
-		assert.equal(f.terrainState.duration, before + 6);
+		assert.equal(f.terrainState.duration, before);
 	});
 	it('restores full Chlorophyll Speed conditions and retains Dancer copying without Opportunist', () => {
 		const [p, t] = setup();

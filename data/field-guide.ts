@@ -85,7 +85,7 @@ for (let stage = 1; stage <= 5; stage++) {
 	];
 	FieldNotes[`flowergarden${stage}`] = [
 		`Flower Garden stage ${stage}/5. ${effects[stage - 1]}`,
-		`Growth effects advance the garden. ${stage > 1 ? 'Cut and X-Scissor lower it one stage.' : 'Cut and X-Scissor cannot lower it further.'} ${stage >= 3 ? 'Fire ignition moves can start Burning Field.' : 'This stage cannot ignite.'} Auras are rejected.`,
+		`Growth raises Attack and Sp. Atk by ${stage < 3 ? 2 : 3} stages and advances the garden. ${stage > 1 ? 'Cut, X-Scissor and Breaking Swipe lower it one stage.' : 'Cut, X-Scissor and Breaking Swipe cannot lower it further.'} ${stage >= 3 ? 'Ignition immediately costs two stages.' : 'This stage cannot ignite.'} Auras are rejected.`,
 	];
 }
 

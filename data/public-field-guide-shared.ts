@@ -62,7 +62,7 @@ for (let stage = 1; stage <= 5; stage++)
 		camouflage: 'Normal',
 		mimicry: 'Grass',
 		pulse: 'Grass',
-		nature: stage === 1 ? 'Growth' : stage === 5 ? 'Petal Blizzard' : 'Tri Attack',
+		nature: stage === 5 ? 'Petal Blizzard' : 'Growth',
 	};
 
 export const FieldSeedNotes: { [id: string]: string } = {
@@ -110,7 +110,7 @@ export const FieldSeedNotes: { [id: string]: string } = {
 	chessboardterrain: 'Synthetic Seed raises Special Attack by one stage and applies Magic Coat.',
 	bigtopterrain: 'Synthetic Seed raises Attack by one stage and applies Helping Hand.',
 	flowergarden1:
-		'Synthetic Seed raises Special Defense by one stage, applies Ingrain and grows the garden by one stage. Its automatic activation list includes stage 1 only.',
+		'Synthetic Seed grants +1 Sp. Def and Ingrain at every stage. It grows the garden by one stage, up to stage 5.',
 	corrosiveterrain: 'Telluric Seed applies Baneful Bunker.',
 	swampterrain:
 		'Telluric Seed raises Defense by one stage and replaces an eligible active ability with Clear Body. Its explicit protected-ability list and ordinary ability-changing restrictions still apply; it does not replace species passives.',
@@ -188,7 +188,7 @@ export function appendSharedFieldGuide(sections: { [id: string]: { [section: str
 	for (let n = 2; n <= 5; n++)
 		sections[`flowergarden${n}`]['Seeds and other effects'] = [
 			...(sections[`flowergarden${n}`]['Seeds and other effects'] || []),
-			'Synthetic Seed’s automatic activation list includes stage 1 only; moving directly into this later stage does not activate it through that list.',
+			'Synthetic Seed grants +1 Sp. Def and Ingrain at every stage. It grows the garden by one stage, up to stage 5.',
 		];
 }
 

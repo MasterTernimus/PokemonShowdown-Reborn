@@ -37,5 +37,9 @@ describe('Shared Nature Power resolver', () => {
 			b.destroy();
 		}
 	});
-	it('retains missing-stage and unknown-field fallbacks and ignores other aura mappings', () => { for (const id of ['flowergarden2', 'flowergarden3', 'flowergarden4', 'unknown'])assert.equal(resolveNaturePowerMove(id), 'triattack'); assert.equal(resolveNaturePowerMove('burningterrain', { id: 'electricaura', naturePowerMove: 'thunderbolt' }), 'flamethrower'); });
+	it('uses Growth through stage four and preserves the unknown-field fallback', () => {
+		for (const id of ['flowergarden1', 'flowergarden2', 'flowergarden3', 'flowergarden4']) assert.equal(resolveNaturePowerMove(id), 'growth');
+		assert.equal(resolveNaturePowerMove('unknown'), 'triattack');
+		assert.equal(resolveNaturePowerMove('burningterrain', { id: 'electricaura', naturePowerMove: 'thunderbolt' }), 'flamethrower');
+	});
 });

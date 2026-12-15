@@ -305,20 +305,23 @@ Object.assign(ReviewedFieldGuide, {
 });
 
 // Shared stage pattern reviewed against terrains.ts and field.ts.
+const gardenTransitions = [
+	'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport and Bloom Doom grow the garden once. Ripen doubles growth, capped at stage 5.',
+	'Ongoing sun and rain do not grow the garden. Only Rift Dancer gardens grow at turn end. Stage changes keep the same timer.',
+	'Cut, X-Scissor and Breaking Swipe lower the garden by one stage. Acid Downpour resets it to stage 1.',
+	'From stage 3, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Burning Jealousy and Inferno Overdrive immediately remove two stages.',
+];
+const gardenAbilities = [
+	'Drizzle, Drought, Flower Gift, Flower Veil, Orichalcum Pulse, Mega Sol, Searing Petals, Grassy Surge, Forest Surge, Grand Rhythm, Pollen Bloom, Toxic Bloom and Ancient Bloom grow the garden once per entrant.',
+	'Seed Sower grows the garden when hit. Flower Gift works at every stage.',
+];
 ReviewedFieldGuide.flowergarden1 = {
 	'Boosts and general effects': [
 		'Primary Grass attacks have a 1x modifier and primary Bug attacks have a 1x modifier. Named modifiers can stack; adaptive field modifiers apply.',
 	],
 	Moves: [],
-	Transitions: [
-		'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport and Bloom Doom grow the garden. Ripen grows by two stages when starting at stage 1–3; otherwise growth is one, capped at five.',
-		'Cut and X-Scissor reduce the stage by one, stopping at one. Acid Downpour resets it to stage one.',
-		'At stage three or above, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy and Inferno Overdrive can ignite the garden when rain/heavy rain and field or Pokemon Water Sport do not prevent it.',
-		'Sun, extreme sun, rain, heavy rain or the Rift-garden flag enables residual growth, guarded against duplicate growth during that residual turn. Burning-garden dousing restores its stored stage minus burning turns, with a minimum of one; Rain Dance, Water Spout and Water Sport also request growth. Other dousing moves are Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Muddy Water, Sand Tomb, Razor Wind, Sludge Wave, Sparkling Aria, Surf, Water Pledge, Hydro Vortex, Tailwind, Twister, Whirlwind, Continental Crush, Supersonic Skystrike and G-Max Wind Rage. Oceanic Operetta is misspelled in this list and does not activate this restoration path.',
-	],
-	Abilities: [
-		'One growth is triggered per entrant with Drizzle, Drought, Flower Gift, Flower Veil, Orichalcum Pulse, Mega Sol, Searing Petals, Seed Sower, Grassy Surge, Forest Surge, Verdant Monarch, Toxic Bloom or Ancient Bloom. Composite components do not multiply this entry growth.',
-	],
+	Transitions: gardenTransitions,
+	Abilities: gardenAbilities,
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 ReviewedFieldGuide.flowergarden2 = {
@@ -326,15 +329,8 @@ ReviewedFieldGuide.flowergarden2 = {
 		'Primary Grass attacks have a 1.1x modifier and primary Bug attacks have a 1x modifier. Named modifiers can stack; adaptive field modifiers apply.',
 	],
 	Moves: ['Cut gains 2x power against Grass targets, otherwise 1.5x.'],
-	Transitions: [
-		'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport and Bloom Doom grow the garden. Ripen grows by two stages when starting at stage 1–3; otherwise growth is one, capped at five.',
-		'Cut and X-Scissor reduce the stage by one, stopping at one. Acid Downpour resets it to stage one.',
-		'At stage three or above, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy and Inferno Overdrive can ignite the garden when rain/heavy rain and field or Pokemon Water Sport do not prevent it.',
-		'Sun, extreme sun, rain, heavy rain or the Rift-garden flag enables residual growth, guarded against duplicate growth during that residual turn. Burning-garden dousing restores its stored stage minus burning turns, with a minimum of one; Rain Dance, Water Spout and Water Sport also request growth. Other dousing moves are Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Muddy Water, Sand Tomb, Razor Wind, Sludge Wave, Sparkling Aria, Surf, Water Pledge, Hydro Vortex, Tailwind, Twister, Whirlwind, Continental Crush, Supersonic Skystrike and G-Max Wind Rage. Oceanic Operetta is misspelled in this list and does not activate this restoration path.',
-	],
-	Abilities: [
-		'One growth is triggered per entrant with Drizzle, Drought, Flower Gift, Flower Veil, Orichalcum Pulse, Mega Sol, Searing Petals, Seed Sower, Grassy Surge, Forest Surge, Verdant Monarch, Toxic Bloom or Ancient Bloom. Composite components do not multiply this entry growth.',
-	],
+	Transitions: gardenTransitions,
+	Abilities: gardenAbilities,
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 ReviewedFieldGuide.flowergarden3 = {
@@ -346,15 +342,8 @@ ReviewedFieldGuide.flowergarden3 = {
 		'Cut gains 2x power against Grass targets, otherwise 1.5x.',
 		'Fleur Cannon, Flower Trick, Petal Blizzard, Petal Dance and Springtide Storm gain 1.2x named power.',
 	],
-	Transitions: [
-		'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport and Bloom Doom grow the garden. Ripen grows by two stages when starting at stage 1–3; otherwise growth is one, capped at five.',
-		'Cut and X-Scissor reduce the stage by one, stopping at one. Acid Downpour resets it to stage one.',
-		'At stage three or above, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy and Inferno Overdrive can ignite the garden when rain/heavy rain and field or Pokemon Water Sport do not prevent it.',
-		'Sun, extreme sun, rain, heavy rain or the Rift-garden flag enables residual growth, guarded against duplicate growth during that residual turn. Burning-garden dousing restores its stored stage minus burning turns, with a minimum of one; Rain Dance, Water Spout and Water Sport also request growth. Other dousing moves are Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Muddy Water, Sand Tomb, Razor Wind, Sludge Wave, Sparkling Aria, Surf, Water Pledge, Hydro Vortex, Tailwind, Twister, Whirlwind, Continental Crush, Supersonic Skystrike and G-Max Wind Rage. Oceanic Operetta is misspelled in this list and does not activate this restoration path.',
-	],
-	Abilities: [
-		'One growth is triggered per entrant with Drizzle, Drought, Flower Gift, Flower Veil, Orichalcum Pulse, Mega Sol, Searing Petals, Seed Sower, Grassy Surge, Forest Surge, Verdant Monarch, Toxic Bloom or Ancient Bloom. Composite components do not multiply this entry growth.',
-	],
+	Transitions: gardenTransitions,
+	Abilities: gardenAbilities,
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 ReviewedFieldGuide.flowergarden4 = {
@@ -367,15 +356,8 @@ ReviewedFieldGuide.flowergarden4 = {
 		'Cut gains 2x power against Grass targets, otherwise 1.5x.',
 		'Fleur Cannon, Flower Trick, Petal Blizzard, Petal Dance and Springtide Storm gain 1.5x named power.',
 	],
-	Transitions: [
-		'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport and Bloom Doom grow the garden. Ripen grows by two stages when starting at stage 1–3; otherwise growth is one, capped at five.',
-		'Cut and X-Scissor reduce the stage by one, stopping at one. Acid Downpour resets it to stage one.',
-		'At stage three or above, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy and Inferno Overdrive can ignite the garden when rain/heavy rain and field or Pokemon Water Sport do not prevent it.',
-		'Sun, extreme sun, rain, heavy rain or the Rift-garden flag enables residual growth, guarded against duplicate growth during that residual turn. Burning-garden dousing restores its stored stage minus burning turns, with a minimum of one; Rain Dance, Water Spout and Water Sport also request growth. Other dousing moves are Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Muddy Water, Sand Tomb, Razor Wind, Sludge Wave, Sparkling Aria, Surf, Water Pledge, Hydro Vortex, Tailwind, Twister, Whirlwind, Continental Crush, Supersonic Skystrike and G-Max Wind Rage. Oceanic Operetta is misspelled in this list and does not activate this restoration path.',
-	],
-	Abilities: [
-		'One growth is triggered per entrant with Drizzle, Drought, Flower Gift, Flower Veil, Orichalcum Pulse, Mega Sol, Searing Petals, Seed Sower, Grassy Surge, Forest Surge, Verdant Monarch, Toxic Bloom or Ancient Bloom. Composite components do not multiply this entry growth.',
-	],
+	Transitions: gardenTransitions,
+	Abilities: gardenAbilities,
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 ReviewedFieldGuide.flowergarden5 = {
@@ -389,15 +371,8 @@ ReviewedFieldGuide.flowergarden5 = {
 		'Fleur Cannon, Flower Trick, Petal Blizzard, Petal Dance and Springtide Storm gain 1.5x named power.',
 		'Petal Dance and Petal Blizzard target all adjacent foes. Powder moves other than Rage Powder also gain that targeting when their original target is normal, adjacent foe, random normal or all adjacent.',
 	],
-	Transitions: [
-		'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport and Bloom Doom grow the garden. Ripen grows by two stages when starting at stage 1–3; otherwise growth is one, capped at five.',
-		'Cut and X-Scissor reduce the stage by one, stopping at one. Acid Downpour resets it to stage one.',
-		'At stage three or above, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy and Inferno Overdrive can ignite the garden when rain/heavy rain and field or Pokemon Water Sport do not prevent it.',
-		'Sun, extreme sun, rain, heavy rain or the Rift-garden flag enables residual growth, guarded against duplicate growth during that residual turn. Burning-garden dousing restores its stored stage minus burning turns, with a minimum of one; Rain Dance, Water Spout and Water Sport also request growth. Other dousing moves are Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Muddy Water, Sand Tomb, Razor Wind, Sludge Wave, Sparkling Aria, Surf, Water Pledge, Hydro Vortex, Tailwind, Twister, Whirlwind, Continental Crush, Supersonic Skystrike and G-Max Wind Rage. Oceanic Operetta is misspelled in this list and does not activate this restoration path.',
-	],
-	Abilities: [
-		'One growth is triggered per entrant with Drizzle, Drought, Flower Gift, Flower Veil, Orichalcum Pulse, Mega Sol, Searing Petals, Seed Sower, Grassy Surge, Forest Surge, Verdant Monarch, Toxic Bloom or Ancient Bloom. Composite components do not multiply this entry growth.',
-	],
+	Transitions: gardenTransitions,
+	Abilities: gardenAbilities,
 	'Battle messages': ['The garden grew a little!', 'The garden caught fire!'],
 };
 
@@ -548,7 +523,7 @@ Object.assign(ReviewedFieldGuide, {
 		'Boosts and general effects': [
 			"Grounded users' primary Fire attacks gain 1.5x power. Primary Grass attacks against grounded targets and primary Ice attacks have a 0.5x modifier. Freeze/frostbite is prevented. Hail is cleared on field start and at the end of each turn.",
 			'Grounded non-Fire Pokemon take base maximum HP/8 multiplied by Fire effectiveness each turn, unless Aqua Ring, Flame Body, Flare Boost, Flash Fire, Heatproof, Magma Armor, Water Bubble, Water Veil or Well-Baked Body exempts them. Leaf Guard, Fluffy, Grass Pelt, Ice Body or Tar Shot doubles eligible damage. Normal damage prevention still applies.',
-			'Normally lasts 4 turns, or 7 with Amplifield Rock. Specific field setters and a burning garden can change this duration.',
+			'Normally lasts 4 turns, or 7 with Amplifield Rock. Specific field setters can change this duration.',
 		],
 		Moves: [
 			'Rock Slide, Smack Down and Thousand Arrows gain additional Fire typing and 2x power. Smog and Clear Smog gain Fire typing and 1.5x. Infernal Parade gains 1.5x. Field-clearing moves gain a named 1.3x modifier where applicable. Named bonuses can stack, with adaptive field modifiers.',
@@ -560,7 +535,7 @@ Object.assign(ReviewedFieldGuide, {
 		],
 		Transitions: [
 			'Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Muddy Water, Sand Tomb, Razor Wind, Sludge Wave, Sparkling Aria, Surf, Water Pledge, Water Sport, Water Spout, Hydro Vortex, Tailwind, Twister, Whirlwind, Continental Crush, Supersonic Skystrike and G-Max Wind Rage restore the previous field or clear Burning. Oceanic Operetta is misspelled in this rule; its clearing behavior still needs verification.',
-			'Ordinary rain or sandstorm also restores the previous field or clears Burning at field residual. Burning Flower Garden uses its own dousing path; rain douses it, while the shown sandstorm branch returns without clearing.',
+			'Ordinary rain or sandstorm also restores the previous field or clears Burning at field residual.',
 		],
 	},
 	corrosiveterrain: {

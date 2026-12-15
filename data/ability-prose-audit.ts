@@ -250,8 +250,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Fire attacks have 1.5x power; burned special attacks also have 1.5x power.",
 	},
 	"flowergift": {
-		"desc": "Cherrim becomes Sunshine form in sunlight or Flower Garden stage 1; Bewitched Woods also enables Sunshine form. Cherrim and its active allies gain 1.5x Attack and Sp. Def when their own effective weather is sunlight, or on Flower Garden stage 1. Utility Umbrella blocks weather-based boosts. Everlasting Bloom supplies personal sunlight only to its holder.",
-		"shortDesc": "Sunshine form; 1.5x Attack/Sp. Def in sunlight or Garden stage 1.",
+		"desc": "Cherrim becomes Sunshine form in sunlight or any Flower Garden stage. Bewitched Woods also enables Sunshine form. Cherrim and its active allies gain 1.5x Attack and Sp. Def when their own effective weather is sunlight, or at any Flower Garden stage. Utility Umbrella blocks weather-based boosts. Everlasting Bloom supplies personal sunlight only to its holder.",
+		"shortDesc": "Sunshine form; 1.5x Attack/Sp. Def in sunlight or any Garden stage.",
 	},
 	"flowerveil": {
 		"desc": "Grass-type Pokemon on its side cannot have their stat stages lowered by other Pokemon or have a non-volatile status condition inflicted on them by other Pokemon.",

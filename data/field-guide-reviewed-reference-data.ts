@@ -6,7 +6,7 @@ export const ReviewedReferenceDetails = {
 				"On Stage 1 Flower Garden, Bug attacks use 1.5× Attack or Special Attack at any HP. On Forest and Grassy Field, the current condition instead gives that 1.5× offensive-stat multiplier to every attack, regardless of type or HP. This is not a permanent raw-stat increase.",
 			],
 			"riftdancer": [
-				"On its first successful field claim, starts Flower Garden stage 1 for five turns. An existing Flower Garden or burning-garden stage prevents this replacement. Each actual garden stage gained adds one remaining turn to its linked garden duration; the timer follows the garden through its stage changes.",
+				"On its first successful field claim, starts Flower Garden stage 1 for five turns. An existing garden is left alone. The new garden grows each turn without extending its timer.",
 			],
 		},
 	},
@@ -30,7 +30,7 @@ export const ReviewedReferenceDetails = {
 		},
 		"moves": {
 			"ingrain": [
-				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stage 2 heals 1/8 and stage 4 heals 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
+				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stages 2-3 heal 1/8 and stages 4-5 heal 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
 			],
 			"forestscurse": [
 				"After successfully changing the target to pure Grass, Fairy Tale, Forest and Bewitched Woods also apply Curse if absent. It fails against an already pure-Grass target, so that case does not add Curse. The type-change message confirms the successful conversion.",
@@ -42,7 +42,7 @@ export const ReviewedReferenceDetails = {
 				"On Forest, raises Defense and Special Defense by two stages each.",
 			],
 			"growth": [
-				"On Forest, Grassy Field and Flower Garden stage 1, raises Attack and Special Attack by two stages even without sun.",
+				"Raises Attack and Special Attack by two stages on Forest, Grassy Field and Flower Garden stages 1-2, or three at stages 3-5.",
 			],
 			"healorder": [
 				"On Forest, restores two thirds maximum HP. Its existing party-status cure still runs, including its Soundproof and Good as Gold exclusions; the cure displays the Heal Bell message.",
@@ -96,7 +96,7 @@ export const ReviewedReferenceDetails = {
 				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stage 3; otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
 			],
 			"ingrain": [
-				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stage 2 heals 1/8 and stage 4 heals 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
+				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stages 2-3 heal 1/8 and stages 4-5 heal 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
 			],
 			"grasswhistle": [
 				"Base accuracy becomes 80% on Grassy Field or 85% on Bewitched Woods.",
@@ -105,7 +105,7 @@ export const ReviewedReferenceDetails = {
 				"On Grassy Field and Dragon Den, raises Attack, Defense and Accuracy by two stages each.",
 			],
 			"growth": [
-				"On Forest, Grassy Field and Flower Garden stage 1, raises Attack and Special Attack by two stages even without sun.",
+				"Raises Attack and Special Attack by two stages on Forest, Grassy Field and Flower Garden stages 1-2, or three at stages 3-5.",
 			],
 			"cottonspore": [
 				"On Grassy Field, lowers Speed by four stages.",
@@ -1142,7 +1142,7 @@ export const ReviewedReferenceDetails = {
 				"Midnight Zone heals 1/8 maximum HP per turn and returns immediately. Misty, Swamp, Water Surface, Underwater and Murkwater first heal 1/8, then also receive the ordinary 1/16 heal: 3/16 total before rounding. The Water Surface/Underwater restoration message accompanies that first heal. Corrosive Mist instead deals 1/16 damage to non-Poison, non-Steel users; Poison and Steel users receive the normal 1/16 heal.",
 			],
 			"ingrain": [
-				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stage 2 heals 1/8 and stage 4 heals 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
+				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stages 2-3 heal 1/8 and stages 4-5 heal 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
 			],
 			"grasspledge": [
 				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power unless Adaptive Cycle blocks that field-only contribution. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
@@ -2450,7 +2450,7 @@ export const ReviewedReferenceDetails = {
 				"After dealing positive damage, attempts bad poison instead of ordinary poison on Corrosive Mist, Corrosive Field, Murkwater and Wasteland. Status immunity and existing-status rules still apply.",
 			],
 			"ingrain": [
-				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stage 2 heals 1/8 and stage 4 heals 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
+				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stages 2-3 heal 1/8 and stages 4-5 heal 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
 			],
 			"toxicspikes": [
 				"On Water Surface or Murkwater, newly placed Toxic Spikes vanish immediately, producing the sinking message. Wasteland removes and records them for its own hazard behavior, producing the waste-swallowed message. On Corrosive Field, grounded Poison types do not absorb existing Toxic Spikes. Steel immunity, Heavy-Duty Boots, Run Away and grounding checks remain.",

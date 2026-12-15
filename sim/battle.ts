@@ -4196,16 +4196,6 @@ export class Battle {
 			this.fieldEvent('Residual');
 			tickRaids(this);
 			adaptiveCheckpoint(this);
-			if (this.field.terrainState.gardenBurnStage) {
-				this.field.terrainState.gardenBurnTurns++;
-				if (
-					this.field.terrainState.gardenBurnTurns >=
-					this.field.terrainState.gardenBurnStage - 1
-				) {
-					this.add('-message', 'The garden was burned to ash');
-					this.field.changeTerrain('flowergarden1', null, null, true);
-				}
-			}
 			finishRotomEjections(this);
 			if (!this.ended) {
 				// Cold Eclipse can expire after these timers pause but before the client receives upkeep.

@@ -78,7 +78,7 @@ describe('Flower Garden stage effects and transitions', () => {
 		stage(4);
 		assert.equal(battle.runEvent('ModifyDamage', foe, allies[0], battle.dex.getActiveMove('tackle'), 100), 100);
 	});
-	for (const [n, divisor] of [[2, 8], [3, 16], [4, 4], [5, 16]]) {
+	for (const [n, divisor] of [[2, 8], [3, 8], [4, 4], [5, 4]]) {
 		it(`Ingrain uses the active Stage ${n} healing immediately`, () => {
 			const [user] = setup(n);
 			user.addVolatile('ingrain');
@@ -108,7 +108,7 @@ describe('Flower Garden stage effects and transitions', () => {
 		battle.makeChoices();
 		assert.equal(battle.field.flowerGardenStage(), 4);
 	});
-	it('Drizzle entry extinguishes and grows the remaining garden on entry and again at turn end', () => {
+	it('Drizzle grows a damaged garden once on entry', () => {
 		battle = common.createBattle({ formatid: 'gen9flowergarden' }, [
 			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] },
 				{ species: 'Mew', ability: 'Drizzle', moves: ['splash'] }],
@@ -117,10 +117,9 @@ describe('Flower Garden stage effects and transitions', () => {
 		battle.makeChoices('team 12', 'team 1');
 		assert.equal(battle.field.terrainStack.length, 1);
 		stage(4);
-		battle.field.flowerGardenAfterMove(battle.p1.active[0], battle.dex.getActiveMove('incinerate'));
-		battle.field.terrainState.gardenBurnTurns = 1;
+		battle.field.flowerGardenAfterMove(battle.p1.active[0], battle.dex.getActiveMove('heatwave'));
 		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(battle.field.terrain, 'flowergarden5');
+		assert.equal(battle.field.terrain, 'flowergarden3');
 		assert.equal(battle.field.terrainStack.length, 1);
 	});
 	it('Rage Powder retains its existing targeting and redirection behavior', () => {
@@ -148,10 +147,10 @@ describe('Flower Garden stage effects and transitions', () => {
 		});
 	}
 	for (const move of ['growth', 'flowershield', 'raindance', 'sunnyday', 'rototiller', 'ingrain', 'grassyterrain', 'watersport']) {
-		it(`${move} grows on use, with additional weather growth at turn end`, () => {
+		it(`${move} grows on use only once`, () => {
 			setup(2, move, 'No Ability', 'Tangrowth');
 			battle.makeChoices();
-			assert.equal(battle.field.flowerGardenStage(), ['raindance', 'sunnyday'].includes(move) ? 4 : 3);
+			assert.equal(battle.field.flowerGardenStage(), 3);
 		});
 	}
 	it('Ripen doubles only the triggering Pokemon growth at Stages 1-3 and caps at 5', () => {
@@ -162,17 +161,17 @@ describe('Flower Garden stage effects and transitions', () => {
 		battle.makeChoices();
 		assert.equal(battle.field.flowerGardenStage(), 5);
 	});
-	it('X-Scissor cuts, Breaking Swipe does not, Acid Downpour resets', () => {
+	it('X-Scissor and Breaking Swipe cut, Acid Downpour resets', () => {
 		const [user] = setup(5, 'xscissor');
 		battle.makeChoices();
 		assert.equal(battle.field.flowerGardenStage(), 4);
 		battle.field.flowerGardenAfterMove(user, battle.dex.getActiveMove('breakingswipe'));
-		assert.equal(battle.field.flowerGardenStage(), 4);
+		assert.equal(battle.field.flowerGardenStage(), 3);
 		battle.field.flowerGardenAfterMove(user, battle.dex.getActiveMove('aciddownpour'));
 		assert.equal(battle.field.flowerGardenStage(), 1);
 	});
 	for (const ability of ['Drizzle', 'Drought', 'Flower Gift', 'Flower Veil', 'Orichalcum Pulse', 'Mega Sol',
-		'Grassy Surge', 'Forest Surge', 'Seed Sower', 'Pollen Bloom', 'Toxic Bloom', 'Ancient Bloom']) {
+		'Grassy Surge', 'Forest Surge', 'Pollen Bloom', 'Toxic Bloom', 'Ancient Bloom']) {
 		it(`${ability} grows on entry without replacing the field`, () => {
 			battle = common.createBattle({ formatid: 'gen9flowergarden' }, [
 				[{ species: 'Mew', ability, moves: ['splash'] }],
@@ -236,44 +235,24 @@ describe('Flower Garden stage effects and transitions', () => {
 			assert.equal(foe.boosts.accuracy, n === 5 ? -1 : 0);
 		});
 	}
-	it('burns for completed turns, remains locked, and returns to Stage 1 as ash', () => {
-		const [user] = setup(3, 'incinerate');
-		battle.makeChoices();
-		assert.equal(battle.field.terrain, 'burningterrain');
-		assert.equal(battle.field.terrainState.gardenBurnTurns, 1);
-		assert.equal(battle.field.setTerrain('electricterrain', user), false);
-		assert.equal(battle.field.changeTerrain('forestterrain', user), false);
-		battle.makeChoices('move splash', 'move splash');
-		assert.equal(battle.field.terrain, 'flowergarden1');
-		assert(battle.log.includes('|-message|The garden was burned to ash'));
-	});
-	it('same-turn dousing restores the original stage and Water Spout also grows it', () => {
-		const [user] = setup(3);
-		battle.field.flowerGardenAfterMove(user, battle.dex.getActiveMove('incinerate'));
-		battle.field.douseFlowerGarden(user);
-		assert.equal(battle.field.terrain, 'flowergarden3');
-		battle.field.flowerGardenAfterMove(user, battle.dex.getActiveMove('incinerate'));
-		battle.field.flowerGardenAfterMove(user, battle.dex.getActiveMove('waterspout'));
-		assert.equal(battle.field.terrain, 'flowergarden4');
-	});
-	for (const blocker of ['rain', 'watersport', 'stage2']) {
-		it(`does not ignite through ${blocker}`, () => {
-			const [user] = setup(blocker === 'stage2' ? 2 : 3, 'incinerate');
-			if (blocker === 'rain') battle.field.setWeather('raindance', user);
-			if (blocker === 'watersport') battle.field.addPseudoWeather('watersport', user);
+	for (const stage of [1, 2, 3, 4, 5]) {
+		it(`Heat Wave lowers Stage ${stage} immediately only from 3 onwards`, () => {
+			setup(stage, 'heatwave');
+			battle.onEvent('Accuracy', battle.format, () => true);
+			const field = battle.field.terrainState;
 			battle.makeChoices();
-			assert.notEqual(battle.field.terrain, 'burningterrain');
+			battle.makeChoices('move splash', 'move splash');
+			assert.equal(battle.field.terrainState, field);
+			assert.equal(battle.field.flowerGardenStage(), stage >= 3 ? stage - 2 : stage);
 		});
 	}
-	it('Rain Dance extinguishes and grows the remaining garden', () => {
-		const [user] = setup(4, 'raindance');
-		battle.field.flowerGardenAfterMove(user, battle.dex.getActiveMove('incinerate'));
-		battle.field.terrainState.gardenBurnTurns = 1;
+	it('does not ignite from Incinerate', () => {
+		setup(5, 'incinerate');
 		battle.makeChoices();
-		assert.equal(battle.field.terrain, 'flowergarden5');
+		assert.equal(battle.field.flowerGardenStage(), 5);
 	});
 	for (const [move, item, expected] of [['energyball', 'grassiumz', 'flowergarden4'],
-		['sludgebomb', 'poisoniumz', 'flowergarden1'], ['flamethrower', 'firiumz', 'burningterrain']]) {
+		['sludgebomb', 'poisoniumz', 'flowergarden1'], ['flamethrower', 'firiumz', 'flowergarden1']]) {
 		it(`handles the actual ${item} Z-Move without generating another terrain`, () => {
 			const [user] = setup(3, move);
 			user.setItem(item);

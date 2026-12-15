@@ -1,6 +1,9 @@
 /** Public field/aura inputs only. Does not evaluate legality, priority or targeting. */
 const fieldMoves = new Map<string, string>([
 	['flowergarden1', 'growth'],
+	['flowergarden2', 'growth'],
+	['flowergarden3', 'growth'],
+	['flowergarden4', 'growth'],
 	['flowergarden5', 'petalblizzard'],
 	['ashenbeachterrain', 'meditate'],
 	['bewitchedwoodsterrain', 'alluringvoice'],
@@ -52,7 +55,6 @@ const fieldMoves = new Map<string, string>([
 
 /** Returns the called move ID; the Nature Power Status wrapper still runs normally.
  * Seed Auras override the field, using their authoritative registry value.
- * Flower Garden stages 2-4 intentionally retain the existing Tri Attack fallback.
  */
 export function resolveNaturePowerMove(
 	fieldId: string, aura?: { id: string, naturePowerMove: string } | null

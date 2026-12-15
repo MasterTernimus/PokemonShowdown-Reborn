@@ -14,5 +14,5 @@ export const FieldGuideGroupingNotes: { [id: string]: string } = {
 	burningterrain: 'Burning is listed under Elemental for browsing, but both Elemental and Telluric Seeds can activate here.',
 	snowyterrain: 'Snowscape field; Elemental Seed gives Wish, +1 Special Defense and Safeguard.',
 	adriennterrain: 'A mixed Misty and Fairy Tale setup, grouped under Magical for browsing.',
-	flowergarden1: 'All five garden stages stay together under Synthetic, following the first stage’s seed family. Seed activation still depends on the actual stage.',
+	flowergarden1: 'All five garden stages stay together under Synthetic, following the first stage’s seed family. Synthetic Seed activates at every stage.',
 };

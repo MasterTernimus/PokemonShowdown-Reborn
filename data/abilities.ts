@@ -11084,7 +11084,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (!pokemon.hp) return;
 			if (
 				['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()) ||
-				this.field.isTerrain('flowergarden1')
+				this.field.flowerGardenStage()
 			) {
 				if (pokemon.species.id !== 'cherrimsunshine') {
 					pokemon.formeChange('Cherrim-Sunshine', this.effect, false, '[msg]');
@@ -11103,7 +11103,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				return;
 			if (!pokemon.hp) return;
 			if (
-				this.field.isTerrain(['bewitchedwoodsterrain', 'flowergarden1']) ||
+				this.field.isTerrain('bewitchedwoodsterrain') || this.field.flowerGardenStage() ||
 				['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather())
 			) {
 				if (pokemon.species.id !== 'cherrimsunshine') {
@@ -11121,7 +11121,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (this.effectState.target.baseSpecies.baseSpecies !== 'Cherrim') return;
 			if (
 				['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()) ||
-				this.field.isTerrain('flowergarden1')
+				this.field.flowerGardenStage()
 			) {
 				return this.chainModify(1.5);
 			}
@@ -11132,7 +11132,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (this.effectState.target.baseSpecies.baseSpecies !== 'Cherrim') return;
 			if (
 				['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()) ||
-				this.field.isTerrain('flowergarden1')
+				this.field.flowerGardenStage()
 			) {
 				return this.chainModify(1.5);
 			}
@@ -19397,7 +19397,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onStart(pokemon) {
 			if (!claimAnomalyField(pokemon)) return;
 			pokemon.m.riftGardenUsed = true;
-			if (this.field.flowerGardenStage() || this.field.terrainState.gardenBurnStage) return;
+			if (this.field.flowerGardenStage()) return;
 			if (!this.field.setTerrain('flowergarden1', pokemon, this.effect, false, true)) return;
 			this.field.terrainState.riftGarden = true;
 			this.field.terrainState.permanent = false;

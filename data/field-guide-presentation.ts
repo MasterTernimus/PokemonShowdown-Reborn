@@ -123,11 +123,9 @@ for (const id of [
 for (let stage = 1; stage <= 5; stage++) {
 	FieldTransitionNotes[`flowergarden${stage}`] = [
 		'Grow one stage → Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom. Ripen grows two stages when starting at stages 1–3. Maximum stage: 5.',
-		'Grows at turn end in sun or rain, including harsh sun and heavy rain. A garden created by Rift Lilligant also grows naturally. At most one automatic growth per turn.',
-		'Shrink one stage → Cut or X-Scissor. Acid Downpour resets the garden to stage 1.',
-		'To Burning, at stage 3 or higher: Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy or Inferno Overdrive. Rain or Water Sport prevents ignition.',
-		'Dousing a burning garden restores its saved stage minus the turns it burned, with a minimum of stage 1. Rain Dance, Water Spout and Water Sport also grow it.',
-		'Dousing moves: Defog, Gust, Wind Dance, Airstream Assault, Hurricane, Muddy Water, Sand Tomb, Razor Wind, Sludge Wave, Sparkling Aria, Surf, Water Pledge, Hydro Vortex, Tailwind, Twister, Whirlwind, Continental Crush, Supersonic Skystrike and G-Max Wind Rage.',
+		'Only Rift Dancer gardens grow automatically. Ongoing rain and sun do not add stages.',
+		'Shrink one stage → Cut, X-Scissor or Breaking Swipe. Acid Downpour resets the garden to stage 1.',
+		'Lose two stages immediately at stage 3 or higher → Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Burning Jealousy or Inferno Overdrive.',
 	];
 }
 
@@ -157,9 +155,7 @@ Object.assign(FieldTransitionExtraNotes, {
 });
 for (let stage = 1; stage <= 5; stage++)
 	FieldTransitionExtraNotes[`flowergarden${stage}`] = [
-		'Sun and rain include harsh sun and heavy rain. At most one automatic growth per turn.',
-		'A burning garden returns at its saved stage minus turns spent burning, minimum stage 1.',
-		'Rain Dance, Water Spout and Water Sport also grow the garden when they put out its fire.',
+		'Stage changes preserve the garden and its remaining turns.',
 	];
 
 /** Only aliases whose field hooks delegate to these components. Unique custom effects stay named. */

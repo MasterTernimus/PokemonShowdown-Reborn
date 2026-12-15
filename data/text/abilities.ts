@@ -3803,7 +3803,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	riftdancer: {
 		name: 'Rift Dancer',
-		desc: 'Chlorophyll + Dancer + Overgrow. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Each change of stage extends the temporary garden by 2 turns, including regrowth. Growth at maximum stage leaves the timer unchanged. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.',
+		desc: 'Chlorophyll + Dancer + Overgrow. Once per battle, the first damaging hit that would cross below half HP stops at half HP, then immediately heals 25% max HP. Once per battle, its first activation attempts to create a full Stage 1 Flower Garden for 5 turns, respecting protected fields. Existing gardens are not advanced or refreshed; this first attempt spends the use even if creation is blocked. Changing stages keeps the same timer. The garden grows one stage at each turn end without requiring weather and keeps this property after the user switches out.',
 		shortDesc:
 			'Chlorophyll + Dancer + Overgrow; growing Garden; once/battle half-HP guard + 25% heal.',
 	},

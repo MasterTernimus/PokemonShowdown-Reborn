@@ -6719,20 +6719,20 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 			basePower: 10,
 		},
 		onStart(pokemon) {
-			const terrains = ['glitchterrain', 'shortcircuitterrain', 'factoryterrain', 'mirrorarenaterrain', 'chessboardterrain', 'bigtopterrain', 'flowergarden1'];
-			if (!pokemon.ignoringItem() && this.field.isTerrain(terrains)) {
+			const terrains = ['glitchterrain', 'shortcircuitterrain', 'factoryterrain', 'mirrorarenaterrain', 'chessboardterrain', 'bigtopterrain'];
+			if (!pokemon.ignoringItem() && (this.field.flowerGardenStage() || this.field.isTerrain(terrains))) {
 				pokemon.useItem();
 			}
 		},
 		onTerrainChange(pokemon) {
-			const terrains = ['glitchterrain', 'shortcircuitterrain', 'factoryterrain', 'mirrorarenaterrain', 'chessboardterrain', 'bigtopterrain', 'flowergarden1'];
-			if (!pokemon.ignoringItem() && this.field.isTerrain(terrains)) {
+			const terrains = ['glitchterrain', 'shortcircuitterrain', 'factoryterrain', 'mirrorarenaterrain', 'chessboardterrain', 'bigtopterrain'];
+			if (!pokemon.ignoringItem() && (this.field.flowerGardenStage() || this.field.isTerrain(terrains))) {
 				pokemon.useItem();
 			}
 		},
 		onUseItem(item, pokemon) {
 			this.add('-activate', pokemon, item, '[consumed]');
-			if (this.field.isTerrain('flowergarden1')) {
+			if (this.field.flowerGardenStage()) {
 				this.boost({ spd: 1 }, pokemon, pokemon, item);
 				pokemon.addVolatile('ingrain', pokemon, item);
 				this.field.growFlowerGarden(pokemon, item);

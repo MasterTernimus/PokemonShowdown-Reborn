@@ -9252,7 +9252,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { snatch: 1, metronome: 1 },
 		onModifyMove(move, pokemon) {
-			if (['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()) || this.field.isTerrain(['grassyterrain', 'forestterrain', 'flowergarden1']))
+			const stage = this.field.flowerGardenStage();
+			if (stage >= 3) {
+				move.boosts = { atk: 3, spa: 3 };
+			} else if (stage || ['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()) || this.field.isTerrain(['grassyterrain', 'forestterrain']))
 				move.boosts = {
 					atk: 2,
 					spa: 2,
@@ -11189,8 +11192,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onResidualOrder: 7,
 			onResidual(pokemon) {
-				if (this.field.isTerrain(['flowergarden2', 'flowergarden4'])) {
-					this.heal(pokemon.baseMaxhp / (this.field.isTerrain('flowergarden4') ? 4 : 8));
+				const stage = this.field.flowerGardenStage();
+				if (stage >= 2) {
+					this.heal(pokemon.baseMaxhp / (stage >= 4 ? 4 : 8));
 					return;
 				}
 				if (this.field.isTerrain('corrosiveterrain') || this.field.isTerrain('swampterrain')) {
@@ -14645,7 +14649,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		onTryHit(target, pokemon) {
 			const move = resolveNaturePowerMove(this.field.getTerrain().id,
 				this.field.getAura());
-			this.actions.useMove(move, pokemon, { target: move === 'growth' ? pokemon : target });
+			const success = this.actions.useMove(move, pokemon, { target: move === 'growth' ? pokemon : target });
+			// Called moves skip runMove's ordinary post-move garden hook.
+			if (success && move === 'growth') this.field.growFlowerGarden(pokemon, this.dex.getActiveMove(move));
 			return null;
 		},
 		target: "normal",

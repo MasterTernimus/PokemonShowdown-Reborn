@@ -109,7 +109,7 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 	add('grassyterrain', 'snowyterrain', 'Blizzard, Avalanche, Subzero Slammer', '1 successful use', 'Snowy lasts 5 turns.');
 	add('grassyterrain', 'snowyterrain', 'Powder Snow', '2 successful uses', 'Snowy lasts 5 turns.');
 	add('burningterrain', 'previous', dousing, '1 use', 'Restores the field underneath; otherwise clears Burning. A garden returns with its stage reduced by the turns spent burning.');
-	add('burningterrain', 'previous', 'Ordinary rain or sandstorm', 'At turn end', 'Sandstorm does not douse a burning Flower Garden.');
+	add('burningterrain', 'previous', 'Ordinary rain or sandstorm', 'At turn end');
 	add('swampterrain', 'previous', 'Sun (+1 per turn), harsh sun (+3)', '3 drying points', 'Restores the field underneath; otherwise clears Swamp.');
 	add('holyterrain', 'hauntedterrain', ghosts, '1 use', 'Neutralization prevents this.');
 	add('hauntedterrain', 'holyterrain', 'Origin Pulse, Purify, Sacred Fire, Dazzling Gleam, Flash');
@@ -155,20 +155,22 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 			const growthMoves = 'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport, Bloom Doom';
 			const ordinaryGrowth = stage <= 3 ? 'Without Ripen.' : '';
 			add(field, `flowergarden${stage + 1}`, growthMoves, '1 use', ordinaryGrowth);
-			add(field, `flowergarden${stage + 1}`, 'Sun, rain, or a garden created by Rift Lilligant',
+			add(field, `flowergarden${stage + 1}`, 'Garden created by Rift Lilligant',
 				'At turn end', ordinaryGrowth + ' At most one automatic growth per turn.');
 			if (stage <= 3) {
 				add(field, `flowergarden${stage + 2}`, growthMoves, '1 use with Ripen');
-				add(field, `flowergarden${stage + 2}`, 'Sun, rain, or a garden created by Rift Lilligant',
+				add(field, `flowergarden${stage + 2}`, 'Garden created by Rift Lilligant',
 					'At turn end with Ripen', 'At most one automatic growth per turn.');
 			}
 		}
 		if (stage > 1) {
-			add(field, `flowergarden${stage - 1}`, 'Cut, X-Scissor');
+			add(field, `flowergarden${stage - 1}`, 'Cut, X-Scissor, Breaking Swipe');
 			add(field, 'flowergarden1', 'Acid Downpour');
 		}
 		if (stage >= 3) {
-			add(field, 'burningterrain', fire + ', Burning Jealousy', '1 use', 'Rain or Water Sport prevents ignition.');
+			add(field, `flowergarden${stage - 2}`,
+				'Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Burning Jealousy, Inferno Overdrive',
+				'1 successful use', 'Loses two stages immediately.');
 		}
 	}
 	return routes;

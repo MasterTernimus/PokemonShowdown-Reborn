@@ -33,12 +33,12 @@ describe('Rift guards and growing gardens', () => {
 			assert.equal(p.hp, 0);
 		});
 	for (const weather of ['sunnyday', 'raindance'])
-		it('grows when created under existing ' + weather, () => {
+		it('does not grow when created under existing ' + weather, () => {
 			const p = setup('No Ability');
 			b.field.setWeather(weather, p);
 			b.field.setTerrain('flowergarden1', p);
 			b.makeChoices('move splash', 'move splash');
-			assert.equal(b.field.flowerGardenStage(), 2);
+			assert.equal(b.field.flowerGardenStage(), 1);
 		});
 	it('Rift garden grows each turn without weather, even after its creator loses the ability', () => {
 		const p = setup('Rift Dancer');
