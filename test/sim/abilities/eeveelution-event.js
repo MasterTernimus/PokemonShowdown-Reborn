@@ -12,7 +12,7 @@ describe('Eeveelution event abilities', () => {
 		battle = null;
 	});
 
-	for (const [species, ability, stat] of [['Umbreon', 'Defiant', 'atk'], ['Espeon', 'Competitive', 'spa']]) {
+	for (const [species, ability, stat] of [['Umbreon', 'Defiant', 'atk'], ['Meowstic-F', 'Competitive', 'spa']]) {
 		it(species + ' retaliates against opposing stat drops only', () => {
 			battle = common.createBattle({}, [[{ species, ability, moves: ['splash'] }],
 				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
@@ -38,7 +38,7 @@ describe('Eeveelution event abilities', () => {
 			0: 'Permafrost', 1: 'Slush Rush', H: 'Technician', S: 'Mind Freeze',
 		});
 		assert.deepEqual(Dex.species.get('Espeon').abilities, {
-			0: 'Trace', 1: 'Competitive', H: 'Psychic Surge', S: 'Mind Freeze', E: 'Eclipse',
+			0: 'Trace', 1: 'Empty Library', H: 'Psychic Surge', S: 'Mind Freeze', E: 'Eclipse',
 		});
 	});
 

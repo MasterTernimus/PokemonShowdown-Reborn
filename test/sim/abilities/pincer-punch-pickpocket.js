@@ -90,6 +90,6 @@ describe('Approved Pincer Punch Fiend and Pickpocket', () => {
 		assert.equal(p.item, 'leftovers');
 		assert.deepEqual(p.getPassives(), ['protean']);
 		assert.equal(Dex.species.get('kecleon').abilities.S, 'Adaptive Cycle');
-		assert.equal(Dex.species.get('kecleon').abilities[1], 'Perfect Imitation');
+		assert.equal(Dex.species.get('kecleon').abilities[1], 'Pickpocket');
 	});
 });

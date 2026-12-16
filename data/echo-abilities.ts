@@ -4,8 +4,8 @@ import { formSignature } from './form-signatures';
 
 export const EchoText = {
 	unconditionallove: {
-		name: 'Unconditional Love', shortDesc: 'Infiltrator. Mimic repeats the last attack received with STAB. Three hits summon Rika.',
-		desc: 'Infiltrator. Mimic uses Pure Love until struck by a copyable attack, then uses the latest one with STAB and the higher offense. Memory survives switching. No Z, Max, OHKO, transformed signature or uncopyable moves. Hit three foes (one credit per foe per move) to heal 1/4 HP and summon Rika once per battle for three turns. Take 20% less damage and power up copies by 20%.',
+		name: 'Unconditional Love', shortDesc: 'Infiltrator. Mimic copies the last hit with STAB and borrows its user’s ability and passives.',
+		desc: 'Infiltrator. Mimic uses Pure Love until struck by a copyable attack, then uses the latest one with STAB and the higher offense. For that attack only, borrow the original user’s copyable ability and passives alongside your own. Entry effects do not trigger. Memory survives switching. No Z, Max, OHKO, transformed signature or uncopyable moves. Land three hits (once per foe per move) to heal 1/4 HP and activate Full Bond once per battle for three turns. Take 20% less damage and power up copies by 20%.',
 	},
 	starplatinum: {
 		name: 'Star Platinum', shortDesc: 'Punches use higher Sp. Def on base Ledian. Every fourth landed punch gets +1 priority.',
@@ -27,10 +27,6 @@ export const EchoText = {
 		name: "King's Curse", shortDesc: 'Mummy. Contact drains 1/16 HP for three turns. Hex becomes adaptive and doubles against cursed foes.',
 		desc: 'Mummy. Contact attackers lose 1/16 HP each turn for three turns. Recover the HP lost, up to 1/8 per turn. Hex uses the higher offense and doubles once against cursed or statused targets.',
 	},
-	perfectimitation: {
-		name: 'Perfect Imitation', shortDesc: 'Trace. Also borrow the target’s highest non-HP base stat until switching if it improves yours.',
-		desc: 'Trace copies a foe’s ability and passives. If their highest non-HP base stat exceeds yours in that stat, borrow it using your own EVs, IVs and nature until switching out.',
-	},
 };
 
 type EchoMove = ActiveMove & {
@@ -48,7 +44,7 @@ function copyable(foe: Pokemon, move: EchoMove) {
 		!['struggle', 'chatter', 'transform', 'sketch', 'mimic'].includes(move.id);
 }
 function bound(user: Pokemon) {
-	if (user.m.rikaSpent || !user.m.boundHits) return;
+	if (user.m.bondSpent || !user.m.boundHits) return;
 	user.addVolatile(user.m.boundHits === 1 ? 'boundone' : 'boundtwo', user);
 }
 function restoreBerry(user: Pokemon) {
@@ -62,10 +58,10 @@ function restoreBerry(user: Pokemon) {
 }
 
 export const EchoConditions: ConditionDataTable = {
-	rika: {
-		name: 'Rika', duration: 3, noCopy: true,
-		onStart(p) { this.add('-start', p, 'Rika', '[silent]'); },
-		onEnd(p) { this.add('-end', p, 'Rika', '[silent]'); },
+	fullbond: {
+		name: 'Full Bond', duration: 3, noCopy: true,
+		onStart(p) { this.add('-start', p, 'Full Bond', '[silent]'); },
+		onEnd(p) { this.add('-end', p, 'Full Bond', '[silent]'); },
 	},
 	kingsmark: {
 		name: 'Kings Mark', duration: 4, noCopy: true,
@@ -107,27 +103,32 @@ export function installEchoes(a: AbilityDataTable) {
 		onStart(user) { bound(user); },
 		onAfterDamageApplied(damage, user, foe, effect) {
 			if (!damage || !user.hp || effect.effectType !== 'Move' || user.isAlly(foe) ||
-				!copyable(foe, effect as EchoMove) || user.m.loveCopy === effect.id) return;
+				!copyable(foe, effect as EchoMove)) return;
+			// Snapshot IDs, never the opponent's mutable ability state. A different foe may use the same move.
+			const ability = foe.getAbility();
+			user.m.loveAbility = !foe.ignoringAbility() && !ability.flags.notrace ? ability.id : '';
+			user.m.lovePassives = foe.getPassives().filter(id => !this.dex.abilities.get(id).flags.notrace);
+			if (user.m.loveCopy === effect.id) return;
 			user.m.loveCopy = effect.id;
 			this.add('-activate', user, 'ability: Unconditional Love', effect.name);
 		},
 		onSourceAfterDamageApplied(damage, foe, user, move: EchoMove) {
-			if (!damage || !user.hp || user.m.rikaSpent || move.effectType !== 'Move' ||
+			if (!damage || !user.hp || user.m.bondSpent || move.effectType !== 'Move' ||
 				move.category === 'Status' || user.isAlly(foe) || move.boundFoes?.includes(foe)) return;
 			(move.boundFoes ||= []).push(foe);
 			user.removeVolatile('boundone');
 			user.removeVolatile('boundtwo');
 			user.m.boundHits = (user.m.boundHits || 0) + 1;
 			if (user.m.boundHits < 3) return bound(user);
-			user.m.rikaSpent = true;
-			user.addVolatile('rika', user);
+			user.m.bondSpent = true;
+			user.addVolatile('fullbond', user);
 			this.heal(user.baseMaxhp / 4, user, user, this.effect);
 		},
 		onSourceModifyDamage(damage, foe, user) {
-			if (!user.isAlly(foe) && user.volatiles.rika) return this.chainModify(0.8);
+			if (!user.isAlly(foe) && user.volatiles.fullbond) return this.chainModify(0.8);
 		},
 		onBasePower(power, user, foe, move: EchoMove) {
-			if (user.volatiles.rika && move.loveCopy) return this.chainModify(1.2);
+			if (user.volatiles.fullbond && move.loveCopy) return this.chainModify(1.2);
 		},
 	};
 	a.starplatinum = {
@@ -200,22 +201,6 @@ export function installEchoes(a: AbilityDataTable) {
 		},
 		onModifyMove(move, user, target) {
 			if (move.id === 'hex' && target?.volatiles.kingsmark) adaptive(user, move);
-		},
-	};
-	a.perfectimitation = {
-		...a.trace, ...EchoText.perfectimitation, num: 34220, rating: 4,
-		onUpdate(user) {
-			if (!this.effectState.seek) return;
-			const options = user.adjacentFoes().filter(p => !p.getAbility().flags.notrace && p.ability !== 'noability');
-			if (!options.length) return;
-			const foe = this.sample(options);
-			const stats = foe.species.baseStats;
-			const best = (['atk', 'def', 'spa', 'spd', 'spe'] as const).reduce((x, y) => stats[x] >= stats[y] ? x : y);
-			if (!user.setAbility(foe.getAbility(), foe, this.dex.abilities.get('trace'))) return;
-			if (stats[best] <= user.species.baseStats[best]) return;
-			const base = { ...user.species.baseStats, [best]: stats[best] };
-			user.storedStats[best] = this.spreadModify(base, user.set)[best];
-			this.add('-activate', user, 'ability: Perfect Imitation', best);
 		},
 	};
 }

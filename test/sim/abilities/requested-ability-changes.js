@@ -21,7 +21,7 @@ describe('Requested ability changes', () => {
 			['Typhlosion-Hisui', 'H', 'Wraith Procession'],
 			['Politoed', '0', 'Damp'],
 			['Politoed', 'H', 'Storm Song'],
-			['Espeon', '1', 'Competitive'],
+			['Espeon', '1', 'Empty Library'],
 			['Espeon', 'H', 'Psychic Surge'],
 			['Umbreon', '1', 'Lunar Ward'],
 			['Umbreon', '0', 'Dark Aura'],

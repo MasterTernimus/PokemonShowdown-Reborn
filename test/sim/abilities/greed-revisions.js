@@ -178,18 +178,18 @@ describe('Greed IF and the copy roster', () => {
 			assert.equal(p.m.loveCopy, 'icepunch');
 		});
 	}
-	it('counts distinct targets and summons Rika only once', () => {
-		const [p, q] = start([mon('Bisharp', 'Unconditional Love'), mew], undefined, true);
+	it('counts distinct targets and activates Full Bond only once', () => {
+		const [p, q] = start([mon('Marowak', 'Unconditional Love'), mew], undefined, true);
 		hit(p, q, 'swift');
 		assert.equal(p.m.boundHits, 2);
 		hit(p, q, 'doublekick');
 		assert.equal(p.m.boundHits, 3);
 		assert.equal(p.hp, 1400);
-		assert.equal(p.volatiles.rika.duration, 3);
+		assert.equal(p.volatiles.fullbond.duration, 3);
 		assert.deepEqual(hit(p, q, 'mimic').drain, [1, 4]);
-		p.removeVolatile('rika');
+		p.removeVolatile('fullbond');
 		hit(p, q, 'swift');
-		assert(!p.volatiles.rika);
+		assert(!p.volatiles.fullbond);
 	});
 	it('uses Sp. Def for base Ledian only and counts punches once per move', () => {
 		const [p, q] = start([mon('Ledian', 'Star Platinum')]);
@@ -243,12 +243,54 @@ describe('Greed IF and the copy roster', () => {
 		battle.runEvent('Update', p);
 		assert(!p.item);
 	});
-	it('copies a base stat, ability and passive while preserving Protean', () => {
-		const [p] = start([mon('Kecleon', 'Perfect Imitation'), mew], [mon('Talonflame', 'Gale Wings')]);
-		assert.equal(p.ability, 'galewings');
-		assert(p.getPassives().includes('protean') && p.getPassives().includes('flamebody'));
-		assert(p.storedStats.spe > p.baseStoredStats.spe);
-		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(p.storedStats.spe, p.baseStoredStats.spe);
+	it('keeps Bisharp and Kecleon on their prior rosters and gives Espeon the library', () => {
+		assert.deepEqual(Dex.species.get('Bisharp').abilities, { 0: 'Defiant', 1: 'Sharpness', H: 'Pressure' });
+		assert.deepEqual(Dex.species.get('Kecleon').abilities, {
+			0: 'Shed Skin', 1: 'Pickpocket', H: 'Mimicry', S: 'Adaptive Cycle',
+		});
+		const [p, q] = start([mon('Espeon', 'Empty Library')]);
+		hit(q, p, 'shadowball');
+		assert.equal(p.hp, 1400);
+		assert(p.volatiles.revisionone);
+		assert(p.getPassives().includes('magicbounce'));
+	});
+	it('borrows the original attacker’s traits for Mimic only, without replacing its own', () => {
+		const [p, q] = start([mon('Marowak', 'Unconditional Love', ['mimic'])], [mon('Ledian', 'Tough Claws')]);
+		hit(q, p, 'icepunch');
+		q.setAbility('pressure');
+		const run = battle.runEvent;
+		let power;
+		battle.runEvent = function (event, user, target, move, ...rest) {
+			const result = run.call(this, event, user, target, move, ...rest);
+			if (event === 'BasePower' && user === p && move.loveCopy) {
+				assert(p.hasAbility('toughclaws') && p.hasAbility('unconditionallove'));
+				assert(p.hasAbilityOrPassive('ironfist') && p.hasAbilityOrPassive('bonewarrior'));
+				assert(move.infiltrates);
+				power = result;
+			}
+			return result;
+		};
+		battle.actions.runMove('mimic', p, 1);
+		assert.equal(power, Math.round(Dex.moves.get('icepunch').basePower * 1.4 * 1.3));
+		assert(!p.hasAbility('toughclaws') && !p.hasAbilityOrPassive('ironfist'));
+		assert(!p.passiveStates.ironfist);
+		assert.deepEqual(p.getPassives(), ['bonewarrior']);
+		assert.equal(p.ability, 'unconditionallove');
+	});
+	it('updates the traits on a repeated move and clears them on Protect or a miss', () => {
+		const [p, q] = start([mon('Marowak-Alola', 'Unconditional Love')], [mon('Ledian', 'Tough Claws')]);
+		hit(q, p, 'rockthrow');
+		q.setAbility('technician');
+		hit(q, p, 'rockthrow');
+		assert.equal(p.m.loveAbility, 'technician');
+		q.addVolatile('protect', q);
+		hit(p, q, 'mimic');
+		assert.equal(q.hp, 1000);
+		assert(!p.borrowedTraits && !p.hasAbility('technician'));
+		q.removeVolatile('protect');
+		battle.randomChance = () => false;
+		hit(p, q, 'mimic');
+		assert.equal(q.hp, 1000);
+		assert(!p.borrowedTraits && !p.hasAbilityOrPassive('ironfist'));
 	});
 });

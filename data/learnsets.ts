@@ -113469,7 +113469,7 @@ for (const id of ['wormadam', 'wormadamsandy', 'wormadamtrash'] as const) {
 for (const [move, ids] of Object.entries({
 	counter: ['wobbuffet', 'runerigus', 'spiritomb', 'clefable'],
 	mirrorcoat: ['wobbuffet', 'runerigus', 'spiritomb', 'clefable'],
-	mimic: ['mimikyu', 'marowak', 'marowakalola', 'bisharp', 'kecleon'],
+	mimic: ['mimikyu', 'marowak', 'marowakalola'],
 	cometpunch: ['ledian'], dizzypunch: ['spinda'], icebeam: ['miloticaevian'],
 })) {
 	for (const id of ids) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];

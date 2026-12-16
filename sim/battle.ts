@@ -745,7 +745,9 @@ export class Battle {
 						undefined;
 				} else if (effect.effectType === 'Ability' && !handler.state.id.startsWith('ability:')) {
 					const stateTarget = handler.state.target;
-					if (
+					if (stateTarget.borrowedTraits?.ability === effect.id) {
+						expectedStateLocation = stateTarget.borrowedTraits.state;
+					} else if (
 						['perfectforesight'].includes(stateTarget.ability) &&
 						stateTarget.m.perfectForesightAbility === effect.id
 					) {
@@ -1739,6 +1741,16 @@ export class Battle {
 					callbackName,
 				),
 			);
+		}
+		const borrowed = pokemon.borrowedTraits;
+		if (borrowed?.ability && borrowed.state && callbackName !== 'onSwitchIn') {
+			const effect = this.dex.abilities.get(borrowed.ability);
+			callback = this.getCallback(pokemon, effect, callbackName);
+			if (callback !== undefined) {
+				handlers.push(this.resolvePriority({
+					effect, callback, state: borrowed.state, end: null, effectHolder: pokemon,
+				}, callbackName));
+			}
 		}
 		if (
 			['perfectforesight'].includes(ability.id) &&

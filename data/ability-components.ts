@@ -1162,6 +1162,6 @@ Object.assign(AbilityComponents, {
 	endlesspursuit: ['sturdy'], hollowhero: ['innerfocus'], frozendevotion: ['icebody'],
 	emptylibrary: ['telepathy'], brokensanctuary: ['battlearmor'], witchscounsel: ['forewarn'],
 	unconditionallove: ['infiltrator'], drunkenmaster: ['owntempo'], emergencybattery: ['cheekpouch'],
-	lastspring: ['naturalcure'], kingscurse: ['mummy'], perfectimitation: ['trace'],
+	lastspring: ['naturalcure'], kingscurse: ['mummy'],
 });
 AbilityComponents.alchemistsight.push('emptylibrary');

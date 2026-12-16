@@ -152,6 +152,8 @@ export class Pokemon {
 	passiveStates: { [id: string]: EffectState } = {};
 	swappedPassives?: readonly string[];
 	tracedPassives?: readonly string[];
+	// Scoped to one Mimic resolution. Selected ability and native passives stay in place.
+	borrowedTraits?: { ability?: ID, state?: EffectState, passives: string[] };
 
 	status: ID;
 	statusState: EffectState;
@@ -2893,7 +2895,9 @@ export class Pokemon {
 		const native = (this.m.perfectIllusion && this.illusion ? this.illusion.species : this.species).passives;
 		const memory = this.getRKSMemoryPassive();
 		const base = this.swappedPassives ?? (memory && !native.includes(memory) ? [...native, memory] : native);
-		return this.tracedPassives?.length ? [...new Set([...base, ...this.tracedPassives])] : base;
+		const borrowed = this.borrowedTraits?.passives;
+		if (!this.tracedPassives?.length && !borrowed?.length) return base;
+		return [...new Set([...base, ...(this.tracedPassives || []), ...(borrowed || [])])];
 	}
 
 	transferredAbilityHandledByPassive(callback: string) {
@@ -3012,6 +3016,7 @@ export class Pokemon {
 			...getAbilityComponentAdditions(this.ability, this.getPassives(), this.species.id),
 		];
 		if (this.ability === 'unstableevo') pending.push(...unstableEvoComponents(this));
+		if (this.borrowedTraits?.ability) pending.push(this.borrowedTraits.ability);
 		if (this.ability === 'perfectforesight' && this.m.perfectForesightAbility) {
 			pending.push(this.m.perfectForesightAbility);
 		}

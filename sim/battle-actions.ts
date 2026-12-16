@@ -7,6 +7,7 @@ import { takeFarewellGift, resolveFarewellGift } from '../data/field-setter-redu
 import { warnIncomingOpponents } from '../data/warned-moves';
 import { encoreAriaAfterHits } from './encore-aria';
 import { preparePrideMove } from '../data/pride-signatures';
+import { abilityIncludesComponent } from '../data/ability-components';
 import { foretold } from '../data/pride-if';
 import { hasBlackStar } from '../data/twin-stars';
 import { failedAttempt } from '../data/revisions';
@@ -795,6 +796,33 @@ export class BattleActions {
 			maxMove?: string,
 		},
 	) {
+		// A called move must not inherit its caller's temporary traits.
+		const previous = pokemon.borrowedTraits;
+		const canBorrow = pokemon.m.loveCopy && !options?.zMove && !options?.maxMove &&
+			toID(move) === 'mimic' && pokemon.hasAbility('unconditionallove');
+		if (!previous && !canBorrow) return this.resolveMove(move, pokemon, options);
+		pokemon.borrowedTraits = undefined;
+		const added: string[] = [];
+		try {
+			if (canBorrow) {
+				const id: ID | undefined = pokemon.m.loveAbility;
+				const ability = id && id !== 'noability' && !pokemon.hasAbilityOrPassive(id) ? id : undefined;
+				const passives = (pokemon.m.lovePassives || []).filter((part: string) =>
+					!pokemon.hasAbilityOrPassive(part) && !(ability && abilityIncludesComponent(ability, part)));
+				for (const part of passives) {
+					if (!pokemon.passiveStates[part]) added.push(part);
+				}
+				const state = ability ? this.battle.initEffectState({ id: ability, target: pokemon }) : undefined;
+				pokemon.borrowedTraits = { ability, state, passives };
+			}
+			return this.resolveMove(move, pokemon, options);
+		} finally {
+			pokemon.borrowedTraits = previous;
+			for (const id of added) delete pokemon.passiveStates[id];
+		}
+	}
+
+	private resolveMove(move: Move | string, pokemon: Pokemon, options?: Parameters<BattleActions['useMove']>[2]) {
 		pokemon.moveThisTurnResult = undefined;
 		const oldMoveResult: boolean | null | undefined = pokemon.moveThisTurnResult;
 		let moveResult: boolean;

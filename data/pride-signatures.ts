@@ -31,7 +31,7 @@ const counter = { base: 'counter', name: 'Return to Zero', ability: 'endlesspurs
 const copy = { base: 'mimic', name: 'Pure Love', ability: 'unconditionallove' };
 export const EchoSignatures = {
 	wobbuffet: counter, runerigus: counter, spiritomb: counter, clefable: counter,
-	marowak: copy, marowakalola: copy, mimikyu: copy, bisharp: copy, kecleon: copy,
+	marowak: copy, marowakalola: copy, mimikyu: copy,
 	ledian: { base: 'cometpunch', name: 'Star Barrage', ability: 'starplatinum' },
 	spinda: { base: 'dizzypunch', name: 'Stumbling Fist', ability: 'drunkenmaster' },
 };
@@ -51,7 +51,7 @@ export function prideRoute(user: Pokemon, base: string) {
 
 export const PrideMoveText = {
 	returntozero: { name: counter.name, shortDesc: 'Returns 1.5× damage from the last foe this turn, either category.' },
-	purelove: { name: copy.name, shortDesc: 'Adaptive. Copies the last eligible hit. Drains 25% during Rika.' },
+	purelove: { name: copy.name, shortDesc: 'Adaptive. Copies the last eligible hit. Drains 25% during Full Bond.' },
 	starbarrage: { name: 'Star Barrage', shortDesc: 'Three punches. Uses Sp. Def if higher than Attack.' },
 	stumblingfist: { name: 'Stumbling Fist', shortDesc: 'Adaptive punch. 50% chance to confuse.' },
 	starlitlie: {
@@ -98,7 +98,7 @@ export function installPrideMoves(moves: MoveDataTable) {
 		basePower: 85, accuracy: 100, pp: 10, target: 'normal', priority: 0,
 		flags: { protect: 1, mirror: 1, adaptivecategory: 1 },
 		onModifyMove(move, user) {
-			if (user.volatiles.rika) move.drain = [1, 4];
+			if (user.volatiles.fullbond) move.drain = [1, 4];
 		},
 	};
 	moves.starbarrage = {

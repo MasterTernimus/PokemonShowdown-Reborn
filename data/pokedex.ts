@@ -25587,7 +25587,7 @@ Pokedex.flygon.abilities = { ...Pokedex.flygon.abilities!, 0: 'Mirage Drift', H:
 Pokedex.krookodile.abilities!.H = 'Dune Hunter';
 Pokedex.dhelmise.abilities![1] = 'Blackwater Anchor';
 Pokedex.dragalge.abilities![1] = 'Blackwater Venom';
-Pokedex.espeon.abilities![1] = 'Competitive';
+Pokedex.espeon.abilities![1] = 'Empty Library';
 Pokedex.arcanine.abilities![0] = 'Remembered Flame';
 Pokedex.lapras.abilities!.H = 'Storm Memory';
 Pokedex.swanna.abilities = { 0: 'Jetstream Ballet', 1: 'Swift Swim', H: 'Perfect Idol' };
@@ -25894,7 +25894,7 @@ for (const [ability, ids] of Object.entries({
 	'Empty Library': ['gothorita', 'grumpig', 'meowsticf'],
 	'Broken Sanctuary': ['pangoro', 'ursaring', 'sandslash'],
 	"Witch's Counsel": ['slowkinggalar'],
-	'Unconditional Love': ['marowak', 'marowakalola', 'bisharp'],
+	'Unconditional Love': ['marowak', 'marowakalola'],
 	'Star Platinum': ['ledian'],
 	'Last Spring': ['cherrim', 'cherrimsunshine'],
 })) {
@@ -25903,8 +25903,6 @@ for (const [ability, ids] of Object.entries({
 Pokedex.wobbuffet.abilities![1] = 'Endless Pursuit';
 Pokedex.cryogonal.abilities![0] = 'Frozen Devotion';
 Pokedex.mimikyu.abilities!.H = 'Unconditional Love';
-Pokedex.kecleon.abilities![1] = 'Perfect Imitation';
-Pokedex.kecleon.abilities!.H = 'Unconditional Love';
 Pokedex.spinda.abilities![0] = 'Drunken Master';
 Pokedex.dedenne.abilities![0] = 'Volt Absorb';
 Pokedex.cofagrigus.abilities![0] = "King's Curse";
