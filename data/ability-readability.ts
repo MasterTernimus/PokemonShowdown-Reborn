@@ -57,7 +57,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	crescentrend: 'Flying attacks: no contact, ignore screens; excess Substitute damage reaches its owner.',
 	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',
 	revealinggaze: 'Entry uses Miracle Eye; Psychic ignores marked foes’ positive Sp. Def. Keeps Miracle Eye bonuses.',
-	skytyrant: 'Intimidate. Wind raises higher offense. Jetstream starts Tailwind and lowers foes’ Attack.',
+	skytyrant: 'Intimidate. Wind boosts higher offense once per turn. Jetstream sets Tailwind and cuts foes’ Atk.',
 };
 
 /** Plain-language explanations, shared by battle data, reference text and client exports. */

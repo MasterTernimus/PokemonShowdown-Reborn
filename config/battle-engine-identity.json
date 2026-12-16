@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "265ffd5fb034b43d35d85301b6a640c4dbc6e412308b33881d8ea92fb08785fd",
-  "packageManifestSHA256": "3e7019717748211b677b078fa8a7112b8bb53f8f21ed38418ff7c339dcf59b1f",
-  "mechanicsSHA256": "ffa39155adefc5d22e1a5f1ebf95bbea86b4bc276bbcc30913598da766958a1d",
+  "packageEngineRevision": "526eda59c43cb860a79470ab6925e482323c8fd70b25852abf3a2cf46bf8b97a",
+  "packageManifestSHA256": "9fdf088ef556742a5746fb69621d22d896c5f9b39f23faa12b24af04087de457",
+  "mechanicsSHA256": "a9f007d400756b7a2e5052b211480280bb70045fc69ab94058e0b13611150094",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "203dc0d91bfd6b3973b23045eeb86b6e66b678318db9324a18699b292f5c6ec9"
+      "sha256": "f2d444784564eb1f7cec3ea07cc857513b53d9299c0f53abef4cfc091998331f"
     },
     {
       "file": "dist/data/absorption.js",
@@ -139,7 +139,7 @@
     },
     {
       "file": "dist/data/awakening-dragons.js",
-      "sha256": "e58dac6e02fceddd7e22a9811e452d1269d6d278611b8f6fd309e78c1182c392"
+      "sha256": "359f877c1d38ca94d90781e80e9eeef0f7651c87dacbb9dae14929169331311b"
     },
     {
       "file": "dist/data/banked-pressure.js",

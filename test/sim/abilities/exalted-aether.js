@@ -27,7 +27,7 @@ describe('Sky Tyrant', () => {
 		assert(Dex.species.getFullLearnset('Lunala').some(s => s.learnset.moongeistbeam));
 		assert(Dex.species.getFullLearnset('Ursaluna-Bloodmoon').some(s => s.learnset.bloodmoon));
 	});
-	it('absorbs wind moves and raises the higher offense, even outside Strong Winds', () => {
+	it('absorbs every wind move but raises the higher offense only once per turn', () => {
 		const [p, q] = setup();
 		battle.makeChoices('move splash mega', 'move splash');
 		const hp = p.hp;
@@ -38,6 +38,11 @@ describe('Sky Tyrant', () => {
 		hit('gust');
 		assert.equal(p.boosts.atk, 1);
 		p.setBoost({ spa: 3 });
+		hit('icywind');
+		assert.equal(p.boosts.spa, 3);
+		assert.equal(p.boosts.spe, 0);
+		assert.equal(p.hp, hp);
+		battle.makeChoices('move splash', 'move splash');
 		hit('icywind');
 		assert.equal(p.boosts.spa, 4);
 		assert.equal(p.boosts.spe, 0);
@@ -59,6 +64,19 @@ describe('Sky Tyrant', () => {
 			assert.equal(p.boosts[stat], 0);
 		}
 		assert.equal(p.getStat('spe'), p.storedStats.spe * 2);
+	});
+	it('shares the wind boost limit across attackers under Strong Winds in doubles', () => {
+		const [p, q] = setup('doubles');
+		battle.makeChoices('move splash mega, move splash', 'move splash, move splash');
+		battle.field.setWeather('deltastream', p, Dex.moves.get('tailwind'));
+		const hp = p.hp;
+		for (const foe of [q, battle.p2.active[1]]) {
+			battle.actions.useMove('gust', foe, { target: p });
+			battle.clearActiveMove();
+		}
+		assert.equal(p.hp, hp);
+		assert.equal(p.boosts.atk, 1);
+		assert.equal(p.boosts.spa, 0);
 	});
 	it('only bypasses positive defenses on Flying and Dragon attacks in Strong Winds', () => {
 		const [p, q] = setup();
