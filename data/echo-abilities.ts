@@ -16,11 +16,11 @@ export const EchoText = {
 		desc: 'Own Tempo. Contact attacks use the higher offense. After an opposing stat drop, the next damaging hit confuses. Confused foes deal 20% less damage. Dizzy Punch becomes Stumbling Fist.',
 	},
 	emergencybattery: {
-		name: 'Emergency Battery', shortDesc: 'Cheek Pouch. Eating a Berry heals adjacent allies by 1/8. Recover Berry once below half HP per entry.',
+		name: 'Emergency Battery', shortDesc: 'Cheek Pouch. Berries heal adjacent allies by 1/8. Below half HP, recover a Berry once per entry.',
 		desc: 'Eating a Berry restores 1/3 max HP and heals each adjacent ally by 1/8. Once per entry, if below half HP with no held item, recover the last Berry you consumed.',
 	},
 	lastspring: {
-		name: 'Last Spring', shortDesc: 'Natural Cure. Grass attacks heal 1/8. On faint, set Grassy Terrain for 5 turns and heal replacement by 1/4.',
+		name: 'Last Spring', shortDesc: 'Natural Cure. Grass hits heal 1/8. Fainting sets Grassy Terrain and heals replacement by 1/4.',
 		desc: 'Natural Cure clears status on switching out. Damaging a foe with a Grass move restores 1/8 max HP once per move. Fainting sets Grassy Terrain for five turns and heals the replacement by 1/4 max HP.',
 	},
 	kingscurse: {

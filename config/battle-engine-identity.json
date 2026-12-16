@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "b210bd146c7c88d882c60193bc58d8277c341623631165a330b96c93d96eca9b",
-  "packageManifestSHA256": "01681e699d672b80f7ba2b621e3e1a4cfec46c5b10cb285688e7cf3a8a11f9c0",
-  "mechanicsSHA256": "23b7b5f4eabb0e3f6d16115d6a3e6b5e7fdcc14671490afaf26223ecf4ca47de",
+  "packageEngineRevision": "f76e9c705d72bfc951d379a84742bb73c2a44610ffb543bbf9f8866abb053f6f",
+  "packageManifestSHA256": "995cfa26db00d0ddd5c499792fe19b8a993de5db527139375ef8f247e6012fb8",
+  "mechanicsSHA256": "ce55fa36cfb3b5e8d3a17212ac772d88e2e008d7d647167c98cdd3b375bbe13c",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -251,7 +251,7 @@
     },
     {
       "file": "dist/data/echo-abilities.js",
-      "sha256": "e25ddf5c1968e5ce4cdb6a0df020f5d2cdd258871b17b0aca5f2644e101b5210"
+      "sha256": "ba8b7862793f867056e30afd7e1cbd69e89c176a6f6fa60005021d8647f390c3"
     },
     {
       "file": "dist/data/eclipse-abilities.js",
