@@ -7,7 +7,7 @@ export interface AbilityGuide {
 const summaries: Record<string, string> = {
 	perfectconstruction: 'Armor blocks crits and reduces damage by 20% until two foes are hit.',
 	ironvise: 'Tough Claws, Decoy Pincers and Perfect Construction. Two hits ready Perfect Sphere.',
-	cloakweave: 'Overcoat. Sun or rain makes Plant, sand makes Sandy and hail makes Trash. Keeps the ability slot.',
+	cloakweave: 'Overcoat. Bug attacks gain 20% power. Sun or rain makes Plant, sand makes Sandy and hail makes Trash.',
 	radiantmalice: 'Illuminate. Hit the same foe twice to give the next attack +1 priority and 30% power.',
 	falsememories: 'Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.',
 	predestinedend: 'Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.',
