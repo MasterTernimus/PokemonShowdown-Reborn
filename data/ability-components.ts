@@ -1158,3 +1158,10 @@ AbilityComponents.unseentyrant = ['guts', 'unseenfist'];
 AbilityComponents.endlesstorrent = ['quickfeet', 'unseenfist'];
 AbilityComponents.bakedbliss.push('ripen');
 AbilityComponents.auroradomain.push('frozenpromise');
+Object.assign(AbilityComponents, {
+	endlesspursuit: ['sturdy'], hollowhero: ['innerfocus'], frozendevotion: ['icebody'],
+	emptylibrary: ['telepathy'], brokensanctuary: ['battlearmor'], witchscounsel: ['forewarn'],
+	unconditionallove: ['infiltrator'], drunkenmaster: ['owntempo'], emergencybattery: ['cheekpouch'],
+	lastspring: ['naturalcure'], kingscurse: ['mummy'], perfectimitation: ['trace'],
+});
+AbilityComponents.alchemistsight.push('emptylibrary');

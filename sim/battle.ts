@@ -13,6 +13,7 @@ import { RipenSeedItems } from '../data/ripen-seeds';
 import { replaceFalseSalvationBoosts } from '../data/jackpot-salvation';
 import { recordFinisherKO } from './finisher-cost';
 import { starFaint } from '../data/twin-stars';
+import { revisionFaint } from '../data/revisions';
 import { crossfireReduction, crossfireTier, recordAttack } from './crossfire';
 import { raidDamage, raidResistance, recordRaidHit, tickRaids } from './gmax-raid';
 import { recordResponseHit } from './ffa-responses';
@@ -3799,6 +3800,7 @@ export class Battle {
 				if (pokemon.side.totalFainted < 100) pokemon.side.totalFainted++;
 				this.runEvent('Faint', pokemon, faintData.source, faintData.effect);
 				starFaint(pokemon, faintData.source, faintData.effect);
+				revisionFaint(pokemon);
 				this.singleEvent('End', pokemon.getAbility(), pokemon.abilityState, pokemon);
 				this.singleEvent('End', pokemon.getItem(), pokemon.itemState, pokemon);
 				// These permanent transformations survive fainting so revival restores the same form.

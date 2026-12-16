@@ -6112,6 +6112,13 @@ import { CraftText } from '../construction-light';
 Object.assign(AbilitiesText, CraftText);
 import { StarText } from '../twin-stars';
 Object.assign(AbilitiesText, StarText);
+import { RevisionText } from '../revisions';
+Object.assign(AbilitiesText, RevisionText);
+AbilitiesText.alchemistsight.shortDesc = 'Competitive, Super Luck and Empty Library. Psychic hits charge Fracture.';
+AbilitiesText.alchemistsight.desc = (AbilitiesText.alchemistsight.desc || '') +
+	' Includes Empty Library. ' + RevisionText.emptylibrary.desc;
+import { EchoText } from '../echo-abilities';
+Object.assign(AbilitiesText, EchoText);
 AbilitiesText.ironvise.shortDesc = 'Tough Claws + Decoy Pincers + Perfect Construction.';
 AbilitiesText.ironvise.desc = 'Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. ' +
 	CraftText.perfectconstruction.desc;

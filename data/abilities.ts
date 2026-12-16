@@ -27680,4 +27680,8 @@ import { installCraft } from './construction-light';
 installCraft(Abilities);
 import { installStars } from './twin-stars';
 installStars(Abilities);
+import { installRevisions } from './revisions';
+installRevisions(Abilities);
+import { installEchoes } from './echo-abilities';
+installEchoes(Abilities);
 composeSelectedAbility(Abilities, 'ironvise', ['toughclaws', 'decoypincers', 'perfectconstruction'], true);

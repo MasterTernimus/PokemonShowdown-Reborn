@@ -1,11 +1,31 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "runerigus": {"S":"Endless Pursuit"},
+    "empoleon": {"S":"Hollow Hero"},
+    "hitmontop": {"S":"Hollow Hero"},
+    "lapras": {"S":"Frozen Devotion"},
+    "laprasazzy": {"S":"Frozen Devotion"},
+    "vanilluxe": {"S":"Frozen Devotion"},
+    "miloticaevian": {"S":"Frozen Devotion"},
+    "gothorita": {"S":"Empty Library"},
+    "grumpig": {"S":"Empty Library"},
+    "meowsticf": {"S":"Empty Library"},
+    "ursaring": {"S":"Broken Sanctuary"},
+    "sandslash": {"S":"Broken Sanctuary"},
+    "sandslashalt": {"S":"Broken Sanctuary"},
+    "sandslashreborn": {"S":"Broken Sanctuary"},
+    "bisharp": {"S":"Unconditional Love"},
+    "ledian": {"S":"Star Platinum"},
+    "spinda": {"0":"Drunken Master"},
+    "dedenne": {"0":"Volt Absorb"},
+    "cofagrigus": {"0":"King's Curse"},
+    "kecleon": {"1":"Perfect Imitation","H":"Unconditional Love"},
     "swalot": {"1":"Memory Feast"},
     "guzzlord": {"S":"Memory Feast"},
     "hatterene": {"H":"Tinted Lens"},
     "annihilape": {"S":"Shared Anguish"},
-    "wobbuffet": {"S":"Shared Anguish"},
+    "wobbuffet": {"1":"Endless Pursuit","S":"Shared Anguish"},
     "salazzle": {"H":"Mutable Flesh"},
     "milotic": {"S":"Mutable Flesh"},
     "zoroark": {"S":"Mutable Flesh"},
@@ -25,7 +45,7 @@
     "persian": {"0": "Immutable", "1": "Final Cut", "H": "Gilded Grace", "S": "Merchant of Death"},
     "greedent": {"S": "Merchant of Death"},
     "delibird": {"S": "Merchant of Death"},
-    "cryogonal": {"H": "Immutable"},
+    "cryogonal": {"0":"Frozen Devotion","H":"Immutable"},
     "klefki": {"1": "Immutable"},
     "gholdengo": {"0": "Rattled", "1": "Magician", "H": "Immutable"},
     "houndoomvoid": {"S": "World in Ashes"},
@@ -44,7 +64,7 @@
     "orbeetle": {"S": "Sky Fold"},
     "swoobat": {"S": "Sky Fold"},
     "raichu": {"0": "Quick Feet", "S": "Thunder God"},
-    "slowkinggalar": {"1": "Sticky Hold"},
+    "slowkinggalar": {"1":"Sticky Hold","S":"Witch's Counsel"},
     "klink": {"1": "Sturdy"},
     "klang": {"1": "Sturdy"},
     "luxray": {"S": "Thunder God"},
@@ -220,9 +240,7 @@
       "0": "Plasma Awakening",
       "H": "Galvanize"
     },
-    "pangoro": {
-      "0": "Hot Streak"
-    },
+    "pangoro": {"0":"Hot Streak","S":"Broken Sanctuary"},
     "musharna": {
       "H": "False Salvation",
       "S": "Aevian Dream"
@@ -267,11 +285,7 @@
     "beedrill": {
       "0": "Swarm"
     },
-    "clefable": {
-      "0": "Void Promise",
-      "1": "Magic Guard",
-      "H": "Unaware"
-    },
+    "clefable": {"0":"Void Promise","1":"Magic Guard","H":"Unaware","S":"Endless Pursuit"},
     "venomoth": {
       "0": "Prism Wings",
       "1": "Psychic Surge",
@@ -317,32 +331,22 @@
     },
     "electabuzz": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
     "magmar": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
-    "marowak": {
-      "H": "Misaligned Stars"
-    },
-    "marowakalola": {
-      "1": "Misaligned Stars"
-    },
+    "marowak": {"H":"Misaligned Stars","S":"Unconditional Love"},
+    "marowakalola": {"1":"Misaligned Stars","S":"Unconditional Love"},
     "corsolagalar": {
       "1": "Cursed Body",
       "H": "Misaligned Stars"
     },
-    "spiritomb": {
-      "H": "Misaligned Stars"
-    },
+    "spiritomb": {"H":"Misaligned Stars","S":"Endless Pursuit"},
     "aegislash": {"0": "Convergence", "1": "Divine Favor", "H": "Stalwart"},
     "kartana": {
       "0": "Steadfast"
     },
-    "mimikyu": {
-      "1": "Misaligned Stars"
-    },
+    "mimikyu": {"1":"Misaligned Stars","H":"Unconditional Love"},
     "mimikyutotem": {
       "1": "Misaligned Stars"
     },
-    "mimikyubusted": {
-      "1": "Misaligned Stars"
-    },
+    "mimikyubusted": {"1":"Misaligned Stars","H":"Unconditional Love"},
     "mimikyubustedtotem": {
       "1": "Misaligned Stars"
     },
@@ -381,7 +385,7 @@
     "mantine": {"0": "Swift Swim", "1": "Regenerator", "H": "Oceanic Wings"},
     "kricketune": {"0": "Technician", "1": "Sharpness", "H": "Opening Overture"},
     "hypno": {"0":"Pendulum Swing","1":"Neutralizing Gas","H":"Forewarn"},
-    "talonflame": {"0":"Gale Wings","1":"Wind Rider","H":"Scorch Sweep"},
+    "talonflame": {"0":"Gale Wings","1":"Wind Rider","H":"Scorch Sweep","S":"Hollow Hero"},
     "magcargo": {"0":"Flame Body","1":"Weak Armor","H":"Evaporate"},
     "claydol": {"0":"Misaligned Stars","1":"Relic Beam","H":"Filter"},
     "heatran": {
@@ -589,12 +593,14 @@
     "cherrim": {
       "0": "Chlorophyll",
       "1": "Everlasting Bloom",
-      "H": "Flower Veil"
+      "H": "Flower Veil",
+      "S": "Last Spring"
     },
     "cherrimsunshine": {
       "0": "Chlorophyll",
       "1": "Everlasting Bloom",
-      "H": "Flower Veil"
+      "H": "Flower Veil",
+      "S": "Last Spring"
     },
     "mew": {
       "0": "Natural Cure",
@@ -781,6 +787,7 @@
     }
   },
   "passives": {
+    "dedenne": ["emergencybattery"],
     "hypno": ["memoryfeast"],
     "salamence": ["moxie"],
     "kommooaevian": ["poisontouch"],

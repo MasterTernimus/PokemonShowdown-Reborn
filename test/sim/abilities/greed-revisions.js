@@ -1,0 +1,254 @@
+'use strict';
+const assert = require('node:assert/strict');
+const common = require('../../common');
+const { Dex, TeamValidator } = require('../../../dist/sim');
+const { EchoSignatures } = require('../../../dist/data/pride-signatures');
+const { revise } = require('../../../dist/data/revisions');
+
+describe('Greed IF and the copy roster', () => {
+	let battle;
+	const mon = (species, ability, moves = ['splash']) => ({ species, ability, moves });
+	const mew = mon('Mew', 'No Ability');
+	const pig = mon('Grumpig', 'Empty Library');
+	const hero = mon('Empoleon', 'Hollow Hero');
+	const bear = mon('Ursaring', 'Broken Sanctuary');
+	function start(team, foes = [mew, mew], doubles = false) {
+		battle = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [team, foes]);
+		for (const p of battle.sides.flatMap(s => s.pokemon)) {
+			p.hp = 1000;
+			p.maxhp = p.baseMaxhp = 1600;
+		}
+		battle.randomizer = n => n;
+		return [battle.p1.active[0], battle.p2.active[0], battle.p1.pokemon[1]];
+	}
+	function hit(user, foe, id, options = {}) {
+		battle.actions.useMove(Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false }, options), user, { target: foe });
+		battle.clearActiveMove();
+		return user.lastMoveUsed;
+	}
+	afterEach(() => { battle?.destroy(); battle = null; });
+
+	for (const [species, route] of Object.entries(EchoSignatures)) {
+		it(species + ' learns its signature and spends one PP on ' + route.base, () => {
+			const set = mon(species, Dex.abilities.get(route.ability).name, [route.base]);
+			assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
+			const [p] = start([set]);
+			const pp = p.moveSlots[0].pp;
+			assert.equal(p.getMoves()[0].move, route.name);
+			battle.actions.runMove(route.base, p, 1);
+			assert.equal(p.moveSlots[0].pp, pp - 1);
+			assert.equal(p.lastMoveUsed.name, route.name);
+		});
+	}
+	it('banks one per holder per turn, updates allies, spends once and heals the bench', () => {
+		const [p, q, ally] = start([pig, hero, bear, mew], undefined, true);
+		hit(q, p, 'shadowball');
+		assert.equal(p.hp, 1400);
+		assert(ally.volatiles.revisionone);
+		hit(q, p, 'shadowball');
+		assert(p.hp < 1400);
+		assert.equal(battle.p1.revisions.count, 1);
+		battle.boost({ atk: -1 }, ally, q, Dex.moves.get('growl'));
+		assert(p.volatiles.revisiontwo);
+		const m = hit(ally, q, 'tackle', { accuracy: 0 });
+		assert.equal(m.accuracy, true);
+		assert(m.ignorePositiveDefensive);
+		battle.turn++;
+		revise(p);
+		assert(ally.volatiles.perfectoutcome);
+		p.hp = 600;
+		const move = hit(p, q, 'swift');
+		assert(move.ignoreScreens);
+		assert.equal(p.hp, 1200);
+		assert.equal(battle.p1.pokemon[2].hp, 1200);
+		assert.equal(battle.p1.pokemon[3].hp, 1000);
+		assert.equal(battle.p1.revisions.count, 0);
+		assert(!ally.volatiles.perfectoutcome);
+	});
+	it('earns revisions on misses, immunity and protection, and persists on switch', () => {
+		const [p, q, next] = start([hero, pig], [mon('Mew', 'Levitate')]);
+		hit(p, q, 'tackle', { accuracy: 0 });
+		assert(p.volatiles.revisionone);
+		battle.turn++;
+		hit(p, q, 'earthquake');
+		assert(p.volatiles.revisiontwo);
+		battle.turn++;
+		q.addVolatile('protect', q);
+		hit(p, q, 'tackle');
+		assert(p.volatiles.perfectoutcome);
+		battle.actions.switchIn(next, 0);
+		battle.queue.clear();
+		battle.singleEvent('Start', next.getAbility(), next.abilityState, next);
+		assert(next.volatiles.perfectoutcome);
+	});
+	it('banks two only for the first fallen path and one priority attack per ally', () => {
+		const [p, q, ally] = start([hero, pig, bear], undefined, true);
+		ally.faint(q, Dex.moves.get('tackle'));
+		battle.faintMessages();
+		assert.equal(battle.p1.revisions.count, 2);
+		assert.equal(p.m.heroTurns, 1);
+		p.boosts.atk = -2;
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), 1);
+		hit(p, q, 'tackle');
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.m.heroTurns, 0);
+		assert.equal(p.hp, 1200);
+	});
+	it('blocks a critical hit, clears hazards and ignores no later screens', () => {
+		const [p, q] = start([bear]);
+		hit(q, p, 'tackle', { willCrit: true });
+		assert(p.volatiles.revisionone);
+		p.side.addSideCondition('stealthrock', q);
+		battle.turn++;
+		revise(p, 2);
+		hit(p, q, 'tackle');
+		assert(!p.side.sideConditions.stealthrock);
+		assert(!hit(p, q, 'tackle').ignoreScreens);
+	});
+	it('preserves Alchemist Sight Fracture and absorbs once per entry', () => {
+		const [p, q] = start([mon('Meowstic-F-Mega', 'Alchemist Sight')]);
+		hit(q, p, 'shadowball');
+		assert.equal(p.hp, 1400);
+		hit(p, q, 'psychic');
+		assert(p.volatiles.fracturecharge);
+		const hp = p.hp;
+		hit(q, p, 'shadowball');
+		assert(p.hp < hp);
+	});
+	it('wins two from Sturdy and retaliates against a special attacker', () => {
+		const [p, q] = start([mon('Wobbuffet', 'Endless Pursuit', ['counter'])], [mon('Mew', 'No Ability', ['swift'])]);
+		p.hp = p.maxhp = p.baseMaxhp = 12;
+		battle.makeChoices('move counter', 'move swift');
+		assert.equal(p.hp, 1);
+		assert.equal(battle.p1.revisions.count, 2);
+		assert.equal(q.hp, 984);
+	});
+	it('earns one hail Revision, lowers the higher offense, guards once and sets a short veil', () => {
+		const [p, q] = start([mon('Lapras', 'Frozen Devotion')]);
+		battle.field.setWeather('hail', p);
+		battle.makeChoices('move splash', 'move splash');
+		assert.equal(p.hp, 1100);
+		assert(p.volatiles.revisionone);
+		q.boosts.spa = 1;
+		revise(p, 2);
+		hit(p, q, 'icebeam');
+		assert.equal(q.boosts.spa, 0);
+		assert(p.volatiles.frostguard);
+		assert.equal(p.side.sideConditions.auroraveil.duration, 3);
+		hit(q, p, 'tackle');
+		assert(!p.volatiles.frostguard);
+	});
+	it('records on Mega Sableye and spends Greed Gospel to clear boosts', () => {
+		const [p, q] = start([mon('Sableye-Mega', 'Tome of Avarice')]);
+		hit(q, p, 'watergun');
+		assert(p.volatiles.revisionone);
+		assert(p.volatiles.forbiddenknowledgecharge);
+		battle.turn++;
+		revise(p, 2);
+		q.boosts.def = 2;
+		q.boosts.atk = -1;
+		hit(p, q, 'powergem');
+		assert.equal(q.boosts.def, 0);
+		assert.equal(q.boosts.atk, -1);
+	});
+	it('reads the warned attack to help the family', () => {
+		const [p, q, b] = start([mon('Slowking-Galar', "Witch's Counsel"), bear], [mon('Mew', 'No Ability', ['tackle'])]);
+		hit(q, p, 'tackle');
+		assert(p.volatiles.revisionone);
+		assert.equal(b.hp, 1200);
+	});
+	for (const id of ['Marowak', 'Marowak-Alola']) {
+		it(id + ' keeps its copy across switching, with type, flags, adaptive STAB and original PP', () => {
+			const [p, q] = start([mon(id, 'Unconditional Love', ['mimic']), mew], [mon('Mew', 'No Ability', ['icepunch', 'splash'])]);
+			battle.makeChoices('move mimic', 'move icepunch');
+			assert.equal(p.m.loveCopy, 'icepunch');
+			battle.makeChoices('switch 2', 'move splash');
+			battle.makeChoices('switch 2', 'move splash');
+			assert.equal(p.getMoves()[0].move, 'Ice Punch');
+			p.boosts.spa = 6;
+			const pp = p.moveSlots[0].pp;
+			battle.makeChoices('move mimic', 'move splash');
+			const move = p.lastMoveUsed;
+			assert.equal(move.name, 'Ice Punch');
+			assert.equal(move.type, 'Ice');
+			assert(move.forceSTAB && move.flags.punch);
+			assert.equal(move.category, 'Special');
+			assert.equal(p.moveSlots[0].pp, pp - 1);
+			hit(q, p, 'watergun', { flags: { megasignature: 1 } });
+			assert.equal(p.m.loveCopy, 'icepunch');
+		});
+	}
+	it('counts distinct targets and summons Rika only once', () => {
+		const [p, q] = start([mon('Bisharp', 'Unconditional Love'), mew], undefined, true);
+		hit(p, q, 'swift');
+		assert.equal(p.m.boundHits, 2);
+		hit(p, q, 'doublekick');
+		assert.equal(p.m.boundHits, 3);
+		assert.equal(p.hp, 1400);
+		assert.equal(p.volatiles.rika.duration, 3);
+		assert.deepEqual(hit(p, q, 'mimic').drain, [1, 4]);
+		p.removeVolatile('rika');
+		hit(p, q, 'swift');
+		assert(!p.volatiles.rika);
+	});
+	it('uses Sp. Def for base Ledian only and counts punches once per move', () => {
+		const [p, q] = start([mon('Ledian', 'Star Platinum')]);
+		const m = hit(p, q, 'cometpunch');
+		assert.equal(m.overrideOffensiveStat, 'spd');
+		assert.equal(m.hit, 3);
+		assert.equal(m.basePower, 30);
+		assert.equal(p.m.starPunches, 1);
+		hit(p, q, 'machpunch');
+		hit(p, q, 'machpunch');
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('icepunch'), 0), 1);
+	});
+	it('arms Spinda on an opposing drop', () => {
+		const [p, q] = start([mon('Spinda', 'Drunken Master')]);
+		battle.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
+		assert.equal(hit(p, q, 'dizzypunch').category, 'Special');
+		assert(q.volatiles.confusion);
+	});
+	it('curses contact, drains once per turn for three turns and doubles Hex once', () => {
+		const [p, q] = start([mon('Cofagrigus', "King's Curse")]);
+		hit(q, p, 'bite');
+		assert(q.volatiles.kingsmark);
+		assert.equal(q.ability, 'mummy');
+		const hp = p.hp;
+		const hex = Dex.getActiveMove('hex');
+		assert.equal(hex.basePowerCallback.call(battle, p, q, hex), 130);
+		for (let n = 0; n < 4; n++) battle.makeChoices('move splash', 'move splash');
+		assert.equal(p.hp, hp + 300);
+	});
+	it('heals Cherrim and leaves its slot a gift', () => {
+		const [p, q, replacement] = start([mon('Cherrim', 'Last Spring'), mew]);
+		hit(p, q, 'absorb', { drain: undefined });
+		assert.equal(p.hp, 1200);
+		p.faint(q, Dex.moves.get('tackle'));
+		battle.faintMessages();
+		assert.equal(battle.field.terrain, 'grassyterrain');
+		assert.equal(battle.field.terrainState.duration, 5);
+		battle.actions.switchIn(replacement, 0);
+		battle.actions.runSwitch(replacement);
+		assert(replacement.hp >= 1400);
+	});
+	it('restores one Berry per entry and shares with adjacent ally', () => {
+		const [p, q, ally] = start([{ ...mon('Dedenne', 'Volt Absorb'), item: 'Oran Berry' }, mew], undefined, true);
+		p.hp = 100;
+		p.eatItem();
+		battle.runEvent('Update', p);
+		assert.equal(ally.hp, 1200);
+		assert.equal(p.item, 'oranberry');
+		p.hp = 100;
+		p.eatItem();
+		battle.runEvent('Update', p);
+		assert(!p.item);
+	});
+	it('copies a base stat, ability and passive while preserving Protean', () => {
+		const [p] = start([mon('Kecleon', 'Perfect Imitation'), mew], [mon('Talonflame', 'Gale Wings')]);
+		assert.equal(p.ability, 'galewings');
+		assert(p.getPassives().includes('protean') && p.getPassives().includes('flamebody'));
+		assert(p.storedStats.spe > p.baseStoredStats.spe);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(p.storedStats.spe, p.baseStoredStats.spe);
+	});
+});

@@ -260,6 +260,7 @@ describe('Composite ability cleanup', () => {
 		const base = {
 			0: 'Competitive',
 			1: 'Imperial Legacy',
+			S: 'Hollow Hero',
 			H: 'Royal Decree',
 		};
 		assert.deepEqual(battle.dex.species.get('Empoleon').abilities, base);

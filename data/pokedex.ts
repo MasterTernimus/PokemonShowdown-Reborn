@@ -25885,3 +25885,29 @@ for (const [id, ability, atk, def, spa, spd] of [
 	Pokedex[id].baseStats = { hp: 80, atk, def, spa, spd, spe: 40 };
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, 1: ability };
 }
+
+// Keep existing event choices when a regular slot is open.
+for (const [ability, ids] of Object.entries({
+	'Endless Pursuit': ['runerigus', 'spiritomb', 'clefable'],
+	'Hollow Hero': ['empoleon', 'talonflame', 'hitmontop'],
+	'Frozen Devotion': ['lapras', 'vanilluxe', 'miloticaevian'],
+	'Empty Library': ['gothorita', 'grumpig', 'meowsticf'],
+	'Broken Sanctuary': ['pangoro', 'ursaring', 'sandslash'],
+	"Witch's Counsel": ['slowkinggalar'],
+	'Unconditional Love': ['marowak', 'marowakalola', 'bisharp'],
+	'Star Platinum': ['ledian'],
+	'Last Spring': ['cherrim', 'cherrimsunshine'],
+})) {
+	for (const id of ids) Pokedex[id as ID].abilities = { ...Pokedex[id as ID].abilities!, S: ability };
+}
+Pokedex.wobbuffet.abilities![1] = 'Endless Pursuit';
+Pokedex.cryogonal.abilities![0] = 'Frozen Devotion';
+Pokedex.mimikyu.abilities!.H = 'Unconditional Love';
+Pokedex.kecleon.abilities![1] = 'Perfect Imitation';
+Pokedex.kecleon.abilities!.H = 'Unconditional Love';
+Pokedex.spinda.abilities![0] = 'Drunken Master';
+Pokedex.dedenne.abilities![0] = 'Volt Absorb';
+Pokedex.cofagrigus.abilities![0] = "King's Curse";
+Pokedex.laprasazzy.abilities = { ...Pokedex.lapras.abilities! };
+Pokedex.sandslashalt.abilities = { ...Pokedex.sandslash.abilities! };
+Pokedex.mimikyubusted.abilities = { ...Pokedex.mimikyu.abilities! };

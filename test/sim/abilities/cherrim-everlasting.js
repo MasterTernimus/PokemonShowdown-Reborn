@@ -23,7 +23,7 @@ describe('Cherrim passive Flower Gift and personal sunlight', () => {
 	it('assigns both forms and accepts all three choices, including pasted Sunshine sets', () => {
 		for (const species of ['Cherrim', 'Cherrim-Sunshine']) {
 			const data = Dex.species.get(species);
-			assert.deepEqual(data.abilities, { 0: 'Chlorophyll', 1: 'Everlasting Bloom', H: 'Flower Veil' });
+			assert.deepEqual(data.abilities, { 0: 'Chlorophyll', 1: 'Everlasting Bloom', H: 'Flower Veil', S: 'Last Spring' });
 			assert(!data.requiredAbility);
 			for (const ability of Object.values(data.abilities)) {
 				assert.equal(new TeamValidator('gen9dragonsden').validateTeam([{ species, ability, moves: ['solarbeam'] }]), null);

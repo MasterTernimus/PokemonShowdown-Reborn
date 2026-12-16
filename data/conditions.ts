@@ -2898,6 +2898,10 @@ import { PrideConditions } from './pride-if';
 Object.assign(Conditions, PrideConditions);
 import { StarConditions } from './twin-stars';
 Object.assign(Conditions, StarConditions);
+import { RevisionConditions } from './revisions';
+Object.assign(Conditions, RevisionConditions);
+import { EchoConditions } from './echo-abilities';
+Object.assign(Conditions, EchoConditions);
 
 for (const stage of [4, 8, 12, 16, 20, 24, 'Speed']) {
 	const name = `Projection ${stage}`;

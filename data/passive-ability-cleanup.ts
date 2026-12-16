@@ -1016,3 +1016,4 @@ for (const id of ['lunarorbit', 'stormbell'] as const) {
 }
 
 SharedPassiveComponents.worldinashes = ['infiltrator'];
+SharedPassiveComponents.frozendevotion = ['icebody'];

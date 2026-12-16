@@ -9,6 +9,7 @@ import { encoreAriaAfterHits } from './encore-aria';
 import { preparePrideMove } from '../data/pride-signatures';
 import { foretold } from '../data/pride-if';
 import { hasBlackStar } from '../data/twin-stars';
+import { failedAttempt } from '../data/revisions';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
 import { applyMegaSignatureCategory } from '../data/form-signatures';
@@ -836,6 +837,8 @@ export class BattleActions {
 
 		let move = this.dex.getActiveMove(moveOrMoveName);
 		if (!zMove && !maxMove) preparePrideMove(move, pokemon);
+		const copied = (move as ActiveMove & { loveCopy?: ID }).loveCopy;
+		if (copied) move = Object.assign(this.dex.getActiveMove(copied), move, { id: copied });
 		pokemon.lastMoveUsed = move;
 		if (move.id === 'weatherball' && zMove) {
 			// Z-Weather Ball only changes types if it's used directly,
@@ -1152,6 +1155,11 @@ export class BattleActions {
 				move,
 			);
 			if (!hitResults) continue;
+			if (step !== this.hitStepMoveHitLoop) {
+				for (let i = 0; i < targets.length; i++) {
+					if (!hitResults[i] && hitResults[i] !== 0) failedAttempt(pokemon, move, targets[i]);
+				}
+			}
 			targets = targets.filter((val, i) => hitResults[i] || hitResults[i] === 0);
 			atLeastOneFailure = atLeastOneFailure || hitResults.some(val => val === false);
 			if (move.smartTarget && atLeastOneFailure) move.smartTarget = false;

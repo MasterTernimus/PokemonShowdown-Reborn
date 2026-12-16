@@ -109,6 +109,7 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		shortDesc: 'Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.',
 		desc: 'Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. ' +
 			'Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. ' +
+			'New records and Forbidden Knowledge earn shared Revisions. Perfect Greed Gospel clears positive stages. ' +
 			'Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. ' + misalignedStarsEffect,
 	},
 	"curseddoll": {

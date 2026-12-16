@@ -1398,4 +1398,6 @@ for (const id of ['wormadam', 'wormadamsandy', 'wormadamtrash']) {
 	SpeciesPassives[id] = Object.freeze(['cloakweave']);
 }
 ThematicPassiveIds.add('cloakweave');
+SpeciesPassives.dedenne = Object.freeze(['emergencybattery']);
+ThematicPassiveIds.add('emergencybattery');
 Object.freeze(SpeciesPassives);

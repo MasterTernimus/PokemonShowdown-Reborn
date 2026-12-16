@@ -1,4 +1,5 @@
 import { disasterAttack } from './fire-emblem-signatures';
+import { revise } from './revisions';
 import { isMountainWindField, restoreTailwindWeather } from './mountain-wind';
 import { installMegaMeters } from './mega-meters';
 import { clearEntryHazards } from './dune-carver';
@@ -98,6 +99,7 @@ function installForbiddenKnowledge(tome: AbilityDataTable[ID]) {
 	tome.onDamagingHit = function (damage, holder, attacker, move) {
 		const known = holder.m.tomeOfAvariceMoves?.length || 0;
 		record.call(this, damage, holder, attacker, move);
+		if (holder.m.tomeOfAvariceMoves?.length > known) revise(holder);
 		if (holder.species.id !== 'sableyemega' || !holder.hp || holder.volatiles[ready] ||
 			!(holder.m.tomeOfAvariceMoves?.length > known)) return;
 		holder.addVolatile(holder.removeVolatile(charge) ? ready : charge);
@@ -111,6 +113,7 @@ function installForbiddenKnowledge(tome: AbilityDataTable[ID]) {
 			if (slot.pp && recorded.includes(slot.id)) drained += foe.deductPP(slot.id, 2);
 		}
 		if (!drained) return;
+		revise(holder);
 		holder.removeVolatile(ready);
 		this.add('-activate', holder, 'ability: Tome of Avarice');
 		this.add('-message', 'Forbidden Knowledge drained ' + String(drained) + ' PP from ' + foe.name + '’s recorded moves!');

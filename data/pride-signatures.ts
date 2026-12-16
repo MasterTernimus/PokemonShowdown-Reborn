@@ -27,11 +27,22 @@ export const SkillSignatures = {
 };
 
 const idol = { base: 'alluringvoice', name: 'Starlit Lie', ability: 'perfectidol' };
+const counter = { base: 'counter', name: 'Return to Zero', ability: 'endlesspursuit' };
+const copy = { base: 'mimic', name: 'Pure Love', ability: 'unconditionallove' };
+export const EchoSignatures = {
+	wobbuffet: counter, runerigus: counter, spiritomb: counter, clefable: counter,
+	marowak: copy, marowakalola: copy, mimikyu: copy, bisharp: copy, kecleon: copy,
+	ledian: { base: 'cometpunch', name: 'Star Barrage', ability: 'starplatinum' },
+	spinda: { base: 'dizzypunch', name: 'Stumbling Fist', ability: 'drunkenmaster' },
+};
 export const StarSignatures = {
 	delcatty: idol, swanna: idol, persian: { base: 'darkpulse', name: 'Curtain Fall', ability: 'finalcut' },
 };
 
 export function prideRoute(user: Pokemon, base: string) {
+	const species = user.species.id === 'mimikyubusted' ? 'mimikyu' : user.species.id;
+	const echo = EchoSignatures[species as keyof typeof EchoSignatures];
+	if (echo?.base === base && user.hasAbility(echo.ability)) return echo;
 	const star = StarSignatures[user.species.id as keyof typeof StarSignatures];
 	const route = star?.base === base ? star : SkillSignatures[user.species.id as keyof typeof SkillSignatures];
 	if (route?.name === sphere.name && user.m.construction !== 2) return;
@@ -39,6 +50,10 @@ export function prideRoute(user: Pokemon, base: string) {
 }
 
 export const PrideMoveText = {
+	returntozero: { name: counter.name, shortDesc: 'Returns 1.5× damage from the last foe this turn, either category.' },
+	purelove: { name: copy.name, shortDesc: 'Adaptive. Copies the last eligible hit. Drains 25% during Rika.' },
+	starbarrage: { name: 'Star Barrage', shortDesc: 'Three punches. Uses Sp. Def if higher than Attack.' },
+	stumblingfist: { name: 'Stumbling Fist', shortDesc: 'Adaptive punch. 50% chance to confuse.' },
 	starlitlie: {
 		name: 'Starlit Lie', shortDesc: 'Adaptive sound. Confuses foes that gained stats this turn. White Star clears user’s stat drops.',
 	},
@@ -75,6 +90,28 @@ export const PrideMoveText = {
 };
 
 export function installPrideMoves(moves: MoveDataTable) {
+	moves.returntozero = {
+		...moves.counter, ...PrideMoveText.returntozero, num: 34208, isNonstandard: 'Custom', ignoreImmunity: true,
+	};
+	moves.purelove = {
+		...PrideMoveText.purelove, num: 34209, isNonstandard: 'Custom', category: 'Special', type: 'Fairy',
+		basePower: 85, accuracy: 100, pp: 10, target: 'normal', priority: 0,
+		flags: { protect: 1, mirror: 1, adaptivecategory: 1 },
+		onModifyMove(move, user) {
+			if (user.volatiles.rika) move.drain = [1, 4];
+		},
+	};
+	moves.starbarrage = {
+		...PrideMoveText.starbarrage, num: 34210, isNonstandard: 'Custom', category: 'Physical', type: 'Normal',
+		basePower: 30, accuracy: 100, pp: 15, target: 'normal', priority: 0, multihit: 3,
+		flags: { contact: 1, protect: 1, mirror: 1, punch: 1 },
+	};
+	moves.stumblingfist = {
+		...PrideMoveText.stumblingfist, num: 34211, isNonstandard: 'Custom', category: 'Physical', type: 'Normal',
+		basePower: 90, accuracy: 100, pp: 10, target: 'normal', priority: 0,
+		flags: { contact: 1, protect: 1, mirror: 1, punch: 1, adaptivecategory: 1 },
+		secondary: { chance: 50, volatileStatus: 'confusion' },
+	};
 	moves.starlitlie = {
 		...moves.alluringvoice, ...PrideMoveText.starlitlie, num: 34206, isNonstandard: 'Custom',
 		basePower: 90, flags: { ...moves.alluringvoice.flags, adaptivecategory: 1 },
@@ -178,6 +215,23 @@ export function installPrideMoves(moves: MoveDataTable) {
 export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 	const route = prideRoute(user, move.id);
 	if (!route || route.name === move.name || move.isZ || move.isMax) return;
+	if (route.base === 'mimic' || route.base === 'counter' || route.base === 'cometpunch' || route.base === 'dizzypunch') {
+		const recorded = route === copy && user.m.loveCopy;
+		const replacement = user.battle.dex.getActiveMove(recorded || route.name);
+		if (recorded || replacement.flags.adaptivecategory) {
+			replacement.category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
+		}
+		if (recorded) {
+			replacement.forceSTAB = true;
+			replacement.flags = { ...replacement.flags, adaptivecategory: 1 };
+		}
+		// Leave no Mimic onHit or Comet Punch power callback on the replacement.
+		for (const key of Object.keys(move)) {
+			if (typeof move[key as keyof ActiveMove] === 'function') Reflect.deleteProperty(move, key);
+		}
+		Object.assign(move, replacement, { id: move.id, loveCopy: recorded });
+		return;
+	}
 	const signature = user.battle.dex.getActiveMove(route.name);
 	const category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
 	Object.assign(move, signature, {

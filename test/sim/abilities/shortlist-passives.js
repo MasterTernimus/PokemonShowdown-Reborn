@@ -99,21 +99,21 @@ describe('Approved ordinary-species shortlist', () => {
 		const [p, q] = setup(species, 'Liquid Ooze'); q.hp = 1000; battle.field.terrain = field;
 		battle.heal(100, q, p, 'drain'); assert.equal(q.hp, field ? 800 : 900);
 	});
-	for (const ability of ['No Ability', 'Plus', 'Symbiosis']) it('Dedenne applies local Plus once with selected ' + ability, () => {
+	for (const ability of ['No Ability', 'Plus', 'Symbiosis']) it('Dedenne only applies Plus when selected with ' + ability, () => {
 		const [p, q] = setup('Dedenne', ability);
 		for (const field of ['', 'electricterrain']) {
 			battle.field.terrain = field;
 			for (const id of ['thunderbolt', 'flashcannon', 'psychic']) {
 				const eligible = id !== 'psychic', m = Dex.getActiveMove(id);
-				assert.equal(battle.runEvent('ModifySpA', p, q, m, 100), field ? eligible ? 195 : 150 : eligible ? 130 : 100);
-				assert.equal(battle.runEvent('ModifyAtk', p, q, m, 100), eligible ? 130 : 100);
+				assert.equal(battle.runEvent('ModifySpA', p, q, m, 100), ability !== 'Plus' ? 100 : field ? eligible ? 195 : 150 : eligible ? 130 : 100);
+				assert.equal(battle.runEvent('ModifyAtk', p, q, m, 100), ability === 'Plus' && eligible ? 130 : 100);
 			}
 		}
 	});
-	it('selected Symbiosis transfers an item while Plus stays passive', () => {
+	it('selected Symbiosis transfers an item with Emergency Battery', () => {
 		const [p] = setup('Dedenne', 'Symbiosis', true); const ally = battle.p1.active[1];
 		p.setItem('Leftovers'); ally.setItem('Sitrus Berry'); ally.hp = 1000; ally.eatItem();
-		assert.equal(p.item, ''); assert.equal(ally.item, 'leftovers'); assert.deepEqual(p.getPassives(), ['plus']);
+		assert.equal(p.item, ''); assert.equal(ally.item, 'leftovers'); assert.deepEqual(p.getPassives(), ['emergencybattery']);
 	});
 	it('Hospitality Swoobat heals its adjacent ally on genuine entry and retains Soundproof', () => {
 		const [p] = setup('Swoobat', 'Hospitality', true); const ally = battle.p1.active[1];
@@ -143,12 +143,12 @@ describe('Approved ordinary-species shortlist', () => {
 	it('Klinklang remains unchanged and Galarian Slowking uses the approved replacement', () => {
 		assert.deepEqual(Dex.species.get('klinklang').abilities, { 0: 'Closed Circuit', 1: 'Galvanize', H: 'Light Metal' });
 		assert.deepEqual(Dex.species.get('klinklang').passives, ['aimassist']);
-		assert.deepEqual(Dex.species.get('slowkinggalar').abilities, { 0: 'Neutralization', 1: 'Sticky Hold', H: 'Regenerator' });
+		assert.deepEqual(Dex.species.get('slowkinggalar').abilities, { 0: 'Neutralization', 1: 'Sticky Hold', H: 'Regenerator', S: "Witch's Counsel" });
 		assert.deepEqual(Dex.species.get('slowkinggalar').passives, ['eldritchremedy']);
 	});
 	it('calculator applies each new damage passive once', () => {
 		const { calculateScenario } = require('../../../dist/sim/custom-calculator');
-		for (const [species, ability, move] of [['Dedenne', 'Plus', 'Thunderbolt'], ['Beheeyem', 'Analytic', 'Psychic']]) {
+		for (const [species, ability, move] of [['Dedenne', 'Emergency Battery', 'Thunderbolt'], ['Beheeyem', 'Analytic', 'Psychic']]) {
 			const input = { format: 'gen9nofieldsinglesgame', move, samples: 8, seed: 42, actors: Array.from({ length: 4 }, () => ({ species: 'Mew', ability: 'No Ability' })) };
 			input.actors[0] = { species, ability: 'No Ability' }; const single = calculateScenario(input);
 			input.actors[0].ability = ability; assert.deepEqual(calculateScenario(input).results, single.results);

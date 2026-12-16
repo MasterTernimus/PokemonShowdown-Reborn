@@ -22,7 +22,7 @@ describe('Hot Streak and False Salvation', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
 
 	it('changes only the requested ability slots and Mega Audino passive', () => {
-		assert.deepEqual(Dex.species.get('Pangoro').abilities, { 0: 'Hot Streak', 1: 'Raging Beast', H: 'Scrappy' });
+		assert.deepEqual(Dex.species.get('Pangoro').abilities, { 0: 'Hot Streak', 1: 'Raging Beast', H: 'Scrappy', S: 'Broken Sanctuary' });
 		assert.deepEqual(Dex.species.get('Musharna').abilities, { 0: 'Neutralization', 1: 'Dream Refuge', H: 'False Salvation', S: 'Aevian Dream' });
 		assert.deepEqual(Dex.species.get('Musharna-Rejuv').abilities, { 0: 'Aevian Dream' });
 		assert.deepEqual(Dex.species.get('Audino').passives, ['sweetveil']);

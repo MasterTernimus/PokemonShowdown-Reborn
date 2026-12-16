@@ -3630,7 +3630,12 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				return this.getAtSlot(this.effectState.slot);
 			},
 			onDamagingHit(damage, target, source, move) {
-				if (!source.isAlly(target) && (this.getCategory(move) === 'Physical' || target.hasAbility('bloodchallenge'))) {
+				if (!source.isAlly(target) && target.hasAbility('endlesspursuit')) {
+					const slot = source.getSlot();
+					this.effectState.total = (this.effectState.slot === slot ? this.effectState.total : 0) + damage;
+					this.effectState.slot = slot;
+					this.effectState.damage = Math.floor(this.effectState.total * 1.5);
+				} else if (!source.isAlly(target) && (this.getCategory(move) === 'Physical' || target.hasAbility('bloodchallenge'))) {
 					this.effectState.slot = source.getSlot();
 					this.effectState.damage = 2 * damage;
 				}
@@ -10112,7 +10117,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				disabled?.source === pokemon && disabled.sourceEffect?.id === 'cursedbody' &&
 				pokemon.m.cursedHexEntry !== pokemon.m.ultraRivalryEntryToken;
 			if (cursedHex) (move as ActiveMove & { cursedHexTarget?: Pokemon }).cursedHexTarget = target;
-			if (cursedHex || target.status || target.hasAbility('comatose') || this.field.isTerrain('infernaleclipseterrain') || (pokemon.hasAbility('hauntingpresence') &&
+			if (cursedHex || target.volatiles.kingsmark || target.status || target.hasAbility('comatose') || this.field.isTerrain('infernaleclipseterrain') || (pokemon.hasAbility('hauntingpresence') &&
 				['taunt', 'encore', 'disable', 'healblock'].some(id => !!target.volatiles[id]))) {
 				this.debug('BP doubled from status condition');
 				return move.basePower * 2;
@@ -13898,7 +13903,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				return this.getAtSlot(this.effectState.slot);
 			},
 			onDamagingHit(damage, target, source, move) {
-				if (!source.isAlly(target) && this.getCategory(move) === 'Special') {
+				if (!source.isAlly(target) && (this.getCategory(move) === 'Special' || target.hasAbility('endlesspursuit'))) {
 					this.effectState.slot = source.getSlot();
 					this.effectState.damage = 2 * damage;
 					if (this.field.isTerrain('mirrorarenaterrain')) {
