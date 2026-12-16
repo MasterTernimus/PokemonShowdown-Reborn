@@ -7,6 +7,11 @@ const { abilityDescriptionLines } = require('../../dist/data/ability-display');
 const { Utils } = require('../../dist/lib');
 
 describe('Player ability previews', () => {
+	it('shows the unified meters on both Mega ability previews', () => {
+		assert.match(abilityGuides.froststalker.summary, /Feeding Frenzy.*3 turns/);
+		assert.match(abilityGuides.hellfireeclipse.summary, /Obsession.*Great Fire/);
+		assert.match(abilityGuides.hellfireeclipse.points.join(' '), /New World/);
+	});
 	it('keeps Gen 9 previews compact and every rule available', () => {
 		for (const id of Object.keys(abilityGuides)) assert(Dex.abilities.get(id).exists, id);
 		for (const ability of Dex.abilities.all()) {

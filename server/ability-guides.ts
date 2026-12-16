@@ -34,7 +34,8 @@ const summaries: Record<string, string> = {
 	shadowdouble: 'Once per entry, a Ghost hit cuts the next incoming attack’s damage by 25%.',
 	wraithprocession: 'Fire and Ghost hits charge Lantern Wake. Burns fill it faster. Release to burn and heal ¼ HP.',
 	royalsun: 'Starts sun. Fire hits and Pride Roar in sun charge a team cleanse and heal.',
-	froststalker: 'Ice and Dark hits charge Cold Snap to slow a foe and block healing.',
+	froststalker: 'Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.',
+	hellfireeclipse: 'Sun speeds up Obsession. Hitting burned foes prevents Great Fire self-damage that turn.',
 	soulcremation: 'Fire and Ghost hits drain HP and block healing. Burns build Obsession.',
 	voidcraft: 'Gains Fairy STAB. Ghost and Fairy hits charge Witch Moon to block healing.',
 	phalanxform: 'Eligible attacks hit three times. Fighting and Steel hits charge Reflect.',
@@ -75,6 +76,12 @@ export const abilityIndicators: Record<string, string> = {
 };
 
 const points: Record<string, string[]> = {
+	froststalker: [
+		'Each foe damaged adds one charge per move. Build two charges. The next damaging move triggers Feeding Frenzy.',
+	],
+	hellfireeclipse: [
+		'Get one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World.',
+	],
 	wraithprocession: [
 		'Each foe damaged adds one charge. The first heals 1/16 HP. Hitting a burned foe or burning one fills both.',
 		'Status doubles Lantern Wake’s power. Switching keeps your charges.',
