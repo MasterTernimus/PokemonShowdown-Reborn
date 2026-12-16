@@ -17,9 +17,11 @@ export const EchoText = {
 	},
 	emergencybattery: {
 		name: 'Emergency Battery', shortDesc: 'Cheek Pouch. Eating a Berry heals adjacent allies by 1/8. Recover Berry once below half HP per entry.',
+		desc: 'Eating a Berry restores 1/3 max HP and heals each adjacent ally by 1/8. Once per entry, if below half HP with no held item, recover the last Berry you consumed.',
 	},
 	lastspring: {
 		name: 'Last Spring', shortDesc: 'Natural Cure. Grass attacks heal 1/8. On faint, set Grassy Terrain for 5 turns and heal replacement by 1/4.',
+		desc: 'Natural Cure clears status on switching out. Damaging a foe with a Grass move restores 1/8 max HP once per move. Fainting sets Grassy Terrain for five turns and heals the replacement by 1/4 max HP.',
 	},
 	kingscurse: {
 		name: "King's Curse", shortDesc: 'Mummy. Contact drains 1/16 HP for three turns. Hex becomes adaptive and doubles against cursed foes.',
@@ -27,6 +29,7 @@ export const EchoText = {
 	},
 	perfectimitation: {
 		name: 'Perfect Imitation', shortDesc: 'Trace. Also borrow the target’s highest non-HP base stat until switching if it improves yours.',
+		desc: 'Trace copies a foe’s ability and passives. If their highest non-HP base stat exceeds yours in that stat, borrow it using your own EVs, IVs and nature until switching out.',
 	},
 };
 
