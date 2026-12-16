@@ -28,6 +28,15 @@ describe('Greed IF and the copy roster', () => {
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
 
+	it('identifies all Hollow Paradise paths, including the Empty Library composite', () => {
+		for (const id of [
+			'tomeofavarice', 'witchscounsel', 'endlesspursuit', 'hollowhero',
+			'frozendevotion', 'emptylibrary', 'brokensanctuary', 'alchemistsight',
+		]) {
+			assert.match(Dex.abilities.get(id).desc, /Hollow Paradise/, id);
+		}
+	});
+
 	for (const [species, route] of Object.entries(EchoSignatures)) {
 		it(species + ' learns its signature and spends one PP on ' + route.base, () => {
 			const set = mon(species, Dex.abilities.get(route.ability).name, [route.base]);

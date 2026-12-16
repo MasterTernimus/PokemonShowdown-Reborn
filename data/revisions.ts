@@ -3,7 +3,7 @@ import type { ConditionDataTable } from '../sim/dex-conditions';
 import { protectsWarnedMove } from './warned-moves';
 import { clearEntryHazards } from './dune-carver';
 
-const rules = ' Shared Revisions persist through switches. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.';
+const rules = ' Hollow Paradise members share Revisions and keep them when switching. Once per holder per turn, earn one for a miss, immunity, protection, surviving a super-effective hit or an opposing stat drop. At 1 attacks cannot miss, at 2 they also ignore positive defenses. At 3 the next damaging hit spends all, pierces screens, gains 30% power and heals 1/4 HP. With three different paths the first family KO leaves two Revisions.';
 export const RevisionText = {
 	endlesspursuit: {
 		name: 'Endless Pursuit', shortDesc: 'Sturdy earns 2 Revisions. Counter and Mirror Coat return either category.',

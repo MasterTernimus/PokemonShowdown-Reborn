@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "f76e9c705d72bfc951d379a84742bb73c2a44610ffb543bbf9f8866abb053f6f",
-  "packageManifestSHA256": "995cfa26db00d0ddd5c499792fe19b8a993de5db527139375ef8f247e6012fb8",
-  "mechanicsSHA256": "ce55fa36cfb3b5e8d3a17212ac772d88e2e008d7d647167c98cdd3b375bbe13c",
+  "packageEngineRevision": "57ede14fb284109e1202b9e88e70e670322bb49ea8ce62c33b6c601c9845ec42",
+  "packageManifestSHA256": "1bd8dc1d405e405baaa025cfa84f4d93f161ac0eb907875c210587e1ef07effc",
+  "mechanicsSHA256": "a846356d2ad4077ef02285ef310406eee2ef55f3a8d04b670431283e781c352e",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -771,7 +771,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "ac31d322a1e77530532af76875ce2b9ca360dd160e8550c68e47373637954f17"
+      "sha256": "b27f553b507b5a433b1a5652b83264311be2e200c2b923aa030b9b6ea184ec6b"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -935,7 +935,7 @@
     },
     {
       "file": "dist/data/revisions.js",
-      "sha256": "4a576c0a86494b5013a54b7f974385c332690f1e3e11e472ed5a8850c1fcac77"
+      "sha256": "4ef9f09988fd7263c2cabda2aa13ee88c3bd5b0e414d5dff82d948a4ea0a29b1"
     },
     {
       "file": "dist/data/ripen-seeds.js",
