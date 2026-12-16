@@ -67,7 +67,7 @@ describe('Mega signature support moves', () => {
 		assert(Dex.species.get('Toxicroak-Deso').passives.includes('misalignedstars'));
 		assert.deepEqual(Dex.abilities.get('misalignedstars').name, 'Misaligned Stars');
 	});
-	it('Ashen Palm keeps Kiki’s Chi Strike and powers Mantra without changing Force Palm', () => {
+	it('Ashen Palm keeps Kiki’s Chi Strike without Mantra or changes to Force Palm', () => {
 		const [p,, t, q] = start('Medicham', 'chistrike');
 		assert(p.hasAbility('innerfocus') && p.hasAbility('limber') && p.hasAbility('apophyllmind'));
 		assert(p.hasAbilityOrPassive('purepower'));
@@ -84,9 +84,9 @@ describe('Mega signature support moves', () => {
 		assert(move.ignorePositiveDefensive);
 		assert(move.ignoreNegativeOffensive);
 		assert(b.log.some(line => line.includes('Kiki’s focused strike')));
-		assert(p.volatiles.mantracharge);
+		assert(!p.volatiles.mantracharge);
 		assert.equal(hit(p, t, 'forcepalm').name, 'Force Palm');
-		assert(p.volatiles.mantraready);
+		assert(!p.volatiles.mantraready);
 		assert.equal(Dex.moves.get('chistrike').basePower, 75);
 	});
 	const { StoneSignatures } = require('../../../dist/data/stone-signatures');

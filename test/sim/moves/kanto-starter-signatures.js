@@ -37,9 +37,10 @@ describe('Kanto starter Mega signatures', () => {
 			assert.equal(user.lastMoveUsed.id, base);
 			assert.equal(user.getMoves()[0].pp, before.pp - 1);
 			const move = user.lastMoveUsed;
-			const meter = { flareblitz: 'cinderheart', heatwave: 'suncrest', waterpulse: 'breach', sludgebomb: 'wildbloom' }[base];
-			assert(user.volatiles[meter + 'charge'], name + ' should earn its first charge on Mega Evolution');
+			const meter = { heatwave: 'suncrest', waterpulse: 'breach', sludgebomb: 'wildbloom' }[base];
+			if (meter) assert(user.volatiles[meter + 'charge'], name + ' should earn its first charge on Mega Evolution');
 			if (base === 'flareblitz') {
+				assert(!user.volatiles.cinderheartcharge);
 				assert.deepEqual(move.recoil, [1, 4]);
 				assert(move.flags.defrost);
 				assert(move.flags.contact);

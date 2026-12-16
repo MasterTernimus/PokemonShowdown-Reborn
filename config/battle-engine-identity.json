@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "3ce5c9f78278d39a1aca286dd379a5dea226b7d6b06aa5511bdbc62bcf087e61",
-  "packageManifestSHA256": "d8d18b73ffd2e47effe6299c73eb4a1f910e42a5a5e97da687932978e0f55a4e",
-  "mechanicsSHA256": "09e5b2d8c9d070f5f1898d1c28e93a4e4ea6d9da4d2f19725a4c78e53ab7904c",
+  "packageEngineRevision": "dafcc1a798d8fa19de03644f13b271f147b744136761c3e38c9208b07eed06dc",
+  "packageManifestSHA256": "e0f0501ec2e24ec1ffc168918295e75ccfa4d9bc9f57ba996f659471d39634b2",
+  "mechanicsSHA256": "4148d492475d73df52e3e71fd9e09937dbb5454ff157321bbda04a7238313a54",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -527,7 +527,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "cfb9379bb0f40d87ee82c6435cf480fbe1e7f3b3cc5fb68e1333767ea29bbb9e"
+      "sha256": "551ef3dfc21239ca604c6c47c1e40b72678a1fc1b02415eb07b77aa0988dde23"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -1011,7 +1011,7 @@
     },
     {
       "file": "dist/data/selected-mega-simplification-data.js",
-      "sha256": "1aaae841e2ff2dac51035156d3ddb7fd0cc16b1c0db3733a741475e21e52190b"
+      "sha256": "be014cb320e3874006875ee48e3fc74940f49b22d94592ef95f5a453bd367e53"
     },
     {
       "file": "dist/data/selected-mega-simplifications.js",

@@ -104,13 +104,13 @@ describe('Final approved passive migrations', () => {
 		p.setStatus('psn', q);
 		hit('psychic');
 		assert.equal(p.status, 'psn');
-		assert(p.volatiles.mantracharge);
+		assert(!p.volatiles.mantracharge);
 		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(p.getSwitchRequestData().bankedPressure, 1);
+		assert.equal(p.getSwitchRequestData().bankedPressure, undefined);
 		battle.makeChoices('switch 2', 'move splash');
 		hit('psychic');
 		assert.equal(p.status, '');
-		assert(p.volatiles.mantraready);
+		assert(!p.volatiles.mantraready);
 	});
 	it('Medicham Pure Power stays active while Still Mind is suppressed and switches offense on Psychic Terrain', () => {
 		const [p, q] = setup('Medicham', 'Still Mind');

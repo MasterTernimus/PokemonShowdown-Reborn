@@ -6,10 +6,6 @@ import { PressureSignatures } from './pressure-signatures';
 export const megaMeters = [
 	['goldentalons', 'skarmorymega', 'Razor Plume', 'Steel, Flying or slicing',
 		'Scatter one layer of Spikes on the target’s side and heal 1/8 HP even if Spikes are full.'],
-	['slowclamp', 'slowbromega', 'Slow Boil', 'Water or Psychic',
-		'Cure the user’s major status and lower one surviving foe’s Sp. Atk by 1.'],
-	['atrocity', 'charizardmegax', 'Cinderheart', 'Fire or Dragon',
-		'Heal 1/6 HP after recoil and clear negative Speed stages.'],
 	['sunsovereign', 'charizardmegay', 'Suncrest', 'Fire or Flying',
 		'Clear Stealth Rock from your side and set Light Screen for 3 turns.'],
 	['siegelauncher', 'blastoisemega', 'Breach', 'Water, pulse or bullet',
@@ -56,10 +52,6 @@ export const megaMeters = [
 		'Break Reflect, Light Screen and Aurora Veil after damage and Taunt one surviving foe for 2 turns.'],
 	['astralcore', 'starmiemega', 'Cosmic Spin', 'Water or Psychic',
 		'Clear entry hazards from the user’s side and raise Speed by one stage.'],
-	['streettyrant', 'scraftymega', 'Shakedown', 'Dark or Fighting',
-		'Lower one surviving foe’s Attack and Defense by one stage each.'],
-	['enlightenment', 'medichammega', 'Mantra', 'Fighting or Psychic',
-		'Clear the user’s negative stat stages and heal 1/6 max HP.'],
 	['woolyconductor', 'ampharosmega', 'Tempest', 'Electric or Dragon',
 		'Tempest Dragon heals 1/16 on each of two hits, then summons rain and Electric Aura for 5 turns ' +
 		'without changing the field.'],
@@ -70,13 +62,10 @@ export const megaMeters = [
 		'Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 ' +
 		'HP if already paralyzed.'],
 	['ironvise', 'scizormega', 'Reforge', 'Bug or Steel', 'Heal 1/4 HP and clear burn.'],
-	['bogbody', 'belliboltmega', 'Capacitor', 'Electric or Water', 'Paralyze the foe and heal 1/8 HP.'],
 	['worldaxis', 'claydolmega', 'Orbit Shift', 'Ground or Psychic',
 		'Set Light Screen for 3 turns and remove hazards from your side.'],
 	['heavyartillery', 'clawitzermega', 'Salvo', 'Pulse or bullet',
 		'Lower the foe’s higher attacking stat by one stage and heal 1/8 HP.'],
-	['rimeknuckle', 'crabominablemega', 'Icebreaker', 'Punching',
-		'Lower the foe’s Defense and Speed by one stage each.'],
 	['phalanxform', 'falinksmega', 'Formation', 'Fighting or Steel',
 		'Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.'],
 	['familyguardian', 'kangaskhanmega', 'Kinship', 'Normal or Fighting',
@@ -100,7 +89,7 @@ export const megaMeters = [
 ] as const;
 
 type Meter = typeof megaMeters[number][0];
-const defensiveMeters = new Set<Meter>(['slowclamp', 'gentleembrace', 'shellboundfury']);
+const defensiveMeters = new Set<Meter>(['gentleembrace', 'shellboundfury']);
 type MeterMove = ActiveMove & {
 	pressureVictims?: Set<Pokemon>, pressureSurvivors?: Set<Pokemon>, packStrike?: boolean,
 };
@@ -117,7 +106,6 @@ function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 	case 'adaptivecore': return true;
 	case 'siegelauncher': return !!(move.flags.pulse || move.flags.bullet) || battle.movehasType(move, 'Water');
 	case 'heavyartillery': return !!(move.flags.pulse || move.flags.bullet);
-	case 'rimeknuckle': return !!move.flags.punch;
 	case 'dunecarver': return move.flags.slicing || battle.movehasType(move, ['Ground', 'Dragon']);
 	default: return battle.movehasType(move, types.split(/, | or /));
 	}
@@ -156,17 +144,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 	case 'goldentalons':
 		foe.side.addSideCondition('spikes', holder, battle.effect);
 		heal(8);
-		break;
-	case 'slowclamp':
-		if (holder.status) holder.cureStatus();
-		if (foe.hp) battle.boost({ spa: -1 }, foe, holder, battle.effect);
-		break;
-	case 'atrocity':
-		if (holder.boosts.spe < 0) {
-			holder.setBoost({ spe: 0 });
-			battle.add('-setboost', holder, 'spe', 0, '[from] ability: Atrocity');
-		}
-		heal(6);
 		break;
 	case 'sunsovereign':
 		if (holder.side.removeSideCondition('stealthrock')) {
@@ -270,12 +247,7 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		clearEntryHazards(battle, holder, 'ability: Astral Core');
 		battle.boost({ spe: 1 }, holder, holder, battle.effect);
 		break;
-	case 'streettyrant':
-		if (!foe.hp) return false;
-		battle.boost({ atk: -1, def: -1 }, foe, holder, battle.effect);
-		break;
-	case 'shellboundfury':
-	case 'enlightenment': {
+	case 'shellboundfury': {
 		let cleared = false;
 		let stat: BoostID;
 		for (stat in holder.boosts) {
@@ -284,8 +256,7 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 			cleared = true;
 		}
 		if (cleared) battle.add('-clearnegativeboost', holder, '[from] ability: ' + battle.effect.name);
-		if (id === 'shellboundfury') screen(battle, holder, 'reflect');
-		else heal(6);
+		screen(battle, holder, 'reflect');
 		break;
 	}
 	case 'woolyconductor':
@@ -307,10 +278,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		if (holder.status === 'brn') holder.cureStatus();
 		heal(4);
 		break;
-	case 'bogbody':
-		if (foe.hp && !foe.status) foe.trySetStatus('par', holder, battle.effect);
-		heal(8);
-		break;
 	case 'worldaxis':
 		screen(battle, holder, 'lightscreen');
 		clearEntryHazards(battle, holder, 'ability: World Axis');
@@ -321,10 +288,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 			battle.boost({ [stat]: -1 }, foe, holder, battle.effect);
 		}
 		heal(8);
-		break;
-	case 'rimeknuckle':
-		if (!foe.hp) return false;
-		battle.boost({ def: -1, spe: -1 }, foe, holder, battle.effect);
 		break;
 	case 'phalanxform':
 		screen(battle, holder, 'reflect');
@@ -420,7 +383,6 @@ export function installMegaMeters(
 		ability.onSourceAfterDamageApplied = function (damage, target, source, move: MeterMove) {
 			oldHit?.call(this, damage, target, source, move);
 			if (source.species.id !== species &&
-				!(id === 'atrocity' && source.species.id === 'charizardmegaxalt') &&
 				!(id === 'wingedwraith' && source.species.id === 'crobatalt') &&
 				!(id === 'perfectform' && source.species.id === 'machampalt') &&
 				!(id === 'titansknuckles' && source.species.id === 'machampgmaxalt') &&
@@ -470,8 +432,6 @@ export function installMegaMeters(
 
 const meterSummaries: Record<Meter, string> = {
 	goldentalons: 'Good as Gold + Sharpness. Razor Plume sets Spikes and heals 1/8 HP.',
-	slowclamp: 'Own Tempo + Analytic. Slow Boil cures status and lowers one foe’s Sp. Atk by 1.',
-	atrocity: 'Blazing Monarch + Magma Armor. Cinderheart heals 1/6 HP and clears Speed drops.',
 	sunsovereign: 'Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears rocks and sets Light Screen.',
 	siegelauncher: 'Tidal Monarch + Stalwart. Breach breaks screens and lowers Sp. Def by 1.',
 	toxicbloom: 'Verdant Monarch + Self Sufficient. Wild Bloom poisons or lowers the foe’s higher offense.',
@@ -495,16 +455,12 @@ const meterSummaries: Record<Meter, string> = {
 	voidvoice: 'Sky Fold, Queenly Majesty and Void Veil. Devotion heals allies and sets Safeguard.',
 	expiration: 'Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.',
 	astralcore: 'Star Lens, Misaligned Stars and Victory Star. Cosmic Spin clears hazards and raises Speed.',
-	streettyrant: 'Intimidate + Mold Breaker. Dark and Fighting hits build to lower Attack and Defense.',
-	enlightenment: 'Limber + Apophyll Mind. Fighting and Psychic hits build to heal 1/6 HP and clear stat drops.',
 	woolyconductor: 'Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.',
 	hellfireeclipse: 'Dark Aura + Agony Flame. Fire or Dark hits build to a burn or 1/4 HP heal. Sun speeds this up.',
 	stormfright: 'Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.',
 	ironvise: 'Tough Claws + Decoy Pincers. Bug or Steel hits build up to heal 1/4 HP and cure burn.',
-	bogbody: 'Rain healing and Fire/Ice protection. Electric or Water hits charge paralysis and a 1/8 HP heal.',
 	worldaxis: 'Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
 	heavyartillery: 'Maximum Output. 2x pulse and bullet power. Counter Battery reloads on a weakness hit once per entry.',
-	rimeknuckle: 'Frostbite chance; KO healing. Punches charge a drop to Defense and Speed.',
 	phalanxform: 'Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.',
 	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',
 	froststalker: 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.',

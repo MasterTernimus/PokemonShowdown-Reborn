@@ -32,18 +32,17 @@ describe('Mega Pressure cycles', () => {
 	});
 	const attacks = {
 		goldentalons: 'steelwing',
-		slowclamp: 'scald',
-		atrocity: 'dragonclaw', sunsovereign: 'airslash', siegelauncher: 'waterpulse', toxicbloom: 'vinewhip',
+		sunsovereign: 'airslash', siegelauncher: 'waterpulse', toxicbloom: 'vinewhip',
 		monarchofice: 'icebeam', emperorsresolve: 'flashcannon',
 		abysssniper: 'snipeshot', patriarchswrath: 'poisonjab', matriarchsvigil: 'earthpower',
 		wingedwraith: 'airslash', gentleembrace: 'dragonpulse', shellboundfury: 'flashcannon',
 		deepbore: 'drillrun', corrosiveburn: 'venoshock', crushingvenom: 'crunch',
 		perfectform: 'chistrike', titansknuckles: 'brickbreak', dynamoheart: 'thunderpunch', furnaceheart: 'flamethrower',
 		windchime: 'flashcannon', hauntedchime: 'shadowball',
-		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun', streettyrant: 'bite',
-		enlightenment: 'psychic', woolyconductor: 'dragonpulse', hellfireeclipse: 'darkpulse', stormfright: 'thundershock',
-		ironvise: 'bulletpunch', bogbody: 'watergun', worldaxis: 'confusion', heavyartillery: 'waterpulse',
-		rimeknuckle: 'icepunch', phalanxform: 'machpunch', familyguardian: 'tackle', froststalker: 'iceshard',
+		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun',
+		woolyconductor: 'dragonpulse', hellfireeclipse: 'darkpulse', stormfright: 'thundershock',
+		ironvise: 'bulletpunch', worldaxis: 'confusion', heavyartillery: 'waterpulse',
+		phalanxform: 'machpunch', familyguardian: 'tackle', froststalker: 'iceshard',
 		absolutezero: 'thundershock', stormcalling: 'watergun', desertshell: 'mudslap', helios: 'ember',
 		adaptivecore: 'tackle', cursedmarionette: 'shadowball', dunecarver: 'mudslap',
 	};
@@ -95,16 +94,12 @@ describe('Mega Pressure cycles', () => {
 				return;
 			}
 			const hp = user.hp;
-			const oldAttack = foe.boosts.atk;
-			if (id === 'slowclamp') user.setStatus('tox');
-			if (id === 'atrocity') user.setBoost({ spe: -2, atk: 1 });
 			if (id === 'sunsovereign') user.side.addSideCondition('stealthrock', foe);
 			if (id === 'siegelauncher') {
 				foe.side.addSideCondition('reflect', foe);
 				foe.side.addSideCondition('lightscreen', foe);
 				foe.side.addSideCondition('auroraveil', foe);
 			}
-			if (id === 'enlightenment') user.setBoost({ def: -2, spe: 1, accuracy: -1 });
 			if (id === 'familyguardian') user.setStatus('psn');
 			hit(move);
 			assert(!user.volatiles[charge] && !user.volatiles[ready]);
@@ -114,14 +109,6 @@ describe('Mega Pressure cycles', () => {
 				assert.equal(user.lastMoveUsed.name, 'Gilded Wing');
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
 				assert.equal(foe.side.sideConditions.spikes.layers, 1); break;
-			case 'slowclamp':
-				assert.equal(user.lastMoveUsed.name, 'Shell Kettle');
-				assert.equal(user.status, '');
-				assert.equal(foe.boosts.spa, -1); break;
-			case 'atrocity':
-				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 6));
-				assert.equal(user.boosts.spe, 0);
-				assert.equal(user.boosts.atk, 1); break;
 			case 'sunsovereign':
 				assert(!sides.stealthrock);
 				assert.equal(sides.lightscreen.duration, 3); break;
@@ -194,17 +181,11 @@ describe('Mega Pressure cycles', () => {
 				assert(!foe.side.sideConditions.lightscreen);
 				assert.equal(foe.volatiles.taunt.duration, 2); break;
 			case 'astralcore': assert(!sides.stealthrock); assert.equal(user.boosts.spe, 1); break;
-			case 'streettyrant': assert.equal(foe.boosts.atk, oldAttack - 1); assert.equal(foe.boosts.def, -1); break;
-			case 'enlightenment':
-				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 6));
-				assert.equal(user.boosts.def, 0); assert.equal(user.boosts.accuracy, 0);
-				assert.equal(user.boosts.spe, 1); break;
 			case 'hellfireeclipse': case 'helios': assert.equal(foe.status, 'brn'); break;
-			case 'stormfright': case 'bogbody': assert.equal(foe.status, 'par'); break;
+			case 'stormfright': assert.equal(foe.status, 'par'); break;
 			case 'ironvise': assert.equal(user.status, ''); assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 4)); break;
 			case 'worldaxis': assert.equal(sides.lightscreen.duration, 3); assert(!sides.stealthrock); break;
 			case 'heavyartillery': assert.equal(foe.boosts.atk + foe.boosts.spa, -1); break;
-			case 'rimeknuckle': assert.equal(foe.boosts.def, -1); assert.equal(foe.boosts.spe, -1); break;
 			case 'phalanxform': assert.equal(user.boosts.def, 0); assert.equal(user.boosts.spd, 1); assert(sides.reflect); break;
 			case 'familyguardian': assert.equal(user.status, ''); assert(user.hp > hp); break;
 			case 'froststalker': assert.equal(foe.boosts.spe, -1); assert.equal(foe.volatiles.healblock.duration, 3); break;
@@ -271,75 +252,61 @@ describe('Mega Pressure cycles', () => {
 		assert.equal(battle.field.terrain, field);
 		assert.equal(battle.field.auraTurns, 5);
 	});
-	it('Slow Boil counts a multihit attack once, banks readiness and only releases on a qualifying hit', () => {
-		setup('Slowbro-Mega', 'Slow Clamp', 'scald');
-		user.hp = 4000;
-		user.baseMaxhp = user.maxhp = 8000;
-		const takeHit = () => {
-			const move = Object.assign(Dex.getActiveMove('tackle'), { multihit: 3, damage: 20, accuracy: true });
-			battle.actions.useMove(move, foe, { target: user });
-			battle.clearActiveMove();
-		};
-		takeHit();
-		assert(user.volatiles.slowboilcharge && !user.volatiles.slowboilready);
-		assert.equal(user.hp, 4000 - 60 + 500);
-		hit('psychic');
-		assert(user.volatiles.slowboilready);
-		battle.makeChoices('switch 2', 'move 1');
-		assert.equal(user.getSwitchRequestData().bankedPressure, 2);
-		battle.makeChoices('switch 2', 'move 1');
-		user.setStatus('psn');
-		takeHit();
-		hit('tackle');
-		foe.addVolatile('protect');
-		hit('scald');
-		assert(user.volatiles.slowboilready && user.status === 'psn');
-		foe.removeVolatile('protect');
-		hit('scald');
-		assert.equal(user.lastMoveUsed.name, 'Shell Kettle');
-		assert.equal(user.lastMoveUsed.basePower, 100);
-		assert(!user.volatiles.slowboilready && !user.status);
-		assert.equal(foe.boosts.spa, -1);
-	});
-	it('Slow Boil ignores friendly fire, counts both Surf foes and weakens only one on release', () => {
-		setup('Slowbro-Mega', 'Slow Clamp', 'surf', true);
-		const ally = user.side.active[1];
-		ally.hp = ally.maxhp = 10000;
-		battle.actions.useMove('tackle', ally, { target: user });
-		battle.clearActiveMove();
-		assert(!user.volatiles.slowboilcharge);
-		hit('surf');
-		assert(user.volatiles.slowboilready);
-		hit('surf');
-		assert.equal(ally.boosts.spa, 0);
-		assert.deepEqual(user.foes().map(p => p.boosts.spa).sort(), [-1, 0]);
-		assert(!user.volatiles.slowboilready && !user.volatiles.slowboilcharge);
-	});
-	it('Slow Boil stays off base Slowbro even if it receives Slow Clamp', () => {
-		setup('Slowbro', 'Slow Clamp', 'scald');
-		hit('scald');
-		battle.actions.useMove('tackle', foe, { target: user });
-		assert(!user.volatiles.slowboilcharge && !user.volatiles.slowboilready);
-	});
-	it('Cinderheart counts Dragonize, banks ready and releases after Cinder Rush without losing positive Speed', () => {
+	for (const [form, ability, title, attack] of [
+		['Medicham-Mega', 'Enlightenment', 'Mantra', 'psychic'],
+		['Charizard-Mega-X', 'Atrocity', 'Cinderheart', 'dragonclaw'],
+		['Scrafty-Mega', 'Street Tyrant', 'Shakedown', 'bite'],
+		['Crabominable-Mega', 'Rime Knuckle', 'Icebreaker', 'icepunch'],
+		['Bellibolt-Mega', 'Bog Body', 'Capacitor', 'watergun'],
+		['Slowbro-Mega', 'Slow Clamp', 'Slow Boil', 'scald'],
+	]) {
+		it(form + ' keeps its ability without building, spending or banking ' + title, () => {
+			setup(form, ability, attack);
+			const entry = Dex.abilities.get(ability);
+			assert.equal(user.ability, entry.id);
+			assert(entry.exists && !megaMeters.some(([id]) => id === entry.id));
+			assert(![entry.desc, entry.shortDesc].some(text => text.includes(title)));
+			const key = title.replace(/ /g, '').toLowerCase();
+			const check = () => assert(!user.volatiles[key + 'charge'] && !user.volatiles[key + 'ready']);
+			if (ability === 'Slow Clamp') {
+				user.setStatus('psn');
+				const move = Object.assign(Dex.getActiveMove('tackle'), { multihit: 3, damage: 10, accuracy: true });
+				battle.actions.useMove(move, foe, { target: user });
+				battle.clearActiveMove();
+				check();
+			}
+			user.setBoost({ def: -1, spe: -1 });
+			const hp = user.hp;
+			const boosts = { ...foe.boosts };
+			for (let i = 0; i < 3; i++) {
+				hit(attack);
+				check();
+			}
+			assert.equal(user.hp, hp);
+			assert.equal(user.boosts.def, -1);
+			assert.equal(user.boosts.spe, -1);
+			assert.deepEqual(foe.boosts, boosts);
+			assert.notEqual(foe.status, 'par');
+			if (ability === 'Slow Clamp') {
+				assert.equal(user.status, 'psn');
+				assert.equal(user.lastMoveUsed.name, 'Shell Kettle');
+			}
+			hit(attack);
+			battle.makeChoices('switch 2', 'move 1');
+			assert.equal(user.getSwitchRequestData().bankedPressure, undefined);
+		});
+	}
+	it('Atrocity still converts Normal attacks and Cinder Rush keeps its recoil without healing', () => {
 		setup('Charizard-Mega-X', 'Atrocity', 'flareblitz');
 		user.hp = user.maxhp = user.baseMaxhp = 6000;
 		hit('tackle');
 		assert.equal(user.lastMoveUsed.type, 'Dragon');
-		assert(user.volatiles.cinderheartcharge);
 		hit('dragonclaw');
-		battle.makeChoices('switch 2', 'move 1');
-		assert.equal(user.getSwitchRequestData().bankedPressure, 2);
-		battle.makeChoices('switch 2', 'move 1');
-		assert(user.volatiles.cinderheartready);
-		user.setBoost({ spe: 2 });
 		user.hp = 3000;
 		const before = foe.hp;
 		hit('flareblitz');
 		assert.equal(user.lastMoveUsed.name, 'Cinder Rush');
-		assert.equal(user.hp, 4000 - Math.round((before - foe.hp) / 4));
-		assert.equal(user.boosts.spe, 2);
-		assert(!user.volatiles.cinderheartready);
+		assert.equal(user.hp, 3000 - Math.round((before - foe.hp) / 4));
 	});
 	it('Corona Flare fills Suncrest on two foes and keeps Molten Guard without replacing a longer screen', () => {
 		setup('Charizard-Mega-Y', 'Sun Sovereign', 'heatwave', true);

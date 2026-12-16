@@ -193,7 +193,7 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Kiki’s training at Apophyll prevents flinching and Intimidate. Once per entry, damaging a foe with a Fighting or Psychic move while afflicted cures the user’s major status.',
 	},
 	enlightenment: {
-		shortDesc: 'Limber + Apophyll Mind. Fighting and Psychic hits build Mantra.',
+		shortDesc: 'Limber + Apophyll Mind. Once per entry, a Fighting or Psychic hit cures status.',
 		desc: 'Limber prevents paralysis and outside Speed drops. Apophyll Mind blocks flinching and Intimidate. Once per entry, damaging a foe with a Fighting or Psychic move while afflicted cures the user’s major status.',
 	},
 	stormfright: {
