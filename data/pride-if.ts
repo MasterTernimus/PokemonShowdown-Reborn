@@ -2,21 +2,30 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
 type Attack = ActiveMove & {
+	greatFireIgnition?: boolean,
 	obsessionHits?: Set<Pokemon>, packHits?: Set<Pokemon>, frenzyTarget?: Pokemon, frenzySpent?: boolean,
 	firstMark?: Pokemon, packStrike?: boolean, dulled?: boolean, dollCrit?: boolean,
 };
 function family(attack: string) {
-	return ' Trio: World in Ashes, Bloodstained Smile and Witchbeast Tamer. With another role on the team, ' +
-		`gain 10% power on ${attack} attacks, rising to 15% or 20% as one or both partner roles fall. ` +
-		'With all three, the last survivor heals 1/4 HP once.';
+	return ` Fallen Smile boosts ${attack} attacks by 10% with a different role, plus 5% per lost role (max 20%). ` +
+		'Burning, Volcanic and Superheated add 10 percentage points, even solo. ' +
+		'With at least three different roles, the last survivor heals 1/4 HP once.';
 }
 export const PrideText = {
+	merchantofdeath: {
+		name: 'Merchant of Death',
+		shortDesc: 'Frisk. Once per entry, mark a foe. An ally’s next hit deals 25% more and heals the ally by 1/8.',
+		desc: 'Frisk. Once per entry, Oil Delivery marks the first foe to survive a hit. A teammate’s next hit ' +
+			'deals 25% more damage and restores 1/8 of that teammate’s max HP. The mark ends if the foe switches.' +
+			family('Normal'),
+	},
 	worldinashes: {
 		name: 'World in Ashes',
 		shortDesc: 'Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze.',
 		desc: 'Infiltrator. Will-O-Wisp becomes Capital Ablaze. Gain one Obsession per foe damaged per move and ' +
 			'one per foe burned. Switching banks charges. First heals 1/8 HP, second reduces attack damage by 25%. ' +
-			'Third starts The Great Fire once for three turns. Fire moves gain STAB and 30% power, attacks ignore ' +
+			'Third starts The Great Fire once for three turns. It and Capital Ablaze ignite Flower Garden at stage 3+ ' +
+			'unless rain or Water Sport prevents it. Fire moves gain STAB and 30% power, attacks ignore ' +
 			'positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/16 HP. Switching ends it. ' +
 			'Hits have a 20% chance to burn a Hunted foe. A fallen Smile ally grants one Obsession.' + family('Fire'),
 	},
@@ -46,7 +55,23 @@ function marker(name: string): ConditionDataTable[ID] {
 	};
 }
 
+function canCollect(merchant: Pokemon, attacker: Pokemon, foe: Pokemon, move: Effect) {
+	return merchant && attacker?.hp && attacker !== merchant && attacker.isAlly(merchant) && !attacker.isAlly(foe) &&
+		move?.effectType === 'Move' && move.category !== 'Status';
+}
+
 export const PrideConditions: ConditionDataTable = {
+	oildelivery: {
+		...marker('Oil Delivery'),
+		onSourceModifyDamage(damage, attacker, foe, move) {
+			if (canCollect(this.effectState.source, attacker, foe, move)) return this.chainModify(1.25);
+		},
+		onAfterDamageApplied(damage, foe, attacker, move) {
+			if (!damage || !canCollect(this.effectState.source, attacker, foe, move)) return;
+			foe.removeVolatile('oildelivery');
+			this.heal(attacker.baseMaxhp / 8, attacker, attacker, this.effect);
+		},
+	},
 	obsessioncharge: marker('Obsession Charge'),
 	obsessionguard: marker('Obsession Guard'),
 	thegreatfire: {
@@ -88,6 +113,7 @@ export const PrideConditions: ConditionDataTable = {
 
 function role(mon: Pokemon) {
 	switch (mon.ability) {
+	case 'merchantofdeath': return 'merchant';
 	case 'worldinashes': case 'soulcremation': case 'hellfireeclipse': return 'pride';
 	case 'bloodstainedsmile': case 'sirius': case 'omenedge': return 'smile';
 	case 'witchbeasttamer': case 'froststalker': return 'tamer';
@@ -105,7 +131,9 @@ function familyPower(battle: Battle, holder: Pokemon) {
 		partners.add(other);
 		if (member.hp) living.add(other);
 	}
-	if (partners.size) return battle.chainModify(1.1 + 0.05 * (partners.size - living.size));
+	const fire = ['burningterrain', 'volcanicterrain', 'superheatedterrain'].includes(battle.field.terrain);
+	const team = partners.size ? 10 + 5 * Math.min(2, partners.size - living.size) : 0;
+	if (team || fire) return battle.chainModify(1 + (team + (fire ? 10 : 0)) / 100);
 }
 
 function gain(battle: Battle, holder: Pokemon) {
@@ -121,6 +149,14 @@ function gain(battle: Battle, holder: Pokemon) {
 		holder.m.greatFireUsed = true;
 		holder.removeVolatile('obsessionguard');
 		holder.addVolatile('thegreatfire');
+		// Resolve spread moves on the original field. Inherited charges can also ignite on entry.
+		if (battle.field.flowerGardenStage() >= 3) {
+			if (battle.activeMove && battle.activePokemon === holder) {
+				(battle.activeMove as Attack).greatFireIgnition = true;
+			} else {
+				battle.field.igniteFlowerGarden(holder, holder.getAbility());
+			}
+		}
 		battle.add('-message', "If I cannot defeat the hero... then I'll burn down the world that needs one!");
 	}
 }
@@ -145,7 +181,7 @@ function familyFaint(this: Battle, fallen: Pokemon) {
 		if (role(fallen) === 'smile' && role(mon) === 'pride') {
 			mon.m.inheritedObsession = (mon.m.inheritedObsession || 0) + 1;
 		}
-		if (alive.length === 1 && !group.some(p => p.m.familyUsed) && new Set(group.map(role)).size === 3) {
+		if (alive.length === 1 && !group.some(p => p.m.familyUsed) && new Set(group.map(role)).size >= 3) {
 			mon.m.familyUsed = mon.m.familyHeal = true;
 		}
 		if (mon.isActive && !mon.ignoringAbility()) receive(this, mon);
@@ -156,9 +192,26 @@ function huntedByAlly(holder: Pokemon, target: Pokemon) {
 	return holder.side.pokemon.some(p => p.hp && role(p) === 'tamer' && p.m.huntedFoe === target);
 }
 
+const merchant: AbilityDataTable[ID] = {
+	...PrideText.merchantofdeath, num: 33987, rating: 3.5, flags: {},
+	onFaint: familyFaint,
+	onStart(holder) { receive(this, holder); },
+	onBasePower(power, holder, target, move) {
+		if (this.movehasType(move, 'Normal')) return familyPower(this, holder);
+	},
+	onSourceAfterDamageApplied(damage, foe, holder, move: Attack) {
+		if (this.effectState.delivered || !damage || !foe.hp || !holder.hp || holder.isAlly(foe) ||
+			move.effectType !== 'Move' || move.category === 'Status' || foe.volatiles.oildelivery) return;
+		if (foe.addVolatile('oildelivery', holder, this.effect)) this.effectState.delivered = true;
+	},
+};
+
 const pride: AbilityDataTable[ID] = {
 	...PrideText.worldinashes, num: 33984, rating: 4, flags: {},
 	onFaint: familyFaint,
+	onAnyAfterAttackResolved(holder, target, move: Attack) {
+		if (holder === this.effectState.target && move?.greatFireIgnition) this.field.igniteFlowerGarden(holder, move);
+	},
 	onStart(holder) {
 		if (holder.m.obsession === 1) holder.addVolatile('obsessioncharge');
 		if (holder.m.obsession === 2) holder.addVolatile('obsessionguard');
@@ -355,6 +408,8 @@ function extend(base: AbilityDataTable[ID], addition: AbilityDataTable[ID]) {
 }
 
 export function installPrideAbilities(abilities: AbilityDataTable) {
+	abilities.merchantofdeath = { ...merchant };
+	extend(abilities.merchantofdeath, abilities.frisk);
 	abilities.worldinashes = { ...pride };
 	extend(abilities.worldinashes, abilities.infiltrator);
 	extend(abilities.soulcremation, abilities.worldinashes);

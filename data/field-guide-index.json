@@ -1,5 +1,5 @@
 {
-  "fingerprint": "5eeff0533a8345be9b2c15f9192196a1f9ef15f1b74b55b8a9c03415e2d6a4ee",
+  "fingerprint": "3fe44b9e90f2b3280f219d7b2a37fe0475d9aa640e6abb693de77515262c3652",
   "fields": {
     "flowergarden1": {
       "abilities": [
@@ -181,7 +181,11 @@
         "soulfire",
         "steamengine",
         "thermalexchange",
-        "wellbakedbody"
+        "wellbakedbody",
+        "worldinashes",
+        "bloodstainedsmile",
+        "witchbeasttamer",
+        "merchantofdeath"
       ],
       "moves": [
         "camouflage",
@@ -1345,7 +1349,11 @@
         "sinisterblaze",
         "steamengine",
         "thermalexchange",
-        "wellbakedbody"
+        "wellbakedbody",
+        "worldinashes",
+        "bloodstainedsmile",
+        "witchbeasttamer",
+        "merchantofdeath"
       ],
       "moves": [
         "camouflage",
@@ -1487,7 +1495,11 @@
         "wellbakedbody",
         "whitesmoke",
         "smolderingshroud",
-        "constrictingheat"
+        "constrictingheat",
+        "worldinashes",
+        "bloodstainedsmile",
+        "witchbeasttamer",
+        "merchantofdeath"
       ],
       "moves": [
         "burningjealousy",

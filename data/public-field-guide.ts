@@ -312,6 +312,7 @@ const gardenTransitions = [
 	'From stage 3, ignition starts Burning Terrain unless rain or Water Sport prevents it. Each completed turn costs one stage. Dousing restores what remains, down to stage 1.',
 ];
 const gardenAbilities = (stage: number) => [
+	...(stage >= 3 ? ['Capital Ablaze and The Great Fire ignite the garden unless rain or Water Sport protects it.'] : []),
 	'Drizzle, Drought, Flower Gift, Flower Veil, Orichalcum Pulse, Mega Sol, Searing Petals, Grassy Surge, Forest Surge, Grand Rhythm, Pollen Bloom, Toxic Bloom and Ancient Bloom grow the garden once per entrant.',
 	'Seed Sower grows the garden when hit. Flower Gift works at every stage.',
 	`Swarm boosts Bug attacks by ${stage === 5 ? 2 : stage >= 3 ? 1.8 : 1.5}× at any HP.`,
@@ -649,6 +650,11 @@ Object.assign(ReviewedFieldGuide, {
 });
 
 Object.assign(ReviewedFieldGuide, RemainingFieldGuide);
+for (const field of ['burningterrain', 'volcanicterrain', 'superheatedterrain']) {
+	(ReviewedFieldGuide[field].Abilities ||= []).push(
+		'Fallen Smile adds 10 percentage points of power even solo (max 30%). World in Ashes boosts Fire, Bloodstained Smile boosts slicing, Witchbeast Tamer boosts Dark and Merchant of Death boosts Normal.',
+	);
+}
 appendSharedFieldGuide(ReviewedFieldGuide);
 
 appendReviewedHazards(ReviewedFieldGuide);

@@ -11785,7 +11785,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 						'-item',
 						target,
 						target.getItem().name,
-						'[from] ability: Frisk',
+						this.effect.id === 'merchantofdeath' ? '[from] ability: Merchant of Death' : '[from] ability: Frisk',
 						`[of] ${pokemon}`,
 					);
 					if (this.randomChance(3, 10)) {

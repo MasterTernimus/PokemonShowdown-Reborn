@@ -1133,6 +1133,7 @@ AbilityComponents.thundergod = ['static'];
 
 for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion']) AbilityComponents[id].push('skyfold');
 
+AbilityComponents.merchantofdeath = ['frisk'];
 AbilityComponents.worldinashes = ['infiltrator'];
 AbilityComponents.bloodstainedsmile = ['superluck'];
 AbilityComponents.witchbeasttamer = ['unnerve'];

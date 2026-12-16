@@ -46,6 +46,12 @@ for(const field of ['volcanicterrain','dragonsdenterrain']) for(const ability of
 for(const field of ['volcanicterrain','dragonsdenterrain']) for(const move of Object.keys(require('../dist/data/field-cooling').FieldCoolingMoves)) {
  if(!index[field].moves.includes(move)) index[field].moves.push(move);
 }
+// Fallen Smile handles its shared terrain checks outside the individual ability hooks.
+for (const field of ['burningterrain', 'volcanicterrain', 'superheatedterrain']) {
+ for (const id of ['worldinashes', 'bloodstainedsmile', 'witchbeasttamer', 'merchantofdeath']) {
+  if (!index[field].abilities.includes(id)) index[field].abilities.push(id);
+ }
+}
 // Mountain also references components directly in its terrain callback.
 for (const id of ['longreach', 'windpower', 'windrider', 'galewings', 'rockypayload']) {
  if (!index.mountainterrain.abilities.includes(id)) index.mountainterrain.abilities.push(id);

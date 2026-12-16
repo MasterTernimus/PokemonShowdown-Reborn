@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "fe2a4f8c1442ebcefb4e7a39a2857f9ad252639665cb187d5814274723533b9d",
-  "packageManifestSHA256": "44197951bf1e7fd4d62d0daf0875963e4e83a33a06296ecb9f0649f3f5e4fcfb",
-  "mechanicsSHA256": "73dcc1660cdf8690acc77fc4e848fcc34bc2ed103913b222df4491885d20e2c8",
+  "packageEngineRevision": "3ce5c9f78278d39a1aca286dd379a5dea226b7d6b06aa5511bdbc62bcf087e61",
+  "packageManifestSHA256": "d8d18b73ffd2e47effe6299c73eb4a1f910e42a5a5e97da687932978e0f55a4e",
+  "mechanicsSHA256": "09e5b2d8c9d070f5f1898d1c28e93a4e4ea6d9da4d2f19725a4c78e53ab7904c",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "341df47518c5668fbaf1803a68c0b508eaaba7aaada2f793260088e43451a543"
+      "sha256": "aad4a88a2ae9e078a5d41a8e31da4cddde44e7adecbd615fbcdd3c469ef1fb38"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "753fb9807c7731340a5feaabdf6190cd4d9d9cb145d847b9c708b7a1356261a9"
+      "sha256": "b9e11113d6e85f94d5813dd034487c726c8d7d2bcd062c34a9f0bbfeabdf4707"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -283,7 +283,7 @@
     },
     {
       "file": "dist/data/field-guide-presentation.js",
-      "sha256": "f7edb3d6150a31c7c19ecada062d59adfdce47dde04cfd8ff83a4c7ee13a6edd"
+      "sha256": "c4df4571cc6344bb0d11e54554edcfe2cc49df6b7ad59be0b9a3183ea71274ba"
     },
     {
       "file": "dist/data/field-guide-reference-details.js",
@@ -811,7 +811,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "3e5e7e13766aa0b3a225e334a91ce38ef9ea3ed4497334c8efc51bb0eedf79b5"
+      "sha256": "46292563c8b7cb5c0f5f3adba39170eee8777c7179a88516d8ee37716d2c2d7e"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -831,11 +831,11 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "bbc03f0f8053d1146dbb974aaa82298c8bf63de2ae397e917b87458becdc1206"
+      "sha256": "2fdb0462592cc6a4a464b1e6eb7f4ec2833f5eacb95a0b8fdde243df299960af"
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "0199817aaaebfbf5c5fddea65a29cfaf9472a21aa64e49d3a949d337e2d8c16b"
+      "sha256": "d7173aa3b5e8d9cf70705da853925818cc6e134de64875b9044d6d93e10ce803"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -859,7 +859,7 @@
     },
     {
       "file": "dist/data/public-field-guide.js",
-      "sha256": "a2e66c5e927a13cafddfb9e895ff83e8f0e6916f219334f3be9f8ce468b5ec9c"
+      "sha256": "ec6362be7211f250aa1537ac5d27e7da0a0a12c14b082e7714f1f24e5db5cea4"
     },
     {
       "file": "dist/data/pulse-fixed-moves.js",
@@ -1295,7 +1295,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "dabd4440a5303f353729d586b0ae921ab8a84004fd3c272ba71c23e737f3acee"
+      "sha256": "3772e1accecbab9d0f2ef2b518368d28aa774fdeedf45a362a1ae557907193ce"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1387,7 +1387,7 @@
     },
     {
       "file": "dist/sim/field.js",
-      "sha256": "7cba4d9536521ed24dd8a82246e19a61e981ab826768f6ae245a882f9874bb93"
+      "sha256": "6becca8be528ac64f66201dce33645d2ee5c08bb5d356a9511972d63e5e968d2"
     },
     {
       "file": "dist/sim/finisher-cost.js",

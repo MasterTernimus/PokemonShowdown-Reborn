@@ -195,8 +195,132 @@ describe('Pride IF', () => {
 		for (const id of new Set(Object.values(PrideSignatures).map(route => route.ability))) {
 			const ability = Dex.abilities.get(id);
 			assert(!/\bElsa\b/i.test(ability.desc + ability.shortDesc));
-			assert(ability.desc.includes('Trio:'), id);
+			assert(ability.desc.includes('Fallen Smile'), id);
 		}
+	});
+	for (const species of ['persian', 'greedent', 'delibird']) {
+		it(species + ' can select Merchant of Death as its event ability', () => {
+			assert.equal(Dex.species.get(species).abilities.S, 'Merchant of Death');
+			const errors = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities')
+				.validateTeam([{ species, ability: 'Merchant of Death', moves: ['protect'] }]);
+			assert(!errors, String(errors));
+		});
+	}
+	function shop(doubles = false) {
+		battle = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [
+			[{ species: 'Persian', ability: 'Merchant of Death', moves: ['tackle', 'swift'] }, filler, filler],
+			[{ ...filler, item: 'Leftovers' }, filler, filler],
+		]);
+		user = battle.p1.active[0];
+		foe = battle.p2.active[0];
+		for (const p of user.foes()) p.hp = p.baseMaxhp = p.maxhp = 10000;
+	}
+	it('reveals items, delivers once across spread hits, excludes the merchant and rewards one allied hit', () => {
+		shop(true);
+		assert(battle.log.some(line => line.includes('Leftovers|[from] ability: Merchant of Death')));
+		use('swift');
+		const marked = user.foes().filter(p => p.volatiles.oildelivery);
+		assert.equal(marked.length, 1);
+		foe = marked[0];
+		const ally = user.side.active[1];
+		const damage = attacker => battle.runEvent('ModifyDamage', attacker, foe, Dex.getActiveMove('tackle'), 100);
+		assert.equal(damage(user), 100);
+		use('tackle');
+		assert.equal(damage(ally), 125);
+		ally.baseMaxhp = ally.maxhp = 800;
+		ally.hp = 300;
+		battle.actions.useMove('doublekick', ally, { target: foe });
+		assert.equal(ally.hp, 400);
+		assert.equal(damage(ally), 100);
+		use('swift');
+		assert(!user.foes().some(p => p.volatiles.oildelivery));
+	});
+	it('preserves delivery on the merchant switch, reloads on entry and clears on the foe switch', () => {
+		shop();
+		use('tackle');
+		const merchant = user;
+		battle.actions.switchIn(battle.p1.pokemon[1], 0);
+		user = battle.p1.active[0];
+		user.hp = 100;
+		use('tackle');
+		assert.equal(user.hp, 100 + Math.floor(user.baseMaxhp / 8));
+		battle.actions.switchIn(merchant, 0);
+		user = merchant;
+		use('tackle');
+		assert(foe.volatiles.oildelivery);
+		battle.actions.switchIn(battle.p2.pokemon[1], 0);
+		assert(!foe.volatiles.oildelivery);
+	});
+	for (const [species, ability, id] of [...trio, ['persian', 'Merchant of Death', 'tackle']]) {
+		it(ability + ' empowers its specialty only on the three fire fields', () => {
+			if (species === 'persian') shop();
+			else setup(species);
+			const power = move => battle.runEvent('BasePower', user, foe, Dex.getActiveMove(move), 100);
+			for (const field of ['burningterrain', 'volcanicterrain', 'superheatedterrain', 'volcanictopterrain']) {
+				battle.field.startTerrain(field);
+				assert.equal(battle.field.terrain, field);
+				const boosted = power(id);
+				const plain = power('pound');
+				user.ability = 'noability';
+				const expected = power(id) * (field === 'volcanictopterrain' ? 1 : 1.1);
+				assert(Math.abs(boosted - expected) <= 1, field + ' ' + boosted + ' vs ' + expected);
+				if (species !== 'persian') assert.equal(power('pound'), plain);
+				user.ability = Dex.abilities.get(ability).id;
+			}
+		});
+	}
+	for (const [stage, guard] of [[2], [3], [4, 'raindance'], [5, 'watersport'], [5]]) {
+		it('respects garden ignition at stage ' + stage + ' with ' + (guard || 'no protection'), () => {
+			setup('houndoom');
+			battle.field.startTerrain('flowergarden' + stage);
+			if (guard === 'raindance') battle.field.setWeather(guard, user);
+			if (guard === 'watersport') battle.field.addPseudoWeather(guard, user);
+			battle.actions.runMove('willowisp', user, 1);
+			const ignite = stage >= 3 && !guard;
+			assert.equal(battle.field.terrain, ignite ? 'burningterrain' : 'flowergarden' + stage);
+			if (ignite) assert.equal(battle.field.terrainState.gardenBurnStage, stage);
+		});
+	}
+	it('ignites on The Great Fire without Capital Ablaze and never escalates Burning', () => {
+		setup('chandelure');
+		battle.field.startTerrain('flowergarden4');
+		for (let i = 0; i < 3; i++) use('tackle');
+		assert(user.volatiles.thegreatfire);
+		assert.equal(battle.field.terrain, 'burningterrain');
+		use('willowisp');
+		assert.equal(battle.field.terrain, 'burningterrain');
+		assert.equal(battle.log.filter(line => line.includes('The garden caught fire!')).length, 1);
+	});
+	it('counts all four roles, caps power at 30% on fire fields and heals the last survivor only once', () => {
+		setup('seviper', true, [
+			{ species: 'Persian', ability: 'Merchant of Death', moves: ['splash'] },
+			{ species: 'Houndoom', ability: 'World in Ashes', moves: ['splash'] },
+			{ species: 'Honchkrow', ability: 'Witchbeast Tamer', moves: ['splash'] },
+		]);
+		battle.field.startTerrain('burningterrain');
+		const power = () => battle.runEvent('BasePower', user, foe, Dex.getActiveMove('slash'), 100);
+		assert.equal(power(), 120);
+		for (let i = 1; i <= 3; i++) {
+			if (i > 1) battle.actions.switchIn(user.side.pokemon[i], 1);
+			user.side.active[1].faint();
+			battle.faintMessages();
+			assert.equal(power(), Math.min(130, 120 + i * 5));
+			assert.equal(user.hp, i === 3 ? 1200 : 800);
+		}
+	});
+	it('protects the target from ignition and prevents a double ignition on a charged Capital Ablaze', () => {
+		setup('houndoommega');
+		battle.field.startTerrain('flowergarden3');
+		use('tackle');
+		use('tackle');
+		foe.addVolatile('protect');
+		use('willowisp');
+		assert.equal(battle.field.terrain, 'flowergarden3');
+		foe.removeVolatile('protect');
+		use('willowisp');
+		assert(user.volatiles.thegreatfire);
+		assert.equal(battle.field.terrain, 'burningterrain');
+		assert.equal(battle.log.filter(line => line.includes('The garden caught fire!')).length, 1);
 	});
 	it('credits the fallen Smile ally and heals the last family member only once', () => {
 		setup('houndoomvoid', true, [

@@ -169,7 +169,7 @@ export function fieldTransitionRoutes(): FieldTransitionRoute[] {
 		}
 		if (stage >= 3) {
 			add(field, 'burningterrain',
-				'Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy, Inferno Overdrive',
+				'Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy, Inferno Overdrive, Capital Ablaze, The Great Fire',
 				'1 successful use', 'Rain and Water Sport prevent ignition. Lose one stage per turn spent burning.');
 		}
 	}

@@ -669,7 +669,11 @@ export class BattleActions {
 			}
 		}
 		encoreAriaAfterHits(move);
-		if (moveDidSomething) this.battle.field.flowerGardenAfterMove(pokemon, move);
+		// A move that started The Great Fire cannot also douse the newly burning garden.
+		const justIgnited = terrainBeforeMove !== this.battle.field.terrain && this.battle.field.terrainState.gardenBurnStage;
+		if (moveDidSomething && !justIgnited) {
+			this.battle.field.flowerGardenAfterMove(pokemon, move);
+		}
 		this.battle.singleEvent('AfterMove', move, null, pokemon, target, move);
 		this.battle.runEvent('AfterMove', pokemon, target, move);
 		grandStrategyAfterMove(this.battle, pokemon, move);

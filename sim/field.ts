@@ -1798,6 +1798,16 @@ export class Field {
 		return changed;
 	}
 
+	igniteFlowerGarden(source: Pokemon, effect: Effect) {
+		if (
+			this.flowerGardenStage() < 3 || this.isWeather(['raindance', 'primordialsea']) ||
+			this.pseudoWeather.watersport || this.battle.getAllActive().some(pokemon => pokemon.volatiles.watersport)
+		) return;
+		if (this.changeTerrain('burningterrain', source, effect, true)) {
+			this.battle.add('-message', 'The garden caught fire!');
+		}
+	}
+
 	flowerGardenAfterMove(source: Pokemon, move: ActiveMove) {
 		if (this.terrainState.gardenBurnStage) {
 			const dousing = [
@@ -1865,13 +1875,9 @@ export class Field {
 				'incinerate',
 				'burningjealousy',
 				'infernooverdrive',
-			].includes(move.id) &&
-			!this.isWeather(['raindance', 'primordialsea']) &&
-			!this.pseudoWeather.watersport &&
-			!this.battle.getAllActive().some(pokemon => pokemon.volatiles.watersport)
+			].includes(move.id)
 		) {
-			if (this.changeTerrain('burningterrain', source, move, true))
-				this.battle.add('-message', 'The garden caught fire!');
+			this.igniteFlowerGarden(source, move);
 		}
 	}
 

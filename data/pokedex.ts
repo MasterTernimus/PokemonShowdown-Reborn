@@ -25839,6 +25839,7 @@ Pokedex.sigilyph.abilities = { ...Pokedex.sigilyph.abilities!, 0: 'Sky Fold' };
 
 // Variant ability tables may be shared with the base form or frozen by the client exporter.
 for (const [id, slot, name] of [
+	...['persian', 'greedent', 'delibird'].map(form => [form, 'S', 'Merchant of Death']),
 	['chandelure', 'H', 'World in Ashes'], ['houndoom', 'S', 'World in Ashes'], ['houndoomvoid', 'S', 'World in Ashes'],
 	['weavile', 'H', 'Witchbeast Tamer'],
 	...['absol', 'sneasler', 'banette'].map(form => [form, 'S', 'Bloodstained Smile']),

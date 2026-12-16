@@ -22,7 +22,8 @@ export function prideRoute(user: Pokemon, base: string) {
 export const PrideMoveText = {
 	capitalablaze: {
 		name: fire.name, shortDesc: 'Adaptive. 50% burn. Great Fire raises power to 130 and guarantees burn.',
-		desc: 'Uses the higher offense. Has a 50% chance to burn. During The Great Fire, has 130 power and always burns.',
+		desc: 'Uses the higher offense. Has a 50% chance to burn. During The Great Fire, has 130 power and always burns. ' +
+			'Ignites Flower Garden at stage 3+ unless rain or Water Sport prevents it.',
 	},
 	crimsoncarve: {
 		name: slice.name, shortDesc: 'Adaptive. High critical rate. Blocks healing below half HP for 2 turns.',
@@ -41,6 +42,9 @@ export function installPrideMoves(moves: MoveDataTable) {
 		...PrideMoveText.capitalablaze, num: 33974, isNonstandard: 'Custom', type: 'Fire', category: 'Special',
 		pp: 15, accuracy: 100, basePower: 100, priority: 0, target: 'normal',
 		flags: { protect: 1, mirror: 1, adaptivecategory: 1 }, secondary: { chance: 50, status: 'brn' },
+		onAfterHit(foe, user, move) {
+			if (!user.isAlly(foe)) this.field.igniteFlowerGarden(user, move);
+		},
 		onModifyMove(move, user) {
 			if (user.volatiles.thegreatfire) {
 				move.basePower = 130;

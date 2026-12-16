@@ -125,7 +125,7 @@ for (let stage = 1; stage <= 5; stage++) {
 		'Grow one stage → Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom. Ripen grows two stages when starting at stages 1–3. Maximum stage: 5.',
 		'Only Rift Dancer gardens grow automatically. Ongoing rain and sun do not add stages.',
 		'Shrink one stage → Cut, X-Scissor or Breaking Swipe. Acid Downpour resets the garden to stage 1.',
-		'From stage 3, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy and Inferno Overdrive start Burning Terrain. Rain and Water Sport prevent ignition.',
+		'From stage 3, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy, Inferno Overdrive, Capital Ablaze and The Great Fire start Burning Terrain. Rain or Water Sport prevents ignition.',
 		'Each turn spent burning costs one stage. At stage 1 the garden returns as ash. Dousing restores the remaining stage. Rain Dance, Water Spout and Water Sport also grow it once.',
 	];
 }
@@ -254,6 +254,15 @@ for (const field of [
 	(ConciseFieldAbilityNotes[field] ||= {}).marvelscale = [
 		'Defense: 1.5×, even without a status condition.',
 	];
+}
+for (const field of ['burningterrain', 'superheatedterrain', 'volcanicterrain']) {
+	for (const [id, type] of Object.entries({
+		worldinashes: 'Fire', bloodstainedsmile: 'Slicing', witchbeasttamer: 'Dark', merchantofdeath: 'Normal',
+	})) {
+		(ConciseFieldAbilityNotes[field] ||= {})[id] = [
+			`${type} attacks gain 10 percentage points of Fallen Smile power, even solo (max 30%).`,
+		];
+	}
 }
 for (const field of ['burningterrain', 'superheatedterrain', 'dragonsdenterrain', 'volcanicterrain']) {
 	(ConciseFieldAbilityNotes[field] ||= {}).thermalexchange = ['At turn end: +1 Attack.'];
