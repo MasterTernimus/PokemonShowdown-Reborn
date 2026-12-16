@@ -3,8 +3,8 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 export const CraftText = {
 	cloakweave: {
 		name: 'Cloak Weave',
-		shortDesc: 'Overcoat. Sun or rain makes Plant, sand makes Sandy, hail makes Trash.',
-		desc: 'Blocks powder and weather chip. At turn end, sun or rain makes Plant Cloak, sand makes Sandy Cloak, and hail or snow makes Trash Cloak. Keeps the selected ability slot and last cloak when switching.',
+		shortDesc: 'Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.',
+		desc: 'Blocks powder and weather chip. Bug attacks gain 20% power. At turn end, sun or rain makes Plant Cloak, sand makes Sandy Cloak, and hail or snow makes Trash Cloak. Keeps the selected ability slot and last cloak when switching.',
 	},
 	perfectconstruction: {
 		name: 'Perfect Construction',
@@ -65,6 +65,9 @@ function clearIntent(user: Pokemon) {
 export function installCraft(abilities: AbilityDataTable) {
 	abilities.cloakweave = {
 		...abilities.overcoat, ...CraftText.cloakweave, num: 34201, onResidual: weave, onResidualOrder: 28,
+		onBasePower(power, user, target, move) {
+			if (move.category !== 'Status' && this.movehasType(move, 'Bug')) return this.chainModify(1.2);
+		},
 	};
 	abilities.perfectconstruction = {
 		...CraftText.perfectconstruction, num: 34202, rating: 4, flags: { breakable: 1 },

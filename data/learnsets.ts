@@ -113455,8 +113455,8 @@ for (const [id, move] of Object.entries(SawsbuckSeasonalMoves)) {
 
 for (const [id, moves] of Object.entries({
 	delcatty: 'healpulse alluringvoice', indeedeef: 'waterpulse', audino: 'waterpulse',
-	wormadam: 'strengthsap appleacid', wormadamsandy: 'shoreup highhorsepower',
-	wormadamtrash: 'bodypress spikes',
+	wormadam: 'strengthsap appleacid pollenpuff', wormadamsandy: 'shoreup highhorsepower lunge',
+	wormadamtrash: 'bodypress spikes skittersmack',
 })) {
 	for (const move of moves.split(' ')) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
 }

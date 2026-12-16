@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "f4138c54dc560703ecdc09b6bbf655112d7579b2ff9472ca1a401ceeba1df94c",
-  "packageManifestSHA256": "b2307e4292696e46f8e53d9693f9d5905219d8cd42e7207f88a32bbc817d70a5",
-  "mechanicsSHA256": "d9fb8721c3ea7ef08cabb4ba8225c6d2cca7374a87b183dbde2d1557a4295ced",
+  "packageEngineRevision": "6ddc5fb9bf509539de0dbd6710b5dcf684eddf2faa91af3895378f53b89f4941",
+  "packageManifestSHA256": "025806426873e1febba9f08fb6b179ab5b43ae9bcd49e03466f4a2970c39111d",
+  "mechanicsSHA256": "de3f79c920f6be17d564aa87596f321d5a4dd4f9de55e32079306d05852eaeaf",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -207,7 +207,7 @@
     },
     {
       "file": "dist/data/construction-light.js",
-      "sha256": "d3dcbc47fbf05075b163044adb43ab3ff826423711de20d7602a1db3e2ec9982"
+      "sha256": "387e7df6b09c069159346e42609861272a95692bb1ebefd612ee9804ad1a69af"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -455,7 +455,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "7376507c58d6c4c91f7fc46fa3bbf646baeb7a82bf5a1f321540e0d3fc8eb7b2"
+      "sha256": "18033458c2bb98030350fe9c23f7dab4ca97c7e6e89790495f9ced45fa57de4c"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",

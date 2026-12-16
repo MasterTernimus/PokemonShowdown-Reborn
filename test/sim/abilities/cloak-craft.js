@@ -36,6 +36,27 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 			assert(!p.runStatusImmunity('sandstorm'));
 		});
 	}
+	for (const [species, move, power] of [
+		['wormadam', 'pollenpuff', 108], ['wormadamsandy', 'lunge', 96], ['wormadamtrash', 'skittersmack', 84],
+	]) {
+		it(species + ' boosts its new Bug attack once and leaves other types alone', () => {
+			const ability = Dex.species.get(species).abilities[1];
+			const errors = TeamValidator.get('gen9nofieldsinglesgame').validateTeam([{ species, ability, moves: [move] }]);
+			assert(!errors, String(errors));
+			start(species, ability, [move]);
+			const bp = id => b.runEvent('BasePower', p, q, Dex.getActiveMove(id), Dex.moves.get(id).basePower);
+			assert.equal(bp(move), power);
+			assert.equal(bp('bugbuzz'), 108);
+			assert.equal(bp('earthpower'), 90);
+		});
+	}
+	it('keeps allied Pollen Puff healing at half HP', () => {
+		start('wormadam', 'Regenerator', ['pollenpuff'], true);
+		const ally = b.p1.active[1];
+		ally.hp = 100;
+		use('pollenpuff', p, ally);
+		assert.equal(ally.hp, 900);
+	});
 	it('changes cloak and slot together, retains the new cloak and respects external abilities', () => {
 		start('wormadam', 'Regenerator', ['splash']);
 		for (const [weather, id, ability] of [
@@ -46,6 +67,7 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 			b.makeChoices('move splash', 'move splash');
 			assert.equal(p.species.id, id);
 			assert.equal(p.ability, ability);
+			assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('bugbuzz'), 90), 108);
 		}
 		b.field.clearWeather();
 		b.makeChoices('switch 2', 'move splash');
