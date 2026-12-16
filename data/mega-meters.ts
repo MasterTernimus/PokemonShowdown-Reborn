@@ -55,9 +55,6 @@ export const megaMeters = [
 	['woolyconductor', 'ampharosmega', 'Tempest', 'Electric or Dragon',
 		'Tempest Dragon heals 1/16 on each of two hits, then summons rain and Electric Aura for 5 turns ' +
 		'without changing the field.'],
-	['hellfireeclipse', 'houndoommega', 'Hellfire', 'Fire or Dark',
-		'Sun or hitting a burned foe fills both charges. The payoff burns the foe or heals 1/4 HP if ' +
-		'already burned. Void Mega also accelerates in New World.'],
 	['stormfright', 'manectricmega', 'Stormfang', 'Electric',
 		'Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 ' +
 		'HP if already paralyzed.'],
@@ -70,8 +67,6 @@ export const megaMeters = [
 		'Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.'],
 	['familyguardian', 'kangaskhanmega', 'Kinship', 'Normal or Fighting',
 		'Heal the user and its active allies by 1/6 HP and clear their major status.'],
-	['froststalker', 'weavilemega', 'Cold Snap', 'Ice or Dark',
-		'Lower Speed by one stage and block healing for 3 turns.'],
 	['absolutezero', 'ampharosaevianmega', 'Whiteout', 'Ice or Electric',
 		'Hail fills both charges. Set a 3-turn Aurora Veil in hail, otherwise start hail.'],
 	['stormcalling', 'froslassaevianmega', 'Monsoon', 'Water or Grass',
@@ -114,10 +109,6 @@ function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 function fastCharge(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 	const weather = holder.effectiveWeather();
 	switch (id) {
-	case 'hellfireeclipse':
-		return foe.status === 'brn' ||
-			(holder.species.id === 'houndoomvoidmega' && battle.field.isTerrain('newworldterrain')) ||
-			['sunnyday', 'desolateland'].includes(weather);
 	case 'stormfright':
 		return foe.status === 'par' || ['raindance', 'primordialsea'].includes(weather);
 	case 'absolutezero': return ['snow', 'snowscape', 'hail'].includes(weather);
@@ -267,9 +258,8 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		battle.field.setAura('electricterrain', 5, holder, battle.effect, true);
 		battle.add('-message', 'The Tempest Dragon called down a thunderstorm!');
 		break;
-	case 'hellfireeclipse':
 	case 'stormfright': {
-		const status = id === 'hellfireeclipse' ? 'brn' : 'par';
+		const status = 'par';
 		if (foe.status === status) heal(4);
 		else if (!foe.hp || !foe.trySetStatus(status, holder, battle.effect)) return false;
 		break;
@@ -302,13 +292,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 			if (!ally.hp) continue;
 			if (ally.status) ally.cureStatus();
 			heal(6, ally);
-		}
-		break;
-	case 'froststalker':
-		if (!foe.hp) return false;
-		battle.boost({ spe: -1 }, foe, holder, battle.effect);
-		if (!foe.getVolatile('healblock') && foe.addVolatile('healblock', holder, battle.effect)) {
-			foe.volatiles.healblock.duration = 3;
 		}
 		break;
 	case 'absolutezero':
@@ -386,7 +369,6 @@ export function installMegaMeters(
 				!(id === 'wingedwraith' && source.species.id === 'crobatalt') &&
 				!(id === 'perfectform' && source.species.id === 'machampalt') &&
 				!(id === 'titansknuckles' && source.species.id === 'machampgmaxalt') &&
-				!(id === 'hellfireeclipse' && source.species.id === 'houndoomvoidmega') &&
 				!(id === 'voidvoice' && source.species.id === 'gardevoirmegaalt')) return;
 			if (move.packStrike || !source.hp || damage <= 0 || source.isAlly(target) || move.effectType !== 'Move' ||
 				move.category === 'Status' || move.flags.futuremove || !qualifies(this, id, move, types)) return;
@@ -456,14 +438,12 @@ const meterSummaries: Record<Meter, string> = {
 	expiration: 'Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.',
 	astralcore: 'Star Lens, Misaligned Stars and Victory Star. Cosmic Spin clears hazards and raises Speed.',
 	woolyconductor: 'Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.',
-	hellfireeclipse: 'Dark Aura + Agony Flame. Fire or Dark hits build to a burn or 1/4 HP heal. Sun speeds this up.',
 	stormfright: 'Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.',
 	ironvise: 'Tough Claws + Decoy Pincers. Bug or Steel hits build up to heal 1/4 HP and cure burn.',
 	worldaxis: 'Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
 	heavyartillery: 'Maximum Output. 2x pulse and bullet power. Counter Battery reloads on a weakness hit once per entry.',
 	phalanxform: 'Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.',
 	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',
-	froststalker: 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.',
 	absolutezero: 'Snow Warning + Mold Breaker + Filter. Ice or Electric hits charge hail or Aurora Veil.',
 	stormcalling: 'Drizzle + Liquid Voice. Water or Grass hits build to summon rain or heal active allies in rain.',
 	desertshell: 'Skill Link + Sand Stream. Ground or Bug hits charge sand or a 3-turn Reflect and heal in sand.',

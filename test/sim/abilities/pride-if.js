@@ -108,6 +108,87 @@ describe('Pride IF', () => {
 		battle.eachEvent('Update');
 		assert.equal(user.hp, 100);
 	});
+	for (const species of ['weavile', 'weavilemega', 'honchkrow']) {
+		it(species + ' uses only Feeding Frenzy and only Mega Weavile blocks healing', () => {
+			setup(species);
+			use('iceshard');
+			assert(user.volatiles.frenzycharge && !user.volatiles.coldsnapcharge);
+			use('iceshard');
+			assert(user.volatiles.frenzyready && !user.volatiles.coldsnapready);
+			foe.addVolatile('protect');
+			use('iceshard');
+			assert(user.volatiles.frenzyready && !foe.volatiles.healblock);
+			foe.removeVolatile('protect');
+			use('tackle');
+			assert.equal(user.m.frenzy, 0);
+			assert.equal(foe.boosts.spe, 0);
+			assert.equal(foe.volatiles.healblock?.duration, species === 'weavilemega' ? 3 : undefined);
+			assert.equal(battle.log.filter(line => line.includes('|Feeding Frenzy|')).length, 1);
+		});
+	}
+	for (const form of ['houndoommega', 'houndoomvoidmega']) {
+		it(form + ' gains a single bonus in sunlight, skips only that turn’s self-damage and keeps the timer', () => {
+			setup(form);
+			if (form === 'houndoomvoidmega') battle.field.startTerrain('newworldterrain');
+			battle.field.setWeather('sunnyday', user);
+			foe.addVolatile('protect');
+			use('tackle');
+			assert(!user.m.obsession);
+			foe.removeVolatile('protect');
+			use('tackle', { multihit: 3 });
+			assert.equal(user.m.obsession, 2);
+			assert.equal(user.hp, 1000);
+			assert(user.volatiles.obsessionguard && !user.volatiles.hellfireready);
+			use('tackle');
+			const fire = user.volatiles.thegreatfire;
+			assert(fire);
+			const tick = () => battle.singleEvent('Residual', battle.dex.conditions.get('thegreatfire'), fire, user);
+			tick();
+			assert.equal(user.hp, 900);
+			battle.turn++;
+			foe.setStatus('brn', foe);
+			use('tackle');
+			const before = foe.hp;
+			tick();
+			assert.equal(user.hp, 900);
+			assert.equal(foe.hp, before - 1250);
+			assert.equal(battle.heal(200, user), false);
+			battle.turn++;
+			tick();
+			assert.equal(user.hp, 800);
+			assert(!user.volatiles.thegreatfire);
+		});
+	}
+	for (const form of ['houndoom', 'houndoomvoid', 'houndoommega', 'houndoomvoidmega', 'chandeluremega']) {
+		it(form + ' checks the Void Mega restriction on New World', () => {
+			setup(form);
+			battle.field.startTerrain('newworldterrain');
+			use('tackle');
+			assert.equal(user.m.obsession, form === 'houndoomvoidmega' ? 2 : 1);
+		});
+	}
+	it('a fresh burn from the hit starting The Great Fire does not prepay its self-damage', () => {
+		setup('houndoommega');
+		use('tackle');
+		use('tackle', { secondaries: [{ chance: 100, status: 'brn' }] });
+		assert(foe.status === 'brn' && user.volatiles.thegreatfire);
+		assert.notEqual(user.volatiles.thegreatfire.protectedTurn, battle.turn);
+	});
+	for (const [form, key] of [['weavilemega', 'frenzyready'], ['houndoommega', 'obsessionguard'],
+		['houndoomvoidmega', 'obsessionguard']]) {
+		it(form + ' shows only the remaining meter on its own bench and restores it on entry', () => {
+			setup(form);
+			use('tackle');
+			use('tackle');
+			assert(user.volatiles[key]);
+			battle.makeChoices('switch 2', 'move 1');
+			assert.equal(user.getSwitchRequestData().bankedPressure, 2);
+			assert.equal(user.getSwitchRequestData(true).bankedPressure, undefined);
+			battle.makeChoices('switch 2', 'move 1');
+			assert(user.volatiles[key]);
+			assert(!user.volatiles.hellfireready && !user.volatiles.coldsnapready);
+		});
+	}
 	it('Frenzy banks the mark and adds one hit without recharging itself', () => {
 		setup('honchkrow', true);
 		use('heatwave');
@@ -135,7 +216,7 @@ describe('Pride IF', () => {
 		assert(foe.volatiles.hunted && user.volatiles.frenzycharge);
 	});
 	for (const form of ['houndoom', 'houndoomvoid']) {
-		it(form + ' banks Obsession through Mega Evolution and has both Hellfire and Capital Ablaze', () => {
+		it(form + ' banks Obsession through Mega Evolution and can use Capital Ablaze without a second meter', () => {
 			setup(form);
 			user.setItem('houndoominite');
 			user.canMegaEvo = battle.actions.canMegaEvo(user);
@@ -150,7 +231,7 @@ describe('Pride IF', () => {
 			battle.actions.runMove('willowisp', user, 1);
 			assert.equal(user.lastMoveUsed.name, 'Capital Ablaze');
 			assert(foe.volatiles.healblock);
-			assert(user.volatiles.hellfirecharge || user.volatiles.hellfireready);
+			assert(!user.volatiles.hellfirecharge && !user.volatiles.hellfireready);
 			if (!user.volatiles.thegreatfire) use('tackle');
 			assert(user.volatiles.thegreatfire);
 		});

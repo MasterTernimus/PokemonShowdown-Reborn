@@ -40,9 +40,9 @@ describe('Mega Pressure cycles', () => {
 		perfectform: 'chistrike', titansknuckles: 'brickbreak', dynamoheart: 'thunderpunch', furnaceheart: 'flamethrower',
 		windchime: 'flashcannon', hauntedchime: 'shadowball',
 		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun',
-		woolyconductor: 'dragonpulse', hellfireeclipse: 'darkpulse', stormfright: 'thundershock',
+		woolyconductor: 'dragonpulse', stormfright: 'thundershock',
 		ironvise: 'bulletpunch', worldaxis: 'confusion', heavyartillery: 'waterpulse',
-		phalanxform: 'machpunch', familyguardian: 'tackle', froststalker: 'iceshard',
+		phalanxform: 'machpunch', familyguardian: 'tackle',
 		absolutezero: 'thundershock', stormcalling: 'watergun', desertshell: 'mudslap', helios: 'ember',
 		adaptivecore: 'tackle', cursedmarionette: 'shadowball', dunecarver: 'mudslap',
 	};
@@ -59,14 +59,12 @@ describe('Mega Pressure cycles', () => {
 			if (id === 'shellboundfury') user.setBoost({ atk: -2, spa: 1 });
 			if (id === 'phalanxform') user.setBoost({ def: -2, spd: 1 });
 			if (id === 'ironvise') user.setStatus('brn');
-			if (id === 'hellfireeclipse') battle.field.setWeather('sunnyday', user);
 			const before = user.hp;
 			hit(move);
 			if (id !== 'adaptivecore') {
-				const extra = ['froststalker', 'hellfireeclipse'].includes(id) ? Math.floor(user.baseMaxhp / 8) : 0;
-				assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16) + extra);
+				assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16));
 			}
-			if (!accelerated && id !== 'hellfireeclipse') {
+			if (!accelerated) {
 				assert(user.volatiles[charge]);
 				hit(move);
 			}
@@ -181,14 +179,13 @@ describe('Mega Pressure cycles', () => {
 				assert(!foe.side.sideConditions.lightscreen);
 				assert.equal(foe.volatiles.taunt.duration, 2); break;
 			case 'astralcore': assert(!sides.stealthrock); assert.equal(user.boosts.spe, 1); break;
-			case 'hellfireeclipse': case 'helios': assert.equal(foe.status, 'brn'); break;
+			case 'helios': assert.equal(foe.status, 'brn'); break;
 			case 'stormfright': assert.equal(foe.status, 'par'); break;
 			case 'ironvise': assert.equal(user.status, ''); assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 4)); break;
 			case 'worldaxis': assert.equal(sides.lightscreen.duration, 3); assert(!sides.stealthrock); break;
 			case 'heavyartillery': assert.equal(foe.boosts.atk + foe.boosts.spa, -1); break;
 			case 'phalanxform': assert.equal(user.boosts.def, 0); assert.equal(user.boosts.spd, 1); assert(sides.reflect); break;
 			case 'familyguardian': assert.equal(user.status, ''); assert(user.hp > hp); break;
-			case 'froststalker': assert.equal(foe.boosts.spe, -1); assert.equal(foe.volatiles.healblock.duration, 3); break;
 			case 'absolutezero': assert.equal(sides.auroraveil.duration, 3); break;
 			case 'stormcalling': assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 5)); break;
 			case 'desertshell': assert.equal(sides.reflect.duration, 3); assert(user.hp > hp); break;
@@ -379,7 +376,7 @@ describe('Mega Pressure cycles', () => {
 		assert.deepEqual(Dex.species.getMovePool('houndoomvoid', true), Dex.species.getMovePool('houndoom', true));
 		assert.equal(user.canMegaEvo, 'Houndoom-Void-Mega');
 		battle.makeChoices('move 1 mega', 'move 1');
-		assert(user.volatiles.hellfireready);
+		assert(!user.volatiles.hellfireready && user.m.obsession >= 2);
 		assert(battle.log.some(line => line.includes('|Dread Howl|')));
 		assert.equal(user.species.id, 'houndoomvoidmega');
 	});

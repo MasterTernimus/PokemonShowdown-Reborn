@@ -1,6 +1,6 @@
 import { dualWieldContext, setDualWieldContext, restoreDualWieldContext } from './dual-wield-power';
 import { finishCorneredAttack } from './crossfire';
-import { finishRaidMove, raidCriticalGuard, raidMarked, raidPower, raidRampage, raidSecondary } from './gmax-raid';
+import { finishRaidMove, raidMarked, raidPower, raidBypassesScreens, raidSecondary } from './gmax-raid';
 import { finishResponseMove, shieldSecondary } from './ffa-responses';
 import { recordRegiEntry } from '../data/regi-approved';
 import { takeFarewellGift, resolveFarewellGift } from '../data/field-setter-reductions';
@@ -900,7 +900,7 @@ export class BattleActions {
 		}
 		move = this.battle.runEvent('ModifyType', pokemon, target, move, move);
 		move = this.battle.runEvent('ModifyMove', pokemon, target, move, move);
-		if (move && raidRampage(pokemon)) move.ignoreScreens = true;
+		if (move && raidBypassesScreens(pokemon)) move.ignoreScreens = true;
 		if (baseTarget !== move.target) {
 			// Heavy Artillery keeps the selected primary when it expands into a spread move.
 			target = move.heavyArtilleryPrimary ?
@@ -3117,7 +3117,7 @@ export class BattleActions {
 		}
 
 		if (moveHit.crit) {
-			moveHit.crit = !raidCriticalGuard(target) && this.battle.runEvent('CriticalHit', target, null, move);
+			moveHit.crit = this.battle.runEvent('CriticalHit', target, null, move);
 		}
 
 		const dualContext = dualWieldContext(this.battle);

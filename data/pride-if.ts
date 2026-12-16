@@ -85,7 +85,9 @@ export const PrideConditions: ConditionDataTable = {
 			for (const foe of holder.foes()) {
 				if (foe.hp) this.damage(foe.baseMaxhp / (foe.status === 'brn' ? 8 : 16), foe, holder, this.effect);
 			}
-			this.damage(holder.baseMaxhp / 16, holder, holder, this.effect);
+			if (this.effectState.protectedTurn !== this.turn) {
+				this.damage(holder.baseMaxhp / 16, holder, holder, this.effect);
+			}
 			if (!--this.effectState.remaining) holder.removeVolatile('thegreatfire');
 		},
 	},
@@ -244,6 +246,21 @@ const pride: AbilityDataTable[ID] = {
 			move.category === 'Status' || move.obsessionHits?.has(target)) return;
 		(move.obsessionHits ||= new Set()).add(target);
 		gain(this, holder);
+		const isVoid = holder.species.id === 'houndoomvoidmega';
+		if (holder.ability === 'hellfireeclipse' && (isVoid || holder.species.id === 'houndoommega')) {
+			if (!holder.m.greatFireUsed && holder.m.obsessionBonusTurn !== this.turn &&
+				(['sunnyday', 'desolateland'].includes(holder.effectiveWeather()) ||
+					(isVoid && this.field.isTerrain('newworldterrain')))) {
+				holder.m.obsessionBonusTurn = this.turn;
+				gain(this, holder);
+			}
+			// Check before this hit's secondary effect or Agony Flame can inflict a new burn.
+			const fire = holder.volatiles.thegreatfire;
+			if (fire && target.status === 'brn' && fire.protectedTurn !== this.turn) {
+				fire.protectedTurn = this.turn;
+				this.add('-message', holder.name + ' fed The Great Fire with its foe’s burn!');
+			}
+		}
 		if (target.hp && !target.status && huntedByAlly(holder, target) && this.randomChance(1, 5)) {
 			target.trySetStatus('brn', holder, this.effect);
 		}
@@ -340,8 +357,16 @@ const tamer: AbilityDataTable[ID] = {
 		if (holder.m.huntedFoe === foe) return this.chainModify(0.8);
 	},
 	onSourceAfterDamageApplied(damage, foe, holder, move: Attack) {
-		if (!damage || !holder.hp || holder.isAlly(foe) || move.effectType !== 'Move' || move.category === 'Status' ||
-			move.packStrike || move.packHits?.has(foe)) return;
+		if (!damage || !holder.hp || holder.isAlly(foe) || move.effectType !== 'Move' || move.category === 'Status') return;
+		if (move.packStrike) {
+			if (holder.species.id === 'weavilemega' && holder.ability === 'froststalker' && foe.hp) {
+				const block = foe.volatiles.healblock;
+				if (block) block.duration = Math.max(block.duration ?? 0, 3);
+				else if (foe.addVolatile('healblock', holder, this.effect)) foe.volatiles.healblock.duration = 3;
+			}
+			return;
+		}
+		if (move.packHits?.has(foe)) return;
 		const count = (move.packHits ||= new Set()).size;
 		move.packHits.add(foe);
 		if (!holder.m.huntedFoe?.hp && foe.hp) {
@@ -426,17 +451,23 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
 	for (const [id, extra, short] of [
 		['soulcremation', pride, 'Soul Siphon + Flame Body + World in Ashes.'],
-		['hellfireeclipse', pride, 'Dark Aura + Agony Flame + World in Ashes. Fire and Dark build Hellfire.'],
+		['hellfireeclipse', pride, 'Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.'],
 		['sirius', smile, 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],
 		['omenedge', smile, 'Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.'],
 		['froststalker', tamer,
-			'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Cold Snap slows foes and blocks healing.'],
+			'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.'],
 	] as const) {
 		const entry = entries[id];
 		if (!entry?.shortDesc) continue;
 		entry.shortDesc = short;
 		if (!entry.desc?.includes(extra.name + ': ')) {
 			entry.desc = (entry.desc || '') + ' ' + extra.name + ': ' + (extra.desc || '');
+			if (id === 'hellfireeclipse') {
+				entry.desc += ' The first damaging hit each turn in sun grants one extra Obsession. Void Mega also ' +
+					'gets this bonus on New World. Hitting an already burned foe during The Great Fire prevents ' +
+					'its self-damage that turn.';
+			}
+			if (id === 'froststalker') entry.desc += ' Feeding Frenzy’s extra hit blocks healing for 3 turns.';
 		}
 	}
 }

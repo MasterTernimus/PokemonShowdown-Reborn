@@ -186,7 +186,7 @@ describe('Approved Evolution packages and Butterfree rewards', () => {
 			hit(p, t, ability === 'Mythic Scale' ? 'sleeppowder' : 'toxic');
 			assert.equal(p.boosts.def, 0);
 			// Gastro Acid suppresses Mythic Scale, but the G-Max class still rewards a successful status.
-			assert.equal(p.hp, ability === 'Mythic Scale' ? 4000 + p.maxhp / 16 : 4000);
+			assert.equal(p.hp, ability === 'Mythic Scale' ? 4000 + p.maxhp / 32 : 4000);
 		});
 	it('Mythic reward respects capped boosts and still spends its shared budget', () => {
 		const [p, t] = start('Mythic Scale', 'doubles');

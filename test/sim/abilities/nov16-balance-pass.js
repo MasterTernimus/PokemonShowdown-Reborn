@@ -22,14 +22,17 @@ describe('November 16 approved balance changes', () => {
 			const { AbilityDescriptionOverrides } = require('../../../dist/data/ability-descriptions');
 			const expected = AbilityDescriptionOverrides[id] || text;
 			const meter = require('../../../dist/data/mega-meters').megaMeters.find(([key]) => key === id);
+			if (id === 'hellfireeclipse') {
+				assert(!meter);
+				assert(a.desc.startsWith(expected.desc), id);
+				assert(a.desc.includes('extra Obsession'), id);
+				assert(a.shortDesc.startsWith('Dark Aura + Agony Flame + World in Ashes.'), id);
+				continue;
+			}
 			if (meter) {
 				assert(a.desc.startsWith(expected.desc), id);
 				assert(a.desc.includes(meter[4]), id);
-				if (id === 'hellfireeclipse') {
-					assert(a.shortDesc.startsWith('Dark Aura + Agony Flame + World in Ashes.'), id);
-				} else {
-					assert(a.shortDesc.startsWith(expected.shortDesc), id);
-				}
+				assert(a.shortDesc.startsWith(expected.shortDesc), id);
 				continue;
 			}
 			assert.equal(a.desc, expected.desc, id);

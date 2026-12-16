@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "dafcc1a798d8fa19de03644f13b271f147b744136761c3e38c9208b07eed06dc",
-  "packageManifestSHA256": "e0f0501ec2e24ec1ffc168918295e75ccfa4d9bc9f57ba996f659471d39634b2",
-  "mechanicsSHA256": "4148d492475d73df52e3e71fd9e09937dbb5454ff157321bbda04a7238313a54",
+  "packageEngineRevision": "d22f76c55e409948f6ff96d20cb9fde56f8d05cdcaa7629248988850f94cf91f",
+  "packageManifestSHA256": "587e5631db7b471c8731630e86815e583d2038fb71ca3bd41eb8b02246a4415a",
+  "mechanicsSHA256": "926d6398671ed77d32e8e34f45f85471e361f30172d0aeed5ce864c4f9a7a206",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -527,7 +527,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "551ef3dfc21239ca604c6c47c1e40b72678a1fc1b02415eb07b77aa0988dde23"
+      "sha256": "d4f113910892ec178f3b23e56c3796056755105a8e8c3b469a549d7e884f1939"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -831,7 +831,7 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "2fdb0462592cc6a4a464b1e6eb7f4ec2833f5eacb95a0b8fdde243df299960af"
+      "sha256": "1eeb465eb3f0335012a5d985e4dc559d9bccb482d1c87b78cae2e540819f697c"
     },
     {
       "file": "dist/data/pride-signatures.js",
@@ -1295,7 +1295,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "3772e1accecbab9d0f2ef2b518368d28aa774fdeedf45a362a1ae557907193ce"
+      "sha256": "7af98bfa33b687fde81d62ade607531a45fff13dad17653bde3d4ba3526ecb11"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1399,7 +1399,7 @@
     },
     {
       "file": "dist/sim/gmax-raid.js",
-      "sha256": "1f0e78fc432b85ae62aa1681de35a9df1db08bf1650a4f85f91296515045a603"
+      "sha256": "225f7c1de2146a706c551785f9392e633a486673f9a7e8fdbaecb821a65c5a94"
     },
     {
       "file": "dist/sim/index.js",
@@ -1407,7 +1407,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "a9d74eaf1b4709d060211b53ec0889ee80e2170a9e098032a7261b48a63a226a"
+      "sha256": "0dfa8c498c9350bf321c4d030999ae4cf9015ce5761e8e9250c5fb8bfe60af3b"
     },
     {
       "file": "dist/sim/prng.js",

@@ -66,7 +66,7 @@ describe('Gigantamax raid classes', () => {
 			assert.equal(p.m.raid.charge, 0);
 			chargeRaid(p, 3);
 			assert.equal(p.m.raid.turns, 3);
-			assert.equal(p.m.raid.barrier, role === 'titan' ? 400 : 0);
+			assert.equal(p.m.raid.barrier, role === 'titan' ? 320 : 0);
 			assert(b.log.some(line => line.includes('|Raid|[role] ' + role)));
 		});
 	}
@@ -99,7 +99,7 @@ describe('Gigantamax raid classes', () => {
 		assert.equal(p.m.raid.charge, 2);
 	});
 
-	it('counts a multihit once, ignores blocked hits, and enforces 3 active and 2 resting turns', () => {
+	it('counts a multihit once, ignores blocked hits, and enforces 3 active and 3 resting turns', () => {
 		const [p, q] = setup('Machamp-Gmax');
 		p.addVolatile('protect');
 		hit(q, p);
@@ -115,7 +115,7 @@ describe('Gigantamax raid classes', () => {
 			turn();
 			assert.equal(p.m.raid.turns, turns);
 		}
-		for (const rest of [2, 1]) {
+		for (const rest of [3, 2, 1]) {
 			assert.equal(p.m.raid.cooldown, rest);
 			hit(q, p);
 			assert.equal(p.m.raid.charge, 0);
@@ -157,12 +157,12 @@ describe('Gigantamax raid classes', () => {
 		q.boosts.def = 3;
 		hit(p, q);
 		assert.equal(q.boosts.def, 3);
-		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.1 * 1.2);
+		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.2);
 		turn();
 		hit(q, p);
 		assert.equal(p.m.raid.turns, 2);
 	});
-	it('Titans heal once only when two distinct opponents damage HP, even during Fortress', () => {
+	it('Titans only heal during Fortress when two distinct opponents damage HP', () => {
 		const [p, q, t] = setup('Snorlax-Gmax', true);
 		p.hp = 3000;
 		chargeRaid(p, 3);
@@ -170,24 +170,27 @@ describe('Gigantamax raid classes', () => {
 		hit(t, p, 'tackle', { damage: 100 });
 		turn();
 		assert.equal(p.hp, 3000);
-		assert.equal(p.m.raid.barrier, 200);
+		assert.equal(p.m.raid.barrier, 120);
 		hit(q, p, 'tackle', { damage: 300 });
 		hit(q, p, 'tackle', { damage: 100 });
 		turn();
-		assert.equal(p.hp, 2800);
+		assert.equal(p.hp, 2720);
 		hit(q, p, 'tackle', { damage: 100 });
 		hit(t, p, 'tackle', { damage: 100 });
 		turn();
-		assert.equal(p.hp, 2850);
+		assert.equal(p.hp, 2645);
+		assert.equal(p.m.raid.cooldown, 3);
+		hit(q, p, 'tackle', { damage: 100 });
+		hit(t, p, 'tackle', { damage: 100 });
 		turn();
-		assert.equal(p.hp, 2850);
+		assert.equal(p.hp, 2445);
 	});
 	it('Titan barrier takes damage before HP, stops drops, then passes through overflow', () => {
 		const [p, q] = setup('Snorlax-Gmax');
 		chargeRaid(p, 3);
 		hit(q, p);
 		assert.equal(p.hp, 4000);
-		assert(p.m.raid.barrier > 0 && p.m.raid.barrier < 400);
+		assert(p.m.raid.barrier > 0 && p.m.raid.barrier < 320);
 		b.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
 		assert.equal(p.boosts.atk, 0);
 		p.m.raid.barrier = 1;
@@ -204,23 +207,23 @@ describe('Gigantamax raid classes', () => {
 			b.randomizer = d => d;
 			const options = { type: 'Normal', basePower: 50 };
 			hit(q, p, move, options);
-			const special = 400 - p.m.raid.barrier;
-			p.m.raid.barrier = 400;
+			const special = 320 - p.m.raid.barrier;
+			p.m.raid.barrier = 320;
 			hit(q, p, move, { ...options, id: 'tackle' });
-			const normal = 400 - p.m.raid.barrier;
+			const normal = 320 - p.m.raid.barrier;
 			assert(normal && Math.abs(special - 2 * normal) <= 2, special + ' vs ' + normal);
 		});
 	}
-	it('Last Bastion cleanses ailments and prevents critical hits only while shielded', () => {
+	it('Last Bastion cleanses ailments and allows critical hits even while shielded', () => {
 		const [p, q] = setup('Snorlax-Gmax');
 		p.hp = 1600;
 		p.setStatus('psn', q);
 		p.addVolatile('leechseed', q);
 		hit(q, p);
-		assert.equal(p.m.raid.barrier, 600);
+		assert.equal(p.m.raid.barrier, 500);
 		assert(!p.volatiles.leechseed && !p.status);
 		hit(q, p, 'tackle', { willCrit: true });
-		assert(!b.log.some(line => line.startsWith('|-crit|')));
+		assert(b.log.some(line => line.startsWith('|-crit|')));
 		p.m.raid.barrier = 0;
 		hit(q, p, 'tackle', { willCrit: true });
 		assert(b.log.some(line => line.startsWith('|-crit|')));
@@ -235,15 +238,21 @@ describe('Gigantamax raid classes', () => {
 		p.hp = 1800;
 		hit(q, p);
 		assert(p.m.raid.enraged);
-		assert(!q.side.sideConditions.reflect && !q.side.sideConditions.tailwind);
+		assert(!q.side.sideConditions.reflect && q.side.sideConditions.tailwind);
 		assert.equal(t.boosts.atk, 0);
 		hit(p, q, 'gmaxvinelash', { basePower: 60 });
 		assert.equal(q.volatiles.healblock.duration, 2);
 		assert.equal(q.boosts.spa, -1);
 		q.removeVolatile('healblock');
+		turn();
 		hit(p, q, 'gmaxvinelash', { basePower: 60 });
 		assert(!q.volatiles.healblock);
 		assert.equal(q.boosts.spa, -1);
+		assert.equal(q.boosts.atk, 0);
+		for (let i = 0; i < 5; i++) turn();
+		chargeRaid(p, 3);
+		hit(p, q, 'gmaxvinelash', { basePower: 60 });
+		assert.equal(q.boosts.spa + q.boosts.atk, -2);
 	});
 	it('tracks successful status healing once a turn separately from Golden Tyrant confusion', () => {
 		const [p, q, t] = setup('Meowth-Gmax', true);
@@ -251,10 +260,10 @@ describe('Gigantamax raid classes', () => {
 		p.hp = 2000;
 		q.setStatus('psn', p);
 		t.setStatus('brn', p);
-		assert.equal(p.hp, 2250);
+		assert.equal(p.hp, 2125);
 		q.addVolatile('confusion', p);
 		t.addVolatile('confusion', p);
-		assert.equal(p.hp, 2750);
+		assert.equal(p.hp, 2625);
 	});
 	it('gives Pikachu exactly one charge for Lightning Rod', () => {
 		const [p, q] = setup('Pikachu-Gmax');
@@ -278,10 +287,10 @@ describe('Gigantamax raid classes', () => {
 		a.setItem('oranberry');
 		a.eatItem();
 		assert.equal(a.hp, 3020);
-		assert.equal(a.m.raid.barrier, 325);
+		assert.equal(a.m.raid.barrier, 320);
 		a.setItem('oranberry');
 		a.eatItem();
-		assert.equal(a.m.raid.barrier, 325);
+		assert.equal(a.m.raid.barrier, 320);
 	});
 	it('repairs Liquid Fortress and retains the existing component effects', () => {
 		const [p, q] = setup('Melmetal-Gmax');
@@ -337,7 +346,7 @@ describe('Gigantamax raid classes', () => {
 		hit(q, p);
 		assert(!p.hp && !p.m.raid.spent);
 	});
-	it('applies Titan protection across one whole super-effective attack and resets it on re-entry', () => {
+	it('applies Titan protection across one whole super-effective attack only once per battle across switches', () => {
 		const [p, q] = setup('Snorlax-Gmax');
 		b.randomizer = d => d;
 		const hp = p.hp;
@@ -349,7 +358,7 @@ describe('Gigantamax raid classes', () => {
 		assert(Math.abs(first - (next - p.hp) * 0.9) <= 2);
 		b.makeChoices('switch 3', 'move 2');
 		b.makeChoices('switch 3', 'move 2');
-		assert(p.m.raid.guard);
+		assert(!p.m.raid.guard);
 	});
 	it('checks marks against the attacker and expires them after the following turn', () => {
 		const [p, q, t] = setup('Machamp-Gmax', true);
@@ -373,7 +382,8 @@ describe('Gigantamax raid classes', () => {
 		const [p, q, t] = setup('Machamp-Gmax', true);
 		chargeRaid(p, 3);
 		assert.equal(raidPower(p, q, Dex.getActiveMove('tackle')), 1.1);
-		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.1 * 1.1);
+		assert(!hit(p, q, 'tackle').ignoreScreens);
+		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.2);
 		p.hp = 2000;
 		q.hp = t.hp = 1;
 		hit(p, q, 'swift');
@@ -391,7 +401,7 @@ describe('Gigantamax raid classes', () => {
 		hit(q, p, 'swift', { damage: 100 });
 		assert(p.m.raid.enraged);
 		hit(q, p, 'swift', { damage: 100 });
-		assert.equal(p.hp, 1830);
+		assert.equal(p.hp, 1825);
 	});
 	it('uses the stronger FFA reduction and excludes Z-Moves from Raid Resistance', () => {
 		const [p] = setup('Melmetal-Gmax');

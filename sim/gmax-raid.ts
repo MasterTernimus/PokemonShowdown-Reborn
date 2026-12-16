@@ -39,7 +39,7 @@ interface Raid {
 	koTurn?: number;
 	drainTurn?: number;
 	confusionTurn?: number;
-	dropTurn?: number;
+	dropSpent?: boolean;
 	finisher?: boolean;
 }
 
@@ -61,9 +61,8 @@ export function startRaid(p: Pokemon) {
 	if (!role || p.transformed) return;
 	const r: Raid = p.m.raid ||= {
 		role, charge: 0, turns: 0, cooldown: 0, enraged: false, spent: false,
-		barrier: 0, maxBarrier: 0, guard: false, attackers: [],
+		barrier: 0, maxBarrier: 0, guard: role === 'titan', attackers: [],
 	};
-	r.guard = role === 'titan';
 	r.attackers = [];
 	show(p, r);
 }
@@ -88,6 +87,7 @@ function awaken(p: Pokemon, r: Raid, rage: boolean) {
 	r.cooldown = r.charge = 0;
 	r.enraged = rage;
 	r.finisher = rage;
+	r.dropSpent = false;
 	if (rage) {
 		r.spent = true;
 		clearStages(p, false, p);
@@ -98,7 +98,7 @@ function awaken(p: Pokemon, r: Raid, rage: boolean) {
 		b.add('-message', "The ground trembles beneath " + p.name + "'s rampage!");
 		break;
 	case 'titan':
-		r.barrier = r.maxBarrier = Math.max(1, Math.floor(p.maxhp * (rage ? 0.15 : 0.1)));
+		r.barrier = r.maxBarrier = Math.max(1, Math.floor(p.maxhp * (rage ? 0.125 : 0.08)));
 		b.add('-message', p.name + ' fortified itself behind a colossal barrier!');
 		if (rage) cleanseAilments(b, p);
 		if (p.hasAbility('mountainhunger') && !p.item && p.ateBerry && b.dex.items.get(p.lastItem).isBerry) {
@@ -112,7 +112,7 @@ function awaken(p: Pokemon, r: Raid, rage: boolean) {
 	case 'overlord':
 		b.add('-message', p.name + "'s overwhelming presence engulfed the battlefield!");
 		for (const foe of p.foes()) {
-			for (const id of ['tailwind', 'reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(id);
+			for (const id of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(id);
 			if (rage) clearStages(foe, true, p);
 		}
 		break;
@@ -136,15 +136,17 @@ export function raidMarked(p: Pokemon, target: Pokemon) {
 	return !!target.volatiles.raidmark?.marks?.some((mark: { owner: Pokemon }) => mark.owner === p);
 }
 
-export function raidRampage(p: Pokemon) {
+export function raidBypassesScreens(p: Pokemon) {
 	const r = state(p);
-	return r?.role === 'ravager' && !!r.turns;
+	return r?.role === 'ravager' && !!r.enraged;
 }
 
 export function raidPower(p: Pokemon, target: Pokemon, move: ActiveMove) {
 	const r = state(p);
 	if (r?.role !== 'ravager' || p.isAlly(target)) return 1;
-	return (signature(p, move) ? 1.1 : 1) * (r.enraged ? 1.2 : r.turns ? 1.1 : 1);
+	if (r.enraged) return 1.2;
+	if (signature(p, move)) return r.turns ? 1.2 : 1.1;
+	return r.turns ? 1.1 : 1;
 }
 
 export function raidSecondary(p: Pokemon, chance: number | undefined) {
@@ -162,7 +164,7 @@ export function raidStatus(target: Pokemon, source: Pokemon | null | undefined, 
 		b.heal(source.maxhp / 8, source, source, b.dex.abilities.get('goldentyrant'));
 	} else if (r.drainTurn !== b.turn) {
 		r.drainTurn = b.turn;
-		heal(source, 16);
+		heal(source, 32);
 	}
 }
 
@@ -178,11 +180,6 @@ export function repairBarrier(p: Pokemon) {
 	show(p, r);
 }
 
-export function raidCriticalGuard(p: Pokemon) {
-	const r = state(p);
-	return r?.enraged && r.barrier > 0;
-}
-
 export function raidResistance(p: Pokemon, move: ActiveMove, tier: number) {
 	return !move.isZ && tier && state(p) ? (tier === 1 ? 20 : 35) : 0;
 }
@@ -193,7 +190,7 @@ export function raidDamage(p: Pokemon, source: Pokemon, move: RaidMove, amount: 
 	if (!r || amount <= 0) return amount;
 	const b = p.battle;
 	if (r.role === 'overlord' && r.turns && source.status) {
-		return b.modify(amount, r.enraged ? 0.8 : 0.9);
+		return b.modify(amount, r.enraged ? 0.85 : 0.9);
 	}
 	if (r.role !== 'titan') return amount;
 	if (r.guard && p.getMoveHitData(move).typeMod > 0) {
@@ -244,8 +241,8 @@ export function finishRaidMove(source: Pokemon, move: RaidMove) {
 			}
 		}
 		if (special && r.role === 'overlord' && r.turns && active.length) {
-			if (r.dropTurn !== b.turn) {
-				r.dropTurn = b.turn;
+			if (!r.dropSpent) {
+				r.dropSpent = true;
 				const p = active[0];
 				const stat = p.getStat('atk') >= p.getStat('spa') ? 'atk' : 'spa';
 				b.boost({ [stat]: -1 }, p, source, b.dex.conditions.get('raid'));
@@ -275,13 +272,13 @@ export function tickRaids(b: Battle) {
 		for (const p of side.pokemon) {
 			const r = state(p);
 			if (!r || !p.hp) continue;
-			if (p.isActive && r.role === 'titan' && r.attackers.length > 1) heal(p, 16);
+			if (p.isActive && r.role === 'titan' && r.turns && r.attackers.length > 1) heal(p, 32);
 			r.attackers = [];
 			if (r.turns) {
 				if (!--r.turns) {
 					r.enraged = false;
 					r.barrier = 0;
-					r.cooldown = 2;
+					r.cooldown = 3;
 				}
 			} else if (r.cooldown) {
 				r.cooldown--;
