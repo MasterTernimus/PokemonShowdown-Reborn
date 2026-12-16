@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d22f76c55e409948f6ff96d20cb9fde56f8d05cdcaa7629248988850f94cf91f",
-  "packageManifestSHA256": "587e5631db7b471c8731630e86815e583d2038fb71ca3bd41eb8b02246a4415a",
-  "mechanicsSHA256": "926d6398671ed77d32e8e34f45f85471e361f30172d0aeed5ce864c4f9a7a206",
+  "packageEngineRevision": "265ffd5fb034b43d35d85301b6a640c4dbc6e412308b33881d8ea92fb08785fd",
+  "packageManifestSHA256": "3e7019717748211b677b078fa8a7112b8bb53f8f21ed38418ff7c339dcf59b1f",
+  "mechanicsSHA256": "ffa39155adefc5d22e1a5f1ebf95bbea86b4bc276bbcc30913598da766958a1d",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "aad4a88a2ae9e078a5d41a8e31da4cddde44e7adecbd615fbcdd3c469ef1fb38"
+      "sha256": "c351e7ce68f2e71d33cc8bf71cf6a0de27f2e6b68a100bd7214bb35e6ffc4b4a"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "b9e11113d6e85f94d5813dd034487c726c8d7d2bcd062c34a9f0bbfeabdf4707"
+      "sha256": "4cfac44ddf63c36dd2b2697f777870f841831cb1430faac6a209bd24c7b9da15"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "c4af66dbad76ebcaef61dba8b94df3efe57158d3c1ce653993712dca4ac82213"
+      "sha256": "836e5b98b38a2382fbf64dcacc6bf2f5d81285374e79c3b0334aa7fefc72fbfa"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -203,7 +203,11 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "249b6797a8c9eeceacebcd0c5200b1fc3f83ad5c54f7017b2aeb0e66225a804d"
+      "sha256": "7dfabe3100b5afdd1a968e25b04204d1b6cda2683843f944d0c3972407ea42e4"
+    },
+    {
+      "file": "dist/data/construction-light.js",
+      "sha256": "d3dcbc47fbf05075b163044adb43ab3ff826423711de20d7602a1db3e2ec9982"
     },
     {
       "file": "dist/data/cosmetic-counterparts.js",
@@ -451,7 +455,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "99c4fd68398dbfbaae3f618c5607109696b336fbfcbd08048ddb755c07476faa"
+      "sha256": "28a4f693e8ab7e4238b4e4115b159a4bc4bc07f3b07374b4c14ae2870fd49f49"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -527,7 +531,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "d4f113910892ec178f3b23e56c3796056755105a8e8c3b469a549d7e884f1939"
+      "sha256": "d51b24167aeffe7dc3a953265c567ef0e1cda94ff53d66d423eecb05cd085abb"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -795,7 +799,7 @@
     },
     {
       "file": "dist/data/passive-ability-cleanup.js",
-      "sha256": "0fc0bfa1a8d826b4d119321391594a316192028d6398c446143b6822bd1c3cc9"
+      "sha256": "2b7d19f49a568992d62f934a69d760281f25102923715c3ff0faedf9fca94754"
     },
     {
       "file": "dist/data/passive-cleanup-approved.js",
@@ -811,7 +815,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "46292563c8b7cb5c0f5f3adba39170eee8777c7179a88516d8ee37716d2c2d7e"
+      "sha256": "5fc98a43644bb31b492a88efe8a1c14886d04fdb3d85c401025bf59b6ff9c260"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -831,11 +835,11 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "1eeb465eb3f0335012a5d985e4dc559d9bccb482d1c87b78cae2e540819f697c"
+      "sha256": "3b6bb165d2b65bcc254d7d7accff1f3529cc6a42dd05ceafa8fec752c3bee93f"
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "d7173aa3b5e8d9cf70705da853925818cc6e134de64875b9044d6d93e10ce803"
+      "sha256": "420af79f4665eca046a26e53d96ccb6f3ed6c1357ed842df3ffcdda451dbdc40"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -1011,7 +1015,7 @@
     },
     {
       "file": "dist/data/selected-mega-simplification-data.js",
-      "sha256": "be014cb320e3874006875ee48e3fc74940f49b22d94592ef95f5a453bd367e53"
+      "sha256": "62bc37396000513614e1fb976edff8b4216439647ea6d8ce84b5fb361f3d0556"
     },
     {
       "file": "dist/data/selected-mega-simplifications.js",
@@ -1031,7 +1035,7 @@
     },
     {
       "file": "dist/data/signature-passive-data.js",
-      "sha256": "2d8a330aded549d253755b08bde4f37b7d5d5d06d441b6882161878e06a138c2"
+      "sha256": "1e49fb6557395943b35327d1cb84d2519e825649654e8e99f1808032fd5d9e74"
     },
     {
       "file": "dist/data/signature-pressure.js",
@@ -1059,7 +1063,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "53a385fe040096b87da219836bc7d2cd7671cecf6edb6f6acbfd3dd11d5db89d"
+      "sha256": "b8fe3f2e0a45738d4195f8eb7de7c431911c64e308c3113164ff05718b073834"
     },
     {
       "file": "dist/data/spirit-contracts.js",
@@ -1127,7 +1131,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "f3e3aa350a5a1a7620a9c0d382ccff359b0e2d8602f7e6502637e2ecf4c5b5da"
+      "sha256": "a9dd32b2bc4e48b3e0eb4a87da9e7266a1ff55de988acb1cec517924b2b1b7f5"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1295,7 +1299,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "7af98bfa33b687fde81d62ade607531a45fff13dad17653bde3d4ba3526ecb11"
+      "sha256": "90d55760bc05f52c4fc9bdde2b9491bb50d14a2541ca3bb1982ad23047274ad5"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1307,7 +1311,7 @@
     },
     {
       "file": "dist/sim/battle.js",
-      "sha256": "1721b53f56ff1d5105ebe4e6edb6f97014756327abc919fab6c92a5a0b52a4ca"
+      "sha256": "3dd31104bd7aea08a608f45effb9009f1b78f4a81de846d710f609516a3574dd"
     },
     {
       "file": "dist/sim/beast-hunter.js",
@@ -1407,7 +1411,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "0dfa8c498c9350bf321c4d030999ae4cf9015ce5761e8e9250c5fb8bfe60af3b"
+      "sha256": "c6c764cf6f790d8f7799983a66348e5d9c1b4c138dae36bfd4298c9717488485"
     },
     {
       "file": "dist/sim/prng.js",

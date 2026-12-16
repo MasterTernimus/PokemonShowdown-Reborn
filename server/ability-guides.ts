@@ -5,6 +5,12 @@ export interface AbilityGuide {
 }
 
 const summaries: Record<string, string> = {
+	perfectconstruction: 'Armor blocks crits and reduces damage by 20% until two foes are hit.',
+	ironvise: 'Tough Claws, Decoy Pincers and Perfect Construction. Two hits ready Perfect Sphere.',
+	cloakweave: 'Overcoat. Sun or rain makes Plant, sand makes Sandy and hail makes Trash. Keeps the ability slot.',
+	radiantmalice: 'Illuminate. Hit the same foe twice to give the next attack +1 priority and 30% power.',
+	falsememories: 'Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.',
+	predestinedend: 'Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.',
 	heavyartillery: 'Pulse and bullet attacks hit all foes at 2× power and break screens.',
 	maximumoutput: 'Beams, pulses and blasts gain 20% power, or 50% after taking a hit.',
 	thundergod: 'Two contact hits prime a sure-hit Electric attack at 1.5× power.',
@@ -68,6 +74,9 @@ const summaries: Record<string, string> = {
 };
 
 export const abilityIndicators: Record<string, string> = {
+	perfectconstruction: '⬡ Forge → ● Sphere. Each opponent damaged counts once per move. Switching banks charges.',
+	ironvise: '⬡ Forge → ● Sphere. Flash Cannon becomes a 110 BP adaptive hit through screens and defensive boosts.',
+	radiantmalice: '✧ Intent → ✦ Sublight. Swift becomes Lightfall. A boosted hit costs ⅛ HP once.',
 	wraithprocession: '✦ Lantern 1/2 means one charge. ✦ Lantern ready gives Lantern Wake 90 BP, a 100% burn chance and ¼ HP healing.',
 	royalsun: '☀ Pride 1/2 means one charge. ☀ High Noon is ready to heal the team. Release with Pride Roar to lower each damaged foe’s higher offense by 1.',
 	coldlogic: 'Mega Metagross shows a light ∞ while charging and a filled ∞ when ready. Hover to check the shield.',
@@ -76,6 +85,11 @@ export const abilityIndicators: Record<string, string> = {
 };
 
 const points: Record<string, string[]> = {
+	perfectconstruction: ['Flash Cannon becomes a 110 BP adaptive attack through screens and defensive boosts. Armor returns after one full turn following use.'],
+	ironvise: ['Shed armor when ready. It returns after one full turn following use. Bullet Punch still becomes Pincer Jab.'],
+	radiantmalice: ['Lightfall uses your primary type. 85 BP normally, 105 during Sublight. Wait two turns to charge again.'],
+	falsememories: ['Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns.'],
+	predestinedend: ['Your next neutral hit against that foe becomes super effective. Written Fate bypasses screens and Substitute on burned foes.'],
 	froststalker: [
 		'Each foe damaged adds one charge per move. Build two charges. The next damaging move triggers Feeding Frenzy.',
 	],

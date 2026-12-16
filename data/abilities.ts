@@ -27674,3 +27674,7 @@ Abilities.corrosiveburn = {
 	},
 };
 addArchbishopText(Abilities);
+
+import { installCraft } from './construction-light';
+installCraft(Abilities);
+composeSelectedAbility(Abilities, 'ironvise', ['toughclaws', 'decoypincers', 'perfectconstruction'], true);

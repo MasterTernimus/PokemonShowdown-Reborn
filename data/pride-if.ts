@@ -12,6 +12,16 @@ function family(attack: string) {
 		'With at least three different roles, the last survivor heals 1/4 HP once.';
 }
 export const PrideText = {
+	falsememories: {
+		name: 'False Memories',
+		shortDesc: 'Natural Cure and Water STAB. A fallen Smile ally triggers a cure and team recovery once.',
+		desc: 'Natural Cure and Water STAB. Healing moves restore 1/8 more max HP below half. Heal Pulse becomes Mercy’s Debt. Once per battle, when a Fallen Smile ally faints, cure status and heal 1/4 HP now or on return. The next different teammate to enter heals 1/8 HP.' + family('Water'),
+	},
+	predestinedend: {
+		name: 'Predestined End',
+		shortDesc: 'Magician. Punishes a repeated attack once per foe per entry. Future Sight becomes Written Fate.',
+		desc: 'Magician. Once per foe per entry, take 30% less from its repeated attack. Your next damaging hit against that foe becomes super effective if neutral. Future Sight becomes Written Fate.' + family('Psychic'),
+	},
 	merchantofdeath: {
 		name: 'Merchant of Death',
 		shortDesc: 'Frisk. Once per entry, mark a foe. An ally’s next hit deals 25% more and heals the ally by 1/8.',
@@ -27,7 +37,7 @@ export const PrideText = {
 			'Third starts The Great Fire once for three turns. It and Capital Ablaze ignite Flower Garden at stage 3+ ' +
 			'unless rain or Water Sport prevents it. Fire moves gain STAB and 30% power, attacks ignore ' +
 			'positive defenses. Each turn foes lose 1/16 HP (1/8 if burned). Cannot heal and loses 1/16 HP. Switching ends it. ' +
-			'Hits have a 20% chance to burn a Hunted foe. A fallen Smile ally grants one Obsession.' + family('Fire'),
+			'Hits have a 20% chance to burn a Hunted foe. A fallen Smile ally grants one Obsession. If KO’d by an attack during The Great Fire, the Nameless Flame burns the attacker.' + family('Fire'),
 	},
 	bloodstainedsmile: {
 		name: 'Bloodstained Smile',
@@ -43,7 +53,7 @@ export const PrideText = {
 		desc: 'Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across ' +
 			'switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. ' +
 			'First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one ' +
-			'50-power adaptive Dark strike. Switching banks progress.' + family('Dark'),
+			'50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress.' + family('Dark'),
 	},
 };
 
@@ -61,6 +71,19 @@ function canCollect(merchant: Pokemon, attacker: Pokemon, foe: Pokemon, move: Ef
 }
 
 export const PrideConditions: ConditionDataTable = {
+	constructioncharge: marker('Construction Charge'),
+	sphereready: marker('Sphere Ready'),
+	killingintent: marker('Killing Intent'),
+	sublight: marker('Sublight'),
+	memorygift: {
+		name: 'Memory Gift',
+		onSwitchInPriority: -2,
+		onSwitchIn(target) {
+			if (!target.hp || target === this.effectState.source) return;
+			target.side.removeSideCondition('memorygift');
+			this.heal(target.baseMaxhp / 8, target, target, this.dex.abilities.get('falsememories'));
+		},
+	},
 	oildelivery: {
 		...marker('Oil Delivery'),
 		onSourceModifyDamage(damage, attacker, foe, move) {
@@ -115,6 +138,8 @@ export const PrideConditions: ConditionDataTable = {
 
 function role(mon: Pokemon) {
 	switch (mon.ability) {
+	case 'falsememories': case 'divineintervention': return 'healer';
+	case 'predestinedend': case 'astralwitchcraft': return 'oracle';
 	case 'merchantofdeath': return 'merchant';
 	case 'worldinashes': case 'soulcremation': case 'hellfireeclipse': return 'pride';
 	case 'bloodstainedsmile': case 'sirius': case 'omenedge': return 'smile';
@@ -164,6 +189,11 @@ function gain(battle: Battle, holder: Pokemon) {
 }
 
 function receive(battle: Battle, mon: Pokemon) {
+	if (mon.m.memoryPending && role(mon) === 'healer') {
+		delete mon.m.memoryPending;
+		if (mon.status) mon.cureStatus();
+		battle.heal(mon.baseMaxhp / 4, mon, mon, battle.dex.abilities.get('falsememories'));
+	}
 	if (mon.m.familyHeal) {
 		delete mon.m.familyHeal;
 		battle.add('-message', 'Somewhere along the way, they had become a family.');
@@ -180,6 +210,10 @@ function familyFaint(this: Battle, fallen: Pokemon) {
 	const group = fallen.side.pokemon.filter(p => role(p));
 	const alive = group.filter(p => p.hp);
 	for (const mon of alive) {
+		if (role(mon) === 'healer' && !mon.m.memoryUsed && (!mon.isActive || !mon.ignoringAbility())) {
+			mon.m.memoryUsed = mon.m.memoryPending = true;
+			mon.side.addSideCondition('memorygift', mon, this.dex.abilities.get('falsememories'));
+		}
 		if (role(fallen) === 'smile' && role(mon) === 'pride') {
 			mon.m.inheritedObsession = (mon.m.inheritedObsession || 0) + 1;
 		}
@@ -192,6 +226,65 @@ function familyFaint(this: Battle, fallen: Pokemon) {
 
 function huntedByAlly(holder: Pokemon, target: Pokemon) {
 	return holder.side.pokemon.some(p => p.hp && role(p) === 'tamer' && p.m.huntedFoe === target);
+}
+
+const healer: AbilityDataTable[ID] = {
+	...PrideText.falsememories, num: 34204, rating: 4, flags: {},
+	onFaint: familyFaint,
+	onStart(holder) { receive(this, holder); },
+	onModifyMove(move) {
+		if (this.movehasType(move, 'Water') && move.category !== 'Status') move.forceSTAB = true;
+	},
+	onTryHeal(amount, target, source, effect) {
+		if (effect?.effectType === 'Move' && effect.flags.heal && target.hp * 2 < target.maxhp) {
+			return amount + Math.floor(target.baseMaxhp / 8);
+		}
+	},
+	onBasePower(power, holder, target, move) {
+		if (this.movehasType(move, 'Water')) return familyPower(this, holder);
+	},
+};
+
+type Prediction = { foe: Pokemon, last: ID, spent?: boolean, ready?: boolean };
+function predictions(user: Pokemon): Prediction[] {
+	user.abilityState.predictions ||= [];
+	return user.abilityState.predictions;
+}
+const oracle: AbilityDataTable[ID] = {
+	...PrideText.predestinedend, num: 34205, rating: 4, flags: {},
+	onFaint: familyFaint,
+	onStart(holder) { receive(this, holder); },
+	onBasePower(power, holder, target, move) {
+		if (this.movehasType(move, 'Psychic')) return familyPower(this, holder);
+	},
+	onSourceModifyDamage(damage, foe, holder, move: ActiveMove & { predictedBy?: Set<Pokemon> }) {
+		const record = predictions(holder).find(p => p.foe === foe);
+		if (record && !record.spent && record.last === move.id && (move.hit || 1) === 1) {
+			(move.predictedBy ||= new Set()).add(holder);
+		}
+		if (move.predictedBy?.has(holder)) return this.chainModify(0.7);
+	},
+	onAfterDamageApplied(damage, holder, foe, move) {
+		if (!damage || !holder.hp || !foe || holder.isAlly(foe) || move.effectType !== 'Move' ||
+			move.category === 'Status' || (move.hit || 1) > 1) return;
+		const records = predictions(holder);
+		const record = records.find(p => p.foe === foe);
+		if (!record) records.push({ foe, last: move.id });
+		else if (!record.spent && record.last === move.id) {
+			record.spent = record.ready = true;
+			this.add('-activate', holder, 'ability: Predestined End', `[of] ${foe}`);
+		} else record.last = move.id;
+	},
+	onSourceAfterDamageApplied(damage, target, holder, move) {
+		if (!damage || move.effectType !== 'Move' || move.category === 'Status') return;
+		const record = predictions(holder).find(p => p.foe === target);
+		if (record) record.ready = false;
+	},
+};
+
+export function foretold(holder: Pokemon, target: Pokemon) {
+	return holder.abilityState.predictions?.some((p: Prediction) => p.foe === target && p.ready) &&
+		holder.hasAbility('predestinedend');
 }
 
 const merchant: AbilityDataTable[ID] = {
@@ -210,7 +303,14 @@ const merchant: AbilityDataTable[ID] = {
 
 const pride: AbilityDataTable[ID] = {
 	...PrideText.worldinashes, num: 33984, rating: 4, flags: {},
-	onFaint: familyFaint,
+	onFaint(holder, attacker, effect) {
+		familyFaint.call(this, holder);
+		if (!holder.volatiles.thegreatfire || !attacker?.hp || holder.isAlly(attacker) ||
+			effect?.effectType !== 'Move' || effect.category === 'Status') return;
+		if (attacker.trySetStatus('brn', holder, this.effect)) {
+			this.add('-message', 'The Nameless Flame lingered in the ashes!');
+		}
+	},
 	onAnyAfterAttackResolved(holder, target, move: Attack) {
 		if (holder === this.effectState.target && move?.greatFireIgnition) this.field.igniteFlowerGarden(holder, move);
 	},
@@ -343,9 +443,19 @@ const tamer: AbilityDataTable[ID] = {
 		const foe = holder.m.huntedFoe;
 		if (foe?.isActive && !foe.volatiles.hunted) refreshHunt(foe);
 	},
-	onFoeFaint(foe) {
+	onFoeFaint(foe, attacker, effect) {
 		const holder = this.effectState.target;
 		if (holder.m.huntedFoe === foe) {
+			if (attacker === holder && holder.hp && effect?.effectType === 'Move' &&
+				effect.category !== 'Status' && !holder.abilityState.packReward) {
+				holder.abilityState.packReward = true;
+				this.add('-message', 'Guiltylowe emerged from the shadows!');
+				for (const stat of Object.keys(holder.boosts) as BoostID[]) {
+					if (holder.boosts[stat] < 0) holder.boosts[stat] = 0;
+				}
+				this.add('-clearnegativeboost', holder, '[from] ability: Witchbeast Tamer');
+				this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
+			}
 			delete holder.m.huntedFoe;
 			delete holder.m.packFear;
 		}
@@ -433,6 +543,13 @@ function extend(base: AbilityDataTable[ID], addition: AbilityDataTable[ID]) {
 }
 
 export function installPrideAbilities(abilities: AbilityDataTable) {
+	abilities.falsememories = { ...healer };
+	extend(abilities.falsememories, abilities.naturalcure);
+	extend(abilities.divineintervention, abilities.falsememories);
+	abilities.predestinedend = { ...oracle };
+	extend(abilities.predestinedend, abilities.magician);
+	// Aegis Flame already includes Magician. Only add the new hooks once.
+	extend(abilities.astralwitchcraft, oracle);
 	abilities.merchantofdeath = { ...merchant };
 	extend(abilities.merchantofdeath, abilities.frisk);
 	abilities.worldinashes = { ...pride };
@@ -450,6 +567,8 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 
 export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
 	for (const [id, extra, short] of [
+		['divineintervention', healer, 'Vital Signs + False Salvation + Regenerator + False Memories.'],
+		['astralwitchcraft', oracle, 'Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.'],
 		['soulcremation', pride, 'Soul Siphon + Flame Body + World in Ashes.'],
 		['hellfireeclipse', pride, 'Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.'],
 		['sirius', smile, 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],

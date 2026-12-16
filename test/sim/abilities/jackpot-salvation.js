@@ -27,7 +27,7 @@ describe('Hot Streak and False Salvation', () => {
 		assert.deepEqual(Dex.species.get('Musharna-Rejuv').abilities, { 0: 'Aevian Dream' });
 		assert.deepEqual(Dex.species.get('Audino').passives, ['sweetveil']);
 		assert.deepEqual(Dex.species.get('Audino-Mega').passives, ['friendguard']);
-		assert.deepEqual(Dex.species.get('Audino').abilities, { 0: 'Vital Signs', 1: 'Regenerator', H: 'Triage' });
+		assert.deepEqual(Dex.species.get('Audino').abilities, { 0: 'Vital Signs', 1: 'Regenerator', H: 'Triage', S: 'False Memories' });
 	});
 	for (const species of ['Crabominable', 'Scrafty', 'Tauros', 'Tauros-Paldea-Combat', 'Tauros-Paldea-Blaze', 'Tauros-Paldea-Aqua']) {
 		it(species + ' can activate Jackpot with its selected Hot Streak', () => {
@@ -257,7 +257,7 @@ describe('Hot Streak and False Salvation', () => {
 	});
 	it('Divine Intervention composes each nested effect once and Mega Audino supplies Friend Guard separately', () => {
 		const [p, foe, ally] = start('Divine Intervention', true, 'Audino-Mega');
-		assert.deepEqual(AbilityComponents.divineintervention, ['vitalsigns', 'falsesalvation', 'regenerator']);
+		assert.deepEqual(AbilityComponents.divineintervention, ['vitalsigns', 'falsesalvation', 'regenerator', 'falsememories']);
 		assert.equal(battle.heal(100, (ally.hp = 1, ally), ally, battle.dex.moves.get('lifedew')), 130);
 		assert.equal(battle.runEvent('ModifyDamage', foe, ally, battle.dex.getActiveMove('tackle'), 100), 75);
 		assert.equal(battle.runEvent('ModifyDamage', foe, p, battle.dex.getActiveMove('tackle'), 100), 100);

@@ -1160,6 +1160,9 @@ for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion']) {
 }
 
 AbilityDisplaySummaries.silentreprisal = 'Misaligned Stars + Shared Anguish.';
+AbilityDisplaySummaries.ironvise = 'Two hits turn Flash Cannon into Perfect Sphere.';
+AbilityDisplaySummaries.divineintervention = 'Water STAB. A fallen Smile ally triggers team recovery once.';
+AbilityDisplaySummaries.astralwitchcraft = 'Punishes repeated attacks. Status and Hexfire drops build Hex Pressure.';
 AbilityDisplaySummaries.bewitchingmajesty = 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura.';
 AbilityDisplaySummaries.royalscales = 'Mutable Flesh + Swift Swim + Dragonize.';
 AbilityDisplaySummaries.corrosiveburn = 'Corrosion + Venom Ignition + Mutable Flesh. Fire and Poison hits build Fever.';

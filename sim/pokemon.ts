@@ -1596,6 +1596,12 @@ export class Pokemon {
 				entry.bankedPressureMax = 3;
 			}
 			if (this.ability === 'froststalker' && this.m.frenzy) entry.bankedPressure = this.m.frenzy;
+			if (['ironvise', 'perfectconstruction'].includes(this.ability) && this.m.construction) {
+				entry.bankedPressure = this.m.construction;
+			}
+			if (this.ability === 'radiantmalice' && (this.m.intentFoe?.hp || this.m.intentHits === 2)) {
+				entry.bankedPressure = this.m.intentHits;
+			}
 			const spirits = ['spiritknight', 'argentdevotion'].includes(this.ability) ? this.m.spiritTypes?.length :
 				['frozenpromise', 'auroradomain'].includes(this.ability) ? this.m.glaciation : 0;
 			if (spirits) {

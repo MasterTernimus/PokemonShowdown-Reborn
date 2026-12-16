@@ -7,6 +7,7 @@ import { takeFarewellGift, resolveFarewellGift } from '../data/field-setter-redu
 import { warnIncomingOpponents } from '../data/warned-moves';
 import { encoreAriaAfterHits } from './encore-aria';
 import { preparePrideMove } from '../data/pride-signatures';
+import { foretold } from '../data/pride-if';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
 import { applyMegaSignatureCategory } from '../data/form-signatures';
@@ -3513,6 +3514,7 @@ export class BattleActions {
 			target.hasAbilityOrPassive('abyssalrebirth')
 		)
 			typeMod = 0;
+		if (!typeMod && foretold(pokemon, target)) typeMod = 1;
 		target.getMoveHitData(move).typeMod = typeMod;
 		if (typeMod > 0) {
 			if (!suppressMessages) this.battle.add('-supereffective', target);

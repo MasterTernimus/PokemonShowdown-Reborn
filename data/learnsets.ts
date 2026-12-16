@@ -113453,6 +113453,19 @@ for (const [id, move] of Object.entries(SawsbuckSeasonalMoves)) {
 	Learnsets[id as ID] = {...sharedSawsbuck, learnset: {...sharedSawsbuck.learnset, [move]: ['9M']}};
 }
 
+for (const [id, moves] of Object.entries({
+	delcatty: 'healpulse', indeedeef: 'waterpulse', audino: 'waterpulse',
+	wormadam: 'strengthsap appleacid', wormadamsandy: 'shoreup highhorsepower',
+	wormadamtrash: 'bodypress spikes',
+})) {
+	for (const move of moves.split(' ')) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
+}
+for (const id of ['wormadam', 'wormadamsandy', 'wormadamtrash'] as const) {
+	for (const move of ['bugbuzz', 'flashcannon', 'earthpower', 'gigadrain', 'uturn', 'weatherball']) {
+		Learnsets[id].learnset![move as ID] ??= ['9M'];
+	}
+}
+
 // Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.
 for (const [id, entry] of Object.entries(Learnsets)) {
 	if (!entry.learnset) continue;

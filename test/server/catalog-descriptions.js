@@ -30,7 +30,7 @@ describe('Current catalog descriptions', () => {
 	it('preserves alternate evolutions, specific item benefits and Pressure payoffs', () => {
 		assert.match(Dex.items.get('torterranite').shortDesc, /Torterra X or Mega Torterra Y/);
 		assert.match(Dex.items.get('primordialorb').desc, /Dragon, Electric, Ice, Rock and Steel.*50%/);
-		assert.match(Dex.abilities.get('ironvise').shortDesc, /heal 1\/4 HP and cure burn/);
+		assert.match(Dex.abilities.get('ironvise').shortDesc, /Perfect Construction/);
 		assert.equal(Dex.abilities.get('froststalker').desc.match(/slicing moves/gi).length, 1);
 	});
 });

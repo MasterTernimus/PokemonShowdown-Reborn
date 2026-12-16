@@ -513,8 +513,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	ironvise: {
 		passive: 'intimidate',
-		desc: "Contact moves have 1.3x power. Once per switch-in, the first opposing direct hit deals 25% less damage and lowers the attacker's Attack by 1 stage. Multi-hit moves spend this protection on the first hit.",
-		shortDesc: 'Tough Claws + Decoy Pincers.',
+		desc: 'Contact moves gain 30%. First hit per entry deals 25% less and lowers Attack. Armor blocks crits and reduces damage by 20% until two hits ready Perfect Sphere. Armor returns after a full turn following use.',
+		shortDesc: 'Tough Claws + Decoy Pincers + Perfect Construction.',
 	},
 	mirrorgreed: {
 		passive: 'magicbounce',

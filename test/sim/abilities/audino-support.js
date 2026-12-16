@@ -35,11 +35,12 @@ describe('Approved Audino support rework', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('preserves stats, types and alternate slots, and adds only the two support moves', () => {
+	it('preserves stats, types and normal slots alongside the False Memories event', () => {
 		assert.deepEqual(Dex.species.get('Audino').abilities, {
 			0: 'Vital Signs',
 			1: 'Regenerator',
 			H: 'Triage',
+			S: 'False Memories',
 		});
 		assert.deepEqual(Dex.species.get('Audino').baseStats, {
 			hp: 103,
@@ -90,6 +91,9 @@ describe('Approved Audino support rework', () => {
 		it(ability + ' provides full Invigorate healing and Safeguard identity', () => {
 			const [p] = setup(ability);
 			p.hp = 1;
+			const bonus = ability === 'Divine Intervention' ? Math.floor(p.baseMaxhp / 8) : 0;
+			assert.equal(battle.heal(100, p, p, battle.dex.moves.get('lifedew')), battle.modify(100 + bonus, 1.3));
+			p.hp = Math.ceil(p.maxhp / 2);
 			assert.equal(battle.heal(100, p, p, battle.dex.moves.get('lifedew')), 130);
 			assert(p.hasAbility('invigorate'));
 			battle.actions.useMove('safeguard', p);
@@ -324,6 +328,7 @@ describe('Approved Audino support rework', () => {
 			'vitalsigns',
 			'falsesalvation',
 			'regenerator',
+			'falsememories',
 		]);
 		assert.equal(
 			Dex.abilities.get('vitalsigns').shortDesc,
@@ -335,6 +340,7 @@ describe('Approved Audino support rework', () => {
 			'Vital Signs',
 			'False Salvation',
 			'Regenerator',
+			'False Memories',
 		]);
 	});
 	for (const alreadyUsed of [false, true]) {

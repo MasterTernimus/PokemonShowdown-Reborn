@@ -1393,4 +1393,8 @@ for (const [id, passives] of Object.entries(SpeciesPassives)) {
 }
 SpeciesPassives.houndoomvoid = SpeciesPassives.houndoom;
 SpeciesPassives.houndoomvoidmega = SpeciesPassives.houndoommega;
+for (const id of ['wormadam', 'wormadamsandy', 'wormadamtrash']) {
+	SpeciesPassives[id] = Object.freeze(['cloakweave']);
+}
+ThematicPassiveIds.add('cloakweave');
 Object.freeze(SpeciesPassives);

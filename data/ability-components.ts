@@ -1118,7 +1118,14 @@ AbilityComponents.waterbarrage = ['shellarmor', 'raindish'];
 AbilityComponents.siegelauncher = ['waterbarrage', 'stalwart'];
 AbilityComponents.toxicbloom = ['pollenbloom', 'selfsufficient'];
 AbilityComponents.draconicforce = ['strongjaw', 'roughskin'];
-AbilityComponents.astralwitchcraft = ['magicguard', 'magician'];
+AbilityComponents.astralwitchcraft = ['magicguard', 'predestinedend'];
+AbilityComponents.predestinedend = ['magician'];
+AbilityComponents.falsememories = ['naturalcure'];
+AbilityComponents.divineintervention.push('falsememories');
+AbilityComponents.perfectconstruction = ['battlearmor'];
+AbilityComponents.ironvise.push('perfectconstruction');
+AbilityComponents.radiantmalice = ['illuminate'];
+AbilityComponents.cloakweave = ['overcoat'];
 AbilityComponents.fortressshell = ['waterbarrage', 'stalwart', 'guardianpresence'];
 
 AbilityComponents.cruelshell = [];

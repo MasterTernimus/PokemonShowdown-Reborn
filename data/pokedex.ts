@@ -25864,3 +25864,24 @@ for (const [ability, users] of [
 Pokedex.swalot.abilities = { ...Pokedex.swalot.abilities, 1: 'Memory Feast' };
 Pokedex.hatterene.abilities = { ...Pokedex.hatterene.abilities!, H: 'Tinted Lens' };
 Pokedex.salazzle.abilities = { ...Pokedex.salazzle.abilities!, H: 'Mutable Flesh' };
+
+Pokedex.durant.abilities = { ...Pokedex.durant.abilities!, H: 'Perfect Construction', S: 'Truant' };
+Pokedex.scizor.abilities = { ...Pokedex.scizor.abilities!, 0: 'Perfect Construction', S: 'Pincer Crush' };
+for (const id of ['heliolisk', 'jolteon', 'zeraora', 'accelgor'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Radiant Malice' };
+}
+Pokedex.delcatty.abilities = { ...Pokedex.delcatty.abilities!, 1: 'False Memories' };
+Pokedex.indeedeef.abilities = { ...Pokedex.indeedeef.abilities!, 0: 'False Memories', S: 'Neutralization' };
+Pokedex.audino.abilities = { ...Pokedex.audino.abilities!, S: 'False Memories' };
+for (const id of ['gothitelle', 'delphox'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Predestined End' };
+}
+// A common HP stat and slot layout keep the three cloaks interchangeable in battle.
+for (const [id, ability, atk, def, spa, spd] of [
+	['wormadam', 'Regenerator', 65, 95, 100, 120],
+	['wormadamsandy', 'Filter', 100, 120, 65, 95],
+	['wormadamtrash', 'Perfect Construction', 80, 110, 80, 110],
+] as const) {
+	Pokedex[id].baseStats = { hp: 80, atk, def, spa, spd, spe: 40 };
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, 1: ability };
+}

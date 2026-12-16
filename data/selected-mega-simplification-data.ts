@@ -31,7 +31,6 @@ export const SelectedComponentRemovals: { [id: string]: string[] } = {
 	celestialheart: ['serenegrace'],
 	bloomingsun: ['naturalcure'],
 	silkendecoy: ['insomnia'],
-	ironvise: ['battlearmor'],
 	sandsovereign: ['dauntlessshield'],
 	verdantdrake: ['dualwield'],
 	blazingtempo: ['striker'],

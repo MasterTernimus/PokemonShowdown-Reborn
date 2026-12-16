@@ -3,8 +3,14 @@ import type { MoveDataTable } from '../sim/dex-moves';
 const fire = { base: 'willowisp', name: 'Capital Ablaze', ability: 'worldinashes' };
 const slice = { base: 'nightslash', name: 'Crimson Carve', ability: 'bloodstainedsmile' };
 const pack = { base: 'beatup', name: 'Witchbeast Parade', ability: 'witchbeasttamer' };
+const mercy = { base: 'healpulse', name: 'Mercy’s Debt', ability: 'falsememories' };
+const fate = { base: 'futuresight', name: 'Written Fate', ability: 'predestinedend' };
+const sphere = { base: 'flashcannon', name: 'Perfect Sphere', ability: 'perfectconstruction' };
+const light = { base: 'swift', name: 'Lightfall', ability: 'radiantmalice' };
 
 export const PrideSignatures = {
+	delcatty: mercy, indeedeef: mercy, audino: mercy, audinomega: { ...mercy, ability: 'divineintervention' },
+	gothitelle: fate, delphox: fate, delphoxmega: { ...fate, ability: 'astralwitchcraft' },
 	houndoom: fire, houndoomvoid: fire,
 	houndoommega: { ...fire, ability: 'hellfireeclipse' }, houndoomvoidmega: { ...fire, ability: 'hellfireeclipse' },
 	chandelure: fire, chandeluremega: { ...fire, ability: 'soulcremation' },
@@ -14,12 +20,31 @@ export const PrideSignatures = {
 	thievul: pack, honchkrow: pack, persianalola: pack, vespiquen: pack,
 };
 
+export const SkillSignatures = {
+	...PrideSignatures,
+	durant: sphere, scizor: sphere, wormadamtrash: sphere, scizormega: { ...sphere, ability: 'ironvise' },
+	heliolisk: light, jolteon: light, zeraora: light, accelgor: light,
+};
+
 export function prideRoute(user: Pokemon, base: string) {
-	const route = PrideSignatures[user.species.id as keyof typeof PrideSignatures];
+	const route = SkillSignatures[user.species.id as keyof typeof SkillSignatures];
+	if (route?.name === sphere.name && user.m.construction !== 2) return;
 	if (route?.base === base && user.hasAbility(route.ability)) return route;
 }
 
 export const PrideMoveText = {
+	perfectsphere: {
+		name: sphere.name, shortDesc: 'Two charges. Adaptive. Ignores screens and positive defenses.',
+	},
+	lightfall: {
+		name: light.name, shortDesc: 'Adaptive. Uses the primary type. 105 BP during Sublight. Hits adjacent foes.',
+	},
+	mercysdebt: {
+		name: mercy.name, shortDesc: 'Heals an ally by half. Against foes, drains 1/8 max HP and blocks healing for 3 turns.',
+	},
+	writtenfate: {
+		name: fate.name, shortDesc: 'Adaptive. Strikes next turn. Ignores screens and Substitute against burned foes.',
+	},
 	capitalablaze: {
 		name: fire.name, shortDesc: 'Adaptive. 50% burn. Great Fire raises power to 130 and guarantees burn.',
 		desc: 'Uses the higher offense. Has a 50% chance to burn. During The Great Fire, has 130 power and always burns. ' +
@@ -38,6 +63,47 @@ export const PrideMoveText = {
 };
 
 export function installPrideMoves(moves: MoveDataTable) {
+	moves.perfectsphere = {
+		...PrideMoveText.perfectsphere, num: 34201, isNonstandard: 'Custom', type: 'Steel', category: 'Special',
+		pp: 10, accuracy: true, basePower: 110, priority: 0, target: 'normal',
+		flags: { protect: 1, mirror: 1, adaptivecategory: 1, bullet: 1 },
+		ignorePositiveDefensive: true,
+		onModifyMove(move) { move.ignoreScreens = true; },
+	};
+	moves.lightfall = {
+		...PrideMoveText.lightfall, num: 34202, isNonstandard: 'Custom', type: 'Normal', category: 'Special',
+		pp: 20, accuracy: true, basePower: 85, priority: 0, target: 'allAdjacentFoes',
+		flags: { protect: 1, mirror: 1, adaptivecategory: 1 },
+	};
+	moves.mercysdebt = {
+		...PrideMoveText.mercysdebt, num: 34203, isNonstandard: 'Custom', type: 'Water', category: 'Status',
+		pp: 10, accuracy: true, basePower: 0, priority: 0, target: 'any',
+		flags: { protect: 1, distance: 1, heal: 1, pulse: 1 },
+		onHit(target, source) {
+			if (target.isAlly(source)) return !!this.heal(target.baseMaxhp / 2, target, source, this.effect);
+			const block = target.volatiles.healblock;
+			if (block) block.duration = Math.max(3, block.duration || 0);
+			else if (target.addVolatile('healblock', source, this.effect)) target.volatiles.healblock.duration = 3;
+			const loss = this.damage(target.baseMaxhp / 8, target, source, this.effect);
+			if (loss) this.heal(loss, source, source, 'drain');
+		},
+	};
+	moves.writtenfate = {
+		...moves.futuresight, ...PrideMoveText.writtenfate, num: 34204, isNonstandard: 'Custom',
+		flags: { ...moves.futuresight.flags, adaptivecategory: 1 },
+		onTry(source, target, move) {
+			if (!target.side.addSlotCondition(target, 'futuremove')) return false;
+			Object.assign(target.side.slotConditions[target.position].futuremove, {
+				move: 'writtenfate', source, endingTurn: this.turn + 1,
+				moveData: {
+					id: 'futuresight', name: fate.name, accuracy: 100, basePower: 120, category: move.category,
+					priority: 0, flags: { futuremove: 1 }, ignoreImmunity: false, effectType: 'Move', type: 'Psychic',
+				},
+			});
+			this.add('-start', source, 'move: Written Fate');
+			return this.NOT_FAIL;
+		},
+	};
 	moves.capitalablaze = {
 		...PrideMoveText.capitalablaze, num: 33974, isNonstandard: 'Custom', type: 'Fire', category: 'Special',
 		pp: 15, accuracy: 100, basePower: 100, priority: 0, target: 'normal',
@@ -94,5 +160,12 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 	if (!route || route.name === move.name || move.isZ || move.isMax) return;
 	const signature = user.battle.dex.getActiveMove(route.name);
 	const category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
-	Object.assign(move, signature, { id: move.id, category, status: undefined, onModifyMove: signature.onModifyMove });
+	Object.assign(move, signature, {
+		id: move.id, category: signature.category === 'Status' ? 'Status' : category,
+		status: undefined, onModifyMove: signature.onModifyMove, secondaries: signature.secondaries,
+	});
+	if (route.name === light.name) {
+		move.type = user.getTypes()[0];
+		if (user.m.intentHits === 2) move.basePower = 105;
+	}
 }

@@ -41,7 +41,7 @@ describe('Mega Pressure cycles', () => {
 		windchime: 'flashcannon', hauntedchime: 'shadowball',
 		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun',
 		woolyconductor: 'dragonpulse', stormfright: 'thundershock',
-		ironvise: 'bulletpunch', worldaxis: 'confusion', heavyartillery: 'waterpulse',
+		worldaxis: 'confusion', heavyartillery: 'waterpulse',
 		phalanxform: 'machpunch', familyguardian: 'tackle',
 		absolutezero: 'thundershock', stormcalling: 'watergun', desertshell: 'mudslap', helios: 'ember',
 		adaptivecore: 'tackle', cursedmarionette: 'shadowball', dunecarver: 'mudslap',
@@ -58,7 +58,6 @@ describe('Mega Pressure cycles', () => {
 			if (id === 'dunecarver' || id === 'patriarchswrath') foe.side.addSideCondition('reflect', foe);
 			if (id === 'shellboundfury') user.setBoost({ atk: -2, spa: 1 });
 			if (id === 'phalanxform') user.setBoost({ def: -2, spd: 1 });
-			if (id === 'ironvise') user.setStatus('brn');
 			const before = user.hp;
 			hit(move);
 			if (id !== 'adaptivecore') {
@@ -181,7 +180,6 @@ describe('Mega Pressure cycles', () => {
 			case 'astralcore': assert(!sides.stealthrock); assert.equal(user.boosts.spe, 1); break;
 			case 'helios': assert.equal(foe.status, 'brn'); break;
 			case 'stormfright': assert.equal(foe.status, 'par'); break;
-			case 'ironvise': assert.equal(user.status, ''); assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 4)); break;
 			case 'worldaxis': assert.equal(sides.lightscreen.duration, 3); assert(!sides.stealthrock); break;
 			case 'heavyartillery': assert.equal(foe.boosts.atk + foe.boosts.spa, -1); break;
 			case 'phalanxform': assert.equal(user.boosts.def, 0); assert.equal(user.boosts.spd, 1); assert(sides.reflect); break;
@@ -365,7 +363,7 @@ describe('Mega Pressure cycles', () => {
 		hit('bulletpunch', { accuracy: 0 });
 		foe.addVolatile('protect');
 		hit('bulletpunch');
-		assert(!user.volatiles.reforgecharge && !user.volatiles.reforgeready);
+		assert(!user.volatiles.constructioncharge && !user.volatiles.sphereready);
 	});
 	it('preserves the original forms and enables Void Mega in New World with Houndoominite', () => {
 		battle = common.createBattle({}, [[{ species: 'Houndoom-Void', ability: 'Agony Flame',

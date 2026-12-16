@@ -58,7 +58,6 @@ export const megaMeters = [
 	['stormfright', 'manectricmega', 'Stormfang', 'Electric',
 		'Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 ' +
 		'HP if already paralyzed.'],
-	['ironvise', 'scizormega', 'Reforge', 'Bug or Steel', 'Heal 1/4 HP and clear burn.'],
 	['worldaxis', 'claydolmega', 'Orbit Shift', 'Ground or Psychic',
 		'Set Light Screen for 3 turns and remove hazards from your side.'],
 	['heavyartillery', 'clawitzermega', 'Salvo', 'Pulse or bullet',
@@ -264,10 +263,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		else if (!foe.hp || !foe.trySetStatus(status, holder, battle.effect)) return false;
 		break;
 	}
-	case 'ironvise':
-		if (holder.status === 'brn') holder.cureStatus();
-		heal(4);
-		break;
 	case 'worldaxis':
 		screen(battle, holder, 'lightscreen');
 		clearEntryHazards(battle, holder, 'ability: World Axis');
@@ -439,7 +434,6 @@ const meterSummaries: Record<Meter, string> = {
 	astralcore: 'Star Lens, Misaligned Stars and Victory Star. Cosmic Spin clears hazards and raises Speed.',
 	woolyconductor: 'Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.',
 	stormfright: 'Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.',
-	ironvise: 'Tough Claws + Decoy Pincers. Bug or Steel hits build up to heal 1/4 HP and cure burn.',
 	worldaxis: 'Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
 	heavyartillery: 'Maximum Output. 2x pulse and bullet power. Counter Battery reloads on a weakness hit once per entry.',
 	phalanxform: 'Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.',

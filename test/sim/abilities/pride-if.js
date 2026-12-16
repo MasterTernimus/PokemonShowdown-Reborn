@@ -9,8 +9,7 @@ describe('Pride IF', () => {
 	let battle, user, foe;
 	const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 	afterEach(() => { battle?.destroy(); battle = null; });
-	function setup(species, doubles = false, bench = [filler]) {
-		const route = PrideSignatures[species];
+	function setup(species, doubles = false, bench = [filler], route = PrideSignatures[species]) {
 		battle = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [
 			[{ species, ability: route.ability, moves: [route.base, 'splash', 'tackle', 'heatwave'] }, ...bench],
 			[filler, filler],
@@ -26,7 +25,8 @@ describe('Pride IF', () => {
 		battle.actions.useMove(move, user, { target });
 		battle.clearActiveMove();
 	}
-	for (const [species, route] of Object.entries(PrideSignatures)) {
+	const { SkillSignatures } = require('../../../dist/data/pride-signatures');
+	for (const [species, route] of Object.entries(SkillSignatures)) {
 		it(species + ' learns and uses ' + route.name, () => {
 			const mon = Dex.species.get(species);
 			if (species === 'weavile') {
@@ -40,11 +40,17 @@ describe('Pride IF', () => {
 					.validateTeam([{ species: mon.name, ability, moves: [route.base] }]);
 				assert(!errors, String(errors));
 			}
-			setup(species);
+			setup(species, false, [filler], route);
+			if (route.base === 'flashcannon') {
+				assert.equal(user.getMoves()[0].move, 'Flash Cannon');
+				use('tackle');
+				use('tackle');
+			}
 			assert.equal(user.getMoves()[0].move, route.name);
 			battle.actions.runMove(route.base, user, 1);
 			assert.equal(user.lastMoveUsed.name, route.name);
-			assert(foe.hp < foe.maxhp);
+			if (route.base === 'futuresight') assert(foe.side.slotConditions[0].futuremove);
+			else assert(foe.hp < foe.maxhp);
 			assert.equal(user.moveSlots[0].pp, user.moveSlots[0].maxpp - 1);
 			if (route.base === 'beatup') {
 				assert.equal(user.lastMoveUsed.hit, 3);

@@ -18,6 +18,7 @@ export const SignaturePassiveSelections: { [id: string]: string } = {
 /** Only full primitive components actually retained by these seven signatures. */
 export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	seasonalstride: ['overcoat'],
+	cloakweave: ['overcoat'],
 	kindredfury: ['friendguard', 'berserk'],
 	abyssalgrip: ['suctioncups', 'infiltrator'],
 	siegebeak: ['rockhead'],

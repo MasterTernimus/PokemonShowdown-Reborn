@@ -11,13 +11,14 @@ describe('Mega Scizor Iron Vise rework', () => {
 		b.makeChoices('team 1', 'team 1');
 		return [b.p1.active[0], b.p2.active[0]];
 	}
-	it('keeps passive Intimidate exactly once and the two approved active components', () => {
+	it('keeps passive Intimidate once and adds Construction to Iron Vise', () => {
 		const [p, q] = setup();
 		assert.deepEqual(p.getPassives(), ['intimidate']);
 		assert.equal(q.boosts.atk, -1);
 		for (const id of ['toughclaws', 'decoypincers'])assert(p.hasAbilityOrPassive(id));
-		for (const id of ['technician', 'lightmetal', 'battlearmor'])assert(!p.hasAbilityOrPassive(id));
-		assert.deepEqual(require('../../../dist/data/ability-display').getAbilityDisplayComponents('ironvise'), ['toughclaws', 'decoypincers']);
+		for (const id of ['technician', 'lightmetal'])assert(!p.hasAbilityOrPassive(id));
+		assert(p.hasAbilityOrPassive('perfectconstruction'));
+		assert.deepEqual(require('../../../dist/data/ability-display').getAbilityDisplayComponents('ironvise'), ['toughclaws', 'decoypincers', 'perfectconstruction']);
 	});
 	it('boosts contact once and leaves non-contact power unchanged', () => {
 		const [p, q] = setup();
@@ -41,17 +42,17 @@ describe('Mega Scizor Iron Vise rework', () => {
 		assert.equal(damage.length, 2);
 		assert(damage[1] > damage[0], JSON.stringify(damage));
 		assert.equal(q.boosts.atk, -1);
-		assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
+		assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 80);
 	});
 	it('resets protection after switching out and back in', () => {
 		const [p, q] = setup();
-		assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 75);
+		assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 60);
 		b.actions.runMove('tackle', q, q.getLocOf(p));
-		assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
+		assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 80);
 		b.makeChoices('switch 2', 'move splash');
 		b.makeChoices('switch 2', 'move splash');
 		assert.equal(b.p1.active[0], p);
-		assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 75);
+		assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 60);
 	});
 	it('has no Light Metal weight, speed or Factory entry effects', () => {
 		const [p] = setup();
@@ -75,5 +76,8 @@ describe('Mega Scizor Iron Vise rework', () => {
 		b.actions.runMove('tackle', q, q.getLocOf(p));
 		assert.equal(q.boosts.atk, -1);
 	});
-	it('preserves base Scizor kit', () => { assert.deepEqual(Dex.species.get('scizor').abilities, { 0: 'Pincer Crush', 1: 'Technician', H: 'Decoy Pincers' }); assert.deepEqual(Dex.species.get('scizor').passives, ['lightweightswarm']); });
+	it('defaults base Scizor to Construction', () => {
+		assert.deepEqual(Dex.species.get('scizor').abilities, { 0: 'Perfect Construction', 1: 'Technician', H: 'Decoy Pincers', S: 'Pincer Crush' });
+		assert.deepEqual(Dex.species.get('scizor').passives, ['lightweightswarm']);
+	});
 });

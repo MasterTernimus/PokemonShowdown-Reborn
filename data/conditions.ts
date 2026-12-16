@@ -1585,7 +1585,8 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		},
 		onResidualOrder: 3,
 		onResidual(target: Pokemon) {
-			const turn = this.effectState.illOmen ? this.turn : this.getOverflowedTurnCount();
+			const turn = this.effectState.illOmen || this.effectState.move === 'writtenfate' ?
+				this.turn : this.getOverflowedTurnCount();
 			if (turn < this.effectState.endingTurn) return;
 			const slotTarget = this.getAtSlot(this.effectState.targetSlot);
 			if (
@@ -1676,7 +1677,11 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			if (data.source.hasAbility('normalize') && this.gen >= 6) {
 				data.moveData.type = 'Normal';
 			}
+			if (data.move === 'writtenfate' && target.status === 'brn') {
+				data.moveData.flags = { ...data.moveData.flags, bypasssub: 1 };
+			}
 			const hitMove = new this.dex.Move(data.moveData) as ActiveMove;
+			if (data.move === 'writtenfate' && target.status === 'brn') hitMove.ignoreScreens = true;
 
 			const hitResult = this.actions.trySpreadMoveHit([target], data.source, hitMove, true);
 			resolveUltraEgoCombat(this, hitMove);

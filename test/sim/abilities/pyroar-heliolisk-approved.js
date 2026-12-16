@@ -53,6 +53,7 @@ describe('Approved Pyroar and Heliolisk signatures', () => {
 			0: 'Hydroelectric',
 			1: 'Solar Stride',
 			H: 'Frill Flash',
+			S: 'Radiant Malice',
 		});
 		assert.equal(Dex.species.get('pyroarmega').abilities[0], 'Royal Sun');
 	});

@@ -3916,6 +3916,7 @@ export class Battle {
 	}
 
 	getActionSpeed(action: AnyObject) {
+		let intentTarget: Pokemon | undefined;
 		if (action.choice === 'move') {
 			let move = action.move;
 			if (action.zmove) {
@@ -3952,6 +3953,8 @@ export class Battle {
 			if (move.id === 'skyattack' && hasRealChargeTurn) priority += 4;
 			// Grassy Glide priority
 			const target = this.getTarget(action.pokemon, action.move, action.targetLoc);
+			if (target && action.pokemon.m.intentFoe === target && target.boosts.spe > 0 &&
+				move.category !== 'Status' && action.pokemon.hasAbility('radiantmalice')) intentTarget = target;
 			priority = this.singleEvent(
 				'ModifyPriority',
 				move,
@@ -3978,6 +3981,15 @@ export class Battle {
 				action.speed = -action.pokemon.getStat('spe', false, false);
 			} else {
 				action.speed = action.pokemon.getActionSpeed();
+				// Only overtake the marked foe when its boosts would reverse the natural order.
+				if (intentTarget) {
+					const raw = intentTarget.getStat('spe', true);
+					const boosted = intentTarget.getStat('spe');
+					const speed = action.pokemon.getStat('spe');
+					if (speed > raw && speed <= boosted && intentTarget.getActionSpeed() === boosted) {
+						action.speed = boosted + 0.5;
+					}
+				}
 			}
 		}
 	}
