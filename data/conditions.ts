@@ -2896,6 +2896,8 @@ Object.assign(Conditions, TechniqueConditions, favorConditions, contractConditio
 
 import { PrideConditions } from './pride-if';
 Object.assign(Conditions, PrideConditions);
+import { StarConditions } from './twin-stars';
+Object.assign(Conditions, StarConditions);
 
 for (const stage of [4, 8, 12, 16, 20, 24, 'Speed']) {
 	const name = `Projection ${stage}`;

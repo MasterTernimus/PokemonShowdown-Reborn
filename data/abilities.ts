@@ -24180,6 +24180,7 @@ Abilities.savageresolve = {
 };
 
 Abilities.gildedgrace = {
+	...Abilities.technician,
 	onTryBoost(boost, target, source, effect) {
 		if (target !== source || effect?.effectType !== 'Move' || target.m.gildedGraceUsed) return;
 		const move = effect;
@@ -27677,4 +27678,6 @@ addArchbishopText(Abilities);
 
 import { installCraft } from './construction-light';
 installCraft(Abilities);
+import { installStars } from './twin-stars';
+installStars(Abilities);
 composeSelectedAbility(Abilities, 'ironvise', ['toughclaws', 'decoypincers', 'perfectconstruction'], true);

@@ -466,7 +466,7 @@ export const RegionalPassiveGroups = {
 		'basculegion',
 		'basculegionf',
 	],
-	bigpecks: ['swanna', 'hawlucha', 'unfezant'],
+	bigpecks: ['hawlucha', 'unfezant'],
 	leafguard: ['gogoat', 'lurantis', 'tsareena', 'comfey', 'flapple', 'appletun', 'exeggutoralola'],
 	suctioncups: [
 		'barbaracle',
@@ -1161,6 +1161,7 @@ ThematicPassiveIds.add('mothborn');
 
 // Delcatty gains Moonlit Prowl as its passive; Skitty stays unchanged.
 SpeciesPassives.delcatty = Object.freeze(['moonlitprowl']);
+SpeciesPassives.swanna = Object.freeze(['hydration']);
 ThematicPassiveIds.add('moonlitprowl');
 
 // Individually approved Mamoswine innate package; pre-evolutions stay unchanged.

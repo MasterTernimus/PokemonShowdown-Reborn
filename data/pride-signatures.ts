@@ -26,13 +26,25 @@ export const SkillSignatures = {
 	heliolisk: light, jolteon: light, zeraora: light, accelgor: light,
 };
 
+const idol = { base: 'alluringvoice', name: 'Starlit Lie', ability: 'perfectidol' };
+export const StarSignatures = {
+	delcatty: idol, swanna: idol, persian: { base: 'darkpulse', name: 'Curtain Fall', ability: 'finalcut' },
+};
+
 export function prideRoute(user: Pokemon, base: string) {
-	const route = SkillSignatures[user.species.id as keyof typeof SkillSignatures];
+	const star = StarSignatures[user.species.id as keyof typeof StarSignatures];
+	const route = star?.base === base ? star : SkillSignatures[user.species.id as keyof typeof SkillSignatures];
 	if (route?.name === sphere.name && user.m.construction !== 2) return;
 	if (route?.base === base && user.hasAbility(route.ability)) return route;
 }
 
 export const PrideMoveText = {
+	starlitlie: {
+		name: 'Starlit Lie', shortDesc: 'Adaptive sound. Confuses foes that gained stats this turn. White Star clears user’s stat drops.',
+	},
+	curtainfall: {
+		name: 'Curtain Fall', shortDesc: 'Adaptive pulse. Clears the highest boosted stat on a Black Star hit.',
+	},
 	perfectsphere: {
 		name: sphere.name, shortDesc: 'Two charges. Adaptive. Ignores screens and positive defenses.',
 	},
@@ -63,6 +75,14 @@ export const PrideMoveText = {
 };
 
 export function installPrideMoves(moves: MoveDataTable) {
+	moves.starlitlie = {
+		...moves.alluringvoice, ...PrideMoveText.starlitlie, num: 34206, isNonstandard: 'Custom',
+		basePower: 90, flags: { ...moves.alluringvoice.flags, adaptivecategory: 1 },
+	};
+	moves.curtainfall = {
+		...moves.darkpulse, ...PrideMoveText.curtainfall, num: 34207, isNonstandard: 'Custom',
+		basePower: 90, flags: { ...moves.darkpulse.flags, adaptivecategory: 1 },
+	};
 	moves.perfectsphere = {
 		...PrideMoveText.perfectsphere, num: 34201, isNonstandard: 'Custom', type: 'Steel', category: 'Special',
 		pp: 10, accuracy: true, basePower: 110, priority: 0, target: 'normal',

@@ -2850,8 +2850,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'1.5x Attack while statused; surviving a qualifying foe move while statused gives +1 Speed once per entry.',
 	},
 	gildedgrace: {
-		desc: 'Once per switch-in, it prevents the first Special Attack reduction caused by its own damaging move. The entire reduction is prevented. Opposing moves and status moves are unaffected. A reduction that cannot occur at -6 does not spend the use. Losing, regaining, or suppressing this Ability does not refresh it; switching out and back in does.',
-		shortDesc: 'Once per entry, prevents its first Sp. Atk drop from its own damaging move.',
+		desc: 'Technician boosts attacks of 60 BP or less by 50% (80 on Factory). Once per entry, prevents the entire first Sp. Atk drop from its own damaging move. A drop prevented at −6 does not count.',
+		shortDesc: 'Technician. Once per entry, prevents its first Sp. Atk drop from its own damaging move.',
 	},
 	spentforce: {
 		desc: 'After executing a damaging move, it has half attack damage and Speed for the next two complete turns, then automatically recovers. The triggering move finishes at full power, including all hits and spread targets. Attacking during fatigue does not extend it, and status moves or waiting do not accelerate recovery. Executed misses, Protect and immunities trigger fatigue; prevented execution and charging-only turns do not. Switching clears fatigue. Suppression disables the penalties but does not reset or pause the timer, and ability replacement does not reset it. Fixed-damage moves retain their fixed damage.',

@@ -8,6 +8,7 @@ import { warnIncomingOpponents } from '../data/warned-moves';
 import { encoreAriaAfterHits } from './encore-aria';
 import { preparePrideMove } from '../data/pride-signatures';
 import { foretold } from '../data/pride-if';
+import { hasBlackStar } from '../data/twin-stars';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
 import { applyMegaSignatureCategory } from '../data/form-signatures';
@@ -326,6 +327,7 @@ export class BattleActions {
 		delete pokemon.m.dissonantEchoUsed;
 		delete pokemon.m.maliceWellUsed;
 		delete pokemon.m.gildedGraceUsed;
+		delete pokemon.m.whiteStarUsed;
 		delete pokemon.m.savageResolveUsed;
 		delete pokemon.m.holyCowMilkCuredEntry;
 		delete pokemon.m.pulseBulwarkScreenCuredEntry;
@@ -3232,6 +3234,7 @@ export class BattleActions {
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
+			hasBlackStar(source, target, move) ||
 			raidMarked(source, target) ||
 			grandStrategyPrepared(source, target, move) ||
 			((move as any).aimAssistTarget ?

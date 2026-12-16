@@ -5054,8 +5054,7 @@ AbilitiesText.savageresolve = {
 
 AbilitiesText.gildedgrace = {
 	name: 'Gilded Grace',
-	shortDesc: 'Once per entry, prevents its first Sp. Atk drop from its own damaging move.',
-	desc: 'Once per switch-in, this Pokemon prevents the first Special Attack reduction caused by its own damaging move. The entire reduction is prevented. Opposing moves and status moves are unaffected. A reduction that cannot occur at -6 does not spend the use. Losing, regaining, or suppressing this Ability does not refresh it; switching out and back in does.',
+	...AbilityDescriptionOverrides.gildedgrace,
 };
 
 AbilitiesText.spentforce = {
@@ -6111,6 +6110,8 @@ addArchbishopText(AbilitiesText);
 
 import { CraftText } from '../construction-light';
 Object.assign(AbilitiesText, CraftText);
+import { StarText } from '../twin-stars';
+Object.assign(AbilitiesText, StarText);
 AbilitiesText.ironvise.shortDesc = 'Tough Claws + Decoy Pincers + Perfect Construction.';
 AbilitiesText.ironvise.desc = 'Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. ' +
 	CraftText.perfectconstruction.desc;

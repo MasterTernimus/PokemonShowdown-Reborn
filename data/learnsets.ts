@@ -113454,7 +113454,7 @@ for (const [id, move] of Object.entries(SawsbuckSeasonalMoves)) {
 }
 
 for (const [id, moves] of Object.entries({
-	delcatty: 'healpulse', indeedeef: 'waterpulse', audino: 'waterpulse',
+	delcatty: 'healpulse alluringvoice', indeedeef: 'waterpulse', audino: 'waterpulse',
 	wormadam: 'strengthsap appleacid', wormadamsandy: 'shoreup highhorsepower',
 	wormadamtrash: 'bodypress spikes',
 })) {

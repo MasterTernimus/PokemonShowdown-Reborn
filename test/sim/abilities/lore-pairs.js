@@ -43,7 +43,7 @@ describe('Lore partnership reworks', () => {
 			['krookodile', 'H', 'Dune Hunter', 'controlledfury'], ['dhelmise', '1', 'Blackwater Anchor', 'steelworker'],
 			['dragalge', '1', 'Blackwater Venom', 'liquidooze'], ['espeon', '1', 'Competitive', 'magicbounce'],
 			['arcanine', '0', 'Remembered Flame', 'flashfire'], ['lapras', 'H', 'Storm Memory', 'liquidvoice'],
-			['swanna', '0', 'Jetstream Ballet', 'bigpecks'],
+			['swanna', '0', 'Jetstream Ballet', 'hydration'],
 		]) {
 			assert.equal(Dex.species.get(id).abilities[slot], ability);
 			assert(Dex.species.get(id).passives.includes(passive));

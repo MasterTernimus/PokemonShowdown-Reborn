@@ -2234,6 +2234,8 @@ export class Pokemon {
 	}
 
 	clearVolatile(includeSwitchFlags = true) {
+		// A Black Star earned while benched counts toward the upcoming entry.
+		delete this.m.blackStars;
 		delete this.m.delphoxHexPressureCredits;
 		delete this.m.ultraStages;
 		this.illusion = null;

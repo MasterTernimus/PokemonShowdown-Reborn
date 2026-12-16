@@ -1575,7 +1575,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Persian',
 		types: ['Normal', 'Fairy'],
 		baseStats: { hp: 80, atk: 105, def: 70, spa: 120, spd: 70, spe: 125 },
-		abilities: { 0: 'Immutable', 1: 'Technician', H: 'Gilded Grace' },
+		abilities: { 0: 'Immutable', 1: 'Final Cut', H: 'Gilded Grace' },
 		heightm: 1,
 		weightkg: 32,
 		color: 'Yellow',
@@ -25590,7 +25590,7 @@ Pokedex.dragalge.abilities![1] = 'Blackwater Venom';
 Pokedex.espeon.abilities![1] = 'Competitive';
 Pokedex.arcanine.abilities![0] = 'Remembered Flame';
 Pokedex.lapras.abilities!.H = 'Storm Memory';
-Pokedex.swanna.abilities![0] = 'Jetstream Ballet';
+Pokedex.swanna.abilities = { 0: 'Jetstream Ballet', 1: 'Swift Swim', H: 'Perfect Idol' };
 
 // Apply cosmetic equivalence after all approved base-species revisions.
 Pokedex.machamp.abilities = { 0: 'Grit and Glory', 1: 'Fourthhold Guard', H: 'Perfect Form' };
@@ -25870,7 +25870,7 @@ Pokedex.scizor.abilities = { ...Pokedex.scizor.abilities!, 0: 'Perfect Construct
 for (const id of ['heliolisk', 'jolteon', 'zeraora', 'accelgor'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Radiant Malice' };
 }
-Pokedex.delcatty.abilities = { ...Pokedex.delcatty.abilities!, 1: 'False Memories' };
+Pokedex.delcatty.abilities = { ...Pokedex.delcatty.abilities!, 1: 'False Memories', S: 'Perfect Idol' };
 Pokedex.indeedeef.abilities = { ...Pokedex.indeedeef.abilities!, 0: 'False Memories', S: 'Neutralization' };
 Pokedex.audino.abilities = { ...Pokedex.audino.abilities!, S: 'False Memories' };
 for (const id of ['gothitelle', 'delphox'] as const) {

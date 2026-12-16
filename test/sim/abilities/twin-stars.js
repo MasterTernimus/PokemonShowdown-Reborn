@@ -1,0 +1,184 @@
+'use strict';
+const assert = require('node:assert/strict');
+const common = require('../../common');
+const { Dex, TeamValidator } = require('../../../dist/sim');
+const { StarSignatures } = require('../../../dist/data/pride-signatures');
+const { AbilityComponents } = require('../../../dist/data/ability-components');
+
+describe('Twin Stars and Fallen Smile', () => {
+	let battle;
+	const mon = (species, ability, moves = ['splash']) => ({ species, ability, moves });
+	const mew = mon('Mew', 'No Ability');
+	const cat = mon('Delcatty', 'Perfect Idol', ['alluringvoice', 'hypervoice', 'splash']);
+	const director = mon('Persian', 'Final Cut', ['darkpulse', 'splash']);
+	function start(team, doubles = false) {
+		battle = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [team, [mew, mew, mew]]);
+		for (const p of battle.sides.flatMap(s => s.pokemon)) {
+			p.hp = 1000;
+			p.maxhp = p.baseMaxhp = 1600;
+		}
+		battle.randomizer = n => n;
+		return [battle.p1.active[0], battle.p2.active[0], battle.p1.pokemon[1]];
+	}
+	function hit(user, foe, id) {
+		battle.actions.useMove(Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false }), user, { target: foe });
+		battle.clearActiveMove();
+		return user.lastMoveUsed;
+	}
+	afterEach(() => { battle?.destroy(); battle = null; });
+
+	for (const [species, route] of Object.entries(StarSignatures)) {
+		it(species + ' converts only its selected signature and spends one PP', () => {
+			const set = mon(species, Dex.abilities.get(route.ability).name, [route.base]);
+			assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
+			const [p] = start([set]);
+			const pp = p.moveSlots[0].pp;
+			assert.equal(p.getMoves()[0].move, route.name);
+			battle.actions.runMove(route.base, p, 1);
+			assert.equal(p.moveSlots[0].pp, pp - 1);
+			assert.equal(p.lastMoveUsed.name, route.name);
+			assert.equal(p.lastMoveUsed.basePower, 90);
+			assert(p.lastMoveUsed.flags[species === 'persian' ? 'pulse' : 'sound']);
+			if (species !== 'persian') assert(p.lastMoveUsed.forceSTAB);
+		});
+	}
+	it('clears negative stages, repels priority and converts the first spent White Star in singles', () => {
+		const [p, q, bench] = start([cat, director]);
+		p.setBoost({ atk: -1, spa: -1, def: 2 });
+		hit(p, q, 'alluringvoice');
+		assert.deepEqual([p.boosts.atk, p.boosts.spa, p.boosts.def], [0, 0, 2]);
+		assert.equal(q.volatiles.whitestar.duration, 3);
+		hit(q, p, 'shadowsneak');
+		assert.equal(p.hp, 1000);
+		assert(q.volatiles.whitestar);
+		p.setStatus('brn');
+		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('watergun'), 100), 70);
+		hit(q, p, 'watergun');
+		assert.equal(p.status, '');
+		assert(p.hp > 1000 && p.hp < 1200);
+		assert(!q.volatiles.whitestar);
+		assert(q.volatiles.blackstar);
+		hit(p, q, 'alluringvoice');
+		assert(!q.volatiles.whitestar);
+		battle.actions.switchIn(bench, 0);
+		const hp = p.hp;
+		q.setBoost({ def: 1, spd: 3, spe: -1 });
+		assert.equal(battle.runEvent('BasePower', bench, q, Dex.getActiveMove('darkpulse'), 100), 130);
+		const move = hit(bench, q, 'darkpulse');
+		assert(move.infiltrates);
+		assert.equal(bench.hp, 1200);
+		assert.equal(p.hp, hp + 200);
+		assert(!q.volatiles.blackstar);
+		assert.deepEqual([q.boosts.def, q.boosts.spd, q.boosts.spe], [1, 0, -1]);
+	});
+	it('marks a stat gain once per foe, then resets on a genuine switch', () => {
+		const [p, q, bench] = start([director, mew]);
+		battle.boost({ def: -1 }, q);
+		assert(!q.volatiles.blackstar);
+		battle.boost({ spd: 2 }, q);
+		assert(q.volatiles.blackstar);
+		q.addVolatile('protect');
+		hit(p, q, 'darkpulse');
+		assert(q.volatiles.blackstar);
+		q.removeVolatile('protect');
+		hit(p, q, 'darkpulse');
+		assert(!q.volatiles.blackstar);
+		battle.boost({ def: 2 }, q);
+		assert(!q.volatiles.blackstar);
+		battle.actions.switchIn(bench, 0);
+		battle.actions.switchIn(p, 0);
+		battle.boost({ spe: 1 }, q);
+		assert(q.volatiles.blackstar);
+	});
+	it('marks an ally KO with Final Cut on the bench and keeps the mark for the replacement', () => {
+		const [p, q, bench] = start([cat, director]);
+		p.hp = 1;
+		hit(q, p, 'watergun');
+		battle.faintMessages();
+		assert(q.volatiles.blackstar);
+		battle.actions.switchIn(bench, 0);
+		hit(bench, q, 'darkpulse');
+		assert.equal(bench.hp, 1200);
+		assert.equal(p.hp, 0);
+		battle.boost({ def: 1 }, q);
+		assert(!q.volatiles.blackstar);
+	});
+	it('lets both marks expire after three turns without spending them on status moves', () => {
+		const [p, q] = start([cat, director], true);
+		battle.boost({ atk: 1 }, q);
+		hit(p, q, 'hypervoice');
+		for (let i = 0; i < 3; i++) {
+			assert(q.volatiles.blackstar && q.volatiles.whitestar);
+			battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		}
+		assert(!q.volatiles.blackstar && !q.volatiles.whitestar);
+	});
+	it('uses the correct signature for Delcatty and ordinary moves without star abilities', () => {
+		const [p] = start([mon('Delcatty', 'False Memories', ['alluringvoice', 'healpulse'])]);
+		assert.deepEqual(p.getMoves().map(m => m.move), ['Alluring Voice', 'Mercy’s Debt']);
+		p.setAbility('perfectidol');
+		assert.deepEqual(p.getMoves().map(m => m.move), ['Starlit Lie', 'Heal Pulse']);
+	});
+	it('protects both teammates from one spread attack after Final Cut faints', () => {
+		const [p, q, ally] = start([cat, director, mew], true);
+		ally.faint();
+		battle.faintMessages();
+		const extra = battle.p1.pokemon[2];
+		battle.actions.switchIn(extra, 1);
+		hit(p, q, 'alluringvoice');
+		assert(q.volatiles.whitestar.shared);
+		hit(q, p, 'icywind');
+		assert(p.hp > 1000 && extra.hp > 1000);
+		assert(!q.volatiles.whitestar);
+	});
+	it('Swanna uses Hydration and marks one spread foe only, with no mark on switching out', () => {
+		const [p, q] = start([mon('Swanna', 'Perfect Idol'), mew], true);
+		assert(p.hasAbilityOrPassive('hydration'));
+		p.setStatus('brn');
+		battle.field.setWeather('raindance', p);
+		battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		assert.equal(p.status, '');
+		hit(p, q, 'hypervoice');
+		const marked = p.foes().filter(f => f.volatiles.whitestar);
+		assert.equal(marked.length, 1);
+		battle.actions.switchIn(battle.p2.pokemon[2], marked[0].position);
+		assert(!marked[0].volatiles.whitestar);
+	});
+	it('Gilded Grace includes Technician and still protects one self drop', () => {
+		const [p, q] = start([mon('Persian', 'Gilded Grace')]);
+		const power = id => battle.runEvent('BasePower', p, q, Dex.getActiveMove(id), Dex.moves.get(id).basePower);
+		assert.equal(power('watergun'), 60);
+		assert.equal(power('darkpulse'), 80);
+		battle.field.startTerrain('factoryterrain');
+		assert.equal(power('darkpulse'), 120);
+		hit(p, q, 'overheat');
+		assert.equal(p.boosts.spa, 0);
+		hit(p, q, 'overheat');
+		assert.equal(p.boosts.spa, -2);
+	});
+	const roles = {
+		worldinashes: 'ember', bloodstainedsmile: 'slash', witchbeasttamer: 'darkpulse',
+		merchantofdeath: 'tackle', falsememories: 'watergun', predestinedend: 'psychic',
+	};
+	function family(ability) {
+		return Object.keys(roles).find(role => role === ability || AbilityComponents[ability]?.includes(role));
+	}
+	const members = Dex.species.all().flatMap(s => Object.values(s.abilities).map(a => [s.name, a, family(Dex.abilities.get(a).id)]))
+		.filter(row => row[2]);
+	it('checks the direct and composite family roster', () => {
+		assert.equal(members.length, 28);
+		assert.equal(new Set(members.map(row => row[2])).size, 6);
+	});
+	for (const [species, ability, role] of members) {
+		it(species + ' gains its role bonus with a different role, even from the bench', () => {
+			const other = role === 'merchantofdeath' ? cat : director;
+			const [p, q, ally] = start([mon(species, ability), other]);
+			const power = () => battle.runEvent('BasePower', p, q, Dex.getActiveMove(roles[role]), 1000);
+			const base = power();
+			ally.ability = role === 'merchantofdeath' ? 'falsememories' : 'merchantofdeath';
+			assert(Math.abs(power() - base * 1.1) <= 1, [species, ability, base, power()].join(' '));
+			ally.hp = 0;
+			assert(Math.abs(power() - base * 1.15) <= 1, species);
+		});
+	}
+});

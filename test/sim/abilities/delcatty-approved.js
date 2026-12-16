@@ -2,7 +2,7 @@
 const assert = require('assert').strict;
 const { Battle, Dex, TeamValidator } = require('../../../dist/sim');
 const additions = ['encore', 'disable', 'willowisp', 'partingshot', 'astonish'];
-const abilities = { 0: 'Prankster', 1: 'False Memories', H: 'Wonder Skin' };
+const abilities = { 0: 'Prankster', 1: 'False Memories', H: 'Wonder Skin', S: 'Perfect Idol' };
 describe('Explicit Delcatty redesign', () => {
 	it('has Normal/Ghost, the approved 550 BST and Moonlit Prowl passive', () => {
 		const s = Dex.species.get('delcatty');
