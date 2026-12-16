@@ -65,7 +65,7 @@ function prepare(move: FavorMove, holder: Pokemon) {
 }
 
 function strike(this: Battle, damage: number, foe: Pokemon, holder: Pokemon, move: FavorMove) {
-	if (!damage || !holder.hp || move.effectType !== 'Move' || !move.flags.slicing || holder.isAlly(foe)) return;
+	if (!damage || !holder.hp || move.effectType !== 'Move' || !move.flags?.slicing || holder.isAlly(foe)) return;
 	const stats = (Object.keys(foe.boosts) as BoostID[]).filter(stat => foe.boosts[stat] > 0);
 	if (move.verdict) {
 		if (!move.verdictPaid && !holder.m.verdictUsed) {

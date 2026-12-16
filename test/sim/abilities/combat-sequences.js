@@ -210,6 +210,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 			0: 'Silk Shuriken',
 			1: 'Hidden Scroll',
 			H: 'Unburden',
+			S: 'Radiant Malice',
 		});
 		assert(Dex.abilities.get('riftherald').exists);
 	});

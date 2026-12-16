@@ -22,6 +22,14 @@ describe('Divine Favor', () => {
 			return p;
 		});
 	}
+	it('ignores confusion self-damage without move flags or a blessing', () => {
+		const [holder] = start();
+		holder.boosts.atk = 1;
+		battle.damage(40, holder, holder, { id: 'confused', effectType: 'Move', type: '???' });
+		assert.equal(holder.hp, holder.maxhp - 40);
+		assert.equal(holder.boosts.atk, 1);
+		assert.equal(holder.m.divineBlessings || 0, 0);
+	});
 	function hit(a, b, id, changes = {}) {
 		const move = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false, secondaries: null }, changes);
 		const before = b.hp;

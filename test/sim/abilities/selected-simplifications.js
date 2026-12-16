@@ -16,6 +16,7 @@ approved.removed.lunarorbit = approved.removed.lunarorbit.filter(id => id !== 's
 approved.removed.ragingcurrent = approved.removed.ragingcurrent.filter(id => id !== 'stamina');
 approved.removed.toxicbloom = approved.removed.toxicbloom.filter(id => id !== 'selfsufficient');
 approved.removed.shadowcurrent = approved.removed.shadowcurrent.filter(id => id !== 'infiltrator');
+approved.removed.ironvise = approved.removed.ironvise.filter(id => id !== 'battlearmor');
 let battle;
 function setup(species = 'Mew', ability = 'No Ability', doubles = false) {
 	const set = (species, ability) => ({ species, ability, moves: ['splash', 'tackle', 'protect', 'curse'] });

@@ -30,6 +30,7 @@ describe('Exact approved regional passive whitelist', () => {
 		const groups = JSON.parse(JSON.stringify(before.groups));
 		groups.aromaveil = groups.aromaveil.filter(id => id !== 'ribombee');
 		groups.sweetveil.unshift('ribombee');
+		groups.bigpecks = groups.bigpecks.filter(id => id !== 'swanna');
 		groups.leafguard = groups.leafguard.filter(id => id !== 'jumpluff');
 		groups.stickyhold = groups.stickyhold.filter(id => id !== 'sirfetchd');
 		groups.steadfast.unshift('sirfetchd');

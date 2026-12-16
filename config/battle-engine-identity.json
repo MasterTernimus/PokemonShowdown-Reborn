@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "4b2dce45ea94df4c60f2fb1405a99ecc07ed8ab85a335fbe97921b900c9fe2fa",
-  "packageManifestSHA256": "053ec7f5e568998c2c6a4e41281eb397b430fe3b859457736cb22bcff86e10f0",
-  "mechanicsSHA256": "2d613de3d7990412a61a4592daa2ea91058541fed7f9ab04aa27162e99ab2a86",
+  "packageEngineRevision": "f4138c54dc560703ecdc09b6bbf655112d7579b2ff9472ca1a401ceeba1df94c",
+  "packageManifestSHA256": "b2307e4292696e46f8e53d9693f9d5905219d8cd42e7207f88a32bbc817d70a5",
+  "mechanicsSHA256": "d9fb8721c3ea7ef08cabb4ba8225c6d2cca7374a87b183dbde2d1557a4295ced",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -239,7 +239,7 @@
     },
     {
       "file": "dist/data/divine-favor.js",
-      "sha256": "8726bfd9eba751b31804b880064691e30e601dbbe1a2b06df3ae5b097cc21ad0"
+      "sha256": "ce5a3c85cb5151a22b4fe05d73febf7cbf78f401f705831ac61fe4351f07c0ca"
     },
     {
       "file": "dist/data/dune-carver.js",

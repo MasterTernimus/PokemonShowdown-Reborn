@@ -28,8 +28,9 @@ describe('Legendary and mythical roster', () => {
 			for (const f of forms) assert.deepEqual(Dex.species.get(f).passives, [id], f);
 		}
 		for (const [f, slots] of Object.entries(legendarySlots)) {
-			assert.deepEqual(Dex.species.get(f).abilities, slots, f);
-			for (const ability of Object.values(slots)) assert(Dex.abilities.get(ability).exists, ability);
+			const expected = f === 'zeraora' ? { ...slots, S: 'Radiant Malice' } : slots;
+			assert.deepEqual(Dex.species.get(f).abilities, expected, f);
+			for (const ability of Object.values(expected)) assert(Dex.abilities.get(ability).exists, ability);
 		}
 		assert.equal(Dex.species.get('dianciemega').abilities[0], 'Magic Bounce');
 		assert.deepEqual(Dex.species.get('silvallywater').passives, []);

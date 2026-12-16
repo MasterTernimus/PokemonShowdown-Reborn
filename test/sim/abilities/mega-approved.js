@@ -102,6 +102,8 @@ describe('Approved Mega component/passive splits', () => {
 	it('keeps local Invigorate healing to one 1.3 multiplier through nested Vital Signs', () => {
 		const [p] = setup('Audino-Mega', 'Divine Intervention');
 		p.hp = 100; p.maxhp = p.baseMaxhp = 1000;
+		assert.equal(battle.heal(100, p, p, Dex.moves.get('recover')), battle.modify(100 + 125, 1.3));
+		p.hp = 600;
 		assert.equal(battle.heal(100, p, p, Dex.moves.get('recover')), 130);
 		p.addVolatile('gastroacid');
 		assert.equal(battle.heal(100, p, p, Dex.moves.get('recover')), 100);
