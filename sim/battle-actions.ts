@@ -3273,9 +3273,12 @@ export class BattleActions {
 			hasBlackStar(source, target, move) ||
 			raidMarked(source, target) ||
 			grandStrategyPrepared(source, target, move) ||
-			((move as any).aimAssistTarget ?
-				(move as any).aimAssistTarget === target :
-				!!move.ignorePositiveDefensive);
+			// Match Echo Break per foe, including when a spread move only hit one target.
+			(source.hasAbilityOrPassive('echosense') && !source.isAlly(target) &&
+				target.attackedBy.some(hit => hit.source === source && hit.soundTurn === this.battle.turn - 1)) ||
+				((move as any).aimAssistTarget ?
+					(move as any).aimAssistTarget === target :
+					!!move.ignorePositiveDefensive);
 		if (
 			move.category !== 'Status' &&
 			this.battle.movehasType(move, 'Fire') &&

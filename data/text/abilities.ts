@@ -634,10 +634,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "Has Earth Eater's full effect. The first Ground-type move it absorbs each switch-in also removes Spikes, Toxic Spikes, Stealth Rock, Sticky Web, and G-Max Steelsurge from its own side.",
 		shortDesc: 'Earth Eater; first Ground absorption each switch-in clears own-side hazards.',
 	},
-	wreckingball: {
-		name: 'Wrecking Ball',
-		desc: 'Sturdy + Self Sufficient + Crumbling Shell. At full HP, survives one otherwise lethal move and blocks OHKO moves. Heals each turn and can set Stealth Rock after a physical hit.',
-		shortDesc: 'Sturdy + Self Sufficient + Crumbling Shell.',
+	shatterguard: {
+		name: 'Shatterguard',
+		shortDesc: "Sturdy + Crumbling Shell. Physical hits set Stealth Rock outside water fields.",
+		desc: "Blocks OHKO moves and survives a lethal hit at full HP with 1 HP. Physical hits set Stealth Rock on the attacker's side unless a water field is active.",
 	},
 	swiftdrill: {
 		name: 'Swift Drill',
@@ -2176,8 +2176,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	echosense: {
 		name: 'Echo Sense',
-		desc: "This Pokemon has Echo Fiend, Frisk, Telepathy, and Infiltrator's effects.",
-		shortDesc: 'Echo Fiend + Frisk + Telepathy + Infiltrator.',
+		shortDesc: "Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.",
+		desc: "Immune to sound. Sound moves spare allies and become Flying (Fire on Volcanic, Crystal in Crystal Cavern). They gain 1.2x power, or 1.5x on either Mountain, Cave, Volcanic or Crystal Cavern. Attacks ignore positive Defense and Sp. Def stages on foes you damaged with sound last turn.",
 	},
 	froststalker: {
 		name: 'Frost Stalker',

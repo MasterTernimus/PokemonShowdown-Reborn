@@ -208,10 +208,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		desc: "When it is hit by a Physical attack, Stealth Rock is set on the attacker's side unless a water field is active or that side already has Stealth Rock.",
 		shortDesc: 'Physical hits set Stealth Rock, except in water fields.',
 	},
-	wreckingball: {
-		desc: "Prevents OHKO moves. At full HP, survives an otherwise fatal attack hit with 1 HP. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. When it is hit by a Physical attack, Stealth Rock is set on the attacker's side unless a water field is active or that side already has Stealth Rock.",
-		shortDesc:
-			'Survives a hit at full HP; immune to OHKO moves; Heals 1/16 HP each turn; immune to sandstorm and hail damage; Physical hits set Stealth Rock, except in water fields.',
+	shatterguard: {
+		shortDesc: "Sturdy + Crumbling Shell. Physical hits set Stealth Rock outside water fields.",
+		desc: "Blocks OHKO moves and survives a lethal hit at full HP with 1 HP. Physical hits set Stealth Rock on the attacker's side unless a water field is active.",
 	},
 	swiftdrill: {
 		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic, where they also bypass protection. Heals 1/16 max HP each turn in effective rain.',
@@ -1284,9 +1283,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'On entry, sets Grassy Terrain and heals each adjacent ally by 1/4 max HP. Healing received by it and its allies is multiplied by 1.3.',
 	},
 	echosense: {
-		desc: 'It is immune to sound moves, and this immunity cannot be suppressed. Its sound moves become Flying type and have 1.2x power (1.5x on Mountain, Snowy Mountain, Cave, Volcanic and Crystal Cavern). Its side is immune to its own damaging sound-based moves. On entry, reveals all opposing active Illusions and held items. Each item holder independently has a 30% chance to be Embargoed for 5 turns. Avoids allied damaging moves. Speed doubles on Psychic Terrain or Psychic Aura. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist.',
-		shortDesc:
-			'Unsuppressible sound immunity; sound -> Flying 1.2x; stronger on matching fields; allies avoid own sound damage; Reveals foe Illusions/items; 30% chance of 5-turn Embargo; Avoids allied attacks; double Speed on Psychic field/aura.',
+		shortDesc: "Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.",
+		desc: "Immune to sound. Sound moves spare allies and become Flying (Fire on Volcanic, Crystal in Crystal Cavern). They gain 1.2x power, or 1.5x on either Mountain, Cave, Volcanic or Crystal Cavern. Attacks ignore positive Defense and Sp. Def stages on foes you damaged with sound last turn.",
 	},
 	frisk: {
 		desc: 'On entry, reveals all opposing active Illusions and held items. Each item holder independently has a 30% chance to be Embargoed for 5 turns.',

@@ -39,7 +39,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	exalt: 'Cannot flinch; Steel Wing also receives the slicing-move power boost.',
 	fightingfiend: 'Moves never miss; stronger Fighting attacks; 20% less damage, 60% at full HP.',
 	kickfiend: 'Combines the listed abilities.',
-	wreckingball: 'Combines the listed abilities.',
+	shatterguard: 'Sturdy + Crumbling Shell. Physical hits set Stealth Rock outside water fields.',
 	swiftdrill: 'Combines the listed abilities.',
 	lifeguard: 'Successful protection in Free-for-All earns one 25% damage guard.',
 	zen: 'Soundproof + Water Absorb.',
@@ -234,8 +234,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	soothingpresence: 'Combines the listed abilities.',
 	verdanthospitality: November16BalanceDescriptions.verdanthospitality.shortDesc,
 	verdantsanctuary: 'Grassy Terrain on entry; Hospitality and Friend Guard.',
-	echosense:
-		'Allies avoid own sound damage; 30% chance of 5-turn Embargo; double Speed on Psychic field/aura.',
+	echosense: 'Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.',
 	wingedwraith:
 		"Infiltrator + Merciless. Bypasses screens and Substitute; critical hits against poisoned foes.",
 	gooey: "Contact hits lower the attacker's Speed by 1.",

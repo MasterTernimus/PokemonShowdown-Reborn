@@ -756,7 +756,6 @@ Object.assign(SharedPassiveComponents, {
 	inversion: ['contrary'],
 	divinemockery: ['moldbreaker'],
 	perfectego: ['noguard'],
-	echosense: ['frisk'],
 	corrosiveburn: ['oblivious'],
 	aquashell: ['toughclaws'],
 	rainsovereign: ['drizzle'],
@@ -790,8 +789,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	echosense: {
 		passive: 'frisk',
-		shortDesc: 'Echo Fiend, Telepathy and Infiltrator.',
-		desc: 'Has full Echo Fiend, Telepathy and Infiltrator with their suppression rules and field effects.',
+		shortDesc: "Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.",
+		desc: "Immune to sound. Sound moves spare allies and become Flying (Fire on Volcanic, Crystal in Crystal Cavern). They gain 1.2x power, or 1.5x on either Mountain, Cave, Volcanic or Crystal Cavern. Attacks ignore positive Defense and Sp. Def stages on foes you damaged with sound last turn.",
 	},
 	corrosiveburn: {
 		passive: 'oblivious',

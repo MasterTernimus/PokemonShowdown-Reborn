@@ -31,6 +31,19 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		battle?.destroy();
 		battle = null;
 	});
+	it('Bloodmoon’s Shadow Shield halves a full-HP hit but permits indirect damage', () => {
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
+			[{ species: 'Ursaluna-Bloodmoon', ability: 'Shadow Shield', moves: ['splash'] }],
+			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
+		]);
+		battle.makeChoices('team 1', 'team 1');
+		const bear = battle.p1.active[0], foe = battle.p2.active[0];
+		assert(!bear.hasAbility('magicguard'));
+		assert.equal(damage(bear, foe), 500);
+		battle.damage(12, bear, foe, battle.dex.conditions.get('psn'));
+		assert.equal(bear.hp, bear.maxhp - 12);
+		assert.equal(damage(bear, foe), 1000);
+	});
 	it('keeps exact roster slots and component identities', () => {
 		const [p] = start('Moonlit Hide');
 		assert.deepEqual(battle.dex.species.get('Ursaluna').abilities, {
@@ -41,7 +54,7 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		assert.deepEqual(battle.dex.species.get('Ursaluna-Bloodmoon').abilities, {
 			0: 'Bloodmoon Gaze',
 			1: 'Lunar Dread',
-			H: 'Moonlit Hide',
+			H: 'Shadow Shield',
 		});
 		assert(Object.values(battle.dex.species.get('Cetitan').abilities).includes('Glacial Mass'));
 		assert.equal(battle.dex.species.get('Gyarados-Mega').abilities[0], 'Unleashed Ego');
@@ -302,6 +315,6 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		assert.deepEqual(m.abilityComponents.unleashedego, ['Ultra Ego', 'Levitate']);
 		assert.deepEqual(m.abilityComponents.moonlithide, ['Shadow Shield', 'Magic Guard']);
 		assert.equal(m.species.find(p => p.name === 'Ursaluna').abilities[1], 'Bulletproof');
-		assert.equal(m.species.find(p => p.name === 'Ursaluna-Bloodmoon').abilities.H, 'Moonlit Hide');
+		assert.equal(m.species.find(p => p.name === 'Ursaluna-Bloodmoon').abilities.H, 'Shadow Shield');
 	});
 });

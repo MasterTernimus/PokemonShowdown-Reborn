@@ -1870,7 +1870,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 4,
 		num: 10352,
 	},
-	wreckingball: {
+	shatterguard: {
 		onTryHit(pokemon, target, move) {
 			return this.dex.abilities.getHandler('sturdy', 'onTryHit')?.call(this, pokemon, target, move);
 		},
@@ -1883,14 +1883,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('crumblingshell')
 				.onDamagingHit?.call(this, damage, target, source, move);
 		},
-		onResidual(pokemon) {
-			this.dex.abilities.get('selfsufficient').onResidual?.call(this, pokemon);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('selfsufficient').onImmunity?.call(this, type, pokemon);
-		},
 		flags: {},
-		name: 'Wrecking Ball',
+		name: 'Shatterguard',
 		rating: 4,
 		num: 11140,
 	},
@@ -11633,9 +11627,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10412,
 	},
 	echosense: {
-		onStart(pokemon) {
-			return this.dex.abilities.get('frisk').onStart?.call(this, pokemon);
-		},
 		onAllyTryHitSide(target, source, move) {
 			return this.dex.abilities
 				.getHandler('echofiend', 'onAllyTryHitSide')
@@ -11654,20 +11645,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.getHandler('echofiend', 'onAnyTryHit')
 				?.call(this, target, source, move);
 		},
-		onModifySpe(spe, pokemon) {
-			return this.dex.abilities.get('telepathy').onModifySpe?.call(this, spe, pokemon);
-		},
-		onModifyMove(move, pokemon, target) {
-			return this.dex.abilities.get('infiltrator').onModifyMove?.call(this, move, pokemon, target);
-		},
 		onTryHit(target, source, move) {
-			const result = this.dex.abilities
-				.getHandler('echofiend', 'onTryHit')
-				?.call(this, target, source, move);
-			if (result !== undefined) return result;
-			return this.dex.abilities
-				.getHandler('telepathy', 'onTryHit')
-				?.call(this, target, source, move);
+			return this.dex.abilities.getHandler('echofiend', 'onTryHit')?.call(this, target, source, move);
 		},
 		onModifyTypePriority: -1,
 		onBasePowerPriority: 23,

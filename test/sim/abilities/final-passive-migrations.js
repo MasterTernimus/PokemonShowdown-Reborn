@@ -27,7 +27,7 @@ describe('Final approved passive migrations', () => {
 	});
 	for (const [id, passive, slots] of [
 		['ursaluna', 'unnerve', { 0: 'Raging Beast', 1: 'Bulletproof', H: 'Territorial' }],
-		['ursalunabloodmoon', 'mindseye', { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Moonlit Hide' }],
+		['ursalunabloodmoon', 'mindseye', { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Shadow Shield' }],
 		['archaludon', 'stalwart', { 0: 'Stamina', 1: 'Anchor Bridge', H: 'Rail Sight' }],
 		['tsareena', 'queenlymajesty', { 0: 'Empress', 1: 'Supreme Overlord', H: 'Imperial Princess' }],
 		[

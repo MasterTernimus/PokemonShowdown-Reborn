@@ -41,7 +41,7 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 		it(id + ' acquires its passive through real Mega evolution and Transform', () => {
 			const [p, q] = setup(id);
 			assert.deepEqual(p.getPassives(), [passive]);
-			assert.equal(p.getAbilityComponentExclusions().includes(passive), !['floettemega', 'golisopodmega'].includes(id));
+			assert.equal(p.getAbilityComponentExclusions().includes(passive), !['floettemega', 'golisopodmega', 'noivernmega'].includes(id));
 			assert(q.transformInto(p));
 			assert.deepEqual(q.getPassives(), [passive]);
 			p.setAbility('No Ability');
@@ -119,8 +119,8 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 	it('Frisk runs once on Mega evolution and retains the selected Echo Sense components', () => {
 		const [p, q] = setup('noivernmega');
 		assert(p.hasAbility('echofiend'));
-		assert(p.hasAbility('telepathy'));
-		assert(p.hasAbility('infiltrator'));
+		assert(!p.hasAbility('telepathy'));
+		assert(!p.hasAbility('infiltrator'));
 		q.setItem('leftovers');
 		p.setAbility('Frisk');
 		battle.log.length = 0;

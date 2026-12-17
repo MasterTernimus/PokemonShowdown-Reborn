@@ -127,7 +127,7 @@ describe('Approved independent Ursaluna stats', () => {
 		assert.equal(regular.bst, 575);
 		assert.equal(blood.bst, 580);
 		assert.deepEqual(regular.abilities, { 0: 'Raging Beast', 1: 'Bulletproof', H: 'Territorial' });
-		assert.deepEqual(blood.abilities, { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Moonlit Hide' });
+		assert.deepEqual(blood.abilities, { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Shadow Shield' });
 		assert.deepEqual(regular.passives, ['unnerve']);
 		assert.deepEqual(blood.passives, ['mindseye']);
 	});

@@ -35,10 +35,6 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"desc": "Kicking moves have 1.4x power. On its first active turn, its Speed is 1.5x and its Attack is 1.2x. Prevents and cures paralysis. Other Pokemon and field effects cannot lower its Speed; self-inflicted costs and item slowdowns still apply. Does not alter Trick Room or prevent removing Speed boosts or Tailwind.",
 		"shortDesc": "Kicking moves have 1.4x power.",
 	},
-	"wreckingball": {
-		"desc": "Prevents OHKO moves. At full HP, survives an otherwise fatal attack hit with 1 HP. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. When it is hit by a Physical attack, Stealth Rock is set on the attacker's side unless a water field is active or that side already has Stealth Rock.",
-		"shortDesc": "Prevents OHKO moves.",
-	},
 	"swiftdrill": {
 		"desc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic, where they also bypass protection. Heals 1/16 max HP each turn in effective rain.",
 		"shortDesc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone.",

@@ -17,19 +17,56 @@ describe('Mega Noivern and Echo Sense', () => {
 		assert.equal(bat.ability, 'echosense');
 		const move = battle.dex.getActiveMove('boomburst');
 		battle.singleEvent('ModifyType', bat.getAbility(), bat.abilityState, move, bat);
-		battle.singleEvent('ModifyMove', bat.getAbility(), bat.abilityState, move, bat);
-		assert.equal(move.type, 'Flying'); assert.equal(move.infiltrates, true);
+		battle.runEvent('ModifyMove', bat, foe, move, move);
+		assert.equal(move.type, 'Flying'); assert(!move.infiltrates);
 		assert.equal(battle.runEvent('BasePower', bat, foe, move, 100), 120);
 		const hp = bat.hp;
 		battle.makeChoices('move splash', 'move boomburst');
 		assert.equal(bat.hp, hp);
 		battle.field.setTerrain('psychicterrain', bat);
-		assert.equal(battle.runEvent('ModifySpe', bat, null, null, 100), 200);
+		assert.equal(battle.runEvent('ModifySpe', bat, null, null, 100), 100);
 		assert.equal(battle.runEvent('TryHit', bat, bat, battle.dex.getActiveMove('tackle')), true);
 	});
-	it('blocks an ally damaging move with Telepathy', () => {
+	it('tracks only foes damaged by this bat’s sound last turn, preserving drops and screens', () => {
+		const dummy = { species: 'Mew', ability: 'No Ability', moves: ['splash', 'protect'] };
+		battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [
+			[{ species: 'Noivern-Mega', ability: 'Echo Sense', moves: ['hypervoice', 'splash'] }, dummy],
+			[{ ...dummy }, { ...dummy }],
+		]);
+		battle.makeChoices('team 12', 'team 12');
+		const [bat, ally] = battle.p1.active;
+		const [hit, protectedFoe] = battle.p2.active;
+		battle.randomizer = value => value;
+		const damage = (target, id = 'tackle', source = bat) => {
+			const move = battle.dex.getActiveMove(id);
+			move.willCrit = false;
+			return battle.actions.getDamage(source, target, move);
+		};
+		battle.makeChoices('move hypervoice, move splash', 'move splash, move protect');
+		assert(hit.hp < hit.maxhp);
+		assert.equal(protectedFoe.hp, protectedFoe.maxhp);
+		for (const [stat, id] of [['def', 'tackle'], ['spd', 'psychic']]) {
+			const neutral = damage(hit, id);
+			const allyNeutral = damage(hit, id, ally);
+			hit.boosts[stat] = protectedFoe.boosts[stat] = 2;
+			assert.equal(damage(hit, id), neutral);
+			assert(damage(protectedFoe, id) < neutral);
+			assert(damage(hit, id, ally) < allyNeutral);
+			hit.boosts[stat] = -1;
+			assert(damage(hit, id) > neutral);
+			hit.boosts[stat] = 2;
+		}
+		const bypass = damage(hit);
+		hit.side.addSideCondition('reflect', hit);
+		assert(damage(hit) < bypass);
+		hit.side.removeSideCondition('reflect');
+		battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		assert(damage(hit) < bypass);
+	});
+	it('protects allies from friendly sound damage without granting Telepathy', () => {
 		battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [[{ species: 'Noivern-Mega', ability: 'Echo Sense', moves: ['splash'] }, { species: 'Mew', moves: ['splash'] }], [{ species: 'Mew', moves: ['splash'] }, { species: 'Mew', moves: ['splash'] }]]);
 		battle.makeChoices('team 12', 'team 12');
-		assert.equal(battle.runEvent('TryHit', battle.p1.active[0], battle.p1.active[1], battle.dex.getActiveMove('tackle')), null);
+		assert.equal(battle.runEvent('TryHit', battle.p1.active[0], battle.p1.active[1], battle.dex.getActiveMove('tackle')), true);
+		assert.equal(battle.runEvent('TryHit', battle.p1.active[1], battle.p1.active[0], battle.dex.getActiveMove('boomburst')), null);
 	});
 });

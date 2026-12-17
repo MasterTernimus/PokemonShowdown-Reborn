@@ -1,4 +1,5 @@
 export const Aliases: import('../sim/dex').AliasesTable = {
+	wreckingball: 'Shatterguard',
 	burningego: 'Heart of the Furnace',
 	beastfang: 'Disaster Call',
 	briarriposte: 'Bramble Guard',

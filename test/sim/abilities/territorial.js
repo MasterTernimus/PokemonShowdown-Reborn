@@ -140,7 +140,7 @@ describe('Territorial approved rework', () => {
 		const [p] = make();
 		for (const id of ['stamina', 'guarddog']) assert(p.hasAbility(id));
 		assert.deepEqual(battle.dex.species.get('ursaluna').abilities, { 0: 'Raging Beast', 1: 'Bulletproof', H: 'Territorial' });
-		assert.deepEqual(battle.dex.species.get('ursalunabloodmoon').abilities, { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Moonlit Hide' });
+		assert.deepEqual(battle.dex.species.get('ursalunabloodmoon').abilities, { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Shadow Shield' });
 		p.setAbility('Raging Beast');
 		assert(p.hasAbility('guts')); assert(p.hasAbility('moldbreaker'));
 		p.setStatus('brn');

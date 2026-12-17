@@ -30,7 +30,7 @@ describe('Dishearten and Lunar Dread', () => {
 		const ability = Dex.abilities.get('dishearten');
 		assert(ability.exists && ability.desc.includes('Sp. Atk'));
 		assert.equal(Dex.abilities.all().filter(a => a.num === ability.num).length, 1);
-		assert.deepEqual(Dex.species.get('ursalunabloodmoon').abilities, { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Moonlit Hide' });
+		assert.deepEqual(Dex.species.get('ursalunabloodmoon').abilities, { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Shadow Shield' });
 		assert.deepEqual(Dex.species.get('ursalunabloodmoon').baseStats, { hp: 115, atk: 70, def: 124, spa: 135, spd: 84, spe: 52 });
 	});
 	it('lowers only opposing Sp. Atk in singles, once per entry', () => {

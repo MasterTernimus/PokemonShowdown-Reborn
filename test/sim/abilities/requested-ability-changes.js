@@ -12,7 +12,7 @@ describe('Requested ability changes', () => {
 		for (const [species, slot, expected] of [
 			['Blastoise', 'H', 'Hydration'],
 			['Butterfree-Gmax', '0', 'Mythic Scale'],
-			['Golem', '0', 'Wrecking Ball'],
+			['Golem', '0', 'Shatterguard'],
 			['Weezing', 'H', 'Flare Boost'],
 			['Seaking', '1', 'Swift Drill'],
 			['Tauros', 'H', 'Brute Force'],
@@ -132,18 +132,20 @@ describe('Requested ability changes', () => {
 		assert.equal(battle.field.weather, 'raindance');
 	});
 
-	it('gives Wrecking Ball Sturdy and Crumbling Shell', () => {
+	it('gives Shatterguard Sturdy and Crumbling Shell', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Golem', ability: 'Wrecking Ball', moves: ['splash'] }],
+			[{ species: 'Golem', ability: 'Shatterguard', moves: ['splash'] }],
 			[{ species: 'Mew', ability: 'No Ability', moves: ['closecombat'] }],
 		]);
 		battle.makeChoices('team 1', 'team 1');
 		const mon = battle.p1.active[0];
 		assert(mon.hasAbility('sturdy'));
-		assert(mon.hasAbility('selfsufficient'));
+		assert(!mon.hasAbility('selfsufficient'));
+		assert.equal(battle.dex.abilities.get('Wrecking Ball').id, 'shatterguard');
 		assert(mon.hasAbility('crumblingshell'));
+		battle.p2.active[0].boosts.atk = 6;
 		battle.makeChoices('move splash', 'move closecombat');
-		assert(mon.hp > 0);
+		assert.equal(mon.hp, 1);
 		assert(battle.p2.getSideCondition('stealthrock'));
 	});
 

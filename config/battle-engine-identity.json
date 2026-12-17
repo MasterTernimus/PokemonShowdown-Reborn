@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "26773f53b84293c092c71a1b1abd630ee1743d7cd6a456bb1e0bd84732ce76f8",
-  "packageManifestSHA256": "77685900a79f99f18f1ffab03ae782e22128d74b8236d32c5e07273589c00b21",
-  "mechanicsSHA256": "61907d1c6625e7019fbd69cb6ea3dbbe5b533120757d4fe7d5976f9ac5b8f34d",
+  "packageEngineRevision": "d283d124bb666cb7ac25ebbbb27c1f9f4350495a04b0f41d855999fb08e669c4",
+  "packageManifestSHA256": "4d2e7fbee6b46756d9fe1559dd91c7f51fd779738cccec458b171feda7791103",
+  "mechanicsSHA256": "9d3c7872ec8708b9e6842280f9d1ca42251b0695e60ff532977bb00bda62c638",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "f951697c8f50e2522088f85b03bd30423cd754f31b96eae11780d8cd7f9860f5"
+      "sha256": "b31a9255b01bcedf408d56972dbdd47f8c6337f7dd359fb9f1630ca7ea999285"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "cda09c28841e38fffa49ec2571e0040f4fc8efe922aa5b8c05c02f00b51b1967"
+      "sha256": "40770edbc96b4c73131629fb61502d458edde06449ef0820faeafa6e8fa46ce9"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "c7bd321783c1c8ff9ceba8dedf5b36f6cec3051f6bb7f5eb1c42ed3a2a0b40f2"
+      "sha256": "1c88b7c66ec7dc3524ade2e01f2a84f0031bfde26d06847d8c2292fd9853fa85"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -67,7 +67,7 @@
     },
     {
       "file": "dist/data/aliases.js",
-      "sha256": "8fad3768b6ddbef9cb77d1c792f85ea0e05d712e84d137135e7db7e59e03ad8d"
+      "sha256": "918668b41ce7718631d972ba4a9a04a80e9ed3b1ebd60ecbb48a35651e8b4062"
     },
     {
       "file": "dist/data/alien-genome.js",
@@ -807,7 +807,7 @@
     },
     {
       "file": "dist/data/passive-ability-cleanup.js",
-      "sha256": "dfef56e24b9dae7ed8dc5d5f87dc30b5ee124eb44028665ad08cea93f5175a0c"
+      "sha256": "08f49ef3fe516c9940c8af5c7c6fc2bf225c33fb3128d1a9276d6d292addf182"
     },
     {
       "file": "dist/data/passive-cleanup-approved.js",
@@ -823,7 +823,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "580c2034e500b6a5de04f2ac94c656109ad4328fb3f6675669ba8367e75f313a"
+      "sha256": "4927273411718aeef3fc7570b2af5b6fc2d65cc51cc7e30b988b61ce013b628e"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1143,7 +1143,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "b8bff1cd906baf4fc8575050a423d1f888f1e1d0750c26daff723785efded63d"
+      "sha256": "2c42b2a4805658c49bad0303d9198ea7128529567cc521ace657a67b771d023e"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1315,7 +1315,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "f046dd5acfb128cf632c2a25a5cb6b3e54599bdef4379040af998a043a85b692"
+      "sha256": "fb17a41de096ed114fba7777268878e49e11e5bd81a9fb1d38bfff1780d187d7"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1522,12 +1522,12 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "d7d6266b481f6cefa9196a6e7ccc0f70f80c74e087d6c046fcc296c33b158f8a",
+      "sha256": "5ccfe7353d01c5c05f9f35370de37731ec8d3b4423d66cd90bd98efd06c575bc",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
       "file": "dist/data/ability-prose-audit.js",
-      "sha256": "c36f414d74082b64c64a36db7c8104a371a289b695edf272be55f52cbf0b7f5e",
+      "sha256": "2c95613ecb741d7021b05afa286a251a05a5ed3fdb8310b7593bda63234c06c2",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

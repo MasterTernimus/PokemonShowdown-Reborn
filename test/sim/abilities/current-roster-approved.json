@@ -1,6 +1,8 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "golem": {"0":"Shatterguard"},
+    "ursalunabloodmoon": {"H":"Shadow Shield"},
     "dustox": {"H":"Shield Dust"},
     "furret": {"H":"Frisk"},
     "sunflora": {"H":"Chlorophyll"},
