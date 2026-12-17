@@ -52,7 +52,7 @@ describe('Fifteen newly approved signatures', () => {
 			golemalola: { 0: 'Siege Magnet', 1: 'Sturdy', H: 'Rock Head' },
 			inteleon: { 0: 'Infiltrator', 1: 'Rising Marksman', H: 'Calculated Shot' },
 			rabsca: { 0: 'Cradle Ward', 1: 'Elevate', H: 'Telepathy' },
-			sunflora: { 0: 'Sun Reserve', 1: 'Solar Power', H: 'Grassy Surge' },
+			sunflora: { 0: 'Sun Reserve', 1: 'Solar Power', H: 'Chlorophyll' },
 			hatterene: { 0: 'Invigorate', 1: 'Silent Reprisal', H: 'Tinted Lens' },
 			musharna: { 0: 'Neutralization', 1: 'Dream Refuge', H: 'False Salvation', S: 'Aevian Dream' },
 			klinklang: { 0: 'Closed Circuit', 1: 'Galvanize', H: 'Light Metal' },

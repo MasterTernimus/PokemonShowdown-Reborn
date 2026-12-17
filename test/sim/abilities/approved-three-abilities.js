@@ -48,7 +48,7 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		for (const [ability, components] of [
 			['Moonlit Hide', ['shadowshield', 'magicguard']],
 			['Glacial Mass', ['heavymetal', 'thickfat']],
-			['Unleashed Ego', ['ultraego', 'levitate', 'ragingstorm', 'moldbreaker']],
+			['Unleashed Ego', ['ultraego', 'levitate']],
 		]) {
 			p.setAbility(ability, p, p.getAbility(), true);
 			for (const c of components) assert(p.hasAbility(c), ability + ': ' + c);
@@ -98,7 +98,7 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		battle.field.addPseudoWeather('gravity', p, p.getAbility());
 		assert.equal(p.isGrounded(), true);
 	});
-	it('Unleashed Ego records outgoing damage for KO effects without healing', () => {
+	it('Unleashed Ego does not store splash damage', () => {
 		const [p, foe] = start('Unleashed Ego');
 		p.hp = 100;
 		const m = battle.dex.getActiveMove('tackle');
@@ -106,7 +106,7 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 			battle.singleEvent('SourceDamagingHit', p.getAbility(), p.abilityState, foe, p, m, 50);
 		battle.fieldEvent('Residual');
 		assert.equal(p.hp, 100);
-		assert.equal(p.abilityState.ragingStormDamage, 50);
+		assert.equal(p.abilityState.ragingStormDamage, undefined);
 		battle.turn++;
 		battle.singleEvent('SourceDamagingHit', p.getAbility(), p.abilityState, foe, p, m, 60);
 		battle.fieldEvent('Residual');
@@ -128,10 +128,10 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		assert.equal(p.boosts.spd, 0);
 		assert.equal(p.hp, 80 + healed);
 	});
-	it('Unleashed Ego preserves priority resistance without inherited Battle Armor', () => {
+	it('Unleashed Ego takes ordinary priority damage without inherited Battle Armor', () => {
 		const [p, foe] = start('Unleashed Ego');
 		assert.equal(damage(p, foe), 1000);
-		assert.equal(damage(p, foe, 'quickattack'), 500);
+		assert.equal(damage(p, foe, 'quickattack'), 1000);
 		assert.notEqual(
 			battle.runEvent('CriticalHit', p, foe, battle.dex.getActiveMove('tackle')),
 			false
@@ -139,14 +139,14 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		battle.boost({ atk: -1 }, p, foe);
 		assert.equal(p.boosts.def, 0);
 	});
-	it('Unleashed Ego removes Ultra authority bonuses but retains Raging Storm defenses', () => {
+	it('Unleashed Ego uses Ultra Ego’s royal reduction equally against priority', () => {
 		const [p, foe] = start('Unleashed Ego', 'Royal Decree');
 		assert.equal(
 			battle.runEvent('BasePower', p, foe, battle.dex.getActiveMove('tackle'), 1000),
 			1000
 		);
-		assert.equal(damage(p, foe), 1000);
-		assert.equal(damage(p, foe, 'quickattack'), 500);
+		assert.equal(damage(p, foe), 700);
+		assert.equal(damage(p, foe, 'quickattack'), 700);
 	});
 	for (const field of ['bewitchedwoodsterrain', 'hauntedterrain', 'holyterrain']) {
 		it(`Unleashed Ego disables only Ultra Ego on ${field}`, () => {
@@ -160,15 +160,16 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 			assert.equal(p.isGrounded(), null);
 		});
 	}
-	it('Unleashed Ego retains Raging Storm bypasses, crit ratio, hail immunity and suppression protection', () => {
+	it('Unleashed Ego retains Ultra Ego bypass without Raging Storm perks', () => {
 		const [p, foe] = start('Unleashed Ego');
 		const m = battle.dex.getActiveMove('tackle');
 		battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, m, p, foe);
-		assert(m.ignoreAbility && m.infiltrates && m.ignoreDefensive);
-		assert.equal(battle.runEvent('ModifyCritRatio', p, foe, m, 1), 2);
-		assert.equal(p.runStatusImmunity('hail'), false);
+		assert(m.ignoreAbility && !m.infiltrates && !m.ignoreDefensive && !m.ignoreScreens);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, foe, m, 1), 1);
+		assert.equal(p.runStatusImmunity('hail'), true);
 		p.addVolatile('gastroacid', foe);
-		assert(p.hasAbility('ragingstorm'));
+		assert(!p.hasAbility('ragingstorm'));
+		assert(p.hasAbility('ultraego'));
 	});
 	it('Unleashed Ego grants no Attack boost when a KO has no splash target', () => {
 		const [p, foe] = start('Unleashed Ego');
@@ -229,7 +230,7 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 			1000
 		);
 	});
-	it('Unleashed Ego splashes 60% once and respects Magic Guard fallback', () => {
+	it('Unleashed Ego never splashes damage on KO', () => {
 		battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [
 			[
 				{ species: 'Mew', ability: 'Unleashed Ego', moves: ['splash'] },
@@ -255,7 +256,7 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 			battle.dex.getActiveMove('tackle'),
 			1
 		);
-		assert.equal(other.hp, hp - 60);
+		assert.equal(other.hp, hp);
 		assert.equal(p.boosts.atk, 0);
 		other.setAbility('Moonlit Hide');
 		battle.singleEvent(
@@ -267,7 +268,7 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 			battle.dex.getActiveMove('tackle'),
 			1
 		);
-		assert.equal(other.hp, hp - 60);
+		assert.equal(other.hp, hp);
 		assert.equal(p.boosts.atk, 0);
 	});
 	it('Neutralization disables Ultra Ego royal modifiers without duplicating armor', () => {
@@ -298,7 +299,7 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		const { calculatorMetadata } = require('../../../dist/sim/custom-calculator');
 		const m = calculatorMetadata();
 		assert.deepEqual(m.abilityComponents.glacialmass, ['Heavy Metal', 'Thick Fat']);
-		assert.deepEqual(m.abilityComponents.unleashedego, ['Ultra Ego', 'Levitate', 'Raging Storm']);
+		assert.deepEqual(m.abilityComponents.unleashedego, ['Ultra Ego', 'Levitate']);
 		assert.deepEqual(m.abilityComponents.moonlithide, ['Shadow Shield', 'Magic Guard']);
 		assert.equal(m.species.find(p => p.name === 'Ursaluna').abilities[1], 'Bulletproof');
 		assert.equal(m.species.find(p => p.name === 'Ursaluna-Bloodmoon').abilities.H, 'Moonlit Hide');

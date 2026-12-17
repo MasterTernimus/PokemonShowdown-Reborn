@@ -90,7 +90,7 @@ describe('Skull Bash damaging-action unlock and official custom moves', () => {
 			TeamValidator.get(base).validateTeam([structuredClone(invalid), structuredClone(filler)]),
 			null
 		);
-		const legal = { species: 'Meowstic', ability: 'Symbiosis', moves: ['revivalblessing'] };
+		const legal = { species: 'Meowstic', ability: 'Symbiosis', moves: ['psychic'] };
 		assert.equal(TeamValidator.get(official).validateTeam([legal, structuredClone(filler)]), null);
 	});
 	it('accepts Sheer Cold on both Froslass lines in official field challenges', () => {

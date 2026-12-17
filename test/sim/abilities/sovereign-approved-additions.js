@@ -104,8 +104,9 @@ describe('Four approved Sovereign additions', () => {
 		hit(p, q, 'icebeam');
 		assert.equal(q.boosts.spe, -1);
 	});
-	it('Frost retains Ice Body, Filter, eight-turn Aurora Veil without Ice chip', () => {
-		const [p, q] = setup('Abomasnow-Mega', 'Frost Sovereign'); for (const id of ['rimebark', 'icebody', 'thickfat', 'filter'])assert(p.hasAbility(id), id); assert.equal(battle.field.weatherState.duration, 8); hit(p, p, 'auroraveil'); assert.equal(p.side.sideConditions.auroraveil.duration, 8);
+	it('Frost retains Ice Body without Filter and eight-turn Aurora Veil without Ice chip', () => {
+		const [p, q] = setup('Abomasnow-Mega', 'Frost Sovereign'); for (const id of ['rimebark', 'icebody', 'thickfat']) assert(p.hasAbility(id), id);
+		assert(!p.hasAbility('filter')); assert.equal(battle.field.weatherState.duration, 8); hit(p, p, 'auroraveil'); assert.equal(p.side.sideConditions.auroraveil.duration, 8);
 		const hp = q.hp; battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(hp - q.hp, 0);
 	});
 	it('Rain remains without Berserk and retains its original component registry', () => {

@@ -115,7 +115,7 @@ describe('Approved Conkeldurr, Seismitoad, and Frosmoth abilities', () => {
 
 	it('Bore Tunnel preserves Earth Eater and clears hazards once per switch-in', () => {
 		const [holder, foe] = singles('Diggersby', 'Bore Tunnel');
-		assert.deepEqual(holder.species.baseStats, { hp: 95, atk: 56, def: 98, spa: 50, spd: 98, spe: 83 });
+		assert.deepEqual(holder.species.baseStats, { hp: 90, atk: 56, def: 90, spa: 50, spd: 90, spe: 79 });
 		assert.deepEqual(holder.species.abilities, { 0: 'Huge Power', 1: 'Bore Tunnel', H: 'Fur Coat' });
 		assert(holder.hasAbility('eartheater'));
 		assert(holder.side.addSideCondition('stealthrock', foe));

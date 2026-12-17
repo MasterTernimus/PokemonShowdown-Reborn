@@ -55,8 +55,16 @@ describe('Technique abilities', () => {
 		['Gardevoir-Mega-Z', 'Argent Devotion', 'Veil Slash', 'slash', 'innerfocus'],
 		['Gardevoir-Void-Mega', 'Envious Shadow', 'Void Volley', 'swift', 'misalignedstars'],
 	]) {
-		it(species + ' keeps its signature and can fold an attack for Thin Ice Breaker', () => {
+		it(species + ' keeps its signature and correct access to Sky Fold', () => {
 			setup(ability, ['psychic', move], species, { ...bench(), moves: ['watergun', 'gust'] });
+			if (ability !== 'Argent Devotion') {
+				assert(user.hasAbility(component));
+				assert(!user.hasAbility(['skyfold', 'windpower']));
+				assert(!user.volatiles.skyfoldguard);
+				const names = user.getMoves().map(m => m.move);
+				assert(names.includes(signature) && names.includes('Psychic'), names.join(', '));
+				return;
+			}
 			assert(user.hasAbility(component) && user.hasAbility('skyfold') && user.hasAbility('windpower'));
 			assert(user.volatiles.skyfoldguard);
 			const requests = user.getMoves().map(m => m.move);
@@ -72,16 +80,15 @@ describe('Technique abilities', () => {
 			assert(!user.volatiles.distortedspace);
 		});
 	}
-	it('preserves Distorted Space and the spent guard through Mega Evolution', () => {
+	it('clears stored Sky Fold effects when evolving into Void Voice', () => {
 		setup('Sky Fold', ['psychic', 'hypervoice'], 'Gardevoir', { ...bench(), moves: ['watergun'] });
 		use('watergun', foe);
 		assert(user.volatiles.distortedspace);
 		assert(user.formeChange('Gardevoir-Mega', battle.dex.items.get('gardevoirite'), true));
 		assert(user.hasAbility('voidvoice'));
-		assert(user.volatiles.distortedspace && !user.volatiles.skyfoldguard);
+		assert(!user.volatiles.distortedspace && !user.volatiles.skyfoldguard && !user.volatiles.skyfoldspent);
 		use('psychic');
-		assert.equal(battle.activeMove.name, 'Thin Ice Breaker');
-		assert.equal(battle.activeMove.basePower, 110);
+		assert.equal(battle.activeMove.name, 'Psychic');
 		assert(!user.volatiles.skyfoldguard);
 	});
 	it('banks contact per opponent across switches by either side and spends only on a real hit', () => {

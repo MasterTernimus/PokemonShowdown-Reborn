@@ -261,9 +261,9 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	mourningsnow: {
 		passive: 'cursedbody',
-		desc: "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. During Hail or Snow, it heals 1/16 max HP each turn. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. It is immune to Hail damage. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. Damaging hits disable the attacker's move when possible.",
+		desc: "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. Damaging hits disable the attacker's move when possible.",
 		shortDesc:
-			'Extended Hail/Veil; frostbite attacks; weather healing; FFA faint healing; guaranteed eligible Disable.',
+			'Extended Hail/Veil; frostbite attacks; FFA faint healing; guaranteed eligible Disable.',
 	},
 });
 
@@ -341,7 +341,7 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	ragingstorm: {
 		passive: 'battlearmor',
-		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass Substitute, screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed.',
+		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed.',
 		shortDesc:
 			'Bypasses screens and defensive stages; halves priority damage; KOs damage other foes.',
 	},

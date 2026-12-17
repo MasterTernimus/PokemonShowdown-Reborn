@@ -9,9 +9,9 @@ export const archbishopText = {
 	},
 	sharedanguish: {
 		name: 'Shared Anguish',
-		shortDesc: 'Survive an attack to share 1/3 of the damage with all foes once per turn, up to 1/8 of their HP.',
+		shortDesc: 'Once a turn, share 1/3 of damage survived with foes (1/2 in FFA).',
 		desc: 'Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that ' +
-			'attack, capped at 1/8 of that foe’s max HP. Multi-hit moves count as one attack.',
+			'attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/6 per foe. Multi-hit moves count once.',
 	},
 	mutableflesh: {
 		name: 'Mutable Flesh',
@@ -89,8 +89,10 @@ export const archbishopAbilities: AbilityDataTable = {
 			move.anguishLoss!.delete(holder);
 			holder.m.anguishTurn = this.turn;
 			this.add('-activate', holder, 'ability: Shared Anguish');
+			const ffa = this.gameType === 'freeforall';
 			for (const foe of holder.foes()) {
-				if (foe.hp) this.damage(Math.max(1, Math.floor(Math.min(loss / 3, foe.baseMaxhp / 8))), foe, holder, this.effect);
+				const share = Math.min(loss / (ffa ? 2 : 3), foe.baseMaxhp / (ffa ? 6 : 8));
+				if (foe.hp) this.damage(Math.max(1, Math.floor(share)), foe, holder, this.effect);
 			}
 		},
 	},

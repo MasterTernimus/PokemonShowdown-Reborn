@@ -113228,7 +113228,7 @@ for (const id of ['corsola', 'corsolaalt'] as const) {
 }
 
 // Revival support and Typhlosion Electric additions cleanup, after distribution overlays.
-for (const id of ['roserade', 'meowstic', 'meowsticf'] as const) {
+for (const id of ['roserade'] as const) {
 	Learnsets[id].learnset!.revivalblessing = ['9M'];
 }
 for (const id of ['typhlosion', 'typhlosionhisui'] as const) {
@@ -113307,7 +113307,7 @@ for (const id of ['corsola', 'corsolareborn', 'bastiodon'] as const) {
 	if (Learnsets[id]?.learnset) delete Learnsets[id].learnset!.saltcure;
 }
 
-import {MysticalPowerUsers, November16MoveRemovals} from './nov16-movepool-removals';
+import {DarkVoidUsers, MysticalPowerUsers, November16MoveRemovals} from './nov16-movepool-removals';
 for (const [id, moves] of Object.entries(November16MoveRemovals)) {
  const learnset = Learnsets[id as ID]?.learnset;
  if (learnset) for (const move of moves) delete learnset[move as ID];
@@ -113436,6 +113436,7 @@ for (const id of ['feraligatr', 'sharpedo', 'huntail', 'bruxish'] as const) Lear
 for (const id of ['ledian', 'buzzwole'] as const) Learnsets[id].learnset!.carapacejab = ['9L1'];
 
 for (const [id, entry] of Object.entries(Learnsets)) {
+	if (entry.learnset && !DarkVoidUsers.has(id)) delete entry.learnset.darkvoid;
 	if (entry.learnset && !MysticalPowerUsers.has(id)) delete entry.learnset.mysticalpower;
 }
 

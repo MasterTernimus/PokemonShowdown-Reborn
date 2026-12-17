@@ -172,12 +172,15 @@ describe('Mega signature battle effects from Parasect through Zygarde', () => {
 		assert.deepEqual([target.boosts.atk, target.boosts.spa], [0, 0]);
 		assert(!user.volatiles.highnoonready);
 	});
-	it('Sunwheel spends one grassy charge skip; subsequent uses still charge', () => {
+	it('Sunwheel skips charging on every grassy shot and charges off grass', () => {
 		const { user, target } = start('sunfloramega');
 		battle.field.setTerrain('grassyterrain', user);
 		const hp = target.hp;
 		hit(user, target, 'solarbeam');
 		assert(target.hp < hp);
+		hit(user, target, 'solarbeam');
+		assert(target.hp < hp && !user.volatiles.twoturnmove);
+		battle.field.clearTerrain();
 		const next = target.hp;
 		hit(user, target, 'solarbeam');
 		assert.equal(target.hp, next);

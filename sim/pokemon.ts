@@ -2953,7 +2953,7 @@ export class Pokemon {
 				id === 'levitate' ||
 				(passive === 'seasonalstride' && id === 'overcoat') ||
 				(passive === 'serratedscales' && id === 'limber') ||
-				(passive === 'absolutepressure' && ['innerfocus', 'insomnia'].includes(id));
+				(['absolutepressure', 'psychicpressure'].includes(passive) && ['innerfocus', 'insomnia'].includes(id));
 			const component = this.battle.dex.abilities.get(useComponent ? id : passive);
 			return !component.flags.breakable || !this.battle.suppressingAbility(this, component);
 		});

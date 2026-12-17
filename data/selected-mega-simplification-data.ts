@@ -48,7 +48,7 @@ export const SelectedComponentRemovals: { [id: string]: string[] } = {
 	heavyartillery: ['shellarmor'],
 };
 export const SelectedExactComponents: { [id: string]: string[] } = {
-	solarhydra: ['hydrabond', 'grassysurge'],
+	solarhydra: ['grassysurge'],
 	cursedarmament: [],
 	ange: ['eternalflower', 'moldbreaker'],
 	siegelauncher: ['megalauncher', 'stalwart', 'waterbarrage'],
@@ -280,8 +280,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Own non-fixed, non-delayed Ghost and Steel attacks gain 20% power, retaining their physical or special category. Once per turn after a whole attack damages a surviving active foe, steal up to 2 PP from its queued move; a newly entered foe without a queued move instead loses up to 2 PP from one random damaging move. Stealing PP stores one charge. The next eligible attack consumes it on attempt, including a miss, protection or immunity, and gains 40% power instead of 20%. A successful charged attack steals up to 3 PP from the last attempted current move, or the queued move if none was used, plus 1 PP from every other current move. Newly entered foes always use one random damaging move as the charged primary, even with earlier move history. Charged attacks cannot recharge themselves. Both drains share one use per turn and affect one surviving foe; Substitute-only damage and KOs do not qualify. Switching, fainting, suppression or losing the ability clears the charge. Curse has its ordinary local behavior and HP cost.',
 	},
 	solarhydra: {
-		shortDesc: 'Hydra Bond + Grassy Surge.',
-		desc: 'Full local Hydra Bond and Grassy Surge.',
+		shortDesc: 'Grassy Surge. Once per entry, a single-target Grass or Fire hit echoes twice at 20%.',
+		desc: 'Sets Grassy Terrain. Each entry, the first single-target Grass or Fire hit deals two extra 20% damage ticks. Excludes Sunwheel, multi-hit, fixed, delayed, Z and Max moves. Echoes carry no added effects.',
 	},
 };
 

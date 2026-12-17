@@ -5,6 +5,7 @@ const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 const historical = require('./selected-simplifications-approved.json');
 const approved = { ...historical, exact: { ...historical.exact }, removed: { ...historical.removed } };
+approved.exact.solarhydra = ['grassysurge'];
 approved.exact.enlightenment = ['limber', 'apophyllmind'];
 // Later approvals replace Ange's selected/passive split and restore Stamina.
 approved.exact.siegelauncher = ['waterbarrage', 'stalwart'];

@@ -78,8 +78,8 @@ describe('Approved Cryogonal, Torkoal, and Furret changes', () => {
 
 	it('Spring Fur doubles Defense and rewards a broken Substitute once per entry', () => {
 		const [holder, foe] = singles('Furret', 'Spring Fur');
-		assert.deepEqual(holder.species.baseStats, { hp: 95, atk: 115, def: 80, spa: 45, spd: 80, spe: 115 });
-		assert.deepEqual(holder.species.abilities, { 0: 'Spring Fur', 1: 'Simple', H: 'Variety Rush' });
+		assert.deepEqual(holder.species.baseStats, { hp: 90, atk: 105, def: 70, spa: 45, spd: 75, spe: 105 });
+		assert.deepEqual(holder.species.abilities, { 0: 'Spring Fur', 1: 'Simple', H: 'Frisk' });
 		assert(holder.hasAbility('furcoat'));
 		assert.equal(battle.runEvent('ModifyDef', holder, null, null, 100), 200);
 		const tackle = battle.dex.getActiveMove('tackle');

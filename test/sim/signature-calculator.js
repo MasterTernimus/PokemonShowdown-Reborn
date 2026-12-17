@@ -16,7 +16,7 @@ describe('Approved signature calculator parity', () => {
 		assert(metadata.abilityComponents.atrocity.includes('Magma Armor'));
 		assert(!metadata.abilityComponents.atrocity.includes('Levitate'));
 		assert.deepEqual(metadata.abilityComponents.cinderscales, ['Flame Body', 'Swarm']);
-		assert.equal(Dex.species.get('magcargo').bst, 540);
+		assert.equal(Dex.species.get('magcargo').bst, 510);
 	});
 	it('calculates Grounding Tail against Ground without bypassing absorption', () => {
 		const s = scenario('No Ability', 'Thunderbolt'); s.actors[1].species = 'Quagsire';

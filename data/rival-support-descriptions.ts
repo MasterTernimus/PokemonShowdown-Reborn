@@ -3,7 +3,7 @@ export const RivalSupportDescriptions = {
 	ragingstorm: {
 		name: 'Raging Storm',
 		shortDesc: 'bypasses screens/defensive stages; priority resistance and KO splash.',
-		desc: "Moves ignore bypassable abilities, Substitute, screens and defensive stages and gain one critical-hit stage. Incoming priority attack damage is halved. Immune to hail damage. Move KOs deal 60% of the last hit's damage to other foes. Neutralizing Gas suppresses this ability.",
+		desc: "Moves ignore bypassable abilities, screens and defensive stages and gain one critical-hit stage. Incoming priority attack damage is halved. Immune to hail damage. Move KOs deal 60% of the last hit's damage to other foes. Neutralizing Gas suppresses this ability.",
 	},
 	twinfang: {
 		name: 'Twin Fang',

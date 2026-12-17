@@ -50,6 +50,8 @@ export const megaMeters = [
 		'Heal the user and active allies by 1/8 max HP and set Safeguard for 3 turns.'],
 	['expiration', 'hydreigonmega', 'Threefold Ruin', 'Dark or Dragon',
 		'Break Reflect, Light Screen and Aurora Veil after damage and Taunt one surviving foe for 2 turns.'],
+	['unleashedego', 'gyaradosmega', 'Riptide', 'Water or Dark',
+		'Lower one surviving foe’s Attack and Sp. Atk by one stage.'],
 	['astralcore', 'starmiemega', 'Cosmic Spin', 'Water or Psychic',
 		'Clear entry hazards from the user’s side and raise Speed by one stage.'],
 	['woolyconductor', 'ampharosmega', 'Tempest', 'Electric or Dragon',
@@ -233,6 +235,9 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 			foe.volatiles.taunt.duration = 2;
 		}
 		break;
+	case 'unleashedego':
+		if (foe.hp) battle.boost({ atk: -1, spa: -1 }, foe, holder, battle.effect);
+		break;
 	case 'astralcore':
 		clearEntryHazards(battle, holder, 'ability: Astral Core');
 		battle.boost({ spe: 1 }, holder, holder, battle.effect);
@@ -396,7 +401,9 @@ export function installMegaMeters(
 				return;
 			}
 			const partial = holder.removeVolatile(charge);
-			if (!partial && id !== 'adaptivecore') this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
+			if (!partial && id !== 'adaptivecore' && id !== 'unleashedego') {
+				this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
+			}
 			if (id === 'woolyconductor' && foes.length >= 2) {
 				if (payoff(this, id, holder, foe)) this.add('-activate', holder, 'ability: ' + ability.name);
 				else holder.addVolatile(charge);
@@ -429,9 +436,10 @@ const meterSummaries: Record<Meter, string> = {
 	furnaceheart: 'Vital Spirit and a Fire opening boost. Furnace charges burn and Reflect.',
 	windchime: 'Armorize. Sound or Steel hits charge a free Heal Bell.',
 	hauntedchime: 'Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.',
-	voidvoice: 'Sky Fold, Queenly Majesty and Void Veil. Devotion heals allies and sets Safeguard.',
+	voidvoice: 'Queenly Majesty + Void Veil. Devotion heals allies and sets Safeguard.',
 	expiration: 'Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.',
-	astralcore: 'Star Lens, Misaligned Stars and Victory Star. Cosmic Spin clears hazards and raises Speed.',
+	unleashedego: 'Ultra Ego + Levitate. Riptide lowers both offenses after two Water or Dark hits.',
+	astralcore: 'Star Lens + Misaligned Stars. Cosmic Spin clears hazards and raises Speed.',
 	woolyconductor: 'Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.',
 	stormfright: 'Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.',
 	worldaxis: 'Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
@@ -452,7 +460,8 @@ export function addMeterText(
 ) {
 	const twoHits = id === 'woolyconductor' || id === 'adaptivecore';
 	const description = twoHits ? reward :
-		'The first heals 1/16 HP. After two charges the next qualifying hit releases the effect. ' + reward;
+		(id === 'unleashedego' ? '' : 'The first heals 1/16 HP. ') +
+		'After two charges the next qualifying hit releases the effect. ' + reward;
 	const signature = Object.values(PressureSignatures).find(route => route.ability === id);
 	const extra = id === 'crushingvenom' ? ' Bug attacks also get STAB.' :
 		defensiveMeters.has(id) ? ' Surviving a direct enemy attack also adds one charge.' : '';

@@ -2,7 +2,7 @@ import { FlygonMeowsticText } from './flygon-meowstic-abilities';
 import { AbilityDescriptionOverrides, StarterPackageTextIds, circuitRosterTextIds } from './ability-descriptions';
 /** Reviewed compact display text. Never used for battle identity or callback dispatch. */
 export const AbilityDisplaySummaries: Record<string, string> = {
-	dreaddominion: 'Hydra Bond, Moxie and Intimidate.',
+	dreaddominion: 'Hydra Bond + Intimidate.',
 	selfrepair: 'Combines the listed abilities.',
 	naturalrecovery: 'Switching out heals an extra 1/8 HP if a major status was cured.',
 	smolderingshroud: 'First blocked opposing stat drop each entry raises Sp. Atk by 1.',
@@ -1051,7 +1051,7 @@ for (const id of [
 Object.assign(AbilityDisplaySummaries, {
 	atrocity: 'Blazing Monarch + Magma Armor.',
 	fireward: 'Defense and Sp. Def 1.3x; 1.5x on Cold Eclipse or Dragon’s Den.',
-	witheringshell: 'Crumbling Shell + Rain Dish + Sticky Hold.',
+	witheringshell: 'Physical hits set Stealth Rock outside water fields.',
 	apexpredator: 'Wind Rider + Tough Claws.',
 });
 
@@ -1155,7 +1155,7 @@ for (const id of ['lunarorbit', 'stormbell', 'ironwill']) {
 
 for (const id of circuitRosterTextIds) AbilityDisplaySummaries[id] = AbilityDescriptionOverrides[id].shortDesc;
 
-for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion']) {
+for (const id of ['argentdevotion']) {
 	AbilityDisplaySummaries[id] = ReadableAbilitySummaries[id];
 }
 

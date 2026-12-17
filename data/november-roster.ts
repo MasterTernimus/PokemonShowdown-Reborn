@@ -17,7 +17,7 @@ export const NovemberRosterPassives: { [id: string]: string[] } = {
 	excadrill: ['toughclaws'],
 	volcaronaaevian: ['shielddust'],
 	hatterene: ['magicbounce'],
-	hatterenegmax: ['healingmirror'],
+	hatterenegmax: ['magicbounce'],
 	gholdengo: ['goodasgold'],
 	ludicolo: ['raindish'],
 	shiftry: ['keeneye'],

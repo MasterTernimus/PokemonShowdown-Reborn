@@ -4030,12 +4030,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "Dark Void",
 		pp: 10,
 		priority: 0,
-		flags: { protect: 1, reflectable: 1, mirror: 1, metronome: 1 },
+		flags: { nosketch: 1, protect: 1, reflectable: 1, mirror: 1, metronome: 1 },
 		status: 'slp',
 		onModifyMove(move, source, target) {
-			if (source.species.id === 'banettemega' && source.hasAbility('cursedmarionette')) {
-				move.accuracy = 90;
-			}
 			if (target && (this.field.isTerrain('darkcrystalcavernterrain') || this.field.isTerrain('newworldterrain') || this.field.isTerrain('coldeclipseterrain'))) {
 				move.accuracy = 100;
 			}
@@ -20344,19 +20341,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				return;
 			}
 			this.add('-prepare', attacker, move.name);
-			if (['sunnyday', 'desolateland'].includes(attacker.effectiveWeather(true)) || this.field.isTerrain('rainbowterrain')) {
+			if (['sunnyday', 'desolateland'].includes(attacker.effectiveWeather(true)) || this.field.isTerrain('rainbowterrain') ||
+				(move.name === 'Sunwheel' && this.field.isTerrain('grassyterrain'))) {
 				this.attrLastMove('[still]');
 				this.addMove('-anim', attacker, move.name, defender);
 				return;
 			}
 			if (!this.runEvent('ChargeMove', attacker, defender, move)) {
-				return;
-			}
-			if (move.name === 'Sunwheel' && this.field.isTerrain('grassyterrain') &&
-				attacker.m.sunwheelEntry !== attacker.m.ultraRivalryEntryToken) {
-				attacker.m.sunwheelEntry = attacker.m.ultraRivalryEntryToken;
-				this.attrLastMove('[still]');
-				this.addMove('-anim', attacker, move.name, defender);
 				return;
 			}
 			attacker.addVolatile('twoturnmove', defender);

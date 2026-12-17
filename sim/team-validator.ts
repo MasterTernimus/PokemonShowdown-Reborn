@@ -16,7 +16,7 @@ import { PULSE_FIXED_MOVES } from '../data/pulse-fixed-moves';
  */
 
 import { Dex, toID } from './dex';
-import { MysticalPowerUsers, November16MoveRemovals } from '../data/nov16-movepool-removals';
+import { DarkVoidUsers, MysticalPowerUsers, November16MoveRemovals } from '../data/nov16-movepool-removals';
 import { Gen9MoveLearnsetExclusions, type MoveSource } from './dex-species';
 import { Utils } from '../lib/utils';
 import { Tags } from '../data/tags';
@@ -695,6 +695,9 @@ export class TeamValidator {
 			set.moves.some(move => toID(move) === 'seedflare')
 		) {
 			problems.push(`${species.name} can't learn Seed Flare.`);
+		}
+		if (dex.gen >= 9 && !DarkVoidUsers.has(species.id) && set.moves.some(move => toID(move) === 'darkvoid')) {
+			problems.push(species.name + " can't learn Dark Void.");
 		}
 		if (dex.gen >= 9 && !MysticalPowerUsers.has(species.id) &&
 			set.moves.some(move => toID(move) === 'mysticalpower')) {
@@ -3105,6 +3108,9 @@ export class TeamValidator {
 		move = dex.moves.get(move);
 		const moveid = move.id;
 		const baseSpecies = dex.species.get(originalSpecies);
+		if (dex.gen >= 9 && moveid === 'darkvoid' && !DarkVoidUsers.has(baseSpecies.id)) {
+			return `${baseSpecies.name} can't learn ${move.name}.`;
+		}
 		if (dex.gen >= 9 && moveid === 'mysticalpower' && !MysticalPowerUsers.has(baseSpecies.id)) {
 			return `${baseSpecies.name} can't learn ${move.name}.`;
 		}

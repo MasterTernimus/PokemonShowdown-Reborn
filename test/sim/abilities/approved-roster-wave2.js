@@ -43,7 +43,7 @@ describe('Approved roster follow-up', () => {
 			assert.equal(Dex.species.get(species).abilities[slot], ability);
 			assert(abilityIncludesComponent(ability, component));
 		}
-		assert.equal(Dex.species.get('Dustox').abilities.H, 'Toxic Cocoon');
+		assert.equal(Dex.species.get('Dustox').abilities.H, 'Shield Dust');
 		assert.equal(Dex.species.get('Beautifly').abilities.H, 'Gale Bloom');
 		assert(!abilityIncludesComponent('Twin Blades', 'Dual Wield'));
 	});

@@ -192,7 +192,7 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 	},
 	sunfloramega: {
 		base: 'solarbeam', name: 'Sunwheel', num: 33289,
-		desc: '130 power. Once per entry on Grassy Terrain, skips a charging turn that Solar Beam would otherwise need. Naturally instant shots preserve this use.',
+		desc: '130 power. Fires immediately in sun or on Grassy Terrain.',
 		changes: { basePower: 130 },
 	},
 	tatsugiricurlymega: sushiSurge, tatsugiridroopymega: sushiSurge, tatsugiristretchymega: sushiSurge,

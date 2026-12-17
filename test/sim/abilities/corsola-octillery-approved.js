@@ -15,7 +15,7 @@ describe('Approved Corsola and Octillery refinements', () => {
 	}
 	it('loads exact stats and moves while preserving Galarian Corsola', () => {
 		for (const id of ['corsola', 'corsolaalt']) {
-			assert.deepEqual(Dex.species.get(id).baseStats, { hp: 95, atk: 55, def: 100, spa: 120, spd: 130, spe: 30 });
+			assert.deepEqual(Dex.species.get(id).baseStats, { hp: 85, atk: 55, def: 100, spa: 105, spd: 120, spe: 30 });
 			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Withering Shell', 1: 'Perish Body', H: 'Lightning Rod' });
 		}
 		assert.deepEqual(Dex.species.get('corsolagalar').baseStats, { hp: 60, atk: 55, def: 100, spa: 65, spd: 100, spe: 30 });

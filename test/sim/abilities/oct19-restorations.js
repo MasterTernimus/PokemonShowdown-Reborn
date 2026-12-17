@@ -71,9 +71,10 @@ describe('October 19 approved restorations', () => {
 				assert.equal(p.status, '');
 				assert.equal(p.hp, status ? 3200 : 2600);
 			});
-	it('Withering Shell retains Crumbling Shell, Rain Dish and Sticky Hold without Cursed Body', () => {
+	it('Withering Shell retains Crumbling Shell without Cursed Body', () => {
 		const [p, q] = setup('Corsola', 'Withering Shell');
-		for (const id of ['crumblingshell', 'raindish', 'stickyhold']) assert(p.hasAbility(id), id);
+		assert(p.hasAbility('crumblingshell'));
+		assert(!p.hasAbility(['raindish', 'stickyhold']));
 		for (const id of ['regenerator', 'naturalcure', 'naturalrecovery', 'cursedbody'])
 			assert(!p.hasAbility(id), id);
 		battle.randomChance = () => true;
@@ -81,7 +82,7 @@ describe('October 19 approved restorations', () => {
 		assert(q.side.sideConditions.stealthrock);
 		assert(!q.volatiles.disable);
 		p.setItem('Leftovers');
-		assert.equal(p.takeItem(q), false);
+		assert.equal(p.takeItem(q).id, 'leftovers');
 		p.hp = 2000;
 		battle.field.setWeather('raindance');
 		battle.singleEvent(
@@ -92,7 +93,7 @@ describe('October 19 approved restorations', () => {
 			null,
 			Dex.conditions.get('raindance')
 		);
-		assert.equal(p.hp, 2300);
+		assert.equal(p.hp, 2000);
 		p.faint();
 		battle.faintMessages();
 		assert(!q.volatiles.curse);

@@ -3856,6 +3856,28 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 1,
 		num: 188,
 	},
+	nightmarerealm: {
+		name: 'Nightmare Realm', num: 36181, rating: 4, flags: {},
+		onSourceAfterDamageApplied(damage, foe, holder, move) {
+			if (damage <= 0 || !foe.hp || !holder.hp || holder.isAlly(foe) || move.effectType !== 'Move' ||
+				move.category === 'Status' || move.flags.futuremove || !this.movehasType(move, 'Dark') ||
+				holder.m.nightmareEntry === holder.m.ultraRivalryEntryToken || foe.volatiles.nightmarerealm) return;
+			if (foe.addVolatile('nightmarerealm', holder, this.effect)) {
+				holder.m.nightmareEntry = holder.m.ultraRivalryEntryToken;
+			}
+		},
+		condition: {
+			noCopy: true,
+			// Expire after the second Bad Dreams check, before the next turn.
+			duration: 2, onResidualOrder: 29,
+			onStart(target) {
+				this.add('-start', target, 'Nightmare Realm');
+			},
+			onEnd(target) {
+				this.add('-end', target, 'Nightmare Realm');
+			},
+		},
+	},
 	baddreams: {
 		onFoeTrapPokemon(pokemon) {
 			if (
@@ -3880,7 +3902,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidual(pokemon) {
 			if (!pokemon.hp || this.field.isTerrain('rainbowterrain')) return;
 			for (const target of pokemon.foes()) {
-				if (target.status === 'slp' || target.hasAbility('comatose')) {
+				if (target.status === 'slp' || target.hasAbility('comatose') ||
+					target.volatiles.nightmarerealm?.source === pokemon) {
 					this.damage(
 						target.baseMaxhp / (this.field.isTerrain('infernaleclipseterrain') ? 4 : 8),
 						target,
@@ -6444,7 +6467,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	ragingstorm: {
 		onModifyMove(move) {
 			move.ignoreAbility = true;
-			move.infiltrates = true;
+			move.ignoreScreens = true;
 			move.ignoreDefensive = true;
 		},
 		onModifyCritRatio(critRatio) {
@@ -8579,9 +8602,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10115,
 	},
 	mourningsnow: {
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('icebody').onImmunity?.call(this, type, pokemon);
-		},
 		onStart(source) {
 			if (this.field.setWeather('hail', source, this.dex.abilities.get('mourningsnow'))) {
 				this.field.weatherState.duration = 8;
@@ -8596,10 +8616,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				status: 'frz',
 				ability: this.dex.abilities.get('mourningsnow'),
 			});
-		},
-		onResidual(pokemon) {
-			if (!['hail', 'snow'].includes(pokemon.effectiveWeather())) return;
-			this.heal(pokemon.baseMaxhp / 16, pokemon, pokemon);
 		},
 		onFaint(pokemon) {
 			if (skipPassiveComponent(this, pokemon, 'cursedbody')) return;
@@ -11508,7 +11524,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				pokemon.hp &&
 				!pokemon.m.solarBudSpent &&
 				!this.effectState.solarBudReady &&
-				['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather())
+				(['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()) || this.field.isTerrain('grassyterrain'))
 			) {
 				this.effectState.solarBudReady = true;
 				this.add('-activate', pokemon, 'ability: Solar Bud');
@@ -12444,11 +12460,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			return this.dex.abilities
 				.get('hydrabond')
 				.onBasePower?.call(this, basePower, source, target, move);
-		},
-		onSourceAfterFaint(length, target, source, effect) {
-			return this.dex.abilities
-				.get('moxie')
-				.onSourceAfterFaint?.call(this, length, target, source, effect);
 		},
 		flags: {},
 		name: 'Dread Dominion',
@@ -24245,23 +24256,6 @@ Abilities.glacialmass = {
 Abilities.unleashedego = {
 	...Abilities.ultraego,
 	...Abilities.levitate,
-	...Abilities.ragingstorm,
-	onStart(pokemon) {
-		Abilities.ultraego.onStart?.call(this, pokemon);
-		Abilities.ragingstorm.onStart?.call(this, pokemon);
-	},
-	onModifyMove(move, pokemon, target) {
-		Abilities.ultraego.onModifyMove?.call(this, move, pokemon, target);
-		Abilities.ragingstorm.onModifyMove?.call(this, move, pokemon, target);
-	},
-	onSourceDamagingHit(damage, target, source, move) {
-		Abilities.ultraego.onSourceDamagingHit?.call(this, damage, target, source, move);
-		Abilities.ragingstorm.onSourceDamagingHit?.call(this, damage, target, source, move);
-	},
-	onSourceModifyDamage(damage, source, target, move) {
-		Abilities.ultraego.onSourceModifyDamage?.call(this, damage, source, target, move);
-		Abilities.ragingstorm.onSourceModifyDamage?.call(this, damage, source, target, move);
-	},
 	flags: { cantsuppress: 1 },
 	name: 'Unleashed Ego',
 	rating: 5,

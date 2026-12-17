@@ -21,7 +21,8 @@ export const legendaryPassiveGroups: Record<string, string[]> = {
 		'enamorustherian',
 		'fezandipiti',
 	],
-	earlybird: ['darkrai', 'darkraimega', 'spectrier'],
+	earlybird: ['darkrai', 'spectrier'],
+	baddreams: ['darkraimega'],
 	leafguard: ['shaymin', 'shayminsky', 'zarude', 'zarudedada', 'wochien'],
 	steadfast: [
 		'arceus',

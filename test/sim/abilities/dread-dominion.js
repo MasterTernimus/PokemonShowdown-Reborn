@@ -77,18 +77,18 @@ describe('Mega Mightyena and Dread Dominion', () => {
 		battle.runEvent('TryPrimaryHit', target, source, move);
 		assert.equal(battle.runEvent('BasePower', source, target, move, 80, true), 60);
 	});
-	it('uses the existing Hydra Bond hits and Moxie knockout boost', () => {
+	it('uses the existing Hydra Bond hits without the Moxie knockout boost', () => {
 		battle = common.createBattle({}, [[{ species: 'Mew', ability: 'Dread Dominion', moves: ['Tackle'] }], [
 			{ species: 'Blissey', ability: 'No Ability', moves: ['Splash'] },
 			{ species: 'Mew', ability: 'No Ability', moves: ['Splash'] },
 		]]);
 		const holder = battle.p1.active[0];
 		assert(holder.hasAbility('hydrabond'));
-		assert(holder.hasAbility('moxie'));
+		assert(!holder.hasAbility('moxie'));
 		battle.makeChoices();
 		assert(battle.log.some(line => line.startsWith('|-hitcount|') && line.endsWith('|3')));
 		battle.p2.active[0].hp = 1;
 		battle.makeChoices();
-		assert.equal(holder.boosts.atk, 1);
+		assert.equal(holder.boosts.atk, 0);
 	});
 });

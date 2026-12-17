@@ -5,11 +5,8 @@ export const misalignedStarsEffect = 'Includes Anticipation. Opposing attacks de
 /** Current wording for the approved November 16 balance pass. */
 export const November16BalanceDescriptions: Record<string, { name?: string, desc: string, shortDesc: string }> = {
 	enviousshadow: {
-		shortDesc: 'Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.',
-		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect + ' Dark or Fairy attacks that damage opposing HP build Envy once per foe per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers Sp. Atk by one if neither is boosted. Switching banks charges.' +
-			' Sky Fold includes Wind Power. The first single-target non-contact hit deals 40% less damage. ' +
-			'The next attack ignores screens and defensive boosts. Psychic becomes Thin Ice Breaker, targeting the lower defense. ' +
-			'When empowered it breaks screens and rises from 90 to 110 BP. After two turns a Flying or Psychic hit restores the guard.',
+		shortDesc: 'Void Veil + Misaligned Stars. Dark/Fairy hits charge Void Volley.',
+		desc: 'Void Veil grants Ground and allied attack immunity, protection from Gravity and access to beneficial terrain. Misaligned Stars scouts threats and remembers opposing moves across switches.' + ' ' + misalignedStarsEffect + ' Dark or Fairy attacks that damage opposing HP build Envy once per foe per move. The first charge heals 1/16 max HP. At two charges, the next Void Volley hit steals one stage from the foe’s more boosted offense (Attack on ties), or lowers its higher offense by one if neither is boosted. The user also heals 1/8 max HP. Switching banks charges.',
 	},
 	racingspirit: {
 		shortDesc: "Rock Head + Flash Fire.",
@@ -137,8 +134,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		"shortDesc": "Never misses; ignores abilities; heals and gains stats in combat.",
 	},
 	"unleashedego": {
-		"desc": "Ultra Ego + Levitate + Raging Storm. Airborne unless grounded. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. Royal Decree or Empress enables 1.3x power (except against Battle Bond) and 0.7x incoming damage unless Neutralization is active. Bewitched Woods, Haunted and Holy fields disable Ultra Ego effects. Raging Storm bypasses abilities, screens, Substitute and defensive stat stages; +1 critical-hit ratio. Attack KOs splash 60% of the recorded hit damage onto remaining foes. Incoming priority damage is halved. Immune to hail; cannot be suppressed." + UltraEgoRivalryDescription,
-		"shortDesc": "Ultra Ego boosts/healing; airborne; bypasses defenses; KO splash.",
+		"desc": "Ultra Ego + Levitate. Airborne unless grounded. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. Royal Decree or Empress enables 1.3x power (except against Battle Bond) and 0.7x incoming damage unless Neutralization is active. Bewitched Woods, Haunted and Holy fields disable Ultra Ego effects. Cannot be suppressed." + UltraEgoRivalryDescription,
+		"shortDesc": "Ultra Ego + Levitate. Riptide lowers both offenses after two Water or Dark hits.",
 	},
 	"primalego": {
 		"desc": "Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. These effects stop on Bewitched Woods, Haunted and Holy Field." + UltraEgoRivalryDescription,

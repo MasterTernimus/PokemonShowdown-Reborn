@@ -46,13 +46,8 @@ export function installAuditCleanup(abilities: AbilityDataTable) {
 		this.dex.abilities.get('crumblingshell').onDamagingHit?.call(this, damage, target, source, move);
 	};
 	delete abilities.witheringshell.onFaint;
-	abilities.witheringshell.onWeather = abilities.raindish.onWeather;
-	abilities.witheringshell.onTakeItem = function (item, pokemon, source) {
-		const component = this.dex.abilities.get('stickyhold');
-		if (this.suppressingAbility(pokemon, component)) return;
-		if (typeof component.onTakeItem === 'function')
-			return component.onTakeItem.call(this, item, pokemon, source);
-	};
+	delete abilities.witheringshell.onWeather;
+	delete abilities.witheringshell.onTakeItem;
 
 	delete abilities.relicinstinct.onUpdate;
 	delete abilities.relicinstinct.onAnyAfterAttackResolved;
@@ -188,7 +183,7 @@ export function installAuditCleanup(abilities: AbilityDataTable) {
 export const AuditCleanupComponents: { [id: string]: string[] } = {
 	...RepeatableComponents,
 	...OrdinaryComponents,
-	witheringshell: ['crumblingshell', 'raindish', 'stickyhold'],
+	witheringshell: ['crumblingshell'],
 	primevalhunt: ['skilllink', 'steadfast'],
 	doublestrike: ['skilllink', 'technician'],
 	webassassin: [],
@@ -222,8 +217,8 @@ export const AuditCleanupDescriptions: { [id: string]: { shortDesc: string, desc
 	...RepeatableDescriptions,
 	...OrdinaryDescriptions,
 	witheringshell: {
-		shortDesc: 'Crumbling Shell + Rain Dish + Sticky Hold.',
-		desc: 'Physical HP hits set opposing Stealth Rock except on water fields. Heals 1/16 max HP in effective rain. Sticky Hold prevents other Pokemon from removing its item under the normal local rules.',
+		shortDesc: 'Physical hits set Stealth Rock outside water fields.',
+		desc: 'Physical HP hits set opposing Stealth Rock except on water fields.',
 	},
 	relicinstinct: {
 		shortDesc: 'Above half HP: ignores abilities. At half HP or less: defensive mode.',

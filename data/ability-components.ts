@@ -9,7 +9,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	deepbore: ['moldbreaker', 'powerdrill'],
 	grandmaster: ['innerfocus'],
 	swiftvenom: ['swiftswim', 'merciless'],
-	dreaddominion: ['hydrabond', 'moxie', 'intimidate'],
+	dreaddominion: ['hydrabond', 'intimidate'],
 	eternalflower: ['moldbreaker'],
 	ange: ['moldbreaker'],
 	reservoir: ['waterabsorb', 'gluttony', 'damp'],
@@ -76,7 +76,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	abysslure: ['voltabsorb', 'waterabsorb', 'illuminate'],
 	celestialheart: ['soulheart', 'friendguard', 'serenegrace'],
 	phalanxform: ['hydrabond', 'friendguard', 'battlearmor'],
-	astralcore: ['starlens', 'misalignedstars', 'victorystar'],
+	astralcore: ['starlens', 'misalignedstars'],
 	doomwarning: ['magicbounce', 'disastercall'],
 	ancientbloom: ['effectspore', 'selfsufficient', 'proficient'],
 	furnaceengine: ['steamengine', 'flamebody', 'selfsufficient', 'solidrock'],
@@ -245,7 +245,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	queensguard: ['contrary', 'shedskin', 'intimidate', 'infiltrator', 'proficient'],
 	rainsovereign: ['drizzle'],
 	riotamp: ['galvanize', 'resonanceforce', 'voltabsorb'],
-	mourningsnow: ['snowwarning', 'icebody'],
+	mourningsnow: ['snowwarning'],
 	venombastion: ['stamina', 'selfsufficient', 'merciless'],
 	draconicforce: ['dragonize', 'strongjaw', 'moldbreaker', 'proficient'],
 	tidaljaw: ['strongjaw', 'swiftswim', 'filter', 'proficient'],
@@ -298,7 +298,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	mountainrift: ['shellarmor', 'selfsufficient'],
 	desertrift: ['sandforce', 'sandstream', 'heavymetal'],
 	glacialmass: ['heavymetal', 'thickfat'],
-	unleashedego: ['ultraego', 'levitate', 'ragingstorm'],
+	unleashedego: ['ultraego', 'levitate'],
 	moonlithide: ['shadowshield', 'magicguard'],
 	supersweetsyrup: [],
 	naturalrecovery: ['naturalcure', 'regenerator'],
@@ -1141,7 +1141,7 @@ AbilityComponents.skyfold = ['windpower'];
 AbilityComponents.thundergod = ['static'];
 (AbilityComponents.heavyartillery ??= []).push('maximumoutput');
 
-for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion']) AbilityComponents[id].push('skyfold');
+for (const id of ['argentdevotion']) AbilityComponents[id].push('skyfold');
 
 AbilityComponents.merchantofdeath = ['frisk'];
 AbilityComponents.worldinashes = ['infiltrator'];

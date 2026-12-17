@@ -58,8 +58,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	deepbore: { name: 'Deep Bore', ...AbilityDescriptionOverrides.deepbore },
 	dreaddominion: {
 		name: 'Dread Dominion',
-		desc: "Full Hydra Bond and Moxie. Full Intimidate lowers adjacent foes' Attack by 1 on entry, respecting Substitute and normal Intimidate protections.",
-		shortDesc: 'Hydra Bond, Moxie and Intimidate.',
+		desc: "Full Hydra Bond. Full Intimidate lowers adjacent foes' Attack by 1 on entry, respecting Substitute and normal Intimidate protections.",
+		shortDesc: 'Hydra Bond + Intimidate.',
 	},
 	voidcrossing: { name: 'Void Crossing', ...AbilityDescriptionOverrides.voidcrossing },
 	mindcurrent: {
@@ -1536,7 +1536,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	ragingoverlord: {
 		name: 'Raging Overlord',
-		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass Substitute, screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
+		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
 		shortDesc:
 			'Ignores abilities/screens/defensive stages; KO splash damage; fallen allies grant bonuses. Supreme Overlord caps at 5 effective faints (1.5x power).',
 	},
@@ -1766,7 +1766,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	mourningsnow: {
 		name: 'Mourning Snow',
-		desc: "On switch-in, this Pokemon summons Hail for 8 turns, and Aurora Veil used by this Pokemon lasts 8 turns. During Hail or Snow, it heals 1/16 max HP each turn. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. It is immune to Hail damage. When another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible.",
+		desc: "On switch-in, this Pokemon summons Hail for 8 turns, and Aurora Veil used by this Pokemon lasts 8 turns. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. It is immune to Hail damage. When another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible.",
 		shortDesc:
 			'8-turn Hail/Veil; 30% frostbite; healing; hit Disable; on faint, two 1/8-HP curse ticks.',
 	},
@@ -6073,7 +6073,7 @@ AbilitiesText.heavyartillery.desc = (AbilitiesText.heavyartillery.desc || '') +
 	'and readies Full Output, even during cooldown. Neither effect stacks.' +
 	' Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.';
 
-for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion'] as const) {
+for (const id of ['argentdevotion'] as const) {
 	const entry = AbilitiesText[id];
 	if (!entry.desc?.includes('Sky Fold')) entry.desc = (entry.desc || '') + ' Sky Fold: ' + TechniqueText.skyfold.desc;
 	entry.shortDesc = ReadableAbilitySummaries[id];
@@ -6121,3 +6121,9 @@ Object.assign(AbilitiesText, EchoText);
 AbilitiesText.ironvise.shortDesc = 'Tough Claws + Decoy Pincers + Perfect Construction.';
 AbilitiesText.ironvise.desc = 'Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. ' +
 	CraftText.perfectconstruction.desc;
+
+AbilitiesText.nightmarerealm = {
+	name: 'Nightmare Realm',
+	shortDesc: 'First Dark hit per entry marks a foe for two turns of Bad Dreams and stronger Night Terror.',
+	desc: 'Once per entry, a Dark hit marks one surviving foe for two turns. Bad Dreams affects that foe even while awake, and Night Terror has 110 power against it. The mark ends if the foe switches. It does not cause sleep or change the terrain.',
+};

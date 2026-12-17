@@ -92,7 +92,19 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 		if (target.trySetStatus('psn', source, this.effect)) source.m.toxicRenewalEntry = source.m.ultraRivalryEntryToken;
 	};
 	compose('freezerburn', ['slushrush', 'levitate']);
-	compose('solarhydra', ['hydrabond', 'grassysurge']);
+	compose('solarhydra', ['grassysurge']);
+	abilities.solarhydra.onSourceAfterDamageApplied = function (damage, target, source, move) {
+		if (move.effectType !== 'Move' || damage <= 0 || source.isAlly(target) ||
+			source.m.solarEchoEntry === source.m.ultraRivalryEntryToken || move.name === 'Sunwheel' ||
+			move.multihit || move.isZ || move.isMax || move.damage || move.damageCallback || move.flags.futuremove ||
+			!['normal', 'adjacentFoe', 'any', 'randomNormal'].includes(move.target) ||
+			!this.movehasType(move, ['Grass', 'Fire'])) return;
+		source.m.solarEchoEntry = source.m.ultraRivalryEntryToken;
+		// Ability damage cannot roll secondaries, trigger drain or recursively earn echoes.
+		for (let i = 0; i < 2 && target.hp && source.hp; i++) {
+			this.damage(Math.max(1, Math.floor(damage / 5)), target, source, this.effect);
+		}
+	};
 	compose('royalsun', ['supremeoverlord', 'drought']);
 	compose('toxicbloom', ['pollenbloom', 'selfsufficient']);
 	compose('draconicforce', ['strongjaw', 'roughskin']);

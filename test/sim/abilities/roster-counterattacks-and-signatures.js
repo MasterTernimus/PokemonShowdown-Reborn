@@ -47,7 +47,7 @@ describe('Roster counterattacks and signature follow-ups', () => {
 			assert.equal(recipient.boosts[stat], -1);
 		});
 	}
-	it('preserves Sunwheel in real sunlight, then spends it once after rain replaces sun', () => {
+	it('keeps Sunwheel instant on grass after rain replaces sun', () => {
 		const [user, foe] = start('Sunflora', 'No Ability', ['solarbeam']);
 		const form = Dex.species.get('Sunflora-Mega');
 		user.formeChange(form, Dex.items.get(form.requiredItem), true);
@@ -58,10 +58,12 @@ describe('Roster counterattacks and signature follow-ups', () => {
 		assert.equal(user.m.sunwheelEntry, undefined);
 		battle.field.setWeather('raindance', foe);
 		assert(use('solarbeam', user, foe) > 0);
+		assert(use('solarbeam', user, foe) > 0);
+		battle.field.clearTerrain();
 		assert.equal(use('solarbeam', user, foe), 0);
 		assert(user.volatiles.twoturnmove);
 	});
-	it('Rainbow Field and a consumed Power Herb both preserve Sunwheel’s grassy use', () => {
+	it('Sunwheel on grass saves Power Herb for the first charge off grass', () => {
 		const [user, foe] = start('Sunflora', 'No Ability', ['solarbeam']);
 		const form = Dex.species.get('Sunflora-Mega');
 		user.formeChange(form, Dex.items.get(form.requiredItem), true);
@@ -73,9 +75,12 @@ describe('Roster counterattacks and signature follow-ups', () => {
 		battle.field.setTerrain('grassyterrain', user);
 		user.setItem('powerherb');
 		assert(use('solarbeam', user, foe) > 0);
-		assert.equal(user.item, '');
-		assert.equal(user.m.sunwheelEntry, undefined);
+		assert.equal(user.item, 'powerherb');
 		assert(use('solarbeam', user, foe) > 0);
+		assert(use('solarbeam', user, foe) > 0);
+		battle.field.clearTerrain();
+		assert(use('solarbeam', user, foe) > 0);
+		assert.equal(user.item, '');
 		assert.equal(use('solarbeam', user, foe), 0);
 	});
 	it('Caustic Chamber rewards alternating successful categories and preserves the charge through protection', () => {

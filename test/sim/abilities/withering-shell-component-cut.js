@@ -18,15 +18,15 @@ describe('Withering Shell component cut', () => {
 		battle.makeChoices('move splash', 'move tackle');
 		assert(q.side.sideConditions.stealthrock);
 		assert(!q.volatiles.disable);
-		assert.deepEqual(AbilityComponents.witheringshell, ['crumblingshell', 'raindish', 'stickyhold']);
+		assert.deepEqual(AbilityComponents.witheringshell, ['crumblingshell']);
 	});
-	it('keeps rain recovery', () => {
+	it('does not recover in rain', () => {
 		const [p] = start('Withering Shell');
 		battle.field.setWeather('raindance', p);
 		p.hp = Math.floor(p.maxhp / 2);
 		const before = p.hp;
 		battle.makeChoices('move splash', 'move splash');
-		assert.equal(p.hp, before + Math.floor(p.maxhp / 16));
+		assert.equal(p.hp, before);
 	});
 	for (const ability of ['Withering Shell', 'Cursed Body']) it(ability + ' preserves component ownership of the fainting curse', () => {
 		const [p, q] = start(ability);

@@ -41,6 +41,6 @@ describe('Explicit Braviary, Mandibuzz and Scrafty Rivalry passives', () => {
 			assert.deepEqual(Dex.species.get(id).passives, ['darkaura']);
 			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Dread Dominion' });
 		}
-		assert.deepEqual(AbilityComponents.dreaddominion, ['hydrabond', 'moxie', 'intimidate']);
+		assert.deepEqual(AbilityComponents.dreaddominion, ['hydrabond', 'intimidate']);
 	});
 });

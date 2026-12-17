@@ -10,14 +10,14 @@ export const SovereignDescriptions: { [id: string]: { shortDesc: string, desc: s
 		desc: 'Sets sand for 8 turns. Includes Battle Armor and Dread Presence (Dark Aura and Unnerve). A Rock or Dark attack that damages a foe clears Reflect and Light Screen from its side after damage. Arenite Wall lasts 8 turns.',
 	},
 	frostsovereign: {
-		shortDesc: 'Eight turns of hail. Rimebark + Filter. First Grass/Ice hit lowers Speed.',
-		desc: "Sets hail for 8 turns. Includes Rimebark (Thick Fat and Ice Body) and Filter. Each entry, the first Grass or Ice attack that damages opposing HP lowers each foe it hits by one Speed stage. Aurora Veil lasts 8 turns.",
+		shortDesc: 'Eight turns of hail. Rimebark. First Grass/Ice hit lowers Speed.',
+		desc: "Sets hail for 8 turns. Includes Rimebark (Thick Fat and Ice Body). Each entry, the first Grass or Ice attack that damages opposing HP lowers each foe it hits by one Speed stage. Aurora Veil lasts 8 turns.",
 	},
 };
 export const NativeStormDescription = { passive: 'noguard', ...SovereignDescriptions.stormsovereign };
 export const SovereignPairs = {
 	sandsovereign: ['battlearmor', 'dreadpresence'],
-	frostsovereign: ['rimebark', 'filter'],
+	frostsovereign: ['rimebark'],
 	stormsovereign: ['updraft', 'infiltrator'],
 };
 

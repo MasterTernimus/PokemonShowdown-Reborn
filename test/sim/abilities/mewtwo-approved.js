@@ -34,8 +34,9 @@ describe('Approved Mewtwo package', () => {
 			H: 'Unbound Will',
 		});
 		for (const id of ['mewtwo', 'mewtwomegax', 'mewtwomegay'])
-			assert.deepEqual(Dex.species.get(id).passives, ['absolutepressure']);
+			assert.deepEqual(Dex.species.get(id).passives, [id === 'mewtwo' ? 'absolutepressure' : 'psychicpressure']);
 		const c = require('../../../dist/data/mewtwo-approved').MewtwoComponents;
+		assert.deepEqual(c.psychicpressure, ['pressure', 'innerfocus', 'insomnia']);
 		assert.deepEqual(c.absolutepressure, ['pressure', 'innerfocus', 'insomnia', 'moldbreaker']);
 	});
 	it('entry shield absorbs attacks, spills excess to HP and ignores indirect damage', () => {

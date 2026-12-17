@@ -54,14 +54,14 @@ describe('Mourning Snow earned frostbite', () => {
 			assert.deepEqual(m.secondaries, original.secondaries);
 		}
 	});
-	it('keeps Hail/Snow healing but performs no passive frostbite rolls', () => {
+	it('has no residual weather healing or passive frostbite rolls', () => {
 		const [p, t] = setup();
 		for (const weather of ['hail', 'snow']) {
 			battle.field.weather = weather;
 			p.hp -= 100;
 			const hp = p.hp;
 			battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
-			assert(p.hp > hp);
+			assert.equal(p.hp, hp);
 			assert.equal(t.status, '');
 		}
 	});

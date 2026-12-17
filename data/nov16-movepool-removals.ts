@@ -1,3 +1,6 @@
+export const DarkVoidUsers: ReadonlySet<string> = new Set([
+	'darkrai', 'darkraimega', 'dusknoir', 'dusknoirmega', 'mismagius', 'mismagiusmega',
+]);
 export const MysticalPowerUsers: ReadonlySet<string> = new Set(['uxie', 'mesprit', 'azelf', 'golduck']);
 
 /** Approved species removals, including their existing combat and cosmetic variants. */

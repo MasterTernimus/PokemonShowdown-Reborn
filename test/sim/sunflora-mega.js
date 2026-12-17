@@ -19,22 +19,23 @@ describe('Sunflora-Mega', () => {
 		return battle.p1.active[0];
 	}
 	it('lowers base defenses and Mega Evolves with the requested profile and Grassy Surge', () => {
-		assert.deepEqual(Dex.species.get('Sunflora').baseStats, { hp: 95, atk: 55, def: 75, spa: 125, spd: 90, spe: 30 });
+		assert.deepEqual(Dex.species.get('Sunflora').baseStats, { hp: 90, atk: 60, def: 70, spa: 120, spd: 85, spe: 45 });
 		const sunflora = setup();
 		assert.equal(sunflora.species.name, 'Sunflora-Mega');
-		assert.deepEqual(sunflora.species.baseStats, { hp: 95, atk: 70, def: 105, spa: 155, spd: 115, spe: 30 });
+		assert.deepEqual(sunflora.species.baseStats, { hp: 90, atk: 70, def: 95, spa: 150, spd: 105, spe: 60 });
 		assert.deepEqual(sunflora.species.types, ['Grass', 'Fire']);
 		assert.equal(sunflora.ability, 'solarhydra');
 		assert.equal(battle.field.terrain, 'grassyterrain');
 	});
-	it('uses Hydra Bond three-hit attacks with a separate Solar Bud passive', () => {
+	it('uses single attacks and two echoes with a separate Solar Bud passive', () => {
 		const sunflora = setup();
 		assert.deepEqual(sunflora.getPassives(), ['solarbud']);
 		const spa = sunflora.getStat('spa');
 		battle.field.setWeather('sunnyday', sunflora);
 		assert.equal(sunflora.getStat('spa'), spa);
 		battle.makeChoices('move energyball', 'move splash');
-		assert(battle.log.some(line => line.includes('|-hitcount|p2a: Blissey|3')));
+		assert(!sunflora.hasAbility('hydrabond'));
+		assert.equal(battle.getDebugLog().split('\n').filter(line => line.includes('|-damage|p2a: Blissey')).length, 3);
 	});
 	it('charges Solar Bud in sun, then cures and heals once after a damaging Grass hit', () => {
 		const sunflora = setup();

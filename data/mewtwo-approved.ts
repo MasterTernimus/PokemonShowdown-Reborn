@@ -2,6 +2,7 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 import { skipPassiveComponent } from './passive-ability-cleanup';
 
 export const MewtwoComponents = {
+	psychicpressure: ['pressure', 'innerfocus', 'insomnia'],
 	absolutepressure: ['pressure', 'innerfocus', 'insomnia', 'moldbreaker'],
 	perfectedgenome: ['adaptability', 'unnerve'],
 	mindmirror: ['opportunist'],
@@ -11,6 +12,11 @@ export const MewtwoComponents = {
 };
 
 export const MewtwoDescriptions = {
+	psychicpressure: {
+		name: 'Psychic Pressure',
+		shortDesc: 'Pressure + Inner Focus + Insomnia. A 1/3 HP shield and one return to base form.',
+		desc: 'Pressure, Inner Focus and Insomnia. Entry and Mega Evolution refill a shield worth 1/3 HP against attacks. Once per battle, a knockout restores base Mewtwo at half HP with a fresh shield.',
+	},
 	absolutepressure: {
 		name: 'Absolute Pressure',
 		shortDesc:
@@ -61,7 +67,7 @@ export function installMewtwo(abilities: AbilityDataTable) {
 			a[id][key] = function (this: Battle, ...args: any[]) {
 				if (skipPassiveComponent(this, this.effectState.target, id)) return;
 				if (
-					this.effectState.speciesPassive === 'absolutepressure' &&
+					['absolutepressure', 'psychicpressure'].includes(this.effectState.speciesPassive) &&
 					a[id].flags.breakable &&
 					this.suppressingAbility(this.effectState.target, a[id])
 				)
@@ -107,12 +113,22 @@ export function installMewtwo(abilities: AbilityDataTable) {
 			return damage - absorbed;
 		},
 	};
-	for (const [key, callback] of Object.entries(a.absolutepressure)) {
-		if (!key.startsWith('on') || typeof callback !== 'function') continue;
-		a.absolutepressure[key] = function (this: Battle, ...args: any[]) {
-			if (skipPassiveComponent(this, this.effectState.target, 'absolutepressure')) return;
-			return callback.apply(this, args);
-		};
+	a.psychicpressure = {
+		...a.absolutepressure, name: 'Psychic Pressure', num: 36182,
+		onSwitchIn(this: Battle, pokemon: Pokemon) {
+			a.pressure.onStart.call(this, pokemon);
+			refillMewtwoShield(this, pokemon);
+		},
+	};
+	delete a.psychicpressure.onModifyMove;
+	for (const passive of ['absolutepressure', 'psychicpressure']) {
+		for (const [key, callback] of Object.entries(a[passive])) {
+			if (!key.startsWith('on') || typeof callback !== 'function') continue;
+			a[passive][key] = function (this: Battle, ...args: any[]) {
+				if (skipPassiveComponent(this, this.effectState.target, passive)) return;
+				return callback.apply(this, args);
+			};
+		}
 	}
 	a.perfectedgenome = {
 		...a.adaptability,

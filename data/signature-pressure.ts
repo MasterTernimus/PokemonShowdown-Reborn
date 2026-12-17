@@ -161,6 +161,7 @@ function installSpiritPressure(abilities: AbilityDataTable) {
 			}
 			if (move.name !== signature) return;
 			holder.removeVolatile(ready);
+			if (id === 'enviousshadow') this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
 			this.add('-activate', holder, 'ability: ' + ability.name);
 			if (id === 'wraithprocession') {
 				this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
@@ -175,7 +176,8 @@ function installSpiritPressure(abilities: AbilityDataTable) {
 				this.add('-unboost', target, stat, 1, '[from] ability: Envious Shadow');
 				this.boost({ [stat]: 1 }, holder, holder, this.effect);
 			} else if (target.hp) {
-				this.boost({ spa: -1 }, target, holder, this.effect);
+				const stat = target.getStat('atk') >= target.getStat('spa') ? 'atk' : 'spa';
+				this.boost({ [stat]: -1 }, target, holder, this.effect);
 			}
 		};
 	}
@@ -489,7 +491,7 @@ function installAttackSequence(
 			const victims = (move as PressureAttack).signatureVictims;
 			const foe = victims && Array.from(victims).find(p => p.hp && p.isActive);
 			if (foe) {
-				this.add('-activate', holder, 'ability: Heart of the Furnace', '[of] ' + foe);
+				this.add('-activate', holder, 'ability: Heart of the Furnace', '[of] ' + foe.toString());
 				if ((move as PressureAttack).meltdownBurned?.has(foe)) {
 					for (const screen of ['reflect', 'lightscreen', 'auroraveil']) {
 						foe.side.removeSideCondition(screen);

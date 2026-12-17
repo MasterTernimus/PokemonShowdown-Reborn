@@ -42,7 +42,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 			const before = { ...t.boosts };
 			const m = hit(p, t, 'tackle');
 			assert.deepEqual(t.boosts, before);
-			assert(m.ignoreAbility && m.infiltrates && m.ignoreDefensive);
+			assert(m.ignoreAbility && !m.infiltrates && m.ignoreScreens && m.ignoreDefensive);
 			assert(!p.hasAbility('battlearmor'));
 			assert.equal(battle.runEvent('CriticalHit', p, t, battle.dex.getActiveMove('tackle')), true);
 			if (ability === 'Raging Overlord') assert(p.hasAbility('supremeoverlord'));

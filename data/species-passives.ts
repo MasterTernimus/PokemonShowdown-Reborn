@@ -1031,8 +1031,9 @@ ThematicPassiveIds.add('abyssalrebirth');
 for (const id of ['meloetta', 'meloettapirouette', 'meloettaencore'])
 	SpeciesPassives[id] = Object.freeze(['serenegrace']);
 ThematicPassiveIds.add('serenegrace');
-for (const id of ['mewtwo', 'mewtwomegax', 'mewtwomegay'])
-	SpeciesPassives[id] = Object.freeze(['absolutepressure']);
+SpeciesPassives.mewtwo = Object.freeze(['absolutepressure']);
+SpeciesPassives.mewtwomegax = SpeciesPassives.mewtwomegay = Object.freeze(['psychicpressure']);
+ThematicPassiveIds.add('psychicpressure');
 ThematicPassiveIds.add('absolutepressure');
 for (const [id, passive] of Object.entries({
 	zapdos: 'springpressure',

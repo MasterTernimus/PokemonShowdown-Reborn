@@ -415,7 +415,7 @@ describe('Composite ability cleanup', () => {
 			apexpredator: ['windrider', 'toughclaws'],
 			alloycore: ['magicguard', 'selfsufficient', 'stalwart'],
 			ancientbloom: ['pollenbloom', 'friendguard'],
-			astralcore: ['starlens', 'illuminate', 'misalignedstars', 'anticipation', 'victorystar'],
+			astralcore: ['starlens', 'illuminate', 'misalignedstars', 'anticipation'],
 			bloomingsun: ['flowerveil'],
 			celestialheart: ['soulheart', 'friendguard', 'serenegrace'],
 			doomwarning: ['magicbounce', 'disastercall'],

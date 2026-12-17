@@ -93,7 +93,7 @@ describe('Mountain wind abilities and Tailwind recasts', () => {
 		assert(!battle.field.weather);
 	});
 	const riders = ['Scarecrow', 'Island Current', 'Jetstream Ballet', 'Sheltering Breeze', 'Sky Warden', 'Apex Predator'];
-	const powers = ['Rightful Exalt', 'Sky Fold', 'Void Voice', 'Envious Shadow', 'Argent Devotion'];
+	const powers = ['Rightful Exalt', 'Sky Fold', 'Argent Devotion'];
 	for (const field of mountains) {
 		for (const ability of [...riders, ...powers]) {
 			it(field + ' grants ' + ability + ' one boost per trigger, including the final weather turn', () => {

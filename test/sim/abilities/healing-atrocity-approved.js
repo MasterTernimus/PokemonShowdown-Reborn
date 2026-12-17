@@ -75,7 +75,7 @@ describe('Approved healing, PP and Atrocity components', () => {
 		it(ability + ' item removal behavior', () => {
 			const [p] = start(ability);
 			battle.makeChoices('move splash', 'move knockoff');
-			assert.equal(p.item, ability === 'Withering Shell' ? 'leftovers' : '');
+			assert.equal(p.item, '');
 		});
 	it('Atrocity is grounded and keeps the normal Dragon Rush accuracy and crit ratio', () => {
 		const [p] = start('Atrocity');

@@ -762,11 +762,11 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Cannot be suppressed; weather attacks 1.5x; clear damage halved; Psychic/Dark choose type.',
 	},
 	ragingstorm: {
-		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass Substitute, screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Neutralizing Gas suppresses this ability.',
+		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Neutralizing Gas suppresses this ability.',
 		shortDesc: 'Ignores abilities/screens/defensive stages; half priority damage; KO splash damage.',
 	},
 	ragingoverlord: {
-		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass Substitute, screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk.',
+		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk.',
 		shortDesc:
 			'Ignores abilities/screens/defensive stages; KO splash damage; fallen allies grant bonuses.',
 	},
@@ -998,9 +998,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Normal moves become Fairy with 1.2x power; suppresses weather; half contact damage, double Fire damage.',
 	},
 	mourningsnow: {
-		desc: "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. During Hail or Snow, it heals 1/16 max HP each turn. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. It is immune to Hail damage. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible.",
+		desc: "On entry, it summons Hail for 8 turns, and Aurora Veil used by it lasts 8 turns. Its damaging moves of any type gain an additional 30% chance to inflict frostbite, preserving their effects; this does not require weather. In Free-for-All only, when another Pokemon faints, it restores 1/8 max HP, or 1/4 if the faint was caused by an Ice move, Hail, Snow, or Curse. When it faints, active foes are cursed for two end-of-turn ticks of 1/8 max HP each, then the curse ends. Damaging hits disable the attacker's move when possible.",
 		shortDesc:
-			'8-turn Hail/Veil; frostbite and Disable; snow healing; FFA faint healing; two-turn faint Curse.',
+			'8-turn Hail/Veil; frostbite and Disable; FFA faint healing; two-turn faint Curse.',
 	},
 	venombastion: {
 		desc: 'Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move. Once per turn, a poisoned foe that damages it loses one stage of its higher offensive stat. No separate Bug power boost, Merciless or Self Sufficient.',
@@ -3422,7 +3422,7 @@ AbilityDescriptionOverrides.apexbond = {
 };
 
 AbilityDescriptionOverrides.ragingoverlord = {
-	desc: 'Moves ignore bypassable opposing abilities. Attacks bypass Substitute, screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
+	desc: 'Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
 	shortDesc:
 		'Ignores abilities/screens/defensive stages; KO splash damage; fallen allies grant bonuses. Supreme Overlord caps at 5 effective faints (1.5x power).',
 };
@@ -5110,11 +5110,10 @@ AbilityDescriptionOverrides.ironmaiden.desc =
 AbilityDescriptionOverrides.siegegrip.desc =
 	AbilityDescriptionOverrides.moldbreaker.desc + ' ' + LightPinsirDescriptions.siegegrip.desc;
 AbilityDescriptionOverrides.astralcore = {
-	shortDesc: 'Star Lens + Misaligned Stars + Victory Star.',
+	shortDesc: 'Star Lens + Misaligned Stars.',
 	desc: [
 		AbilityDescriptionOverrides.starlens.desc,
 		AbilityDescriptionOverrides.misalignedstars.desc,
-		'Victory Star gives the user and its allies 1.1× accuracy. Foes take 1.5× damage on New World and Starlight Arena.',
 	].join(' '),
 };
 
@@ -5123,7 +5122,7 @@ Object.assign(AbilityDescriptionOverrides, November16BalanceDescriptions);
 import { starsCompositeIds } from './ability-components';
 const compactStarEffects: Record<string, string> = {
 	cursedmarionette: 'First status hit per foe each entry curses it; 1.3× damage to cursed foes.',
-	mourningsnow: 'Hail and Veil; frostbite, Disable, snow healing, FFA KO healing and faint Curse.',
+	mourningsnow: 'Hail and Veil; frostbite, Disable, FFA KO healing and faint Curse.',
 };
 for (const [id, part, name] of [
 	...starsCompositeIds.map(ability => [ability, 'misalignedstars', 'Misaligned Stars']),

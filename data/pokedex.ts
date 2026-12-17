@@ -25909,3 +25909,36 @@ Pokedex.cofagrigus.abilities![0] = "King's Curse";
 Pokedex.laprasazzy.abilities = { ...Pokedex.lapras.abilities! };
 Pokedex.sandslashalt.abilities = { ...Pokedex.sandslash.abilities! };
 Pokedex.mimikyubusted.abilities = { ...Pokedex.mimikyu.abilities! };
+
+// Approved base, Mega and cosmetic spreads, in standard stat order.
+const balanceSpreads: Record<string, number[]> = {
+	mightyena: [85, 105, 75, 75, 75, 100],
+	mightyenamega: [85, 130, 100, 85, 95, 120],
+	medicham: [75, 85, 75, 60, 75, 80],
+	medichammega: [75, 100, 95, 85, 85, 110],
+	beedrill: [65, 105, 50, 45, 80, 110],
+	beedrillmega: [65, 150, 60, 45, 80, 155],
+	dustox: [85, 50, 85, 75, 115, 80],
+	beautifly: [75, 50, 75, 115, 75, 105],
+	furret: [90, 105, 70, 45, 75, 105],
+	mothim: [80, 60, 60, 120, 60, 110],
+	corsola: [85, 55, 100, 105, 120, 30],
+	corsolaalt: [85, 55, 100, 105, 120, 30],
+	magcargo: [90, 50, 135, 110, 95, 30],
+	azumarill: [100, 55, 95, 90, 95, 55],
+	chatot: [80, 70, 60, 105, 65, 110],
+	kecleon: [85, 105, 85, 50, 125, 50],
+	diggersby: [90, 56, 90, 50, 90, 79],
+	sunflora: [90, 60, 70, 120, 85, 45],
+	sunfloramega: [90, 70, 95, 150, 105, 60],
+	mightyenadeso: [85, 105, 75, 75, 75, 100],
+	mightyenagrim: [85, 105, 75, 75, 75, 100],
+	mightyenamegagrim: [85, 130, 100, 85, 95, 120],
+};
+for (const [id, [hp, atk, def, spa, spd, spe]] of Object.entries(balanceSpreads)) {
+	Pokedex[id as ID].baseStats = { hp, atk, def, spa, spd, spe };
+}
+Pokedex.dustox.abilities.H = 'Shield Dust';
+Pokedex.furret.abilities!.H = 'Frisk';
+Pokedex.sunflora.abilities!.H = 'Chlorophyll';
+Pokedex.darkraimega.abilities = { 0: 'Nightmare Realm' };

@@ -85,7 +85,7 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "+20% power per allied faint, up to 2x; heals 5% HP per opposing faint.",
 	},
 	"ragingstorm": {
-		"desc": "Moves ignore bypassable abilities, Substitute, screens and defensive stages and gain one critical-hit stage. Incoming priority attack damage is halved. Immune to hail damage. Move KOs deal 60% of the last hit's damage to other foes. Neutralizing Gas suppresses this ability.",
+		"desc": "Moves ignore bypassable abilities, screens and defensive stages and gain one critical-hit stage. Incoming priority attack damage is halved. Immune to hail damage. Move KOs deal 60% of the last hit's damage to other foes. Neutralizing Gas suppresses this ability.",
 		"shortDesc": "bypasses screens/defensive stages; priority resistance and KO splash.",
 	},
 	"wickedsnare": {
@@ -133,8 +133,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "If Morpeko, it changes between Belly and Hangry Mode at the end of each turn.",
 	},
 	"dreaddominion": {
-		"desc": "Hydra Bond and Moxie. Intimidate lowers adjacent foes' Attack by 1 on entry, respecting Substitute and normal Intimidate protections.",
-		"shortDesc": "Hydra Bond, Moxie and Intimidate.",
+		"desc": "Hydra Bond. Intimidate lowers adjacent foes' Attack by 1 on entry, respecting Substitute and normal Intimidate protections.",
+		"shortDesc": "Hydra Bond + Intimidate.",
 	},
 	"sweetresonance": {
 		"desc": "On entry, lowers adjacent foes’ evasion by 1. Prevents item removal. Attackers are Embargoed for 5 turns after hitting it. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Eligible single-target attacks hit three times. In singles and doubles, native variable multi-hit moves use their maximum hit count, keeping native per-hit accuracy and damage. Remaining native hits can continue into another living opposing active Pokemon after a KO at 70% damage. Excludes non-FFA spread, charge, delayed, Z/Max and extra-hit-barred moves. Follow-ups deal 30% damage, retargeting another living opposing active Pokemon after a KO. In FFA, single-target moves hit all foes at 1.3x power; spread moves hit all foes three times with 30% follow-ups. Full-power spread stays full power. Moves have 1.2x power on Dragon's Den. Entry: gives the first adjacent ally Dragon Cheer. Flower Garden entry also lowers foes' Defense and Sp. Def at stage 3+, Attack and Sp. Atk at stage 4+, and Speed and accuracy at stage 5, all by 1; Substitute blocks these entry drops. Misty Terrain entry lowers its own accuracy by 1.",

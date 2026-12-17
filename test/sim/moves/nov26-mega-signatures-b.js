@@ -42,11 +42,11 @@ describe('Mega signatures from Last Blossom to Echo Break', () => {
 			assert.equal(user.moveSlots[0].id, sig.base);
 		});
 	}
-	it('gives Thrash Water STAB and respects Raging Storm’s rampage exemption', () => {
+	it('gives Thrash Water STAB and keeps its rampage lock without Raging Storm', () => {
 		const { user, target } = setup('gyaradosmega');
 		const move = use('thrash', user, target);
 		assert.deepEqual([move.type, move.basePower], ['Water', 145]);
-		assert(!user.volatiles.lockedmove);
+		assert(user.volatiles.lockedmove);
 		assert.equal(Dex.moves.get('riptiderampage').self.volatileStatus, 'lockedmove');
 		assert(user.hasType('Water'));
 	});

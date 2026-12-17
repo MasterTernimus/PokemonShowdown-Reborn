@@ -7,9 +7,10 @@ const strict = 'gen9doublesrockyfield@@@Obtainable Moves';
 const partner = '\n\nPikachu\nAbility: Static\n- Protect';
 describe('Revival support and Typhlosion coverage boundaries', () => {
 	for (const species of ['Meowstic', 'Meowstic-F']) {
-		it(species + ' can legally select Revival Blessing', () => {
+		it(species + ' cannot select Revival Blessing', () => {
 			const ability = Dex.species.get(species).abilities[0];
-			assert.equal(TeamValidator.get(strict).validateTeam(Teams.import(species + '\nAbility: ' + ability + '\n- Revival Blessing' + partner)), null);
+			const errors = TeamValidator.get(strict).validateTeam(Teams.import(species + '\nAbility: ' + ability + '\n- Revival Blessing' + partner));
+			assert(errors?.some(e => e.includes('Revival Blessing')));
 		});
 	}
 	for (const species of ['Typhlosion', 'Typhlosion-Hisui']) {
@@ -34,8 +35,8 @@ describe('Revival support and Typhlosion coverage boundaries', () => {
 		for (const id of ['roselia', 'budew', 'espurr', 'roserade', 'roserademega', 'roseradeaevian']) assert(!Dex.species.getFullLearnset(id).some(e => e.learnset.revivalblessing), id);
 		for (const id of ['cyndaquil', 'quilava']) assert(Dex.species.getFullLearnset(id).some(e => e.learnset.wildcharge), id);
 	});
-	it('lets the matching Megas inherit Revival Blessing', () => {
-		for (const id of ['meowsticmmega', 'meowsticfmega']) assert(Dex.species.getFullLearnset(id).some(e => e.learnset.revivalblessing), id);
+	it('prevents the matching Megas inheriting Revival Blessing', () => {
+		for (const id of ['meowsticmmega', 'meowsticfmega']) assert(!Dex.species.getFullLearnset(id).some(e => e.learnset.revivalblessing), id);
 	});
 	it('preserves permissive format rules rather than introducing move bans', () => assert(!Dex.formats.getRuleTable(Dex.formats.get('gen9doublesrockyfield')).has('obtainablemoves')));
 });

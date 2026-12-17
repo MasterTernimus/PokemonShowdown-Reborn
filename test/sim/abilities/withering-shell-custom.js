@@ -15,12 +15,12 @@ describe('Withering Shell custom effects', () => {
 		for (const name of ['Corsola', 'Corsola-Alt']) {
 			const species = Dex.species.get(name);
 			assert.deepEqual(species.types, ['Water', 'Rock']);
-			assert.deepEqual(species.baseStats, { hp: 95, atk: 55, def: 100, spa: 120, spd: 130, spe: 30 });
+			assert.deepEqual(species.baseStats, { hp: 85, atk: 55, def: 100, spa: 105, spd: 120, spe: 30 });
 			assert.deepEqual(species.abilities, { 0: 'Withering Shell', 1: 'Perish Body', H: 'Lightning Rod' });
 		}
 	});
 
-	it('combines Crumbling Shell, Rain Dish and Sticky Hold with passive Natural Recovery', () => {
+	it('combines Crumbling Shell with passive Natural Recovery', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame', preview: true }, [[
 			{ species: 'Corsola-Alt', ability: 'Withering Shell', moves: ['splash'] },
 		], [
@@ -31,8 +31,8 @@ describe('Withering Shell custom effects', () => {
 		assert(corsola.hasAbility('crumblingshell'));
 		assert.deepEqual(corsola.getPassives(), ['naturalrecovery']);
 		assert(corsola.hasAbilityOrPassive('naturalrecovery'));
-		assert(corsola.hasAbility('raindish'));
-		assert(corsola.hasAbility('stickyhold'));
+		assert(!corsola.hasAbility('raindish'));
+		assert(!corsola.hasAbility('stickyhold'));
 		assert(!corsola.hasAbility('sturdy'));
 
 		battle.makeChoices('move splash', 'move tackle');

@@ -49,7 +49,7 @@ describe('Raging Storm without inherited Battle Armor', () => {
 			}
 		);
 	}
-	for (const ability of ['Raging Storm', 'Raging Overlord', 'Unleashed Ego']) {
+	for (const ability of ['Raging Storm', 'Raging Overlord']) {
 		it(
 			ability + ' loses armor identity, crit immunity, reduction, field and stat-drop rewards',
 			() => {
@@ -77,7 +77,7 @@ describe('Raging Storm without inherited Battle Armor', () => {
 				const [p, q] = setup(ability);
 				const m = Dex.getActiveMove('outrage');
 				battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, m, p, q);
-				assert(m.ignoreAbility && m.infiltrates && m.ignoreDefensive);
+				assert(m.ignoreAbility && !m.infiltrates && m.ignoreScreens && m.ignoreDefensive);
 				assert(!m.self?.volatileStatus);
 				assert.equal(battle.runEvent('ModifyCritRatio', p, q, m, 1), 2);
 				assert.equal(p.runStatusImmunity('hail'), false);

@@ -49,15 +49,8 @@ describe('Approved signature batch', () => {
 			target.side.addSideCondition(id, target);
 	}
 	it('keeps the approved base slots and Magcargo stats scoped', () => {
-		assert.deepEqual(Dex.species.get('magcargo').baseStats, {
-			hp: 95,
-			atk: 50,
-			def: 145,
-			spa: 115,
-			spd: 105,
-			spe: 30,
-		});
-		assert.equal(Dex.species.get('magcargo').bst, 540);
+		assert.deepEqual(Dex.species.get('magcargo').baseStats, { hp: 90, atk: 50, def: 135, spa: 110, spd: 95, spe: 30 });
+		assert.equal(Dex.species.get('magcargo').bst, 510);
 		assert.deepEqual(Dex.species.get('kleavor').abilities, {
 			0: 'Flint Fracture',
 			1: 'Sheer Force',

@@ -170,9 +170,9 @@ export const MegaSignaturesNov26A: Record<string, Signature> = {
 	},
 	darkraimega: {
 		base: 'darkpulse', name: 'Night Terror', num: 33223,
-		desc: '90 power, or 110 against a sleeping or drowsy foe. Retains Dark Pulse’s flinch chance.',
+		desc: '90 power, or 110 against a sleeping, drowsy or Nightmare Realm foe. Retains Dark Pulse’s flinch chance.',
 		changes: { basePower: 90, basePowerCallback(source, target) {
-			return target.status === 'slp' || target.volatiles.yawn ? 110 : 90;
+			return target.status === 'slp' || target.volatiles.yawn || target.volatiles.nightmarerealm ? 110 : 90;
 		} },
 	},
 	dianciemega: {

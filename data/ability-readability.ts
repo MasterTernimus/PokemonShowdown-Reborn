@@ -22,8 +22,8 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',
 	sacredpower: 'Normal becomes Dark (1.3x power); Dark/Ghost power 1.3x; Fairy Tale entry: +1 Sp. Def.',
-	enviousshadow: 'Sky Fold, Void Veil and Misaligned Stars. Dark/Fairy hits charge Void Volley.',
-	voidvoice: 'Sky Fold, Queenly Majesty and Void Veil. Devotion heals allies and sets Safeguard.',
+	enviousshadow: 'Void Veil + Misaligned Stars. Dark/Fairy hits charge Void Volley.',
+	voidvoice: 'Queenly Majesty + Void Veil. Devotion heals allies and sets Safeguard.',
 	forewarn: 'Reveals strongest moves; takes 20% less move damage, or 25% less from the latest warning.',
 	galewings: 'Flying: +1 priority at 75%+ HP. In effective Strong Winds: all moves +1 priority at any HP.',
 	gulpmissile: 'Surf/Dive loads a counterattack: 1/4 attacker HP plus -1 Defense or paralysis. Field variants.',
@@ -132,8 +132,8 @@ export const PlainLanguageAbilityDescriptions: Record<string, { shortDesc: strin
 		desc: 'Successfully using a status move prepares one poison retaliation. The next foe to damage it directly is poisoned if possible, even without contact. The charge lasts until it successfully poisons an attacker. Repeated status moves do not stack it; switching clears it.',
 	},
 	solarbud: {
-		shortDesc: 'End a turn in sun, then damage a foe with Grass to cure status and heal 1/8 HP. Once per switch-in.',
-		desc: 'Once each switch-in, ending a turn in active sun prepares a bud. The next Grass attack that damages a foe directly consumes it, curing the holder\'s status and restoring 1/8 base max HP. Misses, protection, immunity and Substitute-only damage preserve the bud.',
+		shortDesc: 'End a turn in sun or Grassy Terrain, then land a Grass hit to cure status and heal 1/8 HP.',
+		desc: 'Once each switch-in, ending a turn in active sun or on Grassy Terrain prepares a bud. The next Grass attack that damages a foe directly consumes it, curing the holder\'s status and restoring 1/8 base max HP. Misses, protection, immunity and Substitute-only damage preserve the bud.',
 	},
 	openingoverture: {
 		shortDesc: 'First successful sound move each switch-in starts 3-turn Tailwind.',

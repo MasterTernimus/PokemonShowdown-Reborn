@@ -110,6 +110,7 @@ SignaturePassiveComponents.abyssalrebirth = ['levitate', 'hydrabond'];
 for (const gift of ['giftofknowledge', 'giftofemotion', 'giftofwill'])
 	SignaturePassiveComponents[gift] = ['levitate'];
 
+SignaturePassiveComponents.psychicpressure = ['pressure', 'innerfocus', 'insomnia'];
 SignaturePassiveComponents.absolutepressure = ['pressure', 'innerfocus', 'insomnia', 'moldbreaker'];
 
 SignaturePassiveComponents.springpressure = ['static', 'pressure'];

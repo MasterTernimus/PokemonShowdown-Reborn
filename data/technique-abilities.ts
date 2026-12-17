@@ -262,9 +262,16 @@ export function installTechniques(abilities: AbilityDataTable) {
 		},
 		onSideConditionStart: wind.onSideConditionStart, onTryHit: wind.onTryHit, onResidual: wind.onResidual,
 	};
-	// Preserve the Mega's original handlers, including Void Volley's charge and Misaligned Stars.
+	// Only Mega Z retains the base form's stored guard and counterattack.
+	for (const id of ['voidvoice', 'enviousshadow'] as const) {
+		const start = abilities[id].onStart;
+		abilities[id].onStart = function (holder) {
+			for (const state of ['distortedspace', 'skyfoldguard', 'skyfoldspent']) holder.removeVolatile(state);
+			start?.call(this, holder);
+		};
+	}
 	const fold = abilities.skyfold;
-	for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion'] as const) {
+	for (const id of ['argentdevotion'] as const) {
 		const original = abilities[id];
 		abilities[id] = {
 			...original,

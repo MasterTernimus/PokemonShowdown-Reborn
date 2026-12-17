@@ -87,9 +87,8 @@ describe('Disguise attack bypass and suppression distinction', () => {
 			it(ability + ' respects ' + field + ' component behavior', () => {
 				const [p, q] = setup('Mimikyu', ability, '', field);
 				crunch(p, q);
-				assert.equal(!!q.passiveStates.disguise?.busted, ability === 'Ultra Ego');
-				assert.equal(!!p.volatiles.curse, ability === 'Ultra Ego');
-				if (ability === 'Unleashed Ego') assert(q.hp < 1600);
+				assert.equal(!!q.passiveStates.disguise?.busted, true);
+				assert.equal(!!p.volatiles.curse, true);
 			});
 	it('preserves other cantsuppress custom protections', () => {
 		const [p, q] = setup();

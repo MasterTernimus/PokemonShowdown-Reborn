@@ -39,7 +39,7 @@ describe('Mega Pressure cycles', () => {
 		deepbore: 'drillrun', corrosiveburn: 'venoshock', crushingvenom: 'crunch',
 		perfectform: 'chistrike', titansknuckles: 'brickbreak', dynamoheart: 'thunderpunch', furnaceheart: 'flamethrower',
 		windchime: 'flashcannon', hauntedchime: 'shadowball',
-		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun',
+		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun', unleashedego: 'watergun',
 		woolyconductor: 'dragonpulse', stormfright: 'thundershock',
 		worldaxis: 'confusion', heavyartillery: 'waterpulse',
 		phalanxform: 'machpunch', familyguardian: 'tackle',
@@ -177,6 +177,7 @@ describe('Mega Pressure cycles', () => {
 			case 'expiration':
 				assert(!foe.side.sideConditions.lightscreen);
 				assert.equal(foe.volatiles.taunt.duration, 2); break;
+			case 'unleashedego': assert.equal(foe.boosts.atk, -1); assert.equal(foe.boosts.spa, -1); break;
 			case 'astralcore': assert(!sides.stealthrock); assert.equal(user.boosts.spe, 1); break;
 			case 'helios': assert.equal(foe.status, 'brn'); break;
 			case 'stormfright': assert.equal(foe.status, 'par'); break;

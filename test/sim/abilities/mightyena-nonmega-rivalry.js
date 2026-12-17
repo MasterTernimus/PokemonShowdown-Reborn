@@ -34,9 +34,9 @@ describe('Confirmed non-Mega Mightyena Rivalry scope', () => {
 			const s = Dex.species.get(id);
 			assert.deepEqual(s.passives, ['darkaura']);
 			assert.deepEqual(s.abilities, { 0: 'Dread Dominion' });
-			assert.deepEqual(s.baseStats, { hp: 90, atk: 140, def: 105, spa: 85, spd: 100, spe: 130 });
+			assert.deepEqual(s.baseStats, { hp: 85, atk: 130, def: 100, spa: 85, spd: 95, spe: 120 });
 		}
-		assert.deepEqual(AbilityComponents.dreaddominion, ['hydrabond', 'moxie', 'intimidate']);
+		assert.deepEqual(AbilityComponents.dreaddominion, ['hydrabond', 'intimidate']);
 	});
 	it('disabled Grim forms are rejected instead of entering battle', () => {
 		for (const id of ['Mightyena-Grim', 'Mightyena-Mega-Grim'])
