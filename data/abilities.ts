@@ -3044,9 +3044,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10335,
 	},
 	phalanxform: {
-		onStart(pokemon) {
-			return this.dex.abilities.get('battlearmor').onStart?.call(this, pokemon);
-		},
 		onModifyMove(move, source, target) {
 			this.dex.abilities.get('hydrabond').onModifyMove?.call(this, move, source, target);
 		},
@@ -3065,17 +3062,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('friendguard')
 				.onAnyModifyDamage?.call(this, damage, source, target, move);
 		},
-		onSourceModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('battlearmor')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
-		},
-		onAfterEachBoost(boost, target, source, effect) {
-			return this.dex.abilities
-				.get('battlearmor')
-				.onAfterEachBoost?.call(this, boost, target, source, effect);
-		},
-		onCriticalHit: false,
 		onTrapPokemonPriority: -10,
 		onTrapPokemon(pokemon) {
 			pokemon.trapped = false;
@@ -3143,17 +3129,11 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10280,
 	},
 	patternshift: {
-		onStart(pokemon) {
-			return this.dex.abilities.get('unaware').onStart?.call(this, pokemon);
-		},
 		onPrepareHit(source, target, move) {
 			this.dex.abilities.getHandler('protean', 'onPrepareHit')?.call(this, source, target, move);
 		},
 		onResidual(pokemon) {
 			this.dex.abilities.get('shedskin').onResidual?.call(this, pokemon);
-		},
-		onAnyModifyBoost(boosts, pokemon) {
-			return this.dex.abilities.get('unaware').onAnyModifyBoost?.call(this, boosts, pokemon);
 		},
 		flags: { breakable: 1 },
 		name: 'Pattern Shift',
@@ -4565,12 +4545,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 66,
 	},
 	apexarmor: {
-		onResidual(pokemon) {
-			this.dex.abilities.get('selfsufficient').onResidual?.call(this, pokemon);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('selfsufficient').onImmunity?.call(this, type, pokemon);
-		},
 		onStart(pokemon) {
 			this.dex.abilities.get('stalwart').onStart?.call(this, pokemon);
 			if (this.field.isTerrain('fairytaleterrain')) {
@@ -7164,16 +7138,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifyMove(move, pokemon, target) {
 			this.dex.abilities.get('stalwart').onModifyMove?.call(this, move, pokemon, target);
 		},
-		onResidual(pokemon) {
-			this.dex.abilities.get('selfsufficient').onResidual?.call(this, pokemon);
-		},
 		onDamage(damage, target, source, effect) {
 			return this.dex.abilities
 				.get('magicguard')
 				.onDamage?.call(this, damage, target, source, effect);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('selfsufficient').onImmunity?.call(this, type, pokemon);
 		},
 		flags: { breakable: 1 },
 		name: 'Alloy Core',
@@ -7220,14 +7188,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10100,
 	},
 	sacrededge: {
-		onStart(pokemon) {
-			const healAmount = this.field.isTerrain('fairytaleterrain') ? 3 : 4;
-			for (const ally of pokemon.adjacentAllies()) {
-				if (!ally.hp || ally.fainted) continue;
-				this.add('-message', `${pokemon.name} shared its mead with ${ally.name}!`);
-				this.heal(ally.baseMaxhp / healAmount, ally, pokemon);
-			}
-		},
 		onModifyMove(move, source, target) {
 			this.dex.abilities.get('dualwield').onModifyMove?.call(this, move, source, target);
 		},
@@ -8695,11 +8655,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('ironfist')
 				.onBasePower?.call(this, basePower, source, target, move);
 		},
-		onSourceModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('filter')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
-		},
 		onModifyMove(move) {
 			if (move.category === 'Status') return;
 			if (!move.secondaries) move.secondaries = [];
@@ -8829,13 +8784,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	irondominion: {
 		onStart(pokemon) {
 			this.add('-ability', pokemon, 'Iron Dominion');
-			const healAmount = this.field.isTerrain('fairytaleterrain') ? 3 : 4;
-			for (const ally of pokemon.adjacentAllies()) {
-				if (pokemon.getPassives().includes('swornduty')) break;
-				if (!ally.hp || ally.fainted) continue;
-				this.add('-message', `${pokemon.name} shared its mead with ${ally.name}!`);
-				this.heal(ally.baseMaxhp / healAmount, ally, pokemon);
-			}
 			if (
 				this.field.isTerrain('fairytaleterrain') &&
 				!pokemon.abilityState.ironDominionFairyTaleBoosted
@@ -8920,7 +8868,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	treasuretitan: {
 		onStart(pokemon) {
 			this.dex.abilities.get('heavymetal').onStart?.call(this, pokemon);
-			this.dex.abilities.get('intimidate').onStart?.call(this, pokemon);
 		},
 		onModifyWeight(weighthg, pokemon) {
 			return this.dex.abilities.get('heavymetal').onModifyWeight?.call(this, weighthg, pokemon);
@@ -8935,9 +8882,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			return this.dex.abilities
 				.get('heavymetal')
 				.onDamage?.call(this, damage, target, source, effect);
-		},
-		onSourceModifyDamage(damage, source, target, move) {
-			if (target.getMoveHitData(move).typeMod > 0) return this.chainModify(0.75);
 		},
 		onTryHit(target, source, move) {
 			if (target !== source && this.movehasType(move, 'Ground')) {
@@ -8982,11 +8926,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('strongjaw')
 				.onBasePower?.call(this, basePower, attacker, defender, move);
 		},
-		onSourceModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('solidrock')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
-		},
 		flags: { breakable: 1 },
 		name: 'War Ship',
 		rating: 4,
@@ -9018,7 +8957,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onResidual(pokemon) {
 			this.dex.abilities.get('steamengine').onResidual?.call(this, pokemon);
-			this.dex.abilities.get('selfsufficient').onResidual?.call(this, pokemon);
 			if (this.effectState.furnaceDamageTurn !== this.turn) return;
 			for (const target of pokemon.foes()) {
 				if (!target || target.fainted || isImmuneToAbilityChip(target, 'Fire')) continue;
@@ -9157,21 +9095,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidual(pokemon) {
 			return this.dex.abilities.get('wellbakedbody').onResidual?.call(this, pokemon);
 		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('thickfat').onImmunity?.call(this, type, pokemon);
-		},
-		onSourceModifyAtkPriority: 6,
-		onSourceModifyAtk(atk, attacker, defender, move) {
-			return this.dex.abilities
-				.get('thickfat')
-				.onSourceModifyAtk?.call(this, atk, attacker, defender, move);
-		},
-		onSourceModifySpAPriority: 5,
-		onSourceModifySpA(spa, attacker, defender, move) {
-			return this.dex.abilities
-				.get('thickfat')
-				.onSourceModifySpA?.call(this, spa, attacker, defender, move);
-		},
 		onStart(pokemon) {
 			return this.dex.abilities.get('gluttony').onStart?.call(this, pokemon);
 		},
@@ -9297,11 +9220,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (move.flags['bite']) modifier *= 1.5;
 			// Proficient is supplied solely by the existing form passive.
 			if (modifier !== 1) return this.chainModify(modifier);
-		},
-		onSourceModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('filter')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
 		},
 		flags: { breakable: 1 },
 		name: 'Tidal Jaw',
@@ -12574,12 +12492,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('hydrabond')
 				.onBasePower?.call(this, basePower, source, target, move);
 		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('selfsufficient').onImmunity?.call(this, type, pokemon);
-		},
-		onResidual(pokemon) {
-			return this.dex.abilities.get('selfsufficient').onResidual?.call(this, pokemon);
-		},
 		flags: { breakable: 1 },
 		name: 'Sweet Resonance',
 		rating: 4.5,
@@ -12662,7 +12574,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	phantombarrage: {
 		onModifyMove(move, pokemon, target) {
-			move.infiltrates = true;
 			if (['dragondarts', 'gmaxspiritvolley'].includes(move.id)) {
 				if (pokemon.getStat('spa', false, true) > pokemon.getStat('atk', false, true)) {
 					move.category = 'Special';
@@ -14366,7 +14277,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onBasePowerPriority: 19,
 		onBasePower(basePower, attacker, defender, move) {
 			if (move.category !== 'Status' && (move.flags['pulse'] || move.flags['bullet'])) {
-				return this.chainModify(2);
+				return this.chainModify((move as ActiveMove & { fullOutput?: boolean }).fullOutput ? 2 : 1.75);
 			}
 		},
 		onModifyMove(move, pokemon, target) {
@@ -16551,12 +16462,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			return this.dex.abilities
 				.get('secondwind')
 				.onDamage?.call(this, damage, target, source, effect);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('selfsufficient').onImmunity?.call(this, type, pokemon);
-		},
-		onResidual(pokemon) {
-			return this.dex.abilities.get('selfsufficient').onResidual?.call(this, pokemon);
 		},
 		onModifyCritRatio(ratio, source, target, move) {
 			return this.dex.abilities.get('whiplash').onModifyCritRatio?.call(this, ratio, source, target, move);
@@ -18960,7 +18865,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('megalauncher')
 				.onBasePower?.call(this, basePower, attacker, defender, move);
 			let modifier = getDualWieldModifier(move, 1, this);
-			if (this.movehasType(move, 'Water')) modifier *= 1.2;
+			if (this.effect.id !== 'grandmarksman' && this.movehasType(move, 'Water')) modifier *= 1.2;
 			if (modifier !== 1) return this.chainModify(modifier);
 		},
 		onModifyMove(move, pokemon, target) {
@@ -27549,3 +27454,6 @@ installRevisions(Abilities);
 import { installEchoes } from './echo-abilities';
 installEchoes(Abilities);
 composeSelectedAbility(Abilities, 'ironvise', ['toughclaws', 'decoypincers', 'perfectconstruction'], true);
+
+import { applyFormText } from './form-balance-text';
+applyFormText(Abilities);

@@ -4,7 +4,7 @@ const common = require('../../common');
 let battle;
 describe('True Devotion', () => {
 	afterEach(() => battle?.destroy());
-	it('keeps its typing while using Technician and False Devotion effects', () => {
+	it('keeps its typing while using Technician and Prankster', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Roserade-Mega', ability: 'True Devotion', moves: ['watergun', 'thundershock', 'growth'] },
 			{ species: 'Mew', moves: ['splash'] },
@@ -17,7 +17,7 @@ describe('True Devotion', () => {
 		assert.equal(battle.runEvent('ModifyPriority', rose, foe, battle.dex.getActiveMove('growth'), 0), 1);
 		const move = battle.dex.getActiveMove('thundershock');
 		battle.singleEvent('ModifyMove', rose.getAbility(), rose.abilityState, move, rose);
-		assert.equal(move.secondaries[0].chance, 20);
+		assert.equal(move.secondaries[0].chance, 10);
 		battle.makeChoices('move watergun', 'move splash');
 		assert.deepEqual(rose.getTypes(), ['Grass', 'Poison']);
 		battle.makeChoices('move thundershock', 'move splash');

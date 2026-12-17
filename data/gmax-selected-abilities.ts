@@ -13,7 +13,7 @@ function finishCrushingDepths(this: Battle, source: Pokemon) {
 function finishAfterlifeGate(this: Battle, source: Pokemon) {
 	const targets: Pokemon[] = this.effectState.gateTargets || [];
 	delete this.effectState.gateTargets;
-	if (!source.hp || source.m.afterlifeCurseTurn === this.turn) return;
+	if (!source.hp || (source.m.afterlifeCurseTurn ?? -2) + 1 >= this.turn) return;
 	const target = targets.find(p => p.hp > 0 && !p.fainted && p.isActive && !p.volatiles.curse);
 	if (!target) return;
 	if (target.addVolatile('curse', source, this.dex.abilities.get('afterlifegate'))) {

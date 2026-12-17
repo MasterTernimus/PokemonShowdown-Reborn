@@ -86,14 +86,14 @@ export function installLaprasRework(abilities: AbilityDataTable) {
 		rating,
 		flags: {},
 		shortDesc:
-			'Water/Ice hits cure its active side’s status. During Aurora Veil, those attacks gain 30% power.',
-		desc: 'Water and Ice attacks have 1.3x power while its side has Aurora Veil. Once per turn, damaging a foe with either type cures major status on itself and active allies. Includes G-Max Resonance; its newly created Veil strengthens subsequent attacks.',
+			'Water/Ice hits cure its active side’s status. During Aurora Veil, those attacks gain 20% power.',
+		desc: 'Water and Ice attacks have 1.2x power while its side has Aurora Veil. Once per turn, damaging a foe with either type cures major status on itself and active allies. Includes G-Max Resonance; its newly created Veil strengthens subsequent attacks.',
 		onBasePower(power, source, target, move) {
 			if (
 				source.side.sideConditions.auroraveil &&
 				(this.movehasType(move, 'Water') || this.movehasType(move, 'Ice'))
 			)
-				return this.chainModify(1.3);
+				return this.chainModify(1.2);
 		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (

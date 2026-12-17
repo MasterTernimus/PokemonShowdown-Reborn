@@ -41,7 +41,7 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 	};
 	delete a.fortressshell.onImmunity;
 	delete a.fortressshell.onAnyCriticalHit;
-	a.fortressshell.onAllyBasePower = a.guardianpresence.onAllyBasePower;
+	delete a.fortressshell.onAllyBasePower;
 	a.fortressshell.onAnyModifyDamage = a.guardianpresence.onAnyModifyDamage;
 	delete a.burningcrown.onTryBoost;
 	delete a.burningcrown.onModifyMove;
@@ -49,7 +49,6 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 	a.burningcrown.onTryEatItem = a.berserk.onTryEatItem;
 	a.burningcrown.onAfterMoveSecondary = a.berserk.onAfterMoveSecondary;
 	a.burningcrown.onStart = function (pokemon) {
-		this.dex.abilities.get('intimidate').onStart?.call(this, pokemon);
 		this.dex.abilities.get('unboundblaze').onStart?.call(this, pokemon);
 	};
 
@@ -180,8 +179,8 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 
 export const OrdinaryComponents: { [id: string]: string[] } = {
 	guardianpresence: ['friendguard', 'powerspot'],
-	fortressshell: ['waterbarrage', 'stalwart', 'guardianpresence'],
-	burningcrown: ['intimidate', 'unboundblaze', 'levitate'],
+	fortressshell: ['waterbarrage', 'stalwart', 'friendguard'],
+	burningcrown: ['unboundblaze', 'levitate'],
 	toxicbloom: ['pollenbloom'],
 	ancientbloom: ['pollenbloom', 'friendguard'],
 	atrocity: ['unboundblaze', 'magmaarmor'],

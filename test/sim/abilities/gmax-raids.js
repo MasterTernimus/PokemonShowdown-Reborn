@@ -66,7 +66,7 @@ describe('Gigantamax raid classes', () => {
 			assert.equal(p.m.raid.charge, 0);
 			chargeRaid(p, 3);
 			assert.equal(p.m.raid.turns, 3);
-			assert.equal(p.m.raid.barrier, role === 'titan' ? 320 : 0);
+			assert.equal(p.m.raid.barrier, role === 'titan' ? 250 : 0);
 			assert(b.log.some(line => line.includes('|Raid|[role] ' + role)));
 		});
 	}
@@ -157,8 +157,9 @@ describe('Gigantamax raid classes', () => {
 		q.boosts.def = 3;
 		hit(p, q);
 		assert.equal(q.boosts.def, 3);
-		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.2);
+		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1);
 		turn();
+		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.2);
 		hit(q, p);
 		assert.equal(p.m.raid.turns, 2);
 	});
@@ -170,27 +171,27 @@ describe('Gigantamax raid classes', () => {
 		hit(t, p, 'tackle', { damage: 100 });
 		turn();
 		assert.equal(p.hp, 3000);
-		assert.equal(p.m.raid.barrier, 120);
+		assert.equal(p.m.raid.barrier, 50);
 		hit(q, p, 'tackle', { damage: 300 });
 		hit(q, p, 'tackle', { damage: 100 });
 		turn();
-		assert.equal(p.hp, 2720);
+		assert.equal(p.hp, 2650);
 		hit(q, p, 'tackle', { damage: 100 });
 		hit(t, p, 'tackle', { damage: 100 });
 		turn();
-		assert.equal(p.hp, 2645);
+		assert.equal(p.hp, 2575);
 		assert.equal(p.m.raid.cooldown, 3);
 		hit(q, p, 'tackle', { damage: 100 });
 		hit(t, p, 'tackle', { damage: 100 });
 		turn();
-		assert.equal(p.hp, 2445);
+		assert.equal(p.hp, 2375);
 	});
 	it('Titan barrier takes damage before HP, stops drops, then passes through overflow', () => {
 		const [p, q] = setup('Snorlax-Gmax');
 		chargeRaid(p, 3);
 		hit(q, p);
 		assert.equal(p.hp, 4000);
-		assert(p.m.raid.barrier > 0 && p.m.raid.barrier < 320);
+		assert(p.m.raid.barrier > 0 && p.m.raid.barrier < 250);
 		b.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
 		assert.equal(p.boosts.atk, 0);
 		p.m.raid.barrier = 1;
@@ -207,10 +208,10 @@ describe('Gigantamax raid classes', () => {
 			b.randomizer = d => d;
 			const options = { type: 'Normal', basePower: 50 };
 			hit(q, p, move, options);
-			const special = 320 - p.m.raid.barrier;
-			p.m.raid.barrier = 320;
+			const special = 250 - p.m.raid.barrier;
+			p.m.raid.barrier = 250;
 			hit(q, p, move, { ...options, id: 'tackle' });
-			const normal = 320 - p.m.raid.barrier;
+			const normal = 250 - p.m.raid.barrier;
 			assert(normal && Math.abs(special - 2 * normal) <= 2, special + ' vs ' + normal);
 		});
 	}
@@ -220,7 +221,7 @@ describe('Gigantamax raid classes', () => {
 		p.setStatus('psn', q);
 		p.addVolatile('leechseed', q);
 		hit(q, p);
-		assert.equal(p.m.raid.barrier, 500);
+		assert.equal(p.m.raid.barrier, 400);
 		assert(!p.volatiles.leechseed && !p.status);
 		hit(q, p, 'tackle', { willCrit: true });
 		assert(b.log.some(line => line.startsWith('|-crit|')));
@@ -235,11 +236,17 @@ describe('Gigantamax raid classes', () => {
 		q.side.addSideCondition('reflect', q);
 		q.side.addSideCondition('tailwind', q);
 		t.boosts.atk = 3;
+		t.boosts.spa = 2;
+		t.boosts.def = 2;
+		t.boosts.spe = 1;
 		p.hp = 1800;
 		hit(q, p);
 		assert(p.m.raid.enraged);
 		assert(!q.side.sideConditions.reflect && q.side.sideConditions.tailwind);
 		assert.equal(t.boosts.atk, 0);
+		assert.equal(t.boosts.spa, 0);
+		assert.equal(t.boosts.def, 2);
+		assert.equal(t.boosts.spe, 1);
 		hit(p, q, 'gmaxvinelash', { basePower: 60 });
 		assert.equal(q.volatiles.healblock.duration, 2);
 		assert.equal(q.boosts.spa, -1);
@@ -287,10 +294,10 @@ describe('Gigantamax raid classes', () => {
 		a.setItem('oranberry');
 		a.eatItem();
 		assert.equal(a.hp, 3020);
-		assert.equal(a.m.raid.barrier, 320);
+		assert.equal(a.m.raid.barrier, 250);
 		a.setItem('oranberry');
 		a.eatItem();
-		assert.equal(a.m.raid.barrier, 320);
+		assert.equal(a.m.raid.barrier, 250);
 	});
 	it('repairs Liquid Fortress and retains the existing component effects', () => {
 		const [p, q] = setup('Melmetal-Gmax');
@@ -299,12 +306,12 @@ describe('Gigantamax raid classes', () => {
 		p.m.raid.barrier = 200;
 		const strike = () => hit(q, p, 'metalclaw', { damage: 50, secondaries: null });
 		strike();
-		assert.equal(p.m.raid.barrier, 275);
+		assert.equal(p.m.raid.barrier, 250);
 		strike();
-		assert.equal(p.m.raid.barrier, 225);
+		assert.equal(p.m.raid.barrier, 200);
 		turn();
 		strike();
-		assert.equal(p.m.raid.barrier, 300);
+		assert.equal(p.m.raid.barrier, 250);
 		turn();
 		p.m.raid.barrier = 20;
 		strike();
@@ -383,6 +390,8 @@ describe('Gigantamax raid classes', () => {
 		chargeRaid(p, 3);
 		assert.equal(raidPower(p, q, Dex.getActiveMove('tackle')), 1.1);
 		assert(!hit(p, q, 'tackle').ignoreScreens);
+		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1);
+		turn();
 		assert.equal(raidPower(p, q, Dex.getActiveMove('gmaxchistrike')), 1.2);
 		p.hp = 2000;
 		q.hp = t.hp = 1;

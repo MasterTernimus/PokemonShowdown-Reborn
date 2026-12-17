@@ -677,7 +677,6 @@ Object.assign(SharedPassiveComponents, {
 	froststalker: ['stakeout'],
 	reapersgrip: ['unaware'],
 	streettyrant: ['shedskin'],
-	adaptivepower: ['regenerator'],
 	stormcircuit: ['elevate'],
 
 	phantomfist: ['noguard'],
@@ -719,9 +718,9 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 		desc: "Has its opposing Attack reduction and ability bypass for damaging moves. Shed Skin is supplied by the species passive with Scrafty's 1/8 HP recovery, cleansing and Dragon's Den behavior.",
 	},
 	adaptivepower: {
-		passive: 'regenerator',
+		passive: 'telepathy',
 		shortDesc: 'Huge Power and Magic Guard.',
-		desc: 'Has Huge Power and Magic Guard. Regenerator is supplied by the species passive.',
+		desc: 'Has Huge Power and Magic Guard. The species passive Telepathy protects it from allied attacks.',
 	},
 	stormcircuit: {
 		passive: 'elevate',

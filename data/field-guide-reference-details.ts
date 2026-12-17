@@ -129,7 +129,7 @@ CheckedFieldReferences.coldeclipseterrain = {
 			'On Cold Eclipse, the holder is immune to hail damage. The shared Dark-move power bonus remains 4/3×, or 0.75× under Aura Break; multiple Dark Aura users do not stack.',
 		],
 		sacrededge: [
-			'Cold Eclipse disables its Sharpness slicing-power bonus; the eligible two-hit behavior remains. On Fairy Tale, entry or Mega Evolution heals each adjacent living ally by 1/3 base max HP instead of 1/4, printing “[Pokémon] shared its mead with [ally]!” for each recipient.',
+			'Cold Eclipse disables its Sharpness slicing-power bonus; the eligible two-hit behavior remains.',
 		],
 		defragment: [
 			'Cold Eclipse no longer grants Defragment extra defensive stages; its ordinary defensive comparison still applies.',

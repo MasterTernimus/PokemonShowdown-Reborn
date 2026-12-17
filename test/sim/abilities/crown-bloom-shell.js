@@ -13,11 +13,11 @@ describe('Crown, Bloom, and Shell updates', () => {
 		battle.makeChoices('team 1', 'team 1');
 		return battle.p1.active[0];
 	}
-	it('uses Intimidate, Unbound Blaze and Levitate without White Smoke or Mold Breaker', () => {
+	it('uses Unbound Blaze and Levitate without White Smoke or Mold Breaker', () => {
 		const holder = setup('burningcrown', 'wonderguard');
 		const foe = battle.p2.active[0];
-		assert.statStage(foe, 'atk', -1);
-		for (const component of ['intimidate', 'unboundblaze', 'levitate']) assert(holder.hasAbility(component));
+		assert.statStage(foe, 'atk', 0);
+		for (const component of ['unboundblaze', 'levitate']) assert(holder.hasAbility(component));
 		battle.boost({ atk: -1 }, holder, foe, battle.dex.moves.get('growl'));
 		assert.statStage(holder, 'atk', -1);
 		battle.boost({ atk: -1 }, holder, holder, battle.dex.moves.get('superpower'));

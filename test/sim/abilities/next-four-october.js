@@ -115,9 +115,9 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 		battle.faintMessages();
 		assert(others.every((x, i) => x.hp < before[i]));
 	});
-	it('Furnace Engine keeps components and self-healing but no idle chip', () => {
+	it('Furnace Engine retains Steam Engine and Solid Rock without healing or idle chip', () => {
 		const [p, t] = setup('Furnace Engine', 'Coalossal-Gmax');
-		for (const a of ['steamengine', 'solidrock', 'selfsufficient']) assert(p.hasAbility(a), a);
+		for (const a of ['steamengine', 'solidrock']) assert(p.hasAbility(a), a);
 		assert(p.hasAbilityOrPassive('flamebody'));
 		assert(p.hasAbility('flamebody'));
 		assert.deepEqual(p.getPassives(), ['flashfire']);
@@ -125,7 +125,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 		const hp = p.hp,
 			foehp = t.hp;
 		residual(p);
-		assert(p.hp > hp);
+		assert.equal(p.hp, hp);
 		assert.equal(t.hp, foehp);
 	});
 	for (const move of ['ember', 'rockthrow'])

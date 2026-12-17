@@ -1166,3 +1166,6 @@ AbilityDisplaySummaries.astralwitchcraft = 'Punishes repeated attacks. Status an
 AbilityDisplaySummaries.bewitchingmajesty = 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura.';
 AbilityDisplaySummaries.royalscales = 'Mutable Flesh + Swift Swim + Dragonize.';
 AbilityDisplaySummaries.corrosiveburn = 'Corrosion + Venom Ignition + Mutable Flesh. Fire and Poison hits build Fever.';
+
+import { formSummaries } from './form-balance-text';
+Object.assign(AbilityDisplaySummaries, formSummaries);

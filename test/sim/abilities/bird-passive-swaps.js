@@ -27,6 +27,6 @@ describe('Corviknight and Mega Dragonite passive swaps', () => {
 	});
 	it('preserves the later approved Dragonite passive and G-Max Corviknight passive', () => {
 		assert.deepEqual(Dex.species.get('dragonite').passives, ['championscommand']);
-		assert.deepEqual(Dex.species.get('corviknightgmax').passives, ['swornduty']);
+		assert.deepEqual(Dex.species.get('corviknightgmax').passives, ['frisk']);
 	});
 });

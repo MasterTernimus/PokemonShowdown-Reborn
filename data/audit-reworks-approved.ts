@@ -6,7 +6,7 @@ export const relentlessHuntFields = [
 ];
 
 function gainsHuntPriority(field: Field, move: ActiveMove) {
-	return move.category !== 'Status' && move.basePower <= (field.isTerrain('coldeclipseterrain') ? 80 : 60);
+	return move.category !== 'Status' && move.basePower <= (field.isTerrain('coldeclipseterrain') ? 70 : 60);
 }
 
 export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: string }> = {
@@ -32,7 +32,7 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 	},
 	relentlesshunt: {
 		shortDesc: 'Rough Skin. Low-power attacks gain +1 priority and field power boosts.',
-		desc: 'Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 80 on Cold Eclipse. Priority-boosted attacks gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon’s Den.',
+		desc: 'Rough Skin. Damaging moves up to 60 base power gain +1 priority, or up to 70 on Cold Eclipse. Priority-boosted attacks gain 1.3x power in Cave, Fairy Tale, Volcanic, Crystal Cavern, Big Top, Rocky, Mountain, Snowy Mountain, New World and Dragon’s Den.',
 	},
 };
 function entry(pokemon: Pokemon, id: string) {

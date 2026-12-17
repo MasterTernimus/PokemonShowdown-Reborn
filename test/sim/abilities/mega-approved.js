@@ -169,7 +169,7 @@ describe('Approved Mega component/passive splits', () => {
 		p.setAbility('No Ability');
 		assert.equal(battle.runEvent('ModifyDamage', q, ally, Dex.getActiveMove('tackle'), 100), 100);
 		assert.equal(Dex.abilities.get('ironwill').onDamage, undefined);
-		assert(Dex.abilities.get('ironwill').onResidual);
+		assert.equal(Dex.abilities.get('ironwill').onResidual, undefined);
 		assert.equal(Dex.species.get('kangaskhan').abilities[1], 'Healer');
 	});
 	it('retains full local Cursed Body and Infiltrator in Haunting Veil', () => {

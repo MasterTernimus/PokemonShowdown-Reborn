@@ -85,7 +85,7 @@ describe('Arbok custom data', () => {
 		assert.equal(arbok.ability, 'patternshift');
 		assert(arbok.hasAbility('protean'));
 		assert(arbok.hasAbilityOrPassive('shedskin'));
-		assert(arbok.hasAbility('unaware'));
+		assert(!arbok.hasAbility('unaware'));
 	});
 
 	it('makes Mud Bomb legal for existing learnset users', () => {

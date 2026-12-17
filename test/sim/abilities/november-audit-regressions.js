@@ -20,11 +20,11 @@ describe('November audit battle regressions', () => {
 		assert.equal(p.isGrounded(), null);
 		assert.equal(p.runImmunity('Ground'), false);
 	});
-	it('starts a renamed Gmax ability only once', () => {
+	it('does not trigger Intimidate for Blazing Crown', () => {
 		battle = common.gen(8).createBattle({ gameType: 'doubles' }, [[{ species: 'Weedle', ability: 'sapsipper', moves: ['sleeptalk'] }, { species: 'Wynaut', moves: ['sleeptalk'] }], [{ species: 'Venusaur', moves: ['grasspledge'] }, { species: 'Charizard', level: 1, moves: ['firepledge'], gigantamax: true }]]);
 		battle.makeChoices('auto', 'move grasspledge +1, move firepledge +1 dynamax');
-		assert.equal(battle.log.filter(line => line.includes('|Blazing Crown|boost')).length, 1);
-		assert.equal(battle.p1.active[0].boosts.atk, 0);
+		assert.equal(battle.log.filter(line => line.includes('|Blazing Crown|boost')).length, 0);
+		assert.equal(battle.p1.active[0].boosts.atk, 1);
 	});
 	it('ignores Rowap Berry damage in Venom Pincer contact handling', () => {
 		start({ species: 'Gliscor', ability: 'Venom Pincer', item: 'Rowap Berry' }, { moves: ['swift'] });

@@ -789,6 +789,9 @@
     }
   },
   "passives": {
+    "corviknightgmax": ["frisk"],
+    "dipplingmax": ["stickyhold"],
+    "reuniclusmega": ["telepathy"],
     "hatterenegmax": ["magicbounce"],
     "mewtwomegax": ["psychicpressure"],
     "mewtwomegay": ["psychicpressure"],
@@ -1508,6 +1511,10 @@
     "emboarmegaalt": ["ultraego"]
   },
   "stats": {
+    "gardevoir": { "hp": 75, "atk": 60, "def": 75, "spa": 125, "spd": 115, "spe": 90 },
+    "gallade": { "hp": 75, "atk": 125, "def": 75, "spa": 60, "spd": 115, "spe": 90 },
+    "galladeazzy": { "hp": 75, "atk": 125, "def": 75, "spa": 60, "spd": 115, "spe": 90 },
+    "gardevoirvoidmega": { "hp": 75, "atk": 80, "def": 80, "spa": 155, "spd": 130, "spe": 120 },
     "corsolareborn": {"hp":85,"atk":55,"def":100,"spa":105,"spd":120,"spe":30},
     "mightyena": {"hp":85,"atk":105,"def":75,"spa":75,"spd":75,"spe":100},
     "mightyenamega": {"hp":85,"atk":130,"def":100,"spa":85,"spd":95,"spe":120},

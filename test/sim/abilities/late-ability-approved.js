@@ -61,7 +61,7 @@ describe('Latest field and allied ability approvals', () => {
 			const [p, a, q] = setup('Relentless Hunt');
 			battle.field.terrain = field;
 			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), power);
-			const move = Object.assign(Dex.getActiveMove('tackle'), { basePower: 80 });
+			const move = Object.assign(Dex.getActiveMove('tackle'), { basePower: 70 });
 			assert.equal(
 				battle.runEvent('ModifyPriority', p, q, move, 0),
 				field === 'coldeclipseterrain' ? 1 : 0

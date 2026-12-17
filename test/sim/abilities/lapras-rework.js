@@ -237,7 +237,7 @@ describe('Lapras songs, harbor and storm rework', () => {
 		assert.equal(m.type, 'Water');
 		assert.equal(b.runEvent('BasePower', p, t, m, 100, true), 120);
 		p.side.addSideCondition('auroraveil', p);
-		assert.equal(b.runEvent('BasePower', p, t, m, 100, true), 156);
+		assert.equal(b.runEvent('BasePower', p, t, m, 100, true), 144);
 	});
 	it('G-Max Resonance cures the active side and creates Veil for subsequent attacks', () => {
 		const [p, t] = start('Aurora Resonance', 'doubles', 'Lapras-Gmax');

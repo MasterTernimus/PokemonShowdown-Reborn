@@ -116,13 +116,12 @@ export function installDivineFavor(abilities: AbilityDataTable) {
 	} satisfies AbilityDataTable[ID];
 
 	const edge = abilities.sacrededge;
-	const start = edge.onStart!, modify = edge.onModifyMove!, power = edge.onBasePower!;
+	const modify = edge.onModifyMove!, power = edge.onBasePower!;
 	abilities.sacrededge = {
 		...edge, ...sacredFavorText,
 		onTryBoost: favor.onTryBoost,
 		onTryAddVolatile: favor.onTryAddVolatile,
 		onStart(holder) {
-			start.call(this, holder);
 			display(holder);
 		},
 		onEnd: favor.onEnd,

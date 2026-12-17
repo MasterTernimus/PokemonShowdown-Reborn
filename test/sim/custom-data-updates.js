@@ -106,7 +106,7 @@ describe('Custom battle data updates', () => {
 		}
 	});
 
-	it('should only activate Burning Crown Intimidate once per switch-in', () => {
+	it('should never activate Intimidate for Burning Crown', () => {
 		battle = common.createBattle({ formatid: 'gen9watersurface' }, [[
 			{ species: 'Qwilfish', moves: ['splash'] },
 			{ species: 'Magikarp', moves: ['splash'] },
@@ -119,14 +119,14 @@ describe('Custom battle data updates', () => {
 		const qwilfish = battle.p1.active[0];
 		const charizard = battle.p2.active[0];
 		const burningCrown = charizard.getAbility();
-		assert.equal(qwilfish.boosts.atk, -1);
+		assert.equal(qwilfish.boosts.atk, 0);
 		assert(!charizard.hasAbility('whitesmoke'));
 		battle.boost({ def: -1 }, charizard, qwilfish, Dex.moves.get('tailwhip'));
 		assert.equal(charizard.boosts.def, -1);
 		battle.singleEvent('Start', burningCrown, charizard.abilityState, charizard);
 		battle.singleEvent('Start', burningCrown, charizard.abilityState, charizard);
-		assert.equal(qwilfish.boosts.atk, -1);
-		assert.equal(battle.log.filter(line => line.startsWith('|-unboost|p1a: Qwilfish|atk|')).length, 1);
+		assert.equal(qwilfish.boosts.atk, 0);
+		assert.equal(battle.log.filter(line => line.startsWith('|-unboost|p1a: Qwilfish|atk|')).length, 0);
 	});
 
 	it('should not activate Intimidate for Territorial', () => {

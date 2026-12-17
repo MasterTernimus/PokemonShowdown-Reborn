@@ -221,7 +221,7 @@ describe('Approved paired Concord abilities', () => {
 			1: 'Magic Guard',
 			H: 'Regenerator',
 		});
-		assert.deepEqual(Dex.species.get('reuniclusmega').passives, ['regenerator']);
+		assert.deepEqual(Dex.species.get('reuniclusmega').passives, ['telepathy']);
 		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('psychic'), 100), 130);
 		p.addVolatile('gastroacid', q);
 		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('psychic'), 100), 130);

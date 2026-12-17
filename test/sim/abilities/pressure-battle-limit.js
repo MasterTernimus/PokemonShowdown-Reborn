@@ -93,7 +93,7 @@ describe('Pressure per-user battle limit and Skull Bash power', () => {
 			if (terrain) battle.field.setTerrain(terrain, holder);
 			holder.setAbility('Iron Dominion');
 			assert.equal(battle.field.terrain, expectedTerrain);
-			assert.equal(ally.hp, 2000, 'Sworn Duty should heal the ally once');
+			assert.equal(ally.hp, 1000, 'Iron Dominion should not heal the ally');
 			assert.equal(foe.boosts.def, -1, 'the Pressure drop should apply once');
 			holder.addVolatile('protect');
 			const pp = foe.moveSlots[1].pp;

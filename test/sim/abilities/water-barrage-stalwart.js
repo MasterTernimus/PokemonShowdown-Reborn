@@ -25,7 +25,7 @@ describe('Tidal Monarch armor and separate Bombardment Stalwart', () => {
 		battle.makeChoices('move darkpulse dynamax', 'move splash');
 		assert.equal(p.species.id, 'blastoisegmax');
 		assert.equal(p.ability, 'fortressshell');
-		for (const component of ['waterbarrage', 'raindish', 'shellarmor', 'guardianpresence', 'stalwart']) {
+		for (const component of ['waterbarrage', 'raindish', 'shellarmor', 'friendguard', 'stalwart']) {
 			assert(p.hasAbility(component), component);
 		}
 		assert(!battle.log.some(line => line.startsWith('|-hitcount|')));

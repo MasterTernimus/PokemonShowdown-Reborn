@@ -93,7 +93,7 @@ describe('Storm Bell, Lunar Orbit and Iron Pressure', () => {
 		assert(!p.getSwitchRequestData(true).bankedPressure);
 		battle.makeChoices('switch 3, move swordsdance', 'move swordsdance, move swordsdance');
 		assert(p.volatiles.ironpressureready);
-		assert.equal(p.hp, afterCharge + 1000); // One normal Iron Will residual after returning.
+		assert.equal(p.hp, afterCharge); // Only Iron Pressure can heal on return.
 		foe.addVolatile('substitute');
 		const before = p.hp;
 		hit(p, foe, 'ironhead');

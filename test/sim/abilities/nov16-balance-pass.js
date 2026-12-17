@@ -20,7 +20,8 @@ describe('November 16 approved balance changes', () => {
 		for (const [id, text] of Object.entries(November16BalanceDescriptions)) {
 			const a = Dex.abilities.get(id);
 			const { AbilityDescriptionOverrides } = require('../../../dist/data/ability-descriptions');
-			const expected = AbilityDescriptionOverrides[id] || text;
+			const expected = { ...(AbilityDescriptionOverrides[id] || text) };
+			require('../../../dist/data/form-balance-text').applyFormText({ [id]: expected });
 			const meter = require('../../../dist/data/mega-meters').megaMeters.find(([key]) => key === id);
 			if (id === 'hellfireeclipse') {
 				assert(!meter);
@@ -43,7 +44,8 @@ describe('November 16 approved balance changes', () => {
 		for (const id of ['warship', 'tidaljaw', 'absolutezero', 'requiem']) {
 			const a = Dex.abilities.get(id);
 			assert(!/20%|40%/.test(a.shortDesc), id);
-			assert.match(a.desc, /32.5%/);
+			if (id === 'warship' || id === 'tidaljaw') assert.doesNotMatch(a.desc, /32.5%/);
+			else assert.match(a.desc, /32.5%/);
 		}
 		assert.match(Dex.abilities.get('requiem').shortDesc, /Filter/);
 	});

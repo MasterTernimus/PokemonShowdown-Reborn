@@ -102,10 +102,10 @@ describe('Mega Hydreigon: Expiration and Levitate', () => {
 		assert(Math.abs(damage[1] - damage[0] * 0.5) <= 2, String(damage));
 		assert(Math.abs(damage[4] - damage[0] * 0.3) <= 2, String(damage));
 	});
-	it('Fairy damage is doubled and suppression restores the normal weakness', () => {
+	it('Fairy damage stays quadrupled with or without suppression', () => {
 		const [p] = setup();
 		const move = Dex.getActiveMove('moonblast');
-		assert.equal(p.runEffectiveness(move), 1);
+		assert.equal(p.runEffectiveness(move), 2);
 		p.addVolatile('gastroacid');
 		assert.equal(p.runEffectiveness(move), 2);
 	});

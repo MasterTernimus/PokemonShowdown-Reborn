@@ -223,7 +223,7 @@ describe('October 19 approved restorations', () => {
 	});
 	it('Blazing Crown removes White Smoke/Mold Breaker, retains Levitate and one 20 percent guard', () => {
 		const [p, q] = setup('Mew', 'Blazing Crown');
-		assert.equal(q.boosts.atk, -1);
+		assert.equal(q.boosts.atk, 0);
 		assert(p.hasAbility('levitate'));
 		assert(!p.hasAbility('whitesmoke'));
 		assert(!p.hasAbility('moldbreaker'));

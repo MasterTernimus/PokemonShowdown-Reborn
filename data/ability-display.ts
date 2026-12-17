@@ -37,7 +37,7 @@ const AdditionalDisplayComponents: { [id: string]: string[] } = {
 	apexcleave: ['sharpness', 'dualwield', 'moxie'],
 	voidcommand: ['insomnia', 'superluck'],
 	tyrantstream: ['sandstream', 'bruteforce'],
-	adaptivepower: ['hugepower', 'magicguard', 'regenerator'],
+	adaptivepower: ['hugepower', 'magicguard'],
 	caverndrake: ['eartheater', 'solidrock', 'moldbreaker'],
 	orchardbond: ['hydrabond', 'harvest'],
 	blademastery: ['sharpness', 'superluck'],
@@ -80,14 +80,7 @@ const DisplayComponentOverrides: { [id: string]: string[] } = {
 	pollenbloom: ['thickfat', 'aromaveil'],
 	unboundblaze: ['dragonize', 'berserk'],
 	soulcremation: ['soulsiphon', 'flamebody', 'worldinashes'],
-	burningcrown: [
-		'intimidate',
-		'whitesmoke',
-		'moldbreaker',
-		'unboundblaze',
-		'selfsufficient',
-		'proficient',
-	],
+
 };
 
 /** Canonical display identities only; never installs or dispatches battle callbacks. */

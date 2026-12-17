@@ -89,7 +89,8 @@ function artillery(move: ActiveMove) {
 
 function modifyOutput(move: TechniqueMove, holder: Pokemon) {
 	if (move.category === 'Special') move.ignoreNegativeOffensive = true;
-	if (holder.volatiles.fulloutput && artillery(move)) move.fullOutput = true;
+	if (holder.volatiles.fulloutput && (artillery(move) ||
+		(holder.hasAbility('heavyartillery') && move.category !== 'Status' && move.flags.bullet))) move.fullOutput = true;
 }
 
 function readyOutput(this: Battle, damage: number, holder: Pokemon, foe: Pokemon, effect: Effect) {

@@ -4,7 +4,8 @@ import { GmaxPassiveSelections } from './gmax-passive-data';
 /** Skip only an already-present species passive; shared nonrecipients retain their package. */
 export function installGmaxPassiveAbilities(abilities: AbilityDataTable) {
 	const table = abilities as any;
-	for (const id of new Set(Object.values(GmaxPassiveSelections))) {
+	// Copied abilities may still share these former G-Max passives on other species.
+	for (const id of new Set([...Object.values(GmaxPassiveSelections), 'swornduty', 'selfsufficient'])) {
 		for (const key of Object.keys(table[id])) {
 			const callback = table[id][key];
 			if (!key.startsWith('on') || typeof callback !== 'function') continue;

@@ -92,6 +92,7 @@ describe('Approved Gmax migrations and selected redesigns', () => {
 		assert.equal(hp - q.hp, 500);
 		q.removeVolatile('curse'); p.setAbility('No Ability'); p.setAbility('Afterlife Gate');
 		attack(p, q, 'sludgebomb', { secondaries: null }); assert(!q.volatiles.curse);
+		battle.turn++; attack(p, q, 'sludgebomb', { secondaries: null }); assert(!q.volatiles.curse);
 		battle.turn++; attack(p, q, 'sludgebomb', { secondaries: null }); assert(q.volatiles.curse);
 	});
 	it('Afterlife Gate excludes physical Ghost, special coverage and Substitute-only damage', () => {
@@ -150,9 +151,9 @@ describe('Approved Gmax migrations and selected redesigns', () => {
 			battle.destroy(); battle = null;
 		}
 	});
-	it('Corviknight gains one Sworn Duty ally heal, retaining Pressure stat drops', () => {
+	it('Corviknight loses the Sworn Duty ally heal, retaining Pressure stat drops', () => {
 		const [p, q] = setup('Mew', 'No Ability', true), ally = battle.p1.active[1]; ally.hp = 1000;
-		p.formeChange('Corviknight-Gmax', null, true); assert.equal(ally.hp, 2000); assert.equal(q.boosts.def, -1);
+		p.formeChange('Corviknight-Gmax', null, true); assert.equal(ally.hp, 1000); assert.equal(q.boosts.def, -1);
 	});
 	it('Strong Jaw is a single modifier with War Ship or the same selected ability', () => {
 		const [p, q] = setup('Drednaw-Gmax');
@@ -164,8 +165,8 @@ describe('Approved Gmax migrations and selected redesigns', () => {
 		const [p] = setup('Dragapult-Gmax'); p.addVolatile('gastroacid'); assert.equal(p.isGrounded(), null);
 		p.addVolatile('smackdown'); assert.equal(p.isGrounded(), true);
 	});
-	it('native Self-Sufficient heals once and Wicked Snare adds only one priority stage', () => {
-		const [p, q] = setup('Dipplin-Gmax'); p.hp = 1000; battle.runEvent('Residual', p); assert.equal(p.hp, 1250);
+	it('Dipplin has no automatic heal and Wicked Snare adds only one priority stage', () => {
+		const [p, q] = setup('Dipplin-Gmax'); p.hp = 1000; battle.runEvent('Residual', p); assert.equal(p.hp, 1000);
 		p.formeChange('Grimmsnarl-Gmax', null, true);
 		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('splash'), 0), 1);
 	});

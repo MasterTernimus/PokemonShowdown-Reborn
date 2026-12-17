@@ -3,21 +3,21 @@ import { November16BalanceDescriptions } from './nov16-balance-descriptions';
 export const GmaxPassiveSelections: Record<string, string> = {
 	pikachugmax: 'static', meowthgmax: 'pickup', kinglergmax: 'swiftswim', gengargmax: 'cursedbody',
 	eeveegmax: 'overcoat', garbodorgmax: 'stickyhold', aegislashgmax: 'owntempo',
-	corviknightgmax: 'swornduty', orbeetlegmax: 'frisk', drednawgmax: 'strongjaw',
+	corviknightgmax: 'frisk', orbeetlegmax: 'frisk', drednawgmax: 'strongjaw',
 	coalossalgmax: 'flamebody', flapplegmax: 'gluttony', appletungmax: 'gluttony',
 	sandacondagmax: 'shedskin', toxtricitygmax: 'voltabsorb', toxtricitylowkeygmax: 'voltabsorb',
 	centiskorchgmax: 'flamebody', hatterenegmax: 'sweetveil', grimmsnarlgmax: 'prankster',
 	grimmsnarlgmaxazzy: 'prankster', alcremiegmax: 'friendguard', copperajahgmax: 'heavymetal',
-	duraludongmax: 'stalwart', dragapultgmax: 'levitate', dipplingmax: 'selfsufficient',
+	duraludongmax: 'stalwart', dragapultgmax: 'levitate', dipplingmax: 'stickyhold',
 };
 
 /** Recipient-dependent extraction preserves shared abilities on nonrecipients. */
 export const GmaxExtractedComponents: Record<string, string[]> = {
-	gigavolt: ['static'], fluffyevo: ['overcoat'], irondominion: ['swornduty'], astralwatcher: ['frisk'],
+	gigavolt: ['static'], fluffyevo: ['overcoat'], astralwatcher: ['frisk'],
 	warship: ['strongjaw'], furnaceengine: ['flamebody'], sweetdecay: ['gluttony'], bakedbliss: ['gluttony'],
 	duneterror: ['shedskin'], riotamp: ['voltabsorb'], heatcoil: ['flamebody'], wickedsnare: ['prankster'],
 	sweetsanctuary: ['friendguard'], treasuretitan: ['heavymetal'], alloycore: ['stalwart'],
-	phantombarrage: ['levitate'], sweetresonance: ['selfsufficient'],
+	phantombarrage: ['levitate'],
 };
 
 export const GmaxRedesignDescriptions: Record<string, { shortDesc: string, desc: string }> = {

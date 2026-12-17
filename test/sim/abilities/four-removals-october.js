@@ -34,26 +34,26 @@ describe('Four approved composite removals', () => {
 	});
 	it('True Devotion retains all other component identities and does not change typing on an off-type attack', () => {
 		const [p] = setup('True Devotion', 'Roserade-Mega');
-		for (const a of ['serenegrace', 'prankster', 'technician']) assert(p.hasAbility(a), a);
+		for (const a of ['prankster', 'technician']) assert(p.hasAbility(a), a);
 		assert(!p.hasAbility('naturalrecovery'));
 		assert(!p.hasAbility('protean'));
 		const before = p.getTypes().slice();
 		battle.makeChoices('move weatherball', 'move splash');
 		assert.deepEqual(p.getTypes(), before);
 	});
-	it('True Devotion retains priority, secondary doubling and Technician', () => {
+	it('True Devotion retains priority and Technician without secondary doubling', () => {
 		const [p, t] = setup('True Devotion', 'Roserade-Mega'),
 			status = battle.dex.getActiveMove('splash');
 		assert.equal(battle.runEvent('ModifyPriority', p, t, status, 0), 1);
 		const m = battle.dex.getActiveMove('thunderbolt');
 		m.secondaries = [{ chance: 10, status: 'par' }];
 		battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, m, p, t);
-		assert.equal(m.secondaries[0].chance, 20);
+		assert.equal(m.secondaries[0].chance, 10);
 		assert.equal(battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('tackle'), 40), 60);
 	});
 	it('War Ship respects opposing offensive and defensive boosts while retaining its other components', () => {
 		const [p, t] = setup('War Ship', 'Drednaw-Gmax');
-		for (const a of ['swiftswim', 'solidrock']) assert(p.hasAbility(a), a);
+		for (const a of ['swiftswim', 'strongjaw']) assert(p.hasAbilityOrPassive(a), a);
 		assert(!p.hasAbility('unaware'));
 		const m = battle.dex.getActiveMove('tackle');
 		m.willCrit = false;
@@ -74,11 +74,11 @@ describe('Four approved composite removals', () => {
 		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
 		assert.equal(battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('crunch'), 100), 150);
 	});
-	it('War Ship retains ordinary and super-effective Solid Rock reduction', () => {
+	it('War Ship no longer reduces ordinary or super-effective damage', () => {
 		const [p, t] = setup('War Ship', 'Drednaw-Gmax');
 		for (const [mod, expected] of [
-			[0, 90],
-			[1, 67],
+			[0, 100],
+			[1, 100],
 		]) {
 			const m = battle.dex.getActiveMove('tackle');
 			p.getMoveHitData(m).typeMod = mod;

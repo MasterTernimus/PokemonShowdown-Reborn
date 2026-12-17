@@ -64,7 +64,7 @@ export function installGalarRising(a: AbilityDataTable) {
 			else this.add('-message', source.name + ' took aim!');
 		};
 	}
-	composeSelectedAbility(a, 'grandstriker', ['striker', 'defiant', 'risingstriker']);
+	composeSelectedAbility(a, 'grandstriker', ['striker', 'risingstriker']);
 	a.grandstriker.onBasePower = function (power, source, target, move) {
 		if (move.id === 'gmaxfireball') return this.chainModify(1.4);
 		return this.dex.abilities.get('striker').onBasePower?.call(this, power, source, target, move);

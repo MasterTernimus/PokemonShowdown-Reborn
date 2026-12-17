@@ -168,7 +168,7 @@ export function installAuditCleanup(abilities: AbilityDataTable) {
 		rating: 4,
 	};
 	abilities.truedevotion = {
-		...abilities.falsedevotion,
+		...abilities.prankster,
 		...abilities.technician,
 		id: 'truedevotion' as ID,
 		name: 'True Devotion',
@@ -204,9 +204,9 @@ export const AuditCleanupComponents: { [id: string]: string[] } = {
 	scarecrow: ['windrider', 'steelworker'],
 	kickfiend: ['striker', 'limber'],
 	cruelshell: ['shellarmor'],
-	sweetresonance: ['hydrabond', 'selfsufficient'],
+	sweetresonance: ['hydrabond'],
 	falsedevotion: ['prankster', 'serenegrace'],
-	truedevotion: ['prankster', 'serenegrace', 'technician'],
+	truedevotion: ['prankster', 'technician'],
 };
 
 export const AuditCleanupDescriptions: { [id: string]: { shortDesc: string, desc: string } } = {

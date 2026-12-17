@@ -71,10 +71,10 @@ describe('Galar Rising and Grand abilities', () => {
 		hit(p, q, move);
 		assert.deepEqual(p.boosts, boosts);
 	});
-	it('Grand Striker keeps Defiant and boosts G-Max Fireball exactly once without Libero', () => {
+	it('Grand Striker loses Defiant and boosts G-Max Fireball exactly once without Libero', () => {
 		const [p, q] = setup('Grand Striker');
 		battle.boost({ atk: -1 }, p, q);
-		assert.equal(p.boosts.atk, 1);
+		assert.equal(p.boosts.atk, -1);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('gmaxfireball'), 100), 140);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('blazekick'), 100), 140);
 		const m = Dex.getActiveMove('blazekick');
@@ -111,7 +111,7 @@ describe('Galar Rising and Grand abilities', () => {
 			m.hit = hit;
 			return battle.runEvent('BasePower', p, q, m, 100);
 		});
-		assert.deepEqual(powers, [180, 15]);
+		assert.deepEqual(powers, [150, 15]);
 		const pulse = Dex.getActiveMove('originpulse');
 		battle.runEvent('ModifyMove', p, q, pulse, pulse);
 		assert.notEqual(pulse.dualWieldAccuracy || pulse.accuracy, true);

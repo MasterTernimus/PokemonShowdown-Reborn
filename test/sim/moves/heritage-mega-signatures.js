@@ -406,7 +406,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		assert.equal(move.category, 'Special');
 		assert(move.flags.pulse);
 		assert.equal(move.basePower, 70);
-		assert.equal(battle.runEvent('BasePower', user, foe, move, move.basePower), 140);
+		assert.equal(battle.runEvent('BasePower', user, foe, move, move.basePower), 122);
 		assert.equal(move.target, 'allAdjacentFoes');
 		assert(foe.hp < 10000 && redirector.hp < 10000);
 		battle.actions.useMove('dragondance', user);
@@ -414,7 +414,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		const physical = hit('waterpulse', user, foe);
 		assert.equal(physical.category, 'Physical');
 		assert(physical.flags.pulse);
-		assert.equal(battle.runEvent('BasePower', user, foe, physical, physical.basePower), 140);
+		assert.equal(battle.runEvent('BasePower', user, foe, physical, physical.basePower), 122);
 		user.addVolatile('gastroacid', foe);
 		foe.hp = redirector.hp = 10000;
 		assert.equal(hit('waterpulse', user, foe).target, Dex.moves.get('waterpulse').target);

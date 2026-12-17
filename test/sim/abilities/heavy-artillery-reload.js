@@ -84,7 +84,7 @@ describe('Heavy Artillery Neutral Loaded Fired defense', () => {
 			q.side.addSideCondition(id, q);
 		assert.equal(
 			battle.runEvent('BasePower', p, q, battle.dex.getActiveMove('waterpulse'), 100),
-			200
+			175
 		);
 		fire(p, q);
 		for (const id of ['reflect', 'lightscreen', 'auroraveil', 'atlantiswall', 'arenitewall'])

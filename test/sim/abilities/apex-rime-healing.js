@@ -7,12 +7,12 @@ describe('Apex Armor and Rime Knuckle additions', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[{ species: 'Mew', ability, moves: ['splash'] }], [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
 		battle.makeChoices('team 1', 'team 1'); return battle.p1.active[0];
 	}
-	it('adds Self Sufficient healing and weather immunity', () => {
+	it('removes Self Sufficient healing and weather immunity', () => {
 		const mon = setup('Apex Armor'); mon.hp -= 100; const hp = mon.hp;
 		battle.makeChoices('move splash', 'move splash');
-		assert.equal(mon.hp - hp, Math.floor(mon.baseMaxhp / 16));
-		assert(mon.hasAbility('selfsufficient'));
-		for (const weather of ['hail', 'sandstorm'])assert.equal(battle.runEvent('Immunity', mon, null, null, weather), false);
+		assert.equal(mon.hp - hp, 0);
+		assert(!mon.hasAbility('selfsufficient'));
+		for (const weather of ['hail', 'sandstorm'])assert.equal(battle.runEvent('Immunity', mon, null, null, weather), weather);
 	});
 	it('adds Ice Body contact frostbite and healing without stacking field and weather recovery', () => {
 		const mon = setup('Rime Knuckle'), foe = battle.p2.active[0];

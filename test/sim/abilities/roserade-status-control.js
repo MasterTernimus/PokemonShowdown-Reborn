@@ -27,7 +27,7 @@ describe('Approved Roserade status control', () => {
 			const a = Dex.abilities.get(ability),
 				sg = Dex.abilities.get('serenegrace'),
 				prank = Dex.abilities.get('prankster');
-			assert.equal(a.onModifyMove, sg.onModifyMove);
+			assert.equal(a.onModifyMove, ability === 'True Devotion' ? undefined : sg.onModifyMove);
 			assert.equal(a.onModifyPriority, prank.onModifyPriority);
 			assert.equal(a.onNegateImmunity, prank.onNegateImmunity);
 			for (const key of ['onSwitchOut', 'onResidual', 'onCheckShow'])
@@ -49,15 +49,15 @@ describe('Approved Roserade status control', () => {
 					});
 				assert.deepEqual(
 					m.secondaries.map(s => s.chance),
-					[20, 80, 100]
+					ability === 'True Devotion' ? [10, 40, 100] : [20, 80, 100]
 				);
-				assert.equal(m.self.chance, 60);
+				assert.equal(m.self.chance, ability === 'True Devotion' ? 30 : 60);
 				battle.runEvent('ModifyMove', p, q, m, m);
 				assert.deepEqual(
 					m.secondaries.map(s => s.chance),
-					[20, 80, 100]
+					ability === 'True Devotion' ? [10, 40, 100] : [20, 80, 100]
 				);
-				assert.equal(m.self.chance, 60);
+				assert.equal(m.self.chance, ability === 'True Devotion' ? 30 : 60);
 			}
 		);
 		it(ability + ' gives actual Prankster priority and marks its targeting rules', () => {

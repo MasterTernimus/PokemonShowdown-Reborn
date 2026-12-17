@@ -6127,3 +6127,6 @@ AbilitiesText.nightmarerealm = {
 	shortDesc: 'First Dark hit per entry marks a foe for two turns of Bad Dreams and stronger Night Terror.',
 	desc: 'Once per entry, a Dark hit marks one surviving foe for two turns. Bad Dreams affects that foe even while awake, and Night Terror has 110 power against it. The mark ends if the foe switches. It does not cause sleep or change the terrain.',
 };
+
+import { applyFormText } from '../form-balance-text';
+applyFormText(AbilitiesText);

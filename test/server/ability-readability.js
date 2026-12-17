@@ -22,7 +22,7 @@ describe('Readable ability summaries', () => {
 			bloodchallenge: 'First foe attack each turn deals 35% less damage. Counter answers either category and heals 25% HP.',
 		};
 		for (const [id, shortDesc] of Object.entries(ReadableAbilitySummaries)) {
-			assert.equal(Dex.abilities.get(id).shortDesc, revised[id] || shortDesc);
+			assert.equal(Dex.abilities.get(id).shortDesc, require('../../dist/data/form-balance-text').formSummaries[id] || revised[id] || shortDesc);
 			assert(Dex.abilities.get(id).desc.length > shortDesc.length, id);
 		}
 		assert.match(Dex.abilities.get('skytyrant').desc, /Dragon and Flying attacks ignore positive defensive stages/);

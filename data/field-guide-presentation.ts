@@ -274,7 +274,7 @@ for (const field of relentlessHuntFields) {
 	];
 }
 (ConciseFieldAbilityNotes.coldeclipseterrain ||= {}).relentlesshunt = [
-	'Attacks up to 80 base power gain +1 priority.',
+	'Attacks up to 70 base power gain +1 priority.',
 ];
 for (const field of [
 	'factoryterrain',

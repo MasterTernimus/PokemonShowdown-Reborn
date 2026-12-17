@@ -102,7 +102,7 @@ describe('Feraligatr custom data', () => {
 		assert.equal(feraligatr.ability, 'tidaljaw');
 		assert(feraligatr.hasAbility('strongjaw'));
 		assert(feraligatr.hasAbility('swiftswim'));
-		assert(feraligatr.hasAbility('filter'));
+		assert(!feraligatr.hasAbility('filter'));
 		assert.deepEqual(feraligatr.getPassives(), ['torrent']);
 		assert(!feraligatr.hasAbilityOrPassive('proficient'));
 		assert(battle.log.some(line => line.includes('G-Max Death Roll')));

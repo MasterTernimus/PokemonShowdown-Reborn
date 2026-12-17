@@ -264,7 +264,7 @@ describe('Approved Breakwater, Meowstic, Heavy Artillery and Mythic Scale', () =
 		assert.equal(p.boosts.def, 0);
 		assert.equal(p.boosts.spd, 0);
 		assert(!p.volatiles.artilleryreload);
-		assert.equal(battle.runEvent('BasePower', p, t, m, 100), 200);
+		assert.equal(battle.runEvent('BasePower', p, t, m, 100), 175);
 	});
 	it('Heavy Artillery does not expand non-pulse/bullet attacks', () => {
 		const [p, t] = setup('Heavy Artillery', true, 'Clawitzer-Mega');

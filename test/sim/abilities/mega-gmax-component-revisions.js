@@ -20,7 +20,7 @@ describe('Mega and G-Max component revisions', () => {
 		const expected = [
 			['Emboar-Mega', 'Heart of the Furnace', ['ultraego', 'flamebody']],
 			['Machamp-Gmax', "Titan's Knuckles", ['ironfist']],
-			['Snorlax-Gmax', 'Mountain Hunger', ['sapsipper', 'thickfat', 'earlybird']],
+			['Snorlax-Gmax', 'Mountain Hunger', ['sapsipper', 'thickfat']],
 			['Pyroar-Mega', 'Royal Sun', ['drought', 'supremeoverlord']],
 			['Ampharos-Aevian-Mega', 'Absolute Zero', ['snowwarning', 'moldbreaker', 'filter']],
 			['Chandelure-Mega', 'Soul Cremation', ['soulsiphon', 'flamebody', 'worldinashes']],
@@ -32,7 +32,7 @@ describe('Mega and G-Max component revisions', () => {
 			['Golurk-Mega', 'Phantom Fist', ['unseenfist', 'selfsufficient', 'noguard', 'aftermath']],
 			['Metagross-Mega', 'Cold Logic', ['toughclaws', 'aftermath', 'forewarn']],
 			['Slowbro-Mega', 'Slow Clamp', ['shellarmor', 'analytic', 'owntempo']],
-			['Copperajah-Gmax', 'Treasure Titan', ['filter', 'eartheater', 'heavymetal', 'intimidate']],
+			['Copperajah-Gmax', 'Treasure Titan', ['eartheater', 'heavymetal']],
 		];
 		for (const [species, name, components] of expected) {
 			assert.equal(battle.dex.species.get(species).abilities[0], name, species);
@@ -101,9 +101,9 @@ describe('Mega and G-Max component revisions', () => {
 		assert(holder.getAbility().onDamagingHit);
 	});
 
-	it('Treasure Titan lowers an opposing Attack on entry', () => {
+	it('Treasure Titan no longer lowers an opposing Attack on entry', () => {
 		const [, foe] = start('Copperajah-Gmax', 'Treasure Titan');
-		assert.equal(foe.boosts.atk, -1);
+		assert.equal(foe.boosts.atk, 0);
 	});
 
 	it('Phantom Fist applies universal Shadow Shield protection and makes its attacks accurate', () => {

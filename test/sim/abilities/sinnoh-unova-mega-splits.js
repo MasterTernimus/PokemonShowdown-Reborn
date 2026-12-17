@@ -45,6 +45,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		it(id + ' excludes only its extracted component from selected identity and preserves copied packages', () => {
 			const [p, q] = setup(id);
 			if (id === 'mismagiusmega') assert(!p.hasAbility('elevate'));
+			else if (id === 'reuniclusmega') assert(!p.hasAbilityOrPassive('regenerator'));
 			else if (id === 'dusknoirmega') assert(!p.hasAbility('unaware'));
 			else if (!['lucariomegaz', 'haxorusmega', 'chandeluremega'].includes(id)) assert(p.getAbilityComponentExclusions().includes(passive));
 			const ability = p.ability;
@@ -187,13 +188,13 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		assert.equal(p.boosts.def, -1);
 		assert.equal(p.boosts.spd, -1);
 	});
-	it('Reuniclus retains Huge Power and Magic Guard with one independent Regenerator heal', () => {
+	it('Reuniclus retains Huge Power and Magic Guard with Telepathy and no automatic heal', () => {
 		const [p, q] = setup('Reuniclus-Mega');
 		assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('tackle'), 100), 200);
 		assert.equal(battle.runEvent('Damage', p, p, Dex.conditions.get('brn'), 50), false);
 		p.hp = 100;
 		battle.runEvent('SwitchOut', p);
-		assert.equal(p.hp, 500);
+		assert.equal(p.hp, 100);
 		p.setAbility('Regenerator');
 		p.hp = 100;
 		battle.runEvent('SwitchOut', p);

@@ -37,6 +37,7 @@ interface Raid {
 	attackers: Pokemon[];
 	repairTurn?: number;
 	koTurn?: number;
+	attackTurn?: number;
 	drainTurn?: number;
 	confusionTurn?: number;
 	dropSpent?: boolean;
@@ -67,12 +68,14 @@ export function startRaid(p: Pokemon) {
 	show(p, r);
 }
 
-function clearStages(p: Pokemon, positive: boolean, source: Pokemon) {
+function clearStages(p: Pokemon, positive: boolean, source: Pokemon, offenseOnly = false) {
 	let changed = false;
 	for (const stat of Object.keys(p.boosts) as BoostID[]) {
+		if (offenseOnly && stat !== 'atk' && stat !== 'spa') continue;
 		if (positive ? p.boosts[stat] > 0 : p.boosts[stat] < 0) {
 			p.setBoost({ [stat]: 0 });
-			changed = true;
+			if (offenseOnly) p.battle.add('-setboost', p, stat, 0, '[from] Raid Awakening');
+			else changed = true;
 		}
 	}
 	if (changed) {
@@ -98,7 +101,7 @@ function awaken(p: Pokemon, r: Raid, rage: boolean) {
 		b.add('-message', "The ground trembles beneath " + p.name + "'s rampage!");
 		break;
 	case 'titan':
-		r.barrier = r.maxBarrier = Math.max(1, Math.floor(p.maxhp * (rage ? 0.125 : 0.08)));
+		r.barrier = r.maxBarrier = Math.max(1, Math.floor(p.maxhp * (rage ? 0.1 : 1 / 16)));
 		b.add('-message', p.name + ' fortified itself behind a colossal barrier!');
 		if (rage) cleanseAilments(b, p);
 		if (p.hasAbility('mountainhunger') && !p.item && p.ateBerry && b.dex.items.get(p.lastItem).isBerry) {
@@ -113,7 +116,7 @@ function awaken(p: Pokemon, r: Raid, rage: boolean) {
 		b.add('-message', p.name + "'s overwhelming presence engulfed the battlefield!");
 		for (const foe of p.foes()) {
 			for (const id of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(id);
-			if (rage) clearStages(foe, true, p);
+			if (rage) clearStages(foe, true, p, true);
 		}
 		break;
 	}
@@ -133,17 +136,18 @@ function signature(p: Pokemon, move: ActiveMove) {
 }
 
 export function raidMarked(p: Pokemon, target: Pokemon) {
-	return !!target.volatiles.raidmark?.marks?.some((mark: { owner: Pokemon }) => mark.owner === p);
+	return state(p)?.attackTurn !== p.battle.turn &&
+		!!target.volatiles.raidmark?.marks?.some((mark: { owner: Pokemon }) => mark.owner === p);
 }
 
 export function raidBypassesScreens(p: Pokemon) {
 	const r = state(p);
-	return r?.role === 'ravager' && !!r.enraged;
+	return r?.role === 'ravager' && !!r.enraged && r.attackTurn !== p.battle.turn;
 }
 
 export function raidPower(p: Pokemon, target: Pokemon, move: ActiveMove) {
 	const r = state(p);
-	if (r?.role !== 'ravager' || p.isAlly(target)) return 1;
+	if (r?.role !== 'ravager' || r.attackTurn === p.battle.turn || p.isAlly(target)) return 1;
 	if (r.enraged) return 1.2;
 	if (signature(p, move)) return r.turns ? 1.2 : 1.1;
 	return r.turns ? 1.1 : 1;
@@ -229,7 +233,7 @@ export function finishRaidMove(source: Pokemon, move: RaidMove) {
 	const active = hits.filter(p => p.hp && p.isActive);
 	if (source.hp && r) {
 		const special = signature(source, move);
-		if (r.role === 'ravager' && r.turns) {
+		if (r.role === 'ravager' && r.turns && r.attackTurn !== b.turn) {
 			if (r.koTurn !== b.turn && hits.some(p => !p.hp)) {
 				r.koTurn = b.turn;
 				heal(source, 16);
@@ -240,6 +244,8 @@ export function finishRaidMove(source: Pokemon, move: RaidMove) {
 				clearStages(marked, true, source);
 			}
 		}
+		// Spend after resolution so every target and hit of the same attack qualifies.
+		if (r.role === 'ravager') r.attackTurn = b.turn;
 		if (special && r.role === 'overlord' && r.turns && active.length) {
 			if (!r.dropSpent) {
 				r.dropSpent = true;
