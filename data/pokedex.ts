@@ -25915,7 +25915,7 @@ const balanceSpreads: Record<string, number[]> = {
 	gardevoir: [75, 60, 75, 125, 115, 90],
 	gallade: [75, 125, 75, 60, 115, 90],
 	galladeazzy: [75, 125, 75, 60, 115, 90],
-	gardevoirvoidmega: [75, 80, 80, 155, 130, 120],
+	gardevoirvoidmega: [75, 60, 90, 155, 140, 120],
 	mightyena: [85, 105, 75, 75, 75, 100],
 	mightyenamega: [85, 130, 100, 85, 95, 120],
 	medicham: [75, 85, 75, 60, 75, 80],
