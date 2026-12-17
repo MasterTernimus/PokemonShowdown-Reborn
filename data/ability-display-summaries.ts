@@ -365,7 +365,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	scavenger: 'Combines the listed abilities.',
 	ultrainstinct: 'Screen and timing boosts; field defenses.',
 	duskdrive: 'Combines the listed abilities.',
-	burningego: November16BalanceDescriptions.burningego.shortDesc,
+	heartofthefurnace: November16BalanceDescriptions.heartofthefurnace.shortDesc,
 	waterbubble: 'Doubles Water attacking stats; halves incoming Fire attacking stats.',
 	stormsovereign:
 		'Summons 8-turn Strong Winds; Flying priority; accuracy protection; moves never miss.',
@@ -605,7 +605,7 @@ Object.assign(AbilityDisplaySummaries, {
 	blazingtempo:
 		'+1 Speed after each full active turn; kicks have 1.4x power; field defenses; reveals Illusions.',
 	burningspirit: 'Combines the listed abilities.',
-	burningego: November16BalanceDescriptions.burningego.shortDesc,
+	heartofthefurnace: November16BalanceDescriptions.heartofthefurnace.shortDesc,
 	astralwitchcraft: 'No indirect damage; reflects status moves; field entry boosts.',
 	strikersmomentum:
 		'Stronger kicking moves; foe stat drops boost Attack; never misses; changes type; first KO boosts Speed.',

@@ -2501,6 +2501,7 @@
     "silvallywater": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 }
   },
   "slotRenamesByPrefix": {
+    "emboarmega": {"Burning Ego": "Heart of the Furnace"},
     "tauros": {
       "Bull Rush": "Intimidate"
     }

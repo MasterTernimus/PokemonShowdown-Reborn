@@ -112,20 +112,20 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		battle.fieldEvent('Residual');
 		assert.equal(p.hp, 100);
 	});
-	it('Unleashed Ego heals once after surviving an attack and preserves field defenses', () => {
+	it('Unleashed Ego heals on dealing damage and grants one field defense', () => {
 		const [p, foe] = start('Unleashed Ego');
 		battle.field.setTerrain('ashenbeachterrain', p, p.getAbility());
 		p.hp = 100;
 		const attack = id => battle.actions.useMove(Object.assign(battle.dex.getActiveMove(id), { damage: 10 }), foe, { target: p });
 		const healed = Math.floor(p.baseMaxhp / 16);
 		attack('tackle');
-		assert.equal(p.hp, 90 + healed);
+		assert.equal(p.hp, 90);
 		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.boosts.def, 1);
 		battle.actions.useMove('tackle', p, { target: foe });
 		battle.singleEvent('AfterMove', p.getAbility(), p.abilityState, p, foe, battle.dex.getActiveMove('tackle'));
 		attack('psychic');
-		assert.equal(p.boosts.spd, 1);
+		assert.equal(p.boosts.spd, 0);
 		assert.equal(p.hp, 80 + healed);
 	});
 	it('Unleashed Ego preserves priority resistance without inherited Battle Armor', () => {
@@ -210,13 +210,12 @@ describe('Approved Glacial Mass, Unleashed Ego and Moonlit Hide', () => {
 		assert.equal(battle.runEvent('ModifySpD', p, null, null, 100), 100);
 		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 100);
 	});
-	it('Unleashed Ego retains Ultra Ego entry reset without Battle Armor Fairy Tale boost', () => {
+	it('Unleashed Ego does not grant either field defense on Fairy Tale entry', () => {
 		const [p] = start('Unleashed Ego');
 		battle.field.setTerrain('fairytaleterrain', p, p.getAbility());
-		p.abilityState.ultraEgoHitTriggered = true;
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		assert.equal(p.boosts.def, 0);
-		assert.equal(p.abilityState.ultraEgoHitTriggered, false);
+		assert.equal(p.boosts.spd, 0);
 	});
 	it('Unleashed Ego excludes Battle Bond from conditional power', () => {
 		const [p, foe] = start('Unleashed Ego', 'Battle Bond');

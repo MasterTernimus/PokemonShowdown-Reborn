@@ -17,7 +17,7 @@ describe('Emboar abilities and Mega Evolution', () => {
 	it('has the expected base and Mega ability slots', () => {
 		const [emboar] = start('Gluttony');
 		assert.deepEqual(emboar.species.abilities, { 0: 'Controlled Fury', 1: 'Thick Fat', H: 'Brute Force' });
-		assert.equal(battle.dex.species.get('Emboar-Mega').abilities[0], 'Burning Ego');
+		assert.equal(battle.dex.species.get('Emboar-Mega').abilities[0], 'Heart of the Furnace');
 	});
 
 	it('Gluttony eats a pinch berry at half HP', () => {
@@ -47,14 +47,14 @@ describe('Emboar abilities and Mega Evolution', () => {
 		assert.equal(emboar.hp, emboar.maxhp, 'Brute Force should block Flare Blitz recoil');
 	});
 
-	it('Emboarite makes regular Emboar into Burning Ego Mega Emboar', () => {
+	it('Emboarite makes regular Emboar into Heart of the Furnace Mega Emboar', () => {
 		const [emboar, foe] = start('Gluttony', { item: 'Emboarite' });
 		assert.equal(emboar.canMegaEvo, 'Emboar-Mega');
 		battle.makeChoices('move flareblitz mega', 'move splash');
 		assert.equal(emboar.species.name, 'Emboar-Mega');
-		assert.equal(emboar.ability, 'burningego');
-		assert(emboar.hasAbility('magmaarmor'));
-		assert(!emboar.hasAbility('flamebody'));
+		assert.equal(emboar.ability, 'heartofthefurnace');
+		assert(!emboar.hasAbility('magmaarmor'));
+		assert(emboar.hasAbility('flamebody'));
 		assert.deepEqual(emboar.getPassives(), ['ultraego']);
 		const move = battle.dex.getActiveMove('firepunch');
 		assert.equal(battle.runEvent('BasePower', emboar, foe, move, 100), 100);
@@ -65,10 +65,10 @@ describe('Emboar abilities and Mega Evolution', () => {
 		assert.equal(emboar.canMegaEvo, 'Emboar-Mega-Reborn');
 		battle.makeChoices('move flareblitz mega', 'move splash');
 		assert.equal(emboar.species.name, 'Emboar-Mega-Reborn');
-		assert.equal(emboar.ability, 'burningego');
+		assert.equal(emboar.ability, 'heartofthefurnace');
 	});
 
-	it('Burning Ego applies Ultra Ego hit recovery, boosts, and Magma Armor', () => {
+	it('Heart of the Furnace keeps Ultra Ego boosts without incoming recovery or Magma Armor', () => {
 		const [emboar, foe] = start('Gluttony', { item: 'Emboarite' });
 		battle.makeChoices('move splash mega', 'move splash');
 		emboar.hp = Math.floor(emboar.maxhp * 0.75);
@@ -76,10 +76,10 @@ describe('Emboar abilities and Mega Evolution', () => {
 		battle.actions.useMove(Object.assign(battle.dex.getActiveMove('tackle'), { damage: 40 }), foe, { target: emboar });
 		assert.equal(emboar.boosts.atk, 1);
 		assert.equal(emboar.boosts.spa, 1);
-		assert.equal(emboar.hp, before - 40 + Math.floor(emboar.baseMaxhp / 16));
+		assert.equal(emboar.hp, before - 40);
 		assert.equal(battle.runEvent('SourceModifyAtk', emboar, foe, battle.dex.getActiveMove('firepunch'), 100), 100,
-			'Magma Armor should not retain Thick Fat Fire reduction');
-		assert.equal(battle.runEvent('SourceModifySpA', emboar, foe, battle.dex.getActiveMove('icebeam'), 100), 50,
-			'Magma Armor should halve incoming special Ice attacks');
+			'Fire damage is unchanged');
+		assert.equal(battle.runEvent('SourceModifySpA', emboar, foe, battle.dex.getActiveMove('icebeam'), 100), 100,
+			'Flame Body does not reduce Ice damage');
 	});
 });

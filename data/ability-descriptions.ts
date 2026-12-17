@@ -1198,7 +1198,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'On entry, sets 2-turn Tailwind on its side.',
 	},
 	flamebody: {
-		desc: 'Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact.',
+		desc: 'Contact attackers have a 30% burn chance, or 60% on Volcanic. Infernal Eclipse grants +1 Defense and Sp. Def on entry. Cold Eclipse prevents contact burns.',
 		shortDesc: '30% contact burn (60% Volcanic); Cold Eclipse gives defenses instead.',
 	},
 	falsedevotion: {
@@ -2358,9 +2358,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc:
 			'Full Battle Fervor, Precision and Opportunist, including their field effects, entry behavior, item blocking, damage modifiers and boost-copy timing.',
 	},
-	burningego: {
-		desc: November16BalanceDescriptions.burningego.desc,
-		shortDesc: November16BalanceDescriptions.burningego.shortDesc,
+	heartofthefurnace: {
+		desc: November16BalanceDescriptions.heartofthefurnace.desc,
+		shortDesc: November16BalanceDescriptions.heartofthefurnace.shortDesc,
 	},
 	vitalspirit: {
 		desc: 'Prevents and cures sleep and blocks Yawn. Fighting attacks use 1.3x Attack or Sp. Atk. Takes 20% less attack damage.',
@@ -3780,9 +3780,9 @@ Object.assign(AbilityDescriptionOverrides, {
 		desc: "Heals 1/16 max HP each turn. Copies foes' positive stat changes after their move, entry or transformation, and at turn end. Copied changes do not loop between users. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",
 		shortDesc: 'Combines the listed abilities.',
 	},
-	burningego: {
-		desc: November16BalanceDescriptions.burningego.desc,
-		shortDesc: November16BalanceDescriptions.burningego.shortDesc,
+	heartofthefurnace: {
+		desc: November16BalanceDescriptions.heartofthefurnace.desc,
+		shortDesc: November16BalanceDescriptions.heartofthefurnace.shortDesc,
 	},
 	astralwitchcraft: {
 		desc: 'Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Reflects eligible status moves and entry hazards once; reflected moves cannot bounce again. Fairy Tale entry gives +1 Sp. Def; Mirror Arena entry gives +1 evasion. On Mirror Arena, reflecting a directly targeted move also gives its original user +1 evasion. Fairy Tale and New World entry also give +1 Sp. Atk and Sp. Def.',
@@ -5183,7 +5183,6 @@ const starterPackageDescriptions: Record<string, [string, ...string[]]> = {
 	primalego: ['Heals adjacent allies on entry and protects the team from move restrictions.', 'hospitality', 'aromaveil'],
 	terraresolve: ['Prevents forced switching and reduces attack damage.', 'suctioncups', 'solidrock'],
 	burningspirit: ['Magma Armor + Flame Body.', 'magmaarmor', 'flamebody'],
-	burningego: ['Magma Armor. Fire/Fighting hits reduce recoil, repair drops and guard the next attack.', 'magmaarmor'],
 	queensguard: ['Shed Skin + Intimidate.', 'shedskin', 'intimidate'],
 	shadowcurrent: ['Anticipation + Infiltrator.', 'anticipation', 'infiltrator'],
 	perfectstriker: ['Kicks have 1.4x power. Libero changes its type before it moves.', 'striker', 'libero'],
@@ -5222,8 +5221,6 @@ AbilityDescriptionOverrides.shadowcurrent.shortDesc += ' Water/Dark hits build M
 AbilityDescriptionOverrides.shadowcurrent.desc += ' Mist Pressure counts Water or Dark attacks that damage opposing HP, once per foe per move. The first heals 1/16 max HP, the second readies the mist, and the third clears the user’s negative stat stages. Switching banks charges.';
 AbilityDescriptionOverrides.wrathshield.shortDesc += ' Block twice to ready a team Reflect.';
 AbilityDescriptionOverrides.wrathshield.desc += ' Bastion Pressure builds when Protect or Bramble Guard fully blocks a damaging enemy attack. The first block heals 1/16 max HP. After two blocks, the next Grass or Fighting attack that damages opposing HP sets Reflect for 3 turns if absent. Switching banks charges.';
-
-AbilityDescriptionOverrides.burningego.desc += ' Forge Pressure gains one charge per foe damaged by each Fire or Fighting move. Switching saves charges. One charge prevents forced switching and halves recoil. At two, recoil is blocked and Furnace Crash has at least 100 BP. The next Fire or Fighting hit spends both charges after the move, restoring one lost stage each of Atk, Def, Sp. Def and Speed, up to neutral. Tempered Hide then reduces all hits of the next opposing attack by 30% and pauses charging until used or the end of the following turn.';
 
 export const circuitRosterTextIds = [
 	'royalsun', 'silksights', 'pridecall', 'stormcircuit', 'waterbubble', 'vitalcircuit', 'currentcoil', 'livenet',

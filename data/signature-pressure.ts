@@ -17,6 +17,7 @@ const pressureCycles = {
 type PressureAttack = ActiveMove & {
 	signaturePressureUser?: Pokemon,
 	signatureVictims?: Set<Pokemon>,
+	meltdownBurned?: Set<Pokemon>,
 	iaiRelease?: boolean,
 	bastionBlocks?: Set<Pokemon>,
 	aftershockTargets?: Set<Pokemon>,
@@ -323,7 +324,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 	installForbiddenKnowledge(abilities.tomeofavarice);
 	installIllOmen(abilities.omenedge);
 	installIllOmen(abilities.doomwarning);
-	installAttackSequence(abilities.burningego, 'forgecharge', 'forgeready', 'forge');
+	installAttackSequence(abilities.heartofthefurnace, 'forgecharge', 'forgeready', 'forge');
 	installAttackSequence(abilities.skytyrant, 'jetstreamcharge', 'jetstreamready', 'flight');
 	for (const [id, [charge, ready]] of Object.entries(pressureCycles)) {
 		const ability = abilities[id as ID];
@@ -431,8 +432,10 @@ function installAttackSequence(
 	const dragonFirst = cycle === 'flight' ? 'jetstreamdragoncharge' : undefined;
 	installPressureBank(ability, charge, ready, dragonFirst);
 	if (cycle === 'forge') {
-		ability.onDragOut = function (holder) {
-			if (holder.volatiles[charge] || holder.volatiles[ready]) return null;
+		ability.onBasePower = function (power, holder, target, move) {
+			if (target?.status === 'brn' && !holder.isAlly(target) && this.movehasType(move, 'Fighting')) {
+				return this.chainModify(1.1);
+			}
 		};
 		// Recoil resolves before AfterAttackResolved, so use the stage at move start.
 		ability.onDamage = function (damage, holder, source, effect) {
@@ -442,8 +445,12 @@ function installAttackSequence(
 		};
 	}
 	ability.onSourceAfterDamageApplied = function (damage, target, holder, move) {
-		if (cycle === 'forge' && holder.volatiles.temperedhide) return;
+		if (cycle === 'forge' && holder.volatiles.furnacecooling) return;
 		if (damage > 0 && move.effectType === 'Move' && !holder.isAlly(target) && move.category !== 'Status') {
+			// A burn inflicted by this move's own secondary is not a pre-existing burn.
+			const attack = move as PressureAttack;
+			if (cycle === 'forge' && holder.volatiles[ready] && target.status === 'brn' &&
+				!attack.signatureVictims?.has(target)) (attack.meltdownBurned ||= new Set()).add(target);
 			(move as PressureAttack).signaturePressureUser = holder;
 			((move as PressureAttack).signatureVictims ||= new Set()).add(target);
 		}
@@ -478,10 +485,19 @@ function installAttackSequence(
 			return;
 		}
 		if (cycle === 'forge') {
-			for (const stat of ['atk', 'def', 'spd', 'spe'] as const) {
-				if (holder.boosts[stat] >= 0) continue;
-				holder.setBoost({ [stat]: holder.boosts[stat] + 1 });
-				this.add('-setboost', holder, stat, holder.boosts[stat], '[from] ability: Burning Ego');
+			// A spread attack can charge twice, but only releases against one surviving foe.
+			const victims = (move as PressureAttack).signatureVictims;
+			const foe = victims && Array.from(victims).find(p => p.hp && p.isActive);
+			if (foe) {
+				this.add('-activate', holder, 'ability: Heart of the Furnace', '[of] ' + foe);
+				if ((move as PressureAttack).meltdownBurned?.has(foe)) {
+					for (const screen of ['reflect', 'lightscreen', 'auroraveil']) {
+						foe.side.removeSideCondition(screen);
+					}
+					this.boost({ def: -1 }, foe, holder, this.effect);
+				} else {
+					foe.trySetStatus('brn', holder, this.effect);
+				}
 			}
 		} else {
 			if (!holder.side.getSideCondition('tailwind')) {
@@ -494,6 +510,6 @@ function installAttackSequence(
 			}
 		}
 		holder.removeVolatile(ready);
-		if (cycle === 'forge') holder.addVolatile('temperedhide');
+		if (cycle === 'forge') holder.addVolatile('furnacecooling');
 	};
 }

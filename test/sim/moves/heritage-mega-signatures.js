@@ -90,7 +90,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 			assert.equal(move.basePowerCallback.call(battle, user, target, move), Math.max(100, power));
 		}
 		hit('heatcrash', user, target);
-		assert(user.volatiles.temperedhide && !user.volatiles.forgeready);
+		assert(user.volatiles.furnacecooling && !user.volatiles.forgeready);
 	});
 
 	it('Glacier Glaive keeps guaranteed accuracy but grants opponents a smaller damage bonus until the next action', () => {

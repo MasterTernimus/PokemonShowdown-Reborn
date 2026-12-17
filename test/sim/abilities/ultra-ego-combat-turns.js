@@ -27,6 +27,33 @@ describe('Ultra Ego combat turns', () => {
 	}
 
 	for (const ability of ['Ultra Ego', 'Dusk Ego', 'Perfect Ego', 'Unleashed Ego']) {
+		it(ability + ' heals only after dealing damage and grants one field defense per entry', () => {
+			const [user, foe] = setup(ability);
+			user.hp = 5000;
+			battle.field.terrain = 'ashenbeachterrain';
+			const hit = (category, source, target) => {
+				const move = Object.assign(battle.dex.getActiveMove(category === 'Physical' ? 'tackle' : 'watergun'), { damage: 100 });
+				battle.actions.useMove(move, source, { target });
+				battle.clearActiveMove();
+			};
+			hit('Physical', foe, user);
+			assert.equal(user.hp, 4900);
+			assert.equal(user.boosts.def, 1);
+			battle.field.terrain = 'fairytaleterrain';
+			hit('Special', foe, user);
+			assert.equal(user.hp, 4800);
+			assert.equal(user.boosts.spd, 0);
+			hit('Physical', user, foe);
+			hit('Special', user, foe);
+			assert.equal(user.hp, 5425);
+			battle.makeChoices('switch 2', 'move splash');
+			battle.makeChoices('switch 2', 'move splash');
+			hit('Special', foe, user);
+			hit('Physical', foe, user);
+			assert.equal(user.boosts.spd, 1);
+			assert.equal(user.boosts.def, 0);
+		});
+
 		it(`${ability} boosts on the first surviving hit and the next hit after the cooldown`, () => {
 			const [user, foe] = setup(ability);
 			battle.actions.useMove('nightshade', user, { target: foe });
@@ -135,7 +162,7 @@ describe('Ultra Ego combat turns', () => {
 		battle.actions.useMove('nightshade', foe, { target: user });
 		assert.equal(user.boosts.atk, 3);
 		assert.equal(user.boosts.spa, 2);
-		assert.equal(user.hp, 1525);
+		assert.equal(user.hp, 900);
 	});
 
 	it('cannot earn consecutive-turn rewards even after a forced switch and re-entry', () => {
@@ -148,7 +175,7 @@ describe('Ultra Ego combat turns', () => {
 		user.hp = 1000;
 		battle.actions.useMove('nightshade', foe, { target: user });
 		stages(user, 0);
-		assert.equal(user.hp, 1525);
+		assert.equal(user.hp, 900);
 	});
 
 	it('resets cadence on switching and allows outgoing KO recovery without granting a boost', () => {

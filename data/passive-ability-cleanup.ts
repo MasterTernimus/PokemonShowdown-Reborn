@@ -44,7 +44,7 @@ export const AbilityComponentExclusions: { [id: string]: readonly string[] } = {
 
 	blazingtempo: ['proficient'],
 	burningspirit: ['proficient', 'selfsufficient'],
-	burningego: ['proficient'],
+	heartofthefurnace: ['proficient'],
 	astralwitchcraft: ['proficient'],
 	strikersmomentum: ['proficient'],
 	perfectstriker: ['proficient'],

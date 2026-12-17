@@ -391,7 +391,7 @@ export interface ActiveMove extends MutableMove {
 	crossfireRecovery?: Pokemon[];
 	corneredPriority?: boolean;
 	retaliateResponse?: boolean;
-	ultraEgoParticipants?: { holder: Pokemon, entry: number, tookHit: boolean }[];
+	ultraEgoParticipants?: { holder: Pokemon, entry: number, tookHit: boolean, dealtHit: boolean }[];
 	frozenAuraAnnounced?: boolean;
 	unovaVanguardAttack?: boolean;
 	flameMarkSpent?: boolean;

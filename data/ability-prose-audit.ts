@@ -577,9 +577,9 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"desc": "Battle Fervor, Precision and Opportunist, including their field effects, entry behavior, item blocking, damage modifiers and boost-copy timing.",
 		"shortDesc": "Battle Fervor, Precision and Opportunist, including their field effects, entry behavior, item blocking, damage modifiers and boost-copy timing.",
 	},
-	"burningego": {
-		"desc": November16BalanceDescriptions.burningego.desc,
-		"shortDesc": November16BalanceDescriptions.burningego.shortDesc,
+	"heartofthefurnace": {
+		"desc": November16BalanceDescriptions.heartofthefurnace.desc,
+		"shortDesc": November16BalanceDescriptions.heartofthefurnace.shortDesc,
 	},
 	"victorystar": {
 		"desc": "It and its allies' moves have their accuracy multiplied by 1.1.",

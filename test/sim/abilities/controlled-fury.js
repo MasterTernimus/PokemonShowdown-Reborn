@@ -47,7 +47,7 @@ describe('Controlled Fury approved scope and rampages', () => {
 		}
 		assert.equal(Dex.species.get('emboarreborn').abilities[0], 'Controlled Fury');
 		for (const id of ['emboarmega', 'emboarmegareborn', 'emboarmegaego'])
-			assert.equal(Dex.species.get(id).abilities[0], 'Burning Ego');
+			assert.equal(Dex.species.get(id).abilities[0], 'Heart of the Furnace');
 		assert.deepEqual(Dex.species.get('granbull').passives, ['rattled']);
 	});
 	for (const move of ['outrage', 'thrash', 'petaldance', 'ragingfury'])

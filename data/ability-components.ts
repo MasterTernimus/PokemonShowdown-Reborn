@@ -167,7 +167,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	stormbell: ['mirrorarmor', 'drizzle', 'elevate'],
 	apexarmor: ['bulletproof', 'roughskin', 'stalwart', 'selfsufficient'],
 	burningcrown: ['filter', 'selfsufficient', 'whitesmoke', 'moldbreaker', 'proficient'],
-	burningego: ['magmaarmor'],
+	heartofthefurnace: ['flamebody'],
 	burningspirit: ['selfsufficient', 'opportunist', 'magmaarmor', 'proficient'],
 	crueltag: ['shadowtag', 'infiltrator', 'baddreams'],
 	emperorsresolve: ['competitive', 'slushrush', 'swiftswim', 'proficient'],

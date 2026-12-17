@@ -291,7 +291,8 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 			const expected = { ...before.abilities[id].callbacks };
 			if (id !== 'opportunist') {
 				delete expected.healUltraEgo;
-				expected.onStart = expected.onStart.replace(/.*ultraEgoPinch = false;\n/, '');
+				delete expected.onAfterMove;
+				expected.onStart = expected.onStart.replace(/.*ultraEgo(?:Pinch|HitTriggered|DefBoosted|SpDBoosted) = false;\n/g, '');
 			}
 			if (id === 'ultraego') {
 				expected.onModifyMove = expected.onModifyMove.replace('move.ignoreAbility = true;', 'move.ultraAbilityBypass = true;\n      move.ignoreAbility = true;');

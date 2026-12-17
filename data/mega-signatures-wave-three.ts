@@ -10,7 +10,7 @@ function higherAttackStat(user: Pokemon): 'atk' | 'spa' {
 
 const furnaceCrash: Signature = {
 	base: 'heatcrash', name: 'Furnace Crash', num: 32934,
-	desc: 'Power scales with relative weight. Minimum 70 BP, or 100 BP when Forge is ready.',
+	desc: 'Power scales with relative weight. Minimum 70 BP, or 100 BP when Meltdown is ready.',
 	changes: {
 		basePowerCallback(user, target, move) {
 			const power = this.dex.moves.get('heatcrash').basePowerCallback!.call(this, user, target, move);

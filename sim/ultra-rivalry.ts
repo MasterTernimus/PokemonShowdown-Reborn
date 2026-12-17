@@ -8,8 +8,18 @@ export function recordUltraEgoCombat(battle: Battle, holder: Pokemon, move: Acti
 	const participants = attack.ultraEgoParticipants ||= [];
 	const entry = holder.previouslySwitchedIn;
 	const participant = participants.find(p => p.holder === holder && p.entry === entry);
-	if (participant) participant.tookHit ||= tookHit;
-	else participants.push({ holder, entry, tookHit });
+	if (participant) {
+		participant.tookHit ||= tookHit;
+		participant.dealtHit ||= !tookHit;
+	} else {
+		participants.push({ holder, entry, tookHit, dealtHit: !tookHit });
+	}
+
+	// Share one field reward across passives, composites and ability changes during this entry.
+	if (!tookHit || holder.m.egoDefenseEntry === holder.m.ultraRivalryEntryToken ||
+		!battle.field.isTerrain(['ashenbeachterrain', 'fairytaleterrain'])) return;
+	holder.m.egoDefenseEntry = holder.m.ultraRivalryEntryToken;
+	battle.boost(move.category === 'Physical' ? { def: 1 } : { spd: 1 }, holder, holder, battle.dex.abilities.get('ultraego'));
 }
 
 export function resolveUltraEgoCombat(battle: Battle, move: ActiveMove | null) {
@@ -18,7 +28,7 @@ export function resolveUltraEgoCombat(battle: Battle, move: ActiveMove | null) {
 	delete move.ultraEgoParticipants;
 	if (isUltraSuppressedTerrain(battle)) return;
 	const ability = battle.dex.abilities.get('ultraego');
-	for (const { holder, entry, tookHit } of participants) {
+	for (const { holder, entry, tookHit, dealtHit } of participants) {
 		if (!holder.hp || !holder.isActive || holder.previouslySwitchedIn !== entry ||
 			!holder.hasAbilityOrPassive('ultraego')) continue;
 		if (!holder.volatiles.ultraegocombat) holder.addVolatile('ultraegocombat', holder, ability);
@@ -33,7 +43,7 @@ export function resolveUltraEgoCombat(battle: Battle, move: ActiveMove | null) {
 			if (holder.boosts.spa < 2) boosts.spa = 1;
 			if (boosts.atk || boosts.spa) battle.boost(boosts, holder, holder, ability);
 		}
-		if (holder.m.ultraEgoHealTurn !== battle.turn) {
+		if (dealtHit && holder.m.ultraEgoHealTurn !== battle.turn) {
 			holder.m.ultraEgoHealTurn = battle.turn;
 			battle.heal(holder.baseMaxhp / 16, holder, holder, ability);
 		}

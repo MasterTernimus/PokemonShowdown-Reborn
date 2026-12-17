@@ -21,7 +21,7 @@ describe('Authority Clause team-wide Ultra limits', () => {
 		try {
 			battle.makeChoices('team 1', 'team 1');
 			assert.deepEqual(battle.log.filter(line => line.startsWith('|rule|Authority Clause:')), [
-				'|rule|Authority Clause: Limit one Neutralization, Royal Decree, Burning Ego, or Perfect Ego user per team',
+				'|rule|Authority Clause: Limit one Neutralization, Royal Decree, Heart of the Furnace, or Perfect Ego user per team',
 			]);
 		} finally {
 			battle.destroy();
@@ -50,7 +50,7 @@ describe('Authority Clause team-wide Ultra limits', () => {
 	});
 	it('exempts Mega Emboar’s passive alongside Mega Hawlucha’s selected ability', () => {
 		const errors = validate([emboar(), hawlucha()]);
-		assert(errors.some(error => error.includes('Burning Ego, or Perfect Ego')));
+		assert(errors.some(error => error.includes('Heart of the Furnace, or Perfect Ego')));
 		assert(!errors.some(error => error.includes('only one Ultra Ego')));
 	});
 	it('exempts the Infernite passive alongside a selected Ultra Instinct user', () => {
@@ -129,8 +129,8 @@ describe('Authority Clause team-wide Ultra limits', () => {
 	});
 	it('retains the existing Authority group and counts each Pokemon only once', () => {
 		assert(check([set('Pyroar', 'Royal Decree'), set('Nidoking', 'Royal Decree')])
-			.some(error => /Neutralization, Royal Decree, Burning Ego, or Perfect Ego/.test(error)));
-		assert.equal(check([set('Emboar', 'Burning Ego', 'Emboarite')]), undefined);
+			.some(error => /Neutralization, Royal Decree, Heart of the Furnace, or Perfect Ego/.test(error)));
+		assert.equal(check([set('Emboar', 'Heart of the Furnace', 'Emboarite')]), undefined);
 		assert.equal(check([set('Pyroar', 'Royal Decree', 'Pyroarite')]), undefined);
 	});
 	it('retains the unrelated Battle Fervor/Dusk Drive restriction', () => {

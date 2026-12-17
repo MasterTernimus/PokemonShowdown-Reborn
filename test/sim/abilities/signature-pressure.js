@@ -175,10 +175,10 @@ describe('Signature pressure and roster updates', () => {
 		});
 	}
 	for (const form of ['emboarmega', 'emboarmegareborn', 'emboarmegaego']) {
-		it(form + ' banks Forge Pressure and repairs only lost stages after Close Combat', () => {
+		it(form + ' banks Heat and burns after Close Combat without repairing its drops', () => {
 			const [p, t] = setup(form);
-			assert(p.hasAbility('magmaarmor'));
-			assert(!p.hasAbility('flamebody'));
+			assert(!p.hasAbility('magmaarmor'));
+			assert(p.hasAbility('flamebody'));
 			assert.deepEqual(p.getPassives(), ['ultraego']);
 			t.addVolatile('protect');
 			hit(p, t, 'ember');
@@ -196,59 +196,83 @@ describe('Signature pressure and roster updates', () => {
 			p.boosts.spd = 2;
 			const { atk, spa } = p.boosts;
 			hit(p, t, 'closecombat');
-			assert.equal(p.boosts.def, -1);
+			assert.equal(t.status, 'brn');
+			assert.equal(p.boosts.def, -2);
 			assert.equal(p.boosts.spd, 1);
 			assert.equal(p.boosts.atk, atk);
 			assert.equal(p.boosts.spa, spa);
-			assert(p.volatiles.temperedhide);
+			assert(p.volatiles.furnacecooling);
 			assert(!p.volatiles.forgeready && !p.volatiles.forgecharge);
 		});
 	}
-	it('Forge counts two Heat Wave targets, repairs four stats and guards a full attack only once', () => {
-		const [p, t, ally] = setup('emboarmega');
+	it('Heat Wave readies Meltdown in doubles but only burns one foe on release', () => {
+		const [p, t] = setup('emboarmega');
 		hit(p, t, 'heatwave');
-		assert(p.volatiles.forgeready && !p.volatiles.temperedhide);
-		p.setBoost({ atk: -2, def: -1, spa: -1, spd: -2, spe: -1 });
-		hit(p, t, 'ember');
-		assert.deepEqual([p.boosts.atk, p.boosts.def, p.boosts.spa, p.boosts.spd, p.boosts.spe], [-1, 0, -1, -1, 0]);
-		assert(p.volatiles.temperedhide && !p.volatiles.forgeready);
+		assert(p.volatiles.forgeready);
+		assert(battle.p2.active.every(foe => !foe.status));
+		hit(p, t, 'heatwave');
+		assert.equal(battle.p2.active.filter(foe => foe.status === 'brn').length, 1);
+		assert(p.volatiles.furnacecooling && !p.volatiles.forgeready);
 		hit(p, t, 'heatwave');
 		assert(!p.volatiles.forgecharge && !p.volatiles.forgeready);
-		hit(ally, p, 'seismictoss');
-		assert(p.volatiles.temperedhide);
-		p.addVolatile('protect');
-		hit(t, p, 'tackle');
-		p.removeVolatile('protect');
-		assert(p.volatiles.temperedhide);
-		p.hp = p.maxhp;
-		hit(t, p, 'seismictoss', { multihit: 3 });
-		assert.equal(p.maxhp - p.hp, 210);
-		assert(!p.volatiles.temperedhide);
-		hit(t, p, 'seismictoss');
-		assert.equal(p.maxhp - p.hp, 310);
-		hit(p, t, 'ember');
-		assert(p.volatiles.forgecharge);
 	});
-	it('Forge halves recoil, blocks phazing and releases even at neutral stages with no recoil', () => {
+	it('Meltdown breaks screens and lowers Defense once on a burned target', () => {
+		const [p, t] = setup('emboarmega');
+		t.setStatus('brn', p);
+		for (const id of ['reflect', 'lightscreen', 'auroraveil']) assert(t.side.addSideCondition(id, t));
+		for (const id of ['closecombat', 'aurasphere']) {
+			assert.equal(battle.runEvent('BasePower', p, t, Dex.getActiveMove(id), 100), 110);
+		}
+		assert.equal(battle.runEvent('BasePower', p, t, Dex.getActiveMove('ember'), 100), 100);
+		hit(p, t, 'heatwave');
+		t.addVolatile('protect');
+		hit(p, t, 'ember');
+		t.removeVolatile('protect');
+		assert(p.volatiles.forgeready);
+		hit(p, t, 'ember', { multihit: 3 });
+		assert.equal(t.boosts.def, -1);
+		for (const id of ['reflect', 'lightscreen', 'auroraveil']) assert(!t.side.getSideCondition(id));
+		assert(p.volatiles.furnacecooling);
+	});
+	it('a fresh burn from the release move itself does not also shatter screens', () => {
+		const [p, t] = setup('emboarmega');
+		hit(p, t, 'heatwave');
+		assert(t.side.addSideCondition('reflect', t));
+		hit(p, t, 'ember', { secondaries: [{ chance: 100, status: 'brn' }] });
+		assert.equal(t.status, 'brn');
+		assert.equal(t.boosts.def, 0);
+		assert(t.side.getSideCondition('reflect'));
+	});
+	it('Cooling doubles contact burns without bypassing Cold Eclipse', () => {
+		const [p, t] = setup('emboarmega');
+		p.addVolatile('furnacecooling');
+		const rolls = [];
+		battle.randomChance = (n, d) => { if (d === 10) rolls.push(n); return false; };
+		for (const field of ['', 'volcanicterrain', 'coldeclipseterrain']) {
+			battle.field.terrain = field;
+			hit(t, p, 'tackle');
+		}
+		assert.deepEqual(rolls, [6, 10]);
+	});
+	it('Heat halves then prevents recoil, allows phazing and cools for one turn', () => {
 		const [p, t] = setup('emboarmega');
 		hit(p, t, 'ember');
-		hit(t, p, 'roar');
-		assert(!p.forceSwitchFlag && p.volatiles.forgecharge);
+		assert(battle.runEvent('DragOut', p, t, Dex.getActiveMove('roar')));
+		assert(p.volatiles.forgecharge);
 		const hp = t.hp;
 		hit(p, t, 'flareblitz');
 		const recoil = battle.actions.calcRecoilDamage(hp - t.hp, p.lastMoveUsed, p);
 		assert.equal(p.maxhp - p.hp, battle.modify(recoil, 0.5));
 		assert(p.volatiles.forgeready);
-		hit(t, p, 'roar');
-		assert(!p.forceSwitchFlag);
+		assert(battle.runEvent('DragOut', p, t, Dex.getActiveMove('roar')));
 		const before = p.hp;
 		hit(p, t, 'flareblitz');
 		assert.equal(p.hp, before);
-		assert(p.volatiles.temperedhide && !p.volatiles.forgeready);
+		assert(p.volatiles.furnacecooling && !p.volatiles.forgeready);
 		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
-		assert(p.volatiles.temperedhide);
+		assert(p.volatiles.furnacecooling);
 		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
-		assert(!p.volatiles.temperedhide);
+		assert(!p.volatiles.furnacecooling);
 	});
 	it('Salamence banks Dragon first, ignores repeat Dragon hits and readies on Aerilate', () => {
 		const [p, t] = setup('salamencemega');

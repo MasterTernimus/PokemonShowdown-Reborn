@@ -6089,9 +6089,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			this.dex.abilities.get('unaware').onStart?.call(this, pokemon);
 			if (isUltraSuppressedTerrain(this)) return;
 			this.add('-ability', pokemon, 'Primal Ego');
-			pokemon.abilityState.ultraEgoDefBoosted = false;
-			pokemon.abilityState.ultraEgoSpDBoosted = false;
-			pokemon.abilityState.ultraEgoHitTriggered = false;
 		},
 		onAnyModifyBoost(boosts, pokemon) {
 			return this.dex.abilities.get('unaware').onAnyModifyBoost?.call(this, boosts, pokemon);
@@ -8489,9 +8486,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onStart(pokemon) {
 			if (isUltraSuppressedTerrain(this)) return;
 			this.add('-ability', pokemon, 'Perfect Ego');
-			pokemon.abilityState.ultraEgoDefBoosted = false;
-			pokemon.abilityState.ultraEgoSpDBoosted = false;
-			pokemon.abilityState.ultraEgoHitTriggered = false;
 		},
 		boostedField() {
 			return this.field.isTerrain(['ashenbeachterrain', 'fairytaleterrain']);
@@ -8503,10 +8497,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (isUltraSuppressedTerrain(this)) return;
 			move.ultraAbilityBypass = true;
 			move.ignoreAbility = true;
-		},
-		onAfterMove(source, target, move) {
-			if (isUltraSuppressedTerrain(this)) return;
-			if (move.category !== 'Status') source.abilityState.ultraEgoHitTriggered = false;
 		},
 		onBasePowerPriority: 21,
 		onBasePower(basePower, source, target, move) {
@@ -8545,18 +8535,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (hit.ultraEgoTriggered) return;
 			hit.ultraEgoTriggered = true;
 			recordUltraEgoCombat(this, target, move, true);
-			if (target.abilityState.ultraEgoHitTriggered) return;
-			target.abilityState.ultraEgoHitTriggered = true;
-			if ((this.dex.abilities.get('ultraego') as any).boostedField.call(this)) {
-				if (move.category === 'Physical' && !target.abilityState.ultraEgoDefBoosted) {
-					target.abilityState.ultraEgoDefBoosted = true;
-					this.boost({ def: 1 }, target, target, this.dex.abilities.get('ultraego'));
-				}
-				if (move.category === 'Special' && !target.abilityState.ultraEgoSpDBoosted) {
-					target.abilityState.ultraEgoSpDBoosted = true;
-					this.boost({ spd: 1 }, target, target, this.dex.abilities.get('ultraego'));
-				}
-			}
 		},
 		flags: {},
 		name: 'Perfect Ego',
@@ -10582,9 +10560,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onDamagingHit(damage, target, source, move) {
 			if (skipPassiveComponent(this, this.effectState.target, 'flamebody')) return;
-			let probability = 3;
-			if (this.field.isTerrain('volcanicterrain')) {
-				probability = 6;
+			let probability = this.field.isTerrain('volcanicterrain') ? 6 : 3;
+			if (target.volatiles.furnacecooling && target.hasAbility('heartofthefurnace')) {
+				probability = Math.min(10, probability * 2);
 			}
 			if (
 				this.checkMoveMakesContact(move, source, target) &&
@@ -22126,9 +22104,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onStart(pokemon) {
 			if (isUltraSuppressedTerrain(this)) return;
 			this.add('-ability', pokemon, 'Ultra Ego');
-			pokemon.abilityState.ultraEgoDefBoosted = false;
-			pokemon.abilityState.ultraEgoSpDBoosted = false;
-			pokemon.abilityState.ultraEgoHitTriggered = false;
 		},
 		boostedField() {
 			return this.field.isTerrain(['ashenbeachterrain', 'fairytaleterrain']);
@@ -22164,10 +22139,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				return this.chainModify(0.7);
 			}
 		},
-		onAfterMove(source, target, move) {
-			if (isUltraSuppressedTerrain(this)) return;
-			if (move.category !== 'Status') source.abilityState.ultraEgoHitTriggered = false;
-		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (isUltraSuppressedTerrain(this)) return;
 			if (!move || move.category === 'Status') return;
@@ -22181,18 +22152,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (hit.ultraEgoTriggered) return;
 			hit.ultraEgoTriggered = true;
 			recordUltraEgoCombat(this, target, move, true);
-			if (target.abilityState.ultraEgoHitTriggered) return;
-			target.abilityState.ultraEgoHitTriggered = true;
-			if ((this.dex.abilities.get('burningego') as any).boostedField.call(this)) {
-				if (move.category === 'Physical' && !target.abilityState.ultraEgoDefBoosted) {
-					target.abilityState.ultraEgoDefBoosted = true;
-					this.boost({ def: 1 }, target, target, this.dex.abilities.get('ultraego'));
-				}
-				if (move.category === 'Special' && !target.abilityState.ultraEgoSpDBoosted) {
-					target.abilityState.ultraEgoSpDBoosted = true;
-					this.boost({ spd: 1 }, target, target, this.dex.abilities.get('ultraego'));
-				}
-			}
 		},
 		flags: {},
 		name: 'Ultra Ego',
@@ -22446,97 +22405,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 4,
 		num: 10166,
 	},
-	burningego: {
-		onBasePowerPriority: 22,
-		onBasePower(basePower, attacker, defender, move) {
-			this.dex.abilities
-				.get('ultraego')
-				.onBasePower?.call(this, basePower, attacker, defender, move);
-			if (this.effect.id === 'burningego')
-				this.dex.abilities
-					.get('proficient')
-					.onBasePower?.call(this, basePower, attacker, defender, move);
-		},
-		onStart(pokemon) {
-			this.dex.abilities.get('flamebody').onStart?.call(this, pokemon);
-			this.dex.abilities.get('magmaarmor').onStart?.call(this, pokemon);
-			if (isUltraSuppressedTerrain(this)) return;
-			this.add('-ability', pokemon, 'Burning Ego');
-			pokemon.abilityState.ultraEgoDefBoosted = false;
-			pokemon.abilityState.ultraEgoSpDBoosted = false;
-			pokemon.abilityState.ultraEgoHitTriggered = false;
-		},
-		boostedField() {
-			return this.field.isTerrain(['ashenbeachterrain', 'fairytaleterrain']);
-		},
-		onModifyMove(move, pokemon, target) {
-			if (isUltraSuppressedTerrain(this)) return;
-			this.dex.abilities.get('ultraego').onModifyMove?.call(this, move, pokemon, target);
-		},
-		onSourceModifyDamage(damage, source, target, move) {
-			if (source?.hasAbilityOrPassive('misalignedstars')) return;
-			return this.dex.abilities
-				.get('ultraego')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
-		},
-		onAfterMove(source, target, move) {
-			if (isUltraSuppressedTerrain(this)) return;
-			if (move.category !== 'Status') source.abilityState.ultraEgoHitTriggered = false;
-		},
-		onSourceDamagingHit(damage, target, source, move) {
-			if (isUltraSuppressedTerrain(this)) return;
-			if (!move || move.category === 'Status') return;
-			if (damage > 0 && !source.isAlly(target)) recordUltraEgoCombat(this, source, move, false);
-		},
-		onDamagingHit(damage, target, source, move) {
-			this.dex.abilities.get('flamebody').onDamagingHit?.call(this, damage, target, source, move);
-			if (isUltraSuppressedTerrain(this)) return;
-			if (!source || target.isAlly(source) || !move || move.category === 'Status') return;
-			if (!damage || !target.hp) return;
-			const hit = target.getMoveHitData(move);
-			if (hit.ultraEgoTriggered) return;
-			hit.ultraEgoTriggered = true;
-			recordUltraEgoCombat(this, target, move, true);
-			if (target.abilityState.ultraEgoHitTriggered) return;
-			target.abilityState.ultraEgoHitTriggered = true;
-			if ((this.dex.abilities.get('perfectego') as any).boostedField.call(this)) {
-				if (move.category === 'Physical' && !target.abilityState.ultraEgoDefBoosted) {
-					target.abilityState.ultraEgoDefBoosted = true;
-					this.boost({ def: 1 }, target, target, this.dex.abilities.get('ultraego'));
-				}
-				if (move.category === 'Special' && !target.abilityState.ultraEgoSpDBoosted) {
-					target.abilityState.ultraEgoSpDBoosted = true;
-					this.boost({ spd: 1 }, target, target, this.dex.abilities.get('ultraego'));
-				}
-			}
-		},
-		onUpdate(pokemon) {
-			this.dex.abilities.get('magmaarmor').onUpdate?.call(this, pokemon);
-		},
-		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('magmaarmor', 'onTryHit')
-				?.call(this, target, source, move);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('magmaarmor').onImmunity?.call(this, type, pokemon);
-		},
-		onSourceModifyAtkPriority: 6,
-		onSourceModifyAtk(atk, attacker, defender, move) {
-			return this.dex.abilities
-				.get('magmaarmor')
-				.onSourceModifyAtk?.call(this, atk, attacker, defender, move);
-		},
-		onSourceModifySpAPriority: 5,
-		onSourceModifySpA(spa, attacker, defender, move) {
-			return this.dex.abilities
-				.get('magmaarmor')
-				.onSourceModifySpA?.call(this, spa, attacker, defender, move);
-		},
-		flags: {},
-		name: 'Burning Ego',
-		rating: 4,
-		num: 10256,
+	heartofthefurnace: {
+		flags: {}, name: 'Heart of the Furnace', rating: 4, num: 10256,
 	},
 	vesselofruin: {
 		onStart(pokemon) {
@@ -27261,7 +27131,7 @@ composeSelectedAbility(Abilities, 'astralwitchcraft', ['magicguard', 'magician']
 composeSelectedAbility(Abilities, 'primalego', ['hospitality', 'aromaveil']);
 composeSelectedAbility(Abilities, 'terraresolve', ['suctioncups', 'solidrock']);
 composeSelectedAbility(Abilities, 'burningspirit', ['magmaarmor', 'flamebody']);
-composeSelectedAbility(Abilities, 'burningego', ['magmaarmor']);
+composeSelectedAbility(Abilities, 'heartofthefurnace', ['flamebody']);
 composeSelectedAbility(Abilities, 'queensguard', ['shedskin', 'intimidate']);
 composeSelectedAbility(Abilities, 'shadowcurrent', ['anticipation', 'infiltrator']);
 composeSelectedAbility(Abilities, 'perfectstriker', ['striker', 'libero']);

@@ -55,20 +55,10 @@ for (const [id, name] of Object.entries({
 	};
 }
 
-megaChargeMarkers.temperedhide = {
-	name: 'Tempered Hide', noCopy: true, duration: 2,
-	onStart(holder) { this.add('-start', holder, 'Tempered Hide'); },
-	onEnd(holder) { this.add('-end', holder, 'Tempered Hide', '[silent]'); },
-	onDamagePriority: -1,
-	onDamage(damage, holder, source, effect) {
-		if (damage <= 0 || !source || holder.isAlly(source) || effect?.effectType !== 'Move' ||
-			effect.category === 'Status') return;
-		this.effectState.guardedMove ||= effect;
-		if (this.effectState.guardedMove === effect) return this.modifyAbilityGuard(damage, 0.7);
-	},
-	onAnyAfterAttackResolved(source, target, move) {
-		if (move && this.effectState.guardedMove === move) this.effectState.target.removeVolatile('temperedhide');
-	},
+megaChargeMarkers.furnacecooling = {
+	name: 'Furnace Cooling', noCopy: true, duration: 2,
+	onStart(holder) { this.add('-start', holder, 'Furnace Cooling'); },
+	onEnd(holder) { this.add('-end', holder, 'Furnace Cooling', '[silent]'); },
 	onResidualOrder: 100,
 };
 

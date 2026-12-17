@@ -12,7 +12,7 @@ describe('Approved base Emboar stats', () => {
 			const s = Dex.species.get(id);
 			assert.deepEqual(s.baseStats, { hp: 110, atk: 150, def: 93, spa: 92, spd: 115, spe: 75 });
 			assert.equal(s.bst, 635);
-			assert.deepEqual(s.abilities, { 0: 'Burning Ego' });
+			assert.deepEqual(s.abilities, { 0: 'Heart of the Furnace' });
 		}
 	});
 });

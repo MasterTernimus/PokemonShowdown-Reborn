@@ -102,7 +102,7 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 	compose('burningspirit', ['magmaarmor', 'flamebody']);
 
 	compose('emperorsresolve', ['competitive']);
-	compose('burningego', ['magmaarmor']);
+	compose('heartofthefurnace', ['flamebody']);
 	compose('queensguard', ['shedskin', 'intimidate']);
 	compose('shadowcurrent', ['anticipation', 'infiltrator']);
 	compose('perfectstriker', ['striker', 'libero']);

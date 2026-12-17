@@ -5442,18 +5442,18 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	authorityclause: {
 		effectType: 'ValidatorRule',
 		name: 'Authority Clause',
-		desc: 'One Ultra Ego user and one Ultra Instinct user per team, counting selected abilities and the active abilities of available Mega/Gmax forms. Species passives are exempt. Ultra Instinct granted by Lucarionite or Lucarionite Z is exempt. Also limits Neutralization, Royal Decree, Burning Ego, and Perfect Ego to one user combined.',
+		desc: 'One Ultra Ego user and one Ultra Instinct user per team, counting selected abilities and the active abilities of available Mega/Gmax forms. Species passives are exempt. Ultra Instinct granted by Lucarionite or Lucarionite Z is exempt. Also limits Neutralization, Royal Decree, Heart of the Furnace, and Perfect Ego to one user combined.',
 		onBegin() {
 			this.add(
 				'rule',
-				'Authority Clause: Limit one Neutralization, Royal Decree, Burning Ego, or Perfect Ego user per team',
+				'Authority Clause: Limit one Neutralization, Royal Decree, Heart of the Furnace, or Perfect Ego user per team',
 			);
 		},
 		onValidateTeam(team) {
 			const limitedAbilities = new Set([
 				'neutralization',
 				'royaldecree',
-				'burningego',
+				'heartofthefurnace',
 				'perfectego',
 			]);
 			const seen: string[] = [];
@@ -5529,7 +5529,7 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			}
 			if (seen.length > 1) {
 				problems.push(
-					`You are limited to one Pokemon with Neutralization, Royal Decree, Burning Ego, or Perfect Ego by Authority Clause.`,
+					`You are limited to one Pokemon with Neutralization, Royal Decree, Heart of the Furnace, or Perfect Ego by Authority Clause.`,
 					`(You have ${seen.join(', ')})`,
 				);
 			}

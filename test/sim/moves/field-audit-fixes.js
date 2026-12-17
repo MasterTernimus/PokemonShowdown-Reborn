@@ -51,7 +51,7 @@ describe('Field audit regressions', () => {
 			assert(battle.log.slice(start).some(line => line.includes(item === 'Primarium Z' ? '|Oceanic Operetta|' : '|Hydro Vortex|')));
 		});
 	}
-	for (const ability of ['magmaarmor', 'atrocity', 'burningspirit', 'steamengine', 'furnaceengine', 'burningego']) {
+	for (const ability of ['magmaarmor', 'atrocity', 'burningspirit', 'steamengine', 'furnaceengine']) {
 		for (const [field, expected] of [['coldeclipseterrain', 0], ['infernaleclipseterrain', 1]]) {
 			it(`${ability} grants its Magma Armor entry defenses on ${field} correctly`, () => {
 				const pokemon = setup();
@@ -63,7 +63,7 @@ describe('Field audit regressions', () => {
 			});
 		}
 	}
-	for (const id of ['magmaarmor', 'atrocity', 'burningspirit', 'hisuianresolve', 'burningego']) {
+	for (const id of ['magmaarmor', 'atrocity', 'burningspirit', 'hisuianresolve']) {
 		it(`${id} describes Infernal entry defenses and Fire immunity without changing Cold freeze rules`, () => {
 			const description = Dex.abilities.get(id).desc;
 			assert.match(description, /Dragon(?:'s)? Den and Infernal Eclipse block Fire moves/);

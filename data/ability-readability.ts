@@ -39,7 +39,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	royaldecree: 'Resets stat stages and removes screens. Blocks opposing boosts and skips move charge turns.',
 	strikersmomentum: 'Stronger kicks; foe stat drops boost Attack; never misses; changes type; first KO boosts Speed.',
 	stormcircuit: 'Electric Surge + Swift Swim + Vital Circuit.',
-	ultraego: 'Bypasses abilities. Foe hits can raise Atk/SpA twice per entry. Combat heals 1/16 HP once per turn.',
+	ultraego: 'Bypasses abilities. Foe hits raise Atk/SpA twice per entry. Deal damage to heal 1/16 once a turn.',
 	territorial: 'Blocks Berries/forced switching; HP hits heal 1/16, +1 Defense once/turn; Intimidate: +1 Attack.',
 	ultrainstinct: UltraInstinctDescription.shortDesc,
 	empress: 'Royal Decree + Long Reach.',

@@ -1,2 +1,2 @@
 export const UltraEgoRivalryDescription = " Ultra Ego cannot bypass active Ultra Instinct, including as part of another ability. Against an Ultra Instinct foe, the attacker ignores its own negative Attack or Sp. Atk stages. If Ultra Ego deals the first opposing attack damage to that foe each turn, the entire move deals 40% less damage and ignores the attacker's positive Attack or Sp. Atk stages. Bewitched Woods, Haunted and Holy Field disable this rivalry.";
-export const UltraEgoRivalryAbilities = ["ultraego", "burningego", "perfectego", "unleashedego", "primalego"];
+export const UltraEgoRivalryAbilities = ["ultraego", "perfectego", "unleashedego", "primalego"];

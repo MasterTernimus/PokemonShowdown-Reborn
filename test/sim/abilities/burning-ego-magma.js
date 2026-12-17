@@ -1,33 +1,31 @@
 'use strict';
 const assert = require('assert').strict;
 const common = require('../../common');
-describe('Burning Ego Magma Armor replacement', () => {
+describe('Heart of the Furnace Flame Body and field effects', () => {
 	let battle;
 	afterEach(() => battle?.destroy());
 	function start() {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Emboar-Mega', ability: 'Burning Ego', moves: ['splash'] }],
+			[{ species: 'Emboar-Mega', ability: 'Heart of the Furnace', moves: ['splash'] }],
 			[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
 		]); battle.makeChoices('team 1', 'team 1'); return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('has Magma Armor instead of Thick Fat, with Water/Ice reduction and no Fire reduction or hail immunity', () => {
-		const [p, foe] = start(); assert(p.hasAbility('magmaarmor')); assert(!p.hasAbility('thickfat'));
-		for (const [id, n] of [['watergun', 50], ['icebeam', 50], ['ember', 100]])assert.equal(battle.runEvent('SourceModifySpA', p, foe, battle.dex.getActiveMove(id), 100), n);
-		for (const [id, n] of [['waterfall', 50], ['icepunch', 50], ['firepunch', 100]])assert.equal(battle.runEvent('SourceModifyAtk', p, foe, battle.dex.getActiveMove(id), 100), n);
+	it('has Flame Body without Magma Armor or hail immunity', () => {
+		const [p, foe] = start(); assert(p.hasAbility('flamebody')); assert(!p.hasAbility('magmaarmor'));
+		for (const [id, n] of [['watergun', 100], ['icebeam', 100], ['ember', 100]])assert.equal(battle.runEvent('SourceModifySpA', p, foe, battle.dex.getActiveMove(id), 100), n);
+		for (const [id, n] of [['waterfall', 100], ['icepunch', 100], ['firepunch', 100]])assert.equal(battle.runEvent('SourceModifyAtk', p, foe, battle.dex.getActiveMove(id), 100), n);
 		assert.notEqual(battle.runEvent('Immunity', p, null, null, 'hail'), false);
 	});
-	for (const [field, n] of [['dragonsdenterrain', 1], ['volcanicterrain', 1], ['coldeclipseterrain', 0], ['infernaleclipseterrain', 1]])it(field + ' applies the current component entry boosts', () => {
+	for (const [field, n] of [['dragonsdenterrain', 0], ['volcanicterrain', 0], ['coldeclipseterrain', 0], ['infernaleclipseterrain', 1]])it(field + ' applies the current component entry boosts', () => {
 		const [p] = start(); battle.field.changeTerrain(field, p);
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		assert.equal(p.boosts.def, n); assert.equal(p.boosts.spd, n);
 	});
-	it('blocks Fire in Dragon Den and uses Magma Armor freeze immunity and update cure', () => {
+	it('takes Fire damage in Dragon Den and can freeze', () => {
 		const [p, foe] = start(); battle.field.changeTerrain('dragonsdenterrain', p);
 		const move = battle.dex.getActiveMove('ember'); const hp = p.hp;
-		battle.actions.useMove(move, foe, { target: p }); assert.equal(p.hp, hp);
-		battle.field.clearTerrain(); assert.equal(p.setStatus('frz'), false);
-		battle.field.changeTerrain('coldeclipseterrain', p); assert(p.setStatus('frz'));
-		battle.singleEvent('Update', p.getAbility(), p.abilityState, p); assert.equal(p.status, '');
+		battle.actions.useMove(move, foe, { target: p }); assert(p.hp < hp);
+		battle.field.clearTerrain(); assert(p.setStatus('frz'));
 	});
 	it('uses Cold Eclipse’s Fire defense penalty without an obsolete Speed penalty', () => {
 		const [p] = start(); battle.field.changeTerrain('coldeclipseterrain', p);
@@ -36,14 +34,14 @@ describe('Burning Ego Magma Armor replacement', () => {
 		assert.equal(battle.runEvent('ModifySpD', p, null, null, 100), 80);
 		p.setType('Normal'); assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 100);
 	});
-	it('uses passive Ultra Ego hit healing and boosts without Flame Body or Proficient', () => {
+	it('burns contact attackers and gains Ultra Ego stages without healing', () => {
 		const [p, foe] = start(); p.hp = 100; const rolls = [];
 		battle.randomChance = (a, b) => { rolls.push([a, b]); return true; };
 		const move = Object.assign(battle.dex.getActiveMove('tackle'), { damage: 10, accuracy: true, willCrit: false });
 		battle.actions.useMove(move, foe, { target: p });
-		assert.deepEqual(rolls.filter(([n, d]) => n === 3 && d === 10), []); assert.equal(foe.status, '');
+		assert.deepEqual(rolls.filter(([n, d]) => n === 3 && d === 10), [[3, 10]]); assert.equal(foe.status, 'brn');
 		assert.equal(p.boosts.atk, 1); assert.equal(p.boosts.spa, 1);
 		assert.equal(battle.runEvent('BasePower', p, foe, battle.dex.getActiveMove('firepunch'), 100), 100);
-		assert.equal(p.hp, 90 + Math.floor(p.baseMaxhp / 16));
+		assert.equal(p.hp, 90);
 	});
 });

@@ -174,7 +174,7 @@ describe('November 16 approved balance changes', () => {
 		p.addVolatile('gastroacid', q);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
 	});
-	for (const ability of ['ultraego', 'burningego', 'perfectego']) {
+	for (const ability of ['ultraego', 'perfectego']) {
 		it(ability + ' grants field bonuses only in Ashen Beach and Fairy Tale', () => {
 			setup();
 			for (const field of [

@@ -4875,10 +4875,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: 'This Pokemon has Precision, Opportunist, and Battle Fervor built in.',
 		shortDesc: 'Precision + Opportunist + Battle Fervor.',
 	},
-	burningego: {
-		name: 'Burning Ego',
-		desc: November16BalanceDescriptions.burningego.desc,
-		shortDesc: November16BalanceDescriptions.burningego.shortDesc,
+	heartofthefurnace: {
+		name: 'Heart of the Furnace',
+		desc: November16BalanceDescriptions.heartofthefurnace.desc,
+		shortDesc: November16BalanceDescriptions.heartofthefurnace.shortDesc,
 	},
 	rebornflower: {
 		name: 'Reborn Flower',
@@ -5486,7 +5486,7 @@ for (const [id, details] of Object.entries({
 for (const id of ['encorearia', 'marvelscale', 'tidalvoice'])
 	Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
 
-for (const id of ['ultraego', 'burningego', 'perfectego', 'unleashedego', 'primalego'])
+for (const id of ['ultraego', 'perfectego', 'unleashedego', 'primalego'])
 	AbilitiesText[id as ID] = { ...AbilitiesText[id as ID], ...AbilityDescriptionOverrides[id] };
 
 AbilitiesText.ruinedsky = { name: 'Ruined Sky', ...AbilityDescriptionOverrides.ruinedsky };
@@ -6047,7 +6047,7 @@ AbilitiesText.flyingstab = { name: 'Flying STAB', ...AbilityDescriptionOverrides
 AbilitiesText.blazemastery = { name: 'Blaze Mastery', ...AbilityDescriptionOverrides.blazemastery };
 for (const id of [
 	'toxicbloom', 'atrocity', 'draconicforce', 'primalego', 'terraresolve', 'burningspirit',
-	'monarchofice', 'emperorsresolve', 'burningego', 'queensguard', 'shadowcurrent',
+	'monarchofice', 'emperorsresolve', 'heartofthefurnace', 'queensguard', 'shadowcurrent',
 	'perfectstriker', 'wrathshield', 'sunsovereign', 'waterbarrage', 'siegelauncher',
 	'astralwitchcraft', 'blazemastery', 'flyingstab', 'falsebouquet', 'funeralchoir', 'festivalstep',
 ]) Object.assign(AbilitiesText[id as ID], AbilityDescriptionOverrides[id]);
@@ -6114,7 +6114,6 @@ import { StarText } from '../twin-stars';
 Object.assign(AbilitiesText, StarText);
 import { RevisionText } from '../revisions';
 Object.assign(AbilitiesText, RevisionText);
-AbilitiesText.alchemistsight.shortDesc = 'Competitive, Super Luck and Empty Library. Psychic hits charge Fracture.';
 AbilitiesText.alchemistsight.desc = (AbilitiesText.alchemistsight.desc || '') +
 	' Includes Empty Library. ' + RevisionText.emptylibrary.desc;
 import { EchoText } from '../echo-abilities';

@@ -167,9 +167,9 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 			assert(move.forceSTAB);
 		}
 	});
-	for (const ability of ['Ultra Ego', 'Perfect Ego', 'Burning Ego', 'Terra Ascendant', 'Unleashed Ego']) it(ability + ' loses authority damage bonuses but keeps reactive boosts and heals', () => {
+	for (const ability of ['Ultra Ego', 'Perfect Ego', 'Heart of the Furnace', 'Terra Ascendant', 'Unleashed Ego']) it(ability + ' loses authority damage bonuses but keeps reactive boosts and heals', () => {
 		const [p, q] = setup('hawluchamega', true);
-		p.setSpecies(Dex.species.get(({ 'Burning Ego': 'Emboar-Mega', 'Terra Ascendant': 'Torterra-Mega-X' })[ability] || 'Mew'));
+		p.setSpecies(Dex.species.get(({ 'Heart of the Furnace': 'Emboar-Mega', 'Terra Ascendant': 'Torterra-Mega-X' })[ability] || 'Mew'));
 		p.setAbility(ability);
 		battle.p2.active[1].setAbility('Royal Decree');
 		q.newlySwitched = true;
@@ -181,9 +181,9 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 		p.hp = 600;
 		const attack = () => battle.actions.useMove(Object.assign(Dex.getActiveMove('tackle'), { damage: 10 }), q, { target: p });
 		attack();
-		assert.equal(p.hp, 665);
+		assert.equal(p.hp, 590);
 		attack();
-		assert.equal(p.hp, 655);
+		assert.equal(p.hp, 580);
 		const afterHits = battle.log.length;
 		battle.fieldEvent('Residual');
 		assert(!battle.log.slice(afterHits).some(line => line.includes('|-heal|') && line.includes('Ultra Ego')));

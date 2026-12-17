@@ -97,14 +97,14 @@ describe('Final approved Predator Aura Precision and Entrenched designs', () => 
 		q.side.addSideCondition('reflect', q);
 		assert(damage(p, q) < base * 0.7);
 	});
-	it('keeps Ultra Ego post-hit stat reactions and healing', () => {
+	it('keeps Ultra Ego post-hit stat reactions without healing', () => {
 		const [p, q] = setup('Mew', 'Predator', 'Ultra Ego');
 		q.hp = 800;
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('tackle'), { damage: 120, accuracy: true }), p, { target: q });
-		assert.equal(q.hp, 755);
+		assert.equal(q.hp, 680);
 		assert.equal(q.boosts.atk, 1);
 		battle.fieldEvent('Residual');
-		assert.equal(q.hp, 755);
+		assert.equal(q.hp, 680);
 		assert.equal(q.boosts.atk, 1);
 		assert.equal(q.boosts.spa, 1);
 	});
