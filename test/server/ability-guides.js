@@ -7,6 +7,12 @@ const { abilityDescriptionLines } = require('../../dist/data/ability-display');
 const { Utils } = require('../../dist/lib');
 
 describe('Player ability previews', () => {
+	it('shows the Heat cycle and outgoing-only Ultra Ego recovery', () => {
+		assert.match(abilityGuides.heartofthefurnace.points[0], /Heat 1\/2.*Meltdown.*Cooling/);
+		const guide = abilityGuides.ultraego.points.join(' ');
+		assert.match(guide, /deal direct damage to a foe and survive/);
+		assert.match(guide, /first hit survived per entry/);
+	});
 	it('shows the unified meters on both Mega ability previews', () => {
 		assert.match(abilityGuides.froststalker.summary, /Feeding Frenzy.*3 turns/);
 		assert.match(abilityGuides.hellfireeclipse.summary, /Obsession.*Great Fire/);

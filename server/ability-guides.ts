@@ -50,6 +50,7 @@ const summaries: Record<string, string> = {
 	phalanxform: 'Eligible attacks hit three times. Fighting and Steel hits charge Reflect.',
 	omensight: 'Scouts threats, weakens repeated attacks and blocks repeated status moves.',
 	ultraego: 'Ignores abilities. Surviving hits can raise both offenses twice per entry.',
+	heartofthefurnace: 'Flame Body. Fire and Fighting hits build Heat. Fighting hits burned foes 10% harder.',
 	ultrainstinct: 'Takes 30% less from the first attack each turn. Hitting first can add 20% power.',
 	convergence: 'Land one physical and one special hit to charge a 1.5× attack that pierces defenses.',
 	limitless: 'Charge with physical and special hits to halve one incoming attack and strike at 1.5×.',
@@ -77,6 +78,7 @@ const summaries: Record<string, string> = {
 };
 
 export const abilityIndicators: Record<string, string> = {
+	heartofthefurnace: '◆ Heat 1/2 → ◆ Meltdown → ◇ Cooling. Gain 1 Heat per foe damaged per move. Switching saves Heat.',
 	perfectconstruction: '⬡ Forge → ● Sphere. Each opponent damaged counts once per move. Switching banks charges.',
 	ironvise: '⬡ Forge → ● Sphere. Flash Cannon becomes a 110 BP adaptive hit through screens and defensive boosts.',
 	radiantmalice: '✧ Intent → ✦ Sublight. Swift becomes Lightfall. A boosted hit costs ⅛ HP once.',
@@ -161,7 +163,13 @@ const points: Record<string, string[]> = {
 	],
 	ultraego: [
 		'Survive a direct hit to gain +1 Attack and Sp. Atk. Skip the next turn before another hit can boost you.',
-		'Once per turn, deal or take direct attack damage and survive to recover 1/16 HP.',
+		'Once per turn, deal direct damage to a foe and survive to recover 1/16 HP.',
+		'On Ashen Beach or Fairy Tale, the first hit survived per entry raises Defense if physical or Sp. Def if special.',
+	],
+	heartofthefurnace: [
+		'At 1 Heat, recoil is halved. At 2, recoil stops and Furnace Crash has at least 100 BP.',
+		'Meltdown burns one foe on the next Fire or Fighting hit. If already burned, it loses its screens and 1 Defense stage instead.',
+		'Cooling pauses Heat and doubles Flame Body chances until the end of the next turn.',
 	],
 	ultrainstinct: [
 		'Your attacks gain 20% power against foes waiting to move or switching in this turn.',
