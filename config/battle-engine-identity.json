@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "b834cfb27690a7e442e51e4e874720c8dee13fe5b10fabb18a073d566ac0e9a7",
-  "packageManifestSHA256": "856f7697ecbe95a206db2ca0d560e61c6a448a097c74b384f814aab94f9afde3",
-  "mechanicsSHA256": "c8595840fd80e1c536e036b459725fa513e8dbeefc719878d25101135c4e61a1",
+  "packageEngineRevision": "52f9c15f6d259a9122f5fb13ee598eb3390fb1c5a50394c6e6d213da7fa4c594",
+  "packageManifestSHA256": "5f4a307631de26baa8c4d34e541430fb3f97ca0d3848bf5cb8f56261e37e1913",
+  "mechanicsSHA256": "3b39670d22cb11afff13616c09ef8ce48b351dc86cf01a9a1ce2f05723f1e903",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -295,11 +295,11 @@
     },
     {
       "file": "dist/data/field-guide-reference-details.js",
-      "sha256": "04e06bc2f340b352a3afa20af1f03cfdc9e238fa7adefdf52e1aea24614c861a"
+      "sha256": "607c8114cefeaf67000625972776c82f64ff707db292c48f08b167e18f1a8724"
     },
     {
       "file": "dist/data/field-guide-reviewed-reference-data.js",
-      "sha256": "4894914702bf8fae5b858a539fafb52f9a438389ebac1805bb10e9a617380f39"
+      "sha256": "06143fd8f75fa81aafab49dc8f137a215a9404a9569c7c483af6778a0fb5b068"
     },
     {
       "file": "dist/data/field-guide.js",

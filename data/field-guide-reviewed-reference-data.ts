@@ -1541,7 +1541,7 @@ export const ReviewedReferenceDetails = {
 				"On entry to Chessboard or Fairy Tale, gains +1 Defense and Special Defense. A qualifying Aegislash changing into Blade gains +1 Attack and Special Attack but loses one Defense and Special Defense stage; returning to Shield reverses those stage changes. Status moves other than King’s Shield do not change stance. Transformed users and Aegislash-Gmax do not perform the stance changes.",
 			],
 			"sacrededge": [
-				"Cold Eclipse disables its Sharpness slicing-power bonus; the eligible two-hit behavior remains. On Fairy Tale, entry or Mega Evolution heals each adjacent living ally by 1/3 base max HP instead of 1/4, printing “[Pokémon] shared its mead with [ally]!” for each recipient.",
+				"Cold Eclipse disables its Sharpness slicing-power bonus; the eligible two-hit behavior remains.",
 			],
 			"defragment": [
 				"On entry, raises Defense by 1 if foes’ combined Attack is higher or tied; otherwise raises Sp. Def by 1. Fairy Tale raises both by 1. Once per battle, locks onto the active foes for two turns.",
@@ -1649,7 +1649,7 @@ export const ReviewedReferenceDetails = {
 				"Dragonize grants 1.5× conversion power on Dragon’s Den and Fairy Tale. Magma Armor raises both defenses on entry in Dragon’s Den, Volcanic and Infernal Eclipse. It blocks Fire attacks in Dragon’s Den and Infernal Eclipse.",
 			],
 			"irondominion": [
-				"Fairy Tale increases its adjacent-ally entry healing from one quarter to one third maximum HP; the shared-mead message accompanies each attempted ally heal. This healing is skipped when Sworn Duty is already the species passive. Fairy Tale also grants one Defense and Special Defense stage once per ability activation; Mirror Arena grants one evasion stage. Cold Eclipse changes its Pressure drops to two stages in both defenses, retaining the per-target attempt memory and Substitute check. Starlight Arena blocks opposing positive-priority moves aimed at its protected side, with the usual targeting exceptions.",
+				"Fairy Tale grants one Defense and Special Defense stage once per ability activation; Mirror Arena grants one evasion stage. Cold Eclipse changes its Pressure drops to two stages in both defenses, retaining the per-target attempt memory and Substitute check. Starlight Arena blocks opposing positive-priority moves aimed at its protected side, with the usual targeting exceptions.",
 			],
 		},
 		"moves": {
@@ -1906,7 +1906,7 @@ export const ReviewedReferenceDetails = {
 				"Fairy Tale grants one Defense and Special Defense stage on entry; Mirror Arena grants one evasion stage. Royal Decree preserves existing matching field boosts during its entry reset. Starlight Arena protects against opposing priority attacks. Ordinary reflected stat drops still follow Mirror Armor’s targeting and reflection rules.",
 			],
 			"irondominion": [
-				"Fairy Tale increases its adjacent-ally entry healing from one quarter to one third maximum HP; the shared-mead message accompanies each attempted ally heal. This healing is skipped when Sworn Duty is already the species passive. Fairy Tale also grants one Defense and Special Defense stage once per ability activation; Mirror Arena grants one evasion stage. Cold Eclipse changes its Pressure drops to two stages in both defenses, retaining the per-target attempt memory and Substitute check. Starlight Arena blocks opposing positive-priority moves aimed at its protected side, with the usual targeting exceptions.",
+				"Fairy Tale grants one Defense and Special Defense stage once per ability activation; Mirror Arena grants one evasion stage. Cold Eclipse changes its Pressure drops to two stages in both defenses, retaining the per-target attempt memory and Substitute check. Starlight Arena blocks opposing positive-priority moves aimed at its protected side, with the usual targeting exceptions.",
 			],
 		},
 		"moves": {
@@ -2628,7 +2628,7 @@ export const ReviewedReferenceDetails = {
 				"Its Magic Guard component grants one Special Defense stage on Fairy Tale. Its entry Gravity cannot activate on New World. Gravity sinks Water Surface into Underwater, Underwater into Midnight Zone, and Corrosive Mist into Corrosive Field; otherwise an eligible active aura is promoted to its field. The sinking message is triggered by the Water Surface transition attempt. Mirror Arena alone does not supply an additional reflection effect through Lunar Orbit.",
 			],
 			"irondominion": [
-				"Fairy Tale increases its adjacent-ally entry healing from one quarter to one third maximum HP; the shared-mead message accompanies each attempted ally heal. This healing is skipped when Sworn Duty is already the species passive. Fairy Tale also grants one Defense and Special Defense stage once per ability activation; Mirror Arena grants one evasion stage. Cold Eclipse changes its Pressure drops to two stages in both defenses, retaining the per-target attempt memory and Substitute check. Starlight Arena blocks opposing positive-priority moves aimed at its protected side, with the usual targeting exceptions.",
+				"Fairy Tale grants one Defense and Special Defense stage once per ability activation; Mirror Arena grants one evasion stage. Cold Eclipse changes its Pressure drops to two stages in both defenses, retaining the per-target attempt memory and Substitute check. Starlight Arena blocks opposing positive-priority moves aimed at its protected side, with the usual targeting exceptions.",
 			],
 		},
 		"moves": {
