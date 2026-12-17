@@ -164,21 +164,21 @@ describe('October Rapidash, Alcremie, royal and Mega Parasect additions', () => 
 		assert.equal(Dex.abilities.all().filter(a => a.name === 'Royal Onslaught').length, 1);
 	});
 	for (const field of ['', 'fairytaleterrain', 'psychicterrain'])
-		it('Royal Aegis and Rivalry protect only other allies, independently in ' + field, () => {
+		it('only Rivalry reduces ally damage on Royal Aegis sets in ' + field, () => {
 			const [p, a, q] = setup('Nidoqueen', 'Royal Aegis');
 			battle.field.terrain = field;
 			const move = Dex.getActiveMove('tackle');
-			assert.equal(battle.runEvent('ModifyDamage', q, a, move, 100), 56);
+			assert.equal(battle.runEvent('ModifyDamage', q, a, move, 100), 75);
 			assert.equal(battle.runEvent('ModifyDamage', q, p, move, 100), 100);
 			a.setAbility('Rivalry');
 			assert.equal(battle.runEvent('ModifyDamage', q, p, move, 100), 75);
 			p.addVolatile('gastroacid');
 			assert.equal(battle.runEvent('ModifyDamage', q, a, move, 100), 75);
 		});
-	it('distinct Royal Aegis/Friend Guard and Rivalry holders stack without self protection', () => {
+	it('separate Friend Guard and Rivalry users protect each other once', () => {
 		const [p, a, q] = setup('Nidoqueen', 'Royal Aegis');
 		a.setAbility('Friend Guard');
-		assert.equal(battle.runEvent('ModifyDamage', q, a, Dex.getActiveMove('tackle'), 100), 56);
+		assert.equal(battle.runEvent('ModifyDamage', q, a, Dex.getActiveMove('tackle'), 100), 75);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 75);
 	});
 	it('Mega Parasect replaces Dry Skin with one full Mycelial Bond through form change', () => {

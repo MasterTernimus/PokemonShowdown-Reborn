@@ -74,14 +74,25 @@ describe('Approved Nido pair and defensive passive swaps', () => {
 			assert.equal(a.boosts.def, 0);
 			assert(!p.m.matriarchVigilUsed);
 		});
+	it('Sweet Veil blocks sleep and Yawn for both allies while Royal Aegis is active', () => {
+		const [p, a, q] = setup();
+		for (const target of [p, a]) {
+			assert(!target.trySetStatus('slp', q, Dex.moves.get('spore')));
+			assert(!target.addVolatile('yawn', q, Dex.moves.get('yawn')));
+		}
+		p.addVolatile('gastroacid');
+		assert(a.addVolatile('yawn', q, Dex.moves.get('yawn')));
+		assert(p.trySetStatus('slp', q, Dex.moves.get('spore')));
+	});
 	it('full components remain separate from Rivalry', () => {
 		const [p, a, q] = setup();
 		assert(p.hasAbility('thickfat'));
 		assert(!p.hasAbility('aromaveil'));
 		assert(p.hasAbility('powerdrill'));
-		assert(p.hasAbility('friendguard'));
+		assert(!p.hasAbility('friendguard'));
+		assert(p.hasAbility('sweetveil'));
 		assert.deepEqual(p.getPassives(), ['rivalry']);
-		assert.equal(battle.runEvent('ModifyDamage', q, a, Dex.getActiveMove('tackle'), 100), 56);
+		assert.equal(battle.runEvent('ModifyDamage', q, a, Dex.getActiveMove('tackle'), 100), 75);
 		assert.equal(battle.runEvent('ModifyAtk', q, p, Dex.getActiveMove('firepunch'), 100), 50);
 		battle.actions.useMove('taunt', q, { target: a });
 		assert(a.volatiles.taunt);

@@ -41,17 +41,30 @@ describe('Great Marsh full Toxic Chain', () => {
 		if (mode === 'poison' || mode === 'steel') foe.setType(mode === 'poison' ? 'Poison' : 'Steel');
 		hit(p, foe, 'tackle'); assert.equal(foe.status, ''); assert(!p.hasAbility('corrosion'));
 	});
-	it('retains Adaptability, Dry Skin absorption/Fire drawback and field recovery', () => {
+	it('uses standard STAB and retains Dry Skin absorption/Fire drawback and field recovery', () => {
 		const [p, foe] = setup(); const m = battle.dex.getActiveMove('sludgebomb');
-		assert.equal(battle.runEvent('ModifySTAB', p, foe, m, 1.5), 2);
+		assert.equal(battle.runEvent('ModifySTAB', p, foe, m, 1.5), 1.5);
 		const fire = battle.dex.getActiveMove('flamethrower'); assert.equal(battle.runEvent('BasePower', foe, p, fire, 100), 125);
 		p.hp = 1; battle.singleEvent('TryHit', p.getAbility(), p.abilityState, p, foe, battle.dex.getActiveMove('watergun'));
 		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
 		battle.field.changeTerrain('watersurfaceterrain', p); const hp = p.hp;
 		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(p.hp, hp + Math.floor(p.baseMaxhp / 16));
 	});
-	it('exposes the three selected components and separate Misaligned Stars passive once to the calculator', () => {
-		assert.deepEqual(calculatorMetadata().abilityComponents.greatmarsh, ['Dry Skin', 'Adaptability', 'Toxic Chain']);
+	it('offers Adaptability separately on both forms with no Great Marsh effects', () => {
+		const [p, foe] = setup();
+		for (const id of ['toxicroak', 'toxicroakdeso']) {
+			const species = battle.dex.species.get(id);
+			assert.deepEqual(species.abilities, { 0: 'Adaptability', 1: 'Corrosion', H: 'Great Marsh' });
+			assert.deepEqual(species.passives, ['misalignedstars']);
+		}
+		assert(!p.hasAbility('adaptability'));
+		p.setAbility('Adaptability');
+		assert(!p.hasAbility('dryskin'));
+		assert(!p.hasAbility('toxicchain'));
+		assert.equal(battle.runEvent('ModifySTAB', p, foe, battle.dex.getActiveMove('sludgebomb'), 1.5), 2);
+	});
+	it('exposes the two selected components and separate Misaligned Stars passive once to the calculator', () => {
+		assert.deepEqual(calculatorMetadata().abilityComponents.greatmarsh, ['Dry Skin', 'Toxic Chain']);
 		const [p] = setup(); assert.deepEqual(p.getPassives(), ['misalignedstars']);
 	});
 });

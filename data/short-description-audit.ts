@@ -20,7 +20,6 @@ export const ShortDescriptionAudit: Record<string, string> = {
 	"dreadpresence": "Successful opposing status moves cost the user 1/8 max HP, once per foe per turn.",
 	"slumberinggiant": "Comatose + Thick Fat; immune to major status, Yawn and hail damage.",
 	"evergreen": "Overcoat + Ripen.",
-	"matriarchsvigil": "Thick Fat + Aroma Veil + Friend Guard; once per entry, crossing half HP grants the injured self/adjacent ally +1 Def/SpD.",
 	"ange": "Fairy Aura.",
 	"lunardread": "Dishearten + Insomnia + Pressure.",
 	"encorearia": "Serene Grace. Primarina turns Sparkling Aria into Tide Aria, which spares allies.",

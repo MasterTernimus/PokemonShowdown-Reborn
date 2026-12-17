@@ -82,7 +82,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	alchemistsight: FlygonMeowsticText.alchemistsight.shortDesc,
 	voidomen:
 		'First applied secondary each entry wards the holder or an ally against one opposing stat-drop event.',
-	greatmarsh: 'Reveals threats; rain/field healing; stronger STAB; hits may badly poison.',
+	greatmarsh: 'Dry Skin + Toxic Chain.',
 	phalanxform: 'Gains Steel STAB and cannot be trapped.',
 	windchime: 'Armorize. Sound or Steel hits charge a free Heal Bell.',
 	hauntedchime: 'Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.',

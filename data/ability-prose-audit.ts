@@ -674,10 +674,6 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Frisk + Unnerve.",
 	},
 	"auraprecision": AuraPrecisionDescription,
-	"matriarchsvigil": {
-		"desc": "Full local Thick Fat, Aroma Veil and Friend Guard. Once per genuine entry, after it or an adjacent ally survives an opposing whole damaging move that takes it from above half HP to half HP or less, the injured Pokemon gains +1 Defense and +1 Sp. Def after all hits. One shared activation per entry. Residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not reset the budget. Friend Guard reduces damage to other allies by 25%, independently stacking with the separate Rivalry passive. Neither ally reduction protects its own holder.",
-		"shortDesc": "Thick Fat + Aroma Veil + Friend Guard; once/entry, surviving a hit across half HP gives self or an adjacent ally +1 Def/SpD.",
-	},
 	"errorhandler": {
 		"desc": "Aroma Veil protects it and its allies from Attract, Disable, Encore, Heal Block, Taunt and Torment. Infiltrator bypasses Substitute and opposing screens.",
 		"shortDesc": "Aroma Veil + Infiltrator.",

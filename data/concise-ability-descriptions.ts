@@ -550,10 +550,6 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"desc": "Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Whiplash grants +1 critical-hit stage and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.",
 		"shortDesc": "Power Drill + Whiplash; adaptive Poison/Ground category; horn/tail +1 critical stage.",
 	},
-	"matriarchsvigil": {
-		"desc": "Thick Fat and Aroma Veil. Once per genuine entry, after this Pokemon or an adjacent ally survives an opposing whole damaging move that takes it from above half HP to half HP or less, the injured Pokemon gains +1 Defense and +1 Sp. Def after all hits. One shared activation per entry. Residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not reset the budget. Rivalry is a separate species passive; Friend Guard is not included.",
-		"shortDesc": "Thick Fat + Aroma Veil; once/entry, surviving a hit across half HP gives self or an adjacent ally +1 Def/SpD.",
-	},
 	"bloodmoongaze": {
 		"desc": "Infiltrator bypasses Substitute and opposing screens. Competitive grants +2 Sp. Atk when an opposing Pokemon lowers a stat; on Chessboard it instead scales move power up to 2x as HP falls.",
 		"shortDesc": "Infiltrator + Competitive.",

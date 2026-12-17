@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d283d124bb666cb7ac25ebbbb27c1f9f4350495a04b0f41d855999fb08e669c4",
-  "packageManifestSHA256": "4d2e7fbee6b46756d9fe1559dd91c7f51fd779738cccec458b171feda7791103",
-  "mechanicsSHA256": "9d3c7872ec8708b9e6842280f9d1ca42251b0695e60ff532977bb00bda62c638",
+  "packageEngineRevision": "9109e3f192515743556e8dd11fe34869d02ad8a9f5eee6966bc130a5a8117014",
+  "packageManifestSHA256": "31720d2cf16ba19a7213e970af9d63f1c587ca72dd58e71fb9229b6d108b083c",
+  "mechanicsSHA256": "7d951e31eac5646ca7c11326d98c81700b7f27fcd1186498a461b0ae70b393a9",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "b31a9255b01bcedf408d56972dbdd47f8c6337f7dd359fb9f1630ca7ea999285"
+      "sha256": "da59496361e9304d8b521bb0738ab47017231bbe9b248c1fa7bf990da8f08e3d"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "40770edbc96b4c73131629fb61502d458edde06449ef0820faeafa6e8fa46ce9"
+      "sha256": "b734455f947ee3df67b3922b7cb9d06192006e066fd9a226aa18b636a6296b81"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "1c88b7c66ec7dc3524ade2e01f2a84f0031bfde26d06847d8c2292fd9853fa85"
+      "sha256": "662cc04c1929516fb9a50bc7d0a4e73877e575f0da8a57c1b5d31fc1fb0c83d8"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -199,7 +199,7 @@
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
-      "sha256": "7d695260cf2810be57ebcaf8630bd9184a2a082f01153a6ca957769f67ed7d04"
+      "sha256": "df7befcb09d5d3d9d573549ff814267c8347c60cbdee70f551b388e407230801"
     },
     {
       "file": "dist/data/conditions.js",
@@ -539,7 +539,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "f13f3fbeea556f5f3bc8a1030325c05c886e17351f9ba96699d9c34f578e41df"
+      "sha256": "7053abd24de82e9e0948db0cf32ce479d23f00023e262fa86eab9bc2c918ad73"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -767,7 +767,7 @@
     },
     {
       "file": "dist/data/nido-approved.js",
-      "sha256": "32f7ba6ab7e770ca6be684e00bc84c80b81e3cf876dfeffa665e71d6253d6a3e"
+      "sha256": "8d97d565b8028c0b1ac7257239427994eb53662f16dafacefc5ba511a8654e33"
     },
     {
       "file": "dist/data/normalize-learnset-moves.js",
@@ -823,7 +823,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "4927273411718aeef3fc7570b2af5b6fc2d65cc51cc7e30b988b61ce013b628e"
+      "sha256": "30dbdcbaf0d74c257cd43df0239098ba20cd4c92ee64840e427f9ca9e717f9c9"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -831,7 +831,7 @@
     },
     {
       "file": "dist/data/power-drill-batch.js",
-      "sha256": "c91d362378b91509aa2e175067fdc7003c5097093f8d12ad1eb7a854c6b1360f"
+      "sha256": "f22ec645758e75dc79a95c232bfb22105179861e6b548df53d797480a75e4713"
     },
     {
       "file": "dist/data/pressure-memory.js",
@@ -1143,7 +1143,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "2c42b2a4805658c49bad0303d9198ea7128529567cc521ace657a67b771d023e"
+      "sha256": "7f54c639891a423b884916177b20a399fb3aec08cacdeb9a47dd79b6b8642a27"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1522,17 +1522,17 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "5ccfe7353d01c5c05f9f35370de37731ec8d3b4423d66cd90bd98efd06c575bc",
+      "sha256": "99b223d2e2d2466322a06e50094284d64e6f4153f3d89e8e2104e0d4fab20047",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
       "file": "dist/data/ability-prose-audit.js",
-      "sha256": "2c95613ecb741d7021b05afa286a251a05a5ed3fdb8310b7593bda63234c06c2",
+      "sha256": "a9f5169d4e4babe1b560d5708c9a8915bdaacd1bcd4ec290850b0580b0b6f823",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
       "file": "dist/data/short-description-audit.js",
-      "sha256": "48f16127be0771017b866fa18c7f6f4e69f44ec5a33be96978b8aa150d9f2127",
+      "sha256": "e1ec450637b87cad6899fbc15683ef905958880375063dbe72a242a50e9fc724",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

@@ -426,7 +426,7 @@ const meterSummaries: Record<Meter, string> = {
 	corrosiveburn: 'Corrosion + Oblivious. Fever inflicts toxic poison or blocks healing and restores 1/6 HP.',
 	crushingvenom: 'Strong Jaw, Bug STAB and first-bite Heal Block. Pincer lowers Defense and Speed and heals 1/8 HP.',
 	patriarchswrath: 'Power Drill + Whiplash. Siege breaks screens and lowers both defenses.',
-	matriarchsvigil: 'Thick Fat, Power Drill and Friend Guard. Regency heals active allies and sets Mist.',
+	matriarchsvigil: 'Thick Fat + Power Drill + Sweet Veil. Regency heals active allies and sets Mist.',
 	wingedwraith: 'Infiltrator + Merciless. Bloodwing poisons foes and restores HP.',
 	gentleembrace: 'Hydration and 20% less contact damage. Dewdrop heals the active team and sets Safeguard.',
 	shellboundfury: 'Physical hits raise Sp. Atk once a turn. Shellguard clears stat drops and sets Reflect.',

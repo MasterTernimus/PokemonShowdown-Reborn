@@ -42,10 +42,10 @@ describe('Legacy Fluffy Craft alias uses the approved Silken Salvo package', () 
 		battle.field.changeTerrain('bewitchedwoodsterrain', p);
 		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p); assert.equal(p.status, 'par'); assert.equal(p.hp, 100);
 	});
-	it('updates both existing Cinccino users while leaving Black Fang and Great Marsh callbacks intact', () => {
+	it('updates both existing Cinccino users and checks the Black Fang and Great Marsh callbacks', () => {
 		for (const species of ['cinccino', 'cinccinodeso']) assert.equal(Dex.species.get(species).abilities.H, 'Silken Salvo');
 		assert.equal(Dex.abilities.get('Fluffy Craft').id, 'silkensalvo');
 		assert(Dex.abilities.get('Black Fang').onSourceAfterFaint); assert(!Dex.abilities.get('Black Fang').onSwitchOut);
-		assert(Dex.abilities.get('Great Marsh').onModifySTAB); assert(!Dex.abilities.get('Great Marsh').onAfterMove);
+		assert(!Dex.abilities.get('Great Marsh').onModifySTAB); assert(!Dex.abilities.get('Great Marsh').onAfterMove);
 	});
 });

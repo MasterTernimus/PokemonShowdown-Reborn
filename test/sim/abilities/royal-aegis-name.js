@@ -11,7 +11,7 @@ describe('Royal Aegis display rename and saved-team compatibility', () => {
 			assert.deepEqual(require('../../../dist/data/ability-components').AbilityComponents[a.id], [
 				'thickfat',
 				'powerdrill',
-				'friendguard',
+				'sweetveil',
 			]);
 		});
 		it(name + ' validates and round-trips a saved team', () => {

@@ -87,10 +87,10 @@ describe('Approved Power Drill roster and Twin Drills', () => {
 		assert(!m.multihit);
 		assert.equal(b.runEvent('BasePower', p, q, m, 100), 100);
 	});
-	it('Royal Aegis removes Aroma Veil only and inherits full Rocky Power Drill', () => {
+	it('Royal Aegis uses Sweet Veil and inherits full Rocky Power Drill', () => {
 		const [p, q] = setup('Royal Aegis', 'Nidoqueen');
 		assert(!p.hasAbility('aromaveil'));
-		for (const a of ['thickfat', 'friendguard', 'powerdrill']) assert(p.hasAbility(a));
+		for (const a of ['thickfat', 'sweetveil', 'powerdrill']) assert(p.hasAbility(a));
 		b.field.terrain = 'rockyterrain';
 		const m = active(p, q, 'drillrun');
 		assert(!m.flags.protect);

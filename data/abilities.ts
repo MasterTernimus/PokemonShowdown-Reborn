@@ -3027,11 +3027,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onWeather(target, source, effect) {
 			return this.dex.abilities.get('dryskin').onWeather?.call(this, target, source, effect);
 		},
-		onModifySTAB(stab, source, target, move) {
-			return this.dex.abilities
-				.get('adaptability')
-				.onModifySTAB?.call(this, stab, source, target, move);
-		},
 		flags: {},
 		name: 'Great Marsh',
 		rating: 4,

@@ -441,9 +441,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Its attacks have a 30% chance of badly poisoning.',
 	},
 	greatmarsh: {
-		desc: "On entry, reveals opposing Illusions and alerts to an opposing super-effective or OHKO move. If no threat is found, Psychic Terrain grants +2 Sp. Atk. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. Same-type attack bonus becomes 2x instead of 1.5x, or 2.25x instead of a 2x bonus. Its attacks have a 30% chance of badly poisoning. This effect comes before a move's inherent secondary effect chance.",
-		shortDesc:
-			'Reveals threats; absorbs Water; rain/field healing; stronger STAB; hits may badly poison.',
+		shortDesc: 'Dry Skin + Toxic Chain.',
+		desc: 'Absorbs Water attacks and heals in rain and on wet fields. Sun costs HP and Fire hits harder. Damaging hits have a 30% chance to badly poison, doubled on Corrosive Mist and Wasteland. Poison attacks gain 1.3x power on Wasteland.',
 	},
 	phalanxform: {
 		desc: "Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. Allies take 25% less attack damage; this does not protect the holder. Prevents critical hits and takes 20% less attack damage. Gains +1 Defense on Fairy Tale entry and +2 Defense when a foe lowers its stats. Steel attacks receive STAB. Cannot be trapped.",
@@ -4979,11 +4978,6 @@ AbilityDescriptionOverrides.burningquake = {
 AbilityDescriptionOverrides.voidcommand = {
 	shortDesc: 'Insomnia + Super Luck; first successful Z-Move gives +1 higher offense.',
 	desc: 'Insomnia prevents sleep. Super Luck raises the critical-hit ratio by 1. Once per battle, a successful Z-Move raises the higher attacking stat by 1 stage (Attack wins ties), including status Z-Moves and Z-Move KOs. The user must survive. Misses, immunity and failed base moves do not activate it. A status Z bonus alone does not count when the base move fails.',
-};
-
-AbilityDescriptionOverrides.greatmarsh = {
-	shortDesc: 'Dry Skin + Adaptability + Toxic Chain.',
-	desc: 'Absorbs Water attacks and heals in rain and supported wet fields; sun and Fire attacks are harmful. Same-type attacks gain Adaptability’s stronger bonus. Attacks have Toxic Chain’s 30% chance to badly poison.',
 };
 
 AbilityDescriptionOverrides.armortail = {

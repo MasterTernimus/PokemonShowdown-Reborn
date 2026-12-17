@@ -132,7 +132,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	razorcurrent: ['strongjaw', 'roughskin'],
 	longreach: [],
 	paradoxengine: [],
-	greatmarsh: ['dryskin', 'adaptability', 'toxicchain'],
+	greatmarsh: ['dryskin', 'toxicchain'],
 	lifeguard: ['friendguard', 'swornduty', 'propellertail'],
 	zen: ['waterabsorb', 'soundproof'],
 	stormsong: ['drizzle', 'liquidvoice'],
@@ -746,7 +746,7 @@ AbilityComponents.unbridledwrath = ['sheerforce', 'innerfocus'];
 AbilityComponents.toxicspines = [...AbilityComponents.toxicspines, 'ironbarbs'];
 
 AbilityComponents.patriarchswrath = ['powerdrill', 'whiplash'];
-AbilityComponents.matriarchsvigil = ['thickfat', 'powerdrill', 'friendguard'];
+AbilityComponents.matriarchsvigil = ['thickfat', 'powerdrill', 'sweetveil'];
 
 AbilityComponents.heatcoil = [...AbilityComponents.heatcoil, 'longreach'];
 AbilityComponents.inversion = [...(AbilityComponents.inversion || []), 'infiltrator'];

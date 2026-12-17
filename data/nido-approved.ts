@@ -6,9 +6,8 @@ export const NidoDescriptions = {
 		desc: 'Full Power Drill boosts drill and horn moves by 1.5x, or 2x with protection bypass on its supported rocky fields. Full Whiplash grants +1 critical-hit stage and 1.5x tail-move power. Poison and Ground attacks use the higher Attack/Defense or Sp. Atk/Sp. Def ratio to choose their damage category. Horn and tail moves gain one critical-hit stage.',
 	},
 	matriarchsvigil: {
-		shortDesc:
-			'Thick Fat + Power Drill + Friend Guard; once/entry, surviving a hit across half HP gives self or an adjacent ally +1 Def/SpD.',
-		desc: 'Full local Thick Fat, Power Drill and Friend Guard. Once per genuine entry, after this Pokemon or an adjacent ally survives an opposing whole damaging move that takes it from above half HP to half HP or less, the injured Pokemon gains +1 Defense and +1 Sp. Def after all hits. One shared activation per entry. Residual damage, friendly fire and Substitute-only damage do not qualify. Ability restarts do not reset the budget. Friend Guard reduces damage to other allies by 25%, independently stacking with the separate Rivalry passive. Neither ally reduction protects its own holder.',
+		shortDesc: 'Thick Fat + Power Drill + Sweet Veil. Regency heals active allies and sets Mist.',
+		desc: 'Thick Fat + Power Drill + Sweet Veil. Prevents sleep and Yawn for its side, including Rest. Drill and horn moves gain 1.5x power, or 2x and bypass protection on Rocky, Mountain, Snowy Mountain, Cave and Volcanic. Once per entry, if the user or an adjacent ally survives an opposing attack that takes it from above half HP to half or less, it gains +1 Defense and Sp. Def after the final hit.',
 	},
 };
 export function installNidoApproved(abilities: AbilityDataTable) {
@@ -35,7 +34,7 @@ export function installNidoApproved(abilities: AbilityDataTable) {
 	abilities.matriarchsvigil = {
 		...abilities.thickfat,
 		...abilities.powerdrill,
-		...abilities.friendguard,
+		...abilities.sweetveil,
 		id: 'matriarchsvigil' as ID,
 		name: 'Royal Aegis',
 		num: 11445,

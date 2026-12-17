@@ -908,8 +908,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	greatmarsh: {
 		name: 'Great Marsh',
-		desc: 'Full Anticipation + Dry Skin + Adaptability + Toxic Chain. Anticipation reveals dangerous moves and removes opposing Illusions. Dry Skin absorbs Water to heal 1/4 HP, increases incoming Fire power by 25%, has rain/sun recovery/damage and all local field effects. Adaptability strengthens STAB. Toxic Chain has a 30% chance per damaging hit to badly poison (60% on Corrosive Mist or Wasteland); Shield Dust, Covert Cloak, Substitute and normal poison immunities still apply. Poison moves gain 1.3x power on Wasteland. No Corrosion.',
-		shortDesc: 'Anticipation + Dry Skin + Adaptability + Toxic Chain.',
+		shortDesc: 'Dry Skin + Toxic Chain.',
+		desc: 'Absorbs Water attacks and heals in rain and on wet fields. Sun costs HP and Fire hits harder. Damaging hits have a 30% chance to badly poison, doubled on Corrosive Mist and Wasteland. Poison attacks gain 1.3x power on Wasteland.',
 	},
 	phalanxform: {
 		name: 'Phalanx Form',
