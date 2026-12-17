@@ -74,7 +74,7 @@ export const MegaSignaturesNov26B: Record<string, Signature> = {
 	},
 	gyaradosmega: {
 		base: 'thrash', name: 'Riptide Rampage', num: 33246,
-		desc: 'A 145-power Water Thrash with its Defense-drop chance. Unleashed Ego’s Raging Storm lets Mega Gyarados switch moves freely.',
+		desc: '145-power Water Thrash. Retains the Defense-drop chance, rampage lock and ending confusion.',
 		changes: { basePower: 145, type: 'Water' },
 	},
 	hawluchamega: {

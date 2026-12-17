@@ -38,6 +38,7 @@ describe('December balance pass', () => {
 		assert.deepEqual(Dex.species.get('starmiemega').passives, ['purepower']);
 		assert.deepEqual(AbilityComponents.astralcore, ['starlens', 'misalignedstars']);
 		assert.deepEqual(AbilityComponents.unleashedego, ['ultraego', 'levitate']);
+		assert(!Dex.moves.get('riptiderampage').desc.includes('Raging Storm'));
 		assert.equal(Dex.species.get('gyaradosaevianmega').abilities[0], 'Helios');
 		assert.deepEqual(Dex.species.get('hatterenegmax').passives, ['magicbounce']);
 		assert.deepEqual(AbilityComponents.dreaddominion, ['hydrabond', 'intimidate']);

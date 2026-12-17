@@ -102,13 +102,17 @@ describe('Approved Mewtwo package', () => {
 				const [p, q] = setup('Mewtwo', 'Unbound Will', item);
 				p.m.absolutePressureShield = 0;
 				const drops = { ...q.boosts };
+				assert(p.hasAbilityOrPassive('moldbreaker'));
 				assert(b.actions.runMegaEvo(p));
+				assert(!p.hasAbilityOrPassive('moldbreaker'));
+				assert(p.hasAbilityOrPassive('pressure'));
 				assert.equal(p.m.absolutePressureShield, Math.floor(p.maxhp / 3));
 				assert.equal(p.m.mewtwoOriginalAbility, 'unboundwill');
 				const used = p.side.gimmickCount;
 				b.damage(99999, p, q, Dex.getActiveMove('tackle'));
 				b.faintMessages();
 				assert.equal(p.species.id, 'mewtwo');
+				assert(p.hasAbilityOrPassive('moldbreaker'));
 				assert.equal(p.ability, 'unboundwill');
 				assert.equal(p.baseAbility, 'unboundwill');
 				assert.equal(p.hp, Math.floor(p.maxhp / 2));

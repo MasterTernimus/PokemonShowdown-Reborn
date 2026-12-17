@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "53ac129e7a7fc9242dd004297d9e6eb1a206167c2a997e735dc44a04e3d4ea3c",
-  "packageManifestSHA256": "9ef3f6d8795d9d82ba7526bf5f3c2902cf2eafde4703a55bdc8272ad4cbe25bf",
-  "mechanicsSHA256": "2cd0d1e95eebc36beb6ec1eea36fe2cd729ecf3fba6bd931d285c7e5b0329580",
+  "packageEngineRevision": "72a325887bdd4faa6184523880c91bbff729c26ad16ae2202b9b39ebdeb5c71b",
+  "packageManifestSHA256": "ceb47b87eca9111b7b3e9ad04c8c4cf9d54016907ddff56f1a9fc0ff6a18ecc5",
+  "mechanicsSHA256": "ece2223669bb4efa7c6a711229c9bc45c7cc179fd6d94db6d5ffb6e10da05521",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -559,7 +559,7 @@
     },
     {
       "file": "dist/data/mega-signatures-nov26-b.js",
-      "sha256": "7c62ee149488f6b49edb0dd933e689e9dfa67c1ac61edef4fda7925eaf1ee9e9"
+      "sha256": "49307b41f5862b1974c5f425a66b2becf95b14b993442ebee7507b0fd83f2f21"
     },
     {
       "file": "dist/data/mega-signatures-nov26-c.js",
