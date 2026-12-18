@@ -1,0 +1,409 @@
+import type { AbilityDataTable } from '../sim/dex-abilities';
+import type { ConditionDataTable } from '../sim/dex-conditions';
+import { CourtText, courtDescriptions } from './court-text';
+import { addIce } from './spirit-contracts';
+
+const roles: Record<string, string> = {
+	colourlessking: 'king', azureflash: 'azure', shadowretainer: 'shadow',
+	frozenpromise: 'ice', mourningsnow: 'ice', auroradomain: 'ice',
+	loyalattendant: 'attendant', uncheckedassault: 'attendant',
+};
+function role(p: Pokemon) {
+	return roles[p.ability] && !p.ignoringAbility() ? roles[p.ability] : '';
+}
+function guard(r: string) {
+	return r === 'azure' || r === 'shadow';
+}
+function count(members: string[]) {
+	return Number(members.some(guard)) + Number(members.includes('ice')) + Number(members.includes('attendant'));
+}
+interface Court {
+	points: number;
+	complete: boolean;
+	marks: Pokemon[];
+	rescued?: boolean;
+	shield?: boolean;
+	cleansed?: boolean;
+	last?: boolean;
+	combo?: number;
+	guardCombo?: number;
+}
+function court(side: Side) {
+	const team = side as Side & { court?: Court };
+	if (!team.court) {
+		const chosen = side.pokemon.map(p => roles[p.battle.toID(p.set.ability)]);
+		const complete = chosen.includes('king') && count(chosen) === 3;
+		team.court = { points: complete ? 1 : 0, complete, marks: [] };
+	}
+	return team.court;
+}
+function living(side: Side) {
+	return side.pokemon.filter(p => p.hp && roles[p.ability] && (!p.isActive || role(p)));
+}
+function kinds(side: Side) {
+	return living(side).map(p => roles[p.ability]);
+}
+function has(p: Pokemon, kind: string) {
+	return kinds(p.side).includes(kind);
+}
+function marked(p: Pokemon, foe: Pokemon) {
+	return court(p.side).marks.includes(foe);
+}
+export function courtPierces(p: Pokemon, foe: Pokemon) {
+	return !!roles[p.ability] && !!role(p) && court(p.side).points >= 3 && marked(p, foe);
+}
+export function orderPower(p: Pokemon) {
+	return court(p.side).last ? 105 : 55 + 15 * count(kinds(p.side));
+}
+
+function display(side: Side) {
+	const c = court(side);
+	const active = kinds(side);
+	for (const p of side.active) {
+		if (!p?.hp) continue;
+		const r = role(p);
+		const shown = r && active.includes('king') && (count(active) || c.last);
+		const args = [
+			'[points] ' + String(c.points), '[role] ' + r, '[live] ' + [...new Set(active)].join(','),
+			'[last] ' + (c.last ? '1' : '0'), '[shield] ' + (c.shield ? '1' : '0'),
+			'[sword] ' + (p.m.dreamSword ? 'Masayume' : 'Murasame'),
+		];
+		const stamp = shown || r === 'azure' || (r && c.shield) ? args.join('|') : '';
+		if ((p.m.courtDisplay || '') === stamp) continue;
+		p.m.courtDisplay = stamp;
+		if (stamp) p.battle.add('-start', p, 'Colourless Court', '[silent]', ...args);
+		else p.battle.add('-end', p, 'Colourless Court', '[silent]');
+	}
+}
+
+function heal(p: Pokemon, source: Pokemon, divisor: number) {
+	if (!p.hp || p.hp === p.maxhp) return false;
+	const amount = Math.floor(p.baseMaxhp / divisor);
+	return !!(p.isActive ? p.battle.heal(amount, p, source, source.getAbility()) :
+		p.heal(amount, source, source.getAbility()));
+}
+function earn(p: Pokemon, n = 1) {
+	const c = court(p.side);
+	if (c.last || c.points >= 4 || !has(p, 'king') || !count(kinds(p.side))) return;
+	if (!c.points) {
+		const king = living(p.side).find(q => roles[q.ability] === 'king');
+		if (king) heal(king, king, 8);
+	}
+	c.points = Math.min(4, c.points + n);
+	display(p.side);
+}
+
+export const CourtConditions: ConditionDataTable = {
+	courtmark: {
+		name: 'Court Mark', noCopy: true,
+		onStart(p) { this.add('-start', p, 'Court Mark', '[silent]'); },
+		onEnd(p) { this.add('-end', p, 'Court Mark', '[silent]'); },
+	},
+	shadowclone: {
+		name: 'Shadow Clone', noCopy: true,
+		onStart(p) { this.add('-start', p, 'Shadow Clone', '[silent]'); },
+		onSourceModifyDamage(d, foe, p, move) {
+			if (move.effectType === 'Move' && !foe.isAlly(p)) this.chainModify(0.75);
+		},
+		onAfterDamageApplied(d, p, foe, move) {
+			if (d && move.effectType === 'Move' && !foe.isAlly(p)) p.removeVolatile('shadowclone');
+		},
+		onEnd(p) { this.add('-end', p, 'Shadow Clone', '[silent]'); },
+	},
+	colourlessend: {
+		name: 'Colourless End', noCopy: true, duration: 3,
+		onModifyMove(move) { move.ignoreAbility = true; },
+		onStart(p) { this.add('-start', p, 'Colourless End', '[silent]'); },
+		onEnd(p) { this.add('-end', p, 'Colourless End', '[silent]'); },
+	},
+};
+
+export function outgoingCourt(old: Pokemon | null, forced: boolean) {
+	if (!old?.hp || forced) return;
+	return { old, kind: role(old), clone: old.m.courtPivot, blade: old.m.azureHit };
+}
+export function courtSwitch(p: Pokemon) {
+	const from: ReturnType<typeof outgoingCourt> = p.m.courtFrom;
+	delete p.m.courtFrom;
+	if (!p.hp) return;
+	if (p.foes().some(foe => marked(foe, p))) p.addVolatile('courtmark');
+	if (from?.kind === 'shadow' && from.clone) p.addVolatile('shadowclone');
+	if (from?.kind === 'attendant' && heal(p, from.old, 8) && role(p)) earn(p);
+	if (!role(p)) return;
+	if (guard(role(p)) && from?.kind === 'king') p.m.coverTurn = p.battle.turn;
+	if (role(p) === 'shadow' && from?.kind === 'azure' && from.blade) heal(p, p, 8);
+	if (role(p) === 'king' && p.m.loneKing) finishKing(p);
+	if (role(p) === 'ice' && p.m.courtIce) {
+		addIce(p.battle, p, p.m.courtIce);
+		delete p.m.courtIce;
+	}
+	display(p.side);
+}
+function finishKing(p: Pokemon) {
+	delete p.m.loneKing;
+	if (p.status) p.cureStatus();
+	heal(p, p, 3);
+	p.addVolatile('colourlessend');
+	p.battle.add('-message', 'A world without colour. The King stands alone!');
+}
+
+export function courtFaint(p: Pokemon) {
+	for (const side of p.battle.sides) {
+		const c = court(side);
+		if (c.marks.includes(p)) c.marks = c.marks.filter(q => q !== p);
+	}
+	const r = roles[p.ability];
+	if (!r) return;
+	const c = court(p.side);
+	const survivors = living(p.side);
+	const live = kinds(p.side);
+	if (r === 'king' && !live.includes('king')) {
+		c.points = 0;
+		for (const foe of c.marks) if (foe.isActive) foe.removeVolatile('courtmark');
+		c.marks = [];
+		for (const ice of survivors.filter(q => roles[q.ability] === 'ice')) {
+			if (ice.volatiles.beastoftheend) ice.volatiles.beastoftheend.duration! += 2;
+			else if (ice.isActive) addIce(p.battle, ice, 3);
+			else ice.m.courtIce = 3;
+		}
+	} else if (r !== 'king' && !(guard(r) ? live.some(guard) : live.includes(r))) {
+		c.points = Math.max(0, c.points - 1);
+		if (c.complete && !c.last && live.length === 1 && live[0] === 'king') {
+			c.last = true;
+			c.points = 0;
+			const king = survivors[0];
+			if (king.isActive) finishKing(king);
+			else king.m.loneKing = true;
+		}
+	}
+	display(p.side);
+}
+
+export function glaciationStep(p: Pokemon, old: number, next: number) {
+	if (old < 1 && next >= 1) heal(p, p, 8);
+	if (old < 2 && next >= 2) {
+		court(p.side).shield = true;
+		display(p.side);
+	}
+}
+export function courtFrost(p: Pokemon) {
+	earn(p);
+}
+function disable(p: Pokemon, foe: Pokemon) {
+	if (!foe.hp || !foe.m.courtAttack || foe.volatiles.disable) return false;
+	return foe.addVolatile('disable', p, p.battle.dex.abilities.get('shadowretainer'));
+}
+
+function purge(p: Pokemon, foe: Pokemon, r: string) {
+	const c = court(p.side);
+	c.points = c.complete ? 1 : 0;
+	p.battle.add('-activate', p, 'ability: ' + p.getAbility().name, 'Purge');
+	if (r === 'shadow') {
+		const cleared: SparseBoostsTable = {};
+		for (const stat of Object.keys(foe.boosts) as BoostID[]) if (foe.boosts[stat] > 0) cleared[stat] = 0;
+		foe.setBoost(cleared);
+		p.battle.add('-clearpositiveboost', foe, p, 'ability: Shadow Retainer');
+		disable(p, foe);
+	} else if (r === 'ice') {
+		addIce(p.battle, p, 3);
+		if (foe.hp) foe.trySetStatus('frz', p, p.getAbility());
+	} else if (r === 'attendant') {
+		for (const member of living(p.side)) heal(member, p, 4);
+	}
+	if (c.complete && !c.cleansed) {
+		c.cleansed = true;
+		for (const ally of p.side.pokemon) if (ally.hp && ally.status) ally.cureStatus();
+	}
+	display(p.side);
+}
+
+type CourtMove = ActiveMove & { courtHits?: Pokemon[], courtSpent?: boolean, swordUsed?: boolean };
+function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
+	const c = court(p.side);
+	const turn = p.battle.turn;
+	if (r === 'king' && !marked(p, foe) && foe.hp &&
+		c.marks.length < (c.complete && p.battle.gameType === 'doubles' ? 2 : 1)) {
+		c.marks.push(foe);
+		foe.addVolatile('courtmark', p);
+		earn(p);
+	}
+	if (r === 'azure') p.m.azureHit = true;
+	if (r === 'azure' && move.flags.slicing && !move.swordUsed) {
+		move.swordUsed = true;
+		p.m.dreamSword = !p.m.dreamSword;
+		if (p.m.avenge === foe) delete p.m.avenge;
+		display(p.side);
+	}
+	if (r === 'shadow') {
+		if (move.selfSwitch) p.m.courtPivot = true;
+		if (!p.m.retainerSpent && foe.m.courtVictims?.some((q: Pokemon) => q.side === p.side && q !== p)) {
+			if (disable(p, foe)) p.m.retainerSpent = true;
+		}
+	}
+	if (r !== 'king' && (r !== 'azure' || move.flags.slicing) &&
+		marked(p, foe) && c.points === 4 && !move.courtSpent) {
+		move.courtSpent = true;
+		purge(p, foe, r);
+		return;
+	}
+	if (guard(r) && marked(p, foe)) earn(p);
+	if (foe.m.courtTurn !== turn) {
+		foe.m.courtTurn = turn;
+		foe.m.courtTeam = [];
+	}
+	const team: Pokemon[] = foe.m.courtTeam;
+	const partner = team.find(q => q.side === p.side && q !== p && roles[q.ability] !== r);
+	if (partner && c.combo !== turn) {
+		c.combo = turn;
+		earn(p);
+	}
+	if (partner && guard(roles[partner.ability]) && guard(r) && c.guardCombo !== turn) {
+		c.guardCombo = turn;
+		earn(p);
+	}
+	if (!team.includes(p)) team.push(p);
+}
+
+export function courtHit(p: Pokemon, foe: Pokemon, move: CourtMove, damage: number) {
+	if (p.isAlly(foe) || move.category === 'Status') return;
+	if (foe.side.pokemon.some(q => q.ability === 'shadowretainer' && q.hp)) {
+		const victims: Pokemon[] = p.m.courtVictims ||= [];
+		if (!victims.includes(foe)) victims.push(foe);
+		p.m.courtAttack = move.id;
+	}
+	const defender = role(foe);
+	if (defender) {
+		const c = court(foe.side);
+		if (c.shield) {
+			c.shield = false;
+			display(foe.side);
+		}
+		if (defender === 'shadow') foe.m.shadowHit = true;
+		if (defender === 'king') {
+			for (const q of living(foe.side)) if (q.ability === 'azureflash') q.m.avenge = p;
+		}
+		if (foe.m.coverTurn === p.battle.turn) {
+			delete foe.m.coverTurn;
+			earn(foe, 2);
+		}
+		if (foe.hp && foe.hp * 2 <= foe.maxhp && (foe.hp + damage) * 2 > foe.maxhp && !foe.m.courtHalf) {
+			foe.m.courtHalf = true;
+			for (const q of living(foe.side)) {
+				if (q === foe || roles[q.ability] !== 'ice' || q.m.puckUsed) continue;
+				if (q.isActive) addIce(p.battle, q, 1);
+				else q.m.courtIce = (q.m.courtIce || 0) + 1;
+			}
+		}
+	}
+	const r = role(p);
+	if (!r || move.courtHits?.includes(foe)) return;
+	(move.courtHits ||= []).push(foe);
+	landed(p, foe, move, r);
+}
+
+export function devotion(p: Pokemon) {
+	const hurt = living(p.side).filter(q => q.hp < q.maxhp).sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp);
+	if (hurt.length && heal(hurt[0], p, 8)) earn(p);
+}
+export function passage(p: Pokemon, foe: Pokemon) {
+	if (!marked(p, foe)) return;
+	for (const id of ['spikes', 'stealthrock', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge']) {
+		if (p.side.removeSideCondition(id)) p.battle.add('-sideend', p.side, p.battle.dex.conditions.get(id));
+	}
+}
+
+export function installCourt(a: AbilityDataTable) {
+	a.colourlessking = {
+		...a.frisk, ...CourtText.colourlessking, num: 34401, rating: 4,
+		onModifyPriority(priority, p, foe, move) {
+			if (count(kinds(p.side)) === 3) return a.prankster.onModifyPriority!.call(this, priority, p, foe, move);
+		},
+		onSetStatus(status, p) {
+			if (has(p, 'ice')) return false;
+		},
+		onBasePower(bp, p) {
+			if (has(p, 'azure')) this.chainModify(1.2);
+		},
+		onResidualOrder: 5,
+		onResidual(p) {
+			if (has(p, 'attendant')) heal(p, p, 16);
+		},
+		onDamagePriority: -100,
+		onDamage(damage, p, foe, effect) {
+			if (effect?.effectType !== 'Move' || !foe || p.isAlly(foe) || damage < p.hp || court(p.side).rescued) return;
+			const ally = living(p.side).find(q => roles[q.ability] === 'attendant' && q.hp > Math.floor(q.baseMaxhp / 4));
+			if (!ally) return;
+			court(p.side).rescued = true;
+			ally.damage(Math.max(1, Math.floor(ally.baseMaxhp / 4)), ally, ally.getAbility());
+			this.add('-activate', p, 'ability: Loyal Attendant');
+			if (ally.isActive) this.add('-damage', ally, ally.getHealth, '[from] ability: Loyal Attendant');
+			return p.hp - 1;
+		},
+	};
+	a.azureflash = {
+		...a.sharpness, ...CourtText.azureflash, num: 34402, rating: 4,
+		onModifyPriority(pri, p, target, move) {
+			if (move.flags.slicing && target && p.m.avenge === target) return pri + 1;
+		},
+		onModifyMove(move, p, foe) {
+			if (!move.flags.slicing) return;
+			const ready = foe && marked(p, foe) && court(p.side).points === 4;
+			if (!p.m.dreamSword || ready) {
+				move.infiltrates = true;
+				move.ignoreScreens = true;
+			}
+			if (p.m.dreamSword || ready) {
+				move.accuracy = true;
+				move.ignorePositiveDefensive = true;
+			}
+			if (ready) move.willCrit = true;
+			if (foe?.volatiles.disable?.sourceEffect?.id === 'shadowretainer') move.critRatio = (move.critRatio || 1) + 1;
+		},
+	};
+	a.shadowretainer = { ...a.infiltrator, ...CourtText.shadowretainer, num: 34403, rating: 4 };
+	a.loyalattendant = { ...a.naturalcure, ...CourtText.loyalattendant, num: 34404, rating: 4 };
+	a.uncheckedassault.onSwitchOut = a.naturalcure.onSwitchOut;
+	for (const id of ['uncheckedassault', 'loyalattendant'] as const) {
+		const update = a[id].onUpdate;
+		a[id].onUpdate = function (p) {
+			update?.call(this, p);
+			if (p.hp && p.hp * 2 < p.maxhp && !p.m.attendantBeast) {
+				p.m.attendantBeast = true;
+				this.boost({ spe: 1 }, p, p, this.effect);
+			}
+		};
+	}
+	a.loyalattendant.onBasePower = function (bp, p, foe, move) {
+		if (p.m.attendantBeast && move.flags.contact) this.chainModify(1.2);
+	};
+	for (const key of Object.keys(roles)) {
+		const ability = a[key as ID];
+		const initial = ability.onStart;
+		const prior = ability.onSourceModifyDamage;
+		const immunity = ability.onImmunity;
+		ability.onStart = function (p) {
+			initial?.call(this, p);
+			display(p.side);
+		};
+		ability.onImmunity = function (type, p) {
+			if (type === 'hail' && ((key === 'colourlessking' && has(p, 'ice')) ||
+				p.side.active.some(q => q?.hp && q.volatiles.beastoftheend))) return false;
+			return immunity?.call(this, type, p);
+		};
+		ability.onSourceModifyDamage = function (d, foe, p, move) {
+			const priorResult = prior?.call(this, d, foe, p, move);
+			if (!p.isAlly(foe) && move.effectType === 'Move') {
+				const c = court(p.side);
+				if (c.shield) this.chainModify(0.75);
+				if (key === 'shadowretainer' && !p.m.shadowHit) this.chainModify(0.75);
+				if (key === 'colourlessking') {
+					if (has(p, 'shadow')) this.chainModify(0.8);
+					if (marked(p, foe)) this.chainModify(0.9);
+				}
+				if (c.points >= 2 && marked(p, foe)) this.chainModify(0.9);
+			}
+			return priorResult;
+		};
+	}
+	courtDescriptions(a);
+}

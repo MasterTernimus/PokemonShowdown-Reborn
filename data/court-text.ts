@@ -1,0 +1,51 @@
+export const CourtText = {
+	colourlessking: {
+		name: 'Colourless King',
+		shortDesc: 'Frisk. Mark foes and inherit perks from living Court allies. Snarl becomes Purge Order.',
+		desc: 'Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant ' +
+			'20% power (Azure), 20% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing ' +
+			'each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, guard hits, ' +
+			'frostbite, healing and joint attacks. At four, an ally can spend Purge on a mark. ' +
+			'If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns.',
+	},
+	azureflash: {
+		name: 'Azure Flash',
+		shortDesc: 'Sharpness. Alternate slicing perks. Night Slash becomes Azure Sever.',
+		desc: 'Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. ' +
+			'Switch swords after a successful slice. The next slice against the King’s attacker gains priority. ' +
+			'Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit.',
+	},
+	shadowretainer: {
+		name: 'Shadow Retainer',
+		shortDesc: 'Infiltrator. First hit deals 25% less. U-turn becomes Shadow Passage.',
+		desc: 'Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. ' +
+			'A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. ' +
+			'Purge clears a marked foe’s positive stages and disables its last attack.',
+	},
+	loyalattendant: {
+		name: 'Loyal Attendant',
+		shortDesc: 'Natural Cure. Heal replacements by 1/8. Can save the King once. Fake Out becomes Fierce Devotion.',
+		desc: 'Below half HP, gain one Speed stage and 20% contact power once per entry. Once per battle, ' +
+			'pay 1/4 HP to leave the King at 1 HP against a lethal attack, even from the bench. ' +
+			'Heal a Court member to gain Loyalty. Purge heals all surviving members by 1/4.',
+	},
+};
+
+export function courtDescriptions(table: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
+	const ice = table.frozenpromise.desc || '';
+	for (const id of ['frozenpromise', 'auroradomain', 'mourningsnow'] as const) {
+		const entry = table[id];
+		if (id === 'mourningsnow') {
+			entry.shortDesc = 'Frozen Promise + Misaligned Stars. Hail, frostbite, Disable and FFA KO healing.';
+			entry.desc = 'Sets eight turns of hail. Aurora Veil lasts eight turns. Attacks have a 30% frostbite chance ' +
+				'before hail modifiers. Disables eligible attacks. On faint, curses foes for two end-of-turn ticks of 1/8 max HP each. ' +
+				'In Free-for-All only, when another Pokemon faints, heal 1/8 or 1/4 for Ice, hail or Curse. ' + ice;
+		}
+		entry.desc = (entry.desc || '') + ' Glaciation heals 1/8 at one and guards the next Court hit at two. ' +
+			'Court allies crossing half HP grant a charge. The King falling awakens the Beast or extends it by two turns. ' +
+			'The awakened Beast protects the Court from hail. Purge inflicts frostbite and fills Glaciation.';
+	}
+	table.uncheckedassault.shortDesc = 'Vital Spirit + Limber + Loyal Attendant. Fake Out becomes Fierce Devotion.';
+	table.uncheckedassault.desc = 'Vital Spirit + Limber + Natural Cure. Heal replacements by 1/8. ' +
+		'Below half HP gain one Speed stage per entry. Can sacrifice 1/4 HP to save the King once. Purge heals the Court by 1/4.';
+}

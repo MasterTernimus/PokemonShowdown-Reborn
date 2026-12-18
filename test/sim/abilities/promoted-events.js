@@ -20,9 +20,9 @@ describe('Special Event promotions', () => {
 		['scizor', 'H', 'Decoy Pincers', 'Pincer Crush'],
 		['houndoom', 'H', 'Unnerve', 'World in Ashes'],
 		['houndoomvoid', 'H', 'Unnerve', 'World in Ashes'],
-		['mightyena', 'H', 'Stakeout', 'Cornered Instinct'],
-		['mightyenagrim', 'H', 'Stakeout', 'Cornered Instinct'],
-		['mightyenadeso', 'H', 'Stakeout', 'Cornered Instinct'],
+		['mightyena', 'H', 'Cornered Instinct', 'Colourless King'],
+		['mightyenagrim', 'H', 'Cornered Instinct', 'Colourless King'],
+		['mightyenadeso', 'H', 'Cornered Instinct', 'Colourless King'],
 		['exploud', '0', 'Conductivity', 'Maximum Output'],
 		['delcatty', 'H', 'Wonder Skin', 'Perfect Idol'],
 		['grumpig', 'H', 'Own Tempo', 'Empty Library'],
@@ -57,7 +57,7 @@ describe('Special Event promotions', () => {
 		it(name + ' offers ' + ability + ' once in ' + slot, () => {
 			const { abilities } = Dex.species.get(name);
 			assert.equal(abilities[slot], ability);
-			assert.equal(abilities.S, undefined);
+			assert.equal(abilities.S, name === 'doublade' ? 'Azure Flash' : undefined);
 			const choices = Object.values(abilities);
 			assert(!choices.includes(removed));
 			assert.equal(choices.filter(a => a === ability).length, 1);

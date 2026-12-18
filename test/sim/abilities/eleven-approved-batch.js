@@ -133,7 +133,7 @@ describe('Approved eleven-species batch', () => {
 			['gengar', '1', 'Haunting Presence'],
 			['snorlax', '1', 'Slumbering Giant'],
 			['lapras', '1', 'Ocean Lullaby'],
-			['greninja', 'H', 'Infiltrator'],
+			['greninja', 'H', 'Shadow Retainer'],
 			['clefable', 'H', 'Unaware'],
 			['flygon', '0', 'Mirage Drift'],
 			['delphox', 'H', 'Predestined End'],
@@ -142,7 +142,7 @@ describe('Approved eleven-species batch', () => {
 		assert.deepEqual(Dex.species.get('greninja').abilities, {
 			0: 'Guardian Tide',
 			1: 'Protean',
-			H: 'Infiltrator',
+			H: 'Shadow Retainer',
 			S: 'Battle Bond',
 		});
 		assert.equal(Dex.species.get('garchomp').abilities.H, 'Void Wrath');

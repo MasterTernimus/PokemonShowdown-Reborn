@@ -7627,22 +7627,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('striker')
 				.onBasePower?.call(this, basePower, attacker, defender, move);
 		},
-		onAnySwitchInPriority: -3,
-		onAnySwitchIn(pokemon) {
-			return this.dex.abilities.get('opportunist').onAnySwitchIn?.call(this, pokemon);
-		},
-		onAnyAfterMega(pokemon) {
-			return this.dex.abilities.get('opportunist').onAnyAfterMega?.call(this, pokemon);
-		},
-		onAnyAfterTerastallization(pokemon) {
-			return this.dex.abilities.get('opportunist').onAnyAfterTerastallization?.call(this, pokemon);
-		},
-		onAnyAfterMove(pokemon, target, move) {
-			return this.dex.abilities.get('opportunist').onAnyAfterMove?.call(this, pokemon, target, move);
-		},
-		onEnd(pokemon) {
-			return this.dex.abilities.get('opportunist').onEnd?.call(this, pokemon);
-		},
 		onUpdate(pokemon) {
 			return this.dex.abilities.get('limber').onUpdate?.call(this, pokemon);
 		},
@@ -7656,19 +7640,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onModifyMove(move) {
 			if (move.type === 'Normal' || move.type === 'Fighting') move.ignoreImmunity = true;
-		},
-		onFoeAfterEachBoost(boost, target, source) {
-			if (!this.effectState.boosts) this.effectState.boosts = {} as SparseBoostsTable;
-			const boostPlus = this.effectState.boosts;
-			let i: BoostID;
-			for (i in boost) {
-				if (boost[i]! > 0) boostPlus[i] = (boostPlus[i] || 0) + boost[i]!;
-			}
-		},
-		onResidual(pokemon) {
-			if (!this.effectState.boosts) return;
-			this.boost(this.effectState.boosts, pokemon);
-			delete this.effectState.boosts;
 		},
 		flags: { breakable: 1 },
 		name: 'Unchecked Assault',
@@ -27417,3 +27388,6 @@ composeSelectedAbility(Abilities, 'ironvise', ['toughclaws', 'decoypincers', 'pe
 
 import { applyFormText } from './form-balance-text';
 applyFormText(Abilities);
+
+import { installCourt } from './colourless-court';
+installCourt(Abilities);

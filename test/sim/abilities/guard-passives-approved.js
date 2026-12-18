@@ -73,15 +73,16 @@ describe('Approved guard and support species passives', () => {
 		battle.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
 		assert.equal(p.boosts.atk, 0);
 	});
-	it('Purugly uses full local Rattled including ally multi-hits, Intimidate and terrain entry', () => {
+	it('Purugly halves Fire and Ice damage with Thick Fat and no longer triggers Rattled', () => {
 		const [p, q, a] = setup('Purugly');
 		hit(a, p, 'beatup', { damage: 10, multihit: 2 });
-		assert.equal(p.boosts.spe, 2);
-		battle.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
-		assert.equal(p.boosts.spe, 3);
-		battle.field.setTerrain('hauntedterrain', p);
-		switchBack();
-		assert.equal(p.boosts.spe, 1);
+		assert.equal(p.boosts.spe, 0);
+		for (const move of ['ember', 'icebeam']) {
+			const reduced = damage(q, p, move);
+			p.swappedPassives = [];
+			assert(damage(q, p, move) > reduced);
+			p.swappedPassives = undefined;
+		}
 	});
 	for (const species of ['Spidops', 'Wugtrio']) {
 		it(species + ' guards all hits, consumes only once and does not reset on ability restart', () => {

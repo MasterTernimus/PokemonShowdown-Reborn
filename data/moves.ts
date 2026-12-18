@@ -4386,12 +4386,12 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			duration: 5,
 			noCopy: true, // doesn't get copied by Baton Pass
 			onStart(pokemon, source, effect) {
-				if (effect.id === 'bindingchain') {
-					const slot = pokemon.getMoveData(pokemon.m.lastSuccessfulMove);
+				if (effect.id === 'bindingchain' || effect.id === 'shadowretainer') {
+					const slot = pokemon.getMoveData(effect.id === 'shadowretainer' ? pokemon.m.courtAttack : pokemon.m.lastSuccessfulMove);
 					if (!slot?.pp) return false;
 					this.effectState.move = slot.id;
 					this.effectState.duration = this.queue.willMove(pokemon) ? 2 : 3;
-					this.add('-start', pokemon, 'Disable', slot.move, '[from] ability: Binding Chain', `[of] ${source}`);
+					this.add('-start', pokemon, 'Disable', slot.move, '[from] ability: ' + effect.name, `[of] ${source}`);
 					return;
 				}
 				// The target hasn't taken its turn, or Cursed Body activated and the move was not used through Dancer or Instruct

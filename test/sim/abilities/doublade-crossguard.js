@@ -18,7 +18,7 @@ describe('Doublade’s paired blades', () => {
 
 	it('offers a legal Crossguard set and gives Doublade passive Dual Wield', () => {
 		assert.deepEqual(Dex.species.get('doublade').abilities, {
-			0: 'No Guard', 1: 'Spirit Knight', H: 'Crossguard',
+			0: 'No Guard', 1: 'Spirit Knight', H: 'Crossguard', S: 'Azure Flash',
 		});
 		assert.deepEqual(Dex.species.get('doublade').passives, ['dualwield']);
 		assert.deepEqual(Dex.species.get('honedge').passives, []);

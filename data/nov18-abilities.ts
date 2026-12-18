@@ -14,7 +14,7 @@ function power(types: string[], multiplier: number, category?: string): Hooks {
 }
 
 const designs: [string, number, string, Hooks][] = [
-	['Alley Ambush', 32626, 'Dark attacks have 1.3× power against foes with a major status condition.', {
+	['Alley Ambush', 32626, 'Unburden doubles Speed after item loss. Dark attacks hit statused foes 30% harder.', {
 		onBasePower(bp, user, target, move) {
 			if (!user.isAlly(target) && target.status && this.movehasType(move, 'Dark')) return this.chainModify(1.3);
 		},
@@ -55,6 +55,8 @@ export function installRosterAbilities(abilities: AbilityDataTable) {
 			name, num, desc, shortDesc: desc, rating: 3, flags: {}, ...hooks,
 		};
 	}
+	const { onAfterUseItem, onTakeItem, onEnd } = abilities.unburden;
+	Object.assign(abilities.alleyambush, { onAfterUseItem, onTakeItem, onEnd });
 	abilities.cruelshell = {
 		...rosterDescriptions.cruelshell, flags: {}, rating: 3, num: abilities.cruelshell.num,
 		onDamagingHit(damage, target, source, move) {

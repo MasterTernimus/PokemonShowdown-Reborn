@@ -1,3 +1,4 @@
+import { outgoingCourt, courtSwitch, courtPierces } from '../data/colourless-court';
 import { dualWieldContext, setDualWieldContext, restoreDualWieldContext } from './dual-wield-power';
 import { finishCorneredAttack } from './crossfire';
 import { finishRaidMove, raidMarked, raidPower, raidBypassesScreens, raidSecondary } from './gmax-raid';
@@ -153,6 +154,7 @@ export class BattleActions {
 			throw new Error(`Invalid switch position ${pos} / ${side.active.length}`);
 		}
 		const oldActive = side.active[pos];
+		const fromCourt = outgoingCourt(oldActive, !!isDrag);
 		const fromPath = !isDrag && oldActive && outgoingPath(oldActive);
 		const fromSmile = !isDrag && oldActive?.hp && oldActive.m.smileHit && !oldActive.ignoringAbility() && role(oldActive);
 		const coveringSwitch = !isDrag && !sourceEffect && oldActive?.hp > 0 && oldActive.hp * 2 <= oldActive.maxhp;
@@ -312,6 +314,11 @@ export class BattleActions {
 		delete pokemon.m.familyGuardianUsed;
 		pokemon.m.outgoingPath = fromPath;
 		pokemon.m.smileFrom = fromSmile;
+		pokemon.m.courtFrom = fromCourt;
+		for (const key of ['courtDisplay', 'attendantBeast', 'shadowHit', 'retainerSpent',
+			'coverTurn', 'courtPivot', 'azureHit']) {
+			delete pokemon.m[key];
+		}
 		delete pokemon.m.smileHit;
 		delete pokemon.m.revisionCombat;
 		delete pokemon.m.familyGuardianPending;
@@ -475,6 +482,7 @@ export class BattleActions {
 			ringmasterEntry(this.battle, poke);
 			revisionSwitch(poke);
 			smileSwitch(poke);
+			courtSwitch(poke);
 			if (poke.hp) showHunt(poke);
 			if (poke.hp) this.battle.runEvent('AfterSwitchIn', poke);
 		}
@@ -1408,7 +1416,7 @@ export class BattleActions {
 			} else if (
 				this.battle.gen >= 7 &&
 				move.pranksterBoosted &&
-				pokemon.hasAbilityOrPassive('prankster') &&
+				(pokemon.hasAbilityOrPassive('prankster') || pokemon.hasAbility('colourlessking')) &&
 				!targets[i].isAlly(pokemon) &&
 				!this.dex.getImmunity('prankster', target)
 			) {
@@ -3286,6 +3294,7 @@ export class BattleActions {
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
+			courtPierces(source, target) ||
 			(smileStage(source) >= 3 && smileMarked(source, target)) ||
 			hasBlackStar(source, target, move) ||
 			raidMarked(source, target) ||

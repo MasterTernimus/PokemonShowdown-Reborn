@@ -554,8 +554,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	uncheckedassault: {
 		passive: 'scrappy',
-		desc: 'Striker, Opportunist and Limber. Has confusion prevention and cure. Scrappy is supplied by the species passive.',
-		shortDesc: 'Striker, Opportunist and Limber.',
+		desc: 'Vital Spirit, Limber and Loyal Attendant. Heal replacements by 1/8 and save the King once. No contact bonus.',
+		shortDesc: 'Vital Spirit, Limber and Loyal Attendant.',
 	},
 	aurainstinct: {
 		passive: 'adaptability',

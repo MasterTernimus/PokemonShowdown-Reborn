@@ -215,7 +215,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	relentlesshunt: ['levitate'],
 	mirrorgreed: ['magicbounce', 'analytic', 'opportunist'],
 	moonlitwings: ['serenegrace'],
-	uncheckedassault: ['scrappy', 'striker', 'opportunist', 'limber'],
+	uncheckedassault: ['scrappy', 'striker', 'loyalattendant', 'limber'],
 	voidvoice: ['queenlymajesty', 'voidveil', 'telepathy'],
 	perfectforesight: ['trace', 'insomnia'],
 	dreamsickness: ['telepathy'],
@@ -1132,6 +1132,7 @@ AbilityComponents.cloakweave = ['overcoat'];
 AbilityComponents.gildedgrace = ['technician'];
 AbilityComponents.perfectidol = ['dazzling', 'wonderskin'];
 AbilityComponents.agonyflame = ['unnerve'];
+AbilityComponents.alleyambush = ['unburden'];
 AbilityComponents.finalcut = ['infiltrator'];
 AbilityComponents.fortressshell = ['waterbarrage', 'stalwart', 'friendguard'];
 
@@ -1170,3 +1171,7 @@ Object.assign(AbilityComponents, {
 	lastspring: ['naturalcure'], kingscurse: ['mummy'],
 });
 AbilityComponents.alchemistsight.push('emptylibrary');
+AbilityComponents.mourningsnow.push('frozenpromise');
+Object.assign(AbilityComponents, {
+	colourlessking: ['frisk'], azureflash: ['sharpness'], shadowretainer: ['infiltrator'], loyalattendant: ['naturalcure'],
+});

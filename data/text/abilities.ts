@@ -6132,3 +6132,7 @@ AbilitiesText.nightmarerealm = {
 
 import { applyFormText } from '../form-balance-text';
 applyFormText(AbilitiesText);
+
+import { CourtText, courtDescriptions } from '../court-text';
+Object.assign(AbilitiesText, CourtText);
+courtDescriptions(AbilitiesText);

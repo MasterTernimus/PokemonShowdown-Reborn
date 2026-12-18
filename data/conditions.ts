@@ -2957,3 +2957,6 @@ Conditions.raidmark = {
 	},
 	onEnd(target) { this.add('-end', target, 'Raid Mark', '[silent]'); },
 };
+
+import { CourtConditions } from './colourless-court';
+Object.assign(Conditions, CourtConditions);

@@ -88,6 +88,19 @@ describe('November roster changes', () => {
 		assert.equal(power('crunch'), 130);
 		assert.equal(power('tackle'), 100);
 	});
+	for (const lose of ['useItem', 'takeItem']) {
+		it('Alley Ambush doubles Speed after ' + lose + ' and clears on switching', () => {
+			const p = start(mon('Liepard', 'Alley Ambush', 'Sitrus Berry', ['darkpulse']));
+			assert(p.hasAbility('unburden'));
+			assert.equal(p.getMoves()[0].move, 'Dark Pulse');
+			const speed = p.getStat('spe');
+			assert(p[lose]());
+			assert.equal(p.getStat('spe'), speed * 2);
+			battle.makeChoices('switch 2', 'move 1');
+			battle.makeChoices('switch 2', 'move 1');
+			assert.equal(p.getStat('spe'), speed);
+		});
+	}
 	it('Basking Scales heals Druddigon in effective sun and preserves its Rejuv event slot', () => {
 		const p = start(mon('Druddigon', 'Basking Scales'));
 		p.hp = 1;

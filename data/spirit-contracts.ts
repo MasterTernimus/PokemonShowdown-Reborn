@@ -1,3 +1,4 @@
+import { glaciationStep, courtFrost } from './colourless-court';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
@@ -80,9 +81,10 @@ function summonHail(battle: Battle, p: Pokemon) {
 	}
 }
 
-function addIce(battle: Battle, p: Pokemon, amount: number) {
+export function addIce(battle: Battle, p: Pokemon, amount: number) {
 	if (!amount || p.m.puckUsed || !p.hp || !p.isActive) return;
 	p.m.glaciation = (p.m.glaciation || 0) + amount;
+	glaciationStep(p, p.m.glaciation - amount, p.m.glaciation);
 	showMeter(p, glaciation, p.m.glaciation);
 	if (p.m.glaciation < 3) return;
 	p.m.glaciation = 0;
@@ -92,7 +94,7 @@ function addIce(battle: Battle, p: Pokemon, amount: number) {
 	summonHail(battle, p);
 }
 
-function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auroradomain') {
+function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auroradomain' | 'mourningsnow') {
 	const base = abilities[id];
 	abilities[id] = {
 		...abilities.icebody, ...base,
@@ -102,6 +104,7 @@ function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auro
 			showMeter(p, glaciation, p.m.glaciation);
 		},
 		onEnd(p) {
+			base.onEnd?.call(this, p);
 			showMeter(p, glaciation);
 			p.removeVolatile('iceaegis');
 		},
@@ -109,18 +112,27 @@ function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auro
 			if (type === 'hail') return false;
 		},
 		onSourceModifyDamage(damage, source, p, move) {
+			base.onSourceModifyDamage?.call(this, damage, source, p, move);
 			if (!source || source.isAlly(p) || move?.effectType !== 'Move') return;
 			if (p.volatiles.iceaegis) this.chainModify(0.75);
 			else if (source.status === 'frz') this.chainModify(0.85);
 			if (p.volatiles.beastoftheend && move.category === 'Special') this.chainModify(0.8);
 		},
 		onAfterDamageApplied(damage, p, source, effect) {
+			base.onAfterDamageApplied?.call(this, damage, p, source, effect);
 			if (damage > 0 && source && !p.isAlly(source) && effect.effectType === 'Move' && p.removeVolatile('iceaegis')) {
 				p.m.iceAegisEntry = p.previouslySwitchedIn;
 			}
 		},
 		onModifyMove(move, p, foe) {
 			base.onModifyMove?.call(this, move, p, foe);
+			if (id === 'mourningsnow' && move.secondaries) {
+				const frost = move.secondaries.filter(s => s.status === 'frz');
+				if (frost.length > 1) {
+					const chance = Math.max(...frost.map(s => s.chance ?? 100));
+					move.secondaries = [...move.secondaries.filter(s => s.status !== 'frz'), { status: 'frz', chance }];
+				}
+			}
 			if (move.category === 'Status' || !this.movehasType(move, ['Ice', 'Fairy'])) return;
 			const effects = move.secondaries || (move.secondary ? [move.secondary] : []);
 			const frost = effects.find(s => s.status === 'frz');
@@ -149,9 +161,11 @@ function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auro
 		onSourceAfterSetStatus(status, foe, p) {
 			if (status.id !== 'frz' || p.isAlly(foe) || p.m.frostTurn === this.turn) return;
 			p.m.frostTurn = this.turn;
+			courtFrost(p);
 			addIce(this, p, 1);
 		},
 		onAnyAfterAttackResolved(p, target, move: ContractMove) {
+			base.onAnyAfterAttackResolved?.call(this, p, target, move);
 			if (p !== this.effectState.target || !move?.iceVictims) return;
 			addIce(this, p, move.iceVictims.size);
 			delete move.iceVictims;
@@ -231,6 +245,7 @@ export function installSpiritContracts(abilities: AbilityDataTable) {
 	abilities.spiritknight = { ...abilities.innerfocus, ...contractText.spiritknight, num: 33997, rating: 4 };
 	installPromise(abilities, 'frozenpromise');
 	installPromise(abilities, 'auroradomain');
+	installPromise(abilities, 'mourningsnow');
 	installKnight(abilities, 'spiritknight');
 	installKnight(abilities, 'argentdevotion');
 	addContractText(abilities);

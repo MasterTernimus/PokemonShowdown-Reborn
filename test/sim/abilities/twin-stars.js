@@ -38,10 +38,21 @@ describe('Twin Stars and Fallen Smile', () => {
 			assert.equal(p.moveSlots[0].pp, pp - 1);
 			assert.equal(p.lastMoveUsed.name, route.name);
 			assert.equal(p.lastMoveUsed.basePower, 90);
-			assert(p.lastMoveUsed.flags[species === 'persian' ? 'pulse' : 'sound']);
-			if (species !== 'persian') assert(p.lastMoveUsed.forceSTAB);
+			assert(p.lastMoveUsed.flags[route.ability === 'finalcut' ? 'pulse' : 'sound']);
+			if (route.ability === 'perfectidol') assert(p.lastMoveUsed.forceSTAB);
 		});
 	}
+	it('Liepard converts a spent White Star into a Black Star and cashes it in with Curtain Fall', () => {
+		const [p, q, ally] = start([cat, mon('Liepard', 'Final Cut', ['darkpulse'])], true);
+		hit(p, q, 'alluringvoice');
+		hit(q, p, 'watergun');
+		assert(q.volatiles.blackstar);
+		q.setBoost({ def: 2, spd: 1 });
+		assert.equal(hit(ally, q, 'darkpulse').name, 'Curtain Fall');
+		assert.equal(q.boosts.def, 0);
+		assert.equal(q.boosts.spd, 1);
+		assert(!q.volatiles.blackstar);
+	});
 	it('clears negative stages, repels priority and converts the first spent White Star in singles', () => {
 		const [p, q, bench] = start([cat, director]);
 		p.setBoost({ atk: -1, spa: -1, def: 2 });

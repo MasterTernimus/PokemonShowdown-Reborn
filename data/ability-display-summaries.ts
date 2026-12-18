@@ -167,7 +167,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	enlightenment: 'Combines the listed abilities.',
 	relentlesslink: 'Combines the listed abilities.',
 	mirrorgreed: 'Combines the listed abilities.',
-	uncheckedassault: 'Combines the listed abilities.',
+	uncheckedassault: 'Vital Spirit + Limber + Loyal Attendant. Fake Out becomes Fierce Devotion.',
 	voidvoice: 'Queenly Majesty + Void Veil. Blocks opposing priority and avoids allied attacks.',
 	dreamsickness: 'Heals its side 1/16 each turn; once per entry saves an ally at a 1/4 HP cost.',
 	voidveil: 'First Dark/Ghost hit bypasses barriers; Gardevoir ignores New World defense penalties.',
@@ -182,7 +182,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	perfectego: November16BalanceDescriptions.perfectego.shortDesc,
 	heavenlychorus: 'Sound hits clear Taunt and confusion, then guard against special attacks and ready a team heal.',
 	mourningsnow:
-		'8-turn Hail/Veil; frostbite and Disable; snow healing; FFA faint healing; two-turn faint Curse.',
+		'Frozen Promise + Misaligned Stars. Hail, frostbite, Disable and FFA KO healing.',
 	venombastion:
 		'HP hits heal 1/16 and boost Defense once per turn; poisoned attackers lose their higher offense once per turn.',
 	rimeknuckle: November16BalanceDescriptions.rimeknuckle.shortDesc,

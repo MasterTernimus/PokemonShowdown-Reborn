@@ -1,0 +1,283 @@
+'use strict';
+const assert = require('node:assert/strict');
+const common = require('../../common');
+const { Dex, TeamValidator } = require('../../../dist/sim');
+const { CourtSignatures } = require('../../../dist/data/pride-signatures');
+const { orderPower, courtPierces } = require('../../../dist/data/colourless-court');
+
+describe('Colourless Court', () => {
+	let battle;
+	const mon = (species, ability, ...moves) => ({ species, ability, moves: [...moves, 'splash'] });
+	const king = mon('Thievul', 'Colourless King', 'snarl', 'protect');
+	const sword = mon('Ninjask', 'Azure Flash', 'nightslash', 'xscissor');
+	const ninja = mon('Greninja', 'Shadow Retainer', 'uturn', 'watergun');
+	const ice = mon('Froslass', 'Frozen Promise', 'icywind', 'icebeam');
+	const maid = mon('Purugly', 'Loyal Attendant', 'fakeout');
+	const mew = mon('Mew', 'No Ability', 'watergun', 'tackle', 'protect');
+	const complete = [king, sword, ice, maid];
+	function start(team, doubles = false) {
+		battle = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [team, [mew, mew, mew]]);
+		battle.randomizer = n => n;
+		battle.randomChance = (n, d) => n >= d;
+		for (const p of battle.sides.flatMap(s => s.pokemon)) {
+			p.maxhp = p.baseMaxhp = p.hp = 1600;
+		}
+		return [...battle.p1.active, ...battle.p2.active];
+	}
+	function hit(p, foe, id, extra = {}) {
+		battle.clearActiveMove();
+		battle.actions.useMove(Object.assign(Dex.getActiveMove(id), extra), p, { target: foe });
+		battle.clearActiveMove();
+		return p.lastMoveUsed;
+	}
+	function faint(p) {
+		p.faint();
+		battle.faintMessages();
+	}
+	afterEach(() => { battle?.destroy(); battle = null; });
+	for (const [species, route] of Object.entries(CourtSignatures)) {
+		it(species + ' converts the learned move and spends only its PP', () => {
+			const set = mon(species, Dex.abilities.get(route.ability).name, route.base);
+			if (species === 'mightyenagrim') {
+				assert.match(TeamValidator.get('gen9nofieldsinglesgame').validateTeam([set]).join(' '), /disabled/);
+				return;
+			}
+			if (['mightyenadeso', 'samurotthisuialt'].includes(species)) {
+				assert(Object.values(Dex.species.get(species).abilities).includes(set.ability));
+			} else if (species !== 'lopunnymega') {
+				assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
+				assert(Dex.species.getLearnsetData(species).learnset?.[route.base] ||
+					Dex.species.getLearnsetData(Dex.species.get(species).changesFrom).learnset?.[route.base]);
+			}
+			const [p] = start([set, mew]);
+			const pp = p.moveSlots[0].pp;
+			assert.equal(p.getMoves()[0].move, route.name);
+			battle.actions.runMove(route.base, p, 1);
+			assert.equal(p.moveSlots[0].pp, pp - 1);
+			assert.equal(p.lastMoveUsed.name, route.name);
+			assert(p.lastMoveUsed.flags.adaptivecategory);
+		});
+	}
+	it('Gliscor keeps Poison Heal and resists opposing Attack drops without Sand Rush', () => {
+		const [p, q] = start([mon('Gliscor', 'Hyper Cutter')]);
+		for (const id of ['gliscor', 'gliscoralt']) {
+			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Hyper Cutter', 1: 'Crimson Scorpion', H: 'Wind Rider' });
+			assert.deepEqual(Dex.species.get(id).passives, ['poisonheal']);
+		}
+		battle.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
+		assert.equal(p.boosts.atk, 0);
+		battle.boost({ atk: -1 }, p, p, Dex.moves.get('superpower'));
+		assert.equal(p.boosts.atk, -1);
+	});
+	it('only the two Sneasler passives change and the new stats and moves are available', () => {
+		for (const id of ['sneasler', 'sneasleraevian']) assert.deepEqual(Dex.species.get(id).passives, ['owntempo']);
+		for (const id of ['sneasel', 'sneaselhisui']) assert.deepEqual(Dex.species.get(id).passives, ['sharpness']);
+		for (const [id, bst, passive, moves] of [
+			['purugly', 500, 'thickfat', ['wish', 'helpinghand', 'followme']],
+			['ninjask', 500, 'mountaineer', ['nightslash']],
+			['skuntank', 520, 'liquidooze', ['slackoff', 'uturn']],
+		]) {
+			assert.deepEqual(Dex.species.get(id).passives, [passive]);
+			assert.equal(Dex.species.get(id).bst, bst);
+			for (const move of moves) assert(Dex.data.Learnsets[id].learnset[move]);
+		}
+	});
+	it('does not unlock the finale or Prankster with both guards and a missing attendant', () => {
+		const [p, q] = start([king, sword, ninja, ice]);
+		assert.equal(orderPower(p), 85);
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('splash'), 0), 0);
+		for (const ally of battle.p1.pokemon.slice(1)) faint(ally);
+		assert.equal(orderPower(p), 55);
+		assert(!p.volatiles.colourlessend);
+	});
+	it('marks only the intended foe, stacks Loyalty in doubles and spends a single blade Purge', () => {
+		const [p, a, q, other] = start(complete, true);
+		assert.equal(battle.p1.court.points, 1);
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('splash'), 0), 1);
+		assert.equal(p.getMoves()[0].target, 'normal');
+		assert.equal(p.trySetStatus('brn', q), false);
+		p.status = 'psn';
+		battle.makeChoices('move snarl 1, move splash', 'move splash, move splash');
+		assert.equal(other.hp, 1600);
+		assert.equal(p.lastMoveUsed.basePower, 100);
+		assert.equal(q.boosts.atk + q.boosts.spa, -1);
+		assert(q.volatiles.courtmark);
+		assert.equal(battle.p1.court.points, 2);
+		hit(p, q, 'snarl');
+		const first = hit(a, q, 'nightslash');
+		assert(first.infiltrates && first.ignoreScreens);
+		assert.equal(first.type, 'Bug');
+		assert.equal(battle.p1.court.points, 4);
+		assert(courtPierces(p, q));
+		q.addVolatile('protect');
+		hit(a, q, 'nightslash');
+		assert.equal(battle.p1.court.points, 4);
+		assert(a.m.dreamSword);
+		q.removeVolatile('protect');
+		const purge = hit(a, q, 'xscissor');
+		assert(purge.willCrit && purge.ignoreScreens && purge.ignorePositiveDefensive);
+		assert.equal(purge.accuracy, true);
+		assert.equal(battle.p1.court.points, 1);
+		assert.equal(p.status, '');
+		hit(p, other, 'snarl');
+		assert.equal(battle.p1.court.marks.length, 2);
+	});
+	it('keeps marks and sword order when switching and rewards a guard covering the King', () => {
+		const [p, q] = start([king, sword, mew]);
+		hit(p, q, 'snarl');
+		battle.makeChoices('switch 2', 'move watergun');
+		const a = battle.p1.active[0];
+		assert.equal(battle.p1.court.points, 3);
+		hit(a, q, 'nightslash');
+		battle.makeChoices('switch 3', 'switch 2');
+		battle.makeChoices('switch 3', 'switch 2');
+		assert.equal(battle.p1.active[0], a);
+		assert(q.volatiles.courtmark);
+		assert(a.m.dreamSword);
+	});
+	it('prevents one lethal hit, can lose roles, then grants the complete King a one-time finale', () => {
+		const [p, q] = start(complete);
+		const [, a, b, d] = battle.p1.pokemon;
+		hit(q, p, 'tackle', { damage: 2000 });
+		assert.equal(p.hp, 1);
+		assert.equal(d.hp, 1200);
+		faint(a);
+		assert.equal(orderPower(p), 85);
+		faint(b);
+		faint(d);
+		assert.equal(p.hp, 534);
+		assert.equal(p.volatiles.colourlessend.duration, 3);
+		assert.equal(p.getMoves()[0].move, 'Colourless End');
+		const m = hit(p, q, 'snarl');
+		assert(m.ignoreScreens && m.ignorePositiveDefensive && m.ignoreAbility);
+		assert.equal(m.basePower, 105);
+	});
+	it('reacts to a King hit with priority and disables a previous attack even after a status move', () => {
+		const [p, a, q] = start([king, sword, ninja], true);
+		hit(q, p, 'watergun');
+		assert.equal(battle.runEvent('ModifyPriority', a, q, Dex.getActiveMove('nightslash'), 0), 1);
+		hit(a, q, 'nightslash');
+		assert.equal(battle.runEvent('ModifyPriority', a, q, Dex.getActiveMove('nightslash'), 0), 0);
+		hit(q, p, 'splash');
+		battle.p1.pokemon[2].hp = 800;
+		battle.makeChoices('move splash, switch 3', 'move splash, move splash');
+		const n = battle.p1.active[1];
+		assert.equal(n.hp, 1000);
+		hit(n, q, 'watergun');
+		assert.equal(q.volatiles.disable.move, 'watergun');
+		assert.equal(q.volatiles.disable.duration, 3);
+	});
+	it('spends Shadow Purge, removes only positive stages and passes one shield while pivoting', () => {
+		const [p, n, q] = start([king, ninja, mew], true);
+		hit(p, q, 'snarl');
+		q.setBoost({ def: 2, spe: -1 });
+		battle.p1.court.points = 4;
+		battle.p1.addSideCondition('spikes', q);
+		battle.makeChoices('move splash, move uturn 1', 'move splash, move splash');
+		assert.equal(q.boosts.def, 0);
+		assert.equal(q.boosts.spe, -1);
+		assert(!battle.p1.sideConditions.spikes);
+		battle.makeChoices('pass, switch 3', '');
+		const ally = battle.p1.active[1];
+		assert.notEqual(n, ally);
+		assert(ally.volatiles.shadowclone);
+		hit(q, ally, 'watergun');
+		assert(!ally.volatiles.shadowclone);
+	});
+	it('retains the guard category and grants a doubles combo when both guards hit the same foe', () => {
+		const [a, b, q] = start([sword, ninja, king, ice, maid], true);
+		assert.equal(battle.p1.court.points, 1);
+		hit(a, q, 'xscissor');
+		hit(b, q, 'watergun');
+		assert.equal(battle.p1.court.points, 3);
+		faint(a);
+		assert.equal(battle.p1.court.points, 3);
+		faint(b);
+		assert.equal(battle.p1.court.points, 2);
+	});
+	it('heals the most injured Court member, cleanses on exit and heals the replacement', () => {
+		const [a, q] = start([maid, king]);
+		const p = battle.p1.pokemon[1];
+		p.hp = 800;
+		a.status = 'brn';
+		hit(a, q, 'fakeout');
+		assert.equal(p.hp, 1200);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(a.status, '');
+		assert.equal(p.hp, 1500);
+	});
+	it('spends the Attendant Purge once, healing active and benched members', () => {
+		const [p, a, q] = start([king, maid, sword, mew], true);
+		hit(p, q, 'snarl');
+		battle.p1.court.points = 4;
+		for (const member of battle.p1.pokemon) member.hp = 800;
+		hit(a, q, 'tackle');
+		assert.deepEqual(battle.p1.pokemon.map(x => x.hp), [1200, 1200, 1200, 800]);
+	});
+	it('banks half-HP charges and awakens from a King KO without shortening hail', () => {
+		const [p, a, q] = start([king, ice], true);
+		a.hp = 1000;
+		hit(q, p, 'tackle', { damage: 900 });
+		assert.equal(a.m.glaciation, 1);
+		assert.equal(a.hp, 1200);
+		hit(a, q, 'icebeam');
+		assert.equal(a.m.glaciation, 2);
+		assert(battle.p1.court.shield);
+		hit(q, p, 'tackle');
+		assert(!battle.p1.court.shield);
+		faint(p);
+		assert(a.volatiles.beastoftheend);
+		assert.equal(battle.field.weather, 'hail');
+	});
+	it('carries Glaciation through Mega Evolution with no extra role or duplicate charge', () => {
+		const [p, q] = start([{ ...ice, item: 'Froslassite' }, king, ninja, maid]);
+		battle.random = (min, max) => (max || min) - 1;
+		hit(p, q, 'icebeam');
+		assert.equal(p.m.glaciation, 1);
+		assert(battle.actions.runMegaEvo(p));
+		assert.equal(p.ability, 'mourningsnow');
+		assert(p.volatiles.glaciationone);
+		hit(p, q, 'icebeam');
+		assert.equal(p.m.glaciation, 2);
+		assert.equal(battle.p1.court.points, 1);
+	});
+	it('Mega Lopunny keeps care and Speed, without Opportunist or the contact bonus', () => {
+		const [p, q] = start([{ ...mon('Lopunny', 'Loyal Attendant', 'fakeout'), item: 'Lopunnite' }, king]);
+		assert(battle.actions.runMegaEvo(p));
+		assert.equal(p.ability, 'uncheckedassault');
+		assert.equal(p.getMoves()[0].move, 'Fierce Devotion');
+		assert(!p.hasAbilityOrPassive('opportunist'));
+		p.hp = Math.floor(p.maxhp / 3);
+		battle.runEvent('Update', p);
+		battle.runEvent('Update', p);
+		assert.equal(p.boosts.spe, 1);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
+	});
+	it('requires a slice to cash in an Azure Purge and alternates only on landed slices', () => {
+		const [p, a, q] = start(complete, true);
+		hit(p, q, 'snarl');
+		battle.p1.court.points = 4;
+		hit(a, q, 'tackle');
+		assert.equal(battle.p1.court.points, 4);
+		q.addVolatile('substitute');
+		const hp = q.hp;
+		hit(a, q, 'nightslash');
+		assert(q.volatiles.substitute && q.hp < hp);
+		assert.equal(battle.p1.court.points, 1);
+		assert(a.m.dreamSword);
+	});
+	it('Mega Froslass counts spread hits, rolls frostbite once and keeps its extended hail', () => {
+		const [a, p, q] = start([mon('Froslass-Mega', 'Mourning Snow', 'icywind'), king], true);
+		battle.random = (min, max) => (max || min) - 1;
+		const m = hit(a, q, 'icywind', { accuracy: true });
+		assert.equal(m.secondaries.filter(s => s.status === 'frz').length, 1);
+		assert.equal(m.secondaries.find(s => s.status === 'frz').chance, 60);
+		assert.equal(a.m.glaciation, 2, battle.log.join('\n'));
+		hit(p, q, 'snarl');
+		battle.p1.court.points = 4;
+		hit(a, q, 'icebeam');
+		assert.equal(q.status, 'frz');
+		assert.equal(battle.field.weatherState.duration, 8);
+		assert(a.volatiles.beastoftheend);
+	});
+});

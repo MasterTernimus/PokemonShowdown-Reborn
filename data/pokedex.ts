@@ -25092,8 +25092,8 @@ Pokedex.lycanrocdusk.abilities![0] = 'Scrappy';
 Pokedex.crobatalt.abilities[0] = 'Poison Touch';
 Pokedex.gastrodonazzy.abilities[0] = 'Rain Dish';
 Pokedex.gastrodonazzy2.abilities[0] = 'Rain Dish';
-Pokedex.gliscor.abilities![0] = 'Sand Rush';
-Pokedex.gliscoralt.abilities![0] = 'Sand Rush';
+Pokedex.gliscor.abilities![0] = 'Hyper Cutter';
+Pokedex.gliscoralt.abilities![0] = 'Hyper Cutter';
 
 // Mega Mismagius retains Dusk Stone while its dedicated stone is deferred.
 
@@ -25996,3 +25996,27 @@ for (const [slot, ids] of Object.entries(promotedEvents)) {
 		species.abilities = { ...abilities, [slot]: S };
 	}
 }
+
+const courtSlots = {
+	'Colourless King': { 1: ['thievul'], H: ['mightyena', 'kingambit', 'honchkrow'] },
+	'Azure Flash': { 0: ['zangoose'], 1: ['scyther'], H: ['ninjask'], S: ['samurotthisui', 'doublade'] },
+	'Shadow Retainer': { 0: ['sneasler'], 1: ['lokix'], H: ['greninja', 'zoroark', 'accelgor'] },
+};
+for (const [ability, slots] of Object.entries(courtSlots)) {
+	for (const [slot, ids] of Object.entries(slots)) {
+		for (const id of ids) {
+			const p = Pokedex[id as ID];
+			p.abilities = { ...p.abilities!, [slot]: ability };
+		}
+	}
+}
+Pokedex.ninjask.baseStats = { hp: 70, atk: 105, def: 60, spa: 50, spd: 55, spe: 160 };
+Pokedex.purugly.baseStats = { hp: 81, atk: 105, def: 73, spa: 64, spd: 65, spe: 112 };
+Pokedex.skuntank.baseStats = { hp: 105, atk: 103, def: 80, spa: 71, spd: 77, spe: 84 };
+Pokedex.purugly.abilities = { 0: 'Own Tempo', 1: 'Defiant', H: 'Loyal Attendant' };
+Pokedex.skuntank.abilities = { 0: 'Aftermath', 1: 'Corrosion', H: 'Loyal Attendant' };
+Pokedex.lopunny.abilities = { 0: 'Fur Coat', 1: 'Striker', H: 'Loyal Attendant' };
+for (const id of ['mightyenadeso', 'mightyenagrim'] as const) {
+	Pokedex[id].abilities = { ...Pokedex.mightyena.abilities! };
+}
+Pokedex.samurotthisuialt.abilities = { ...Pokedex.samurotthisui.abilities! };

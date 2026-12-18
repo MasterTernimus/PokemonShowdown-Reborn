@@ -210,7 +210,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.deepEqual(Dex.species.get('accelgor').abilities, {
 			0: 'Silk Shuriken',
 			1: 'Radiant Malice',
-			H: 'Unburden',
+			H: 'Shadow Retainer',
 		});
 		assert(Dex.abilities.get('riftherald').exists);
 	});

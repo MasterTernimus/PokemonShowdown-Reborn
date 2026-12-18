@@ -113473,6 +113473,12 @@ for (const [move, ids] of Object.entries({
 	for (const id of ids) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
 }
 
+for (const [id, moves] of Object.entries({
+	ninjask: ['nightslash'], purugly: ['followme', 'helpinghand', 'wish'], skuntank: ['uturn', 'slackoff'],
+})) {
+	for (const move of moves) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
+}
+
 // Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.
 for (const [id, entry] of Object.entries(Learnsets)) {
 	if (!entry.learnset) continue;

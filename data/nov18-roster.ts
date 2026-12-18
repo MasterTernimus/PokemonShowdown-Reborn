@@ -5,7 +5,7 @@ import type { SpeciesData } from '../sim/dex-species';
 
 export const revisedSlots: Record<string, SpeciesData['abilities']> = {
 	...towerSlots, ...skySlots, ...lakeSlots,
-	liepard: { 0: 'Prankster', 1: 'Unburden', H: 'Alley Ambush' },
+	liepard: { 0: 'Prankster', 1: 'Final Cut', H: 'Alley Ambush' },
 	druddigon: { 0: 'Sheer Force', 1: 'Mold Breaker', H: 'Basking Scales', S: 'Aevian Bolt' },
 	froslass: { 0: 'Haunting Veil', 1: 'Ice Body', H: 'Frozen Promise', S: 'Bad Seeds' },
 	noctowl: { 0: 'Duskilate', 1: 'Night Watch', H: 'Tinted Lens' },

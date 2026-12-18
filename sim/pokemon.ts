@@ -1208,6 +1208,7 @@ export class Pokemon {
 	}
 
 	signatureMoveTarget(move: Move) {
+		if (move.id === 'snarl' && this.hasAbility('colourlessking')) return 'normal';
 		if (formSignature(this, move.id)?.name === 'Tide Aria') return 'allAdjacentFoes';
 		return signatureTarget(this.species.id, move.id) || move.target;
 	}
@@ -1281,6 +1282,7 @@ export class Pokemon {
 			const move = this.battle.dex.moves.get(moveSlot.id);
 			let target = this.usesFallenStarTarget(move) ?
 				'adjacentFoe' :
+				moveName === 'Purge Order' || moveName === 'Colourless End' ? 'normal' :
 				moveName === 'Tide Aria' ? 'allAdjacentFoes' : signatureTarget(this.species.id, move.id) || moveSlot.target;
 			if (moveSlot.id === 'decorate' && this.hasAbility('masterpatissier')) target = 'normalOrSelf';
 			if (moveSlot.id === 'bide' && this.battle.crossfireActive) target = 'adjacentFoe';
@@ -1607,7 +1609,7 @@ export class Pokemon {
 				entry.bankedPressure = this.m.intentHits;
 			}
 			const spirits = ['spiritknight', 'argentdevotion'].includes(this.ability) ? this.m.spiritTypes?.length :
-				['frozenpromise', 'auroradomain'].includes(this.ability) ? this.m.glaciation : 0;
+				['frozenpromise', 'auroradomain', 'mourningsnow'].includes(this.ability) ? this.m.glaciation : 0;
 			if (spirits) {
 				entry.bankedPressure = spirits;
 				entry.bankedPressureMax = 3;

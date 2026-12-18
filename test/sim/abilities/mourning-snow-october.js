@@ -30,11 +30,10 @@ describe('Mourning Snow earned frostbite', () => {
 		battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, m, p);
 		assert.equal(m.secondaries.filter(s => s.ability?.id === 'mourningsnow').length, 1);
 	});
-	it('preserves native Ice Beam frostbite while adding a distinct single rider', () => {
+	it('uses one 30% frostbite roll on Ice Beam before weather', () => {
 		const [p] = setup(),
 			m = modify(p, 'icebeam');
-		assert(m.secondaries.some(s => s.status === 'frz' && s.chance === 10 && !s.ability));
-		assert.equal(m.secondaries.filter(s => s.ability?.id === 'mourningsnow').length, 1);
+		assert.deepEqual(m.secondaries.filter(s => s.status === 'frz').map(s => s.chance), [30]);
 	});
 	it('inflicts frostbite through a non-Ice damaging move without weather and retains its original effect', () => {
 		const [p, t] = setup();

@@ -1,3 +1,4 @@
+import { devotion, orderPower, passage } from './colourless-court';
 import type { MoveDataTable } from '../sim/dex-moves';
 
 import { stolenAttack, reconstructed, loneVoice } from './borrowed-voices';
@@ -34,6 +35,7 @@ export const SkillSignatures = {
 	heliolisk: light, jolteon: light, zeraora: light, accelgor: light,
 };
 
+const director = { base: 'darkpulse', name: 'Curtain Fall', ability: 'finalcut' };
 const idol = { base: 'alluringvoice', name: 'Starlit Lie', ability: 'perfectidol' };
 const counter = { base: 'counter', name: 'Return to Zero', ability: 'endlesspursuit' };
 const copy = { base: 'mimic', name: 'Pure Love', ability: 'unconditionallove' };
@@ -44,11 +46,27 @@ export const EchoSignatures = {
 	spinda: { base: 'dizzypunch', name: 'Stumbling Fist', ability: 'drunkenmaster' },
 };
 export const StarSignatures = {
-	delcatty: idol, swanna: idol, persian: { base: 'darkpulse', name: 'Curtain Fall', ability: 'finalcut' },
+	delcatty: idol, swanna: idol, persian: director, liepard: director,
 };
+
+export const CourtSignatures: Record<string, typeof identity> = {};
+for (const [ability, base, name, species] of [
+	['colourlessking', 'snarl', 'Purge Order', 'thievul mightyena mightyenadeso mightyenagrim kingambit honchkrow'],
+	['azureflash', 'nightslash', 'Azure Sever', 'scyther ninjask samurotthisui samurotthisuialt doublade zangoose'],
+	['shadowretainer', 'uturn', 'Shadow Passage', 'greninja accelgor zoroark lokix sneasler'],
+	['loyalattendant', 'fakeout', 'Fierce Devotion', 'lopunny purugly skuntank'],
+	['uncheckedassault', 'fakeout', 'Fierce Devotion', 'lopunnymega'],
+]) {
+	for (const id of species.split(' ')) CourtSignatures[id] = { ability, base, name };
+}
 
 export function prideRoute(user: Pokemon, base: string) {
 	const species = user.species.id === 'mimikyubusted' ? 'mimikyu' : user.species.id;
+	const court = CourtSignatures[species];
+	if (court?.base === base && user.hasAbility(court.ability)) {
+		if (base === 'snarl' && orderPower(user) === 105) return { ...court, name: 'Colourless End' };
+		return court;
+	}
 	const voice = VoiceSignatures[user.species.baseSpecies === 'Silvally' ? 'silvally' : species];
 	if (voice?.base === base && user.hasAbility(voice.ability)) return voice;
 	const echo = EchoSignatures[species as keyof typeof EchoSignatures];
@@ -60,6 +78,11 @@ export function prideRoute(user: Pokemon, base: string) {
 }
 
 export const PrideMoveText = {
+	purgeorder: { name: 'Purge Order', shortDesc: 'Adaptive. +15 BP per role. Lowers the higher offense.' },
+	colourlessend: { name: 'Colourless End', shortDesc: 'Adaptive. Bypasses screens and defensive boosts.' },
+	azuresever: { name: 'Azure Sever', shortDesc: 'Adaptive slice. Uses the primary type. High critical-hit ratio.' },
+	shadowpassage: { name: 'Shadow Passage', shortDesc: 'Adaptive pivot. Clears own hazards on hitting a marked foe.' },
+	fiercedevotion: { name: 'Fierce Devotion', shortDesc: 'Adaptive Fake Out. Heal the most injured member by 1/8.' },
 	stolenidentity: {
 		name: identity.name, shortDesc: 'Adaptive STAB. Copies the last fallen attack, capped at 110 BP or 150 when ready.',
 	},
@@ -106,6 +129,33 @@ export const PrideMoveText = {
 };
 
 export function installPrideMoves(moves: MoveDataTable) {
+	moves.purgeorder = {
+		...PrideMoveText.purgeorder, num: 34401, isNonstandard: 'Custom', category: 'Special', type: 'Dark',
+		basePower: 55, accuracy: 100, pp: 15, target: 'normal', priority: 0,
+		flags: { sound: 1, protect: 1, mirror: 1, bypasssub: 1, adaptivecategory: 1 },
+		onAfterHit(foe, p, move) {
+			if (!foe.hp || p.isAlly(foe)) return;
+			this.boost(foe.getStat('atk') >= foe.getStat('spa') ? { atk: -1 } : { spa: -1 }, foe, p, move);
+		},
+	};
+	moves.colourlessend = {
+		...moves.purgeorder, ...PrideMoveText.colourlessend, num: 34402, basePower: 105, onAfterHit: undefined,
+		ignorePositiveDefensive: true, onModifyMove(move) { move.ignoreScreens = true; },
+	};
+	moves.azuresever = {
+		...moves.nightslash, ...PrideMoveText.azuresever, num: 34403, isNonstandard: 'Custom', basePower: 85,
+		flags: { ...moves.nightslash.flags, slicing: 1, adaptivecategory: 1 },
+	};
+	moves.shadowpassage = {
+		...moves.uturn, ...PrideMoveText.shadowpassage, num: 34404, isNonstandard: 'Custom', basePower: 80,
+		flags: { ...moves.uturn.flags, adaptivecategory: 1 },
+		onAfterHit(foe, p) { passage(p, foe); },
+	};
+	moves.fiercedevotion = {
+		...moves.fakeout, ...PrideMoveText.fiercedevotion, num: 34405, isNonstandard: 'Custom', basePower: 55,
+		flags: { ...moves.fakeout.flags, adaptivecategory: 1 },
+		onAfterHit(foe, p) { if (!p.isAlly(foe)) devotion(p); },
+	};
 	moves.stolenidentity = {
 		...PrideMoveText.stolenidentity, num: 34301, isNonstandard: 'Custom', category: 'Special', type: 'Ghost',
 		basePower: 85, accuracy: 100, pp: 10, target: 'normal', priority: 0,
@@ -277,6 +327,12 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 		id: move.id, category: signature.category === 'Status' ? 'Status' : category,
 		status: undefined, onModifyMove: signature.onModifyMove, secondaries: signature.secondaries,
 	});
+	if (route.name === 'Purge Order' || route.name === 'Colourless End') {
+		move.basePower = orderPower(user);
+		move.secondary = null;
+		move.secondaries = null;
+	}
+	if (route.name === 'Azure Sever') move.type = user.getTypes()[0];
 	if (route.name === light.name) {
 		move.type = user.getTypes()[0];
 		if (user.m.intentHits === 2) move.basePower = 105;

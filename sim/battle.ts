@@ -1,3 +1,4 @@
+import { courtFaint, courtHit } from '../data/colourless-court';
 import {
 	dualWieldContext,
 	setDualWieldContext,
@@ -3161,6 +3162,7 @@ export class Battle {
 				recordRaidHit(target, source, attack);
 			}
 			if (directAttack && target.hp && targetDamage > 0) recordAttack(this, target, source, attack, targetDamage);
+			if (directAttack && targetDamage > 0) courtHit(source, target, attack, targetDamage);
 			if (directAttack && targetDamage > 0) recordResponseHit(target, source, attack, targetDamage);
 			recordFinisherKO(this, source, target, effect, targetDamage);
 			recordRechargeKO(this, source, target, effect, targetDamage);
@@ -3830,6 +3832,7 @@ export class Battle {
 				starFaint(pokemon, faintData.source, faintData.effect);
 				revisionFaint(pokemon);
 				voiceFaint(pokemon);
+				courtFaint(pokemon);
 				this.singleEvent('End', pokemon.getAbility(), pokemon.abilityState, pokemon);
 				this.singleEvent('End', pokemon.getItem(), pokemon.itemState, pokemon);
 				// These permanent transformations survive fainting so revival restores the same form.

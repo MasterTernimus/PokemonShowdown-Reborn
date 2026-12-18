@@ -76,7 +76,7 @@
     "wigglytuff": {"0": "Fluffy", "1": "Punk Rock", "H": "Perfect Apple"},
     "pidgeot": { "0": "Updraft", "1": "Gale Wings", "H": "Wind Power" },
     "swanna": { "0": "Jetstream Ballet", "1": "Swift Swim", "H": "Perfect Idol" },
-    "zangoose": { "0": "Quick Feet", "S": "Cornered Instinct" },
+    "zangoose": {"0":"Azure Flash","S":"Cornered Instinct"},
     "kommooaevian": { "H": "Shed Scales" },
     "mukalola": { "1": "Poison Touch" },
     "lycanroc": { "H": "Daybreak Rush" },
@@ -99,9 +99,7 @@
     },
     "serperior": {"1":"Shed Skin"},
     "serperiorazzy": {"1":"Shed Skin"},
-    "kingambit": {
-      "H": "Pressure"
-    },
+    "kingambit": {"H":"Colourless King"},
     "typhlosionhisui": {
       "0": "Plasma Awakening"
     },
@@ -157,9 +155,7 @@
     "mienshao": {
       "0": "Frame Perfect"
     },
-    "ninjask": {
-      "1": "Frame Perfect"
-    },
+    "ninjask": {"1":"Frame Perfect","H":"Azure Flash"},
     "ampharos": {
       "0": "Star Lens"
     },
@@ -243,9 +239,14 @@
     },
     "aegislashblade": {"0": "Convergence", "1": "Divine Favor", "H": "Stalwart"},
     "sigilyph": {"0": "Sky Fold"},
-    "greninja": {"H":"Infiltrator"}
+    "greninja": {"H":"Shadow Retainer"}
   },
   "exactSlots": {
+    "purugly": {"0":"Own Tempo","1":"Defiant","H":"Loyal Attendant"},
+    "skuntank": {"0":"Aftermath","1":"Corrosion","H":"Loyal Attendant"},
+    "lopunny": {"0":"Fur Coat","1":"Striker","H":"Loyal Attendant"},
+    "lokix": {"0":"Swarm Drive","1":"Shadow Retainer","H":"Tinted Lens"},
+    "scyther": {"0":"Technician","1":"Azure Flash","H":"Swarm"},
     "clefable": {"0":"Endless Pursuit","1":"Magic Guard","H":"Unaware"},
     "persian": {"0":"Merchant of Death","1":"Final Cut","H":"Gilded Grace"},
     "persianalola": {"0":"Fur Coat","1":"Witchbeast Tamer","H":"Stakeout"},
@@ -275,26 +276,26 @@
     "vespiquen": {"0":"Witchbeast Tamer","1":"Queenly Majesty","H":"Hive Sanctuary"},
     "cherrim": {"0":"Chlorophyll","1":"Everlasting Bloom","H":"Last Spring"},
     "cherrimsunshine": {"0":"Chlorophyll","1":"Everlasting Bloom","H":"Last Spring"},
-    "honchkrow": {"0":"Witchbeast Tamer","1":"Void Command","H":"Supreme Overlord"},
+    "honchkrow": {"0":"Witchbeast Tamer","1":"Void Command","H":"Colourless King"},
     "spiritomb": {"0":"Keystone Seal","1":"Bound Spirits","H":"Endless Pursuit"},
     "electivire": {"0":"Motor Drive","1":"Thunder God","H":"Dynamo Heart"},
     "gallade": {"0":"Dual Wield","1":"Ruptured Heaven","H":"Divine Favor"},
     "galladeazzy": {"0":"Dual Wield","1":"Ruptured Heaven","H":"Divine Favor"},
     "samurott": {"0":"Swift Swim","1":"Blade Mastery","H":"Shogun Stance"},
     "samurottalt": {"0":"Swift Swim","1":"Blade Mastery","H":"Shogun Stance"},
-    "samurotthisui": {"0":"Lightning Rod","1":"Blade Mastery","H":"Shogun Stance"},
-    "samurotthisuialt": {"0":"Lightning Rod","1":"Blade Mastery","H":"Shogun Stance"},
+    "samurotthisui": {"0":"Lightning Rod","1":"Blade Mastery","H":"Shogun Stance","S":"Azure Flash"},
+    "samurotthisuialt": {"0":"Lightning Rod","1":"Blade Mastery","H":"Shogun Stance","S":"Azure Flash"},
     "stoutland": {"0":"Loyal Guard","1":"Rear Guard","H":"Scrappy"},
     "swoobat": {"0":"Unaware","1":"Sky Fold","H":"Simple"},
     "audino": {"0":"False Memories","1":"Regenerator","H":"Triage"},
     "leavanny": {"0":"Spirit Knight","1":"Chlorophyll","H":"Sharpness"},
     "crustle": {"0":"Stonewall","1":"Emergency Shell","H":"Weak Armor"},
     "scrafty": {"0":"Shed Skin","1":"Hot Streak","H":"Intimidate"},
-    "zoroark": {"0":"Perfect Illusion","1":"Mutable Flesh","H":"Shadow Feint"},
+    "zoroark": {"0":"Perfect Illusion","1":"Mutable Flesh","H":"Shadow Retainer"},
     "gothitelle": {"0":"Shadow Tag","1":"Temporal Shift","H":"Predestined End"},
     "vanilluxe": {"0":"Frozen Devotion","1":"Snow Warning","H":"Slush Rush"},
     "chandelure": {"0":"Soul Siphon","1":"Soul Fire","H":"World in Ashes"},
-    "accelgor": {"0":"Silk Shuriken","1":"Radiant Malice","H":"Unburden"},
+    "accelgor": {"0":"Silk Shuriken","1":"Radiant Malice","H":"Shadow Retainer"},
     "stunfisk": {"0":"Adaptive Cycle","1":"Mudflat Dynamo","H":"Earth Eater"},
     "chesnaught": {"0":"Hold the Line","1":"Iron Barbs","H":"Guardian Shield"},
     "talonflame": {"0":"Gale Wings","1":"Wind Rider","H":"Hollow Hero"},
@@ -320,7 +321,7 @@
     "silvallywater": {"0":"RKS System","1":"Adaptive Arsenal","H":"Patchwork Heart"},
     "greedent": {"0":"Cheek Pouch","1":"Accumulation","H":"Merchant of Death"},
     "corviknight": {"0":"Burning Quake","1":"Skywarden","H":"Steelwing Escort"},
-    "thievul": {"0":"Witchbeast Tamer","1":"Unburden","H":"Stakeout"},
+    "thievul": {"0":"Witchbeast Tamer","1":"Colourless King","H":"Stakeout"},
     "toxtricitylowkey": {"0":"Punk Rock","1":"Thunder God","H":"Technician"},
     "grapploct": {"0":"Contrary","1":"Turnabout","H":"Regenerator"},
     "falinks": {"0":"Battle Armor","1":"Rear Guard","H":"Defiant"},
@@ -351,9 +352,9 @@
     "slowkinggalar": {"0":"Neutralization","1":"Witch's Counsel","H":"Regenerator"},
     "scizor": {"0":"Perfect Construction","1":"Technician","H":"Pincer Crush"},
     "houndoom": {"0":"Agony Flame","1":"Insomnia","H":"World in Ashes"},
-    "mightyena": {"0":"Intimidate","1":"Black Fang","H":"Cornered Instinct"},
-    "mightyenagrim": {"0":"Intimidate","1":"Black Fang","H":"Cornered Instinct"},
-    "mightyenadeso": {"0":"Intimidate","1":"Black Fang","H":"Cornered Instinct"},
+    "mightyena": {"0":"Intimidate","1":"Black Fang","H":"Colourless King"},
+    "mightyenagrim": {"0":"Intimidate","1":"Black Fang","H":"Colourless King"},
+    "mightyenadeso": {"0":"Intimidate","1":"Black Fang","H":"Colourless King"},
     "exploud": {"0":"Maximum Output","1":"Scrappy","H":"Resonance Force"},
     "delcatty": {"0":"Prankster","1":"False Memories","H":"Perfect Idol"},
     "grumpig": {"0":"Thick Fat","1":"Magic Bounce","H":"Empty Library"},
@@ -369,7 +370,7 @@
     "stunfiskgalar": {"0":"Iron Clamp","1":"Baited Counter","H":"Adaptive Cycle"},
     "delphox": {"0":"Guardian Flame","1":"Magic Guard","H":"Predestined End"},
     "meowsticf": {"0":"Empty Library","1":"Infiltrator","H":"Competitive"},
-    "doublade": {"0":"No Guard","1":"Spirit Knight","H":"Crossguard"},
+    "doublade": {"0":"No Guard","1":"Spirit Knight","H":"Crossguard","S":"Azure Flash"},
     "clawitzer": {"0":"Mega Launcher","1":"Swift Swim","H":"Maximum Output"},
     "heliolisk": {"0":"Hydroelectric","1":"Radiant Malice","H":"Frill Flash"},
     "zygarde": {"0":"Aura Break","1":"Power Construct"},
@@ -384,10 +385,10 @@
     "toxtricity": {"0":"Punk Rock","1":"Thunder God","H":"Technician"},
     "sirfetchd": {"0":"Royal Decree","1":"Ruined Sky","H":"Scrappy"},
     "zamazenta": {"0":"Dauntless Shield","1":"Hold the Line"},
-    "sneasler": {"0":"Unburden","1":"Bloodstained Smile","H":"Hisuian Oath"},
+    "sneasler": {"0":"Shadow Retainer","1":"Bloodstained Smile","H":"Hisuian Oath"},
     "houndoomvoid": {"0":"Agony Flame","1":"Insomnia","H":"World in Ashes"},
-    "gliscor": {"0":"Sand Rush","1":"Crimson Scorpion","H":"Wind Rider"},
-    "gliscoralt": {"0":"Sand Rush","1":"Crimson Scorpion","H":"Wind Rider"},
+    "gliscor": {"0":"Hyper Cutter","1":"Crimson Scorpion","H":"Wind Rider"},
+    "gliscoralt": {"0":"Hyper Cutter","1":"Crimson Scorpion","H":"Wind Rider"},
     "seviper": {"0":"Bloodstained Smile","1":"Whiplash","H":"Venam's Strike"},
     "meowthgmax": { "0": "Golden Tyrant" },
     "melmetalgmax": { "0": "Liquid Fortress" },
@@ -430,7 +431,7 @@
     },
     "liepard": {
       "0": "Prankster",
-      "1": "Unburden",
+      "1": "Final Cut",
       "H": "Alley Ambush"
     },
     "druddigon": {
@@ -748,6 +749,8 @@
     }
   },
   "passives": {
+    "purugly": ["thickfat"], "skuntank": ["liquidooze"], "ninjask": ["mountaineer"],
+    "sneasler": ["owntempo"], "sneasleraevian": ["owntempo"],
     "luxray": ["rivalry"],
     "weavile": ["pressure"],
     "scrafty": ["gangleader"],
@@ -1473,6 +1476,9 @@
     "emboarmegaalt": ["ultraego"]
   },
   "stats": {
+    "purugly": {"hp":81,"atk":105,"def":73,"spa":64,"spd":65,"spe":112},
+    "skuntank": {"hp":105,"atk":103,"def":80,"spa":71,"spd":77,"spe":84},
+    "ninjask": {"hp":70,"atk":105,"def":60,"spa":50,"spd":55,"spe":160},
     "hypno": { "hp": 90, "atk": 50, "def": 80, "spa": 108, "spd": 115, "spe": 67 },
     "gardevoir": { "hp": 75, "atk": 60, "def": 75, "spa": 125, "spd": 115, "spe": 90 },
     "gallade": { "hp": 75, "atk": 125, "def": 75, "spa": 60, "spd": 115, "spe": 90 },

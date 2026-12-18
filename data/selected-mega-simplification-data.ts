@@ -228,8 +228,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: "Biting moves have 1.5x power. On entry, lowers adjacent foes' Attack by 1. Substitute and Intimidate protections still apply. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry lowers foes' accuracy by 1. Starlight Arena entry gives +2 Sp. Atk and puts Spotlight on its first adjacent ally. Shared Illusion reveals occur once.",
 	},
 	uncheckedassault: {
-		shortDesc: 'Vital Spirit + Opportunist + Limber.',
-		desc: 'Vital Spirit prevents and cures sleep, blocks Yawn, and gives Fighting attacks 1.3x Attack or Sp. Atk. Opportunist copies opposing positive stat changes after moves, entries, transformations and at turn end. Limber prevents and cures paralysis and has its Speed-drop protection. Existing confusion prevention and cure remain.',
+		shortDesc: 'Vital Spirit + Limber + Loyal Attendant.',
+		desc: 'Vital Spirit, Limber and Loyal Attendant. No contact bonus.',
 	},
 	apexcleave: {
 		shortDesc: 'Dual Wield + Moxie.',

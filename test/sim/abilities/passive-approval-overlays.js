@@ -659,7 +659,7 @@ exports.passives = expected =>
 		golisopodaevian: ['heatproof'],
 		golisopodaevianmega: ['heatproof'],
 		kommooaevian: ['owntempo'],
-		sneasleraevian: ['keeneye'],
+		sneasleraevian: ['owntempo'],
 		arbolivaaevian: ['earlybird'],
 		glimmoraaevian: ['selfrepair'],
 		glimmoraaevianmega: ['selfrepair'],
@@ -790,7 +790,7 @@ exports.abilities = (id, fallback) => {
 		if (id.startsWith(prefix))
 			for (const key of Object.keys(slots)) slots[key] = names[slots[key]] || slots[key];
 	}
-	if (['gliscor', 'gliscoralt'].includes(id)) Object.assign(slots, { 0: 'Sand Rush', 1: 'Crimson Scorpion' });
+	if (['gliscor', 'gliscoralt'].includes(id)) Object.assign(slots, { 0: 'Hyper Cutter', 1: 'Crimson Scorpion' });
 	if (id === 'drapion') slots[1] = 'Crimson Scorpion';
 	return slots;
 };

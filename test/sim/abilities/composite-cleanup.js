@@ -491,7 +491,7 @@ describe('Composite ability cleanup', () => {
 			0: 'Aegis Shield',
 		});
 		assert.deepEqual(battle.dex.species.get('Greninja').abilities, {
-			0: 'Guardian Tide', 1: 'Protean', H: 'Infiltrator', S: 'Battle Bond',
+			0: 'Guardian Tide', 1: 'Protean', H: 'Shadow Retainer', S: 'Battle Bond',
 		});
 		assert.deepEqual(battle.dex.species.get('Delphox').abilities, {
 			0: 'Guardian Flame', 1: 'Magic Guard', H: 'Predestined End',
