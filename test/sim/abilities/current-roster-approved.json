@@ -1473,6 +1473,7 @@
     "emboarmegaalt": ["ultraego"]
   },
   "stats": {
+    "hypno": { "hp": 90, "atk": 50, "def": 80, "spa": 108, "spd": 115, "spe": 67 },
     "gardevoir": { "hp": 75, "atk": 60, "def": 75, "spa": 125, "spd": 115, "spe": 90 },
     "gallade": { "hp": 75, "atk": 125, "def": 75, "spa": 60, "spd": 115, "spe": 90 },
     "galladeazzy": { "hp": 75, "atk": 125, "def": 75, "spa": 60, "spd": 115, "spe": 90 },
