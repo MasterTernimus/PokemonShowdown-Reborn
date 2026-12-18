@@ -46,6 +46,22 @@ describe('Mega Pressure cycles', () => {
 		absolutezero: 'thundershock', stormcalling: 'watergun', desertshell: 'mudslap', helios: 'ember',
 		adaptivecore: 'tackle', cursedmarionette: 'shadowball', dunecarver: 'mudslap',
 	};
+	for (const [id, weather, turns] of [
+		['woolyconductor', 'raindance', 5], ['emperorsresolve', 'raindance', 3],
+		['helios', 'sunnyday', 5], ['stormcalling', 'raindance', 5],
+	]) {
+		it(id + ' grows Flower Garden once upon releasing weather', () => {
+			const [, form] = megaMeters.find(([ability]) => ability === id);
+			const move = attacks[id];
+			setup(form, Dex.abilities.get(id).name, move);
+			battle.field.clearWeather();
+			battle.field.startTerrain('flowergarden1');
+			for (let i = 0; i < 3 && !battle.field.weather; i++) hit(move);
+			assert.equal(battle.field.weather, weather);
+			assert.equal(battle.field.weatherState.duration, turns);
+			assert.equal(battle.field.flowerGardenStage(), 2);
+		});
+	}
 	for (const [id, form, title] of megaMeters) {
 		const move = attacks[id];
 		const key = title.toLowerCase().replace(/ /g, '');

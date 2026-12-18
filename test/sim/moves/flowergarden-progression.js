@@ -128,6 +128,23 @@ describe('Flower Garden progression', () => {
 			assert.equal(battle.field.flowerGardenStage(), 1);
 		});
 	}
+	for (const [weather, ability] of [['raindance', 'Drizzle'], ['sunnyday', 'Drought']]) {
+		it(weather + ', ' + ability + ' and Pressure each grow one stage and respect the cap', () => {
+			const user = setup(1, { moves: [weather] });
+			battle.makeChoices();
+			assert.equal(battle.field.flowerGardenStage(), 2);
+			battle.field.clearWeather();
+			user.setAbility(ability);
+			battle.field.flowerGardenSwitchIn(user);
+			assert.equal(battle.field.weather, weather);
+			assert.equal(battle.field.flowerGardenStage(), 3);
+			for (const stage of [4, 5, 5]) {
+				battle.field.clearWeather();
+				assert(battle.field.setPressureWeather(weather, user, user.getAbility()));
+				assert.equal(battle.field.flowerGardenStage(), stage);
+			}
+		});
+	}
 	it('Seed Sower grows the garden only on a damaging hit', () => {
 		const user = setup(1, { ability: 'Seed Sower' }, { moves: ['tackle'] });
 		battle.field.flowerGardenSwitchIn(user);

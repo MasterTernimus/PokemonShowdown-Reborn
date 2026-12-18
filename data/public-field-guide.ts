@@ -307,7 +307,7 @@ Object.assign(ReviewedFieldGuide, {
 // Shared stage pattern reviewed against terrains.ts and field.ts.
 const gardenTransitions = [
 	'Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport and Bloom Doom grow the garden once. Ripen doubles growth, capped at stage 5.',
-	'Ongoing sun and rain do not grow the garden. Only Rift Dancer gardens grow at turn end. Stage changes keep the same timer.',
+	'Starting rain or sun with a Pressure payoff grows the garden once. Ongoing sun and rain do not grow the garden. Only Rift Dancer gardens grow at turn end. Stage changes keep the same timer.',
 	'Cut, X-Scissor and Breaking Swipe lower the garden by one stage. Acid Downpour resets it to stage 1.',
 	'From stage 3, ignition starts Burning Terrain unless rain or Water Sport prevents it. Each completed turn costs one stage. Dousing restores what remains, down to stage 1.',
 ];

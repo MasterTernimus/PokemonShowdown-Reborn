@@ -123,7 +123,7 @@ for (const id of [
 for (let stage = 1; stage <= 5; stage++) {
 	FieldTransitionNotes[`flowergarden${stage}`] = [
 		'Grow one stage → Growth, Flower Shield, Rain Dance, Sunny Day, Rototiller, Ingrain, Grassy Terrain, Water Sport or Bloom Doom. Ripen grows two stages when starting at stages 1–3. Maximum stage: 5.',
-		'Only Rift Dancer gardens grow automatically. Ongoing rain and sun do not add stages.',
+		'Starting rain or sun with a Pressure payoff grows the garden once. Ongoing rain and sun do not add stages. Only Rift Dancer gardens grow automatically.',
 		'Shrink one stage → Cut, X-Scissor or Breaking Swipe. Acid Downpour resets the garden to stage 1.',
 		'From stage 3, Heat Wave, Eruption, Searing Shot, Flame Burst, Lava Plume, Fire Pledge, Mind Blown, Incinerate, Burning Jealousy, Inferno Overdrive, Capital Ablaze and The Great Fire start Burning Terrain. Rain or Water Sport prevents ignition.',
 		'Each turn spent burning costs one stage. At stage 1 the garden returns as ash. Dousing restores the remaining stage. Rain Dance, Water Spout and Water Sport also grow it once.',

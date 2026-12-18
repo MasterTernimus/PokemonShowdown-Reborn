@@ -792,6 +792,16 @@ export class Field {
 		return true;
 	}
 
+	/** Pressure releases count as weather setters, independently of the attack that triggered them. */
+	setPressureWeather(status: string, source: Pokemon, effect: Effect) {
+		const started = this.setWeather(status, source, effect);
+		if (started && (status === 'sunnyday' || status === 'raindance')) {
+			// Check after weather starts so rain can restore a burning garden first.
+			this.growFlowerGarden(source, effect);
+		}
+		return started;
+	}
+
 	changeWeather(
 		status: string | Effect,
 		source: Pokemon | 'debug' | null = null,

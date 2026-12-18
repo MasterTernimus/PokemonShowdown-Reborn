@@ -132,7 +132,7 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 					holder.m.feedingCurrent = true;
 					holder.removeVolatile('bloodwakecircling');
 					holder.addVolatile('feedingcurrent');
-					this.field.setWeather('raindance', holder, this.effect);
+					this.field.setPressureWeather('raindance', holder, this.effect);
 				}
 				if (id === 'heavenlychorus') {
 					for (const ally of holder.alliesAndSelf()) {

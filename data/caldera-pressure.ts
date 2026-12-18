@@ -73,7 +73,7 @@ export function installCalderaPressure(ability: AbilityData, armor: AbilityData)
 			holder.m.basaltShell = true;
 			holder.removeVolatile('calderaventing');
 			holder.addVolatile('basaltshell');
-			this.field.setWeather('sunnyday', holder, this.effect);
+			this.field.setPressureWeather('sunnyday', holder, this.effect);
 			this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
 		}
 		if (!move.calderaStruck?.delete(holder) || holder.volatiles.calderaready ||

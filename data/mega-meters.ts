@@ -131,7 +131,7 @@ function screen(battle: Battle, holder: Pokemon, id: string) {
 function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 	const heal = (fraction: number, recipient = holder) =>
 		battle.heal(recipient.baseMaxhp / fraction, recipient, holder, battle.effect);
-	const weather = (name: string) => battle.field.setWeather(name, holder, battle.effect);
+	const weather = (name: string) => battle.field.setPressureWeather(name, holder, battle.effect);
 	switch (id) {
 	case 'goldentalons':
 		foe.side.addSideCondition('spikes', holder, battle.effect);

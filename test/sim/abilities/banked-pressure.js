@@ -38,6 +38,50 @@ describe('Pressure across switches', () => {
 		assert(!('bankedPressure' in holder.getSwitchRequestData()));
 		assert(holder.volatiles[phase], phase);
 	}
+	for (const [species, stone, move, weather] of [
+		['Camerupt', 'Cameruptite', 'earthpower', 'sunnyday'],
+		['Sharpedo', 'Sharpedonite', 'crunch', 'raindance'],
+	]) {
+		it(species + ' grows the garden once when Pressure starts weather in doubles', () => {
+			const [p, foe] = setup(species, stone);
+			battle.field.startTerrain('flowergarden1');
+			for (let i = 0; i < 2; i++) {
+				if (species === 'Camerupt') attack(foe, p, 'tackle');
+				else attack(p, foe, 'waterpulse');
+			}
+			assert.equal(battle.field.flowerGardenStage(), 1);
+			attack(p, foe, move);
+			assert.equal(battle.field.weather, weather);
+			assert.equal(battle.field.flowerGardenStage(), 2);
+			assert.equal(battle.field.setPressureWeather(weather, p, p.getAbility()), false);
+			battle.makeChoices('move splash, move splash', 'move splash, move splash');
+			assert.equal(battle.field.flowerGardenStage(), 2);
+		});
+	}
+	it('Pressure rain douses a burning garden and grows the remaining stage once', () => {
+		const [p, foe] = setup('Sharpedo', 'Sharpedonite');
+		battle.field.startTerrain('flowergarden4');
+		battle.field.igniteFlowerGarden(foe, Dex.getActiveMove('incinerate'));
+		assert.equal(battle.field.terrain, 'burningterrain');
+		battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		assert.equal(battle.field.terrainState.gardenBurnTurns, 1);
+		p.addVolatile('bloodwakeready');
+		attack(p, foe, 'crunch');
+		assert.equal(battle.field.weather, 'raindance');
+		assert.equal(battle.field.terrain, 'flowergarden4');
+	});
+	it('Pressure sun respects Mountain duration and New World weather restrictions', () => {
+		const [p, foe] = setup('Camerupt', 'Cameruptite');
+		battle.field.startTerrain('mountainterrain');
+		p.addVolatile('calderaready');
+		attack(p, foe, 'earthpower');
+		assert.equal(battle.field.weather, 'sunnyday');
+		assert.equal(battle.field.weatherState.duration, 8);
+		battle.field.clearWeather();
+		battle.field.startTerrain('newworldterrain');
+		assert.equal(battle.field.setPressureWeather('sunnyday', p, p.getAbility()), false);
+		assert.equal(battle.field.weather, '');
+	});
 	it('Camerupt banks both stages and cannot farm charge healing by re-entering', () => {
 		const [p, foe] = setup('Camerupt', 'Cameruptite');
 		p.hp = 5000;
