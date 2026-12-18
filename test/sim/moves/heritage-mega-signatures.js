@@ -28,7 +28,9 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		const user = battle.p1.active[0], target = battle.p2.active[0];
 		user.maxhp = user.baseMaxhp = user.hp = target.maxhp = target.baseMaxhp = target.hp = 10000;
 		const branch = user.canMegaEvo === mega.name ? 'mega' : user.canMegaEvoX === mega.name ? 'megax' : 'megay';
-		assert.equal(user.getMoves()[0].move, Dex.moves.get(spec.base).name);
+		// Bloodstained Smile already converts Night Slash before Absol Mega Evolves.
+		const original = form === 'absolmegaz' ? 'Crimson Carve' : Dex.moves.get(spec.base).name;
+		assert.equal(user.getMoves()[0].move, original);
 		const pp = user.moveSlots[0].pp;
 		battle.makeChoices('move 1 ' + branch, 'move 1');
 		assert.equal(user.species.id, form, base.name + ' holding ' + set.item);

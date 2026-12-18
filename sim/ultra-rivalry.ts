@@ -19,7 +19,8 @@ export function recordUltraEgoCombat(battle: Battle, holder: Pokemon, move: Acti
 	if (!tookHit || holder.m.egoDefenseEntry === holder.m.ultraRivalryEntryToken ||
 		!battle.field.isTerrain(['ashenbeachterrain', 'fairytaleterrain'])) return;
 	holder.m.egoDefenseEntry = holder.m.ultraRivalryEntryToken;
-	battle.boost(move.category === 'Physical' ? { def: 1 } : { spd: 1 }, holder, holder, battle.dex.abilities.get('ultraego'));
+	battle.boost(move.category === 'Physical' ?
+		{ def: 1 } : { spd: 1 }, holder, holder, battle.dex.abilities.get('ultraego'));
 }
 
 export function resolveUltraEgoCombat(battle: Battle, move: ActiveMove | null) {

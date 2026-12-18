@@ -8,7 +8,7 @@ const holders = [
 	['Arboliva-Aevian', 'Bad Seeds', 'blizzard', ['earlybird']],
 	['Froslass', 'Bad Seeds', 'blizzard', ['levitate']],
 	['Glalie', 'Bad Seeds', 'blizzard', ['levitate']],
-	['Weavile', 'Bad Seeds', 'blizzard', ['infiltrator']],
+	['Weavile', 'Bad Seeds', 'blizzard', ['pressure']],
 	['Typhlosion-Hisui', 'Ashen Seeds', 'eruption', ['blaze']],
 	['Ninetales', 'Ashen Seeds', 'heatwave', ['flashfire']],
 	['Ninetales-Reborn', 'Ashen Seeds', 'heatwave', ['flashfire']],

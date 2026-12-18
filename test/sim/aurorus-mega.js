@@ -61,6 +61,7 @@ describe('Aurorus-Mega', () => {
 		assert(!holder.side.getSideCondition('auroraveil'));
 		battle.makeChoices('move auroraveil', 'move splash');
 		assert(holder.side.getSideCondition('auroraveil'), 'manual Veil remains available');
-		assert.equal(holder.hp, 100, 'Mega Relic Armor has no residual healing');
+		assert(holder.hasAbility('icebody'));
+		assert.equal(holder.hp, 100 + Math.floor(holder.baseMaxhp / 16), 'Only Frozen Promise’s Ice Body heals during hail');
 	});
 });
