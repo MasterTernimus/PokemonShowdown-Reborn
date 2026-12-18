@@ -1,3 +1,4 @@
+import { smileSupport } from '../data/pride-if';
 import { formSignature, signatureTarget } from '../data/form-signatures';
 import { rewardIslandWatch } from '../data/legendary-abilities';
 import { tryRotomEject } from '../data/rotom-eject';
@@ -2488,6 +2489,7 @@ export class Pokemon {
 			this.battle.add('-end', this, 'Nightmare', '[silent]');
 		}
 		this.setStatus('');
+		if (this.battle.activeMove?.category === 'Status') smileSupport(this.battle.activePokemon, this);
 		return true;
 	}
 

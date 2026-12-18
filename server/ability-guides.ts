@@ -5,6 +5,10 @@ export interface AbilityGuide {
 }
 
 const summaries: Record<string, string> = {
+	worldinashes: 'Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.',
+	bloodstainedsmile: 'Super Luck. Slices heal. Crits and hits on foes below half HP build Obsession.',
+	witchbeasttamer: 'Unnerve and Pressure. Hunt the first foe hit. Marking or hitting it builds Obsession.',
+	merchantofdeath: 'Frisk. Oil empowers an ally’s next hit. Delivering and spending Oil build Obsession.',
 	perfectconstruction: 'Armor blocks crits and reduces damage by 20% until two foes are hit.',
 	ironvise: 'Tough Claws, Decoy Pincers and Perfect Construction. Two hits ready Perfect Sphere.',
 	cloakweave: 'Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.',
@@ -47,7 +51,7 @@ const summaries: Record<string, string> = {
 	wraithprocession: 'Fire and Ghost hits charge Lantern Wake. Burns fill it faster. Release to burn and heal ¼ HP.',
 	royalsun: 'Starts sun. Fire hits and Pride Roar in sun charge a team cleanse and heal.',
 	froststalker: 'Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.',
-	hellfireeclipse: 'Sun speeds up Obsession. Hitting burned foes prevents Great Fire self-damage that turn.',
+	hellfireeclipse: 'Sun speeds up Obsession. Great Fire starts at 3 solo charges or 6 shared charges.',
 	soulcremation: 'Fire and Ghost hits drain HP and block healing. Burns build Obsession.',
 	voidcraft: 'Gains Fairy STAB. Ghost and Fairy hits charge Witch Moon to block healing.',
 	phalanxform: 'Eligible attacks hit three times. Fighting and Steel hits charge Reflect.',
@@ -94,6 +98,13 @@ export const abilityIndicators: Record<string, string> = {
 	limitless: 'A filled ∞ means the 1.5× attack is ready. Hover to check the shield. Mega Metagross also shows a light ∞ while charging.',
 };
 
+for (const id of [
+	'worldinashes', 'bloodstainedsmile', 'witchbeasttamer', 'merchantofdeath', 'falsememories', 'predestinedend',
+	'hellfireeclipse', 'soulcremation', 'sirius', 'omenedge', 'froststalker', 'divineintervention', 'astralwitchcraft',
+]) {
+	abilityIndicators[id] = '♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges.';
+}
+
 const points: Record<string, string[]> = {
 	perfectconstruction: ['Flash Cannon becomes a 110 BP adaptive attack through screens and defensive boosts. Armor returns after one full turn following use.'],
 	ironvise: ['Shed armor when ready. It returns after one full turn following use. Bullet Punch still becomes Pincer Jab.'],
@@ -105,7 +116,12 @@ const points: Record<string, string[]> = {
 	froststalker: [
 		'Each foe damaged adds one charge per move. Build two charges. The next damaging move triggers Feeding Frenzy.',
 	],
+	worldinashes: [
+		'Each foe hit and each burn adds one. Ignite for 3 turns at 3 solo charges or 4 turns at 6 shared charges.',
+		'Six roles can rekindle the fire for 2 turns. Earn 3 more charges after it ends.',
+	],
 	hellfireeclipse: [
+		'Three solo charges or six shared charges ignite The Great Fire.',
 		'Get one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World.',
 	],
 	wraithprocession: [

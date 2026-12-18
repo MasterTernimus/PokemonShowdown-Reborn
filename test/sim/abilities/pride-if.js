@@ -260,7 +260,8 @@ describe('Pride IF', () => {
 			battle.actions.switchIn(user.side.pokemon[2], 1);
 			user.side.active[1].faint();
 			battle.faintMessages();
-			assert.equal(power(id), 120);
+			assert.equal(power(id), 100);
+			assert(user.side.sideConditions.greatfire.shared);
 			assert.equal(power('tackle'), 100);
 		});
 	}
@@ -391,8 +392,8 @@ describe('Pride IF', () => {
 			if (i > 1) battle.actions.switchIn(user.side.pokemon[i], 1);
 			user.side.active[1].faint();
 			battle.faintMessages();
-			assert.equal(power(), Math.min(130, 120 + i * 5));
-			assert.equal(user.hp, i === 3 ? 1600 : 800);
+			assert.equal(power(), i === 3 ? 110 : 120 + i * 5);
+			assert.equal(user.hp, i === 3 ? 1600 : 1000);
 		}
 	});
 	it('protects the target from ignition and prevents a double ignition on a charged Capital Ablaze', () => {
@@ -416,7 +417,7 @@ describe('Pride IF', () => {
 		]);
 		user.side.active[1].faint();
 		battle.faintMessages();
-		assert.equal(user.m.obsession, 1);
+		assert.equal(user.side.smileHistory.count, 2);
 		battle.actions.switchIn(user.side.pokemon[2], 1);
 		user.side.active[1].faint();
 		battle.faintMessages();

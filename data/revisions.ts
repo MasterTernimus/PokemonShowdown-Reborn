@@ -3,7 +3,7 @@ import type { ConditionDataTable } from '../sim/dex-conditions';
 import { protectsWarnedMove } from './warned-moves';
 import { clearEntryHazards } from './dune-carver';
 
-import { markHunt, role } from './family-links';
+import { markHunt, role, showSmile } from './family-links';
 
 export const rules = ' Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, enemy stat loss or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. ' +
 	'1: Never miss. 2: Take 10% less. 3: Ignore defensive boosts. 4: Heal 1/16 each turn. 5: Next damaging hit breaks screens’ protection, bypasses abilities, gains 30% power and heals 1/4 HP. Keep two. With three paths, the first payoff heals the family by 1/8.';
@@ -187,6 +187,7 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 	}
 	const fire = target.side.sideConditions.greatfire;
 	if (fire && --fire.remaining <= 0) target.side.removeSideCondition('greatfire');
+	else if (fire?.shared) showSmile(target.side);
 	if (target.hp && role(target)) markHunt(target, user);
 	switch (path(user)) {
 	case 'tomeofavarice': {

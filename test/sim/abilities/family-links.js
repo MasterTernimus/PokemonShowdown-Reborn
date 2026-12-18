@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
+const { contribute } = require('../../../dist/data/pride-if');
 const { revise } = require('../../../dist/data/revisions');
 const { markHunt, huntedByAlly, smileHistory } = require('../../../dist/data/family-links');
 
@@ -132,6 +133,207 @@ describe('Family interaction battles', () => {
 		assert.equal(a.boosts.spe, 0);
 		assert.equal(p.side.pokemon[2].status, '');
 	});
+	for (const doubles of [false, true]) {
+		describe(doubles ? 'Doubles Obsession' : 'Singles Obsession', () => {
+			it('counts different roles, not copies, and counts spread targets but not repeated strikes', () => {
+				const [p, q] = start([fire, blade], undefined, doubles);
+				q.addVolatile('protect');
+				hit(p, q);
+				assert(!smileHistory(p.side).count);
+				q.removeVolatile('protect');
+				hit(p, q, 'doublekick');
+				assert.equal(smileHistory(p.side).count, 1);
+				hit(p, q, 'heatwave');
+				assert.equal(smileHistory(p.side).count, doubles ? 3 : 2);
+				assert(!p.volatiles.obsessioncharge && !p.volatiles.obsessionguard);
+				battle.destroy();
+				const [one, two] = start([fire, fire], undefined, doubles);
+				hit(one, two);
+				assert.equal(one.m.obsession, 1);
+				assert(!smileHistory(one.side).count);
+			});
+			it('uses one survival save across the team and cannot reignite after the fourth tick', () => {
+				const [p, q, a] = start([fate, mercy], undefined, doubles);
+				contribute(p, 5);
+				battle.damage(3000, p, q, Dex.getActiveMove('tackle'));
+				assert.equal(p.hp, 1);
+				assert(smileHistory(p.side).guardSpent);
+				contribute(p);
+				if (!doubles) swap(a);
+				const tick = () => battle.fieldEvent('Residual');
+				tick();
+				assert.equal(a.hp, 1400);
+				tick();
+				tick();
+				tick();
+				assert(!p.side.sideConditions.greatfire);
+				contribute(a, 6);
+				assert(!p.side.sideConditions.greatfire);
+				battle.damage(3000, a, q, Dex.getActiveMove('tackle'));
+				assert.equal(a.hp, 0);
+			});
+			it('gives new opponents Oil and Hunt once and removes temporary marks on expiry', () => {
+				const [p, q] = start([mercy, hunter, oil], undefined, doubles);
+				contribute(p, 6);
+				assert(q.volatiles.oildelivery && q.volatiles.hunted);
+				const power = () => battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('tackle'), 100);
+				assert.equal(power(), 150);
+				hit(p, q);
+				assert.equal(power(), 120);
+				assert(!q.volatiles.oildelivery);
+				const other = q.side.pokemon[2];
+				swap(other);
+				assert(other.volatiles.oildelivery && other.volatiles.hunted);
+				swap(q);
+				assert(!q.volatiles.oildelivery && q.volatiles.hunted);
+				for (let i = 0; i < 4; i++) battle.fieldEvent('Residual');
+				assert(!q.volatiles.hunted);
+				assert.equal(power(), 100);
+			});
+			it('inherits crit and burn from fallen roles, honors immunity and never stacks the solo bonus', () => {
+				const [p, q, a] = start([fire, blade, fate], undefined, doubles);
+				const survivor = p.side.pokemon[2];
+				fall(p, q);
+				if (!doubles) swap(a);
+				fall(a, q);
+				swap(survivor);
+				const move = Dex.getActiveMove('tackle');
+				assert.equal(battle.runEvent('ModifyCritRatio', survivor, q, move, 1), 2);
+				q.cureStatus();
+				const original = battle.randomChance.bind(battle);
+				battle.randomChance = (x, y) => x === 3 && y === 10 || original(x, y);
+				hit(survivor, q);
+				assert.equal(q.status, 'brn');
+				q.cureStatus();
+				q.setType('Fire');
+				hit(survivor, q);
+				assert.equal(q.status, '');
+				assert.equal(survivor.boosts.atk, 1);
+			});
+			it('earns a charge on crits, on a weakened target and on the Tamer’s personal hunt', () => {
+				const [p, q, a] = start([blade, hunter], undefined, doubles);
+				hit(p, q, 'tackle', { willCrit: true });
+				assert.equal(smileHistory(p.side).count, 1);
+				q.hp = 700;
+				hit(p, q, 'tackle', { multihit: 3, damage: 10 });
+				assert.equal(smileHistory(p.side).count, 2);
+				if (!doubles) swap(a);
+				hit(a, q, 'tackle', { multihit: 3, damage: 10 });
+				assert.equal(smileHistory(p.side).count, 4);
+				hit(a, q);
+				assert.equal(smileHistory(p.side).count, 5);
+			});
+			it('rewards healing and curing a real injury without recursively charging off shared recovery', () => {
+				const [p, q, a] = start([mercy, blade], undefined, doubles);
+				hit(p, doubles ? a : p, doubles ? 'healpulse' : 'recover');
+				assert.equal(smileHistory(p.side).count, 1);
+				p.hp = p.maxhp; // Isolate the cure from Heal Bell's separate self-heal.
+				a.status = 'par';
+				hit(p, p, 'healbell');
+				assert.equal(a.status, '');
+				assert.equal(smileHistory(p.side).count, 2);
+				hit(p, p, 'healbell');
+				assert.equal(smileHistory(p.side).count, 2);
+				hit(q, p);
+			});
+			it('predicts one repeat and reduces the next repeated enemy attack during the fire', () => {
+				const [p, q, a] = start([fate, blade], undefined, doubles);
+				hit(q, p);
+				hit(q, p);
+				assert.equal(smileHistory(p.side).count, 1);
+				contribute(p, 5);
+				if (!doubles) swap(a);
+				hit(q, a);
+				const hp = a.hp;
+				hit(q, a);
+				assert(Math.abs((hp - a.hp) - (1200 - hp) * 0.7) <= 1);
+			});
+		});
+	}
+	it('credits Written Fate only on impact, even when its caster is on the bench', () => {
+		const [p, q, a] = start([fate, mercy]);
+		hit(p, q, 'writtenfate');
+		assert(!smileHistory(p.side).count);
+		swap(a);
+		battle.turn++;
+		battle.fieldEvent('Residual');
+		assert(q.hp < 1000);
+		assert.equal(smileHistory(p.side).count, 1);
+	});
+	it('banks one switch per turn, excluding idle switches and the same role', () => {
+		const [p, q, a] = start([fire, blade, blade]);
+		swap(a);
+		assert(!smileHistory(p.side).count);
+		hit(a, q);
+		swap(p.side.pokemon[2]);
+		assert(!smileHistory(p.side).count);
+		swap(a);
+		hit(a, q);
+		swap(p);
+		assert.equal(smileHistory(p.side).count, 1);
+		hit(p, q);
+		swap(a);
+		assert.equal(smileHistory(p.side).count, 2);
+	});
+	it('keeps shared charges and refreshes the single badge on Mega Evolution', () => {
+		const [p, q] = start([mon('World in Ashes', 'Houndoom'), blade]);
+		hit(p, q);
+		p.setItem('houndoominite');
+		p.canMegaEvo = battle.actions.canMegaEvo(p);
+		assert(battle.actions.runMegaEvo(p));
+		assert.equal(smileHistory(p.side).count, 1);
+		assert(p.m.smileDisplay.includes('[count] 1'));
+		assert(!p.volatiles.obsessioncharge);
+	});
+	for (const doubles of [false, true]) {
+		it('rekindles once with six roles and never refreshes the guard in ' + (doubles ? 'doubles' : 'singles'), () => {
+			const [p, q] = start([fire, blade, mercy, oil, hunter, fate], undefined, doubles);
+			const bank = smileHistory(p.side);
+			contribute(p, 5);
+			battle.damage(3000, p, q, Dex.getActiveMove('tackle'));
+			assert(bank.guardSpent);
+			contribute(p);
+			assert.equal(p.side.sideConditions.greatfire.remaining, 4);
+			const tick = () => battle.fieldEvent('Residual');
+			for (let i = 0; i < 4; i++) tick();
+			assert.equal(bank.rekindle, 0);
+			assert(!q.volatiles.hunted && !q.volatiles.oildelivery);
+			q.hp = 1500;
+			for (let i = 1; i <= 3; i++) {
+				hit(p, q, 'tackle', { damage: 20 });
+				assert.equal(bank.rekindle, i);
+			}
+			assert.equal(p.side.sideConditions.greatfire.remaining, 2);
+			assert(bank.guardSpent);
+			tick();
+			tick();
+			contribute(p, 6);
+			assert(!p.side.sideConditions.greatfire);
+			assert.equal(bank.rekindle, 3);
+		});
+	}
+	for (const order of ['hunt first', 'burn first', 'crit first']) {
+		it('links the original trio once per turn with ' + order, () => {
+			const [p, q, a] = start([hunter, order === 'crit first' ? blade : fire,
+				order === 'crit first' ? fire : blade], undefined, true);
+			const bank = smileHistory(p.side);
+			if (order === 'hunt first') hit(p, q);
+			if (order === 'crit first') hit(a, q, 'tackle', { willCrit: true });
+			else q.setStatus('brn', a, Dex.moves.get('willowisp'));
+			if (order !== 'hunt first') hit(p, q);
+			assert.equal(bank.count, order === 'crit first' ? 4 : 3);
+			assert.equal(bank.trioTurn, battle.turn);
+			assert.equal(battle.log.filter(line => line.includes('hunt fed')).length, 1);
+		});
+	}
+	it('does not unlock a second fire for duplicate roles', () => {
+		const [p] = start([fire, blade, mercy, oil, hunter, hunter]);
+		contribute(p, 6);
+		for (let i = 0; i < 4; i++) battle.fieldEvent('Residual');
+		contribute(p, 6);
+		assert(!p.side.sideConditions.greatfire);
+		assert.equal(smileHistory(p.side).rekindle, undefined);
+	});
 	// Exercise both action orders, duplicate roles and mixed-family teams.
 	const smiles = [fire, blade, hunter, oil, mercy, fate];
 	const paths = [hero, ice, library, armor, tome, mon("Witch's Counsel"), mon('Endless Pursuit')];
@@ -187,33 +389,45 @@ describe('Family interaction battles', () => {
 		assert.equal(p.side.revisions.count, 2);
 		assert(!p.volatiles.paradiseguard && !a.volatiles.paradiseguard);
 	});
-	it('gives only one spread target the follow-up bonus and heals each partner once', () => {
+	it('earns one shared charge from a double spread follow-up and heals each member once', () => {
 		const [p, q, a, b] = start([fate, mercy], undefined, true);
 		hit(p, q, 'swift');
 		const h = q.hp;
 		assert.equal(h, b.hp);
 		assert.equal(p.hp, 1000);
 		hit(a, q, 'swift');
-		assert.notEqual(q.hp, b.hp);
-		assert.equal(p.hp, 1100);
-		assert.equal(a.hp, 1100);
+		assert.equal(q.hp, b.hp);
+		assert.equal(smileHistory(p.side).count, 1);
+		assert.equal(p.hp, 1200);
+		assert.equal(a.hp, 1200);
 		assert.equal(battle.log.filter(line => line.includes('followed up on')).length, 1);
 	});
-	it('a third role lets the family exploit a burn, drain at low HP and attack a marked target', () => {
+	it('trades stacking mark bonuses for protection, defense bypass and drain at the right stages', () => {
 		const [p, q, a] = start([blade, fire, hunter], undefined, true);
-		const damage = () => battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('tackle'), 100);
+		const damage = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
 		const base = damage();
+		contribute(p, 2);
+		assert.equal(damage(), base);
 		q.status = 'brn';
-		assert.equal(damage(), Math.round(base * 1.15));
+		assert.equal(damage(), 90);
 		markHunt(a, q, true);
-		assert(damage() > base * 1.3);
-		q.hp = 500;
-		hit(p, q);
-		assert(p.hp > 1000);
+		assert.equal(damage(), 90);
+		const attack = () => battle.actions.getDamage(p, q, Object.assign(Dex.getActiveMove('tackle'), { willCrit: false }));
+		const normal = attack();
+		q.boosts.def = 3;
+		assert(attack() < normal);
+		contribute(p);
+		assert.equal(attack(), normal);
+		q.boosts.def = -1;
+		assert(attack() > normal);
+		contribute(p);
+		const hp = p.hp;
+		hit(p, q, 'tackle', { damage: 160 });
+		assert.equal(p.hp, hp + 20);
 	});
 	it('the fire continues after the source faints and the last wish is held through a protected turn', () => {
 		const [p, q, a] = start([fire, mercy, blade], undefined, true);
-		for (let i = 0; i < 3; i++) hit(p, q);
+		for (let i = 0; i < 6; i++) hit(p, q);
 		assert(p.side.sideConditions.greatfire);
 		fall(p, q);
 		const hp = q.hp;
@@ -231,33 +445,36 @@ describe('Family interaction battles', () => {
 		hit(p, q);
 		hit(a, b);
 		assert.equal(p.hp, 1000);
-		const hp = q.hp;
 		hit(a, q);
-		assert(hp - q.hp > 1000 - hp);
-		assert.equal(p.hp, 1100);
-		assert.equal(a.hp, 1100);
+		assert.equal(smileHistory(p.side).count, 1);
+		assert.equal(p.hp, 1200);
+		assert.equal(a.hp, 1200);
 		hit(p, b);
-		assert.equal(p.hp, 1100);
+		assert.equal(smileHistory(p.side).count, 1);
 	});
-	it('burning, consuming oil and losing a member ignite a benched fire user on return', () => {
+	it('oil, cooperation and a loss share charges with a benched fire user', () => {
 		const [p, q, a] = start([oil, blade, fire], undefined, true);
 		const h = p.side.pokemon[2];
 		q.setStatus('brn', a, Dex.moves.get('willowisp'));
 		hit(p, q);
 		assert(q.volatiles.oildelivery);
 		hit(a, q);
-		assert.equal(h.m.inheritedObsession, 2);
+		assert.equal(smileHistory(p.side).count, 3);
 		fall(a, q);
+		assert.equal(smileHistory(p.side).count, 5);
 		swap(h, 1);
-		assert(h.volatiles.thegreatfire);
+		assert(!h.volatiles.thegreatfire);
 		assert(smileHistory(p.side).critical);
+		hit(h, q);
+		assert(p.side.sideConditions.greatfire.shared);
+		assert(!smileHistory(p.side).critical);
 	});
 	it('The Great Fire travels with the side, blocks burnt healing and hunted boosts, and expires', () => {
 		const [p, q, a] = start([fire, blade, hunter], [hero, plain]);
 		revise(q, 2);
+		q.hp = q.maxhp;
 		q.setStatus('brn', p, Dex.moves.get('willowisp'));
-		hit(p, q);
-		hit(p, q);
+		for (let i = 0; i < 5; i++) hit(p, q, 'tackle', { damage: 20 });
 		assert.equal(q.side.revisions.count, 1);
 		assert.equal(battle.heal(100, q, q), false);
 		markHunt(p, q, true);
@@ -266,16 +483,16 @@ describe('Family interaction battles', () => {
 		assert.equal(q.boosts.def, -1);
 		swap(a);
 		assert(p.side.sideConditions.greatfire);
-		for (let i = 0; i < 3; i++) battle.fieldEvent('Residual');
+		for (let i = 0; i < 4; i++) battle.fieldEvent('Residual');
 		assert(!p.side.sideConditions.greatfire);
 		assert.equal(battle.heal(100, q, q), 100);
 	});
 	it('Perfect Outcome shortens the fire once and the surviving Smile target hunts for two turns', () => {
-		const [p, q] = start([hero, armor], [fire, hunter]);
-		for (let i = 0; i < 3; i++) hit(q, p);
+		const [p, q] = start([hero, armor], [fire, blade]);
+		for (let i = 0; i < 6; i++) hit(q, p);
 		revise(p, 5);
 		hit(p, q);
-		assert.equal(q.side.sideConditions.greatfire.remaining, 2);
+		assert.equal(q.side.sideConditions.greatfire.remaining, 3);
 		assert(huntedByAlly(q, p));
 		battle.turn += 2;
 		assert(!huntedByAlly(q, p));
@@ -289,23 +506,25 @@ describe('Family interaction battles', () => {
 		assert(q.volatiles.oildelivery && b.volatiles.oildelivery);
 		swap(survivor);
 		fall(a, q);
-		assert.equal(survivor.hp, 1300);
+		assert.equal(survivor.hp, 1500);
+		assert.equal(p.side.sideConditions.greatfire.remaining, 4);
 		assert.equal(survivor.boosts.atk, 1);
 		assert.equal(survivor.status, '');
 		battle.turn += 5;
 		assert(huntedByAlly(survivor, q));
 	});
-	it('Last Smile still heals during Great Fire without allowing other recovery', () => {
+	it('Last Smile heals during shared fire and extends it once without solo recoil', () => {
 		const [p, q, a] = start([fire, blade, hunter], undefined, true);
-		hit(p, q);
-		hit(p, q);
+		contribute(p, 4);
 		fall(a, q);
-		assert(p.volatiles.thegreatfire);
+		assert(p.side.sideConditions.greatfire.shared);
+		assert(!p.volatiles.thegreatfire);
 		p.hp = 300;
 		swap(p.side.pokemon[2], 1);
 		fall(p.side.active[1], q);
 		assert.equal(p.hp, 1100);
-		assert.equal(battle.heal(100, p, p), false);
+		assert.equal(p.side.sideConditions.greatfire.remaining, 5);
+		assert.equal(battle.heal(100, p, p), 100);
 	});
 	it('coordinates both families in the same doubles battle, resetting each turn', () => {
 		const [p, q] = start([hero, library], [oil, mercy], true);
@@ -327,6 +546,8 @@ describe('Family interaction battles', () => {
 	});
 	it('a fallen healer restores active and benched family members and the oracle disables the KO move', () => {
 		const [p, q, a] = start([mercy, fate, oil], undefined, true);
+		contribute(p);
+		a.hp = p.side.pokemon[2].hp = 1000;
 		a.status = 'par';
 		fall(p, q);
 		assert.equal(a.status, '');

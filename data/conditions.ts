@@ -1685,6 +1685,8 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 
 			const hitResult = this.actions.trySpreadMoveHit([target], data.source, hitMove, true);
 			resolveUltraEgoCombat(this, hitMove);
+			if (data.move === 'writtenfate' && hitResult && !data.source.isAlly(target) &&
+				(target.getMoveHitData(hitMove).damage || 0) > 0) contribute(data.source);
 			if (data.starVerdictEntry !== undefined && data.source.isActive &&
 				data.source.previouslySwitchedIn === data.starVerdictEntry &&
 				!data.source.isAlly(target) && (target.getMoveHitData(hitMove).damage || 0) > 0) {
@@ -2894,7 +2896,7 @@ import { favorConditions } from './divine-favor';
 import { contractConditions } from './spirit-contracts';
 Object.assign(Conditions, TechniqueConditions, favorConditions, contractConditions);
 
-import { PrideConditions } from './pride-if';
+import { contribute, PrideConditions } from './pride-if';
 Object.assign(Conditions, PrideConditions);
 import { StarConditions } from './twin-stars';
 Object.assign(Conditions, StarConditions);

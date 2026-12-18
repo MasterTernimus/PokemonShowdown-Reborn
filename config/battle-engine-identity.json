@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "347eb9d08c002b255f9b6086bfb42831ed1309d62a76c0f3393c5c71cf6b5caf",
-  "packageManifestSHA256": "698d1ce6c0ea7c3d781c1cbb859bc817a684bc3298f0de06566c04cec6c68cf4",
-  "mechanicsSHA256": "fd21df48d679a6d6c04206401a7bf46e41ef693d986e76928b9ccfea69cbc5db",
+  "packageEngineRevision": "12c6d0efeff46971f1ab6bd23b58c1b23f0462ba7d3efb55096c9e7cab96b5e0",
+  "packageManifestSHA256": "607b536c92c1b8dc3fe6c01ca19297a9b3076a28fdaf7b77fe4a2bdc55af3043",
+  "mechanicsSHA256": "8d34372543fd8dcb2ac824c3ceccec1e0eb40ceb4d303d4be30c6ec324c075c9",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -207,7 +207,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "47a9334267542cd244cfd9e4bf359fbab98191853e3af5f7de94100a3f95a975"
+      "sha256": "ce44c1247efda75fbae3578a37cec7de1c05acae30d6ff37fae529bbeba7fdd3"
     },
     {
       "file": "dist/data/construction-light.js",
@@ -283,7 +283,7 @@
     },
     {
       "file": "dist/data/family-links.js",
-      "sha256": "1582b0560cd767fe49a5208f11ad134594380e03d66bb7e5d02d1d94d9a960e7"
+      "sha256": "1dd957183521db79a723bd0ee7d036d46a36bb0768721246e2420da72aed23dd"
     },
     {
       "file": "dist/data/family-replacements.js",
@@ -851,11 +851,11 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "a2bcd1ff5a712b1992cd913132e09998088a2cf7b94e3727b89294c5c72af639"
+      "sha256": "4ddfb25c9f7688b522d1cc50968f6eb8386e4cbc7383e4b584a4b59f6b08cd3b"
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "ef765316b125df39337acd8979a1ce240d4ab4883427d4783e3a0d38568ac2fa"
+      "sha256": "92ff70ed4fbd64042ca0f7d295f9acb58575b6b9a8f5eab03eb6641d74ef465a"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -947,7 +947,7 @@
     },
     {
       "file": "dist/data/revisions.js",
-      "sha256": "283abf3cbefabd4cb3f347f0f7c2d8cdebb63a02d6970cd5c70cf13b9e48ee69"
+      "sha256": "881801ba86f2fd033ece00c0179eeb63dae9b31c2bbb54cfd468f72e4f7b2853"
     },
     {
       "file": "dist/data/ripen-seeds.js",
@@ -1323,7 +1323,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "a84bc3392617e835f88aeb4dc9e3a0d298f781a41495428d2d7fa9354ab01614"
+      "sha256": "816a3baf24c227d7d04b5bc832068e36a77be1542ff984e51112f2f574497f95"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1435,7 +1435,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "5af0a264ff30996927e0973b6a9638628ca65cf4acffa4c11a8b90f569a0e36b"
+      "sha256": "eba61f452c0bc9f6a35267096ad1f062d680e231ea81a2c18d1162f37e8f2d0b"
     },
     {
       "file": "dist/sim/prng.js",

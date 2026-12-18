@@ -9,10 +9,10 @@ import { encoreAriaAfterHits } from './encore-aria';
 import { stolenAttack } from '../data/borrowed-voices';
 import { preparePrideMove } from '../data/pride-signatures';
 import { abilityIncludesComponent } from '../data/ability-components';
-import { foretold } from '../data/pride-if';
+import { finishIgnition, foretold, smileSwitch } from '../data/pride-if';
 import { hasBlackStar } from '../data/twin-stars';
 import { failedAttempt, outgoingPath, revisionSwitch } from '../data/revisions';
-import { showHunt } from '../data/family-links';
+import { role, showHunt, smileMarked, smileStage } from '../data/family-links';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
 import { applyMegaSignatureCategory } from '../data/form-signatures';
@@ -154,6 +154,7 @@ export class BattleActions {
 		}
 		const oldActive = side.active[pos];
 		const fromPath = !isDrag && oldActive && outgoingPath(oldActive);
+		const fromSmile = !isDrag && oldActive?.hp && oldActive.m.smileHit && !oldActive.ignoringAbility() && role(oldActive);
 		const coveringSwitch = !isDrag && !sourceEffect && oldActive?.hp > 0 && oldActive.hp * 2 <= oldActive.maxhp;
 		let brokeTransferredSubstitute = false;
 		const unfaintedActive = oldActive?.hp ? oldActive : null;
@@ -310,6 +311,8 @@ export class BattleActions {
 		delete pokemon.m.venomBastionSealPending;
 		delete pokemon.m.familyGuardianUsed;
 		pokemon.m.outgoingPath = fromPath;
+		pokemon.m.smileFrom = fromSmile;
+		delete pokemon.m.smileHit;
 		delete pokemon.m.revisionCombat;
 		delete pokemon.m.familyGuardianPending;
 		delete pokemon.m.matriarchVigilUsed;
@@ -471,6 +474,7 @@ export class BattleActions {
 		for (const poke of switchersIn) {
 			ringmasterEntry(this.battle, poke);
 			revisionSwitch(poke);
+			smileSwitch(poke);
 			if (poke.hp) showHunt(poke);
 			if (poke.hp) this.battle.runEvent('AfterSwitchIn', poke);
 		}
@@ -841,6 +845,7 @@ export class BattleActions {
 			this.attackResolutionDepth--;
 		}
 		const resolvedMove = this.battle.activeMove;
+		finishIgnition(resolvedMove);
 		settleRecharge(pokemon, resolvedMove);
 		endArsenal(this.battle, resolvedMove);
 		this.battle.runEvent(
@@ -3281,6 +3286,7 @@ export class BattleActions {
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
+			(smileStage(source) >= 3 && smileMarked(source, target)) ||
 			hasBlackStar(source, target, move) ||
 			raidMarked(source, target) ||
 			grandStrategyPrepared(source, target, move) ||

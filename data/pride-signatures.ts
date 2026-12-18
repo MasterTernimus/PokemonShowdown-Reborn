@@ -203,7 +203,7 @@ export function installPrideMoves(moves: MoveDataTable) {
 			if (!user.isAlly(foe)) this.field.igniteFlowerGarden(user, move);
 		},
 		onModifyMove(move, user) {
-			if (user.volatiles.thegreatfire) {
+			if (user.volatiles.thegreatfire || user.side.sideConditions.greatfire?.shared) {
 				move.basePower = 130;
 				move.secondaries = [{ chance: 100, status: 'brn' }];
 			}
