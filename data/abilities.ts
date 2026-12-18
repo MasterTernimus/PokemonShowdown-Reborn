@@ -24693,15 +24693,15 @@ Abilities.immutable = {
 	name: 'Immutable',
 	num: 33991,
 	rating: 4,
-	shortDesc: 'Clear Body. Ignores Defense and Sp. Def boosts. Takes 20% less attack damage at neutral stages.',
+	shortDesc: 'Clear Body. Ignores Defense and Sp. Def boosts. Takes 25% less attack damage at neutral stages.',
 	desc: 'Clear Body blocks stat drops from other Pokémon. Attacks ignore positive Defense and Sp. Def stages. ' +
-		'Takes 20% less attack damage while all seven stat stages are at zero. Even self-inflicted drops disable this protection until all stages return to zero. Divine Favor and Immutable bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
+		'Takes 25% less attack damage while all seven stat stages are at zero. Even self-inflicted drops disable this protection until all stages return to zero. Divine Favor and Immutable bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
 	onModifyMove(move) {
 		if (move.category !== 'Status') move.ignorePositiveDefensive = true;
 	},
 	onSourceModifyDamage(damage, source, target) {
 		if (!source.hasAbilityOrPassive('divinefavor') && Object.values(target.boosts).every(stage => stage === 0)) {
-			return this.chainModify(0.8);
+			return this.chainModify(0.75);
 		}
 	},
 };

@@ -110,10 +110,10 @@ describe('December balance pass', () => {
 	for (const count of [3, 4]) {
 		it('Shared Anguish retaliates once and caps damage in ' + count + 'P FFA', () => {
 			setup('Mew', 'Shared Anguish', count);
-			hit('tackle', foe, user, { damage: 900 });
+			hit('tackle', foe, user, { damage: 1200 });
 			hit('tackle', foe, user, { damage: 180 });
 			assert.equal(user.foes().length, count - 1);
-			for (const p of user.foes()) assert.equal(p.hp, 2000);
+			for (const p of user.foes()) assert.equal(p.hp, 1920);
 		});
 	}
 });

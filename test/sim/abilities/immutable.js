@@ -41,7 +41,7 @@ describe('Immutable', () => {
 			]);
 			battle.makeChoices('team 1', 'team 1');
 			const p = battle.p1.active[0], foe = battle.p2.active[0];
-			assert.equal(damageMod(p, foe), ability === 'Immutable' ? 80 : 100);
+			assert.equal(damageMod(p, foe), ability === 'Immutable' ? 75 : 100);
 			battle.makeChoices('move splash mega', 'move splash');
 			assert.equal(p.ability, 'tomeofavarice');
 			for (const id of ['magicbounce', 'misalignedstars', 'immutable', 'clearbody']) {
@@ -52,7 +52,7 @@ describe('Immutable', () => {
 			const move = Dex.getActiveMove('watergun');
 			battle.runEvent('ModifyMove', p, foe, move, move);
 			assert(move.ignorePositiveDefensive);
-			assert.equal(damageMod(p, foe), 72);
+			assert.equal(damageMod(p, foe), 68);
 			p.boosts.spa = -1;
 			assert.equal(damageMod(p, foe), 90);
 			p.clearBoosts();
@@ -63,18 +63,18 @@ describe('Immutable', () => {
 
 	it('Make It Rain drops Sp. Atk and immediately removes protection until Haze', () => {
 		const [p, foe] = setup();
-		assert.equal(damageMod(p, foe), 80);
+		assert.equal(damageMod(p, foe), 75);
 		// This seed makes the first 90%-accurate Make It Rain miss and the second connect.
 		battle.makeChoices('move makeitrain', 'move splash');
 		assert(battle.log.some(line => line.startsWith('|-miss|')));
 		assert.equal(p.boosts.spa, 0);
-		assert.equal(damageMod(p, foe), 80);
+		assert.equal(damageMod(p, foe), 75);
 		battle.makeChoices('move makeitrain', 'move splash');
 		assert.equal(p.boosts.spa, -1);
 		assert.equal(damageMod(p, foe), 100);
 		battle.makeChoices('move splash', 'move haze');
 		assert.equal(p.boosts.spa, 0);
-		assert.equal(damageMod(p, foe), 80);
+		assert.equal(damageMod(p, foe), 75);
 		battle.makeChoices('move nastyplot', 'move splash');
 		assert.equal(p.boosts.spa, 2);
 		assert.equal(damageMod(p, foe), 100);

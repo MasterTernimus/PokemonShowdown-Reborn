@@ -5062,7 +5062,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, mirror: 1, heal: 1, metronome: 1 },
 		drain: [1, 2],
 		onTryImmunity(target, source) {
-			return target.status === 'slp' || target.hasAbility('comatose') || source.hasAbility(['nightrealm', 'dreamrefuge']);
+			return target.status === 'slp' || target.hasAbility('comatose') || source.hasAbility(['nightrealm', 'dreamrefuge']) ||
+				(!!target.volatiles.disable && source.hasAbilityOrPassive('memoryfeast'));
 		},
 		target: "normal",
 		type: "Psychic",

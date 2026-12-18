@@ -76,6 +76,7 @@ describe('Event lineup interactions', () => {
 			assert.equal(move.type, royal ? 'Dragon' : 'Normal');
 			assert.equal(battle.runEvent('BasePower', user, foe, move, 100), royal ? 120 : 100);
 			user.hp = Math.floor(user.maxhp / 2);
+			user.setStatus('par');
 			const before = user.hp;
 			const hit = battle.dex.getActiveMove('watergun');
 			hit.type = ['Electric', 'Grass', 'Rock', 'Fighting', 'Ground', 'Fairy', 'Poison', 'Ice'].find(
@@ -85,6 +86,7 @@ describe('Event lineup interactions', () => {
 			battle.actions.useMove(hit, foe, { target: user });
 			battle.clearActiveMove();
 			assert.equal(user.m.mutableType, hit.type);
+			assert.equal(user.status, '');
 			assert.equal(user.hp, before - user.getLastAttackedBy().damage + Math.floor(user.baseMaxhp / 4));
 			assert.equal(battle.runEvent('ModifyDamage', foe, user, hit, 100), 50);
 			assert.equal(battle.runEvent('ModifyDamage', foe, user, battle.dex.getActiveMove('tackle'), 100), 100);

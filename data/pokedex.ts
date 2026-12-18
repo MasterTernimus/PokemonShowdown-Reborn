@@ -2604,7 +2604,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		num: 97,
 		name: 'Hypno',
 		types: ['Psychic', 'Ghost'],
-		baseStats: { hp: 85, atk: 60, def: 80, spa: 93, spd: 115, spe: 67 },
+		baseStats: { hp: 90, atk: 50, def: 80, spa: 108, spd: 115, spe: 67 },
 		abilities: { 0: 'Pendulum Swing', 1: 'Neutralizing Gas', H: 'Neutralization' },
 		heightm: 1.6,
 		weightkg: 75.6,

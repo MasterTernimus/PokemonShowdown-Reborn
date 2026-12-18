@@ -1673,8 +1673,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	dreameater: {
 		name: 'Dream Eater',
-		desc: 'The target is unaffected by this move unless it is asleep. The user recovers 1/2 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.',
-		shortDesc: 'User gains 1/2 HP inflicted. Sleeping target only.',
+		desc: 'Requires sleep unless the user has Night Realm or Dream Refuge. Memory Feast also allows targets under Disable. The user recovers 1/2 the HP lost by the target, rounded half up. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded half down.',
+		shortDesc: 'Drains 1/2 damage. Normally requires sleep.',
 		gen4: {
 			desc: 'The target is unaffected by this move unless it is asleep and does not have a substitute. The user recovers 1/2 the HP lost by the target, rounded down, but not less than 1 HP. If Big Root is held by the user, the HP recovered is 1.3x normal, rounded down.',
 		},

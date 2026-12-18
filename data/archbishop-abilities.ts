@@ -3,20 +3,21 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 export const archbishopText = {
 	memoryfeast: {
 		name: 'Memory Feast',
-		shortDesc: 'Once per entry, a hit disables the foe’s last move for two actions and heals 1/8 HP.',
+		shortDesc: 'Once per entry, disable the foe’s last move and heal 1/5 HP. Dream Eater hits disabled foes.',
 		desc: 'Once per entry, after damaging a foe, disable its last move for two turns and heal ' +
-			'1/8 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe.',
+			'1/5 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. ' +
+			'Dream Eater also works on awake targets with a disabled move.',
 	},
 	sharedanguish: {
 		name: 'Shared Anguish',
-		shortDesc: 'Once a turn, share 1/3 of damage survived with foes (1/2 in FFA).',
-		desc: 'Once per turn after surviving a direct enemy attack, each foe takes 1/3 of the HP lost to that ' +
-			'attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/6 per foe. Multi-hit moves count once.',
+		shortDesc: 'Once a turn, share 40% of HP lost with each foe (50% in FFA).',
+		desc: 'Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that ' +
+			'attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once.',
 	},
 	mutableflesh: {
 		name: 'Mutable Flesh',
-		shortDesc: 'Survive a super-effective hit to heal 1/4 HP and halve later damage of that type until switching.',
-		desc: 'Once per entry, after surviving a super-effective enemy attack, recover 1/4 max HP. ' +
+		shortDesc: 'Survive a super-effective hit to cure status, heal 1/4 HP and halve later damage of that type.',
+		desc: 'Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. ' +
 			'Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.',
 	},
 };
@@ -71,7 +72,7 @@ export const archbishopAbilities: AbilityDataTable = {
 				}
 				holder.m.feastEntry = holder.previouslySwitchedIn;
 				foe.volatiles.disable.duration = this.queue.willMove(foe) ? 2 : 3;
-				this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
+				this.heal(holder.baseMaxhp / 5, holder, holder, this.effect);
 				break;
 			}
 		},
@@ -92,7 +93,7 @@ export const archbishopAbilities: AbilityDataTable = {
 			this.add('-activate', holder, 'ability: Shared Anguish');
 			const ffa = this.gameType === 'freeforall';
 			for (const foe of holder.foes()) {
-				const share = Math.min(loss / (ffa ? 2 : 3), foe.baseMaxhp / (ffa ? 6 : 8));
+				const share = Math.min(ffa ? loss / 2 : loss * 2 / 5, foe.baseMaxhp / (ffa ? 5 : 8));
 				if (foe.hp) this.damage(Math.max(1, Math.floor(share)), foe, holder, this.effect);
 			}
 		},
@@ -111,6 +112,7 @@ export const archbishopAbilities: AbilityDataTable = {
 			holder.m.mutableType = move.type;
 			this.add('-activate', holder, 'ability: Mutable Flesh');
 			this.add('-message', holder.name + ' adapted to ' + move.type + '-type attacks!');
+			if (holder.status) holder.cureStatus();
 			this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
 		},
 		onSourceModifyDamage(damage, source, holder, move) {

@@ -16593,6 +16593,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	hypno: {
 		learnset: {
+			darkpulse: ["9M"],
 			snatch: ["9M"],
 			cosmicpower: ["9M"],
 			drainpunch: ["9M"],

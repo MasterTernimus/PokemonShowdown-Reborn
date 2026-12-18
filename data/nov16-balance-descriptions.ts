@@ -107,7 +107,7 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		desc: 'Attacks that previously damaged the user’s HP deal 30% less damage to it for the rest of the battle, including after it switches back in. ' +
 			'Forbidden Knowledge: each new attack recorded gives one charge, kept through switches. At two, the next Dark or Ghost hit drains up to 2 PP from each recorded move the surviving foe knows. No drain saves the charges. ' +
 			'New records and PP drains earn Revisions. When allies earn Revisions, Mega Sableye heals 1/16 once per turn, even benched. Perfect Outcome steals boosts. Greed Gospel can spend at 4. At 5, survive one lethal move at 25% HP by spending all Revisions. Hollow Paradise keeps two after a payoff. ' +
-			'Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 20% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. ' + misalignedStarsEffect,
+			'Immutable blocks opposing stat drops and ignores positive defensive stages. At neutral stages, attacks deal 25% less unless the attacker has Divine Favor. In FFAs, the second and third attackers deal 50% and 70% less that turn. ' + misalignedStarsEffect,
 	},
 	"curseddoll": {
 		"desc": "Contact moves have 1.3x power. Takes half attack damage at full HP. This protection cannot be bypassed by ability-ignoring moves, but suppression disables it. Once per battle, surviving an opposing attack at half HP or less grants +1 Attack. Immune to hail on Cold Eclipse.",

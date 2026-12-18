@@ -47,7 +47,7 @@ export function applyFormText(table: Record<Lowercase<string>, { shortDesc?: str
 		'At two, the next damaging hit sets Holy Field for five turns. Cannot charge during Holy or replace protected fields. ' +
 		'Once per entry, Milk Drink cures status if it restores HP.');
 	revise('mimecraft', d => 'Technician boosts attacks of 60 power or less by 50%. ' + d);
-	revise('prismscale', d => d + ' Mutable Flesh heals 1/4 HP after surviving a super-effective hit once per entry, ' +
+	revise('prismscale', d => d + ' Mutable Flesh cures status and heals 1/4 HP after surviving a super-effective hit once per entry, ' +
 		'then halves damage from that type until switching.');
 	for (const id of ['witchbeasttamer', 'steelwingescort', 'froststalker']) {
 		revise(id, d => 'Pressure lowers opposing defenses on entry and drains extra PP. ' + d);
