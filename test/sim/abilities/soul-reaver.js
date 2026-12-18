@@ -154,11 +154,11 @@ describe('Soul Reaver and Alolan Muk approved additions', () => {
 		assert.deepEqual(Dex.species.get('dusknoir').abilities, {
 			0: 'Requiem',
 			1: 'Misaligned Stars',
-			H: 'Iron Fist',
+			H: 'Cursed Collection',
 		});
 		assert.deepEqual(Dex.species.get('dusknoir').passives, ['pressure']);
 		assert.deepEqual(Dex.species.get('dusknoirmega').abilities, { 0: "Reaper's Grip" });
-		assert.equal(Dex.species.get('dusknoiralt').abilities.H, 'Iron Fist');
+		assert.equal(Dex.species.get('dusknoiralt').abilities.H, 'Cursed Collection');
 		assert.deepEqual(Dex.abilities.get('soulreaver').flags, {});
 	});
 	it('adds Corrosive Strike to Alolan Muk only and validates it', () => {

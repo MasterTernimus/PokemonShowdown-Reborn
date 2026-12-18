@@ -1,3 +1,4 @@
+import { techniqueDamage, techniqueFaint, techniqueHit } from '../data/technique-families';
 import { courtFaint, courtHit } from '../data/colourless-court';
 import {
 	dualWieldContext,
@@ -3120,6 +3121,7 @@ export class Battle {
 					retVals[i] = 0;
 					continue;
 				}
+				if (directAttack && targetDamage > 0) targetDamage = techniqueDamage(target, source, attack, targetDamage);
 				targetDamage = this.runEvent('Damage', target, source, effect, targetDamage, true);
 				if (!(targetDamage || targetDamage === 0)) {
 					if (crescentSubDamage && source && effect.effectType === 'Move') {
@@ -3162,7 +3164,10 @@ export class Battle {
 				recordRaidHit(target, source, attack);
 			}
 			if (directAttack && target.hp && targetDamage > 0) recordAttack(this, target, source, attack, targetDamage);
-			if (directAttack && targetDamage > 0) courtHit(source, target, attack, targetDamage);
+			if (directAttack && targetDamage > 0) {
+				courtHit(source, target, attack, targetDamage);
+				techniqueHit(source, target, attack);
+			}
 			if (directAttack && targetDamage > 0) recordResponseHit(target, source, attack, targetDamage);
 			recordFinisherKO(this, source, target, effect, targetDamage);
 			recordRechargeKO(this, source, target, effect, targetDamage);
@@ -3833,6 +3838,7 @@ export class Battle {
 				revisionFaint(pokemon);
 				voiceFaint(pokemon);
 				courtFaint(pokemon);
+				techniqueFaint(pokemon, faintData.source, faintData.effect);
 				this.singleEvent('End', pokemon.getAbility(), pokemon.abilityState, pokemon);
 				this.singleEvent('End', pokemon.getItem(), pokemon.itemState, pokemon);
 				// These permanent transformations survive fainting so revival restores the same form.

@@ -25797,3 +25797,6 @@ for (const [id, line] of Object.entries(gmaxWindups)) {
 		this.add('-message', line);
 	};
 }
+
+import { installFamilyTechniqueMoves } from './technique-families';
+installFamilyTechniqueMoves(Moves);

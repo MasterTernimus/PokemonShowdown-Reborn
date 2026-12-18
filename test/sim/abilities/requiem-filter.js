@@ -53,7 +53,7 @@ describe('Requiem full local Filter addition', () => {
 		assert.deepEqual(Dex.species.get('dusknoir').abilities, {
 			...before.dusknoir,
 			1: 'Misaligned Stars',
-			H: 'Iron Fist',
+			H: 'Cursed Collection',
 		});
 		assert.deepEqual(Dex.species.get('dusknoirmega').abilities, before.mega);
 		assert.deepEqual(Dex.species.get('dusknoir').passives, ['pressure']);

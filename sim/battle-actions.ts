@@ -1,3 +1,6 @@
+import {
+	clearBeforeHit, finishTechnique, planPierces, prepareTechnique, techniqueEntry, techniqueResistance,
+} from '../data/technique-families';
 import { outgoingCourt, courtSwitch, courtPierces } from '../data/colourless-court';
 import { dualWieldContext, setDualWieldContext, restoreDualWieldContext } from './dual-wield-power';
 import { finishCorneredAttack } from './crossfire';
@@ -483,6 +486,7 @@ export class BattleActions {
 			revisionSwitch(poke);
 			smileSwitch(poke);
 			courtSwitch(poke);
+			techniqueEntry(poke);
 			if (poke.hp) showHunt(poke);
 			if (poke.hp) this.battle.runEvent('AfterSwitchIn', poke);
 		}
@@ -853,6 +857,7 @@ export class BattleActions {
 			this.attackResolutionDepth--;
 		}
 		const resolvedMove = this.battle.activeMove;
+		finishTechnique(pokemon, resolvedMove);
 		finishIgnition(resolvedMove);
 		settleRecharge(pokemon, resolvedMove);
 		endArsenal(this.battle, resolvedMove);
@@ -940,6 +945,7 @@ export class BattleActions {
 
 		this.battle.setActiveMove(move, pokemon, target);
 
+		prepareTechnique(pokemon, target, move);
 		this.battle.singleEvent('ModifyType', move, null, pokemon, target, move, move);
 		const adaptiveNativeBefore = this.battle.getAllActive().some(p => p.ability === 'adaptivecycle') ?
 			adaptiveMoveSnapshot(move) :
@@ -3270,6 +3276,7 @@ export class BattleActions {
 		const statTable = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
 
 		let atkBoosts = attacker.damageStage(attackStat, attacker === source ? target : source);
+		if (!suppressMessages) clearBeforeHit(source, target, move);
 		let defBoosts = defender.damageStage(defenseStat, defender === target ? source : target);
 		// Ego ignores its own offensive penalties against Instinct. Instinct reads
 		// Ego's offensive boosts only while its first HP-damaging move guard is available.
@@ -3294,7 +3301,7 @@ export class BattleActions {
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
-			courtPierces(source, target) ||
+			planPierces(source, target) || courtPierces(source, target) ||
 			(smileStage(source) >= 3 && smileMarked(source, target)) ||
 			hasBlackStar(source, target, move) ||
 			raidMarked(source, target) ||
@@ -3582,6 +3589,7 @@ export class BattleActions {
 			target.hasAbilityOrPassive('abyssalrebirth')
 		)
 			typeMod = 0;
+		typeMod = techniqueResistance(pokemon, target, move, typeMod);
 		if (!typeMod && foretold(pokemon, target)) typeMod = 1;
 		target.getMoveHitData(move).typeMod = typeMod;
 		if (typeMod > 0) {

@@ -1,3 +1,4 @@
+import { chargeInventory, paired, releaseInfinity, shieldReady, showInfinity, useShield } from './technique-families';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
 export const convergenceText = {
@@ -22,7 +23,7 @@ export const mirroredText = {
 		name: 'Limitless',
 		shortDesc: 'Convergence. At full charge, halves one incoming attack before releasing the 1.5× hit.',
 		desc: convergenceText.desc +
-			' While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield.',
+			' While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. A fallen collector grants a full charge, a cure, 1/4 HP and 10% Speed.',
 	},
 	malevolentshrine: {
 		name: 'Malevolent Shrine',
@@ -32,7 +33,8 @@ export const mirroredText = {
 };
 
 type TechniqueMove = ActiveMove & {
-	convergenceAttack?: boolean, infinityTargets?: Pokemon[], shrineAttack?: boolean, shrineCharged?: boolean,
+	world?: boolean, convergenceAttack?: boolean, infinityTargets?: Pokemon[],
+	shrineAttack?: boolean, shrineCharged?: boolean,
 };
 
 const infinityMarkers = ['limitlessphysical', 'limitlessspecial', 'infinityready', 'limitlessready'];
@@ -43,15 +45,6 @@ function show(holder: Pokemon, markers: string[], id = '') {
 		if (mark !== id && holder.volatiles[mark]) holder.removeVolatile(mark);
 	}
 	if (id && holder.hp && !holder.volatiles[id]) holder.addVolatile(id);
-}
-
-function showInfinity(holder: Pokemon) {
-	const state = holder.m.convergence || {};
-	let id = '';
-	if (state.Physical && state.Special) id = state.infinitySpent ? 'limitlessready' : 'infinityready';
-	else if (state.Physical) id = 'limitlessphysical';
-	else if (state.Special) id = 'limitlessspecial';
-	show(holder, infinityMarkers, id);
 }
 
 function showShrine(holder: Pokemon) {
@@ -82,35 +75,35 @@ export function installMirroredTechniques(abilities: AbilityDataTable) {
 			show(holder, infinityMarkers);
 		},
 		onSourceAfterDamageApplied(damage, target, holder, move) {
+			const ready = holder.m.convergence?.Physical && holder.m.convergence.Special;
 			base.onSourceAfterDamageApplied!.call(this, damage, target, holder, move);
+			if (!ready && holder.m.convergence?.Physical && holder.m.convergence.Special) chargeInventory(holder);
 			showInfinity(holder);
 		},
 		onSourceAfterSubDamage(damage, target, holder, move) {
+			const ready = holder.m.convergence?.Physical && holder.m.convergence.Special;
 			base.onSourceAfterSubDamage!.call(this, damage, target, holder, move);
+			if (!ready && holder.m.convergence?.Physical && holder.m.convergence.Special) chargeInventory(holder);
 			showInfinity(holder);
 		},
 		onModifyMove(move: TechniqueMove, holder, target) {
 			base.onModifyMove!.call(this, move, holder, target);
-			if (move.convergenceAttack) {
-				holder.m.convergence.infinitySpent = false;
-				showInfinity(holder);
-			}
+			if (move.convergenceAttack) releaseInfinity(holder, move);
+		},
+		onModifySpe(spe, holder) {
+			if (holder.m.honoured) return this.chainModify(1.1);
 		},
 		onDamage(damage, holder, attacker, effect) {
 			if (!damage || !attacker || holder.isAlly(attacker) ||
 				effect.effectType !== 'Move' || effect.category === 'Status') return;
-			const state = holder.m.convergence;
-			if (!state?.Physical || !state.Special) return;
 			const attack = (this.activeMove || effect) as TechniqueMove;
+			if (attack.world) return;
 			if (!attack.infinityTargets?.includes(holder)) {
-				if (state.infinitySpent) return;
+				if (!shieldReady(holder)) return;
 				(attack.infinityTargets ||= []).push(holder);
-				state.infinitySpent = true;
-				this.add('-activate', holder, 'ability: Limitless');
-				showInfinity(holder);
+				useShield(holder);
 			}
-			// Preserve the damage returned by Ultra Instinct or Forewarn in a composite.
-			this.chainModify(0.5);
+			this.chainModify(paired(holder) ? 0.4 : 0.5);
 		},
 	};
 	abilities.malevolentshrine = {

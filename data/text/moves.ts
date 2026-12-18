@@ -8090,3 +8090,6 @@ Object.assign(MovesText, TechniqueMoveText);
 
 import { PrideMoveText } from '../pride-signatures';
 Object.assign(MovesText, PrideMoveText);
+
+import { techniqueMoves } from '../technique-families';
+Object.assign(MovesText, techniqueMoves);

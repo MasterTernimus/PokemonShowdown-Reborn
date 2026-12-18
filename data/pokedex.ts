@@ -26020,3 +26020,14 @@ for (const id of ['mightyenadeso', 'mightyenagrim'] as const) {
 	Pokedex[id].abilities = { ...Pokedex.mightyena.abilities! };
 }
 Pokedex.samurotthisuialt.abilities = { ...Pokedex.samurotthisui.abilities! };
+
+Pokedex.claydol.abilities = { ...Pokedex.claydol.abilities, H: 'Divine Wheel' };
+Pokedex.bronzong.abilities = { ...Pokedex.bronzong.abilities!, 1: 'Divine Wheel' };
+Pokedex.cofagrigus.abilities = { ...Pokedex.cofagrigus.abilities!, 1: 'Divine Wheel' };
+Pokedex.kingambit.abilities = { ...Pokedex.kingambit.abilities!, 0: 'Perfect Blueprint' };
+Pokedex.beheeyem.abilities = { ...Pokedex.beheeyem.abilities!, 1: 'Perfect Blueprint' };
+Pokedex.metagross.abilities = { ...Pokedex.metagross.abilities!, H: 'Perfect Blueprint' };
+Pokedex.dusknoir.abilities = { ...Pokedex.dusknoir.abilities!, H: 'Cursed Collection' };
+Pokedex.spiritomb.abilities = { ...Pokedex.spiritomb.abilities, 1: 'Cursed Collection' };
+Pokedex.palossand.abilities = { ...Pokedex.palossand.abilities!, 1: 'Cursed Collection' };
+Pokedex.chandelure.abilities = { ...Pokedex.chandelure.abilities, 1: 'Cursed Collection' };

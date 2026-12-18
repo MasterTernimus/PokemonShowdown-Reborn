@@ -35,7 +35,7 @@ describe('Kingambit Supreme Overlord extraction', () => {
 		const [p] = setup();
 		assert.deepEqual(p.getPassives(), ['supremeoverlord']);
 		assert.deepEqual(Dex.species.get('kingambit').abilities, {
-			0: 'Defiant',
+			0: 'Perfect Blueprint',
 			1: "Conqueror's Will",
 			H: 'Colourless King',
 		});

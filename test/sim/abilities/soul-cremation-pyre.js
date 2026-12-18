@@ -122,7 +122,7 @@ describe('Soul Cremation', () => {
 		['Chandelure', 'World in Ashes', false],
 		['Chandelure', 'World in Ashes', false],
 		['Chandelure', 'Soul Siphon', true],
-		['Chandelure', 'Soul Fire', false],
+		['Chandelure', 'Cursed Collection', false],
 		['Chandelure-Mega', 'Soul Cremation', true],
 	]) it(species + ' with ' + ability + ' handles two burned foes in doubles', () => {
 		const set = (species, ability) => ({ species, ability, moves: ['splash'] });

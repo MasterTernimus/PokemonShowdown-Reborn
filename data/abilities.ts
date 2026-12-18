@@ -27391,3 +27391,6 @@ applyFormText(Abilities);
 
 import { installCourt } from './colourless-court';
 installCourt(Abilities);
+
+import { installFamilyTechniques } from './technique-families';
+installFamilyTechniques(Abilities);

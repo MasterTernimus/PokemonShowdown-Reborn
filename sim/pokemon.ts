@@ -1,3 +1,4 @@
+import { collectDisable, techniqueChanged, techniqueName } from '../data/technique-families';
 import { smileSupport } from '../data/pride-if';
 import { formSignature, signatureTarget } from '../data/form-signatures';
 import { rewardIslandWatch } from '../data/legendary-abilities';
@@ -1258,7 +1259,7 @@ export class Pokemon {
 		const moves = [];
 		let hasValidMove = false;
 		for (const moveSlot of this.moveSlots) {
-			let moveName = formSignature(this, moveSlot.id)?.name || moveSlot.move;
+			let moveName = techniqueName(this, moveSlot.id) || formSignature(this, moveSlot.id)?.name || moveSlot.move;
 			if (moveSlot.id === 'powerwhip' && this.species.id === 'victreebelmega') moveName = 'Snare Vine';
 			if (moveSlot.id === 'firstimpression' && ['golisopodmega', 'golisopodaevianmega'].includes(this.species.id)) {
 				moveName = 'F.M. Impression';
@@ -2879,6 +2880,7 @@ export class Pokemon {
 		}
 		this.revertSuppressedRegionalForm();
 		this.updateAbilityAppearance();
+		techniqueChanged(this, oldAbility.id);
 		return oldAbility.id;
 	}
 
@@ -3128,6 +3130,7 @@ export class Pokemon {
 			return result;
 		}
 		adaptiveStatus(this, status.id, sourceEffect);
+		if (status.id === 'disable') collectDisable(source, this);
 		if (status.id === 'confusion' && source?.m.raid) raidStatus(this, source, true);
 		if (linkedStatus && source) {
 			if (!source.volatiles[linkedStatus.toString()]) {

@@ -1175,3 +1175,5 @@ AbilityComponents.mourningsnow.push('frozenpromise');
 Object.assign(AbilityComponents, {
 	colourlessking: ['frisk'], azureflash: ['sharpness'], shadowretainer: ['infiltrator'], loyalattendant: ['naturalcure'],
 });
+
+AbilityComponents.cursedcollection = ['cursedbody'];

@@ -6136,3 +6136,6 @@ applyFormText(AbilitiesText);
 import { CourtText, courtDescriptions } from '../court-text';
 Object.assign(AbilitiesText, CourtText);
 courtDescriptions(AbilitiesText);
+
+import { techniqueText } from '../technique-families';
+Object.assign(AbilitiesText, techniqueText);

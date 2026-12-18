@@ -46,7 +46,7 @@ describe('Champion Meteor and Adaptive Arsenal approved', () => {
 		assert.deepEqual(Dex.species.get('metagross').abilities, {
 			0: 'Convergence',
 			1: 'Defragment',
-			H: 'Light Metal',
+			H: 'Perfect Blueprint',
 		});
 		assert(!Dex.species.get('dragonitemega').passives.includes('championscommand'));
 		assert(!Dex.species.get('metagrossmega').passives.includes('meteorcore'));
