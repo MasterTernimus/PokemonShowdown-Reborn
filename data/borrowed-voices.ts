@@ -268,6 +268,10 @@ const shared: AbilityDataTable[ID] = {
 export function installVoices(a: AbilityDataTable) {
 	a.patchworkheart = {
 		...a.opportunist, ...shared, ...VoiceText.patchworkheart, num: 34301, rating: 4,
+		// Opportunist's onAnySwitchIn suppresses the engine's usual onStart fallback.
+		onSwitchIn(p) {
+			a.patchworkheart.onStart!.call(this, p);
+		},
 		onStart(p) {
 			if (loneVoice(p)) a.sniper.onStart!.call(this, p);
 			show(p);

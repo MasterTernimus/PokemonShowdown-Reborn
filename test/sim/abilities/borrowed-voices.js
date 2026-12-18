@@ -51,6 +51,17 @@ describe('Borrowed Voices', () => {
 			});
 		}
 	}
+	for (const doubles of [false, true]) {
+		it('shows a fresh book for each active partner on entry in ' + (doubles ? 'doubles' : 'singles'), () => {
+			const [p] = start(undefined, [mon('No Ability', 'Mew', ['swordsdance']), plain], doubles);
+			const markers = battle.log.filter(line => line.includes('|Borrowed Voices|') && line.includes('[pages] 0'));
+			assert.equal(markers.length, doubles ? 2 : 1);
+			assert(markers.some(line => line.includes('[role] patchworkheart')));
+			if (doubles) battle.makeChoices('move splash, move splash', 'move swordsdance, move splash');
+			else battle.makeChoices('move splash', 'move swordsdance');
+			assert.equal(p.boosts.atk, 2);
+		});
+	}
 	it('keeps Pure Love and normal Mimic separate', () => {
 		const [p, q] = start([mon('Unconditional Love', 'Mimikyu', ['mimic'])], [mon('No Ability', 'Mew', ['mimic'])]);
 		assert.equal(p.getMoves()[0].move, 'Pure Love');
