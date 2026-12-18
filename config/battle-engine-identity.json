@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "0a2f47d67d25f23bda644efbbefc8d9b2d1631ae8a884c63b92ac7746197f34e",
-  "packageManifestSHA256": "b9e61dd7854fd9221819cf7fe0abe27a479d12be99a9ea5ddb67ec147002e954",
-  "mechanicsSHA256": "e22c5100d246f4f067e14070210cb85fd3c336a2a93e73070e2dd29ddae7c2d3",
+  "packageEngineRevision": "5f344ffa2b5c3fd569c6f01b50066801b8d37397aa0ba35f9ff4aebc92a6dffd",
+  "packageManifestSHA256": "353034ba11faef982ec891161bc1ec73a75ebf40738c2b5f21ac4d36be935eaf",
+  "mechanicsSHA256": "4c5d4e7011998494a39b76d08ac5212d86eb3d8b4e9b17b53a4d0ce34d5aebb6",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "da59496361e9304d8b521bb0738ab47017231bbe9b248c1fa7bf990da8f08e3d"
+      "sha256": "f11ce22dc1d69144f8a410080a259ea617ed7c6706b671ad3401f267078851b0"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "b734455f947ee3df67b3922b7cb9d06192006e066fd9a226aa18b636a6296b81"
+      "sha256": "d21786da6d0672c675e9390110a068396be88a7304d7dcdeb5ff3e6ecef63373"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -158,6 +158,10 @@
       "sha256": "b6aca9f59cbeeee57df82f6f16829b4d8ea3c7f342231fec8e1bc699d1a3f561"
     },
     {
+      "file": "dist/data/borrowed-voices.js",
+      "sha256": "409dd1c8544826cff0a386df8366f674ec316b7c88a564da4652a59e755dded8"
+    },
+    {
       "file": "dist/data/burning-rage-display.js",
       "sha256": "9c716815f5460079d9d5b3d8a083e9dac5539ebf7ece23d66000f2e548701593"
     },
@@ -203,7 +207,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "5e673a825174a1a012d0b21c7693e381556633013ab1646e35dce632db1b36f4"
+      "sha256": "47a9334267542cd244cfd9e4bf359fbab98191853e3af5f7de94100a3f95a975"
     },
     {
       "file": "dist/data/construction-light.js",
@@ -355,7 +359,7 @@
     },
     {
       "file": "dist/data/form-signatures.js",
-      "sha256": "46ad2222a3c6d10c93dbe26eaf76a14c0e4abee52f486d9a18e0f8ce03e0bb65"
+      "sha256": "8793a4f8faf479a7f22b7e1327dd1678a819ae4eff41a453b24d050626f9da6e"
     },
     {
       "file": "dist/data/formats-data.js",
@@ -827,7 +831,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "30dbdcbaf0d74c257cd43df0239098ba20cd4c92ee64840e427f9ca9e717f9c9"
+      "sha256": "7c41e544d7397219054664ba36764b9a80cf3ccd99418d6d7f9ffe670f428d61"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -851,7 +855,7 @@
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "6311287c54d1553a1ab04bb4c505e00e9795dc1553a1bc40282603ab9a93588a"
+      "sha256": "ef765316b125df39337acd8979a1ce240d4ab4883427d4783e3a0d38568ac2fa"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -1147,7 +1151,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "7f54c639891a423b884916177b20a399fb3aec08cacdeb9a47dd79b6b8642a27"
+      "sha256": "73288f492f7e088abb9c45f9d08475815922347b8d3f292be373614882fcf1eb"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1319,7 +1323,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "4e92741b7a488b5dffa39a3491ab7a05dbc5a2cd15bb0738b7a42894649015c4"
+      "sha256": "a84bc3392617e835f88aeb4dc9e3a0d298f781a41495428d2d7fa9354ab01614"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1331,7 +1335,7 @@
     },
     {
       "file": "dist/sim/battle.js",
-      "sha256": "6f16abbd7d57bd97f32b8c7910e2cd9e330652e09ac52f860c3f40719e760b91"
+      "sha256": "c5ab99ba8f4d6b132562e4b0e0ab2fa6f0f0f818062723507d8ce8dd93ff0293"
     },
     {
       "file": "dist/sim/beast-hunter.js",
@@ -1431,7 +1435,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "69c583d44ba263574d5e422feb1e37f3aa9734c8badb0d582c376f336f18bd85"
+      "sha256": "50e26d739e4e16d78caf868cb80cdd8dae40f506967575c622eebabed1a8ebf2"
     },
     {
       "file": "dist/sim/prng.js",
