@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "80500f1412cabbaaa775dc81ace1480a63f3e210170c2e4f4030d3e96ef638cd",
-  "packageManifestSHA256": "e9efb9de67658f76e8fb41e44df9c5b74b8e97c2ad75d9ac90c0d613a7c36e64",
-  "mechanicsSHA256": "553dc3bac728add90ba586b04d76052743c2e838cbef404f57cd7882ae57511b",
+  "packageEngineRevision": "95bbda884ad62a3dc7ccad6d85f311113b5ed8337c46fccd4557a678fdc63858",
+  "packageManifestSHA256": "e5f2c2567696233903be444bad73d72fbfad0a3b34f5f50cf0c8522b97f804b4",
+  "mechanicsSHA256": "fe47956576fefa016565aa50942286eba6d4126f94d4f077eec4b83afb1b96fa",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -91,7 +91,7 @@
     },
     {
       "file": "dist/data/approved-movepool-cuts.js",
-      "sha256": "188f7d65e5d0d87032ea0e0f1d479112a3a11f60484bdd668b49d5cbaf444ed1"
+      "sha256": "d0c85df4127312baa9369ce173ab9a9fe928c8fbc9afb4f09844f7e50362aaeb"
     },
     {
       "file": "dist/data/approved-signatures.js",
@@ -471,7 +471,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "49101b8f4a80ad3229fd075024171cf0ea6e713ac187c3bd2c3b92cc8c7c8971"
+      "sha256": "15ff8582c669101fd249a89878ca803cdd486378aa85019f60994575a63878ec"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -831,7 +831,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "443ab707725d90a8b343f7cffd9af90cb1cebfa52d65c53091586053ee835f59"
+      "sha256": "6e68a35b7670f0d3037a14e1bcbab8d02dfa3ed3e73813d252f1d0af7aea99bc"
     },
     {
       "file": "dist/data/pokemongo.js",
