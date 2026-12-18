@@ -3478,8 +3478,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	seasonalstride: {
 		name: 'Seasonal Stride',
-		desc: "Eligible damaging Normal moves become the current primary type and gain 20% power. At turn end, rain selects Spring, sun Summer, sand Autumn, and hail or snow Winter. Clear weather keeps the current season. Changing season carries the selected ability slot across forms.",
-		shortDesc: "Normal attacks become the current primary type with 1.2x power. Weather changes season.",
+		desc: "Only Stomp changes to the seasonal form's primary type, with no extra power bonus. At turn end, rain selects Spring, sun Summer, sand Autumn, and hail or snow Winter. Clear weather keeps the current season. Changing season carries the selected ability slot across forms.",
+		shortDesc: "Overcoat. Stomp matches the seasonal form's primary type. Weather changes season.",
 	},
 	shadowshield: {
 		name: 'Shadow Shield',

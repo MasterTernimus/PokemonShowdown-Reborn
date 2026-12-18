@@ -71,6 +71,10 @@ describe('Approved Sawsbuck seasonal slots', () => {
 			season(p, weather);
 			assert(p.hasAbility(component), component);
 			assert(p.hasAbility('striker'));
+			const stomp = Dex.getActiveMove('stomp');
+			battle.runEvent('ModifyType', p, foe, stomp, stomp);
+			assert.equal(stomp.type, Dex.moves.get(move).type);
+			assert.equal(battle.runEvent('BasePower', p, foe, stomp, stomp.basePower), 98);
 			const kick = Dex.getActiveMove('doublekick');
 			assert.equal(battle.runEvent('BasePower', p, foe, kick, 100), 140);
 			const hp = p.hp = Math.floor(p.maxhp / 2);
@@ -129,14 +133,14 @@ describe('Approved Sawsbuck seasonal slots', () => {
 		season(q, 'sunnyday');
 		assert.equal(q.species.id, 'sawsbuck');
 	});
-	it('conversion remains without a kicking bonus; sun does not grant passive Speed', () => {
+	it('Stomp keeps its seasonal type under suppression and sun grants no passive Speed', () => {
 		const p = setup('Spring Striker'),
 			q = battle.p2.active[0];
 		p.addVolatile('gastroacid');
-		const m = Dex.getActiveMove('megakick');
+		const m = Dex.getActiveMove('stomp');
 		battle.runEvent('ModifyType', p, q, m, m);
 		assert.equal(m.type, 'Water');
-		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 120);
+		assert.equal(battle.runEvent('BasePower', p, q, m, m.basePower), 70);
 		battle.field.weather = 'sunnyday';
 		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 100);
 		assert.equal(p.hasAbilityOrPassive('chlorophyll'), false);
@@ -184,7 +188,7 @@ describe('Seasonal Stride no longer includes the kicking boost', () => {
 		battle = null;
 	});
 	for (const species of names)
-		it(species + ' retains conversion without Striker', () => {
+		it(species + ' converts only Stomp, even without Striker', () => {
 			battle = common.createBattle({ gameType: 'singles' }, [
 				[{ species, ability: Dex.species.get(species).abilities[1], moves: ['splash'] }],
 				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
@@ -193,10 +197,14 @@ describe('Seasonal Stride no longer includes the kicking boost', () => {
 			const p = battle.p1.active[0],
 				q = battle.p2.active[0];
 			assert.equal(p.hasAbilityOrPassive('striker'), false);
-			const kick = Dex.getActiveMove('megakick');
-			battle.runEvent('ModifyType', p, q, kick, kick);
-			assert.equal(battle.runEvent('BasePower', p, q, kick, 100), 120);
-			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('doublekick'), 100), 100);
+			assert.equal(p.species.baseStats.atk, 110);
+			for (const id of ['stomp', 'megakick', 'tackle', 'hypervoice', 'doublekick']) {
+				const move = Dex.getActiveMove(id);
+				const type = id === 'stomp' ? p.species.types[0] : move.type;
+				battle.runEvent('ModifyType', p, q, move, move);
+				assert.equal(move.type, type, id);
+				assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100, id);
+			}
 			assert(!/kicks|kicking|Striker/i.test(Dex.abilities.get('seasonalstride').desc));
 		});
 });

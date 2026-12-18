@@ -17674,30 +17674,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	seasonalstride: {
 		onModifyTypePriority: -1,
 		onModifyType(move, pokemon) {
+			if (move.id !== 'stomp' || move.type !== 'Normal' || move.isZ || move.isMax) return;
 			if (skipPassiveComponent(this, pokemon, 'seasonalstride')) return;
-			const noModifyType = [
-				'judgment',
-				'multiattack',
-				'naturalgift',
-				'revelationdance',
-				'technoblast',
-				'terrainpulse',
-				'weatherball',
-			];
-			if (
-				move.category !== 'Status' && move.type === 'Normal' &&
-				(!noModifyType.includes(move.id) || this.activeMove?.isMax) &&
-				!move.isZ &&
-				!(move.name === 'Tera Blast' && pokemon.terastallized)
-			) {
-				move.type = pokemon.getTypes()[0];
-				move.typeChangerBoosted = this.effect;
-			}
-		},
-		onBasePowerPriority: 23,
-		onBasePower(basePower, pokemon, target, move) {
-			if (skipPassiveComponent(this, pokemon, 'seasonalstride')) return;
-			if (move.typeChangerBoosted === this.effect) return this.chainModify(1.2);
+			move.type = pokemon.species.types[0];
 		},
 		onResidual(pokemon) {
 			if (pokemon.baseSpecies.num !== 586 || pokemon.transformed) return;

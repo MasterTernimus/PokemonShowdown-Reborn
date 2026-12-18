@@ -4,8 +4,8 @@ import { skipPassiveComponent } from './passive-ability-cleanup';
 
 export const QueuedAbilityDescriptions = {
 	seasonalstride: {
-		shortDesc: "Overcoat. Converts Normal attacks to the primary type at 1.2× power. Weather changes season.",
-		desc: "Overcoat protects against powders, Effect Spore, hail and sandstorm damage. Eligible damaging Normal moves become the current primary type and gain 20% power. At turn end, rain selects Spring, sun Summer, sand Autumn, and hail or snow Winter. Clear weather keeps the current season. Changing season carries the selected ability slot across forms.",
+		shortDesc: "Overcoat. Stomp matches the seasonal form's primary type. Weather changes season.",
+		desc: "Overcoat protects against powders, Effect Spore, hail and sandstorm damage. Only Stomp changes to the seasonal form's primary type, with no extra power bonus. At turn end, rain selects Spring, sun Summer, sand Autumn, and hail or snow Winter. Clear weather keeps the current season. Changing season carries the selected ability slot across forms.",
 	},
 	sheddecoy: {
 		shortDesc: 'After entry effects, pays 1/4 max HP to create a Substitute.',

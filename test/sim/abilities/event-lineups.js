@@ -53,11 +53,11 @@ describe('Event lineup interactions', () => {
 	for (const [species, ability, move] of [
 		['Mr. Mime', 'Sky Fold', 'swift'], ['Luxray', 'Intimidate', 'bite'],
 	]) {
-		it(species + ' still gets its passive power boost', () => {
+		it(species + ' gets its passive power boost only once', () => {
 			const [user, foe] = start(species, ability);
 			const active = battle.dex.getActiveMove(move);
 			const power = battle.runEvent('BasePower', user, foe, active, 60);
-			assert.equal(power, species === 'Luxray' ? 117 : 90);
+			assert.equal(power, species === 'Luxray' ? 78 : 90);
 		});
 	}
 

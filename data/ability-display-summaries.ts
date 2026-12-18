@@ -281,7 +281,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	seablessing: '1.5x Def/SpD; entry heals self/allies 1/4.',
 	schooling: 'Changes form with HP and water fields; its School form gains the listed components.',
 	seviischooling: 'Changes Wishiwashi to Sevii form; School: Hydra Bond + Self Repair + Mold Breaker.',
-	seasonalstride: 'Normal attacks become the current primary type with 1.2x power. Weather changes season.',
+	seasonalstride: "Overcoat. Stomp matches the seasonal form's primary type. Weather changes season.",
 	voidcraft: November16BalanceDescriptions.voidcraft.shortDesc,
 	voidhex:
 		'Direct damaging hits trap surviving foes through the next turn; further hits refresh the trap.',

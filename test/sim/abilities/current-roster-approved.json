@@ -748,7 +748,7 @@
     }
   },
   "passives": {
-    "luxray": ["rivalry","strongjaw"],
+    "luxray": ["rivalry"],
     "weavile": ["pressure"],
     "scrafty": ["gangleader"],
     "corviknightgmax": ["frisk"],

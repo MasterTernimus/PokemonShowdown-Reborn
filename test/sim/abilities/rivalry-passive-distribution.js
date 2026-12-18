@@ -20,15 +20,15 @@ describe('Approved Rivalry passive replacements', () => {
 	});
 	for (const [id, abilities] of Object.entries(selected)) {
 		it(id + ' has Rivalry without changing selected abilities', () => {
-			assert.deepEqual(SpeciesPassives[id], id === 'luxray' ? ['rivalry', 'strongjaw'] : ['rivalry']);
-			assert.deepEqual(Dex.species.get(id).passives, id === 'luxray' ? ['rivalry', 'strongjaw'] : ['rivalry']);
+			assert.deepEqual(SpeciesPassives[id], ['rivalry']);
+			assert.deepEqual(Dex.species.get(id).passives, ['rivalry']);
 			assert.deepEqual(Dex.species.get(id).abilities, abilities);
 		});
 		it(id + ' supplies Rivalry as an active species passive', () => {
 			const b = new Battle({ formatid: 'gen9nofieldsinglesgame', p1: { name: 'A', team: [{ species: id, ability: abilities[0], moves: ['splash'] }] }, p2: { name: 'B', team: [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }] } });
 			try {
 				if (b.requestState === 'teampreview') b.makeChoices('team 1', 'team 1');
-				assert.deepEqual(b.p1.active[0].getPassives(), id === 'luxray' ? ['rivalry', 'strongjaw'] : ['rivalry']);
+				assert.deepEqual(b.p1.active[0].getPassives(), ['rivalry']);
 			} finally { b.destroy(); }
 		});
 	}
