@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "a145951d7e3df29565de71052a55ad58b291525cb9093b775e765c42cef74140",
-  "packageManifestSHA256": "6a0ea9297d08ff04d849f34b2d8ac38550496cee9ecc58620dc9b631cf3e8c64",
-  "mechanicsSHA256": "0743002cd4857cb78d2aa7fcf410116394ccf01bfd7adacd55315187cdd87524",
+  "packageEngineRevision": "dbcb7d0e9707cec7cb6b27ec9164665a58e820165a53c4dd3cc625bc1f1858b7",
+  "packageManifestSHA256": "2bd581135f7e6f30692ccd80d6676a69b0a410c905ff146d1c3155c18248953c",
+  "mechanicsSHA256": "f5c849ec7ab1753abbe8f3e740a09a09e454605930eb58bc6aacfb83dca70b3d",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -143,7 +143,7 @@
     },
     {
       "file": "dist/data/banked-pressure.js",
-      "sha256": "0cb7d9c4a25c54959cb42fb940b590b62d8c46d55feb69e3d37892a68e9fc240"
+      "sha256": "7f2e57b3fe53a93d2d481bedcf3d7ca21ed85a0379589cb665f355a35d3978b9"
     },
     {
       "file": "dist/data/base-guardian-reworks.js",
@@ -171,7 +171,7 @@
     },
     {
       "file": "dist/data/caldera-pressure.js",
-      "sha256": "d1618e5d70de5445e4d5b0f116bf95ef8e43f5bacb5db7f37297a5203335da88"
+      "sha256": "80de8022db910775b46f48c4ddabc0796fa7ee27e17a9c7fede0a2a3737a589d"
     },
     {
       "file": "dist/data/carry-on.js",
@@ -307,7 +307,7 @@
     },
     {
       "file": "dist/data/field-guide-presentation.js",
-      "sha256": "21e7097915a452ff205708310e96d9eb37e957eef94ef7e55488ce4b49aca4d2"
+      "sha256": "970526e4632301d8f3a98a30ca5dde92a1ba962c277f07a4c39a6df68294a47f"
     },
     {
       "file": "dist/data/field-guide-reference-details.js",
@@ -319,7 +319,7 @@
     },
     {
       "file": "dist/data/field-guide.js",
-      "sha256": "c6dcff8c6c27854fcb3bd35d5a0d5850b51fb3536071d79f447257055319418a"
+      "sha256": "0d08b84f71e3c8147b90beaea045205390ca911ea5be97fe22869b9c4b1a368c"
     },
     {
       "file": "dist/data/field-message-triggers.js",
@@ -555,7 +555,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "7053abd24de82e9e0948db0cf32ce479d23f00023e262fa86eab9bc2c918ad73"
+      "sha256": "eb12944106b7faeca468fc1903e6c6fc4abaf21e2aac93aba60ea27abb2d21ed"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -887,7 +887,7 @@
     },
     {
       "file": "dist/data/public-field-guide.js",
-      "sha256": "7158f7f00cee1e04c1f5983c43e5de01622d789c2d41da02eb71da3d2b6f0310"
+      "sha256": "fa21992d2f156b10d75ae61e1988fef5e11334d5a5036badeb9e410bd4a50054"
     },
     {
       "file": "dist/data/pulse-fixed-moves.js",
@@ -1427,7 +1427,7 @@
     },
     {
       "file": "dist/sim/field.js",
-      "sha256": "6becca8be528ac64f66201dce33645d2ee5c08bb5d356a9511972d63e5e968d2"
+      "sha256": "e231d4e85a24abd47b4769db47702fb2dda6b47843eba64a660037bd5b9972ab"
     },
     {
       "file": "dist/sim/finisher-cost.js",
