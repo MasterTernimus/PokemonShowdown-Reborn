@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "95bbda884ad62a3dc7ccad6d85f311113b5ed8337c46fccd4557a678fdc63858",
-  "packageManifestSHA256": "e5f2c2567696233903be444bad73d72fbfad0a3b34f5f50cf0c8522b97f804b4",
-  "mechanicsSHA256": "fe47956576fefa016565aa50942286eba6d4126f94d4f077eec4b83afb1b96fa",
+  "packageEngineRevision": "8c8d474797d3eb315213565bdf9037a721d57d3c3c0e812576bf9cf8f86832db",
+  "packageManifestSHA256": "851f6bb8fb7024d66a9a2fd1812edc518fa4a3544b847feefdb6b87e8160cc88",
+  "mechanicsSHA256": "abf1c32e47a440009f345bc5a6e516cbe67454194ab0274e217ae6dd838728ab",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "39d8bd1d5e9ccd7c01cd6e3c503bb6cb478d8a495f6046be174df677c52057eb"
+      "sha256": "5bf4bda252bee3042a34eb082365aaaf0ec9ebb1a22ed0039c14b449fb0f2983"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "440b4fac645952b5f2d45369a56376628d751655dfbecdee605d9049a4665534"
+      "sha256": "76a152337e583422efb8d5636caf122097f3d800595921efed603a824da92c5a"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "58c2e295803f4c26ab656223f4646b3c2f1cf8f85e7043425ef1f4fd5d2baaf6"
+      "sha256": "d39b977d7b166851955e422befde848a96b5f2a3f7e4038a618ea75e42bc6054"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -91,7 +91,7 @@
     },
     {
       "file": "dist/data/approved-movepool-cuts.js",
-      "sha256": "d0c85df4127312baa9369ce173ab9a9fe928c8fbc9afb4f09844f7e50362aaeb"
+      "sha256": "dabda9154853b948c1fec2aa5ba0593dfa0303bcaf65b639b52262e059a06b81"
     },
     {
       "file": "dist/data/approved-signatures.js",
@@ -203,7 +203,7 @@
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
-      "sha256": "df7befcb09d5d3d9d573549ff814267c8347c60cbdee70f551b388e407230801"
+      "sha256": "ceb87d9566c1a647cbd9575f233622164d8e335e49ab839cc8c2cbb73656bad2"
     },
     {
       "file": "dist/data/conditions.js",
@@ -471,7 +471,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "15ff8582c669101fd249a89878ca803cdd486378aa85019f60994575a63878ec"
+      "sha256": "e5042d05953d6c8d29539d13438ef56c16c9b6bc2ace5d245934ced63da405a2"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -891,7 +891,7 @@
     },
     {
       "file": "dist/data/raging-crowns-approved.js",
-      "sha256": "727091e1939688eb627d6aa180710c13f45fb635f119cb7b5466f2ea5ddc7c43"
+      "sha256": "ae856ef1e4a2bd4d62ddd57e4a3c4cc8caf2088d4f91a4528f12f4ca77a59903"
     },
     {
       "file": "dist/data/raid-abilities.js",
@@ -1151,7 +1151,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "21236e03de594d80b4a803b933d1c8a98161db0ea00f7e113fa38ad1bc1cc248"
+      "sha256": "61a0cb4f1abce06fbeeec6ad0bda7ba5814de13cc7f577068cc96fcaa708c91f"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1530,12 +1530,12 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "4e5b217b4bacfda046f40221b274ce3cf449edbf12f5a9414b59d5d343aa0101",
+      "sha256": "6852c43d88dc154a3965aa4097f08c240a696a93daf56b72bd79ee7302fd60c0",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
       "file": "dist/data/ability-prose-audit.js",
-      "sha256": "a9f5169d4e4babe1b560d5708c9a8915bdaacd1bcd4ec290850b0580b0b6f823",
+      "sha256": "e90d4e3192eaa3af2db3048754f6bd6a56f3858a320327047cdb32bc6678f393",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

@@ -157,7 +157,7 @@ describe('Oracle’s Refrain and requested coverage', () => {
 		assert(q.hp < q.maxhp);
 	});
 	for (const [species, moves] of Object.entries({
-		Politoed: ['Sparkling Aria', 'Boomburst', 'Alluring Voice'],
+		Politoed: ['Sparkling Aria', 'Hyper Voice', 'Alluring Voice'],
 		Hitmonchan: ['Shadow Punch', 'Sucker Punch'],
 	})) {
 		for (const name of moves)
