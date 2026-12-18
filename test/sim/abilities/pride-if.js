@@ -148,7 +148,7 @@ describe('Pride IF', () => {
 			use('tackle');
 			const fire = user.volatiles.thegreatfire;
 			assert(fire);
-			const tick = () => battle.singleEvent('Residual', battle.dex.conditions.get('thegreatfire'), fire, user);
+			const tick = () => battle.singleEvent('SideResidual', battle.dex.conditions.get('greatfire'), user.side.sideConditions.greatfire, user.side);
 			tick();
 			assert.equal(user.hp, 900);
 			battle.turn++;
@@ -392,7 +392,7 @@ describe('Pride IF', () => {
 			user.side.active[1].faint();
 			battle.faintMessages();
 			assert.equal(power(), Math.min(130, 120 + i * 5));
-			assert.equal(user.hp, i === 3 ? 1200 : 800);
+			assert.equal(user.hp, i === 3 ? 1600 : 800);
 		}
 	});
 	it('protects the target from ignition and prevents a double ignition on a charged Capital Ablaze', () => {
@@ -420,6 +420,6 @@ describe('Pride IF', () => {
 		battle.actions.switchIn(user.side.pokemon[2], 1);
 		user.side.active[1].faint();
 		battle.faintMessages();
-		assert.equal(user.hp, 1400);
+		assert.equal(user.hp, 1600);
 	});
 });

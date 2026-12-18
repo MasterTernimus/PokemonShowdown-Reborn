@@ -62,7 +62,9 @@ describe('Sableye’s Echidna abilities', () => {
 		assert.equal(battle.p1.active[0], p);
 		p.hp = 2500;
 		assert.equal(hit(q, 'watergun'), battle.modify(repeat, 0.5) - 1125);
-		assert.equal(hit(r, 'watergun'), repeat);
+		// Both holders now share two Revisions, including the 10% mitigation.
+		assert.equal(p.side.revisions.count, 2);
+		assert.equal(hit(r, 'watergun'), Math.round(repeat * 0.9));
 		p.hp = 2500;
 		battle.turn++;
 		const bubbleRepeat = hit(r, 'bubble');

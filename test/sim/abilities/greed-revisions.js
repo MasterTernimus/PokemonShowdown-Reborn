@@ -53,25 +53,25 @@ describe('Greed IF and the copy roster', () => {
 		const [p, q, ally] = start([pig, hero, bear, mew], undefined, true);
 		hit(q, p, 'shadowball');
 		assert.equal(p.hp, 1400);
-		assert(ally.volatiles.revisionone);
+		assert(ally.volatiles.revisiontwo);
 		hit(q, p, 'shadowball');
 		assert(p.hp < 1400);
-		assert.equal(battle.p1.revisions.count, 1);
+		assert.equal(battle.p1.revisions.count, 2);
 		battle.boost({ atk: -1 }, ally, q, Dex.moves.get('growl'));
-		assert(p.volatiles.revisiontwo);
+		assert(p.volatiles.revisionthree);
 		const m = hit(ally, q, 'tackle', { accuracy: 0 });
 		assert.equal(m.accuracy, true);
 		assert(m.ignorePositiveDefensive);
 		battle.turn++;
-		revise(p);
+		revise(p, 2);
 		assert(ally.volatiles.perfectoutcome);
 		p.hp = 600;
 		const move = hit(p, q, 'swift');
 		assert(move.ignoreScreens);
-		assert.equal(p.hp, 1200);
-		assert.equal(battle.p1.pokemon[2].hp, 1200);
+		assert.equal(p.hp, 1600);
+		assert.equal(battle.p1.pokemon[2].hp, 1600);
 		assert.equal(battle.p1.pokemon[3].hp, 1000);
-		assert.equal(battle.p1.revisions.count, 0);
+		assert.equal(battle.p1.revisions.count, 2);
 		assert(!ally.volatiles.perfectoutcome);
 	});
 	it('earns revisions on misses, immunity and protection, and persists on switch', () => {
@@ -84,13 +84,16 @@ describe('Greed IF and the copy roster', () => {
 		battle.turn++;
 		q.addVolatile('protect', q);
 		hit(p, q, 'tackle');
+		assert(p.volatiles.revisionthree);
+		battle.turn++;
+		revise(p, 2);
 		assert(p.volatiles.perfectoutcome);
 		battle.actions.switchIn(next, 0);
 		battle.queue.clear();
 		battle.singleEvent('Start', next.getAbility(), next.abilityState, next);
 		assert(next.volatiles.perfectoutcome);
 	});
-	it('banks two only for the first fallen path and one priority attack per ally', () => {
+	it('banks two for a fallen path and one priority attack per ally', () => {
 		const [p, q, ally] = start([hero, pig, bear], undefined, true);
 		ally.faint(q, Dex.moves.get('tackle'));
 		battle.faintMessages();
@@ -109,7 +112,7 @@ describe('Greed IF and the copy roster', () => {
 		assert(p.volatiles.revisionone);
 		p.side.addSideCondition('stealthrock', q);
 		battle.turn++;
-		revise(p, 2);
+		revise(p, 4);
 		hit(p, q, 'tackle');
 		assert(!p.side.sideConditions.stealthrock);
 		assert(!hit(p, q, 'tackle').ignoreScreens);
@@ -139,11 +142,11 @@ describe('Greed IF and the copy roster', () => {
 		assert.equal(p.hp, 1100);
 		assert(p.volatiles.revisionone);
 		q.boosts.spa = 1;
-		revise(p, 2);
+		revise(p, 4);
 		hit(p, q, 'icebeam');
 		assert.equal(q.boosts.spa, 0);
 		assert(p.volatiles.frostguard);
-		assert.equal(p.side.sideConditions.auroraveil.duration, 3);
+		assert.equal(p.side.sideConditions.auroraveil.duration, 4);
 		hit(q, p, 'tackle');
 		assert(!p.volatiles.frostguard);
 	});
@@ -153,17 +156,18 @@ describe('Greed IF and the copy roster', () => {
 		assert(p.volatiles.revisionone);
 		assert(p.volatiles.forbiddenknowledgecharge);
 		battle.turn++;
-		revise(p, 2);
+		revise(p, 3);
 		q.boosts.def = 2;
 		q.boosts.atk = -1;
 		hit(p, q, 'powergem');
 		assert.equal(q.boosts.def, 0);
+		assert.equal(p.boosts.def, 2);
 		assert.equal(q.boosts.atk, -1);
 	});
 	it('reads the warned attack to help the family', () => {
 		const [p, q, b] = start([mon('Slowking-Galar', "Witch's Counsel"), bear], [mon('Mew', 'No Ability', ['tackle'])]);
 		hit(q, p, 'tackle');
-		assert(p.volatiles.revisionone);
+		assert(p.volatiles.revisiontwo);
 		assert.equal(b.hp, 1200);
 	});
 	for (const id of ['Marowak', 'Marowak-Alola']) {
@@ -260,7 +264,7 @@ describe('Greed IF and the copy roster', () => {
 		const [p, q] = start([mon('Espeon', 'Empty Library')]);
 		hit(q, p, 'shadowball');
 		assert.equal(p.hp, 1400);
-		assert(p.volatiles.revisionone);
+		assert(p.volatiles.revisiontwo);
 		assert(p.getPassives().includes('magicbounce'));
 	});
 	it('borrows the original attacker’s traits for Mimic only, without replacing its own', () => {

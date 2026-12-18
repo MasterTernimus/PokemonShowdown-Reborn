@@ -10,7 +10,8 @@ import { preparePrideMove } from '../data/pride-signatures';
 import { abilityIncludesComponent } from '../data/ability-components';
 import { foretold } from '../data/pride-if';
 import { hasBlackStar } from '../data/twin-stars';
-import { failedAttempt } from '../data/revisions';
+import { failedAttempt, outgoingPath, revisionSwitch } from '../data/revisions';
+import { showHunt } from '../data/family-links';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
 import { applyMegaSignatureCategory } from '../data/form-signatures';
@@ -151,6 +152,7 @@ export class BattleActions {
 			throw new Error(`Invalid switch position ${pos} / ${side.active.length}`);
 		}
 		const oldActive = side.active[pos];
+		const fromPath = !isDrag && oldActive && outgoingPath(oldActive);
 		const coveringSwitch = !isDrag && !sourceEffect && oldActive?.hp > 0 && oldActive.hp * 2 <= oldActive.maxhp;
 		let brokeTransferredSubstitute = false;
 		const unfaintedActive = oldActive?.hp ? oldActive : null;
@@ -306,6 +308,8 @@ export class BattleActions {
 		delete pokemon.m.venomBastionSealUsed;
 		delete pokemon.m.venomBastionSealPending;
 		delete pokemon.m.familyGuardianUsed;
+		pokemon.m.outgoingPath = fromPath;
+		delete pokemon.m.revisionCombat;
 		delete pokemon.m.familyGuardianPending;
 		delete pokemon.m.matriarchVigilUsed;
 		delete pokemon.m.matriarchVigilPending;
@@ -465,6 +469,8 @@ export class BattleActions {
 		}
 		for (const poke of switchersIn) {
 			ringmasterEntry(this.battle, poke);
+			revisionSwitch(poke);
+			if (poke.hp) showHunt(poke);
 			if (poke.hp) this.battle.runEvent('AfterSwitchIn', poke);
 		}
 		for (const poke of switchersIn) shedDecoyEntry(this.battle, poke);
