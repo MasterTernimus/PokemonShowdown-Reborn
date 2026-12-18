@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "8c8d474797d3eb315213565bdf9037a721d57d3c3c0e812576bf9cf8f86832db",
-  "packageManifestSHA256": "851f6bb8fb7024d66a9a2fd1812edc518fa4a3544b847feefdb6b87e8160cc88",
-  "mechanicsSHA256": "abf1c32e47a440009f345bc5a6e516cbe67454194ab0274e217ae6dd838728ab",
+  "packageEngineRevision": "24b8c54787bb8956d9fac268ac3efaff4a20b04ba1dd1695e1b7a7a5a18dfde7",
+  "packageManifestSHA256": "5e7279e89f391dc3e48ef89984e8f67f0a925d183d42956251b9dfb0fca658e7",
+  "mechanicsSHA256": "6b2c8c7dd411d152ac16e5918f116eef6d6a55d144da3b5851e91c9eb0aed593",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -311,7 +311,7 @@
     },
     {
       "file": "dist/data/field-guide.js",
-      "sha256": "e26484b49ea253b2f0a082ce22355956ef01d3b074a950746ccd82b47331a286"
+      "sha256": "264f55927e4ba51d4381f9c590473e2535b93a667690494953d9a5b1e78c3256"
     },
     {
       "file": "dist/data/field-message-triggers.js",
@@ -323,7 +323,7 @@
     },
     {
       "file": "dist/data/field-reference.json",
-      "sha256": "a9cc82d995e51b109a4c52ecd19aa183ae50bb08e1906555cb87c40bfdcfe856"
+      "sha256": "4419d5a3558ab5fefcd2324d2459230d9b481667e7c06f0dddc30c5730229765"
     },
     {
       "file": "dist/data/field-setter-reductions.js",
@@ -879,7 +879,7 @@
     },
     {
       "file": "dist/data/public-field-guide.js",
-      "sha256": "ec6362be7211f250aa1537ac5d27e7da0a0a12c14b082e7714f1f24e5db5cea4"
+      "sha256": "395a930ffa652c8d3dd384609c085b31ca6bde03c94d2f5e63aed71d3d1981ca"
     },
     {
       "file": "dist/data/pulse-fixed-moves.js",
@@ -1147,7 +1147,7 @@
     },
     {
       "file": "dist/data/terrains.js",
-      "sha256": "d9fba837b3700b86f9efec9cf8cc054b82e66e983c2ca18fa4f498774dbafb59"
+      "sha256": "2f2b03b4119244e1794f70d686110c1a5ff61ab597695e6fb271e246b5171643"
     },
     {
       "file": "dist/data/text/abilities.js",
@@ -1235,7 +1235,7 @@
     },
     {
       "file": "dist/data/yang-bonus-descriptions.js",
-      "sha256": "13bcb17d8e8f806d4b8fcde22dead711c9e394381808164726688473cbd6d9b1"
+      "sha256": "4c49fe2bf2c80e94ff84ecc1c3ec8bd718f3866566463207f415aa904c432c4b"
     },
     {
       "file": "dist/data/yang-field-bonuses.js",
