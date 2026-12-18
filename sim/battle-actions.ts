@@ -6,6 +6,7 @@ import { recordRegiEntry } from '../data/regi-approved';
 import { takeFarewellGift, resolveFarewellGift } from '../data/field-setter-reductions';
 import { warnIncomingOpponents } from '../data/warned-moves';
 import { encoreAriaAfterHits } from './encore-aria';
+import { stolenAttack } from '../data/borrowed-voices';
 import { preparePrideMove } from '../data/pride-signatures';
 import { abilityIncludesComponent } from '../data/ability-components';
 import { foretold } from '../data/pride-if';
@@ -804,16 +805,17 @@ export class BattleActions {
 	) {
 		// A called move must not inherit its caller's temporary traits.
 		const previous = pokemon.borrowedTraits;
-		const canBorrow = pokemon.m.loveCopy && !options?.zMove && !options?.maxMove &&
-			toID(move) === 'mimic' && pokemon.hasAbility('unconditionallove');
+		const mimic = !options?.zMove && !options?.maxMove && toID(move) === 'mimic';
+		const stolen = mimic && stolenAttack(pokemon);
+		const canBorrow = stolen || (mimic && pokemon.m.loveCopy && pokemon.hasAbility('unconditionallove'));
 		if (!previous && !canBorrow) return this.resolveMove(move, pokemon, options);
 		pokemon.borrowedTraits = undefined;
 		const added: string[] = [];
 		try {
 			if (canBorrow) {
-				const id: ID | undefined = pokemon.m.loveAbility;
+				const id: ID | undefined = stolen ? stolen.ability : pokemon.m.loveAbility;
 				const ability = id && id !== 'noability' && !pokemon.hasAbilityOrPassive(id) ? id : undefined;
-				const passives = (pokemon.m.lovePassives || []).filter((part: string) =>
+				const passives = (stolen ? [] : pokemon.m.lovePassives || []).filter((part: string) =>
 					!pokemon.hasAbilityOrPassive(part) && !(ability && abilityIncludesComponent(ability, part)));
 				for (const part of passives) {
 					if (!pokemon.passiveStates[part]) added.push(part);
@@ -3130,6 +3132,9 @@ export class BattleActions {
 			if (chain) (move as any).silkenChainPower = basePower;
 		}
 		if (!basePower) return basePower === 0 ? undefined : basePower;
+		if ((move as ActiveMove & { voiceCopy?: ID }).voiceCopy) {
+			basePower = Math.min(basePower, (move as ActiveMove & { voiceFinish?: boolean }).voiceFinish ? 150 : 110);
+		}
 		if ((move as any).silkenSalvo) basePower = Math.max(1, Math.ceil(basePower * 0.4 - 0.5));
 		basePower = this.battle.clampIntRange(basePower, 1);
 

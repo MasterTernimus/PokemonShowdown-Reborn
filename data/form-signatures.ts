@@ -85,7 +85,7 @@ export function signatureTarget(form: string, move: string) {
 
 export function formSignature(pokemon: Pokemon, move: string) {
 	const pride = prideRoute(pokemon, move);
-	if (pride?.base === 'mimic' && pokemon.m.loveCopy) {
+	if (pride?.ability === 'unconditionallove' && pokemon.m.loveCopy) {
 		return { ...pride, name: pokemon.battle.dex.moves.get(pokemon.m.loveCopy).name };
 	}
 	if (pride) return pride;

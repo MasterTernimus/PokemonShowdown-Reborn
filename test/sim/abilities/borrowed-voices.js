@@ -1,0 +1,296 @@
+'use strict';
+const assert = require('node:assert/strict');
+const common = require('../../common');
+const { Dex, TeamValidator } = require('../../../dist/sim');
+const { VoiceSignatures } = require('../../../dist/data/pride-signatures');
+
+describe('Borrowed Voices', () => {
+	let battle;
+	const mon = (ability = 'No Ability', species = 'Mew', moves = ['splash', 'tackle']) => ({ species, ability, moves });
+	const heart = mon('Patchwork Heart', 'Silvally', ['mimic', 'tackle', 'splash']);
+	const claw = mon('Crimson Scorpion', 'Drapion', ['pinmissile', 'tackle', 'splash']);
+	const plain = mon();
+	function start(team = [heart, claw], foes = [plain, plain, plain, plain], doubles = false) {
+		battle = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [team, foes]);
+		battle.randomizer = n => n;
+		for (const p of battle.sides.flatMap(s => s.pokemon)) {
+			p.maxhp = p.baseMaxhp = 2400;
+			p.hp = 1200;
+		}
+		return [battle.p1.active[0], battle.p2.active[0], battle.p1.pokemon[1], battle.p2.pokemon[1]];
+	}
+	function hit(p, q, id = 'tackle', options = {}) {
+		const move = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false, secondaries: null }, options);
+		battle.actions.useMove(move, p, { target: q });
+		battle.clearActiveMove();
+		return p.lastMoveUsed;
+	}
+	function fall(p) {
+		p.faint();
+		battle.faintMessages();
+	}
+	function swap(p, slot = 0) {
+		battle.actions.switchIn(p, slot);
+		battle.queue.clear();
+		battle.actions.runSwitch(p);
+	}
+	afterEach(() => { battle?.destroy(); battle = null; });
+
+	for (const [species, route] of Object.entries(VoiceSignatures)) {
+		for (const doubles of [false, true]) {
+			it(species + ' uses its legal signature and spends one PP in ' + (doubles ? 'doubles' : 'singles'), () => {
+				const set = mon(Dex.abilities.get(route.ability).name, species, [route.base]);
+				const [p] = start([set, plain], undefined, doubles);
+				const pp = p.moveSlots[0].pp;
+				assert.equal(p.getMoves()[0].move, route.name);
+				battle.makeChoices(...(doubles ? ['move 1 1, move splash', 'move splash, move splash'] : ['move 1', 'move splash']));
+				assert.equal(p.lastMoveUsed.name, route.name);
+				assert.equal(p.moveSlots[0].pp, pp - 1);
+				assert.equal(p.side.voices, null);
+				if (!doubles) assert.equal(TeamValidator.get('gen9nofieldsinglesgame').validateTeam([{ ...set, nature: 'Hardy' }]), null);
+			});
+		}
+	}
+	it('keeps Pure Love and normal Mimic separate', () => {
+		const [p, q] = start([mon('Unconditional Love', 'Mimikyu', ['mimic'])], [mon('No Ability', 'Mew', ['mimic'])]);
+		assert.equal(p.getMoves()[0].move, 'Pure Love');
+		assert.equal(q.getMoves()[0].move, 'Mimic');
+	});
+	it('the first three unique memories persist after spending, then the oldest rolls off', () => {
+		const [p] = start(undefined, ['Blissey', 'Electrode', 'Machamp', 'Alakazam', 'Mantine', 'Steelix', 'Mew']
+			.map(s => mon('No Ability', s)));
+		const side = battle.p2;
+		const speed = p.getStat('spe');
+		function next() {
+			fall(side.active[0]);
+			swap(side.pokemon.find(q => q.hp));
+		}
+		next();
+		battle.fieldEvent('Residual');
+		assert.equal(p.hp, 1350);
+		next();
+		assert.equal(p.getStat('spe'), Math.round(speed * 1.2));
+		next();
+		assert.deepEqual(p.side.voices.memories, ['hp', 'spe', 'atk']);
+		hit(p, side.active[0]);
+		assert.equal(p.side.voices.pages, 0);
+		const physical = Dex.getActiveMove('tackle');
+		const special = Dex.getActiveMove('watergun');
+		const damage = (m, reverse = false) => {
+			const q = side.active[0];
+			return battle.runEvent('ModifyDamage', reverse ? q : p, reverse ? p : q, m, 100);
+		};
+		assert.equal(damage(physical), 115);
+		assert.equal(damage(special), 100);
+		next();
+		assert.equal(damage(special), 115);
+		next();
+		next();
+		assert.deepEqual(p.side.voices.memories, ['spa', 'spd', 'def']);
+		assert.equal(p.getStat('spe'), speed);
+		p.side.voices.pages = 0;
+		assert.equal(damage(physical, true), 85);
+		assert.equal(damage(special, true), 85);
+	});
+	it('does not spend priority on an attack already queued before the rescue', () => {
+		const [p, q, a] = start(undefined, undefined, true);
+		battle.damage(200, p, q, Dex.getActiveMove('watergun'));
+		assert(a.m.voiceQuick);
+		battle.runEvent('BeforeMove', a, q, Dex.getActiveMove('tackle'));
+		assert(a.m.voiceQuick);
+		battle.makeChoices('move splash, move pinmissile 1', 'move splash, move splash');
+		assert(!a.m.voiceQuick);
+	});
+	it('keeps a stored damaging attack through ineligible moves and applies both power caps', () => {
+		const [p, q, , b] = start();
+		hit(q, p, 'overheat');
+		hit(q, p, 'watergun', { isZ: true });
+		fall(q);
+		swap(b);
+		assert.equal(p.side.voices.record.id, 'overheat');
+		const powers = [];
+		const run = battle.runEvent.bind(battle);
+		battle.runEvent = function (id, source, target, move, power, ...args) {
+			if (id === 'BasePower' && source === p && move.id === 'overheat') powers.push(power);
+			return run(id, source, target, move, power, ...args);
+		};
+		hit(p, b, 'mimic');
+		p.side.voices.pages = 3;
+		hit(p, b, 'mimic');
+		assert.deepEqual(powers, [110, 130]);
+	});
+	it('a duplicate role does not unlock the book', () => {
+		const [p, q] = start([heart, heart]);
+		fall(q);
+		assert.equal(p.side.voices, null);
+	});
+	it('banks opposing and friendly faints across switches and records one page per faint', () => {
+		const [p, q, a] = start([heart, claw, plain]);
+		hit(q, p, 'watergun');
+		fall(q);
+		assert.equal(p.side.voices.pages, 1);
+		assert.equal(p.side.voices.record.id, 'watergun');
+		swap(a);
+		swap(battle.p2.pokemon[1]);
+		swap(p.side.pokemon[2]);
+		fall(p.side.active[0]);
+		swap(p);
+		assert.equal(p.side.voices.pages, 2);
+		assert.deepEqual(p.side.voices.memories, ['hp']);
+		assert.equal(hit(p, battle.p2.active[0], 'mimic').type, 'Water');
+	});
+	it('copies attacks with adaptive STAB, temporary ability and a power cap', () => {
+		const [p, q, , b] = start(undefined, [mon('Huge Power'), plain]);
+		hit(q, p, 'overheat');
+		hit(q, p, 'splash');
+		fall(q);
+		swap(b);
+		p.boosts.atk = 2;
+		const seen = [];
+		const run = battle.getCategory.bind(battle);
+		battle.getCategory = move => {
+			if (move.id === 'overheat') seen.push(p.hasAbility('hugepower'));
+			return run(move);
+		};
+		const move = hit(p, b, 'mimic');
+		assert.equal(move.id, 'overheat');
+		assert.equal(move.category, 'Physical');
+		assert(move.forceSTAB);
+		assert(seen.includes(true));
+		assert(!p.hasAbility('hugepower'));
+		assert.equal(p.boosts.spa, -2);
+	});
+	it('protects a familiar move, without reducing later hits of the first use', () => {
+		const [p, q] = start([heart]);
+		const before = p.hp;
+		hit(q, p, 'watergun', { multihit: 2 });
+		const first = before - p.hp;
+		const hp = p.hp;
+		hit(q, p, 'watergun', { multihit: 2 });
+		assert(Math.abs(hp - p.hp - first * 0.8) <= 2);
+	});
+	it('uses the better type including a Steel immunity, has STAB, high crit and no contact', () => {
+		const [p, q, , b] = start([claw, plain], [mon('No Ability', 'Clefable'), mon('No Ability', 'Steelix')], true);
+		assert.equal(p.boosts.accuracy, 1);
+		const attack = hit(p, q, 'pinmissile');
+		assert.equal(attack.type, 'Poison');
+		assert.equal(attack.critRatio, 2);
+		assert(attack.forceSTAB && attack.flags.bullet && !attack.flags.contact);
+		assert.equal(hit(p, b, 'pinmissile').type, 'Bug');
+		assert(!hit(p, q).flags.contact);
+		assert(p.hasAbility('longreach') && p.hasAbility('sniper'));
+	});
+	it('three pages survive protection, spend on one hit and lend a talent for three turns', () => {
+		const [p, q] = start(undefined, [mon('Levitate')]);
+		const book = p.side.voices;
+		book.pages = 3;
+		q.boosts.def = 1;
+		q.addVolatile('protect');
+		hit(p, q);
+		assert.equal(book.pages, 3);
+		q.removeVolatile('protect');
+		hit(p, q);
+		assert.equal(book.pages, 0);
+		assert.equal(q.boosts.def, 0);
+		assert.equal(p.boosts.def, 1);
+		assert(p.hp >= 1800);
+		assert(p.hasAbility('levitate'));
+		for (let i = 0; i < 3; i++) battle.fieldEvent('Residual');
+		assert(!p.hasAbility('levitate'));
+	});
+	it('counts both foes knocked out by the same attack in doubles', () => {
+		const [p, q, , b] = start([mon('Patchwork Heart', 'Silvally', ['swift']), claw], undefined, true);
+		q.hp = b.hp = 1;
+		battle.makeChoices('move swift, move splash', 'move splash, move splash');
+		assert.equal(p.side.voices.pages, 2);
+		assert.equal(p.side.voices.memories.length, 1);
+	});
+	it('spends one shared Reconstruction across both partners on the same turn', () => {
+		const [p] = start([heart, claw], undefined, true);
+		p.side.voices.pages = 3;
+		battle.makeChoices('move mimic 1, move pinmissile 1', 'move splash, move splash');
+		assert.equal(p.side.voices.pages, 0);
+		assert.equal(battle.log.filter(line => line.endsWith('|Reconstruction')).length, 1);
+		assert.equal(battle.log.filter(line => line.includes('Their voices joined')).length, 1);
+	});
+	it('starts a copied entry ability once and loses it on switch', () => {
+		const [p, q, a] = start(undefined, [mon('Intimidate')]);
+		p.side.voices.pages = 3;
+		hit(p, q);
+		assert.equal(q.boosts.atk, -1);
+		assert(p.hasAbility('intimidate'));
+		swap(a);
+		swap(p);
+		assert(!p.hasAbility('intimidate'));
+		assert.equal(q.boosts.atk, -1);
+	});
+	it('fires five shots, pays once and restores the benched partner', () => {
+		const [p, q, a] = start([claw, heart]);
+		p.side.voices.pages = 3;
+		const attack = hit(p, q, 'pinmissile');
+		assert.equal(attack.multihit, 5);
+		assert.equal(attack.basePower, 30);
+		assert(battle.log.some(line => line.includes('|-hitcount|') && line.endsWith('|5')));
+		assert.equal(p.side.voices.pages, 0);
+		assert.equal(a.hp, 1800);
+	});
+	it('other attacks follow up once without recursion', () => {
+		const [p, q] = start([claw, heart]);
+		p.side.voices.pages = 3;
+		hit(p, q);
+		assert.equal(battle.log.filter(line => line.includes('|move|') && line.includes('Snipe')).length, 1);
+		assert.equal(p.side.voices.pages, 0);
+	});
+	it('halves one lethal hit and primes priority once per entry', () => {
+		const [p, q, a] = start(undefined, undefined, true);
+		const move = Dex.getActiveMove('tackle');
+		battle.damage(1300, p, q, move);
+		assert.equal(p.hp, 550);
+		assert.equal(battle.runEvent('ModifyPriority', a, q, move, 0), 1);
+		battle.runEvent('BeforeMove', a, q, move);
+		assert.equal(battle.runEvent('ModifyPriority', a, q, move, 0), 0);
+		battle.damage(580, p, q, move);
+		assert.equal(p.hp, 0);
+	});
+	it('shares protection and crit stages only with a present partner', () => {
+		const [p, q, a] = start(undefined, undefined, true);
+		const hp = a.hp;
+		hit(q, a, 'watergun');
+		const first = hp - a.hp;
+		const later = a.hp;
+		hit(q, a, 'watergun');
+		assert(Math.abs(later - a.hp - first * 0.9) <= 1);
+		hit(q, p);
+		const ratio = () => battle.runEvent('ModifyCritRatio', a, q, Dex.getActiveMove('tackle'), 1);
+		assert.equal(ratio(), 3);
+		battle.turn++;
+		assert.equal(ratio(), 2);
+	});
+	it('heals the pair only once even with two spread attacks', () => {
+		const [p, q, a] = start(undefined, undefined, true);
+		hit(p, q, 'swift');
+		hit(a, q, 'swift');
+		assert.equal(a.hp, 1500);
+		assert.equal(p.hp, 1500);
+		hit(a, q);
+		assert.equal(a.hp, 1500);
+	});
+	for (const leader of [heart, claw]) {
+		it('surviving ' + leader.ability + ' inherits only once when the last counterpart falls', () => {
+			const other = leader === heart ? claw : heart;
+			const [p, q, a] = start([leader, other, other], undefined, true);
+			fall(a);
+			assert.equal(p.side.voices.pages, 1);
+			swap(p.side.pokemon[2], 1);
+			fall(p.side.active[1]);
+			assert.equal(p.side.voices.pages, 3);
+			assert.equal(p.hp, 2000);
+			if (leader === heart) {
+				assert(p.hasAbility('longreach') && p.hasAbility('sniper'));
+				assert(!hit(p, q).flags.contact);
+			} else {
+				assert.equal(hit(p, q, 'pinmissile').basePower, 35);
+			}
+		});
+	}
+});

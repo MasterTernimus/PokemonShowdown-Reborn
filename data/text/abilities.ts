@@ -6118,6 +6118,8 @@ AbilitiesText.alchemistsight.desc = (AbilitiesText.alchemistsight.desc || '') +
 	' Includes Empty Library. ' + RevisionText.emptylibrary.desc;
 import { EchoText } from '../echo-abilities';
 Object.assign(AbilitiesText, EchoText);
+import { VoiceText } from '../borrowed-voices';
+Object.assign(AbilitiesText, VoiceText);
 AbilitiesText.ironvise.shortDesc = 'Tough Claws + Decoy Pincers + Perfect Construction.';
 AbilitiesText.ironvise.desc = 'Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. ' +
 	CraftText.perfectconstruction.desc;

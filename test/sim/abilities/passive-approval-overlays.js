@@ -790,6 +790,9 @@ exports.abilities = (id, fallback) => {
 		if (id.startsWith(prefix))
 			for (const key of Object.keys(slots)) slots[key] = names[slots[key]] || slots[key];
 	}
+	if (['gliscor', 'gliscoralt'].includes(id)) Object.assign(slots, { 0: 'Sand Rush', 1: 'Crimson Scorpion' });
+	if (id === 'drapion') slots[1] = 'Crimson Scorpion';
+	if (id.startsWith('silvally') || ['mimikyu', 'mimikyubusted', 'zoroarkhisui'].includes(id)) slots.S = 'Patchwork Heart';
 	return slots;
 };
 exports.current = (id, fallback) => {

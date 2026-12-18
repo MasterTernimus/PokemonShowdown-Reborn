@@ -27427,6 +27427,8 @@ import { installRevisions } from './revisions';
 installRevisions(Abilities);
 import { installEchoes } from './echo-abilities';
 installEchoes(Abilities);
+import { installVoices } from './borrowed-voices';
+installVoices(Abilities);
 composeSelectedAbility(Abilities, 'ironvise', ['toughclaws', 'decoypincers', 'perfectconstruction'], true);
 
 import { applyFormText } from './form-balance-text';

@@ -13,6 +13,7 @@ import { RipenSeedItems } from '../data/ripen-seeds';
 import { replaceFalseSalvationBoosts } from '../data/jackpot-salvation';
 import { recordFinisherKO } from './finisher-cost';
 import { starFaint } from '../data/twin-stars';
+import { voiceFaint, recordVoiceAttack } from '../data/borrowed-voices';
 import { revisionFaint } from '../data/revisions';
 import { crossfireReduction, crossfireTier, recordAttack } from './crossfire';
 import { raidDamage, raidResistance, recordRaidHit, tickRaids } from './gmax-raid';
@@ -747,6 +748,8 @@ export class Battle {
 					const stateTarget = handler.state.target;
 					if (stateTarget.borrowedTraits?.ability === effect.id) {
 						expectedStateLocation = stateTarget.borrowedTraits.state;
+					} else if (stateTarget.volatiles.borrowedtalent?.talent === effect.id) {
+						expectedStateLocation = stateTarget.volatiles.borrowedtalent.talentState;
 					} else if (
 						['perfectforesight'].includes(stateTarget.ability) &&
 						stateTarget.m.perfectForesightAbility === effect.id
@@ -1741,6 +1744,17 @@ export class Battle {
 					callbackName,
 				),
 			);
+		}
+		const talent = pokemon.volatiles.borrowedtalent;
+		if (talent?.talent && pokemon.ability === 'patchworkheart' && callbackName !== 'onSwitchIn' &&
+			pokemon.borrowedTraits?.ability !== talent.talent) {
+			const effect = this.dex.abilities.get(talent.talent);
+			callback = this.getCallback(pokemon, effect, callbackName);
+			if (callback !== undefined) {
+				handlers.push(this.resolvePriority({
+					effect, callback, state: talent.talentState, end: null, effectHolder: pokemon,
+				}, callbackName));
+			}
 		}
 		const borrowed = pokemon.borrowedTraits;
 		if (borrowed?.ability && borrowed.state && callbackName !== 'onSwitchIn') {
@@ -3157,8 +3171,10 @@ export class Battle {
 				source && effect.effectType === 'Move' ? adaptiveMoveView(effect, source, target) : effect,
 				targetDamage,
 			);
-			if (targetDamage > 0)
+			if (targetDamage > 0) {
+				if (source && effect.effectType === 'Move') recordVoiceAttack(source, target, effect);
 				this.runEvent('AfterDamageApplied', target, source, effect, targetDamage);
+			}
 			if (targetDamage !== 0) target.hurtThisTurn = target.hp;
 			if (source && effect.effectType === 'Move') {
 				source.lastDamage = targetDamage + crescentSubDamage;
@@ -3813,6 +3829,7 @@ export class Battle {
 				this.runEvent('Faint', pokemon, faintData.source, faintData.effect);
 				starFaint(pokemon, faintData.source, faintData.effect);
 				revisionFaint(pokemon);
+				voiceFaint(pokemon);
 				this.singleEvent('End', pokemon.getAbility(), pokemon.abilityState, pokemon);
 				this.singleEvent('End', pokemon.getItem(), pokemon.itemState, pokemon);
 				// These permanent transformations survive fainting so revival restores the same form.

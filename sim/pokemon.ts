@@ -3017,6 +3017,10 @@ export class Pokemon {
 		];
 		if (this.ability === 'unstableevo') pending.push(...unstableEvoComponents(this));
 		if (this.borrowedTraits?.ability) pending.push(this.borrowedTraits.ability);
+		if (this.ability === 'patchworkheart') {
+			if (this.volatiles.borrowedtalent?.talent) pending.push(this.volatiles.borrowedtalent.talent);
+			if (this.m.voiceInherited) pending.push('sniper', 'longreach');
+		}
 		if (this.ability === 'perfectforesight' && this.m.perfectForesightAbility) {
 			pending.push(this.m.perfectForesightAbility);
 		}

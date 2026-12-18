@@ -104,7 +104,7 @@ describe('Silent Hunter and Aevian Froslass selected slots', () => {
 				.filter(s => Object.values(s.abilities).includes('Silent Hunter'))
 				.map(s => s.id)
 				.sort(),
-			['gliscor', 'gliscoralt']
+			[]
 		);
 	});
 	it('matches the four records after later approved roster revisions', () => {
@@ -122,7 +122,7 @@ describe('Silent Hunter and Aevian Froslass selected slots', () => {
 	});
 	for (const species of ['Gliscor', 'Gliscor-Alt', 'Froslass-Aevian'])
 		it(species + ' validates its new selected ability', () => {
-			const ability = species.startsWith('Gliscor') ? 'Silent Hunter' : 'Dissonant Echo';
+			const ability = species.startsWith('Gliscor') ? 'Crimson Scorpion' : 'Dissonant Echo';
 			assert.equal(
 				TeamValidator.get('gen9nofieldsinglesgame').validateTeam([
 					{

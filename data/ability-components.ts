@@ -1159,6 +1159,7 @@ AbilityComponents.endlesstorrent = ['quickfeet', 'unseenfist'];
 AbilityComponents.bakedbliss.push('ripen');
 AbilityComponents.auroradomain.push('frozenpromise');
 Object.assign(AbilityComponents, {
+	patchworkheart: ['opportunist'], crimsonscorpion: ['sniper', 'longreach'],
 	endlesspursuit: ['sturdy'], hollowhero: ['innerfocus'], frozendevotion: ['icebody'],
 	emptylibrary: ['telepathy'], brokensanctuary: ['battlearmor'], witchscounsel: ['forewarn'],
 	unconditionallove: ['infiltrator'], drunkenmaster: ['owntempo'], emergencybattery: ['cheekpouch'],

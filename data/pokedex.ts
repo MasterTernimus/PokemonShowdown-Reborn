@@ -25092,8 +25092,8 @@ Pokedex.lycanrocdusk.abilities![0] = 'Scrappy';
 Pokedex.crobatalt.abilities[0] = 'Poison Touch';
 Pokedex.gastrodonazzy.abilities[0] = 'Rain Dish';
 Pokedex.gastrodonazzy2.abilities[0] = 'Rain Dish';
-Pokedex.gliscor.abilities![0] = 'Venom Pincer';
-Pokedex.gliscoralt.abilities![0] = 'Venom Pincer';
+Pokedex.gliscor.abilities![0] = 'Sand Rush';
+Pokedex.gliscoralt.abilities![0] = 'Sand Rush';
 
 // Mega Mismagius retains Dusk Stone while its dedicated stone is deferred.
 
@@ -25216,8 +25216,8 @@ Pokedex.mightyena = {
 };
 
 // Approved selected-slot replacements; other slots and species passives stay separate.
-Pokedex.gliscor.abilities!['1'] = 'Silent Hunter';
-Pokedex.gliscoralt.abilities!['1'] = 'Silent Hunter';
+Pokedex.gliscor.abilities!['1'] = 'Crimson Scorpion';
+Pokedex.gliscoralt.abilities!['1'] = 'Crimson Scorpion';
 Pokedex.froslassaevian.abilities!['1'] = 'Dissonant Echo';
 
 Pokedex.trapinch.abilities = { 0: 'Burrow Ambush', 1: 'Hyper Cutter', H: 'Antlion Instinct' };
@@ -25946,3 +25946,9 @@ Pokedex.dustox.abilities.H = 'Shield Dust';
 Pokedex.furret.abilities!.H = 'Frisk';
 Pokedex.sunflora.abilities!.H = 'Chlorophyll';
 Pokedex.darkraimega.abilities = { 0: 'Nightmare Realm' };
+Pokedex.drapion.abilities![1] = 'Crimson Scorpion';
+for (const [id, species] of Object.entries(Pokedex)) {
+	if (['mimikyu', 'mimikyubusted', 'zoroarkhisui', 'silvally'].includes(id) || species.baseSpecies === 'Silvally') {
+		species.abilities = { ...species.abilities, S: 'Patchwork Heart' };
+	}
+}

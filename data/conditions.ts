@@ -2900,6 +2900,8 @@ import { StarConditions } from './twin-stars';
 Object.assign(Conditions, StarConditions);
 import { RevisionConditions } from './revisions';
 Object.assign(Conditions, RevisionConditions);
+import { VoiceConditions } from './borrowed-voices';
+Object.assign(Conditions, VoiceConditions);
 import { EchoConditions } from './echo-abilities';
 Object.assign(Conditions, EchoConditions);
 

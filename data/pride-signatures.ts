@@ -1,5 +1,13 @@
 import type { MoveDataTable } from '../sim/dex-moves';
 
+import { stolenAttack, reconstructed, loneVoice } from './borrowed-voices';
+
+const identity = { base: 'mimic', name: 'Stolen Identity', ability: 'patchworkheart' };
+const snipe = { base: 'pinmissile', name: 'Hell’s Snipe', ability: 'crimsonscorpion' };
+export const VoiceSignatures: Record<string, typeof identity> = {
+	mimikyu: identity, zoroarkhisui: identity, silvally: identity,
+	drapion: snipe, gliscor: snipe, gliscoralt: snipe,
+};
 const fire = { base: 'willowisp', name: 'Capital Ablaze', ability: 'worldinashes' };
 const slice = { base: 'nightslash', name: 'Crimson Carve', ability: 'bloodstainedsmile' };
 const pack = { base: 'beatup', name: 'Witchbeast Parade', ability: 'witchbeasttamer' };
@@ -41,6 +49,8 @@ export const StarSignatures = {
 
 export function prideRoute(user: Pokemon, base: string) {
 	const species = user.species.id === 'mimikyubusted' ? 'mimikyu' : user.species.id;
+	const voice = VoiceSignatures[user.species.baseSpecies === 'Silvally' ? 'silvally' : species];
+	if (voice?.base === base && user.hasAbility(voice.ability)) return voice;
 	const echo = EchoSignatures[species as keyof typeof EchoSignatures];
 	if (echo?.base === base && user.hasAbility(echo.ability)) return echo;
 	const star = StarSignatures[user.species.id as keyof typeof StarSignatures];
@@ -50,6 +60,12 @@ export function prideRoute(user: Pokemon, base: string) {
 }
 
 export const PrideMoveText = {
+	stolenidentity: {
+		name: identity.name, shortDesc: 'Adaptive STAB. Copies the last fallen attack, capped at 110 BP or 150 when ready.',
+	},
+	hellssnipe: {
+		name: snipe.name, shortDesc: 'Adaptive Bug or Poison. High crit rate. Three hits, five with Reconstruction.',
+	},
 	returntozero: { name: counter.name, shortDesc: 'Returns 1.5× damage from the last foe this turn, either category.' },
 	purelove: { name: copy.name, shortDesc: 'Adaptive. Copies the last eligible hit. Drains 25% during Full Bond.' },
 	starbarrage: { name: 'Star Barrage', shortDesc: 'Three punches. Uses Sp. Def if higher than Attack.' },
@@ -90,6 +106,24 @@ export const PrideMoveText = {
 };
 
 export function installPrideMoves(moves: MoveDataTable) {
+	moves.stolenidentity = {
+		...PrideMoveText.stolenidentity, num: 34301, isNonstandard: 'Custom', category: 'Special', type: 'Ghost',
+		basePower: 85, accuracy: 100, pp: 10, target: 'normal', priority: 0,
+		flags: { protect: 1, mirror: 1, adaptivecategory: 1, failmimic: 1 },
+	};
+	moves.hellssnipe = {
+		...PrideMoveText.hellssnipe, num: 34302, isNonstandard: 'Custom', category: 'Physical', type: 'Bug',
+		basePower: 30, accuracy: 100, pp: 20, target: 'normal', priority: 0, multihit: 3, critRatio: 2,
+		flags: { protect: 1, mirror: 1, adaptivecategory: 1, bullet: 1, failmimic: 1 },
+		onModifyMove(move, user, foe) {
+			const score = (type: string) => foe && this.dex.getImmunity(type, foe) ?
+				this.dex.getEffectiveness(type, foe) : -Infinity;
+			move.type = score('Poison') > score('Bug') ? 'Poison' : 'Bug';
+			move.category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
+			if (move.multihit && loneVoice(user)) move.basePower = 35;
+			if (move.multihit && reconstructed(user)) move.multihit = 5;
+		},
+	};
 	moves.returntozero = {
 		...moves.counter, ...PrideMoveText.returntozero, num: 34208, isNonstandard: 'Custom', ignoreImmunity: true,
 	};
@@ -216,7 +250,8 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 	const route = prideRoute(user, move.id);
 	if (!route || route.name === move.name || move.isZ || move.isMax) return;
 	if (route.base === 'mimic' || route.base === 'counter' || route.base === 'cometpunch' || route.base === 'dizzypunch') {
-		const recorded = route === copy && user.m.loveCopy;
+		const stolen = route === identity && stolenAttack(user);
+		const recorded = (stolen && stolen.id) || (route === copy && user.m.loveCopy);
 		const replacement = user.battle.dex.getActiveMove(recorded || route.name);
 		if (recorded || replacement.flags.adaptivecategory) {
 			replacement.category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
@@ -230,6 +265,10 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 			if (typeof move[key as keyof ActiveMove] === 'function') Reflect.deleteProperty(move, key);
 		}
 		Object.assign(move, replacement, { id: move.id, loveCopy: recorded });
+		if (route === identity) {
+			move.forceSTAB = true;
+			if (recorded) Object.assign(move, { voiceCopy: recorded });
+		}
 		return;
 	}
 	const signature = user.battle.dex.getActiveMove(route.name);
