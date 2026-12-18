@@ -240,8 +240,9 @@ describe('Approved field setter reductions', () => {
 		assert.equal(battle.field.terrainState.duration, 2);
 	});
 	it('retains the later approved curse and Aura reworks without restoring faint-triggered fields', () => {
-		for (const id of ['cursedkeepsake', 'cursedmarionette', 'reapersgrip'])
+		for (const id of ['cursedkeepsake', 'cursedmarionette'])
 			assert.equal(Dex.abilities.get(id).onFaint, undefined);
+		assert.equal(Dex.abilities.get('reapersgrip').onFaint, Dex.abilities.get('cursedbody').onFaint);
 		assert(Dex.abilities.get('reapersgrip').onSourceAfterFaint);
 		assert(Dex.abilities.get('bewitchingmajesty').onAfterMove);
 	});

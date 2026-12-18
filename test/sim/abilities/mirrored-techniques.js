@@ -33,14 +33,14 @@ describe('Mirrored techniques and Mega Pressure', () => {
 		battle.makeChoices('switch 2', 'move 1');
 		assert.equal(p, battle.p1.active[0]);
 	}
-	it('adds only Wyrdeer directly and keeps Shrine unassigned', () => {
+	it('adds Wyrdeer and Golduck directly and keeps Shrine unassigned', () => {
 		assert.deepEqual(Dex.species.get('wyrdeer').abilities, {
 			0: 'Intimidate', 1: 'Magic Guard', H: 'Limitless',
 		});
 		for (const mon of Dex.species.all()) {
 			const choices = Object.values(mon.abilities);
 			assert(!choices.includes('Malevolent Shrine'), mon.name);
-			assert.equal(choices.includes('Limitless'), mon.id === 'wyrdeer', mon.name);
+			assert.equal(choices.includes('Limitless'), ['wyrdeer', 'golduck'].includes(mon.id), mon.name);
 		}
 		start('Limitless', 'Wyrdeer');
 		hit('psyshieldbash');

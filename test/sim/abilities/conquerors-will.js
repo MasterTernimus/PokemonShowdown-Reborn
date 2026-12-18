@@ -38,7 +38,7 @@ describe("Conqueror's Will", () => {
 	it('has only the approved components and exact Kingambit slot', () => {
 		const [p] = start();
 		assert.deepEqual(battle.dex.species.get('Kingambit').abilities, {
-			0: 'Perfect Blueprint',
+			0: 'Defiant',
 			1: "Conqueror's Will",
 			H: 'Colourless King',
 		});
@@ -230,7 +230,7 @@ describe("Conqueror's Will", () => {
 		const m = calculatorMetadata();
 		assert.deepEqual(m.abilityComponents.conquerorswill, ['Unnerve']);
 		assert.deepEqual(m.species.find(p => p.name === 'Kingambit').abilities, {
-			0: 'Perfect Blueprint',
+			0: 'Defiant',
 			1: "Conqueror's Will",
 			H: 'Colourless King',
 		});

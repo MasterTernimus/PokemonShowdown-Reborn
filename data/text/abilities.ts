@@ -6137,5 +6137,7 @@ import { CourtText, courtDescriptions } from '../court-text';
 Object.assign(AbilitiesText, CourtText);
 courtDescriptions(AbilitiesText);
 
-import { techniqueText } from '../technique-families';
+import { gripSummary, techniqueText } from '../technique-families';
 Object.assign(AbilitiesText, techniqueText);
+AbilitiesText.reapersgrip.shortDesc = gripSummary;
+AbilitiesText.reapersgrip.desc = (AbilitiesText.reapersgrip.desc || '') + ' ' + techniqueText.cursedcollection.desc;

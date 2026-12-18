@@ -2,13 +2,10 @@
 const assert = require('node:assert/strict');
 const common = require('../../common');
 const { Dex, TeamValidator } = require('../../../dist/sim');
-const { planPierces } = require('../../../dist/data/technique-families');
 
-describe('Ten Shadows and Hidden Inventory', () => {
+describe('Hidden Inventory', () => {
 	let battle;
 	const mon = (species, ability, ...moves) => ({ species, ability, moves: [...moves, 'splash'] });
-	const wheel = mon('Claydol', 'Divine Wheel', 'psychic');
-	const plan = mon('Metagross', 'Perfect Blueprint', 'meteormash', 'watergun');
 	const limit = mon('Wyrdeer', 'Limitless', 'tackle', 'watergun');
 	const collector = mon('Dusknoir', 'Cursed Collection', 'shadowball', 'darkpulse', 'disable');
 	const dummy = mon('Mew', 'No Ability', 'watergun', 'tackle', 'protect');
@@ -42,36 +39,69 @@ describe('Ten Shadows and Hidden Inventory', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
 
 	for (const [id, [slot, old, ability]] of Object.entries({
-		claydol: ['H', 'Filter', 'Divine Wheel'],
-		bronzong: ['1', 'Heavy Metal', 'Divine Wheel'],
-		cofagrigus: ['1', 'Neutralization', 'Divine Wheel'],
-		kingambit: ['0', 'Defiant', 'Perfect Blueprint'],
-		beheeyem: ['1', 'Neutralization', 'Perfect Blueprint'],
-		metagross: ['H', 'Light Metal', 'Perfect Blueprint'],
+		golduck: ['H', 'Competitive', 'Limitless'],
 		dusknoir: ['H', 'Iron Fist', 'Cursed Collection'],
 		spiritomb: ['1', 'Bound Spirits', 'Cursed Collection'],
 		palossand: ['1', 'Storm Drain', 'Cursed Collection'],
-		chandelure: ['1', 'Soul Fire', 'Cursed Collection'],
+
 	})) {
 		it(id + ' uses its existing slot and legal source moves', () => {
 			const slots = Dex.species.get(id).abilities;
 			assert.equal(slots[slot], ability);
 			assert(!Object.values(slots).includes(old));
 			assert.notEqual(slots.S, ability);
-			const moves = ability === 'Cursed Collection' ? ['shadowball', 'darkpulse'] :
-				[{ kingambit: 'kowtowcleave', metagross: 'meteormash', beheeyem: 'psychic' }[id] || 'psychic'];
+			const moves = ability === 'Cursed Collection' ? ['shadowball', 'darkpulse'] : ['flipturn', 'psychic'];
 			const set = { species: id, ability, moves };
 			assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
 		});
 	}
-	it('prevents hail damage and earns no steps from weather or allied attacks', () => {
-		const [p, ally, foe] = start([wheel, plan], true);
-		battle.field.setWeather('hail', foe);
-		battle.makeChoices('move splash, move splash', 'move splash, move splash');
-		assert.equal(p.hp, 3200);
-		assert(foe.hp < 3200);
-		hit(ally, p);
-		assert.equal(p.m.adaptations.length, 0);
+	it('keeps the regular Chandelure lineup with an event-only collector', () => {
+		assert.deepEqual(Dex.species.get('chandelure').abilities, {
+			0: 'Soul Siphon', 1: 'Soul Fire', H: 'World in Ashes', S: 'Cursed Collection',
+		});
+		const set = { species: 'Chandelure', ability: 'Cursed Collection', moves: ['darkpulse', 'shadowball'] };
+		assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
+		const [p, q, foe] = start([set, limit], true);
+		ready(q, foe);
+		assert.equal(p.m.curses, 1);
+	});
+	it('keeps physical progress from Flip Turn for Golduck and charges the benched partner', () => {
+		const [p, foe] = start([mon('Golduck', 'Limitless', 'flipturn', 'psychic'), collector]);
+		const q = battle.p1.pokemon[1];
+		battle.makeChoices('move flipturn', 'move splash');
+		battle.makeChoices('switch 2', '');
+		battle.makeChoices('switch 2', 'move splash');
+		hit(p, foe, 'psychic');
+		assert(p.volatiles.infinityready);
+		assert.equal(q.m.curses, 1);
+	});
+	it('Mega Dusknoir carries progress, retains Stars and Aura, and drains Ghost Uzumaki only once', () => {
+		const team = [{ ...collector, item: 'Dusknoirite' }, limit];
+		battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [team, [dummy, dummy]]);
+		battle.makeChoices('team 12', 'team 12');
+		const [p, q] = battle.p1.active;
+		const foe = battle.p2.active[0];
+		foe.hp = foe.maxhp = 6000;
+		ready(q, foe);
+		assert.equal(p.m.curses, 1);
+		assert(battle.actions.runMegaEvo(p));
+		assert.equal(p.ability, 'reapersgrip');
+		assert(p.hasAbility('misalignedstars') && p.hasAbility('cursedcollection') && p.hasAbility('cursedbody'));
+		assert(battle.field.isAura('hauntedaura'));
+		assert.equal(p.m.curses, 1);
+		hit(foe, q, 'watergun', { damage: 50 });
+		assert.equal(p.m.curses, 2);
+		p.m.curses = 4;
+		assert.equal(p.getMoves()[0].move, 'Unbound Uzumaki');
+		p.hp = 100;
+		p.maxhp = p.baseMaxhp = 3200;
+		const before = foe.hp;
+		const m = hit(p, foe, 'shadowball', { willCrit: false });
+		assert(m.unbound);
+		assert.equal(m.type, 'Ghost');
+		assert.equal(p.hp - 100, Math.round((before - foe.hp) / 4));
+		assert.equal(p.m.curses, 0);
+		assert(q.m.freeInfinity);
 	});
 	it('reduces spread damage for both and awards one curse per completed cycle', () => {
 		const [p, q, foe] = start([limit, collector], true);
@@ -84,7 +114,7 @@ describe('Ten Shadows and Hidden Inventory', () => {
 	});
 	for (const species of ['Metagross', 'Lucario']) {
 		it(species + ' only gives the partnership after actual Mega Evolution', () => {
-			const team = [mon(species, species === 'Metagross' ? 'Perfect Blueprint' : 'Convergence', 'tackle', 'watergun'), collector];
+			const team = [mon(species, 'Convergence', 'tackle', 'watergun'), collector];
 			team[0].item = Dex.species.get(species + '-Mega').requiredItem;
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [team, [dummy]]);
 			battle.makeChoices('team 12', 'team 1');
@@ -99,83 +129,6 @@ describe('Ten Shadows and Hidden Inventory', () => {
 			assert.equal(p.getMoves()[0].move, 'Tackle');
 		});
 	}
-	it('survives multihits, remembers two types and heals once per completed type', () => {
-		const [a, b] = start([wheel, plan]);
-		a.hp = 1800;
-		assert.equal(damage(b, a, { multihit: 2 }), 200);
-		assert.equal(damage(b, a), 80);
-		assert.equal(damage(b, a), 65);
-		assert.equal(damage(b, a), -350);
-		assert.equal(damage(b, a), 50);
-		assert(battle.p1.pokemon[1].m.worldSlash);
-		for (const type of ['Fire', 'Grass', 'Water', 'Water', 'Water']) damage(b, a, { type });
-		assert.equal(damage(b, a), 50);
-		assert.deepEqual(a.m.adaptations.map(x => x.type), ['Grass', 'Water']);
-	});
-	it('shares against the correct attacker, remembers through a switch and inherits after a KO', () => {
-		const [a, b] = start([wheel, plan]);
-		const q = battle.p1.pokemon[1];
-		damage(b, a);
-		damage(b, a);
-		battle.makeChoices('switch 2', 'move splash');
-		assert(planPierces(q, b));
-		assert(!planPierces(q, battle.p2.pokemon[1]));
-		assert.equal(damage(b, q), 90);
-		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(damage(b, a), 65);
-		damage(b, a);
-		faint(a);
-		battle.actions.switchIn(q, 0);
-		assert.equal(damage(b, q), 75);
-		assert.equal(q.getMoves()[0].move, 'World Slash');
-	});
-	it('losing Blueprint advances each type and heals once', () => {
-		const [a, q, foe] = start([wheel, plan], true);
-		damage(foe, a);
-		damage(foe, a, { type: 'Fire' });
-		a.hp = 1200;
-		faint(q);
-		assert.equal(a.hp, 2000);
-		assert.deepEqual(a.m.adaptations.map(t => t.step), [2, 2]);
-	});
-	it('learns resistance per foe, keeps immunity and spends World Slash only on a hit', () => {
-		const [a, q, b, c] = start([wheel, plan], true);
-		q.hp = 2000;
-		for (const t of [b, c]) t.setType('Water');
-		hit(q, b);
-		hit(q, c);
-		assert(!q.m.worldSlash);
-		hit(q, b);
-		assert.equal(q.hp, 2400);
-		assert.equal(a.m.adaptations[0].type, 'Water');
-		assert.equal(q.getMoves()[0].move, 'World Slash');
-		b.addVolatile('protect');
-		hit(q, b, 'meteormash');
-		assert(q.m.worldSlash);
-		b.removeVolatile('protect');
-		b.addVolatile('substitute');
-		const m = hit(q, b, 'meteormash', { accuracy: true });
-		assert.equal(m.basePower, 100);
-		assert.equal(m.type, 'Steel');
-		assert(m.ignorePositiveDefensive && m.ignoreScreens && m.flags.bypasssub);
-		assert(!q.m.worldSlash);
-		hit(q, b);
-		assert.equal(q.hp, 2400);
-		b.removeVolatile('substitute');
-		b.setType('Ghost');
-		assert.equal(damage(q, b, { type: 'Normal' }), 0);
-	});
-	it('adapts twice against charged Limitless and bypasses Infinity with World Slash', () => {
-		const [a, q, b] = start([wheel, plan], true, [limit, dummy]);
-		ready(b, q);
-		hit(b, a);
-		assert.equal(a.m.adaptations[0].step, 2);
-		ready(b, a);
-		q.m.worldSlash = true;
-		hit(q, b, 'meteormash', { accuracy: true });
-		assert(!b.m.convergence.infinitySpent);
-		assert.equal(damage(q, b), 50);
-	});
 	it('gains curses from a real Disable, opposing and own KOs including bench progress', () => {
 		const [p, foe] = start([collector, dummy]);
 		p.hp = 1000;
@@ -193,12 +146,8 @@ describe('Ten Shadows and Hidden Inventory', () => {
 		assert.equal(p.m.curses, 4);
 		assert.equal(p.getMoves()[0].move, 'Maximum Uzumaki');
 	});
-	it('chooses Dark against Normal, drains HP, preserves drops and weakens both adaptations', () => {
-		const [p, q] = start([collector], false, [wheel, dummy]);
-		q.setType('Normal');
-		damage(p, q, { type: 'Dark' });
-		q.setType('Psychic');
-		damage(p, q, { type: 'Ghost' });
+	it('chooses Dark against Normal, drains HP and preserves drops', () => {
+		const [p, q] = start([collector]);
 		q.setType('Normal');
 		p.hp = 1200;
 		p.m.curses = 4;
@@ -212,7 +161,6 @@ describe('Ten Shadows and Hidden Inventory', () => {
 		assert(p.hp > 1200);
 		assert.equal(q.boosts.atk, 0);
 		assert.equal(q.boosts.spe, -1);
-		assert.deepEqual(q.m.adaptations, []);
 	});
 	it('covers a lethal hit, then applies focus fire only to the other foe’s first move', () => {
 		const [a, q, foe, other] = start([limit, collector], true);
@@ -289,22 +237,6 @@ describe('Ten Shadows and Hidden Inventory', () => {
 		p.m.curses = 3;
 		assert(Math.abs(power() / normal - 1.2) < 0.05);
 	});
-	for (const [species, move, type] of [['Kingambit', 'kowtowcleave', 'Dark'],
-		['Metagross', 'meteormash', 'Steel'], ['Beheeyem', 'psychic', 'Psychic']]) {
-		it(species + ' spends learned PP, uses its own type and cannot store duplicate Slashes', () => {
-			const [p] = start([mon(species, 'Perfect Blueprint', move)]);
-			const pp = p.getMoves()[0].pp;
-			p.m.worldSlash = true;
-			battle.randomChance = (n, d) => n / d >= 0.9;
-			battle.makeChoices('move 1', 'move splash');
-			assert.equal(p.lastMoveUsed.name, 'World Slash');
-			assert.equal(p.lastMoveUsed.type, type);
-			assert.equal(p.getMoves()[0].pp, pp - 1);
-			assert(!p.m.worldSlash);
-			assert.equal(p.lastMoveUsed.category, p.getStat('atk') > p.getStat('spa') ? 'Physical' : 'Special');
-			assert(battle.log.some(line => line.includes('|World Slash|')));
-		});
-	}
 	it('a surviving Limitless user heals, cures and receives a single Purple', () => {
 		const [a, q, foe] = start([limit, collector], true);
 		const spe = a.getStat('spe');

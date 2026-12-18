@@ -33,7 +33,7 @@ export const mirroredText = {
 };
 
 type TechniqueMove = ActiveMove & {
-	world?: boolean, convergenceAttack?: boolean, infinityTargets?: Pokemon[],
+	convergenceAttack?: boolean, infinityTargets?: Pokemon[],
 	shrineAttack?: boolean, shrineCharged?: boolean,
 };
 
@@ -97,7 +97,6 @@ export function installMirroredTechniques(abilities: AbilityDataTable) {
 			if (!damage || !attacker || holder.isAlly(attacker) ||
 				effect.effectType !== 'Move' || effect.category === 'Status') return;
 			const attack = (this.activeMove || effect) as TechniqueMove;
-			if (attack.world) return;
 			if (!attack.infinityTargets?.includes(holder)) {
 				if (!shieldReady(holder)) return;
 				(attack.infinityTargets ||= []).push(holder);

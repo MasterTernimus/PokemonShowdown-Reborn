@@ -289,7 +289,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	hotstreak: ['superluck'],
 	voidcraft: ['temporalshift', 'shadowshield'],
 	requiem: ['cursedbody', 'filter'],
-	reapersgrip: ['misalignedstars'],
+	reapersgrip: ['misalignedstars', 'cursedcollection'],
 	pendulumswing: ['insomnia', 'filter'],
 	nightmarepulse: ['pendulumswing', 'cursedbody', 'baddreams'],
 	pulsetriad: ['hydrabond', 'levitate', 'clearbody'],

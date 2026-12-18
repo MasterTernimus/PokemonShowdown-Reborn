@@ -2,7 +2,7 @@
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
     "palossand": {"1":"Cursed Collection"},
-    "beheeyem": {"1":"Perfect Blueprint"},
+    "golduck": {"H":"Limitless"},
     "toxicroak": {"0":"Adaptability"},
     "toxicroakdeso": {"0":"Adaptability"},
     "golem": {"0":"Shatterguard"},
@@ -15,7 +15,7 @@
     "miloticaevian": {"S":"Frozen Devotion"},
     "spinda": {"0":"Drunken Master"},
     "dedenne": {"0":"Volt Absorb"},
-    "cofagrigus": {"0":"King's Curse","1":"Divine Wheel"},
+    "cofagrigus": {"0":"King's Curse"},
     "swalot": {"1":"Memory Feast"},
     "hatterene": {"H":"Tinted Lens"},
     "salazzle": {"H":"Mutable Flesh"},
@@ -101,7 +101,7 @@
     },
     "serperior": {"1":"Shed Skin"},
     "serperiorazzy": {"1":"Shed Skin"},
-    "kingambit": {"0":"Perfect Blueprint","H":"Colourless King"},
+    "kingambit": {"H":"Colourless King"},
     "typhlosionhisui": {
       "0": "Plasma Awakening"
     },
@@ -139,8 +139,14 @@
     "lucario": {
       "1": "Convergence"
     },
-    "metagross": {"0":"Convergence","H":"Perfect Blueprint"},
-    "bronzong": {"1":"Divine Wheel","H":"Misaligned Stars","S":"Reflector"},
+    "metagross": {
+      "0": "Convergence"
+    },
+    "bronzong": {
+      "1": "Heavy Metal",
+      "H": "Misaligned Stars",
+      "S": "Reflector"
+    },
     "claydol": {
       "0": "Misaligned Stars"
     },
@@ -287,7 +293,7 @@
     "zoroark": {"0":"Perfect Illusion","1":"Mutable Flesh","H":"Shadow Retainer"},
     "gothitelle": {"0":"Shadow Tag","1":"Temporal Shift","H":"Predestined End"},
     "vanilluxe": {"0":"Frozen Devotion","1":"Snow Warning","H":"Slush Rush"},
-    "chandelure": {"0":"Soul Siphon","1":"Cursed Collection","H":"World in Ashes"},
+    "chandelure": {"0":"Soul Siphon","1":"Soul Fire","H":"World in Ashes","S":"Cursed Collection"},
     "accelgor": {"0":"Silk Shuriken","1":"Radiant Malice","H":"Shadow Retainer"},
     "stunfisk": {"0":"Adaptive Cycle","1":"Mudflat Dynamo","H":"Earth Eater"},
     "chesnaught": {"0":"Hold the Line","1":"Iron Barbs","H":"Guardian Shield"},
@@ -395,7 +401,7 @@
     "kricketune": {"0": "Technician", "1": "Sharpness", "H": "Opening Overture"},
     "hypno": {"0":"Pendulum Swing","1":"Neutralizing Gas","H":"Forewarn"},
     "magcargo": {"0":"Flame Body","1":"Weak Armor","H":"Evaporate"},
-    "claydol": {"0":"Misaligned Stars","1":"Relic Beam","H":"Divine Wheel"},
+    "claydol": {"0":"Misaligned Stars","1":"Relic Beam","H":"Filter"},
     "heatran": {
       "0": "White Smoke",
       "1": "Unnerve",

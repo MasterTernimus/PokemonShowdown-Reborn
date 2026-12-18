@@ -1,5 +1,5 @@
 import {
-	clearBeforeHit, finishTechnique, planPierces, prepareTechnique, techniqueEntry, techniqueResistance,
+	clearBeforeHit, prepareTechnique, techniqueEntry, techniqueResistance,
 } from '../data/technique-families';
 import { outgoingCourt, courtSwitch, courtPierces } from '../data/colourless-court';
 import { dualWieldContext, setDualWieldContext, restoreDualWieldContext } from './dual-wield-power';
@@ -857,7 +857,6 @@ export class BattleActions {
 			this.attackResolutionDepth--;
 		}
 		const resolvedMove = this.battle.activeMove;
-		finishTechnique(pokemon, resolvedMove);
 		finishIgnition(resolvedMove);
 		settleRecharge(pokemon, resolvedMove);
 		endArsenal(this.battle, resolvedMove);
@@ -3301,7 +3300,7 @@ export class BattleActions {
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
-			planPierces(source, target) || courtPierces(source, target) ||
+			courtPierces(source, target) ||
 			(smileStage(source) >= 3 && smileMarked(source, target)) ||
 			hasBlackStar(source, target, move) ||
 			raidMarked(source, target) ||

@@ -46,6 +46,8 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 	});
 	it('halves a repeat attack, heals once, and blocks a repeat status move without healing', () => {
 		const mon = setup(), foe = battle.p2.active[0];
+		// Isolate repeat healing from the independent Cursed Body roll and first-curse heal.
+		battle.randomChance = (n, d) => n >= d;
 		const use = id => {
 			const move = Object.assign(battle.dex.getActiveMove(id), { accuracy: true });
 			if (id === 'watergun') Object.assign(move, { damage: 10, multihit: 2 });
@@ -65,6 +67,15 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		use('watergun');
 		assert.equal(mon.hp, hp - 10 + Math.floor(mon.baseMaxhp / 8));
+	});
+	it('adds one curse and heals 1/16 when Cursed Body disables the incoming move', () => {
+		const mon = setup(), foe = battle.p2.active[0];
+		mon.hp = 170;
+		battle.randomChance = (n, d) => (n === 3 && d === 10) || n >= d;
+		battle.makeChoices('move splash', 'move moonblast');
+		assert(foe.volatiles.disable);
+		assert.equal(mon.m.curses, 1);
+		assert.equal(mon.hp, 170 - mon.getLastAttackedBy().damage + Math.floor(mon.baseMaxhp / 16));
 	});
 	it('converts Haunted Aura after an opposing Ghost KO and does not extend an existing field', () => {
 		const mon = setup(), foe = battle.p2.active[0], move = battle.dex.getActiveMove('shadowball');

@@ -2,16 +2,6 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { MoveDataTable } from '../sim/dex-moves';
 
 export const techniqueText = {
-	divinewheel: {
-		name: 'Divine Wheel',
-		shortDesc: 'Weatherproof. Survive hits to resist two attack types by up to 50% and heal at full adaptation.',
-		desc: 'Ignores weather damage. Remembers the last two distinct attack types across switches. Each survived move grants one step (two for charged Limitless). Future hits deal 20%, 35%, then 50% less. Step four heals 1/8 once per type and prepares allied World Slash. If a Blueprint ally falls, heal 1/4 and advance both types.',
-	},
-	perfectblueprint: {
-		name: 'Perfect Blueprint',
-		shortDesc: 'Overcome a repeated resistance to ready World Slash and heal 1/8 once per entry.',
-		desc: 'A resisted hit teaches that foe’s resistance. Repeating that type lands at least neutrally and readies World Slash. Immunities remain. Divine Wheel shares 10% protection and helps pierce defensive boosts. A fallen Wheel leaves 25% protection for fully adapted types. World Slash replaces Kowtow Cleave, Psychic on Beheeyem or Meteor Mash.',
-	},
 	cursedcollection: {
 		name: 'Cursed Collection',
 		shortDesc: 'Cursed Body. Faints and disables build four curses for Maximum Uzumaki.',
@@ -19,13 +9,9 @@ export const techniqueText = {
 	},
 };
 export const techniqueMoves = {
-	worldslash: {
-		name: 'World Slash',
-		shortDesc: 'Adaptive. Pierces screens, Substitute, defensive boosts, resistances and Infinity.',
-	},
 	maximumuzumaki: {
 		name: 'Maximum Uzumaki',
-		shortDesc: 'Adaptive Ghost/Dark STAB. Clears boosts, drains 25% and weakens Divine Wheel.',
+		shortDesc: 'Adaptive Ghost/Dark STAB. Clears positive boosts and drains 25%.',
 	},
 	unbounduzumaki: {
 		name: 'Unbound Uzumaki',
@@ -33,11 +19,6 @@ export const techniqueMoves = {
 	},
 };
 export function installFamilyTechniqueMoves(moves: MoveDataTable) {
-	moves.worldslash = {
-		...techniqueMoves.worldslash, num: 34501, type: 'Dark', basePower: 100, accuracy: true,
-		isNonstandard: 'Custom', category: 'Physical', pp: 5, priority: 0, target: 'normal',
-		flags: { protect: 1, adaptivecategory: 1, bypasssub: 1, slicing: 1 },
-	};
 	moves.maximumuzumaki = {
 		...techniqueMoves.maximumuzumaki, num: 34502, type: 'Ghost', basePower: 145, accuracy: 100,
 		isNonstandard: 'Custom', category: 'Special', pp: 5, priority: 0, target: 'normal',
@@ -48,24 +29,17 @@ export function installFamilyTechniqueMoves(moves: MoveDataTable) {
 	};
 }
 
-interface Adaptation { type: string; step: number; attackers: Pokemon[] }
 type TechniqueMove = ActiveMove & {
-	convergenceAttack?: boolean, purple?: boolean, wheelHits?: Pokemon[], world?: boolean,
-	uzumaki?: boolean, unbound?: boolean, spentTechnique?: boolean, clearedTarget?: Pokemon,
-	learned?: Pokemon[], pierced?: Pokemon[], covered?: Pokemon[], crossfire?: Pokemon[],
+	convergenceAttack?: boolean, purple?: boolean, uzumaki?: boolean, unbound?: boolean,
+	spentTechnique?: boolean, clearedTarget?: Pokemon, covered?: Pokemon[], crossfire?: Pokemon[],
 };
 type Group = Side & { reunionSpent?: boolean };
 const infinity = ['insight', 'coldlogic', 'limitless'];
-const roles = [...infinity, 'divinewheel', 'perfectblueprint', 'cursedcollection'];
-const reductions = [0, 20, 35, 50, 50];
-const signature: Record<string, string> = { kingambit: 'kowtowcleave', metagross: 'meteormash', beheeyem: 'psychic' };
+const collectors = ['cursedcollection', 'reapersgrip'];
+const roles = [...infinity, ...collectors];
 
 function live(p: Pokemon, ids: string[]) {
 	return p.side.pokemon.filter(q => q !== p && q.hp && ids.includes(q.ability) && (!q.isActive || !q.ignoringAbility()));
-}
-function wheel(p: Pokemon): Adaptation[] {
-	p.m.adaptations ||= [];
-	return p.m.adaptations;
 }
 function limitReady(p: Pokemon) {
 	return !!(p.m.convergence?.Physical && p.m.convergence.Special);
@@ -79,7 +53,7 @@ function full(p: Pokemon) {
 function joint(p: Pokemon) {
 	if ((p.side as Group).reunionSpent) return false;
 	if (infinity.includes(p.ability)) {
-		return !!p.m.honoured || live(p, ['cursedcollection']).some(full);
+		return !!p.m.honoured || live(p, collectors).some(full);
 	}
 	return !!p.m.parade || live(p, infinity).some(limitReady);
 }
@@ -91,10 +65,7 @@ function restore(p: Pokemon, fraction: number) {
 }
 
 export function techniqueName(p: Pokemon, id: string) {
-	if (p.ability === 'perfectblueprint' && p.m.worldSlash && id === signature[p.species.id] && !p.ignoringAbility()) {
-		return 'World Slash';
-	}
-	if (p.ability === 'cursedcollection' && full(p) && ['shadowball', 'darkpulse'].includes(id) && !p.ignoringAbility()) {
+	if (collectors.includes(p.ability) && full(p) && ['shadowball', 'darkpulse'].includes(id) && !p.ignoringAbility()) {
 		return joint(p) ? 'Unbound Uzumaki' : 'Maximum Uzumaki';
 	}
 }
@@ -102,15 +73,7 @@ function display(side: Side) {
 	for (const p of side.active) {
 		if (!p?.hp || (!roles.includes(p.ability) && !p.m.techDisplay)) continue;
 		let args: string[] = [];
-		if (!p.ignoringAbility() && p.ability === 'divinewheel' && wheel(p).length) {
-			args = ['[kind] wheel', '[types] ' + wheel(p).map(a => a.type + ':' + String(a.step)).join(',')];
-		} else if (p.ability === 'perfectblueprint' && (p.m.worldSlash || p.m.plans?.length || p.m.legacy?.length)) {
-			const plans: { foe: Pokemon, type: string }[] = p.m.plans || [];
-			const learned = plans.map(a => a.foe.species.name + ' (' + a.type + ')').join(', ');
-			args = ['[kind] plan', '[ready] ' + String(Number(!!p.m.worldSlash)),
-				'[base] ' + p.battle.dex.moves.get(signature[p.species.id]).name, '[learned] ' + learned,
-				'[types] ' + (p.m.legacy || []).join(',')];
-		} else if (p.ability === 'cursedcollection' && p.m.curses) {
+		if (collectors.includes(p.ability) && p.m.curses) {
 			args = ['[kind] curses', '[count] ' + p.m.curses, '[cap] ' + String(cap(p)),
 				'[joint] ' + String(Number(full(p) && joint(p))), '[paired] ' + String(Number(!!live(p, infinity).length))];
 		} else if (infinity.includes(p.ability) && (p.m.honoured || p.m.freeInfinity || (limitReady(p) && paired(p)))) {
@@ -143,45 +106,11 @@ export function techniqueChanged(p: Pokemon, old: string) {
 }
 export function techniqueEntry(p: Pokemon) {
 	delete p.m.techDisplay;
-	delete p.m.planHealed;
 	if (roles.includes(p.ability)) display(p.side);
 }
-function advance(p: Pokemon, type: string, foe: Pokemon, amount = 1) {
-	const list = wheel(p);
-	let a = list.find(row => row.type === type);
-	if (!a) {
-		if (list.length >= 2) list.shift();
-		a = { type, step: 0, attackers: [] };
-		list.push(a);
-	}
-	if (!a.attackers.includes(foe)) a.attackers.push(foe);
-	if (a.step >= 4) return;
-	a.step = Math.min(4, a.step + amount);
-	if (a.step === 4) {
-		const healed: string[] = p.m.wheelHeals ||= [];
-		if (!healed.includes(type)) {
-			healed.push(type);
-			restore(p, 1 / 8);
-		}
-		for (const ally of live(p, ['perfectblueprint'])) ally.m.worldSlash = true;
-	}
-	display(p.side);
-}
-export function planPierces(p: Pokemon, target: Pokemon) {
-	return p.ability === 'perfectblueprint' && !p.ignoringAbility() &&
-		live(p, ['divinewheel']).some(q => wheel(q).some(a => a.step >= 2 && a.attackers.includes(target)));
-}
 export function techniqueResistance(p: Pokemon, foe: Pokemon, move: TechniqueMove, mod: number) {
-	if (mod >= 0 || p.isAlly(foe)) return mod;
-	if (move.world || (p.ability === 'cursedcollection' && !p.ignoringAbility() &&
-		p.m.paradeUntil >= p.battle.turn && ['Ghost', 'Dark'].includes(move.type))) return 0;
-	if (p.ability !== 'perfectblueprint' || p.ignoringAbility()) return mod;
-	const known = p.m.plans?.some((row: { foe: Pokemon, type: string }) => row.foe === foe && row.type === move.type);
-	if (known && !move.learned?.includes(foe)) {
-		(move.pierced ||= []).push(foe);
-		return 0;
-	}
-	(move.learned ||= []).push(foe);
+	if (mod < 0 && p.m.paradeUntil >= p.battle.turn && collectors.includes(p.ability) &&
+		!p.ignoringAbility() && !p.isAlly(foe) && ['Ghost', 'Dark'].includes(move.type)) return 0;
 	return mod;
 }
 
@@ -206,16 +135,16 @@ function collect(p: Pokemon, n = 1) {
 	display(p.side);
 }
 export function collectDisable(p: Pokemon | null | undefined, foe: Pokemon) {
-	if (p?.hp && p.ability === 'cursedcollection' && !p.isAlly(foe) && !p.ignoringAbility()) collect(p);
+	if (p?.hp && collectors.includes(p.ability) && !p.isAlly(foe) && !p.ignoringAbility()) collect(p);
 }
 export function chargeInventory(p: Pokemon) {
-	for (const ally of live(p, ['cursedcollection'])) collect(ally);
+	for (const ally of live(p, collectors)) collect(ally);
 }
 export function releaseInfinity(p: Pokemon, move: TechniqueMove) {
 	p.m.convergence.infinitySpent = false;
 	delete p.m.freeInfinity;
 	if (joint(p)) {
-		const ally = live(p, ['cursedcollection']).find(full);
+		const ally = live(p, collectors).find(full);
 		if (ally) ally.m.curses -= 2;
 		(p.side as Group).reunionSpent = true;
 		move.purple = true;
@@ -236,25 +165,16 @@ export function useShield(p: Pokemon) {
 	showInfinity(p);
 }
 export function paired(p: Pokemon) {
-	return live(p, ['cursedcollection']).length > 0;
+	return live(p, collectors).length > 0;
 }
 
 // Apply before Focus Sash and Sturdy. Track distinct attackers rather than individual hits.
 export function techniqueDamage(p: Pokemon, source: Pokemon, move: TechniqueMove, amount: number) {
 	if (!roles.includes(p.ability) || p.ignoringAbility()) return amount;
 	const b = p.battle;
-	if (p.ability === 'divinewheel') {
-		const step = wheel(p).find(a => a.type === move.type)?.step || 0;
-		return b.modify(amount, 1 - reductions[step] / 100);
-	}
-	if (p.ability === 'perfectblueprint') {
-		if (p.m.legacy?.includes(move.type)) return b.modify(amount, 0.75);
-		if (live(p, ['divinewheel']).some(q => wheel(q).some(a => a.type === move.type))) return b.modify(amount, 0.9);
-		return amount;
-	}
-	const collector = p.ability === 'cursedcollection';
+	const collector = collectors.includes(p.ability);
 	if (collector && p.m.curses >= 2) amount = b.modify(amount, 0.85);
-	const allies = live(p, collector ? infinity : ['cursedcollection']).filter(q => q.isActive);
+	const allies = live(p, collector ? infinity : collectors).filter(q => q.isActive);
 	if (!allies.length) return amount;
 	if (move.spreadHit) amount = b.modify(amount, 0.9);
 	if (p.m.frontTurn !== b.turn) {
@@ -267,7 +187,7 @@ export function techniqueDamage(p: Pokemon, source: Pokemon, move: TechniqueMove
 		(move.crossfire ||= []).push(p);
 	}
 	if (move.crossfire?.includes(p)) amount = b.modify(amount, 0.75);
-	if (collector && !move.world) {
+	if (collector) {
 		const guard = allies.find(shieldReady);
 		if (guard && amount >= p.hp && !move.covered?.includes(p)) {
 			(move.covered ||= []).push(p);
@@ -303,34 +223,21 @@ export function prepareTechnique(p: Pokemon, target: Pokemon | null | undefined,
 	move.flags = { ...move.flags, adaptivecategory: 1 };
 	move.secondary = null;
 	move.secondaries = null;
-	if (name === 'World Slash') {
-		move.world = true;
-		move.basePower = 100;
-		move.ignoreScreens = move.infiltrates = true;
-		move.flags.bypasssub = move.flags.slicing = 1;
-	} else {
-		const dex = p.battle.dex;
-		move.unbound = name === 'Unbound Uzumaki';
-		move.uzumaki = true;
-		move.basePower = move.unbound ? 165 : 145;
-		move.accuracy = 100;
-		move.forceSTAB = true;
-		move.flags.pulse = move.flags.bullet = 1;
-		move.drain = [1, 4];
-		if (move.unbound) move.ignoreAbility = true;
-		const score = (type: string) => target && dex.getImmunity(type, target) ? dex.getEffectiveness(type, target) : -99;
-		move.type = score('Dark') > score('Ghost') ? 'Dark' : 'Ghost';
-	}
+	const dex = p.battle.dex;
+	move.unbound = name === 'Unbound Uzumaki';
+	move.uzumaki = true;
+	move.basePower = move.unbound ? 165 : 145;
+	move.accuracy = 100;
+	move.forceSTAB = true;
+	move.flags.pulse = move.flags.bullet = 1;
+	move.drain = [1, 4];
+	if (move.unbound) move.ignoreAbility = true;
+	const score = (type: string) => target && dex.getImmunity(type, target) ? dex.getEffectiveness(type, target) : -99;
+	move.type = score('Dark') > score('Ghost') ? 'Dark' : 'Ghost';
 }
 export function techniqueHit(p: Pokemon, foe: Pokemon, move: TechniqueMove) {
-	if (!move.uzumaki && foe.ability === 'divinewheel' && !foe.ignoringAbility() &&
-		foe.hp && !move.wheelHits?.includes(foe)) {
-		(move.wheelHits ||= []).push(foe);
-	}
 	if (move.spentTechnique) return;
-	if (move.world) {
-		p.m.worldSlash = false;
-	} else if (move.uzumaki) {
+	if (move.uzumaki) {
 		p.m.curses = 0;
 		if (move.unbound) {
 			(p.side as Group).reunionSpent = true;
@@ -342,55 +249,20 @@ export function techniqueHit(p: Pokemon, foe: Pokemon, move: TechniqueMove) {
 			}
 		}
 		clearBoosts(foe, p);
-		if (foe.m.adaptations) {
-			for (const a of wheel(foe)) {
-				if (a.type === 'Ghost' || a.type === 'Dark') a.step--;
-			}
-			foe.m.adaptations = wheel(foe).filter(a => a.step);
-			display(foe.side);
-		}
 	} else if (move.convergenceAttack && infinity.includes(p.ability)) {
 		if (paired(p)) restore(p, 1 / 8);
 		if (move.purple) {
 			for (const id of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(id);
-			for (const q of live(p, ['cursedcollection'])) restore(q, 1 / 4);
+			for (const q of live(p, collectors)) restore(q, 1 / 4);
 		}
-	} else if (p.ability === 'perfectblueprint' && move.pierced?.includes(foe)) {
-		p.m.worldSlash = true;
-		if (!p.m.planHealed) {
-			restore(p, 1 / 8);
-			p.m.planHealed = true;
-		}
-		for (const q of live(p, ['divinewheel'])) advance(q, move.type, foe);
-	} else if (p.ability === 'perfectblueprint' && move.learned?.includes(foe)) {
-		const plans: { foe: Pokemon, type: string }[] = p.m.plans ||= [];
-		if (!plans.some(a => a.foe === foe && a.type === move.type)) plans.push({ foe, type: move.type });
 	} else {
 		return;
 	}
 	move.spentTechnique = true;
 	display(p.side);
 }
-export function finishTechnique(source: Pokemon, move?: TechniqueMove | null) {
-	if (!move?.wheelHits) return;
-	for (const p of move.wheelHits) {
-		if (p.hp) advance(p, move.type, source, move.convergenceAttack ? 2 : 1);
-	}
-	delete move.wheelHits;
-}
-
 export function techniqueFaint(p: Pokemon, source?: Pokemon | null, effect?: Effect | null) {
-	if (p.ability === 'divinewheel') {
-		for (const q of live(p, ['perfectblueprint'])) {
-			q.m.legacy = [...new Set([...(q.m.legacy || []), ...wheel(p).filter(a => a.step === 4).map(a => a.type)])];
-			q.m.worldSlash = true;
-		}
-	} else if (p.ability === 'perfectblueprint') {
-		for (const q of live(p, ['divinewheel'])) {
-			restore(q, 1 / 4);
-			for (const a of wheel(q)) advance(q, a.type, a.attackers[0]);
-		}
-	} else if (p.ability === 'cursedcollection') {
+	if (collectors.includes(p.ability)) {
 		for (const q of live(p, infinity)) {
 			if (q.m.honoured) continue;
 			q.m.honoured = true;
@@ -403,7 +275,7 @@ export function techniqueFaint(p: Pokemon, source?: Pokemon | null, effect?: Eff
 	}
 	for (const side of p.battle.sides) {
 		for (const q of side.pokemon) {
-			if (!q.hp || q.ability !== 'cursedcollection' || (q.isActive && q.ignoringAbility())) continue;
+			if (!q.hp || !collectors.includes(q.ability) || (q.isActive && q.ignoringAbility())) continue;
 			if (side === p.side && infinity.includes(p.ability) && !q.m.parade) {
 				q.m.parade = true;
 				q.m.paradeUntil = p.battle.turn + 2;
@@ -418,13 +290,6 @@ export function techniqueFaint(p: Pokemon, source?: Pokemon | null, effect?: Eff
 	}
 }
 export function installFamilyTechniques(abilities: AbilityDataTable) {
-	abilities.divinewheel = {
-		...techniqueText.divinewheel, num: 34501, flags: {}, rating: 4,
-		onDamage(damage, target, source, effect) {
-			if (effect?.effectType === 'Weather') return false;
-		},
-	};
-	abilities.perfectblueprint = { ...techniqueText.perfectblueprint, num: 34502, flags: {}, rating: 4 };
 	abilities.cursedcollection = {
 		...abilities.cursedbody, ...techniqueText.cursedcollection, num: 34503, rating: 4,
 		onBasePower(power, p, target, move: TechniqueMove) {
@@ -432,4 +297,20 @@ export function installFamilyTechniques(abilities: AbilityDataTable) {
 				!(p.side.totalFainted && p.hasAbilityOrPassive('mourningvessel'))) return this.chainModify(1.2);
 		},
 	};
+	const grip = abilities.reapersgrip;
+	const { onDamagingHit, onSourceDamagingHit } = grip;
+	const collection = abilities.cursedcollection;
+	grip.onDamagingHit = function (damage, target, source, move) {
+		onDamagingHit?.call(this, damage, target, source, move);
+		collection.onDamagingHit!.call(this, damage, target, source, move);
+	};
+	grip.onFaint = collection.onFaint;
+	grip.onBasePower = collection.onBasePower;
+	grip.onSourceDamagingHit = function (damage, target, source, move: TechniqueMove) {
+		// Uzumaki already drains a quarter, even when it chooses Ghost.
+		if (!move.uzumaki) onSourceDamagingHit?.call(this, damage, target, source, move);
+	};
+	grip.shortDesc = gripSummary;
+	grip.desc = (grip.desc || '') + ' ' + techniqueText.cursedcollection.desc;
 }
+export const gripSummary = 'Misaligned Stars + Cursed Collection. Haunted Aura. Ghost hits drain 25%.';
