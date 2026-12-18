@@ -173,9 +173,9 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 	});
 	it('Royal Scales retains Prism Scale and Mutable Flesh with native Marvel Scale but no Oblivious or Self Sufficient', () => {
 		const [p, t] = setup('Royal Scales', 'Milotic-Mega');
-		for (const a of ['swiftswim', 'prismscale', 'mutableflesh']) assert(p.hasAbility(a), a);
+		for (const a of ['swiftswim', 'prismscale', 'mutableflesh', 'dragonize']) assert(p.hasAbility(a), a);
 		assert(p.hasAbilityOrPassive('marvelscale'));
-		for (const a of ['dragonize', 'oblivious', 'selfsufficient']) assert(!p.hasAbility(a), a);
+		for (const a of ['oblivious', 'selfsufficient']) assert(!p.hasAbility(a), a);
 		p.status = 'brn';
 		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 150);
 		battle.field.setWeather('raindance', p);
@@ -184,7 +184,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 		assert(p.volatiles.taunt);
 		const m = battle.dex.getActiveMove('hypervoice');
 		battle.singleEvent('ModifyType', p.getAbility(), p.abilityState, m, p);
-		assert.equal(m.type, 'Normal');
+		assert.equal(m.type, 'Dragon');
 	});
 	it('Royal Scales no longer heals each turn or prevents weather damage', () => {
 		const [p] = setup('Royal Scales', 'Milotic-Mega');

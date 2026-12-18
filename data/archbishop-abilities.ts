@@ -29,9 +29,10 @@ export function addArchbishopText(entries: Record<Lowercase<string>, { shortDesc
 	majesty.shortDesc = 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.';
 	majesty.desc = majesty.desc! + ' Silent Reprisal: ' + silent.desc;
 	const scales = entries.royalscales;
-	scales.shortDesc = 'Prism Scale with Mutable Flesh, Friend Guard and Swift Swim.';
+	scales.shortDesc = 'Prism Scale + Dragonize. Normal attacks become Dragon and gain 20% power.';
 	scales.desc = 'Mutable Flesh: ' + archbishopText.mutableflesh.desc +
-		' Friend Guard cuts ally damage by 25%. Swift Swim doubles Speed in rain and supported water fields.';
+		' Friend Guard cuts ally damage by 25%. Swift Swim doubles Speed in rain and supported water fields. ' +
+		'Dragonize converts eligible Normal moves to Dragon with 1.2x power, or 1.5x in Dragon’s Den and Fairy Tale.';
 	const burn = entries.corrosiveburn;
 	// Corrosive Burn loads its Fever details from the translation table.
 	if (burn.desc) {

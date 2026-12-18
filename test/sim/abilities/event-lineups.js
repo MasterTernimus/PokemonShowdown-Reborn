@@ -62,16 +62,19 @@ describe('Event lineup interactions', () => {
 	}
 
 	for (const [species, ability] of [
-		['Milotic', 'Prism Scale'], ['Milotic-Aevian', 'Prism Scale'], ['Milotic-Mega', 'Royal Scales'],
+		['Milotic', 'Prism Scale'], ['Milotic-Aevian', 'Prism Scale'],
+		['Milotic-Terajuma', 'Prism Scale'], ['Milotic-Mega', 'Royal Scales'],
 	]) {
-		it(species + ' uses Mutable Flesh and keeps Normal moves Normal', () => {
+		it(species + ' uses Mutable Flesh and only converts Normal moves with Royal Scales', () => {
 			const [user, foe] = start(species, ability);
 			assert(user.hasAbility('mutableflesh'));
 			assert(user.hasAbility('swiftswim'));
 			assert(user.hasAbility('friendguard'));
 			const move = battle.dex.getActiveMove('tackle');
 			battle.runEvent('ModifyType', user, foe, move, move);
-			assert.equal(move.type, 'Normal');
+			const royal = ability === 'Royal Scales';
+			assert.equal(move.type, royal ? 'Dragon' : 'Normal');
+			assert.equal(battle.runEvent('BasePower', user, foe, move, 100), royal ? 120 : 100);
 			user.hp = Math.floor(user.maxhp / 2);
 			const before = user.hp;
 			const hit = battle.dex.getActiveMove('watergun');
@@ -82,7 +85,9 @@ describe('Event lineup interactions', () => {
 			battle.actions.useMove(hit, foe, { target: user });
 			battle.clearActiveMove();
 			assert.equal(user.m.mutableType, hit.type);
-			assert(user.hp > before);
+			assert.equal(user.hp, before - user.getLastAttackedBy().damage + Math.floor(user.baseMaxhp / 4));
+			assert.equal(battle.runEvent('ModifyDamage', foe, user, hit, 100), 50);
+			assert.equal(battle.runEvent('ModifyDamage', foe, user, battle.dex.getActiveMove('tackle'), 100), 100);
 		});
 	}
 

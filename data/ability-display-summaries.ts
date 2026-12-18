@@ -217,7 +217,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	tyrantdomain: 'Combines the listed abilities.',
 	auroradomain:
 		'Summons hail; Rock/critical-hit protection; stronger Ice moves; field and Veil on fainting.',
-	royalscales: 'Heals 1/16 each turn; immune to Sandstorm and Hail.',
+	royalscales: 'Prism Scale + Dragonize.',
 	falsedevotion: '+1 status priority; switching cures status and heals HP.',
 	truedevotion:
 		'Status priority; stronger weak moves and secondary chances; switching cures status and heals.',
@@ -1161,7 +1161,7 @@ AbilityDisplaySummaries.ironvise = 'Two hits turn Flash Cannon into Perfect Sphe
 AbilityDisplaySummaries.divineintervention = 'Water STAB. A fallen Smile ally triggers team recovery once.';
 AbilityDisplaySummaries.astralwitchcraft = 'Punishes repeated attacks. Status and Hexfire drops build Hex Pressure.';
 AbilityDisplaySummaries.bewitchingmajesty = 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura.';
-AbilityDisplaySummaries.royalscales = 'Mutable Flesh + Swift Swim + Dragonize.';
+AbilityDisplaySummaries.royalscales = 'Prism Scale + Dragonize.';
 AbilityDisplaySummaries.corrosiveburn = 'Corrosion + Venom Ignition + Mutable Flesh. Fire and Poison hits build Fever.';
 
 import { formSummaries } from './form-balance-text';

@@ -55,7 +55,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	tyrantdomain: ['tyrantstream', 'supremeoverlord'],
 	tyrantstream: ['sandstream'],
 	auroradomain: ['auroracurrent', 'refrigerate'],
-	royalscales: ['prismscale'],
+	royalscales: ['prismscale', 'dragonize'],
 	aeviandream: ['baddreams', 'shedskin', 'toughclaws'],
 	wingedwraith: ['infiltrator', 'merciless'],
 	toxicsink: ['effectspore', 'invigorate'],
