@@ -14,6 +14,34 @@ function setup(stage, move = 'splash', ability = 'No Ability', foe = 'Mew') {
 function stage(n) { battle.field.changeTerrain(`flowergarden${n}`, null, null, true); }
 describe('Flower Garden stage effects and transitions', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
+	for (const [signature, ordinary, gmax, typePower] of [
+		['wisteriamaelstrom', 'energyball', 'gmaxvinelash', [1, 1.1, 1.3, 1.5, 2]],
+		['swarmsnare', 'bugbuzz', 'gmaxbefuddle', [1, 1, 1.5, 2, 2]],
+	]) {
+		for (const [index, extra] of [1.1, 1.1, 1.2, 1.5, 1.5].entries()) {
+			it(`Stage ${index + 1} stacks ${signature} power once, including its own G-Max conversion`, () => {
+				const [p, q] = setup(index + 1, signature);
+				const power = move => battle.runEvent('BasePower', p, q, move, 100);
+				const base = battle.dex.getActiveMove(signature);
+				const expected = Math.round(100 * typePower[index] * extra);
+				assert.equal(power(base), expected);
+				assert.equal(power(battle.actions.getActiveMaxMove(base, p)), Math.round(100 * typePower[index]));
+				p.gigantamax = true;
+				p.canGigantamax = battle.dex.moves.get(gmax).name;
+				const converted = battle.actions.getActiveMaxMove(base, p);
+				assert.equal(converted.id, gmax);
+				assert.equal(converted.baseMove, signature);
+				assert.equal(power(converted), expected);
+				const control = battle.actions.getActiveMaxMove(battle.dex.getActiveMove(ordinary), p);
+				assert.equal(control.id, gmax);
+				assert.equal(power(control), Math.round(100 * typePower[index]));
+				battle.field.changeTerrain('caveterrain', null, null, true);
+				assert.equal(battle.field.terrain, 'caveterrain');
+				assert.equal(power(base), 100);
+				assert.equal(power(converted), 100);
+			});
+		}
+	}
 	for (const ability of ['Pollen Bloom', 'Ancient Bloom', 'Toxic Bloom']) {
 		it(`${ability} grows once per entry even when it delegates to Pollen Bloom`, () => {
 			battle = common.createBattle({ formatid: 'gen9flowergarden' }, [

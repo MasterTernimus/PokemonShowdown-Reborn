@@ -77,6 +77,12 @@ function flowerGardenStage(stage: number): TerrainData {
 				if (move.type === 'Grass') modifier *= adaptiveFieldMultiplier(this, source, target, [1, 1, 1.1, 1.3, 1.5, 2][stage]);
 				if (move.type === 'Bug') modifier *= adaptiveFieldMultiplier(this, source, target, [1, 1, 1, 1.5, 2, 2][stage]);
 				if (move.type === 'Fire' && stage >= 3) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				// Inherit only the signature power bonus, not the base move's on-hit effects.
+				const gmax = move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
+				const signature = gmax ? move.baseMove : move.id;
+				if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
+					modifier *= adaptiveFieldMultiplier(this, source, target, stage < 3 ? 1.1 : stage === 3 ? 1.2 : 1.5);
+				}
 				if (stage >= 2 && move.id === 'cut') modifier *= adaptiveFieldMultiplier(this, source, target, target.hasType('Grass') ? 2 : 1.5);
 				if (stage >= 3 && ['fleurcannon', 'flowertrick', 'petalblizzard', 'petaldance', 'springtidestorm'].includes(move.id)) {
 					modifier *= adaptiveFieldMultiplier(this, source, target, stage === 3 ? 1.2 : 1.5);
