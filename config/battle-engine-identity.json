@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "9109e3f192515743556e8dd11fe34869d02ad8a9f5eee6966bc130a5a8117014",
-  "packageManifestSHA256": "31720d2cf16ba19a7213e970af9d63f1c587ca72dd58e71fb9229b6d108b083c",
-  "mechanicsSHA256": "7d951e31eac5646ca7c11326d98c81700b7f27fcd1186498a461b0ae70b393a9",
+  "packageEngineRevision": "0a2f47d67d25f23bda644efbbefc8d9b2d1631ae8a884c63b92ac7746197f34e",
+  "packageManifestSHA256": "b9e61dd7854fd9221819cf7fe0abe27a479d12be99a9ea5ddb67ec147002e954",
+  "mechanicsSHA256": "e22c5100d246f4f067e14070210cb85fd3c336a2a93e73070e2dd29ddae7c2d3",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -276,6 +276,10 @@
     {
       "file": "dist/data/fairy-eclipse-approved.js",
       "sha256": "2404673fba90f9f9f4f92e4d3b60d59458bf76f7cbf4c95930780fd3d15abfd2"
+    },
+    {
+      "file": "dist/data/family-links.js",
+      "sha256": "1582b0560cd767fe49a5208f11ad134594380e03d66bb7e5d02d1d94d9a960e7"
     },
     {
       "file": "dist/data/family-replacements.js",
@@ -775,7 +779,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "b3651ff061206717ad7fd61a0022d99fe58772b69bdf7686d9811cc6d27bda29"
+      "sha256": "c16b2fea13b60d111aa0f9d6a90efedb54fe7a13a9c021b8774531c5ad611ec1"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -843,7 +847,7 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "3b6bb165d2b65bcc254d7d7accff1f3529cc6a42dd05ceafa8fec752c3bee93f"
+      "sha256": "9b8a403dbbdc5b54321d8e6cdd0a8a73d07cdc37e4fc8ede2866cf020c661bfe"
     },
     {
       "file": "dist/data/pride-signatures.js",
@@ -939,7 +943,7 @@
     },
     {
       "file": "dist/data/revisions.js",
-      "sha256": "4ef9f09988fd7263c2cabda2aa13ee88c3bd5b0e414d5dff82d948a4ea0a29b1"
+      "sha256": "60d4e562db69f2bbbdd31fc73b0ccc35ad85d2425734a999da512beea091e241"
     },
     {
       "file": "dist/data/ripen-seeds.js",
@@ -1315,7 +1319,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "fb17a41de096ed114fba7777268878e49e11e5bd81a9fb1d38bfff1780d187d7"
+      "sha256": "4e92741b7a488b5dffa39a3491ab7a05dbc5a2cd15bb0738b7a42894649015c4"
     },
     {
       "file": "dist/sim/battle-queue.js",

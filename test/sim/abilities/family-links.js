@@ -132,6 +132,25 @@ describe('Family interaction battles', () => {
 		assert.equal(a.boosts.spe, 0);
 		assert.equal(p.side.pokemon[2].status, '');
 	});
+	// Exercise both action orders, duplicate roles and mixed-family teams.
+	const smiles = [fire, blade, hunter, oil, mercy, fate];
+	const paths = [hero, ice, library, armor, tome, mon("Witch's Counsel"), mon('Endless Pursuit')];
+	for (const lead of [...smiles, ...paths]) {
+		for (const partner of [...smiles, ...paths]) {
+			it(lead.ability + ' followed by ' + partner.ability + ' on the same foe', () => {
+				const [p, q, a] = start([lead, partner], undefined, true);
+				hit(p, q);
+				hit(a, q);
+				const paired = lead !== partner;
+				const paradise = paired && paths.includes(lead) && paths.includes(partner);
+				const smile = paired && smiles.includes(lead) && smiles.includes(partner);
+				assert.equal(!!a.volatiles.paradiseguard, paradise);
+				assert.equal(!!p.volatiles.paradiseguard, paradise);
+				assert.equal(smileHistory(p.side).comboTurn === battle.turn, smile);
+				if (smile) assert(battle.log.some(line => line.includes('followed up on')));
+			});
+		}
+	}
 	it('two different paths coordinate once, not twice on a spread attack', () => {
 		const [p, q, a] = start([hero, armor], undefined, true);
 		hit(p, q, 'swift');
