@@ -28,7 +28,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		['Mutable Flesh', ['milotic', 'zoroark']],
 	]) {
 		for (const mon of species) it(mon + ' can select ' + ability, () => {
-			assert.equal(Dex.species.get(mon).abilities.S, ability);
+			assert.equal(Dex.species.get(mon).abilities[mon.toLowerCase() === 'guzzlord' ? '0' : 'S'], ability);
 			const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
 			assert.equal(validator.validateTeam([{ species: mon, ability, moves: ['tackle'] }]), null);
 		});

@@ -102,6 +102,7 @@ export function installRagingCrowns(a: AbilityDataTable) {
 		flags: {},
 		onStart(pokemon) {
 			a.darkaura.onStart?.call(this, pokemon);
+			a.agonyflame.onStart?.call(this, pokemon);
 		},
 	};
 	a.vendetta = {

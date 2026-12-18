@@ -127,7 +127,7 @@ describe('Approved eleven-species batch', () => {
 
 	it('keeps current selectable slots separate from native passives', () => {
 		for (const [id, slot, name] of [
-			['slowkinggalar', '1', 'Sticky Hold'],
+			['slowkinggalar', '1', "Witch's Counsel"],
 			['charizard', '1', 'Rivalry'],
 			['blastoise', 'H', 'Hydration'],
 			['gengar', '1', 'Haunting Presence'],
@@ -136,7 +136,7 @@ describe('Approved eleven-species batch', () => {
 			['greninja', 'H', 'Infiltrator'],
 			['clefable', 'H', 'Unaware'],
 			['flygon', '0', 'Mirage Drift'],
-			['delphox', 'H', 'Void Guile'],
+			['delphox', 'H', 'Predestined End'],
 		])
 			assert.equal(Dex.species.get(id).abilities[slot], name);
 		assert.deepEqual(Dex.species.get('greninja').abilities, {

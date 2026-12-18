@@ -259,7 +259,7 @@ describe('Greed IF and the copy roster', () => {
 	it('keeps Bisharp and Kecleon on their prior rosters and gives Espeon the library', () => {
 		assert.deepEqual(Dex.species.get('Bisharp').abilities, { 0: 'Defiant', 1: 'Sharpness', H: 'Pressure' });
 		assert.deepEqual(Dex.species.get('Kecleon').abilities, {
-			0: 'Shed Skin', 1: 'Pickpocket', H: 'Mimicry', S: 'Adaptive Cycle',
+			0: 'Shed Skin', 1: 'Adaptive Cycle', H: 'Mimicry',
 		});
 		const [p, q] = start([mon('Espeon', 'Empty Library')]);
 		hit(q, p, 'shadowball');

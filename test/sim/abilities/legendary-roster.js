@@ -28,7 +28,7 @@ describe('Legendary and mythical roster', () => {
 			for (const f of forms) assert.deepEqual(Dex.species.get(f).passives, [id], f);
 		}
 		for (const [f, slots] of Object.entries(legendarySlots)) {
-			const expected = f === 'zeraora' ? { ...slots, S: 'Radiant Malice' } : slots;
+			const expected = require('./passive-approval-overlays').abilities(f, slots);
 			assert.deepEqual(Dex.species.get(f).abilities, expected, f);
 			for (const ability of Object.values(expected)) assert(Dex.abilities.get(ability).exists, ability);
 		}

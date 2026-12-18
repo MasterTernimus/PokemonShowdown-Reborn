@@ -16,19 +16,12 @@
     "laprasazzy": {"S":"Frozen Devotion"},
     "vanilluxe": {"S":"Frozen Devotion"},
     "miloticaevian": {"S":"Frozen Devotion"},
-    "gothorita": {"S":"Empty Library"},
-    "grumpig": {"S":"Empty Library"},
-    "meowsticf": {"S":"Empty Library"},
     "ursaring": {"S":"Broken Sanctuary"},
-    "sandslash": {"S":"Broken Sanctuary"},
-    "sandslashalt": {"S":"Broken Sanctuary"},
-    "sandslashreborn": {"S":"Broken Sanctuary"},
     "ledian": {"S":"Star Platinum"},
     "spinda": {"0":"Drunken Master"},
     "dedenne": {"0":"Volt Absorb"},
     "cofagrigus": {"0":"King's Curse"},
     "swalot": {"1":"Memory Feast"},
-    "guzzlord": {"S":"Memory Feast"},
     "hatterene": {"H":"Tinted Lens"},
     "annihilape": {"S":"Shared Anguish"},
     "wobbuffet": {"1":"Endless Pursuit","S":"Shared Anguish"},
@@ -54,42 +47,27 @@
     "cryogonal": {"0":"Frozen Devotion","H":"Immutable"},
     "klefki": {"1": "Immutable"},
     "gholdengo": {"0": "Rattled", "1": "Magician", "H": "Immutable"},
-    "houndoomvoid": {"S": "World in Ashes"},
     "absol": {"1": "Disaster Call", "S": "Bloodstained Smile"},
-    "sneasler": {"S": "Bloodstained Smile"},
-    "banette": {"S": "Bloodstained Smile"},
     "thievul": {"S": "Witchbeast Tamer"},
     "honchkrow": {"S": "Witchbeast Tamer"},
     "persianalola": {"S": "Witchbeast Tamer"},
     "vespiquen": {"S": "Witchbeast Tamer"},
     "weavile": {"H": "Witchbeast Tamer"},
-    "clawitzer": {"S": "Maximum Output"},
     "octillery": {"S": "Maximum Output"},
     "armarouge": {"S": "Maximum Output"},
-    "exploud": {"S": "Maximum Output"},
-    "orbeetle": {"S": "Sky Fold"},
     "swoobat": {"S": "Sky Fold"},
-    "raichu": {"0": "Quick Feet", "S": "Thunder God"},
-    "slowkinggalar": {"1":"Sticky Hold","S":"Witch's Counsel"},
     "klink": {"1": "Sturdy"},
     "klang": {"1": "Sturdy"},
     "luxray": {"S": "Thunder God"},
     "pawmot": {"S": "Thunder God"},
-    "zebstrika": {"S": "Thunder God"},
-    "toxtricity": {"S": "Thunder God"},
     "toxtricitylowkey": {"S": "Thunder God"},
     "golisopod": {"1": "Tough Claws"},
     "tangrowth": {"0": "Regenerator"},
-    "mightyena": {"S": "Cornered Instinct"},
-    "mightyenagrim": {"S": "Cornered Instinct"},
-    "mightyenadeso": {"S": "Cornered Instinct"},
     "granbull": {"S": "Cornered Instinct"},
     "crustle": {"S": "Emergency Shell"},
     "bastiodon": {"1": "Rampart Watch", "S": "Hold the Line"},
     "stoutland": {"S": "Rear Guard"},
     "falinks": {"S": "Rear Guard"},
-    "throh": {"S": "Turnabout"},
-    "zamazenta": {"S": "Hold the Line"},
     "chesnaught": {"S": "Hold the Line"},
     "eelektross": {"0": "Motor Drive", "1": "Swift Swim", "H": "Vital Circuit"},
     "galvantula": {"0": "Swarm", "1": "Live Net", "H": "Neutralization", "S": "Aevian Web"},
@@ -101,11 +79,9 @@
     "wormadam": {"0": "Misaligned Stars", "1": "Regenerator", "H": "Leaf Guard"},
     "wormadamsandy": {"0": "Misaligned Stars", "1": "Filter", "H": "Battle Armor"},
     "wormadamtrash": {"0": "Misaligned Stars", "1": "Perfect Construction", "H": "Heatproof"},
-    "heliolisk": {"S": "Radiant Malice"},
     "jolteon": {"S": "Radiant Malice"},
     "accelgor": {"S": "Radiant Malice"},
     "durant": {"H": "Perfect Construction", "S": "Truant"},
-    "scizor": {"0": "Perfect Construction", "1": "Technician", "H": "Decoy Pincers", "S": "Pincer Crush"},
     "audino": {"S": "False Memories"},
     "indeedeef": {"0": "False Memories", "S": "Neutralization"},
     "gothitelle": {"S": "Predestined End"},
@@ -115,7 +91,6 @@
     "flittle": {"0": "Misaligned Stars"},
     "necturine": {"0": "Misaligned Stars"},
     "volkritter": {"0": "Misaligned Stars"},
-    "doublade": {"0": "No Guard", "1": "Sharpness", "H": "Crossguard", "S": "Spirit Knight"},
     "magby": {"0": "Magma Armor", "1": "White Smoke", "H": "Furnace Heart"},
     "elekid": {"0": "Motor Drive", "1": "Electromorphosis", "H": "Dynamo Heart"},
     "magmortar": {"0": "Magma Armor", "1": "Mega Launcher", "H": "Furnace Heart"},
@@ -144,15 +119,8 @@
     "bronzongrejuv": {"0": "Elevate", "1": "Heavy Metal", "H": "Misaligned Stars", "S": "Reflector"},
     "wigglytuff": {"0": "Fluffy", "1": "Punk Rock", "H": "Perfect Apple"},
     "pidgeot": { "0": "Updraft", "1": "Gale Wings", "H": "Wind Power" },
-    "delcatty": { "0": "Prankster", "1": "False Memories", "S": "Perfect Idol" },
     "swanna": { "0": "Jetstream Ballet", "1": "Swift Swim", "H": "Perfect Idol" },
-    "delphox": { "S": "Predestined End" },
-    "crabominable": { "S": "Hot Streak" },
     "scrafty": { "1": "Gang Leader", "S": "Hot Streak" },
-    "tauros": { "S": "Hot Streak" },
-    "taurospaldeacombat": { "S": "Hot Streak" },
-    "taurospaldeablaze": { "H": "Fire Mane", "S": "Hot Streak" },
-    "taurospaldeaaqua": { "S": "Hot Streak" },
     "zangoose": { "0": "Quick Feet", "S": "Cornered Instinct" },
     "kommooaevian": { "H": "Shed Scales" },
     "mukalola": { "1": "Poison Touch" },
@@ -188,10 +156,6 @@
     "seismitoad": {
       "1": "Sticky Hold"
     },
-    "drednaw": {
-      "S": "Emergency Shell",
-      "0": "Hyper Cutter"
-    },
     "serperior": {"1":"Shed Skin"},
     "serperiorazzy": {"1":"Shed Skin"},
     "kingambit": {
@@ -203,21 +167,8 @@
     "feraligatr": {
       "1": "Tidal Awakening"
     },
-    "ninetales": {
-      "1": "Cursed Body"
-    },
-    "ninetalesreborn": {
-      "1": "Cursed Body"
-    },
-    "ninetalesalt": {
-      "1": "Cursed Body"
-    },
     "arcaninehisui": {
       "1": "Sturdy"
-    },
-    "houndoom": {
-      "0": "Agony Flame",
-      "H": "Unnerve"
     },
     "chandelure": {"0":"Soul Siphon","1":"Flame Body","H":"World in Ashes","S":"Soul Fire"},
     "donphan": {
@@ -348,11 +299,9 @@
     "kartana": {
       "0": "Steadfast"
     },
-    "mimikyu": {"1":"Misaligned Stars","H":"Unconditional Love"},
     "mimikyutotem": {
       "1": "Misaligned Stars"
     },
-    "mimikyubusted": {"1":"Misaligned Stars","H":"Unconditional Love"},
     "mimikyubustedtotem": {
       "1": "Misaligned Stars"
     },
@@ -370,15 +319,81 @@
     },
     "aegislashblade": {"0": "Convergence", "1": "Divine Favor", "H": "Stalwart"},
     "gardevoir": {"S": "Sky Fold"},
-    "drifblim": {"S": "Sky Fold"},
     "sigilyph": {"0": "Sky Fold"},
-    "starmie": {
-      "1": "Misaligned Stars",
-      "S": "Sky Fold"
-    },
     "greninja": {"H":"Infiltrator"}
   },
   "exactSlots": {
+    "raichu": {"0":"Thunder God","1":"Grounding Tail","H":"Lightning Rod"},
+    "sandslash": {"0":"Dune Claws","1":"Sand Rush","H":"Broken Sanctuary"},
+    "sandslashreborn": {"0":"Dune Claws","1":"Sand Rush","H":"Broken Sanctuary"},
+    "sandslashalt": {"0":"Dune Claws","1":"Sand Rush","H":"Broken Sanctuary"},
+    "ninetales": {"0":"Solar Enchanter","1":"Ashen Seeds","H":"Soul Fire"},
+    "ninetalesreborn": {"0":"Solar Enchanter","1":"Ashen Seeds","H":"Soul Fire"},
+    "ninetalesalt": {"0":"Solar Enchanter","1":"Ashen Seeds","H":"Soul Fire"},
+    "starmie": {"0":"Cosmic Analysis","1":"Misaligned Stars","H":"Sky Fold"},
+    "tauros": {"0":"Intimidate","1":"Hot Streak","H":"Brute Force"},
+    "taurospaldeacombat": {"0":"Intimidate","1":"Hot Streak","H":"Ultra Ego"},
+    "taurospaldeablaze": {"0":"Intimidate","1":"Hot Streak","H":"Fire Mane"},
+    "taurospaldeaaqua": {"0":"Intimidate","1":"Hot Streak","H":"Thick Fat"},
+    "slowkinggalar": {"0":"Neutralization","1":"Witch's Counsel","H":"Regenerator"},
+    "scizor": {"0":"Perfect Construction","1":"Technician","H":"Pincer Crush"},
+    "houndoom": {"0":"Agony Flame","1":"Insomnia","H":"World in Ashes"},
+    "mightyena": {"0":"Intimidate","1":"Black Fang","H":"Cornered Instinct"},
+    "mightyenagrim": {"0":"Intimidate","1":"Black Fang","H":"Cornered Instinct"},
+    "mightyenadeso": {"0":"Intimidate","1":"Black Fang","H":"Cornered Instinct"},
+    "exploud": {"0":"Maximum Output","1":"Scrappy","H":"Resonance Force"},
+    "delcatty": {"0":"Prankster","1":"False Memories","H":"Perfect Idol"},
+    "grumpig": {"0":"Thick Fat","1":"Magic Bounce","H":"Empty Library"},
+    "kecleon": {"0":"Shed Skin","1":"Adaptive Cycle","H":"Mimicry"},
+    "banette": {"0":"Cursed Keepsake","1":"Bloodstained Smile","H":"Cursed Doll"},
+    "drifblim": {"0":"Windy Surge","1":"Unburden","H":"Sky Fold"},
+    "drapion": {"0":"Battle Armor","1":"Crimson Scorpion","H":"Crushing Venom","S":"Aevian Toxin"},
+    "zebstrika": {"0":"Thunder God","1":"Lightning Rod","H":"Speed Boost"},
+    "throh": {"0":"Ultra Ego","1":"Turnabout","H":"Mold Breaker"},
+    "zoroarkhisui": {"0":"Perfect Illusion","1":"Patchwork Heart","H":"Shadow Tag"},
+    "gothorita": {"0":"Empty Library","1":"Competitive","H":"Shadow Tag"},
+    "escavalier": {"0":"Dual Wield","1":"Royal Decree","H":"Ruined Sky"},
+    "stunfiskgalar": {"0":"Iron Clamp","1":"Baited Counter","H":"Adaptive Cycle"},
+    "delphox": {"0":"Guardian Flame","1":"Magic Guard","H":"Predestined End"},
+    "meowsticf": {"0":"Empty Library","1":"Infiltrator","H":"Competitive"},
+    "doublade": {"0":"No Guard","1":"Spirit Knight","H":"Crossguard"},
+    "clawitzer": {"0":"Mega Launcher","1":"Swift Swim","H":"Maximum Output"},
+    "heliolisk": {"0":"Hydroelectric","1":"Radiant Malice","H":"Frill Flash"},
+    "zygarde": {"0":"Aura Break","1":"Power Construct"},
+    "zygarde10": {"0":"Aura Break","1":"Power Construct"},
+    "hoopa": {"0":"Infiltrator","1":"Ring Trick","H":"Rift Herald"},
+    "crabominable": {"0":"Hot Streak","1":"Iron Fist","H":"Controlled Fury"},
+    "silvally": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallybug": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallydark": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallydragon": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyelectric": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyfairy": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyfighting": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyfire": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyflying": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyghost": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallygrass": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyground": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyice": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallypoison": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallypsychic": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallyrock": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallysteel": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "silvallywater": {"0":"RKS System","1":"Adaptive Arsenal","H":"Memory Leak","S":"Patchwork Heart"},
+    "mimikyu": {"0":"Patchwork Heart","1":"Misaligned Stars","H":"Unconditional Love"},
+    "mimikyubusted": {"0":"Patchwork Heart","1":"Misaligned Stars","H":"Unconditional Love"},
+    "guzzlord": {"0":"Memory Feast","1":"Strong Jaw","H":"Endless Gullet"},
+    "zeraora": {"0":"Volt Absorb","1":"Radiant Malice","H":"Scrappy"},
+    "orbeetle": {"0":"Magic Bounce","1":"Psychic Surge","H":"Sky Fold"},
+    "drednaw": {"0":"Emergency Shell","1":"Brute Force","H":"River Shell"},
+    "toxtricity": {"0":"Punk Rock","1":"Thunder God","H":"Technician"},
+    "sirfetchd": {"0":"Royal Decree","1":"Ruined Sky","H":"Scrappy"},
+    "zamazenta": {"0":"Dauntless Shield","1":"Hold the Line"},
+    "sneasler": {"0":"Unburden","1":"Bloodstained Smile","H":"Hisuian Oath"},
+    "houndoomvoid": {"0":"Agony Flame","1":"Insomnia","H":"World in Ashes"},
+    "gliscor": {"0":"Sand Rush","1":"Crimson Scorpion","H":"Wind Rider"},
+    "gliscoralt": {"0":"Sand Rush","1":"Crimson Scorpion","H":"Wind Rider"},
     "seviper": {"0":"Bloodstained Smile","1":"Whiplash","H":"Venam's Strike"},
     "meowthgmax": { "0": "Golden Tyrant" },
     "melmetalgmax": { "0": "Liquid Fortress" },
@@ -567,12 +582,6 @@
       "1": "Tidal Bell Echo",
       "H": "Whirl Islands Oath"
     },
-    "houndoom": {
-      "0": "Agony Flame",
-      "1": "Insomnia",
-      "H": "Unnerve",
-      "S": "World in Ashes"
-    },
     "xatu": {
       "0": "Temporal Shift",
       "1": "Neutralization",
@@ -685,11 +694,6 @@
       "0": "Clear Body",
       "1": "Sturdy"
     },
-    "hoopa": {
-      "0": "Infiltrator",
-      "1": "Ring Trick",
-      "S": "Rift Herald"
-    },
     "hoopaunbound": {
       "0": "Infiltrator",
       "1": "Ring Trick"
@@ -707,12 +711,6 @@
     "marshadow": {
       "0": "Technician",
       "1": "Shadow Step"
-    },
-    "zeraora": {
-      "0": "Volt Absorb",
-      "1": "Hyper Cutter",
-      "H": "Scrappy",
-      "S": "Radiant Malice"
     },
     "kubfu": {
       "0": "Inner Focus",

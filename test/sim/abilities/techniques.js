@@ -35,7 +35,9 @@ describe('Technique abilities', () => {
 			const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
 			for (const name of species.split(' ')) {
 				const mon = Dex.species.get(name);
-				assert.equal(mon.abilities.S, ability);
+				const slot = { clawitzer: 'H', exploud: '0', orbeetle: 'H', starmie: 'H', drifblim: 'H',
+					raichu: '0', toxtricity: '1', zebstrika: '0' }[mon.id] || 'S';
+				assert.equal(mon.abilities[slot], ability);
 				assert(Dex.species.getMovePool(mon.id, true).has(move), name);
 				const errors = validator.validateTeam([{ species: mon.name, ability, moves: [move] }]);
 				assert(!errors, String(errors));

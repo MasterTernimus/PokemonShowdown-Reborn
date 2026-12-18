@@ -56,7 +56,7 @@ describe('Final Void family mechanics and compatibility', () => {
 				const replacement = replacements[row.id];
 				const expectedHolders = replacement ?
 					[] :
-					row.id === 'voidpromise' ?
+					row.id === 'voidguile' ? [] : row.id === 'voidpromise' ?
 						[['clefable', '0']] :
 						row.holders;
 				if (replacement)

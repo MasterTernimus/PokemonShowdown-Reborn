@@ -72,10 +72,9 @@ describe('Latest four approved base-form changes', () => {
 			H: 'Dreepy Vanguard',
 		});
 		assert.deepEqual(Dex.species.get('raichu').abilities, {
-			0: 'Quick Feet',
+			0: 'Thunder God',
 			1: 'Grounding Tail',
 			H: 'Lightning Rod',
-			S: 'Thunder God',
 		});
 		for (const id of [
 			'feraligatrmega',

@@ -2860,8 +2860,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Absorbs Water/Poison for 1/4 HP; drain harms foes; Swalot-Pulse changes Underwater to Murkwater.',
 	},
 	agonyflame: {
-		desc: 'After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move.',
-		shortDesc: 'Fire and Dark hits block healing for 2 turns and have a 30% chance to burn.',
+		desc: 'Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move.',
+		shortDesc: 'Unnerve. Fire and Dark hits block healing for 2 turns and have a 30% burn chance.',
 	},
 	pulseeruption: {
 		desc: "Camerupt-Pulse automatically receives Eruption, Snarl, Shadow Ball, and Earth Power in that order. Full Sturdy: OHKO moves fail, and direct move damage cannot KO it from full HP. On entry, attempts to create or refresh Super-Heated Terrain for 5 turns, respecting normal field restrictions. Skill Swap fails. At Camerupt-Pulse's fixed 1 HP, Sturdy can prevent repeated direct hits; indirect damage and ability bypass remain effective. Field creation or refresh is attempted only once per battle per holder, even if blocked; switching, suppression, revival, or ability changes never reset this use. Camerupt must be at full HP immediately before Pulse Evolution or it faints before its HP is converted to 1.",
@@ -4532,7 +4532,7 @@ AbilityDescriptionOverrides.crystalward = {
 };
 
 AbilityDescriptionOverrides.agonyflame.desc =
-	'After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move.';
+	'Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move.';
 
 AbilityDescriptionOverrides.barbharvest = {
 	shortDesc: 'Suction Cups. Removing Stealth Rock on entry heals 1/8 max HP.',

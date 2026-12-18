@@ -46,7 +46,7 @@ describe('Explicit Kecleon and Drifblim passives', () => {
 					assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove(id), 100), 150);
 			}
 		});
-	it('preserves the Kecleon event slot', () => {
-		assert.equal(Dex.species.get('kecleon').abilities.S, 'Adaptive Cycle');
+	it('moves Adaptive Cycle into Kecleon’s second slot', () => {
+		assert.equal(Dex.species.get('kecleon').abilities[1], 'Adaptive Cycle');
 	});
 });

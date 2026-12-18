@@ -83,13 +83,13 @@ describe('Approved Pincer Punch Fiend and Pickpocket', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 140);
 	});
 
-	it('Kecleon Pickpocket steals on contact while retaining Protean and event slot', () => {
+	it('Pickpocket still works when acquired, while Kecleon now selects Adaptive Cycle', () => {
 		const [p, q] = setup('Pickpocket', 'Kecleon');
 		q.setItem('Leftovers');
 		hit(q, p);
 		assert.equal(p.item, 'leftovers');
 		assert.deepEqual(p.getPassives(), ['protean']);
-		assert.equal(Dex.species.get('kecleon').abilities.S, 'Adaptive Cycle');
-		assert.equal(Dex.species.get('kecleon').abilities[1], 'Pickpocket');
+		assert.equal(Dex.species.get('kecleon').abilities[1], 'Adaptive Cycle');
+		assert(!Object.values(Dex.species.get('kecleon').abilities).includes('Pickpocket'));
 	});
 });

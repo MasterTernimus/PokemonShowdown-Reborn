@@ -31,7 +31,7 @@ describe('Hot Streak and False Salvation', () => {
 	});
 	for (const species of ['Crabominable', 'Scrafty', 'Tauros', 'Tauros-Paldea-Combat', 'Tauros-Paldea-Blaze', 'Tauros-Paldea-Aqua']) {
 		it(species + ' can activate Jackpot with its selected Hot Streak', () => {
-			const ability = Dex.species.get(species).abilities.S;
+			const ability = Dex.species.get(species).abilities[species === 'Scrafty' ? 'S' : species === 'Crabominable' ? '0' : '1'];
 			assert.equal(ability, 'Hot Streak');
 			const [user, foe] = start(ability, false, species);
 			battle.randomChance = (n, d) => (n === 1 && d === 5) || n >= d;

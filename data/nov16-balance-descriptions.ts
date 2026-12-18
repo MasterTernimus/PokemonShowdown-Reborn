@@ -118,7 +118,7 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		"shortDesc": "Special Ghost/Poison HP hits curse once per turn; own KOs heal; Shadow Shield.",
 	},
 	"hellfireeclipse": {
-		"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move.",
+		"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move.",
 		"shortDesc": "Dark Aura + Agony Flame.",
 	},
 	"ultraego": {

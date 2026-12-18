@@ -5072,8 +5072,8 @@ AbilitiesText.pulsefiltration = {
 
 AbilitiesText.agonyflame = {
 	name: 'Agony Flame',
-	desc: 'After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move.',
-	shortDesc: 'Fire and Dark hits block healing for 2 turns and have a 30% chance to burn.',
+	desc: 'Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move.',
+	shortDesc: 'Unnerve. Fire and Dark hits block healing for 2 turns and have a 30% burn chance.',
 };
 
 AbilitiesText.pulseeruption = {
@@ -5642,7 +5642,7 @@ AbilitiesText.crystalward = {
 };
 
 AbilitiesText.agonyflame.desc =
-	'After a Fire or Dark move damages a foe directly, blocks healing for 2 turns and has a 30% chance to burn. Rolls once per damaged foe per move.';
+	'Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move.';
 
 AbilitiesText.barbharvest = {
 	name: 'Mineral Grip',

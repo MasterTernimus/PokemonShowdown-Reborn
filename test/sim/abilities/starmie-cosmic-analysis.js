@@ -16,7 +16,7 @@ describe('Starmie Cosmic Analysis', () => {
 	}
 	it('changes only ordinary Starmie’s lineup', () => {
 		const s = Dex.species.get('starmie');
-		assert.deepEqual(Object.values(s.abilities), ['Cosmic Analysis', 'Misaligned Stars', 'Victory Star', 'Sky Fold']);
+		assert.deepEqual(Object.values(s.abilities), ['Cosmic Analysis', 'Misaligned Stars', 'Sky Fold']);
 		assert.deepEqual(s.passives, ['starlens']);
 		assert.deepEqual(Dex.species.get('starmiemega').passives, ['purepower']);
 		assert.equal(Dex.species.get('starmiemega').abilities[0], 'Astral Core');

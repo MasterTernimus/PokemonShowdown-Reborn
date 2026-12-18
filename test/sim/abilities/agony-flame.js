@@ -39,7 +39,7 @@ describe('Agony Flame', () => {
 		const [p] = setup();
 		assert.deepEqual(p.species.baseStats, { hp: 75, atk: 100, def: 60, spa: 115, spd: 85, spe: 100 });
 		assert.equal(p.species.bst, 535);
-		assert.deepEqual(p.species.abilities, { 0: 'Agony Flame', 1: 'Insomnia', H: 'Unnerve', S: 'World in Ashes' });
+		assert.deepEqual(p.species.abilities, { 0: 'Agony Flame', 1: 'Insomnia', H: 'World in Ashes' });
 		const mega = b.dex.species.get('houndoommega');
 		assert.deepEqual(mega.baseStats, { hp: 75, atk: 100, def: 100, spa: 145, spd: 95, spe: 120 });
 		assert.equal(mega.bst, 635);
@@ -82,18 +82,22 @@ describe('Agony Flame', () => {
 		}
 	});
 	for (const item of ['Lum Berry', 'Rawst Berry'])
-		it('does not re-burn after a native burn consumes ' + item, () => {
+		it('prevents a native burn from being cured by ' + item, () => {
 			const [p, t] = setup(undefined, item);
 			use(p, t, { secondaries: [{ chance: 100, status: 'brn' }] });
-			assert.equal(t.item, '');
-			assert.equal(t.status, '');
+			assert.equal(t.item, b.toID(item));
+			assert.equal(t.status, 'brn');
 			assert.equal(t.volatiles.healblock.duration, 2);
 			assert.equal(b.log.filter(l => l.includes('|-status|') && l.includes('|brn')).length, 1);
 		});
-	it('allows a Berry to cure the ability burn', () => {
+	it('blocks a Berry until the ability is suppressed', () => {
 		const [p, t] = setup(undefined, 'Lum Berry');
 		use(p, t);
 		b.runEvent('Update');
+		assert.equal(t.item, 'lumberry');
+		assert.equal(t.status, 'brn');
+		p.addVolatile('gastroacid');
+		b.eachEvent('Update');
 		assert.equal(t.item, '');
 		assert.equal(t.status, '');
 		assert(t.volatiles.healblock);

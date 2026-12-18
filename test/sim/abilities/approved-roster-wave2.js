@@ -35,7 +35,7 @@ describe('Approved roster follow-up', () => {
 			['Nidoking', 'H', "Royal Onslaught", 'Power Drill'],
 			['Kingler', '1', 'Hyper Cutter', 'Hyper Cutter'], ['Steelix', '1', 'Iron Lash', 'Whiplash'],
 			['Hariyama', '0', 'Grit Grappler', 'Guts'], ['Krookodile', '1', 'Dread Jaw', 'Moxie'],
-			['Beartic', '1', 'Floe Hunter', 'Slush Rush'], ['Escavalier', 'H', 'Lanceguard', 'Shell Armor'],
+			['Beartic', '1', 'Floe Hunter', 'Slush Rush'], ['Escavalier', 'H', 'Ruined Sky', 'Mold Breaker'],
 			['Primarina', 'H', 'Tidal Performer', 'Liquid Voice'], ['Vikavolt', '0', 'Hover Cannon', 'Levitate'],
 			['Vikavolt', 'H', 'Swarm', 'Swarm'], ['Houndstone', 'H', 'Mourning Coat', 'Fluffy'],
 			['Dondozo', '1', 'Dozing Giant', 'Oblivious'], ['Clodsire', '1', 'Quill Reservoir', 'Water Absorb'],

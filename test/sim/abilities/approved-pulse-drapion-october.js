@@ -83,7 +83,7 @@ describe('Approved PULSE forms and Drapion abilities', () => {
 	it('Drapion has its new ordinary abilities and preserves Aevian Toxin', () => {
 		const [drapion] = start('Drapion', 'Battle Armor', ['nightslash']);
 		assert.deepEqual(drapion.species.abilities,
-			{ 0: 'Battle Armor', 1: 'Sniper', H: 'Crushing Venom', S: 'Aevian Toxin' });
+			{ 0: 'Battle Armor', 1: 'Crimson Scorpion', H: 'Crushing Venom', S: 'Aevian Toxin' });
 		assert.deepEqual(drapion.getPassives(), ['poisontouch']);
 	});
 

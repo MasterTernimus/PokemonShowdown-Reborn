@@ -157,10 +157,9 @@ describe('Controlled Fury Anger Point and Raging Heart Inner Focus', () => {
 	});
 	it('preserves exact distribution boundaries and legal selected slots', () => {
 		assert.deepEqual(Dex.species.get('crabominable').abilities, {
-			0: 'Icebreaker',
+			0: 'Hot Streak',
 			1: 'Iron Fist',
 			H: 'Controlled Fury',
-			S: 'Hot Streak',
 		});
 		assert.deepEqual(Dex.species.get('primeape').abilities, {
 			0: 'Vital Spirit',

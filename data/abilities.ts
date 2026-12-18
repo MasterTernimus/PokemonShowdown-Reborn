@@ -24042,6 +24042,7 @@ Abilities.pulsefiltration = {
 };
 
 Abilities.agonyflame = {
+	...Abilities.unnerve,
 	onAnyAfterDamageApplied(damage, target, source, effect) {
 		const holder = this.effectState.target;
 		if (source !== holder || source.isAlly(target) || damage <= 0 || effect.effectType !== 'Move')

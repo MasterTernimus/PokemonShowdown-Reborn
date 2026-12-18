@@ -78,8 +78,7 @@ describe('Approved Rattled Shield Dust and selected replacements', () => {
 		assert.deepEqual(Dex.species.get('drifblim').abilities, {
 			0: 'Windy Surge',
 			1: 'Unburden',
-			H: 'Aftermath',
-			S: 'Sky Fold',
+			H: 'Sky Fold',
 		});
 	});
 	it('adds approved Forretress and all six Rotom forms to Kaboom', () => {

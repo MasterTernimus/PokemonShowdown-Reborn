@@ -16,7 +16,7 @@ describe('Bull Rush on Tauros forms', () => {
 			['Tauros-Paldea-Aqua', 'Thick Fat'],
 		]) {
 			assert.deepEqual(battle.dex.species.get(species).abilities,
-				{ 0: 'Intimidate', 1: 'Rousing Feast', H: hidden, S: 'Hot Streak' });
+				{ 0: 'Intimidate', 1: 'Hot Streak', H: hidden });
 		}
 	});
 

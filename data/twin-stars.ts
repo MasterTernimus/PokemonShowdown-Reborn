@@ -4,8 +4,8 @@ import type { ConditionDataTable } from '../sim/dex-conditions';
 export const StarText = {
 	perfectidol: {
 		name: 'Perfect Idol',
-		shortDesc: 'Dazzling and sound STAB. First sound hit marks a foe to weaken its next attack and heal the ally.',
-		desc: 'Dazzling. Damaging sound moves gain STAB. The first sound hit per entry puts a White Star on one foe for 3 turns. Its next attack against your side deals 30% less to the first target and heals them by 1/8 HP. Delcatty also cures their status. Alluring Voice becomes Starlit Lie. With Final Cut, spent White Stars turn black. If that partner falls, the next star protects the whole side against one attack.',
+		shortDesc: 'Dazzling + Wonder Skin. Sound STAB. First sound hit marks a foe to weaken its next attack.',
+		desc: 'Dazzling + Wonder Skin. Status moves that check accuracy have 50% accuracy and fail on Rainbow. Damaging sound moves gain STAB. The first sound hit per entry puts a White Star on one foe for 3 turns. Its next attack against your side deals 30% less to the first target and heals them by 1/8 HP. Delcatty also cures their status. Alluring Voice becomes Starlit Lie. With Final Cut, spent White Stars turn black. If that partner falls, the next star protects the whole side against one attack.',
 	},
 	finalcut: {
 		name: 'Final Cut',
@@ -86,7 +86,7 @@ export const StarConditions: ConditionDataTable = {
 
 export function installStars(abilities: AbilityDataTable) {
 	abilities.perfectidol = {
-		...abilities.dazzling, ...StarText.perfectidol, num: 34206, rating: 4,
+		...abilities.wonderskin, ...abilities.dazzling, ...StarText.perfectidol, num: 34206, rating: 4,
 		onModifyMove(move) {
 			if (move.flags.sound && move.category !== 'Status') move.forceSTAB = true;
 		},

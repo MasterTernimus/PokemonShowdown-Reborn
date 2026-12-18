@@ -495,14 +495,14 @@ describe('Composite ability cleanup', () => {
 			0: 'Guardian Tide', 1: 'Protean', H: 'Infiltrator', S: 'Battle Bond',
 		});
 		assert.deepEqual(battle.dex.species.get('Delphox').abilities, {
-			0: 'Guardian Flame', 1: 'Magic Guard', H: 'Void Guile', S: 'Predestined End',
+			0: 'Guardian Flame', 1: 'Magic Guard', H: 'Predestined End',
 		});
 	});
 
 	it('should apply the requested species ability replacements and Altaria event slot', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
 		assert.deepEqual(battle.dex.species.get('Scizor').abilities, {
-			0: 'Perfect Construction', 1: 'Technician', H: 'Decoy Pincers', S: 'Pincer Crush',
+			0: 'Perfect Construction', 1: 'Technician', H: 'Pincer Crush',
 		});
 		assert.deepEqual(battle.dex.species.get('Swampert').abilities, {
 			0: 'Dry Skin', 1: 'Regenerator', H: 'Tidal Mastery',

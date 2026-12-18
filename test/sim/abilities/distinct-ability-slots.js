@@ -17,26 +17,19 @@ describe('Distinct ability slots and retained components', () => {
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
 
-	it('Galarian Slowking protects its item and still resists confusion', () => {
-		const [p, q] = start('Slowking-Galar', 'Sticky Hold', undefined, 'Leftovers');
-		assert.equal(Dex.species.get(p.species.id).abilities[1], 'Sticky Hold');
+	it('Galarian Slowking retains confusion protection when using its new second ability', () => {
+		const [p, q] = start('Slowking-Galar', "Witch's Counsel", undefined, 'Leftovers');
+		assert.equal(Dex.species.get(p.species.id).abilities[1], "Witch's Counsel");
 		battle.makeChoices('move splash', 'move knockoff');
-		assert(battle.log.some(line => line.includes('Sticky Hold')));
-		assert.equal(p.item, 'leftovers');
+		assert.equal(p.item, '');
 		assert(!p.addVolatile('confusion', q, Dex.getActiveMove('confuseray')));
 		assert(p.hasAbilityOrPassive('owntempo'));
 	});
 
-	it('Kantonian Raichu has Quick Feet while Thunder God still grants Static', () => {
-		const [p] = start('Raichu', 'Quick Feet');
-		assert.equal(p.species.abilities[0], 'Quick Feet');
-		assert.equal(p.species.abilities.S, 'Thunder God');
-		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 100);
-		p.status = 'brn';
-		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 150);
-		battle.field.terrain = 'electricterrain';
-		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
-		p.setAbility('Thunder God');
+	it('Kantonian Raichu starts with Thunder God including Static', () => {
+		const [p] = start('Raichu', 'Thunder God');
+		assert.equal(p.species.abilities[0], 'Thunder God');
+		assert.equal(p.species.abilities.S, undefined);
 		assert(p.hasAbility('static'));
 	});
 

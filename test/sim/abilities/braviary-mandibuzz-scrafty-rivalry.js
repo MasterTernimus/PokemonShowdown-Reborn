@@ -35,7 +35,7 @@ describe('Explicit Braviary, Mandibuzz and Scrafty Rivalry passives', () => {
 	it('gives non-Mega Mightyena Rivalry while preserving selected slots and both Megas', () => {
 		for (const id of ['mightyena', 'mightyenagrim', 'mightyenadeso']) {
 			assert.deepEqual(Dex.species.get(id).passives, ['rivalry']);
-			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Stakeout', S: 'Cornered Instinct' });
+			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Cornered Instinct' });
 		}
 		for (const id of ['mightyenamega', 'mightyenamegagrim']) {
 			assert.deepEqual(Dex.species.get(id).passives, ['darkaura']);

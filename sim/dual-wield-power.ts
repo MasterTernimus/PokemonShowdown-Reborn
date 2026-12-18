@@ -73,6 +73,10 @@ export const DualWieldFinalDamageHooks = new Set([
 	'pastelveil', 'queenlymajesty', 'rkssystem', 'sniper', 'tintedlens', 'prismwings', 'spentforce', 'venomignition',
 	'patientmarksman', 'guidinggallop', 'crushingdepths', 'pastelsanctuary',
 	'witchbeasttamer', 'froststalker',
+	// Family effects apply at damage time only. Their shared bonuses do not also power up Dual Wield.
+	'sirius', 'hellfireeclipse', 'omenedge', 'divineintervention', 'soulcremation', 'astralwitchcraft',
+	'falsememories', 'predestinedend', 'merchantofdeath', 'worldinashes', 'bloodstainedsmile',
+	'patchworkheart', 'crimsonscorpion',
 	'convergence', 'limitless', 'malevolentshrine', 'insight', 'coldlogic', 'frameperfect', 'signaturedrive',
 ]);
 export function dualWieldFinalDamageBoost(

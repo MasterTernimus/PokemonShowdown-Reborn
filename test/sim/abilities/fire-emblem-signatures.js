@@ -42,7 +42,7 @@ describe('Approved Fire Emblem signatures', () => {
 		for (let old of require('../../../artifacts/fire-emblem/before.json')) {
 			old = require('./passive-approval-overlays').snapshot(old);
 			const s = Dex.species.get(old.id);
-			assert.deepEqual(s.abilities, { ...old.abilities, ...slots[old.id] }, old.id);
+			assert.deepEqual(s.abilities, require('./passive-approval-overlays').abilities(old.id, { ...old.abilities, ...slots[old.id] }), old.id);
 			assert.deepEqual(
 				s.passives,
 				{

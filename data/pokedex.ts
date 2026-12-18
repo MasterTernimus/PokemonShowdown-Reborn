@@ -25952,3 +25952,30 @@ for (const [id, species] of Object.entries(Pokedex)) {
 		species.abilities = { ...species.abilities, S: 'Patchwork Heart' };
 	}
 }
+
+// Apply after event assignments and form copies so each form keeps its own other slots.
+const promotedEvents = {
+	0: [
+		'raichu', 'exploud', 'zebstrika', 'gothorita', 'meowsticf', 'crabominable', 'mimikyu',
+		'mimikyubusted', 'guzzlord', 'drednaw',
+	],
+	1: [
+		'ninetales', 'ninetalesalt', 'tauros', 'taurospaldeacombat', 'taurospaldeablaze',
+		'taurospaldeaaqua', 'slowkinggalar', 'kecleon', 'banette', 'throh', 'zoroarkhisui', 'doublade',
+		'heliolisk', 'zygarde', 'zygarde10', 'zeraora', 'toxtricity', 'sirfetchd', 'zamazenta',
+		'sneasler',
+	],
+	H: [
+		'sandslash', 'sandslashalt', 'starmie', 'scizor', 'houndoom', 'houndoomvoid', 'mightyena',
+		'mightyenagrim', 'mightyenadeso', 'delcatty', 'grumpig', 'drifblim', 'escavalier',
+		'stunfiskgalar', 'delphox', 'clawitzer', 'hoopa', 'orbeetle',
+	],
+};
+for (const [slot, ids] of Object.entries(promotedEvents)) {
+	for (const id of ids) {
+		const species = Pokedex[id as ID];
+		const { S, ...abilities } = species.abilities!;
+		if (!S) throw new Error(`Missing event ability on ${id}`);
+		species.abilities = { ...abilities, [slot]: S };
+	}
+}

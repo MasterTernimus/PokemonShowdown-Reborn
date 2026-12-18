@@ -77,7 +77,7 @@ describe('Mega Scizor Iron Vise rework', () => {
 		assert.equal(q.boosts.atk, -1);
 	});
 	it('defaults base Scizor to Construction', () => {
-		assert.deepEqual(Dex.species.get('scizor').abilities, { 0: 'Perfect Construction', 1: 'Technician', H: 'Decoy Pincers', S: 'Pincer Crush' });
+		assert.deepEqual(Dex.species.get('scizor').abilities, { 0: 'Perfect Construction', 1: 'Technician', H: 'Pincer Crush' });
 		assert.deepEqual(Dex.species.get('scizor').passives, ['lightweightswarm']);
 	});
 });

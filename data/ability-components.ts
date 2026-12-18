@@ -1127,7 +1127,8 @@ AbilityComponents.ironvise.push('perfectconstruction');
 AbilityComponents.radiantmalice = ['illuminate'];
 AbilityComponents.cloakweave = ['overcoat'];
 AbilityComponents.gildedgrace = ['technician'];
-AbilityComponents.perfectidol = ['dazzling'];
+AbilityComponents.perfectidol = ['dazzling', 'wonderskin'];
+AbilityComponents.agonyflame = ['unnerve'];
 AbilityComponents.finalcut = ['infiltrator'];
 AbilityComponents.fortressshell = ['waterbarrage', 'stalwart', 'friendguard'];
 

@@ -45,7 +45,7 @@ describe('Both approved 510 BST Stunfisk kits', () => {
 				'stunfiskgalar',
 				[109, 95, 109, 66, 99, 32],
 				'suctioncups',
-				{ 0: 'Iron Clamp', 1: 'Baited Counter', S: 'Adaptive Cycle' },
+				{ 0: 'Iron Clamp', 1: 'Baited Counter', H: 'Adaptive Cycle' },
 			],
 		]) {
 			const p = Dex.species.get(id);

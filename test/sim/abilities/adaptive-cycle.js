@@ -169,9 +169,9 @@ describe('Adaptive Cycle', () => {
 		battle.actions.runMove('tackle', p, 1);
 		assert.equal(foe.hp, protectedHP);
 	});
-	it('registers a separate event slot and legal Recover on the three remaining recipients without Mimicry', () => {
+	it('keeps Adaptive Cycle and Recover available on all three recipients', () => {
 		for (const species of ['Kecleon', 'Stunfisk', 'Stunfisk-Galar']) {
-			assert.equal(Dex.species.get(species).abilities.S, 'Adaptive Cycle');
+			assert.equal(Dex.species.get(species).abilities[species === 'Kecleon' ? '1' : species === 'Stunfisk' ? 'S' : 'H'], 'Adaptive Cycle');
 			const set = {
 				species,
 				ability: 'Adaptive Cycle',
