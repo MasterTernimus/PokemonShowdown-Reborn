@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d25ee3c1a767d3862a3efcbba50ee4f1ae716f94df942cfa889bc1bb95bb8b68",
-  "packageManifestSHA256": "fd8c5850958e650245e1d9046815949433f69920f0e9f7ae0650f76f925bb04e",
-  "mechanicsSHA256": "ff22dfffe006384e8788a728a26d15bc089b39192c2b32bfc9bd005a30d5b055",
+  "packageEngineRevision": "80500f1412cabbaaa775dc81ace1480a63f3e210170c2e4f4030d3e96ef638cd",
+  "packageManifestSHA256": "e9efb9de67658f76e8fb41e44df9c5b74b8e97c2ad75d9ac90c0d613a7c36e64",
+  "mechanicsSHA256": "553dc3bac728add90ba586b04d76052743c2e838cbef404f57cd7882ae57511b",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,7 +11,7 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "b8e991abdc0cbe9de87e42b02053c7463ea757600ddf0a3addee0824517c7310"
+      "sha256": "39d8bd1d5e9ccd7c01cd6e3c503bb6cb478d8a495f6046be174df677c52057eb"
     },
     {
       "file": "dist/data/ability-components.js",
@@ -19,7 +19,7 @@
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "662cc04c1929516fb9a50bc7d0a4e73877e575f0da8a57c1b5d31fc1fb0c83d8"
+      "sha256": "58c2e295803f4c26ab656223f4646b3c2f1cf8f85e7043425ef1f4fd5d2baaf6"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -887,7 +887,7 @@
     },
     {
       "file": "dist/data/queued-abilities-approved.js",
-      "sha256": "deaf11798fae1b3c9c7ed8c702836a7c33d549497df83976dff8eab56628aac2"
+      "sha256": "70cb2378a9485b6f43436a431a531001f1fff4e3a8379b09afc22990f4661200"
     },
     {
       "file": "dist/data/raging-crowns-approved.js",
@@ -1083,7 +1083,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "51b369a69d846fa5bd9db0e02c70351dfb592273433534d98a28a279b11e5c35"
+      "sha256": "ea742376f9520782297e30379d31707019ea9c00f162e96ab97610e43e6a33ef"
     },
     {
       "file": "dist/data/spirit-contracts.js",
@@ -1151,7 +1151,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "0f0e703bc30f0ce51dc321565d534f967d97863bc90c79c35597e751a501bfce"
+      "sha256": "21236e03de594d80b4a803b933d1c8a98161db0ea00f7e113fa38ad1bc1cc248"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1530,7 +1530,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "0af28dda6655a8a749203e573ed021e3d6599332c1f0021aaf1d87a3f001284b",
+      "sha256": "4e5b217b4bacfda046f40221b274ce3cf449edbf12f5a9414b59d5d343aa0101",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
