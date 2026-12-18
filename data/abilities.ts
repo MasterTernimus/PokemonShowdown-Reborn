@@ -2085,13 +2085,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10355,
 	},
 	terragift: {
-		onBasePowerPriority: 22,
-		onBasePower(basePower, attacker, defender, move) {
-			if (this.effect.id === 'terragift')
-				return this.dex.abilities
-					.get('proficient')
-					.onBasePower?.call(this, basePower, attacker, defender, move);
-		},
 		onStart(pokemon) {
 			revealOpposingIllusions(this, pokemon);
 			return this.dex.abilities.get('hospitality').onStart?.call(this, pokemon);
@@ -2747,12 +2740,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10340,
 	},
 	nobleconduit: {
-		onModifyAtkPriority: 5,
-		onModifyAtk(atk, pokemon, target, move) {
-			return this.dex.abilities
-				.get('solarpower')
-				.onModifyAtk?.call(this, atk, pokemon, target, move);
-		},
 		onBasePowerPriority: 22,
 		onBasePower(basePower, attacker, defender, move) {
 			return this.dex.abilities
@@ -2764,15 +2751,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			return this.dex.abilities
 				.get('battery')
 				.onAllyBasePower?.call(this, basePower, attacker, defender, move);
-		},
-		onModifySpAPriority: 5,
-		onModifySpA(spa, pokemon, target, move) {
-			return this.dex.abilities
-				.get('solarpower')
-				.onModifySpA?.call(this, spa, pokemon, target, move);
-		},
-		onResidual(pokemon) {
-			this.dex.abilities.get('solarpower').onResidual?.call(this, pokemon);
 		},
 		onDamagingHitOrder: 1,
 		onDamagingHit(damage, target, source, move) {
@@ -27023,6 +27001,7 @@ Abilities.flyingstab = {
 		if (move.type === 'Flying' && !source.hasType('Flying')) return 1.5;
 	},
 };
+Abilities.blazingtempo.onModifySTAB = Abilities.flyingstab.onModifySTAB;
 composeSelectedAbility(Abilities, 'blazemastery', ['striker', 'flyingstab', 'flamebody']);
 Abilities.blazemastery.shortDesc = 'Striker + Flying STAB + Flame Body.';
 Abilities.blazemastery.desc = 'Includes Striker, grants Flying-type moves STAB, and burns an attacker that makes contact, subject to Flame Body’s usual immunities.';

@@ -68,8 +68,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Opposing status moves that check accuracy have 50% base accuracy.",
 	},
 	"nobleconduit": {
-		"desc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain. Allies' special moves have 1.3x power. In effective sun, Attack and Sp. Atk are 1.5x and it loses 1/8 max HP each turn. Cold Eclipse disables both effects. A contact attacker that knocks it out loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
-		"shortDesc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain.",
+		"desc": "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain. Allies' special moves have 1.3x power. A contact attacker that knocks it out loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
+		"shortDesc": "Battery + Aftermath. Boosts special moves and punishes contact KOs.",
 	},
 	"crueltag": {
 		"desc": "Prevents opposing Pokemon from choosing to switch out, unless they are holding a Shed Shell, are a Ghost type, or also have this Ability. On Haunted Field, it reveals foes' held items on entry. This Ability cannot be suppressed. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Sleeping foes, including Comatose users, lose 1/8 max HP each turn. Disabled on Rainbow Field.",

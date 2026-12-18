@@ -45,6 +45,20 @@ describe('Custom learnset cleanup', () => {
 	};
 	const removals = { ...CustomLearnsetRemovals, ...requestedRemovals };
 
+	it('limits Boomburst and Shell Smash without removing other setup or priority moves', () => {
+		for (const id of ['politoed', 'primarina']) {
+			assert.false(canLearn(id, 'boomburst'));
+			assert(canLearn(id, 'hypervoice'));
+			assert(canLearn(id, 'sparklingaria'));
+		}
+		assert.false(canLearn('kommoo', 'shellsmash'));
+		assert(canLearn('kommoo', 'clangoroussoul'));
+		assert(canLearn('kommoo', 'boomburst'));
+		assert(canLearn('torterra', 'shellsmash'));
+		for (const id of ['obstagoon', 'miltank']) assert(canLearn(id, 'extremespeed'));
+		assert(canLearn('cyclizar', 'shiftgear'));
+	});
+
 	function canLearn(species, move) {
 		return Dex.species.getFullLearnset(species).some(data => data.learnset[move]?.length);
 	}

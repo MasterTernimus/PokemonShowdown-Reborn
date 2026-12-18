@@ -19,6 +19,16 @@ describe('Starter Mega pressure', () => {
 		for (const mon of battle.getAllActive()) mon.maxhp = mon.baseMaxhp = mon.hp = 16000;
 		return [holder, battle.p2.active[0], battle.p1.active[1]];
 	}
+	it('Mega Blaziken gets Flying STAB once for physical and special moves', () => {
+		const [p, t] = setup('Blaziken', 'Blazikenite');
+		assert(p.hasAbility('flyingstab'));
+		const stab = (id, multiplier) => battle.runEvent('ModifySTAB', p, t, Dex.getActiveMove(id), multiplier);
+		assert.equal(stab('bravebird', 1), 1.5);
+		assert.equal(stab('airslash', 1), 1.5);
+		assert.equal(stab('earthquake', 1), 1);
+		p.setType('Flying');
+		assert.equal(stab('bravebird', 1.5), 1.5);
+	});
 	function attack(p, t, id, overrides) {
 		const move = Object.assign(Dex.getActiveMove(id), { accuracy: true, willCrit: false, secondaries: null }, overrides);
 		battle.actions.useMove(move, p, { target: t });

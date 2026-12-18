@@ -5,7 +5,7 @@ let battle;
 const composites = require('./starter-proficient-ids.json');
 // Later starter reworks moved the generic boost to species passives. These
 // selected abilities retain an explicit Proficient component.
-const retained = new Set(['terragift', 'fallenstar']);
+const retained = new Set(['fallenstar']);
 function setup(ability) {
 	battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 		[{ species: 'Mew', ability, moves: ['psychic', 'splash'] }],

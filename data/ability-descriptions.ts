@@ -265,9 +265,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: '1.5x power for moves at 60 power or less (80 on Factory); Prevents and cures sleep.',
 	},
 	terragift: {
-		desc: "On entry, heals each adjacent ally by 1/4 of that ally's max HP. When attacking, ignores the target's Defense, Sp. Def and evasion stages. When defending, ignores the attacker's Attack, Defense, Sp. Atk and accuracy stages. Reveals opposing Illusions on entry. Same-type moves have 1.3x power.",
-		shortDesc:
-			'Entry heals allies and reveals Illusions; ignores foe stat changes; 1.3x same-type power.',
+		desc: "On entry, heals each adjacent ally by 1/4 of that ally's max HP. When attacking, ignores the target's Defense, Sp. Def and evasion stages. When defending, ignores the attacker's Attack, Defense, Sp. Atk and accuracy stages. Reveals opposing Illusions on entry.",
+		shortDesc: "Hospitality + Unaware. Reveals opposing Illusions.",
 	},
 	precision: {
 		desc: 'Super-effective moves used by it cannot miss and have an increased critical-hit ratio.',
@@ -375,9 +374,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Recoil/crash and explosion moves have 1.2x power; No move recoil except Struggle; Halves Water/Ice attacking stats; prevents freeze; field defenses.',
 	},
 	nobleconduit: {
-		desc: "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain. Allies' special moves have 1.3x power. In effective sun, Attack and Sp. Atk are 1.5x and it loses 1/8 max HP each turn. Cold Eclipse disables both effects. A contact attacker that knocks it out loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
-		shortDesc:
-			"Boosts its own and allies' special moves; Sun: 1.5x Attack and Sp. Atk, loses 1/8 HP per turn; disabled on Cold Eclipse; Contact KO costs attacker 1/4 HP (1/2 on Corrosive Mist).",
+		desc: "Special moves have 1.3x power, with a further 1.5x boost on Electric Terrain. Allies' special moves have 1.3x power. A contact attacker that knocks it out loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
+		shortDesc: "Battery + Aftermath. Boosts special moves and punishes contact KOs.",
 	},
 	dancer: {
 		desc: 'After another Pokemon uses a dance move, it uses the same move. The copied move is subject to all effects that can prevent a move from being executed. A move used through this Ability cannot be copied again by other Pokemon with this Ability.',
@@ -2049,9 +2047,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'1.3x same-type power; airborne; No indirect damage; reflects status moves; field entry boosts.',
 	},
 	blazingtempo: {
-		desc: "Gains +1 Speed at the end of each full turn it spends active. Same-type moves have 1.3x power. Kicking moves have 1.4x power. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Gains +1 Speed at the end of each eligible turn; same-type moves have 1.3x power and kicking moves have 1.4x power. Prevents freezing and Accuracy drops, and ignores the target's evasiveness. Magma Armor and Keen Eye also retain their field effects.",
-		shortDesc:
-			'+1 Speed after each full active turn; Same-type moves have 1.3x power; Kicks have 1.4x power; Halves Water/Ice attacking stats; prevents freeze; field defenses; No opposing accuracy drops; ignores evasion; reveals Illusions.',
+		desc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
+		shortDesc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
 	},
 	ragingcurrent: {
 		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move. Same-type moves have 1.3x power. Water Veil and its burn immunity are removed.',
@@ -3769,9 +3766,8 @@ Object.assign(AbilityDescriptionOverrides, {
 	},
 
 	blazingtempo: {
-		desc: "Gains +1 Speed at the end of each full turn it spends active. Kicking moves have 1.4x power. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def. Prevents other Pokemon's accuracy drops and ignores evasion boosts. Reveals opposing Illusions on activation. Mirror Arena entry gives +1 accuracy and Laser Focus. Gains +1 Speed at the end of each eligible turn; kicking moves have 1.4x power. Prevents freezing and Accuracy drops, and ignores the target's evasiveness. Magma Armor and Keen Eye also retain their field effects.",
-		shortDesc:
-			'+1 Speed after each full active turn; kicks have 1.4x power; field defenses; reveals Illusions.',
+		desc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
+		shortDesc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
 	},
 	burningspirit: {
 		desc: "Heals 1/16 max HP each turn. Copies foes' positive stat changes after their move, entry or transformation, and at turn end. Copied changes do not loop between users. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",

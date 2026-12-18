@@ -860,8 +860,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	nobleconduit: {
 		name: 'Noble Conduit',
-		desc: "This Pokemon has Battery, Solar Power, and Aftermath's effects.",
-		shortDesc: 'Battery + Solar Power + Aftermath.',
+		desc: 'Battery + Aftermath. Boosts special moves and punishes contact KOs.',
+		shortDesc: 'Battery + Aftermath. Boosts special moves and punishes contact KOs.',
 	},
 	nobledance: {
 		name: 'Noble Dance',
@@ -3840,8 +3840,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	terragift: {
 		name: 'Terra Gift',
-		desc: "This Pokemon has Hospitality, Unaware, and Proficient's effects. On activation, reveals all opposing active Illusions, including itemless foes; this is not a continuous effect.",
-		shortDesc: 'Reveals opposing Illusions on activation; Hospitality + Unaware + Proficient.',
+		desc: 'Hospitality + Unaware. Reveals opposing Illusions.',
+		shortDesc: 'Hospitality + Unaware. Reveals opposing Illusions.',
 	},
 	burningrage: {
 		name: 'Burning Rage',
@@ -3886,8 +3886,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	blazingtempo: {
 		name: 'Blazing Tempo',
-		desc: "Speed Boost + Proficient + Striker + Magma Armor + Keen Eye. Gains +1 Speed at the end of each eligible turn; same-type moves have 1.3x power and kicking moves have 1.4x power. Prevents freezing and Accuracy drops, and ignores the target's evasiveness. Magma Armor and Keen Eye also retain their field effects.",
-		shortDesc: 'Speed Boost + Proficient + Striker + Magma Armor + Keen Eye.',
+		desc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
+		shortDesc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
 	},
 	ragingcurrent: {
 		name: 'Raging Current',

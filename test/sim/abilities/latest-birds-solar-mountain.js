@@ -46,9 +46,22 @@ describe('Approved birds, Solar Power, Iron Mountain and Mega Banette', () => {
 		assert.equal(p.status, '');
 		assert.equal(p.hp, 2400);
 	});
+	for (const species of ['Electrode', 'Electrode-Hisui']) {
+		it(species + ' keeps Battery and Aftermath without Solar Power or sun recoil', () => {
+			const [p, q] = setup(species, 'Noble Conduit');
+			assert(p.hasAbility('battery') && p.hasAbility('aftermath'));
+			assert(!p.hasAbility('solarpower'));
+			b.field.setWeather('sunnyday', p);
+			const move = Dex.getActiveMove('psychic');
+			assert.equal(b.runEvent('ModifyAtk', p, q, move, 100), 100);
+			assert.equal(b.runEvent('ModifySpA', p, q, move, 100), 100);
+			assert.equal(b.runEvent('BasePower', p, q, move, 100), 130);
+			b.fieldEvent('Residual');
+			assert.equal(p.hp, p.maxhp);
+		});
+	}
 	for (const [species, ability] of [
 		['Mew', 'Solar Power'],
-		['Mew', 'Noble Conduit'],
 		['Mew', 'Summer Renewal'],
 		['Houndoom-Mega', 'Hellfire Eclipse'],
 		['Houndoom-Mega', 'Solar Power'],

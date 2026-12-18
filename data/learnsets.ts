@@ -83160,7 +83160,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	primarina: {
 		learnset: {
-			boomburst: ["9M"],
 			acrobatics: ["9M", "8M", "7M"],
 			alluringvoice: ["9M"],
 			amnesia: ["9M", "8M"],
@@ -88684,7 +88683,6 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
          secretpower: ["9M"], 
          seismictoss: ["9M"], 
 			shadowclaw: ["9M", "8M", "7M"],
-         shellsmash: ["9L1"], 
 			shockwave: ["9L1", "7T"],
 			skyuppercut: ["9L45", "7L1"],
 			sleeptalk: ["9M", "8M", "7M"],
@@ -113239,7 +113237,7 @@ for (const id of ['typhlosion', 'typhlosionhisui'] as const) {
 }
 
 // Explicit regular Politoed and Hitmonchan additions; regional forms keep their own lists.
-for (const [id, moves] of Object.entries({politoed:['sparklingaria','boomburst','alluringvoice'],hitmonchan:['meteormash','shadowpunch','suckerpunch']})) {
+for (const [id, moves] of Object.entries({politoed:['sparklingaria','alluringvoice'],hitmonchan:['meteormash','shadowpunch','suckerpunch']})) {
  for (const move of moves) Learnsets[id as ID].learnset![move as ID] = [...new Set([...(Learnsets[id as ID].learnset![move as ID] || []), '9M' as const])];
 }
 

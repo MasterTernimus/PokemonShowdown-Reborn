@@ -62,12 +62,14 @@ describe('Torterra and Torterra-Mega-Y', () => {
 		assert.equal(battle.runEvent('SourceModifyDamage', torterra, battle.p2.active[0], incoming, 100), 90);
 	});
 
-	it('removes Solid Rock from Terra Legacy', () => {
+	it('keeps Hospitality and Unaware without Solid Rock or Proficient on Terra Legacy', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Torterra', ability: 'Terra Legacy', moves: ['splash'] },
 		], [{ species: 'Mew', moves: ['splash'] }]]);
 		battle.makeChoices('team 1', 'team 1');
 		assert(!battle.p1.active[0].hasAbility('solidrock'));
-		assert(battle.p1.active[0].hasAbility('proficient'));
+		assert(!battle.p1.active[0].hasAbility('proficient'));
+		assert(battle.p1.active[0].hasAbility('hospitality'));
+		assert(battle.p1.active[0].hasAbility('unaware'));
 	});
 });

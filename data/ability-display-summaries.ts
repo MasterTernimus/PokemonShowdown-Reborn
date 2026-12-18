@@ -51,7 +51,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	doublestrike:
 		'Maximizes multi-hit counts; 1.5x weak-move and 1.4x punching power, stacking when both apply.',
 	spinfiend: '1.5x power for moves at 60 power or less (80 on Factory); Prevents and cures sleep.',
-	terragift: 'Same-type moves gain 1.3x power.',
+	terragift: 'Hospitality + Unaware. Reveals opposing Illusions.',
 	seafiend: 'Contact damage; doubled Water attacking stats; Fire/burn/weather protection.',
 	hisuianoath: 'Combines the listed abilities.',
 	aevianoath: 'Combines the listed abilities.',
@@ -69,7 +69,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	aevianglacier: 'Transforms Turtonator on entry.',
 	aevianbolt: 'Transforms Druddigon on entry.',
 	hisuianresolve: 'No move recoil except Struggle; field defenses.',
-	nobleconduit: 'Combines the listed abilities.',
+	nobleconduit: 'Battery + Aftermath. Boosts special moves and punishes contact KOs.',
 	nobledance: 'Entry heals adjacent allies by 1/4 HP; No confusion or Intimidate Attack drop.',
 	noblearmor: 'Field defenses; no hail damage.',
 	noblerider: 'Double Speed in rain and water fields; Moves ignore bypassable abilities.',
@@ -321,8 +321,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	shadowcurrent: 'Changes type before attacks; boosts weak moves; scouts threats.',
 	astralwitchcraft:
 		'1.3x same-type power; No indirect damage; reflects status moves; field entry boosts.',
-	blazingtempo:
-		'+1 Speed after each full active turn; Same-type moves have 1.3x power; Kicks have 1.4x power; field defenses; reveals Illusions.',
+	blazingtempo: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
 	ragingcurrent: 'Combines the listed abilities.',
 	toxicbloom: 'Verdant Monarch; all moves have 1.1x accuracy.',
 	siegelauncher: November16BalanceDescriptions.siegelauncher.shortDesc,
@@ -601,8 +600,7 @@ Object.assign(AbilityDisplaySummaries, {
 	sunsovereign: 'Eight-turn sun + Blazing Monarch; all moves have 1.1x accuracy.',
 	burningcrown: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 
-	blazingtempo:
-		'+1 Speed after each full active turn; kicks have 1.4x power; field defenses; reveals Illusions.',
+	blazingtempo: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
 	burningspirit: 'Combines the listed abilities.',
 	heartofthefurnace: November16BalanceDescriptions.heartofthefurnace.shortDesc,
 	astralwitchcraft: 'No indirect damage; reflects status moves; field entry boosts.',

@@ -775,8 +775,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Hydra Bond + Regenerator.",
 	},
 	"terragift": {
-		"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. Same-type moves have 1.3x power.",
-		"shortDesc": "Same-type moves gain 1.3x power.",
+		"desc": "On entry, heals each adjacent ally by 1/4 of that ally's max HP. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry.",
+		"shortDesc": "Hospitality + Unaware. Reveals opposing Illusions.",
 	},
 	alchemistsurge: FlygonMeowsticText.alchemistsurge,
 	alchemistsight: FlygonMeowsticText.alchemistsight,

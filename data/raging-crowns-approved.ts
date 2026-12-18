@@ -271,7 +271,7 @@ export const RagingCrownComponents = {
 
 	crosswire: ['ironfist', 'innerfocus'],
 	verdantdrake: ['regenerator', 'infiltrator'],
-	blazingtempo: ['earlybird'],
+	blazingtempo: ['earlybird', 'flyingstab'],
 	ragingcurrent: ['dryskin', 'damp'],
 	wisecounsel: ['innerfocus', 'guardianpresence'],
 };
@@ -396,8 +396,8 @@ export const RagingCrownDescriptions = {
 		desc: 'Switching heals 1/3 max HP. Moves bypass Substitute, Reflect, Light Screen, Aurora Veil, Safeguard and Mist. Mega Sceptile banks Canopy with Grass or slicing moves that damage opposing HP. The first heals 1/16 max HP, the second readies Canopy, and the third heals the active teammate with the lowest HP percentage by 1/4 (including Sceptile). Charges survive switching.',
 	},
 	blazingtempo: {
-		shortDesc: 'Early Bird. Fire, Fighting and kick hits clear Spikes once per entry and build Footwork.',
-		desc: 'Early Bird halves sleep duration. Fire and Fighting attacks, physical or special, and kicks of any type qualify. Once per entry, damaging a foe or its Substitute clears one layer of Spikes with Flare Step. Footwork counts each foe whose HP is damaged once per move. The first heals 1/16 max HP, the second readies Footwork, and the next qualifying attack that hits heals 1/8 max HP and reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.',
+		shortDesc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
+		desc: 'Flying moves gain STAB. Early Bird halves sleep duration. Fire and Fighting attacks, physical or special, and kicks of any type qualify. Once per entry, damaging a foe or its Substitute clears one layer of Spikes with Flare Step. Footwork counts each foe whose HP is damaged once per move. The first heals 1/16 max HP, the second readies Footwork, and the next qualifying attack that hits heals 1/8 max HP and reduces the next opposing physical hit by 35%. Switching banks charges but clears the guard.',
 	},
 	ragingcurrent: {
 		shortDesc: 'Dry Skin + Damp. Third Water/Ground hit sets Mist and halves one super-effective hit on your side.',
