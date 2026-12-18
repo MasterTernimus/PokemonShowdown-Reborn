@@ -51,9 +51,8 @@ describe('Garchomp Void Wrath and scoped Gardevoir Void Veil', () => {
 		});
 		assert.deepEqual(Dex.species.get('gardevoir').abilities, {
 			0: 'Trace',
-			1: 'Dream Guardian',
+			1: 'Sky Fold',
 			H: 'Void Veil',
-			S: 'Sky Fold',
 		});
 		assert.deepEqual(
 			Dex.species

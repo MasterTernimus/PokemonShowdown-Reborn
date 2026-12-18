@@ -119,7 +119,7 @@ describe('Soul Cremation', () => {
 		assert.equal(p.boosts.spd, 1);
 	});
 	for (const [species, ability, heals] of [
-		['Chandelure', 'Flame Body', false],
+		['Chandelure', 'World in Ashes', false],
 		['Chandelure', 'World in Ashes', false],
 		['Chandelure', 'Soul Siphon', true],
 		['Chandelure', 'Soul Fire', false],

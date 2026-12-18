@@ -55,7 +55,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	tyrantdomain: ['tyrantstream', 'supremeoverlord'],
 	tyrantstream: ['sandstream'],
 	auroradomain: ['auroracurrent', 'refrigerate'],
-	royalscales: ['mutableflesh', 'swiftswim', 'dragonize'],
+	royalscales: ['prismscale'],
 	aeviandream: ['baddreams', 'shedskin', 'toughclaws'],
 	wingedwraith: ['infiltrator', 'merciless'],
 	toxicsink: ['effectspore', 'invigorate'],
@@ -241,7 +241,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	hardyskin: ['dryskin', 'vitalspirit', 'moxie'],
 	noseformation: ['elevate'],
 	perfectego: ['ultraego'],
-	prismscale: ['friendguard', 'swiftswim'],
+	prismscale: ['friendguard', 'swiftswim', 'mutableflesh'],
 	queensguard: ['contrary', 'shedskin', 'intimidate', 'infiltrator', 'proficient'],
 	rainsovereign: ['drizzle'],
 	riotamp: ['galvanize', 'resonanceforce', 'voltabsorb'],
@@ -767,7 +767,10 @@ AbilityComponents.wintersmalice = ['refrigerate', 'berserk', 'cursedbody'];
 
 AbilityComponents.bloomingsun = ['flowerveil'];
 AbilityComponents.skywarden = ['windrider'];
-AbilityComponents.steelwingescort = ['swornduty'];
+AbilityComponents.steelwingescort = ['swornduty', 'pressure'];
+AbilityComponents.holycow = ['thickfat'];
+AbilityComponents.mimecraft = ['technician'];
+AbilityComponents.frozenpromise = ['icebody'];
 AbilityComponents.soulreaver = ['infiltrator'];
 AbilityComponents.wickedsnare = ['intimidate'];
 AbilityComponents.sweetsanctuary = ['ripen'];
@@ -1147,7 +1150,7 @@ for (const id of ['argentdevotion']) AbilityComponents[id].push('skyfold');
 AbilityComponents.merchantofdeath = ['frisk'];
 AbilityComponents.worldinashes = ['infiltrator'];
 AbilityComponents.bloodstainedsmile = ['superluck'];
-AbilityComponents.witchbeasttamer = ['unnerve'];
+AbilityComponents.witchbeasttamer = ['unnerve', 'pressure'];
 AbilityComponents.soulcremation.push('worldinashes');
 AbilityComponents.hellfireeclipse.push('worldinashes');
 AbilityComponents.sirius.push('bloodstainedsmile');
@@ -1161,7 +1164,7 @@ AbilityComponents.bakedbliss.push('ripen');
 AbilityComponents.auroradomain.push('frozenpromise');
 Object.assign(AbilityComponents, {
 	patchworkheart: ['opportunist'], crimsonscorpion: ['sniper', 'longreach'],
-	endlesspursuit: ['sturdy'], hollowhero: ['innerfocus'], frozendevotion: ['icebody'],
+	endlesspursuit: ['sturdy', 'misalignedstars'], hollowhero: ['innerfocus'], frozendevotion: ['icebody'],
 	emptylibrary: ['telepathy'], brokensanctuary: ['battlearmor'], witchscounsel: ['forewarn'],
 	unconditionallove: ['infiltrator'], drunkenmaster: ['owntempo'], emergencybattery: ['cheekpouch'],
 	lastspring: ['naturalcure'], kingscurse: ['mummy'],

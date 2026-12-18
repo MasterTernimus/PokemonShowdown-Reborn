@@ -168,7 +168,7 @@ describe('Rejuvenation move migration and retained abilities', () => {
 			assert.deepEqual(current.passives, require('./passive-approval-overlays').current(old.id, expectedPassives), old.id);
 		}
 		assert.equal(removed, 21);
-		assert.equal(Dex.species.get('chandelure').abilities.S, 'Soul Fire');
+		assert.equal(Dex.species.get('chandelure').abilities[1], 'Soul Fire');
 	});
 	it('retains Venams Kiss inside Sirius after the approved Rival Malice migration', () => {
 		assert.deepEqual(Dex.species.get('sevipermega').passives, ['rivalmalice']);

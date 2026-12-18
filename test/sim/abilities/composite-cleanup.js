@@ -259,8 +259,7 @@ describe('Composite ability cleanup', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
 		const base = {
 			0: 'Competitive',
-			1: 'Imperial Legacy',
-			S: 'Hollow Hero',
+			1: 'Hollow Hero',
 			H: 'Royal Decree',
 		};
 		assert.deepEqual(battle.dex.species.get('Empoleon').abilities, base);
@@ -511,7 +510,7 @@ describe('Composite ability cleanup', () => {
 			0: 'Adaptability', 1: 'Swift Swim', H: 'Cruel Shell',
 		});
 		assert.deepEqual(battle.dex.species.get('Altaria').abilities, {
-			0: 'Aroma Veil', 1: 'Fluffy', H: 'Cloud Nine', S: 'Echo Fiend',
+			0: 'Echo Fiend', 1: 'Fluffy', H: 'Cloud Nine',
 		});
 	});
 

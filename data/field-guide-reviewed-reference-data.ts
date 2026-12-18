@@ -2117,7 +2117,7 @@ export const ReviewedReferenceDetails = {
 				"Holy disables its damage-triggered Disable effect. Haunted guarantees the ordinary 30% trigger, excluding Max moves, delayed attacks, Struggle and an already Disabled attacker. Holy does not prevent its separate fainting curse against living foes.",
 			],
 			"holycow": [
-				"On its first entry in the battle, attempts to create Holy for five turns. The attempt is spent even if blocked, and it cannot refresh an already active Holy field. Its per-entry Milk Drink cure remains separate.",
+				"Damage two foes across attacks to charge Sanctuary. The next damaging hit sets Holy for five turns. Charges survive switching. It cannot refresh Holy or replace a protected field.",
 			],
 			"justified": [
 				"Taking damage from a Dark move on Holy grants +2 Attack instead of +1.",

@@ -39,7 +39,7 @@ describe('Both approved 510 BST Stunfisk kits', () => {
 				'stunfisk',
 				[109, 66, 99, 95, 109, 32],
 				'damp',
-				{ 0: 'Livewire Trap', 1: 'Mudflat Dynamo', H: 'Earth Eater', S: 'Adaptive Cycle' },
+				{ 0: 'Adaptive Cycle', 1: 'Mudflat Dynamo', H: 'Earth Eater' },
 			],
 			[
 				'stunfiskgalar',

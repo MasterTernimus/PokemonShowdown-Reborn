@@ -173,10 +173,9 @@ describe('Controlled Fury Anger Point and Raging Heart Inner Focus', () => {
 		});
 		assert.deepEqual(Dex.species.get('krookodile').passives, ['controlledfury']);
 		assert.deepEqual(Dex.species.get('annihilape').abilities, {
-			0: 'Unbound Spirit',
+			0: 'Shared Anguish',
 			1: 'Raging Heart',
 			H: 'Defiant',
-			S: 'Shared Anguish',
 		});
 		assert.deepEqual(Dex.species.get('mankey').abilities, {
 			0: 'Vital Spirit',

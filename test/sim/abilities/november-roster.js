@@ -96,7 +96,7 @@ describe('November roster and starter families', () => {
 		assert.equal(p.hp, 2512);
 	});
 	it('keeps Sworn Duty available outside Delphox', () => {
-		assert.equal(Dex.species.get('stoutland').abilities[1], 'Sworn Duty');
+		assert.equal(Dex.species.get('stoutland').abilities[1], 'Rear Guard');
 		assert.equal(Dex.species.get('delphox').abilities[0], 'Guardian Flame');
 		assert.equal(Dex.abilities.get('Sworn Duty').name, 'Sworn Duty');
 	});

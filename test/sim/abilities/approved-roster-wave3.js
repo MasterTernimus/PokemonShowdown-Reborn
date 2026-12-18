@@ -52,7 +52,7 @@ describe('Approved third roster pass', () => {
 			['Goodra', 'Toxic Serenity', 'Poison Heal'],
 			['Drednaw', 'River Shell', 'Shell Armor'],
 			['Mudsdale', 'Battle Armor', 'Battle Armor'],
-			['Annihilape', 'Unbound Spirit', 'Vital Spirit'],
+			['Annihilape', 'Shared Anguish', 'Shared Anguish'],
 		]) {
 			assert(Object.values(Dex.species.get(species).abilities).includes(ability));
 			assert(

@@ -1,5 +1,12 @@
 /** Shared by the battle dex, exported client and ability selectors. */
 export const formSummaries: Record<string, string> = {
+	mimecraft: 'Technician. Priority screens heal the weakest ally once per entry.',
+	holycow: 'Thick Fat. Two charges let the next hit set Holy. Milk Drink can cure status.',
+	steelwingescort: 'Pressure + Sworn Duty. U-turn shields the replacement from hazards.',
+	witchbeasttamer: 'Pressure + Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.',
+	frozenpromise: 'Ice Body. First hit deals 25% less. Ice and Fairy hits build toward hail.',
+	endlesspursuit: 'Misaligned Stars + Sturdy. A Sturdy save grants two Revisions. Upgrades counters.',
+	prismscale: 'Friend Guard + Swift Swim + Mutable Flesh.',
 	ironwill: 'Prism Armor + Whiplash. Iron Pressure anchors Steelix and heals on release.',
 	sacrededge: 'Dual Wield + Divine Favor. Sharpness replaces the slicing multiplier.',
 	heavyartillery: 'Pulse and bullet moves gain 1.75x power, or 2x with Full Output. Includes Counter Battery.',
@@ -36,6 +43,19 @@ export function applyFormText(table: Record<Lowercase<string>, { shortDesc?: str
 		const text = table[id as Lowercase<string>];
 		if (text?.desc) text.desc = change(text.desc);
 	};
+	revise('holycow', () => 'Thick Fat. Gain one charge per foe damaged per attack. Switching keeps charges. ' +
+		'At two, the next damaging hit sets Holy Field for five turns. Cannot charge during Holy or replace protected fields. ' +
+		'Once per entry, Milk Drink cures status if it restores HP.');
+	revise('mimecraft', d => 'Technician boosts attacks of 60 power or less by 50%. ' + d);
+	revise('prismscale', d => d + ' Mutable Flesh heals 1/4 HP after surviving a super-effective hit once per entry, ' +
+		'then halves damage from that type until switching.');
+	for (const id of ['witchbeasttamer', 'steelwingescort', 'froststalker']) {
+		revise(id, d => 'Pressure lowers opposing defenses on entry and drains extra PP. ' + d);
+	}
+	revise('endlesspursuit', d => 'Includes Misaligned Stars against repeated attacks. ' + d);
+	for (const id of ['frozenpromise', 'auroradomain']) {
+		revise(id, d => 'Ice Body restores HP in hail and can frostbite on contact. ' + d);
+	}
 	const recovery = ' Heals 1/16 max HP each turn. Immune to sandstorm and hail damage.';
 	const reduction = 'Takes 10% less attack damage, or 32.5% less from super-effective attacks.';
 	for (const id of ['ironwill', 'alloycore']) revise(id, d => d.replace(recovery, ''));

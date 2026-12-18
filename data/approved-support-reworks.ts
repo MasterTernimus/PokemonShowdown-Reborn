@@ -107,6 +107,11 @@ export function installApprovedSupportReworks(abilities: AbilityDataTable) {
 	};
 	abilities.steelwingescort = {
 		...abilities.swornduty,
+		onStart(pokemon) {
+			abilities.swornduty.onStart!.call(this, pokemon);
+			abilities.pressure.onStart!.call(this, pokemon);
+		},
+		onDeductPP: abilities.pressure.onDeductPP,
 		name: 'Steelwing Escort',
 		num: 11459,
 		rating: 4,

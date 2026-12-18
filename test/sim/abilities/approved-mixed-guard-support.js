@@ -102,9 +102,8 @@ describe('Approved mixed attacker and guardian abilities', () => {
 		const [holder, ally, foe] = doubles('Gallade-Azzy', 'Blade Guardian');
 		assert.deepEqual(holder.species.abilities, {
 			0: 'Dual Wield',
-			1: 'Blade Guardian',
+			1: 'Ruptured Heaven',
 			H: 'Divine Favor',
-			S: 'Ruptured Heaven',
 		});
 		assert.equal(holder.hasAbility('swornduty'), true);
 		const tackle = battle.dex.getActiveMove('tackle');
@@ -172,7 +171,7 @@ describe('Approved mixed attacker and guardian abilities', () => {
 			spd: 120,
 			spe: 95,
 		});
-		assert.equal(holder.species.abilities[1], 'Technician');
+		assert.equal(holder.species.abilities[1], 'Sky Fold');
 		assert.deepEqual(holder.getPassives(), ['mimecraft']);
 		assert(require('../../../dist/data/learnsets').Learnsets.mrmime.learnset.wideguard);
 		ally.hp -= 40;

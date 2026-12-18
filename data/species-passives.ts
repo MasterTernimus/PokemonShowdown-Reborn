@@ -1401,4 +1401,8 @@ for (const id of ['wormadam', 'wormadamsandy', 'wormadamtrash']) {
 ThematicPassiveIds.add('cloakweave');
 SpeciesPassives.dedenne = Object.freeze(['emergencybattery']);
 ThematicPassiveIds.add('emergencybattery');
+SpeciesPassives.weavile = Object.freeze(['pressure']);
+SpeciesPassives.scrafty = Object.freeze(['gangleader']);
+SpeciesPassives.luxray = Object.freeze(['rivalry', 'strongjaw']);
+ThematicPassiveIds.add('gangleader');
 Object.freeze(SpeciesPassives);

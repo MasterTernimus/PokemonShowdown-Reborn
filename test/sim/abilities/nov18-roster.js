@@ -25,9 +25,9 @@ describe('November roster changes', () => {
 	});
 	it('accepts the replacement Froslass abilities and rejects the retired choices', () => {
 		const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
-		for (const ability of ['Ice Body', 'Frozen Promise', 'Insomnia', 'Ice Mirror', 'Wailing Snow']) {
+		for (const ability of ['Ice Body', 'Cursed Body', 'Frozen Promise', 'Insomnia', 'Ice Mirror', 'Wailing Snow']) {
 			const errors = validator.validateTeam([mon('Froslass', ability, '', ['Shadow Ball'])]);
-			if (['Ice Body', 'Frozen Promise'].includes(ability)) assert.equal(errors, null, String(errors));
+			if (['Cursed Body', 'Frozen Promise'].includes(ability)) assert.equal(errors, null, String(errors));
 			else assert(errors?.some(msg => msg.includes(ability)), JSON.stringify(errors));
 		}
 	});

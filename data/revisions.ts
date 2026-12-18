@@ -324,8 +324,10 @@ function addPath(ability: AbilityDataTable[ID]) {
 
 export function installRevisions(a: AbilityDataTable) {
 	a.endlesspursuit = {
-		...a.sturdy, ...RevisionText.endlesspursuit, num: 34208, rating: 4,
+		...a.sturdy, ...a.misalignedstars, ...RevisionText.endlesspursuit, num: 34208, rating: 4,
 		onDamage(damage, user, source, effect) {
+			const reduced = a.misalignedstars.onDamage!.call(this, damage, user, source, effect);
+			if (typeof reduced === 'number') damage = reduced;
 			const saved = a.sturdy.onDamage!.call(this, damage, user, source, effect);
 			if (saved !== undefined && source && !user.isAlly(source)) revise(user, 2);
 			if (saved === undefined && user.m.pursuitReady && effect.effectType === 'Move' && damage >= user.hp) {
@@ -334,7 +336,7 @@ export function installRevisions(a: AbilityDataTable) {
 				this.add('-activate', user, 'ability: Endless Pursuit');
 				return user.hp - 1;
 			}
-			return saved;
+			return saved ?? reduced;
 		},
 	};
 	a.hollowhero = {

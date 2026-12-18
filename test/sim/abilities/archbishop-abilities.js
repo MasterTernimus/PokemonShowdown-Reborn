@@ -25,10 +25,10 @@ describe('Archbishop abilities and Razor Plume', () => {
 	for (const [ability, species] of [
 		['Memory Feast', ['guzzlord']],
 		['Shared Anguish', ['annihilape', 'wobbuffet']],
-		['Mutable Flesh', ['milotic', 'zoroark']],
+		['Mutable Flesh', ['zoroark']],
 	]) {
 		for (const mon of species) it(mon + ' can select ' + ability, () => {
-			assert.equal(Dex.species.get(mon).abilities[mon.toLowerCase() === 'guzzlord' ? '0' : 'S'], ability);
+			assert.equal(Dex.species.get(mon).abilities[{ guzzlord: '0', annihilape: '0', wobbuffet: 'H', zoroark: '1' }[mon]], ability);
 			const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
 			assert.equal(validator.validateTeam([{ species: mon, ability, moves: ['tackle'] }]), null);
 		});
@@ -94,7 +94,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 				battle.field.setWeather('raindance');
 				assert.equal(battle.runEvent('ModifySpe', holder, null, null, 100), 200);
 				hit('tackle');
-				assert.equal(holder.lastMoveUsed.type, 'Dragon');
+				assert.equal(holder.lastMoveUsed.type, 'Normal');
 			}
 		});
 	}

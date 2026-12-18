@@ -2,7 +2,8 @@ import type { SecondaryEffect } from './dex-moves';
 
 export function turnaboutTarget(user: Pokemon, target: Pokemon, move: ActiveMove) {
 	return ['normal', 'any', 'adjacentFoe', 'scripted'].includes(move.target) &&
-		user.volatiles.turnaboutfoes?.foes.includes(target) && !user.volatiles.turnaboutused && user.hasAbility('turnabout');
+		user.volatiles.turnaboutfoes?.foes.includes(target) &&
+		!user.volatiles.turnaboutused && user.hasAbilityOrPassive('turnabout');
 }
 
 export function turnaboutScreen(user: Pokemon, target: Pokemon, move: ActiveMove) {
@@ -29,7 +30,7 @@ export function recordResponseHit(target: Pokemon, source: Pokemon, move: Active
 		guard.spent = true;
 		hit.rearGuardFirst = true;
 	}
-	if (target.hp && target.hasAbility('turnabout') && !target.moveThisTurn && !target.volatiles.turnaboutused) {
+	if (target.hp && target.hasAbilityOrPassive('turnabout') && !target.moveThisTurn && !target.volatiles.turnaboutused) {
 		target.addVolatile('turnaboutfoes');
 		if (target.volatiles.turnaboutfoes) {
 			const foes: Pokemon[] = target.volatiles.turnaboutfoes.foes ||= [];
@@ -78,7 +79,7 @@ export function releaseBide(user: Pokemon) {
 
 export function finishResponseMove(source: Pokemon, move: ActiveMove) {
 	const foe = move.turnaboutFoe;
-	if (foe && source.hp && source.hasAbility('turnabout') && !source.volatiles.turnaboutused) {
+	if (foe && source.hp && source.hasAbilityOrPassive('turnabout') && !source.volatiles.turnaboutused) {
 		source.addVolatile('turnaboutused');
 		source.battle.add('-activate', source, 'ability: Turnabout');
 		if (foe.hp && underCrossfire(source)) {

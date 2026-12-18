@@ -80,8 +80,7 @@ describe('November 16 approved balance changes', () => {
 		assert.deepEqual(Dex.species.get('arbokmegay').types, ['Poison']);
 		assert.equal(Dex.species.get('beedrill').abilities[0], 'Swarm');
 		assert.deepEqual(Dex.species.get('clefable').abilities, {
-			0: 'Void Promise',
-			S: 'Endless Pursuit',
+			0: 'Endless Pursuit',
 			1: 'Magic Guard',
 			H: 'Unaware',
 		});

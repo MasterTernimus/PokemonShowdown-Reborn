@@ -1597,6 +1597,7 @@ export class Pokemon {
 				entry.bankedPressure = this.m.obsession;
 				entry.bankedPressureMax = 3;
 			}
+			if (this.ability === 'holycow' && this.m.holyCharge) entry.bankedPressure = this.m.holyCharge;
 			if (this.ability === 'froststalker' && this.m.frenzy) entry.bankedPressure = this.m.frenzy;
 			if (['ironvise', 'perfectconstruction'].includes(this.ability) && this.m.construction) {
 				entry.bankedPressure = this.m.construction;

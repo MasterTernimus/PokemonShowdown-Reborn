@@ -22,10 +22,9 @@ describe('Alolan Ninetales Cursed Body passive', () => {
 		const [p] = setup();
 		assert.deepEqual(p.getPassives(), ['cursedbody']);
 		assert.deepEqual(Dex.species.get('ninetalesalola').abilities, {
-			0: 'Magic Bounce',
-			1: 'Serene Grace',
-			H: 'Void Sanctum',
-			S: 'Frozen Promise',
+			0: 'Frozen Promise',
+			1: 'Frozen Devotion',
+			H: 'Snow Warning',
 		});
 		assert(Dex.abilities.get('crystalward').onAllyTryHit);
 		assert.deepEqual(Dex.species.get('ninetales').passives, ['flashfire']);

@@ -20,7 +20,7 @@ describe('Talonflame passive swap and Safeguard support coverage', () => {
 	it('loads the three approved abilities and Flame Body passive', () => {
 		const species = Dex.species.get('talonflame');
 		assert.deepEqual(species.passives, ['flamebody']);
-		assert.deepEqual(species.abilities, { 0: 'Gale Wings', 1: 'Wind Rider', H: 'Scorch Sweep', S: 'Hollow Hero' });
+		assert.deepEqual(species.abilities, { 0: 'Gale Wings', 1: 'Wind Rider', H: 'Hollow Hero' });
 	});
 	for (const ability of ['Scorch Sweep', 'Wind Rider', 'Gale Wings']) it(`Gale Wings adds priority once with ${ability}, including suppression`, () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [

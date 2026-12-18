@@ -45,7 +45,7 @@ describe('Fifteen newly approved signatures', () => {
 	afterEach(fresh);
 	it('changes only approved slots and keeps forms and reserved designs', () => {
 		const slots = {
-			ninetalesreborn: { 0: 'Solar Enchanter', 1: 'Ashen Seeds', H: 'Soul Fire' },
+			ninetalesreborn: { 0: 'Solar Enchanter', 1: 'Cursed Body', H: 'Soul Fire', S: 'Ashen Seeds' },
 			slowbrogalar: { 0: 'Shellder Artillery', 1: 'Caustic Chamber', H: 'Regenerator' },
 			copperajah: { 0: 'Demolition Trunk', 1: 'Water Absorb', H: 'Heavy Metal' },
 			wailord: { 0: 'Drizzle', 1: 'Stamina', H: 'Deep Resonance' },

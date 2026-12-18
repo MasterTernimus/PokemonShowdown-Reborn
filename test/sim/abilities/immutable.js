@@ -21,12 +21,12 @@ describe('Immutable', () => {
 		return battle.runEvent('ModifyDamage', foe, p, Dex.getActiveMove('watergun'), 100);
 	}
 
-	it('is limited to the five approved slots and keeps Good as Gold passive', () => {
+	it('is limited to the four approved slots and keeps Good as Gold passive', () => {
 		const assigned = Dex.species.all().filter(s => Object.values(s.abilities).includes('Immutable'));
-		assert.deepEqual(assigned.map(s => s.id).sort(), ['cryogonal', 'gholdengo', 'klefki', 'persian', 'sableye']);
+		assert.deepEqual(assigned.map(s => s.id).sort(), ['cryogonal', 'gholdengo', 'klefki', 'sableye']);
 		assert.deepEqual(Dex.species.get('sableye').abilities, { 0: 'Immutable', 1: 'Last Laugh', H: 'Acquired Taste' });
 		assert.deepEqual(Dex.species.get('sableye').passives, ['prankster']);
-		assert.equal(Dex.species.get('persian').abilities[0], 'Immutable');
+		assert.equal(Dex.species.get('persian').abilities[0], 'Merchant of Death');
 		assert.equal(Dex.species.get('cryogonal').abilities.H, 'Immutable');
 		assert.equal(Dex.species.get('klefki').abilities[1], 'Immutable');
 		assert.deepEqual(Dex.species.get('gholdengo').abilities, { 0: 'Rattled', 1: 'Magician', H: 'Immutable' });

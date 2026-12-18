@@ -132,9 +132,10 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.equal(hit(ally, instinct, 'watergun', { damage: 100 }), 70);
 	});
 	for (const [species, slot] of [['Marowak', 'H'], ['Marowak-Alola', '1']]) {
-		it(species + ' uses Cursed Body through Bone Warrior alongside selectable Stars', () => {
-			assert.equal(Dex.species.get(species).abilities[slot], 'Misaligned Stars');
-			const [holder, foe] = start('Misaligned Stars', false, species);
+		it(species + ' uses Cursed Body through Bone Warrior alongside its selected ability', () => {
+			const ability = species === 'Marowak' ? 'Misaligned Stars' : 'Unconditional Love';
+			assert.equal(Dex.species.get(species).abilities[slot], ability);
+			const [holder, foe] = start(ability, false, species);
 			assert(holder.hasAbilityOrPassive('cursedbody'));
 			battle.forceRandomChance = true;
 			battle.makeChoices('move splash', 'move watergun');
@@ -208,9 +209,8 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.deepEqual(Dex.species.get('accelgor').passives, ['frameperfect']);
 		assert.deepEqual(Dex.species.get('accelgor').abilities, {
 			0: 'Silk Shuriken',
-			1: 'Hidden Scroll',
+			1: 'Radiant Malice',
 			H: 'Unburden',
-			S: 'Radiant Malice',
 		});
 		assert(Dex.abilities.get('riftherald').exists);
 	});

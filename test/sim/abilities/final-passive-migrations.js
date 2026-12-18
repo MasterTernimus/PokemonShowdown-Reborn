@@ -192,13 +192,13 @@ describe('Final approved passive migrations', () => {
 
 describe('Approved Electrode extra option', () => {
 	for (const id of ['electrode', 'electrodehisui'])
-		it(id + ' adds Brute Force without replacing existing choices', () => {
+		it(id + ' has Brute Force as the hidden ability', () => {
 			const before = require('../../../artifacts/nido-dragonite-before.json').find(s => s.id === id);
 			const s = Dex.species.get(id);
-			assert.equal(s.abilities.S, 'Brute Force');
+			assert.equal(s.abilities.H, 'Brute Force');
 			assert.deepEqual(s.passives, ['soundproof']);
 			if (before) {
-				assert.deepEqual(s.abilities, { ...before.abilities, S: 'Brute Force' });
+				assert.deepEqual(s.abilities, { ...before.abilities, H: 'Brute Force' });
 				assert.deepEqual(s.baseStats, before.stats);
 			}
 		});

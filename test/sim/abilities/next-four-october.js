@@ -47,7 +47,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 			assert.equal(battle.runEvent('CriticalHit', p, t, battle.dex.getActiveMove('tackle')), true);
 			if (ability === 'Raging Overlord') assert(p.hasAbility('supremeoverlord'));
 		});
-	for (const ability of ['Dragonize', 'Royal Scales', 'Unbound Blaze']) {
+	for (const ability of ['Dragonize', 'Unbound Blaze']) {
 		it(ability + ' converts Normal moves without adding Dragon STAB', () => {
 			const [p, t] = setup(ability);
 			const move = battle.dex.getActiveMove('tackle');
@@ -171,11 +171,11 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 		hit(mon, battle.p1.active[1], 'ember');
 		assert.notEqual(mon.abilityState.furnaceDamageTurn, battle.turn);
 	});
-	it('Royal Scales retains Swift Swim and Dragonize with native Marvel Scale but no Oblivious or Self Sufficient', () => {
+	it('Royal Scales retains Prism Scale and Mutable Flesh with native Marvel Scale but no Oblivious or Self Sufficient', () => {
 		const [p, t] = setup('Royal Scales', 'Milotic-Mega');
-		for (const a of ['swiftswim', 'dragonize']) assert(p.hasAbility(a), a);
+		for (const a of ['swiftswim', 'prismscale', 'mutableflesh']) assert(p.hasAbility(a), a);
 		assert(p.hasAbilityOrPassive('marvelscale'));
-		for (const a of ['prismscale', 'oblivious', 'selfsufficient']) assert(!p.hasAbility(a), a);
+		for (const a of ['dragonize', 'oblivious', 'selfsufficient']) assert(!p.hasAbility(a), a);
 		p.status = 'brn';
 		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 150);
 		battle.field.setWeather('raindance', p);
@@ -184,7 +184,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 		assert(p.volatiles.taunt);
 		const m = battle.dex.getActiveMove('hypervoice');
 		battle.singleEvent('ModifyType', p.getAbility(), p.abilityState, m, p);
-		assert.equal(m.type, 'Dragon');
+		assert.equal(m.type, 'Normal');
 	});
 	it('Royal Scales no longer heals each turn or prevents weather damage', () => {
 		const [p] = setup('Royal Scales', 'Milotic-Mega');

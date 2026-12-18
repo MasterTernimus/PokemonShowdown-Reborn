@@ -32,6 +32,7 @@ function states(p, t, check) {
 describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', () => {
 	it('reserves multiple passives for approved forms and keeps Liquid Ooze on ordinary Grimer and Muk', () => {
 		const exceptions = {
+			luxray: ['rivalry', 'strongjaw'],
 			regigigas: ['slowstart', 'ancientassembly'],
 			regigigasprimordial: ['primordialconstruct', 'ancientassembly'],
 		};

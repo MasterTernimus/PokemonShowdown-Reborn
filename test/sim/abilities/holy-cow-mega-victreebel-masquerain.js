@@ -39,30 +39,35 @@ describe('Holy Cow, Mega Victreebel, and Masquerain revisions', () => {
 		assert(foe.hp < 100);
 	});
 
-	it('Holy Cow sets Holy Field for five turns on its first entry', () => {
-		const [miltank] = start([[{ species: 'Miltank', ability: 'Holy Cow', moves: ['milkdrink', 'splash'] }]]);
-		assert.deepEqual(miltank.species.abilities,
-			{ 0: 'Thick Fat', 1: 'Scrappy', H: 'Sap Sipper', S: 'Holy Cow' });
+	it('Holy Cow banks two charges, then sets Holy on the next damaging attack for five turns', () => {
+		const [miltank, foe] = start([[{ species: 'Miltank', ability: 'Holy Cow', moves: ['doublekick', 'splash'] }]]);
+		assert.deepEqual(miltank.species.abilities, { 0: 'Holy Cow', 1: 'Scrappy', H: 'Sap Sipper' });
+		assert.notEqual(battle.field.terrain, 'holyterrain');
+		const hit = () => battle.actions.runMove('doublekick', miltank, miltank.getLocOf(foe));
+		hit();
+		assert(miltank.volatiles.sanctuarycharge);
+		hit();
+		assert(miltank.volatiles.sanctuaryready);
+		battle.actions.runMove('splash', miltank);
+		assert.notEqual(battle.field.terrain, 'holyterrain');
+		hit();
 		assert.equal(battle.field.terrain, 'holyterrain');
 		assert.equal(battle.field.terrainState.duration, 5);
 		battle.field.setTerrainDuration(2);
-		miltank.m.holyCowFieldAttempted = false;
-		battle.dex.abilities.get('holycow').onStart.call(battle, miltank);
+		hit();
 		assert.equal(battle.field.terrainState.duration, 2);
-		assert.equal(miltank.m.holyCowFieldAttempted, true);
+		assert.equal(miltank.m.holyCharge, 0);
 	});
 
-	it('Holy Cow cannot replace a protected field, and its attempt is spent', () => {
-		const [miltank] = start([[{ species: 'Miltank', ability: 'Holy Cow', moves: ['splash'] }]]);
+	it('Holy Cow keeps its charge if a protected field blocks Holy', () => {
+		const [miltank, foe] = start([[{ species: 'Miltank', ability: 'Holy Cow', moves: ['tackle'] }]]);
 		battle.field.setTerrain('chessboardterrain', miltank);
-		miltank.m.holyCowFieldAttempted = false;
-		battle.dex.abilities.get('holycow').onStart.call(battle, miltank);
+		for (let i = 0; i < 3; i++) battle.actions.runMove('tackle', miltank, miltank.getLocOf(foe));
 		assert.equal(battle.field.terrain, 'chessboardterrain');
-		assert.equal(miltank.m.holyCowFieldAttempted, true);
+		assert.equal(miltank.m.holyCharge, 2);
 		battle.field.clearTerrain();
-		battle.field.setTerrain('factoryterrain', miltank);
-		battle.dex.abilities.get('holycow').onStart.call(battle, miltank);
-		assert.equal(battle.field.terrain, 'factoryterrain');
+		battle.actions.runMove('tackle', miltank, miltank.getLocOf(foe));
+		assert.equal(battle.field.terrain, 'holyterrain');
 	});
 
 	it('Milk Drink cures status only after restoring HP, once per entry', () => {

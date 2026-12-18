@@ -156,6 +156,8 @@ SignaturePassiveComponents.triplethreat = ['innerfocus', 'keeneye', 'earlybird']
 SignaturePassiveComponents.lightweightswarm = ['lightmetal', 'swarm'];
 SignaturePassiveComponents.healingmirror = ['magicbounce', 'healer'];
 
+SignaturePassiveComponents.mimecraft = ['technician'];
+SignaturePassiveComponents.gangleader = ['turnabout', 'moxie'];
 SignaturePassiveComponents.frameperfect = ['innerfocus'];
 
 SignaturePassiveComponents.starlens = ['illuminate'];

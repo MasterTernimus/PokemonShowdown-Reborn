@@ -32,9 +32,9 @@ describe('Spirit contracts', () => {
 		battle.makeChoices('switch 2', 'move 1');
 	}
 	for (const [species, slot, ability] of [
-		['ninetalesalola', 'S', 'Frozen Promise'], ['aurorus', 'S', 'Frozen Promise'],
-		['frosmoth', 'S', 'Frozen Promise'], ['froslass', 'H', 'Frozen Promise'],
-		['leavanny', 'S', 'Spirit Knight'], ['ceruledge', 'S', 'Spirit Knight'], ['doublade', '1', 'Spirit Knight'],
+		['ninetalesalola', '0', 'Frozen Promise'], ['aurorus', '1', 'Frozen Promise'],
+		['frosmoth', '0', 'Frozen Promise'], ['froslass', 'H', 'Frozen Promise'],
+		['leavanny', '0', 'Spirit Knight'], ['ceruledge', 'H', 'Spirit Knight'], ['doublade', '1', 'Spirit Knight'],
 	]) it(species + ' can select ' + ability, () => {
 		assert.equal(Dex.species.get(species).abilities[slot], ability);
 		const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
@@ -43,7 +43,7 @@ describe('Spirit contracts', () => {
 	it('keeps existing alternatives and leaves Gallade and Hisuian Samurott alone', () => {
 		assert.equal(Dex.species.get('froslass').abilities.S, 'Bad Seeds');
 		assert.equal(Dex.species.get('gallade').abilities.H, 'Divine Favor');
-		assert.equal(Dex.species.get('samurotthisui').abilities.S, 'Shogun Stance');
+		assert.equal(Dex.species.get('samurotthisui').abilities.H, 'Shogun Stance');
 		assert.equal(Dex.species.get('doublade').abilities.H, 'Crossguard');
 	});
 	it('uses one barrier per entry, even through suppression, and replaces it on switching', () => {

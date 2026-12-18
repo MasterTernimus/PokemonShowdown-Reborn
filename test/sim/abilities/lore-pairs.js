@@ -42,16 +42,16 @@ describe('Lore partnership reworks', () => {
 			['flygon', '0', 'Mirage Drift', 'levitate'], ['flygon', 'H', 'Dune Caller', 'levitate'],
 			['krookodile', 'H', 'Dune Hunter', 'controlledfury'], ['dhelmise', '1', 'Blackwater Anchor', 'steelworker'],
 			['dragalge', '1', 'Blackwater Venom', 'liquidooze'], ['espeon', '1', 'Empty Library', 'magicbounce'],
-			['arcanine', '0', 'Remembered Flame', 'flashfire'], ['lapras', 'H', 'Storm Memory', 'liquidvoice'],
+			['arcanine', '0', 'Remembered Flame', 'flashfire'], ['lapras', 'H', 'Frozen Devotion', 'liquidvoice'],
 			['swanna', '0', 'Jetstream Ballet', 'hydration'],
 		]) {
 			assert.equal(Dex.species.get(id).abilities[slot], ability);
 			assert(Dex.species.get(id).passives.includes(passive));
 		}
-		assert.deepEqual(Dex.species.get('gardevoir').abilities, { 0: 'Trace', 1: 'Dream Guardian', H: 'Void Veil', S: 'Sky Fold' });
+		assert.deepEqual(Dex.species.get('gardevoir').abilities, { 0: 'Trace', 1: 'Sky Fold', H: 'Void Veil' });
 		assert.deepEqual(Dex.species.get('gardevoir').passives, ['breakingnews']);
 		assert.equal(Dex.species.get('arcaninealt').abilities[0], 'Remembered Flame');
-		assert.equal(Dex.species.get('laprasazzy').abilities.H, 'Storm Memory');
+		assert.equal(Dex.species.get('laprasazzy').abilities.H, 'Frozen Devotion');
 		assert.equal(Dex.species.get('dragalgemega').abilities[0], 'Toxic Renewal');
 		for (const id of Object.keys(LoreDescriptions)) assert(Dex.abilities.get(id).shortDesc.length <= 100, id);
 	});

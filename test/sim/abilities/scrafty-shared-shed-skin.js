@@ -25,7 +25,7 @@ describe('Scrafty uses shared Shed Skin recovery', () => {
 		assert.equal(p.hp, 200);
 		assert.equal(p.status, '');
 		assert.equal(p.boosts.def, 0);
-		if (species === 'Scrafty')assert.deepEqual(p.getPassives(), ['rivalry']);
+		if (species === 'Scrafty')assert.deepEqual(p.getPassives(), ['gangleader']);
 		if (species === 'Scrafty-Mega')assert.deepEqual(p.getPassives(), ['shedskin']);
 	});
 	for (const species of ['Scrafty', 'Scrafty-Mega'])it(species + ' retains guaranteed Dragon Den changes with shared quarter healing', () => {

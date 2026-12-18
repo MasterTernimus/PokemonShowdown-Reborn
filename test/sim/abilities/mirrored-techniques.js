@@ -35,7 +35,7 @@ describe('Mirrored techniques and Mega Pressure', () => {
 	}
 	it('adds only Wyrdeer directly and keeps Shrine unassigned', () => {
 		assert.deepEqual(Dex.species.get('wyrdeer').abilities, {
-			0: 'Intimidate', 1: 'Magic Guard', H: 'Hisuian Path', S: 'Limitless',
+			0: 'Intimidate', 1: 'Magic Guard', H: 'Limitless',
 		});
 		for (const mon of Dex.species.all()) {
 			const choices = Object.values(mon.abilities);

@@ -29,7 +29,7 @@ describe('Shogun Stance', () => {
 			for (const ability of Object.values(Dex.species.get(species).abilities)) {
 				assert.equal(validator.validateTeam([set(species, ability)]), null, ability);
 			}
-			assert.equal(Dex.species.get(species).abilities.S, 'Shogun Stance');
+			assert.equal(Dex.species.get(species).abilities.H, 'Shogun Stance');
 			const [user, foe] = start(species);
 			const slot = user.getMoves()[0];
 			assert.equal(slot.move, name);

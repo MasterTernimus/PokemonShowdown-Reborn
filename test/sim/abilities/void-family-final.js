@@ -56,9 +56,8 @@ describe('Final Void family mechanics and compatibility', () => {
 				const replacement = replacements[row.id];
 				const expectedHolders = replacement ?
 					[] :
-					row.id === 'voidguile' ? [] : row.id === 'voidpromise' ?
-						[['clefable', '0']] :
-						row.holders;
+					['voidguile', 'voidpromise', 'voidsanctum'].includes(row.id) ? [] :
+					row.holders;
 				if (replacement)
 					assert.equal(Dex.species.get(replacement[0]).abilities[replacement[1]], replacement[2]);
 				assert.deepEqual(

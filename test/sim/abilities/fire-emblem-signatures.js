@@ -32,9 +32,9 @@ describe('Approved Fire Emblem signatures', () => {
 	it('has exactly the approved slots with recorded later revisions and unchanged types and stats', () => {
 		const slots = {
 			tinkaton: { 1: 'Apocalyptic Flame' },
-			gallade: { S: 'Ruptured Heaven' },
+			gallade: { 1: 'Ruptured Heaven' },
 			skarmory: { H: 'Burning Quake' },
-			corviknight: { 1: 'Skywarden', H: 'Steelwing Escort', S: 'Burning Quake' },
+			corviknight: { 1: 'Skywarden', H: 'Steelwing Escort', 0: 'Burning Quake' },
 			dusknoir: { H: 'Iron Fist' },
 			overqwil: { 1: 'Swift Venom' },
 
@@ -63,7 +63,7 @@ describe('Approved Fire Emblem signatures', () => {
 		['Gallade', 'Ruptured Heaven'],
 		['Skarmory', 'Burning Quake'],
 		['Corviknight', 'Burning Quake'],
-		['Talonflame', 'Scorch Sweep'],
+		['Talonflame', 'Hollow Hero'],
 	])
 		it(species + ' legal signature and retained passive under suppression', () => {
 			const v = new TeamValidator('gen9nofieldsinglesgame@@@Obtainable Abilities');

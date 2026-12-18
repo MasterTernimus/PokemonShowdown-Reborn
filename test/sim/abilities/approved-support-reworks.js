@@ -39,10 +39,9 @@ describe('Approved support ability reworks', () => {
 	});
 	it('preserves effective Mirror Armor passive and Gmax slots', () => {
 		assert.deepEqual(Dex.species.get('Corviknight').abilities, {
-			0: 'Pressure',
+			0: 'Burning Quake',
 			1: 'Skywarden',
 			H: 'Steelwing Escort',
-			S: 'Burning Quake',
 		});
 		assert.deepEqual(Dex.species.get('Corviknight').passives, ['mirrorarmor']);
 		assert(Object.values(Dex.species.get('Corviknight-Gmax').abilities).includes('Iron Dominion'));

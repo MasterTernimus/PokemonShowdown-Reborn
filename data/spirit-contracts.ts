@@ -46,6 +46,8 @@ function marker(name: string): ConditionDataTable[ID] {
 }
 
 export const contractConditions: ConditionDataTable = {
+	sanctuarycharge: marker('Sanctuary Charge'),
+	sanctuaryready: marker('Sanctuary Ready'),
 	iceaegis: marker('Ice Aegis'),
 	glaciationone: marker('Glaciation One'), glaciationtwo: marker('Glaciation Two'),
 	beastoftheend: { ...marker('Beast of the End'), duration: 3 },
@@ -93,7 +95,7 @@ function addIce(battle: Battle, p: Pokemon, amount: number) {
 function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auroradomain') {
 	const base = abilities[id];
 	abilities[id] = {
-		...base,
+		...abilities.icebody, ...base,
 		onStart(p) {
 			base.onStart?.call(this, p);
 			if (p.m.iceAegisEntry !== p.previouslySwitchedIn) p.addVolatile('iceaegis');

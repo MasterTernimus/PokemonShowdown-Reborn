@@ -144,7 +144,7 @@ describe('Approved Eclipse and Shadow Tag numeric/passive changes', () => {
 	it('Gothitelle replaces Forewarn with Eclipse Vision and uses Astral Concord in the vacated slot', () => {
 		const [p, q] = setup('Gothitelle', 'Eclipse Vision');
 		assert.deepEqual(p.getPassives(), ['eclipsevision']);
-		assert.equal(p.species.abilities.H, 'Astral Concord');
+		assert.equal(p.species.abilities.H, 'Predestined End');
 		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('psychic'), 100), 130);
 		p.addVolatile('gastroacid');
 		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('psychic'), 100), 130);
@@ -199,9 +199,8 @@ describe('Approved Mime family passive migration', () => {
 		});
 		assert.deepEqual(Dex.species.get('mrmime').abilities, {
 			0: 'Soundproof',
-			1: 'Technician',
+			1: 'Sky Fold',
 			H: 'Filter',
-			S: 'Sky Fold',
 		});
 		assert.deepEqual(Dex.species.get('mrmimepulse').passives, []);
 		assert.deepEqual(Dex.species.get('mrrime').passives, ['mimecraft']);

@@ -171,7 +171,7 @@ describe('Adaptive Cycle', () => {
 	});
 	it('keeps Adaptive Cycle and Recover available on all three recipients', () => {
 		for (const species of ['Kecleon', 'Stunfisk', 'Stunfisk-Galar']) {
-			assert.equal(Dex.species.get(species).abilities[species === 'Kecleon' ? '1' : species === 'Stunfisk' ? 'S' : 'H'], 'Adaptive Cycle');
+			assert.equal(Dex.species.get(species).abilities[species === 'Kecleon' ? '1' : species === 'Stunfisk' ? '0' : 'H'], 'Adaptive Cycle');
 			const set = {
 				species,
 				ability: 'Adaptive Cycle',

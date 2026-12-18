@@ -11291,12 +11291,33 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	holycow: {
 		onStart(pokemon) {
-			if (pokemon.m.holyCowFieldAttempted) return;
-			pokemon.m.holyCowFieldAttempted = true;
+			if (pokemon.m.holyCharge) pokemon.addVolatile(pokemon.m.holyCharge === 2 ? 'sanctuaryready' : 'sanctuarycharge');
+		},
+		onEnd(pokemon) {
+			pokemon.removeVolatile('sanctuarycharge');
+			pokemon.removeVolatile('sanctuaryready');
+		},
+		onSourceAfterDamageApplied(damage, foe, user, move: ActiveMove & { holyTargets?: Set<Pokemon> }) {
+			if (damage > 0 && !user.isAlly(foe) && move.effectType === 'Move' &&
+				move.category !== 'Status' && !move.flags.futuremove && !this.field.isTerrain('holyterrain')) {
+				(move.holyTargets ||= new Set()).add(foe);
+			}
+		},
+		onAnyAfterAttackResolved(user, target, move: ActiveMove & { holyTargets?: Set<Pokemon> }) {
+			if (user !== this.effectState.target || !move?.holyTargets || !user.hp) return;
+			const hits = move.holyTargets.size;
+			delete move.holyTargets;
 			if (this.field.isTerrain('holyterrain')) return;
-			if (this.field.setTerrain('holyterrain', pokemon, this.effect)) {
+			if (user.m.holyCharge === 2) {
+				if (!this.field.setTerrain('holyterrain', user, this.effect)) return;
 				this.field.setTerrainDuration(5);
-				this.add('-activate', pokemon, 'ability: Holy Cow');
+				this.add('-activate', user, 'ability: Holy Cow');
+				user.m.holyCharge = 0;
+				user.removeVolatile('sanctuaryready');
+			} else {
+				user.m.holyCharge = Math.min(2, (user.m.holyCharge || 0) + hits);
+				user.removeVolatile('sanctuarycharge');
+				user.addVolatile(user.m.holyCharge === 2 ? 'sanctuaryready' : 'sanctuarycharge');
 			}
 		},
 		onModifyMove(move, source) {
@@ -16306,6 +16327,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	pressure: {
 		onStart(pokemon) {
+			if (skipPassiveComponent(this, pokemon, 'pressure')) return;
 			if (this.field.isTerrain('underwaterterrain'))
 				this.field.changeTerrain('midnightzoneterrain', pokemon, this.effect);
 			if (this.field.isTerrain('coldeclipseterrain')) {
@@ -16338,7 +16360,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		onDeductPP(target, source) {
-			if (target.isAlly(source)) return;
+			if (target.isAlly(source) || skipPassiveComponent(this, target, 'pressure')) return;
 			return this.field.isTerrain('midnightzoneterrain') ? 2 : 1;
 		},
 		flags: {},
@@ -27397,6 +27419,9 @@ installSpiritContracts(Abilities);
 import { archbishopAbilities, addArchbishopText } from './archbishop-abilities';
 Object.assign(Abilities, archbishopAbilities);
 composeSelectedAbility(Abilities, 'silentreprisal', AbilityComponents.silentreprisal, true);
+Abilities.prismscale = { ...Abilities.mutableflesh, ...Abilities.prismscale };
+Abilities.mimecraft = { ...Abilities.technician, ...Abilities.mimecraft };
+Abilities.holycow = { ...Abilities.thickfat, ...Abilities.holycow };
 composeSelectedAbility(Abilities, 'royalscales', AbilityComponents.royalscales, true);
 
 // Keep the G-Max aura and the Mega's Fever cycle alongside the new components.

@@ -51,13 +51,13 @@ describe('Approved Prism Scale and Hitmontop revisions', () => {
 		p.setAbility('Royal Scales');
 		assert.equal(battle.runEvent('ModifyDef', p, null, null, 100), 100);
 		assert(p.hasAbility('mutableflesh'));
-		assert.equal(battle.runEvent('ModifyDamage', q, a, Dex.getActiveMove('tackle'), 100), 100);
+		assert.equal(battle.runEvent('ModifyDamage', q, a, Dex.getActiveMove('tackle'), 100), 75);
 		assert.deepEqual(require('../../../dist/data/ability-components').AbilityComponents.prismscale, [
 			'friendguard',
-			'swiftswim',
+			'swiftswim', 'mutableflesh',
 		]);
 		assert(
-			!require('../../../dist/data/ability-components').AbilityComponents.royalscales.includes(
+			require('../../../dist/data/ability-components').AbilityComponents.royalscales.includes(
 				'prismscale'
 			)
 		);

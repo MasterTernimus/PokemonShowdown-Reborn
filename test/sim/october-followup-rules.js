@@ -61,7 +61,7 @@ describe('October follow-up rules', () => {
 	it('Chandelure can select Flame Body or Soul Siphon, with Soul Fire only in its event slot', () => {
 		const species = Dex.species.get('chandelure');
 		assert.deepEqual(species.passives, ['infiltrator']);
-		assert.deepEqual(species.abilities, { 0: 'Soul Siphon', 1: 'Flame Body', H: 'World in Ashes', S: 'Soul Fire' });
+		assert.deepEqual(species.abilities, { 0: 'Soul Siphon', 1: 'Soul Fire', H: 'World in Ashes' });
 		for (const ability of Object.values(species.abilities)) {
 			const result = new TeamValidator('gen9nofieldsinglesgame').validateTeam([
 				{ species: 'Chandelure', ability, moves: ['shadowball', 'spiritmend'], evs: { spa: 252 }, nature: 'Modest' },

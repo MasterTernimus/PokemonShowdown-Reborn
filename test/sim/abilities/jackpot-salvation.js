@@ -22,16 +22,16 @@ describe('Hot Streak and False Salvation', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
 
 	it('changes only the requested ability slots and Mega Audino passive', () => {
-		assert.deepEqual(Dex.species.get('Pangoro').abilities, { 0: 'Hot Streak', 1: 'Raging Beast', H: 'Scrappy', S: 'Broken Sanctuary' });
+		assert.deepEqual(Dex.species.get('Pangoro').abilities, { 0: 'Hot Streak', 1: 'Broken Sanctuary', H: 'Scrappy' });
 		assert.deepEqual(Dex.species.get('Musharna').abilities, { 0: 'Neutralization', 1: 'Dream Refuge', H: 'False Salvation', S: 'Aevian Dream' });
 		assert.deepEqual(Dex.species.get('Musharna-Rejuv').abilities, { 0: 'Aevian Dream' });
 		assert.deepEqual(Dex.species.get('Audino').passives, ['sweetveil']);
 		assert.deepEqual(Dex.species.get('Audino-Mega').passives, ['friendguard']);
-		assert.deepEqual(Dex.species.get('Audino').abilities, { 0: 'Vital Signs', 1: 'Regenerator', H: 'Triage', S: 'False Memories' });
+		assert.deepEqual(Dex.species.get('Audino').abilities, { 0: 'False Memories', 1: 'Regenerator', H: 'Triage' });
 	});
 	for (const species of ['Crabominable', 'Scrafty', 'Tauros', 'Tauros-Paldea-Combat', 'Tauros-Paldea-Blaze', 'Tauros-Paldea-Aqua']) {
 		it(species + ' can activate Jackpot with its selected Hot Streak', () => {
-			const ability = Dex.species.get(species).abilities[species === 'Scrafty' ? 'S' : species === 'Crabominable' ? '0' : '1'];
+			const ability = Dex.species.get(species).abilities[species === 'Crabominable' ? '0' : '1'];
 			assert.equal(ability, 'Hot Streak');
 			const [user, foe] = start(ability, false, species);
 			battle.randomChance = (n, d) => (n === 1 && d === 5) || n >= d;

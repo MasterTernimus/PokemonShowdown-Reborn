@@ -25957,20 +25957,37 @@ for (const [id, species] of Object.entries(Pokedex)) {
 const promotedEvents = {
 	0: [
 		'raichu', 'exploud', 'zebstrika', 'gothorita', 'meowsticf', 'crabominable', 'mimikyu',
-		'mimikyubusted', 'guzzlord', 'drednaw',
+		'mimikyubusted', 'guzzlord', 'drednaw', 'clefable', 'persian', 'marowak', 'hitmontop',
+		'miltank', 'altaria', 'absol', 'luxray', 'vespiquen', 'honchkrow', 'audino', 'leavanny',
+		'vanilluxe', 'stunfisk', 'chesnaught', 'corviknight', 'thievul', 'frosmoth', 'annihilape',
 	],
 	1: [
-		'ninetales', 'ninetalesalt', 'tauros', 'taurospaldeacombat', 'taurospaldeablaze',
-		'taurospaldeaaqua', 'slowkinggalar', 'kecleon', 'banette', 'throh', 'zoroarkhisui', 'doublade',
-		'heliolisk', 'zygarde', 'zygarde10', 'zeraora', 'toxtricity', 'sirfetchd', 'zamazenta',
-		'sneasler',
+		'tauros', 'taurospaldeacombat', 'taurospaldeablaze', 'taurospaldeaaqua', 'slowkinggalar',
+		'kecleon', 'banette', 'throh', 'zoroarkhisui', 'doublade', 'heliolisk', 'zygarde', 'zygarde10',
+		'zeraora', 'toxtricity', 'sirfetchd', 'zamazenta', 'sneasler', 'persianalola', 'marowakalola',
+		'mrmime', 'noctowl', 'granbull', 'ursaring', 'octillery', 'gardevoir', 'empoleon',
+		'electivire', 'gallade', 'galladeazzy', 'stoutland', 'swoobat', 'crustle', 'scrafty',
+		'zoroark', 'chandelure', 'accelgor', 'pangoro', 'aurorus', 'toxtricitylowkey', 'grapploct',
+		'falinks', 'pawmot',
 	],
 	H: [
 		'sandslash', 'sandslashalt', 'starmie', 'scizor', 'houndoom', 'houndoomvoid', 'mightyena',
 		'mightyenagrim', 'mightyenadeso', 'delcatty', 'grumpig', 'drifblim', 'escavalier',
-		'stunfiskgalar', 'delphox', 'clawitzer', 'hoopa', 'orbeetle',
+		'stunfiskgalar', 'delphox', 'clawitzer', 'orbeetle', 'electrode', 'electrodehisui', 'lapras',
+		'laprasazzy', 'ledian', 'xatu', 'wobbuffet', 'forretress', 'delibird', 'cherrim',
+		'cherrimsunshine', 'spiritomb', 'samurott', 'samurottalt', 'samurotthisui', 'samurotthisuialt',
+		'gothitelle', 'talonflame', 'silvally', 'silvallybug', 'silvallydark', 'silvallydragon',
+		'silvallyelectric', 'silvallyfairy', 'silvallyfighting', 'silvallyfire', 'silvallyflying',
+		'silvallyghost', 'silvallygrass', 'silvallyground', 'silvallyice', 'silvallypoison',
+		'silvallypsychic', 'silvallyrock', 'silvallysteel', 'silvallywater', 'greedent', 'wyrdeer',
+		'armarouge', 'ceruledge',
 	],
 };
+Pokedex.ninetalesalola.abilities = { 0: 'Frozen Promise', 1: 'Frozen Devotion', H: 'Snow Warning' };
+Pokedex.weavile.abilities![1] = 'Infiltrator';
+Pokedex.froslass.abilities![1] = 'Cursed Body';
+delete Pokedex.indeedeef.abilities.S;
+delete Pokedex.milotic.abilities!.S;
 for (const [slot, ids] of Object.entries(promotedEvents)) {
 	for (const id of ids) {
 		const species = Pokedex[id as ID];

@@ -56,7 +56,7 @@ describe('Exact Relic Armor species passive migration', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	const replacements = { laprasaevian: ['H', 'Telepathy'], omastar: ['H', 'Grasping Current'], kabutops: ['H', 'Blood Sickle'], aerodactyl: ['H', 'Opportunist'], cradily: ['1', 'Harvest'], armaldo: ['0', 'Abyssal Claws'], relicanth: ['1', 'Unaware'], rampardos: ['1', 'Mold Breaker'], bastiodon: ['1', 'Rampart Watch'], carracosta: ['0', 'Dredger'], tyrantrum: ['1', 'Unnerve'], aurorus: ['1', 'Serene Grace'] };
+	const replacements = { laprasaevian: ['H', 'Telepathy'], omastar: ['H', 'Grasping Current'], kabutops: ['H', 'Blood Sickle'], aerodactyl: ['H', 'Opportunist'], cradily: ['1', 'Harvest'], armaldo: ['0', 'Abyssal Claws'], relicanth: ['1', 'Unaware'], rampardos: ['1', 'Mold Breaker'], bastiodon: ['1', 'Rampart Watch'], carracosta: ['0', 'Dredger'], tyrantrum: ['1', 'Unnerve'], aurorus: ['1', 'Frozen Promise'] };
 	for (const [id, [slot, ability]] of Object.entries(replacements))
 		it(id + ' gets exactly its settled replacement and passive', () => {
 			assert.equal(Dex.species.get(id).abilities[slot], ability);
@@ -192,6 +192,6 @@ describe('Exact Relic Armor species passive migration', () => {
 			p.hp = Math.floor(p.maxhp / 2);
 			const hp = p.hp;
 			battle.fieldEvent('Residual');
-			assert.equal(p.hp, hp);
+			assert.equal(p.hp, hp + (ability === 'Aurora Domain' ? Math.floor(p.maxhp / 16) : 0));
 		});
 });
