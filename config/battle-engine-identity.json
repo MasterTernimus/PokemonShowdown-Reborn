@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "83859fe0874f67c2a1fa843ec8f287ab052696d81450fa13e5516d7b311bfb20",
-  "packageManifestSHA256": "1383eaeb898547d8705ce36333f1302d329f33629e5933b11237e233d31f4edb",
-  "mechanicsSHA256": "41366a985345fe0a48ca90140a54b60ffb20e432f8926ece63706257f9af621e",
+  "packageEngineRevision": "a145951d7e3df29565de71052a55ad58b291525cb9093b775e765c42cef74140",
+  "packageManifestSHA256": "6a0ea9297d08ff04d849f34b2d8ac38550496cee9ecc58620dc9b631cf3e8c64",
+  "mechanicsSHA256": "0743002cd4857cb78d2aa7fcf410116394ccf01bfd7adacd55315187cdd87524",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -203,7 +203,7 @@
     },
     {
       "file": "dist/data/combat-sequences.js",
-      "sha256": "e4b31110e989318c245c118e0a297e1ab1d7ebbe3c73baa91c446758dd133692"
+      "sha256": "7d644ee8364da00615ab375c2876e7065d7e2a91c3854641c6f9b81891735958"
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
@@ -319,7 +319,7 @@
     },
     {
       "file": "dist/data/field-guide.js",
-      "sha256": "264f55927e4ba51d4381f9c590473e2535b93a667690494953d9a5b1e78c3256"
+      "sha256": "c6dcff8c6c27854fcb3bd35d5a0d5850b51fb3536071d79f447257055319418a"
     },
     {
       "file": "dist/data/field-message-triggers.js",
@@ -791,7 +791,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "89c77fb3d629441bb6234d6eded9e7c9c837af794d57810480fe44904f3ee52d"
+      "sha256": "36bd70a079cdf516a0239ebd192fdc55241a61cb04894f03595085a7d0046474"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -887,7 +887,7 @@
     },
     {
       "file": "dist/data/public-field-guide.js",
-      "sha256": "395a930ffa652c8d3dd384609c085b31ca6bde03c94d2f5e63aed71d3d1981ca"
+      "sha256": "7158f7f00cee1e04c1f5983c43e5de01622d789c2d41da02eb71da3d2b6f0310"
     },
     {
       "file": "dist/data/pulse-fixed-moves.js",
