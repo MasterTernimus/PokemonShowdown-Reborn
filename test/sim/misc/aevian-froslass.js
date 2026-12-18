@@ -15,7 +15,7 @@ describe('Aevian Froslass', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame', preview: false }, [[
 			{ species: 'Froslass-Aevian', ability: 'Adaptability', item: 'Froslassite', moves: ['surf'] },
 		], [
-			{ species: 'Froslass', ability: 'Cursed Body', item: 'Froslassite', moves: ['icebeam'] },
+			{ species: 'Froslass', ability: 'Insomnia', item: 'Froslassite', moves: ['icebeam'] },
 		]]);
 		if (!battle.p1.active[0] || !battle.p2.active[0]) battle.makeChoices('team 1', 'team 1');
 		const aevian = battle.p1.active[0];

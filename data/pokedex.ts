@@ -25985,7 +25985,7 @@ const promotedEvents = {
 };
 Pokedex.ninetalesalola.abilities = { 0: 'Frozen Promise', 1: 'Frozen Devotion', H: 'Snow Warning' };
 Pokedex.weavile.abilities = { ...Pokedex.weavile.abilities!, 1: 'Infiltrator' };
-Pokedex.froslass.abilities = { ...Pokedex.froslass.abilities!, 1: 'Cursed Body' };
+Pokedex.froslass.abilities = { ...Pokedex.froslass.abilities!, 1: 'Insomnia' };
 Pokedex.indeedeef.abilities = { 0: 'False Memories', 1: 'Friend Guard', H: 'Psychic Surge' };
 Pokedex.milotic.abilities = { 0: 'Prism Scale', 1: 'Competitive', H: 'Queenly Majesty' };
 for (const [slot, ids] of Object.entries(promotedEvents)) {

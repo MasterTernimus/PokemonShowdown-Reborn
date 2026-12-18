@@ -83,6 +83,18 @@ describe('Custom learnset cleanup', () => {
 		assert(canLearn('falinks', 'curse'));
 	});
 
+	it('removes priority and setup from Luxray and Scrafty while keeping their alternatives', () => {
+		for (const id of ['luxray', 'luxraymega', 'scrafty', 'scraftymega']) {
+			const luxray = id.startsWith('luxray');
+			const cut = luxray ? 'extremespeed' : 'swordsdance';
+			assert(ApprovedFormMoveExclusions[id].includes(cut), id);
+			assert.false(canLearn(id, cut), id);
+			for (const move of luxray ? ['quickattack', 'suckerpunch'] : ['dragondance', 'bulkup']) {
+				assert(canLearn(id, move), id + ' ' + move);
+			}
+		}
+	});
+
 	it('blocks the approved cuts in direct, inherited, Sketch, and imported sources', function () {
 		this.timeout(120000);
 		const validator = TeamValidator.get('gen9dragonsden');
