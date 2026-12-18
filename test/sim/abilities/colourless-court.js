@@ -69,8 +69,23 @@ describe('Colourless Court', () => {
 		battle.boost({ atk: -1 }, p, p, Dex.moves.get('superpower'));
 		assert.equal(p.boosts.atk, -1);
 	});
+	for (const [species, ability] of [['Sneasler', 'Shadow Retainer'], ['Sneasler-Aevian', 'Wind Rider']]) {
+		it(species + ' keeps its grip on held items but can still eat a Berry', () => {
+			const [p, foe] = start([{ ...mon(species, ability), item: 'Leftovers' }]);
+			hit(foe, p, 'knockoff');
+			assert.equal(p.item, 'leftovers');
+			assert(battle.log.some(line => line.includes('passive: Sticky Hold')));
+			hit(foe, p, 'trick');
+			assert.equal(p.item, 'leftovers');
+			assert.equal(p.ability, Dex.toID(ability));
+			p.setItem('Sitrus Berry');
+			p.hp = p.maxhp / 2;
+			assert(p.eatItem());
+			assert.equal(p.item, '');
+		});
+	}
 	it('only the two Sneasler passives change and the new stats and moves are available', () => {
-		for (const id of ['sneasler', 'sneasleraevian']) assert.deepEqual(Dex.species.get(id).passives, ['owntempo']);
+		for (const id of ['sneasler', 'sneasleraevian']) assert.deepEqual(Dex.species.get(id).passives, ['stickyhold']);
 		for (const id of ['sneasel', 'sneaselhisui']) assert.deepEqual(Dex.species.get(id).passives, ['sharpness']);
 		for (const [id, bst, passive, moves] of [
 			['purugly', 500, 'thickfat', ['wish', 'helpinghand', 'followme']],

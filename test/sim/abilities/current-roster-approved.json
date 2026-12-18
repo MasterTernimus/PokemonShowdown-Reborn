@@ -750,7 +750,7 @@
   },
   "passives": {
     "purugly": ["thickfat"], "skuntank": ["liquidooze"], "ninjask": ["mountaineer"],
-    "sneasler": ["owntempo"], "sneasleraevian": ["owntempo"],
+    "sneasler": ["stickyhold"], "sneasleraevian": ["stickyhold"],
     "luxray": ["rivalry"],
     "weavile": ["pressure"],
     "scrafty": ["gangleader"],

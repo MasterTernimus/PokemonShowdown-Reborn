@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "dfdb8dc2e0bb5d5693f72a2ade3ea9b0000f08a92a57ef30ad00b86406df342f",
-  "packageManifestSHA256": "89440891df9168b2f27c697c419af9e2cd1533cd4393f0c6690d82a597ad8221",
-  "mechanicsSHA256": "abdbde3650aad5230624d5cfeb7ae4923fbf0e784ee500f06d566e60df5d02c7",
+  "packageEngineRevision": "67a740bd8eb9635f377091ffcc97c24d8325839ea9673ec63b5177c0f0d9f8e4",
+  "packageManifestSHA256": "bb16a51f2f604b2bea0051829c0780f43fe87d5212eb71f152a80b500c28ece0",
+  "mechanicsSHA256": "b48dcf835fa0b422df343165468705380e016f3847b97af8b31f488b7b87d0d6",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -51,7 +51,7 @@
     },
     {
       "file": "dist/data/aevian-minor-passives.js",
-      "sha256": "7bf763d42ee84c74bb2436c9235a0dbb1d9d1795df3977eaecba178220eb10d4"
+      "sha256": "74e6bdd4abea86f206882bdf6c10292af40f769eacb50e078131f3c066e55a69"
     },
     {
       "file": "dist/data/aevian-web-moves.js",
@@ -1091,7 +1091,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "4778dfe8de22f1aee183b1da087d279f49698879c882927063a2ae6eb81a0f87"
+      "sha256": "4c3405f6556bdfd6ea511a4838627484efcccf619bbba7a7f32cf0161cd0481b"
     },
     {
       "file": "dist/data/spirit-contracts.js",

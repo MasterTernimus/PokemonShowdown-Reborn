@@ -1406,7 +1406,7 @@ SpeciesPassives.scrafty = Object.freeze(['gangleader']);
 ThematicPassiveIds.add('gangleader');
 for (const [id, passive] of Object.entries({
 	ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'liquidooze',
-	sneasler: 'owntempo', sneasleraevian: 'owntempo',
+	sneasler: 'stickyhold', sneasleraevian: 'stickyhold',
 })) {
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);
