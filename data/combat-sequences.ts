@@ -187,10 +187,14 @@ export function installCombatSequences(
 			if (!state || state.lastTriggerTurn === this.turn || hit.starsFirstUse) return;
 			const returning = cushionRepeat(target, effect.id);
 			if (!returning && !state.recorded[effect.id]) return;
-			hit.starsHealDivisor = returning ? 8 : 4;
+			// Lock the field bonus to the first strike, even if this move changes the field.
+			hit.starsNewWorld = this.field.isTerrain('newworldterrain');
+			hit.starsHealDivisor = this.field.isTerrain('starlightarenaterrain') ?
+				(returning ? 6 : 3) : (returning ? 8 : 4);
 			state.lastTriggerTurn = this.turn;
+			if (hit.starsNewWorld) this.add('-message', 'The stars bent the attack in New World!');
 		}
-		return Math.max(1, this.modify(damage, 0.5));
+		return Math.max(1, this.modify(damage, hit.starsNewWorld ? 1 / 3 : 0.5));
 	};
 	abilities.misalignedstars.onAnyAfterAttackResolved = function (source, target, move) {
 		const holder: Pokemon = this.effectState.target;
@@ -198,7 +202,10 @@ export function installCombatSequences(
 		if (!holder.hp || hit?.starsHeal !== holder || !hit.starsHealDivisor) return;
 		delete hit.starsHeal;
 		this.add('-activate', holder, 'ability: Misaligned Stars');
-		this.heal(holder.baseMaxhp / hit.starsHealDivisor, holder, holder);
+		const healed = this.heal(holder.baseMaxhp / hit.starsHealDivisor, holder, holder);
+		if (healed && (hit.starsHealDivisor === 3 || hit.starsHealDivisor === 6)) {
+			this.add('-message', 'The starlight deepened the healing!');
+		}
 	};
 	// Future Sight and other delayed hits reach this boundary outside the normal move action.
 	abilities.misalignedstars.onAnyAfterTargetedMove = abilities.misalignedstars.onAnyAfterAttackResolved;

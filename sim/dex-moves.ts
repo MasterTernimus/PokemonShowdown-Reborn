@@ -353,7 +353,8 @@ interface MoveHitData {
 		chainHit?: boolean,
 		starsFirstUse?: boolean,
 		starsBlocked?: boolean,
-		starsHealDivisor?: 4 | 8,
+		starsHealDivisor?: 3 | 4 | 6 | 8,
+		starsNewWorld?: boolean,
 		starsHeal?: Pokemon,
 		armorFactor?: number,
 		/** Did this move crit against the target? */

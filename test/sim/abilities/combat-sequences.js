@@ -290,6 +290,52 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.equal(p.boosts.accuracy, 1);
 		assert(p.volatiles.laserfocus);
 	});
+	it('New World reduces every strike of one remembered attack and keeps the shared turn limit', () => {
+		const [p, foe, , other] = start('Misaligned Stars', true);
+		battle.field.terrain = 'newworldterrain';
+		const strike = source => hit(source, p, 'tackle', { damage: 90, multihit: 3 });
+		p.hp = 3000;
+		assert.equal(strike(foe), 270);
+		assert.equal(strike(other), 90 - 2500);
+		assert.equal(strike(foe), 270);
+		assert.equal(battle.log.filter(line => line.includes('stars bent the attack')).length, 1);
+		battle.turn++;
+		battle.field.terrain = 'starlightarenaterrain';
+		assert.equal(strike(foe), 135 - 3333);
+		battle.turn++;
+		battle.field.terrain = '';
+		p.hp = 3000;
+		assert.equal(strike(foe), 135 - 2500);
+	});
+	it('Starlight Arena boosts recovery through Reaper’s Grip, including after switching back in', () => {
+		const [p, foe] = start('Reaper’s Grip', false, 'Dusknoir-Mega');
+		const attack = () => hit(foe, p, 'watergun', { damage: 90 });
+		assert.equal(attack(), 90);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		battle.field.terrain = 'starlightarenaterrain';
+		p.hp = 3000;
+		assert.equal(attack(), 45 - 1666);
+		battle.turn++;
+		assert.equal(attack(), 45 - 3333);
+		assert.equal(battle.log.filter(line => line.includes('starlight deepened')).length, 2);
+	});
+	for (const field of ['newworldterrain', 'starlightarenaterrain']) {
+		it(field + ' keeps status blocks free of healing and respects the shared trigger on passive users', () => {
+			const [p, foe] = start('No Ability', false, 'Dragapult');
+			battle.field.terrain = field;
+			p.hp = 3000;
+			hit(foe, p, 'growl');
+			hit(foe, p, 'growl');
+			assert.equal(p.boosts.atk, -1);
+			assert.equal(p.hp, 3000);
+			const attack = () => hit(foe, p, 'watergun', { damage: 90 });
+			assert.equal(attack(), 90);
+			assert.equal(attack(), 90);
+			battle.turn++;
+			assert.equal(attack(), field === 'newworldterrain' ? 30 - 2500 : 45 - 3333);
+		});
+	}
 	it('records a whole multihit attack, halves its next use and heals once, then takes it normally', () => {
 		const [p, foe] = start('Misaligned Stars');
 		assert.equal(hit(foe, p, 'tackle', { damage: 10, multihit: 3 }), 30);

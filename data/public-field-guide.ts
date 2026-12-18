@@ -669,6 +669,7 @@ for (const [id, lines] of Object.entries({
 		"Illuminate lowers each foe's accuracy by one stage on entry. Sand Veil, Snow Cloak and Tangled Feet each grant one evasion stage on entry.",
 	],
 	starlightarenaterrain: [
+		'Misaligned Stars heals 1/3 max HP after surviving a repeat attack, or 1/6 on the first repeat of that move after switching back in. Once per turn.',
 		'Illuminate grants two Special Attack stages on entry. In multi-active formats it also applies Spotlight to a living adjacent ally if that ally does not already have it.',
 	],
 	bewitchedwoodsterrain: [
@@ -683,7 +684,10 @@ for (const [id, lines] of Object.entries({
 	fairytaleterrain: ['Magician grants one Special Attack stage on entry.'],
 	hauntedterrain: ['Magician grants one Special Attack stage on entry.'],
 	mistyterrain: ['Magician grants one Special Attack stage on entry.'],
-	newworldterrain: ['Magician grants one Special Attack stage on entry.'],
+	newworldterrain: [
+		'Magician grants one Special Attack stage on entry.',
+		'Misaligned Stars reduces the first repeat attack each turn to 1/3 damage instead of half. Its usual 10% reduction still applies.',
+	],
 	mountainterrain: [],
 	snowymountainterrain: [
 		'Snow Cloak multiplies incoming accuracy by approximately 0.8 even without hail or snow.',
