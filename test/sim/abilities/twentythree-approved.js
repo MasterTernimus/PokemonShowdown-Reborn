@@ -56,7 +56,7 @@ describe('Twenty-three selected families', () => {
 		const slots = {
 			masquerain: { 0: 'Frightful Wings', 1: 'Scale Shelter', H: 'Storm Drain' },
 			mrrime: { 0: 'Tap Tempo', 1: 'Curtain Call', H: 'Stage Sweep' },
-			cursola: { 0: 'Cursed Body', 1: 'Perish Body', H: 'Temporal Shift' },
+			cursola: { 0: 'Cursed Collection', 1: 'Perish Body', H: 'Temporal Shift' },
 			crabominable: { 0: 'Hot Streak', 1: 'Iron Fist', H: 'Controlled Fury' },
 			maractus: { 0: 'Chlorophyll', 1: 'Iron Barbs', H: 'Storm Drain' },
 			drapion: { 0: 'Battle Armor', 1: 'Crimson Scorpion', H: 'Crushing Venom', S: 'Aevian Toxin' },

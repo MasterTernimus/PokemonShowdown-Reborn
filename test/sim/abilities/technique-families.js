@@ -43,21 +43,47 @@ describe('Hidden Inventory', () => {
 		dusknoir: ['H', 'Iron Fist', 'Cursed Collection'],
 		spiritomb: ['1', 'Bound Spirits', 'Cursed Collection'],
 		palossand: ['1', 'Storm Drain', 'Cursed Collection'],
-
+		cursola: ['0', 'Cursed Body', 'Cursed Collection'],
+		polteageist: ['1', 'Innards Out', 'Cursed Collection'],
+		trevenant: ['1', 'Tough Claws', 'Cursed Collection'],
+		froslass: ['1', 'Insomnia', 'Cursed Collection'],
+		slowkinggalar: ['0', 'Neutralization', 'Cursed Collection'],
+		xatu: ['1', 'Neutralization', 'Limitless'],
+		bronzong: ['1', 'Heavy Metal', 'Limitless'],
+		alakazam: ['0', 'Insomnia', 'Limitless'],
+		claydol: ['H', 'Filter', 'Limitless'],
 	})) {
 		it(id + ' uses its existing slot and legal source moves', () => {
 			const slots = Dex.species.get(id).abilities;
 			assert.equal(slots[slot], ability);
 			assert(!Object.values(slots).includes(old));
 			assert.notEqual(slots.S, ability);
-			const moves = ability === 'Cursed Collection' ? ['shadowball', 'darkpulse'] : ['flipturn', 'psychic'];
+			const collecting = ability === 'Cursed Collection';
+			const learnset = Dex.species.getFullLearnset(id);
+			const moves = collecting ? ['shadowball'] : [id === 'golduck' ? 'flipturn' : 'zenheadbutt', 'psychic'];
+			if (collecting && !['cursola', 'froslass', 'slowkinggalar'].includes(id)) moves.push('darkpulse');
+			for (const move of moves) assert(learnset.some(entry => entry.learnset?.[move]), move);
 			const set = { species: id, ability, moves };
 			assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
+			if (collecting) {
+				const [p, foe] = start([set]);
+				assert(p.hasAbility('cursedbody'));
+				p.m.curses = 4;
+				assert.equal(p.getMoves()[0].move, 'Maximum Uzumaki');
+				assert.equal(hit(p, foe, 'shadowball').basePower, 145);
+				assert.equal(p.m.curses, 0);
+			} else {
+				const [p, q, foe] = start([set, collector], true);
+				hit(p, foe, moves[0], { accuracy: true });
+				hit(p, foe, moves[1]);
+				assert(p.volatiles.infinityready);
+				assert.equal(q.m.curses, 1);
+			}
 		});
 	}
-	it('keeps the regular Chandelure lineup with an event-only collector', () => {
+	it('gives Chandelure regular Cursed Collection and event Soul Fire', () => {
 		assert.deepEqual(Dex.species.get('chandelure').abilities, {
-			0: 'Soul Siphon', 1: 'Soul Fire', H: 'World in Ashes', S: 'Cursed Collection',
+			0: 'Soul Siphon', 1: 'Cursed Collection', H: 'World in Ashes', S: 'Soul Fire',
 		});
 		const set = { species: 'Chandelure', ability: 'Cursed Collection', moves: ['darkpulse', 'shadowball'] };
 		assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);

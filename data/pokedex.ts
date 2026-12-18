@@ -26025,4 +26025,16 @@ Pokedex.golduck.abilities = { ...Pokedex.golduck.abilities!, H: 'Limitless' };
 Pokedex.dusknoir.abilities = { ...Pokedex.dusknoir.abilities!, H: 'Cursed Collection' };
 Pokedex.spiritomb.abilities = { ...Pokedex.spiritomb.abilities, 1: 'Cursed Collection' };
 Pokedex.palossand.abilities = { ...Pokedex.palossand.abilities!, 1: 'Cursed Collection' };
-Pokedex.chandelure.abilities = { ...Pokedex.chandelure.abilities, S: 'Cursed Collection' };
+Pokedex.chandelure.abilities = { ...Pokedex.chandelure.abilities, 1: 'Cursed Collection', S: 'Soul Fire' };
+for (const id of ['cursola', 'slowkinggalar'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, 0: 'Cursed Collection' };
+}
+for (const id of ['polteageist', 'trevenant', 'froslass'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, 1: 'Cursed Collection' };
+}
+for (const id of ['xatu', 'bronzong'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, 1: 'Limitless' };
+}
+Pokedex.alakazam.abilities = { ...Pokedex.alakazam.abilities!, 0: 'Limitless' };
+Pokedex.alakazamalt.abilities = { ...Pokedex.alakazam.abilities };
+Pokedex.claydol.abilities = { ...Pokedex.claydol.abilities, H: 'Limitless' };

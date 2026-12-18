@@ -57,7 +57,7 @@ describe('Restored Alakazam Revealing Gaze passive', () => {
 	}
 	it('preserves selected abilities', () => {
 		assert.deepEqual(Dex.species.get('alakazam').abilities, {
-			0: 'Insomnia',
+			0: 'Limitless',
 			1: 'Grandmaster',
 			H: 'Magic Guard',
 			S: 'Aevian Discipline',

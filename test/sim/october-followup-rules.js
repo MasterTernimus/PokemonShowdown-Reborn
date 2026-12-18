@@ -58,10 +58,10 @@ describe('October follow-up rules', () => {
 		assert.equal(battle.field.terrain, 'underwaterterrain');
 		assert(battle.log.some(l => l.includes('ability: Pulse Blockade')));
 	});
-	it('Chandelure can select Flame Body or Soul Siphon, with Soul Fire only in its event slot', () => {
+	it('Chandelure can select Cursed Collection or Soul Siphon, with Soul Fire only in its event slot', () => {
 		const species = Dex.species.get('chandelure');
 		assert.deepEqual(species.passives, ['infiltrator']);
-		assert.deepEqual(species.abilities, { 0: 'Soul Siphon', 1: 'Soul Fire', H: 'World in Ashes' });
+		assert.deepEqual(species.abilities, { 0: 'Soul Siphon', 1: 'Cursed Collection', H: 'World in Ashes', S: 'Soul Fire' });
 		for (const ability of Object.values(species.abilities)) {
 			const result = new TeamValidator('gen9nofieldsinglesgame').validateTeam([
 				{ species: 'Chandelure', ability, moves: ['shadowball', 'spiritmend'], evs: { spa: 252 }, nature: 'Modest' },

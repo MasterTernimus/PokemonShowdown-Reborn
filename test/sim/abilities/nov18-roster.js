@@ -23,12 +23,11 @@ describe('November roster changes', () => {
 			for (const ability of Object.values(slots)) assert(Dex.abilities.get(ability).exists, ability);
 		}
 	});
-	it('Froslass can block sleep with Insomnia or keep Cursed Body through Haunting Veil', () => {
-		const holder = start(mon('Froslass', 'Insomnia'));
+	it('Froslass keeps Cursed Body through Cursed Collection and Haunting Veil', () => {
+		const holder = start(mon('Froslass', 'Cursed Collection'));
 		const foe = battle.p2.active[0];
-		assert(!holder.setStatus('slp', foe, Dex.moves.get('hypnosis')));
-		assert(!holder.status);
-		assert(!holder.hasAbility('cursedbody'));
+		assert(holder.hasAbility('cursedbody'));
+		assert(!holder.hasAbility('infiltrator'));
 		holder.setAbility('Haunting Veil');
 		assert(holder.hasAbility('cursedbody'));
 		assert(holder.hasAbility('infiltrator'));
@@ -36,9 +35,9 @@ describe('November roster changes', () => {
 	});
 	it('accepts the replacement Froslass abilities and rejects the retired choices', () => {
 		const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
-		for (const ability of ['Ice Body', 'Cursed Body', 'Frozen Promise', 'Insomnia', 'Ice Mirror', 'Wailing Snow']) {
+		for (const ability of ['Ice Body', 'Cursed Body', 'Frozen Promise', 'Cursed Collection', 'Haunting Veil', 'Insomnia', 'Ice Mirror', 'Wailing Snow']) {
 			const errors = validator.validateTeam([mon('Froslass', ability, '', ['Shadow Ball'])]);
-			if (['Insomnia', 'Frozen Promise'].includes(ability)) assert.equal(errors, null, String(errors));
+			if (['Cursed Collection', 'Haunting Veil', 'Frozen Promise'].includes(ability)) assert.equal(errors, null, String(errors));
 			else assert(errors?.some(msg => msg.includes(ability)), JSON.stringify(errors));
 		}
 	});

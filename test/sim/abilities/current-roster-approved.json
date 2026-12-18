@@ -1,6 +1,11 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "cursola": {"0":"Cursed Collection"},
+    "polteageist": {"1":"Cursed Collection"},
+    "trevenant": {"1":"Cursed Collection"},
+    "alakazam": {"0":"Limitless"},
+    "alakazamalt": {"0":"Limitless"},
     "palossand": {"1":"Cursed Collection"},
     "golduck": {"H":"Limitless"},
     "toxicroak": {"0":"Adaptability"},
@@ -143,7 +148,7 @@
       "0": "Convergence"
     },
     "bronzong": {
-      "1": "Heavy Metal",
+      "1": "Limitless",
       "H": "Misaligned Stars",
       "S": "Reflector"
     },
@@ -258,7 +263,7 @@
     "laprasazzy": {"0":"Safe Harbor","1":"Ocean Lullaby","H":"Frozen Devotion"},
     "noctowl": {"0":"Duskilate","1":"Sky Fold","H":"Tinted Lens"},
     "ledian": {"0":"Dazzling","1":"Unaware","H":"Star Platinum"},
-    "xatu": {"0":"Temporal Shift","1":"Neutralization","H":"Sky Fold"},
+    "xatu": {"0":"Temporal Shift","1":"Limitless","H":"Sky Fold"},
     "wobbuffet": {"0":"Shadow Tag","1":"Endless Pursuit","H":"Shared Anguish"},
     "forretress": {"0":"Sturdy","1":"Heatproof","H":"Emergency Shell"},
     "granbull": {"0":"Loyal Guard","1":"Cornered Instinct","H":"Strong Jaw"},
@@ -293,7 +298,7 @@
     "zoroark": {"0":"Perfect Illusion","1":"Mutable Flesh","H":"Shadow Retainer"},
     "gothitelle": {"0":"Shadow Tag","1":"Temporal Shift","H":"Predestined End"},
     "vanilluxe": {"0":"Frozen Devotion","1":"Snow Warning","H":"Slush Rush"},
-    "chandelure": {"0":"Soul Siphon","1":"Soul Fire","H":"World in Ashes","S":"Cursed Collection"},
+    "chandelure": {"0":"Soul Siphon","1":"Cursed Collection","H":"World in Ashes","S":"Soul Fire"},
     "accelgor": {"0":"Silk Shuriken","1":"Radiant Malice","H":"Shadow Retainer"},
     "stunfisk": {"0":"Adaptive Cycle","1":"Mudflat Dynamo","H":"Earth Eater"},
     "chesnaught": {"0":"Hold the Line","1":"Iron Barbs","H":"Guardian Shield"},
@@ -337,7 +342,7 @@
     "hoopa": {"0":"Infiltrator","1":"Ring Trick","S":"Rift Herald"},
     "ninetales": {"0":"Solar Enchanter","1":"Cursed Body","H":"Soul Fire","S":"Ashen Seeds"},
     "ninetalesalt": {"0":"Solar Enchanter","1":"Cursed Body","H":"Soul Fire","S":"Ashen Seeds"},
-    "froslass": {"0":"Haunting Veil","1":"Insomnia","H":"Frozen Promise","S":"Bad Seeds"},
+    "froslass": {"0":"Haunting Veil","1":"Cursed Collection","H":"Frozen Promise","S":"Bad Seeds"},
     "ninetalesreborn": {"0":"Solar Enchanter","1":"Cursed Body","H":"Soul Fire","S":"Ashen Seeds"},
     "raichu": {"0":"Thunder God","1":"Grounding Tail","H":"Lightning Rod"},
     "sandslash": {"0":"Dune Claws","1":"Sand Rush","H":"Broken Sanctuary"},
@@ -348,7 +353,7 @@
     "taurospaldeacombat": {"0":"Intimidate","1":"Hot Streak","H":"Ultra Ego"},
     "taurospaldeablaze": {"0":"Intimidate","1":"Hot Streak","H":"Fire Mane"},
     "taurospaldeaaqua": {"0":"Intimidate","1":"Hot Streak","H":"Thick Fat"},
-    "slowkinggalar": {"0":"Neutralization","1":"Witch's Counsel","H":"Regenerator"},
+    "slowkinggalar": {"0":"Cursed Collection","1":"Witch's Counsel","H":"Regenerator"},
     "scizor": {"0":"Perfect Construction","1":"Technician","H":"Pincer Crush"},
     "houndoom": {"0":"Agony Flame","1":"Insomnia","H":"World in Ashes"},
     "mightyena": {"0":"Intimidate","1":"Black Fang","H":"Colourless King"},
@@ -401,7 +406,7 @@
     "kricketune": {"0": "Technician", "1": "Sharpness", "H": "Opening Overture"},
     "hypno": {"0":"Pendulum Swing","1":"Neutralizing Gas","H":"Forewarn"},
     "magcargo": {"0":"Flame Body","1":"Weak Armor","H":"Evaporate"},
-    "claydol": {"0":"Misaligned Stars","1":"Relic Beam","H":"Filter"},
+    "claydol": {"0":"Misaligned Stars","1":"Relic Beam","H":"Limitless"},
     "heatran": {
       "0": "White Smoke",
       "1": "Unnerve",

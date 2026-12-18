@@ -126,7 +126,7 @@ describe('Approved ordinary-species shortlist', () => {
 		assert.deepEqual(p.getPassives(), ['overcoat']); assert.equal(Dex.species.get('avalugghisui').abilities[0], 'Strong Jaw');
 	});
 	it('Cursola retains local Cursed Body haunted disable and faint curses', () => {
-		const [p, q] = setup('Cursola', 'Cursed Body'); battle.field.terrain = 'hauntedterrain'; p.setType('Normal');
+		const [p, q] = setup('Cursola', 'Cursed Collection'); battle.field.terrain = 'hauntedterrain'; p.setType('Normal');
 		q.moveUsed(Dex.moves.get('tackle'), 1); hit(q, p); assert(q.volatiles.disable);
 		battle.singleEvent('Faint', p.getAbility(), p.abilityState, p); assert(q.volatiles.curse);
 		assert.deepEqual(p.getPassives(), ['overcoat']);
@@ -143,7 +143,7 @@ describe('Approved ordinary-species shortlist', () => {
 	it('Klinklang remains unchanged and Galarian Slowking uses the approved replacement', () => {
 		assert.deepEqual(Dex.species.get('klinklang').abilities, { 0: 'Closed Circuit', 1: 'Galvanize', H: 'Light Metal' });
 		assert.deepEqual(Dex.species.get('klinklang').passives, ['aimassist']);
-		assert.deepEqual(Dex.species.get('slowkinggalar').abilities, { 0: 'Neutralization', 1: "Witch's Counsel", H: 'Regenerator' });
+		assert.deepEqual(Dex.species.get('slowkinggalar').abilities, { 0: 'Cursed Collection', 1: "Witch's Counsel", H: 'Regenerator' });
 		assert.deepEqual(Dex.species.get('slowkinggalar').passives, ['eldritchremedy']);
 	});
 	it('calculator applies each new damage passive once', () => {

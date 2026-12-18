@@ -111,8 +111,8 @@ describe('Paradox passives and Farigiraf', () => {
 		battle.runEvent('ModifyMove', p, q, move, move);
 		assert.equal(move.secondaries[0].chance, 20);
 	});
-	it('Slowking-Galar has Witch’s Counsel alongside Neutralization and Regenerator', () => {
-		assert.deepEqual(Object.values(Dex.species.get('slowkinggalar').abilities), ['Neutralization', "Witch's Counsel", 'Regenerator']);
+	it('Slowking-Galar has Witch’s Counsel alongside Cursed Collection and Regenerator', () => {
+		assert.deepEqual(Object.values(Dex.species.get('slowkinggalar').abilities), ['Cursed Collection', "Witch's Counsel", 'Regenerator']);
 	});
 	it('Volt Tackle has no special Electric Terrain multiplier and retains recoil removal', () => {
 		const [p, q] = setup('Mew', 'No Ability');
