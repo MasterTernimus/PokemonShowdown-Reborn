@@ -202,7 +202,8 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		p.hp = 500;
 		b.p1.active[1].faint();
 		b.faintMessages();
-		assert.equal(p.hp, 900);
+		assert.equal(p.hp, 500 + p.baseMaxhp / 4 + p.baseMaxhp / 8);
+		assert.equal(p.side.smileHistory.count, 2);
 		assert(!p.status);
 		const replacement = b.p1.pokemon[2];
 		replacement.hp = 40;
