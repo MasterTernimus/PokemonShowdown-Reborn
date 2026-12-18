@@ -18,7 +18,7 @@ describe('Readable ability summaries', () => {
 		// Packages revised after the original readability pass.
 		const revised = { territorial: 'Stamina + Guard Dog.',
 			bewitchingmajesty: 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.',
-			reapersgrip: 'Misaligned Stars. Haunted Aura. Ghost hits drain 25%. Ghost KOs can set Haunted.',
+			reapersgrip: 'Misaligned Stars + Cursed Collection. Haunted Aura. Ghost hits drain 25%.',
 			bloodchallenge: 'First foe attack each turn deals 35% less damage. Counter answers either category and heals 25% HP.',
 		};
 		for (const [id, shortDesc] of Object.entries(ReadableAbilitySummaries)) {

@@ -202,7 +202,7 @@ describe('Custom battle data updates', () => {
 		const golduck = battle.dex.species.get('Golduck');
 		assert.deepEqual(golduck.baseStats, { hp: 80, atk: 82, def: 78, spa: 115, spd: 80, spe: 90 });
 		assert.equal(golduck.bst, 525);
-		assert.deepEqual(golduck.abilities, { 0: 'Swift Swim', 1: 'Still Waters', H: 'Competitive' });
+		assert.deepEqual(golduck.abilities, { 0: 'Swift Swim', 1: 'Still Waters', H: 'Limitless' });
 		const learnset = battle.dex.species.getLearnsetData('golduck').learnset;
 		for (const move of [
 			'simplebeam', 'weatherball', 'futuresight', 'meditate', 'miracleeye', 'twinbeam', 'barrier', 'kinesis',
