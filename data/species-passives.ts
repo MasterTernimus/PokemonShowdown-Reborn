@@ -432,8 +432,8 @@ export const RegionalPassiveGroups = {
 		'darmanitangalarzen',
 		'morpekohangry',
 	],
+	thundergod: ['zebstrika'],
 	static: [
-		'zebstrika',
 		'emolga',
 		'furfroustar',
 		'manectric',

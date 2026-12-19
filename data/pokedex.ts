@@ -25832,7 +25832,7 @@ for (const id of ['clawitzer', 'armarouge', 'exploud'] as const) {
 for (const id of ['xatu', 'mrmime', 'orbeetle', 'swoobat', 'noctowl', 'starmie', 'gardevoir', 'drifblim'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Sky Fold' };
 }
-for (const id of ['electivire', 'pawmot', 'raichu', 'luxray', 'zebstrika', 'toxtricity', 'toxtricitylowkey'] as const) {
+for (const id of ['electivire', 'pawmot', 'raichu', 'luxray', 'toxtricity', 'toxtricitylowkey'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Thunder God' };
 }
 Pokedex.sigilyph.abilities = { ...Pokedex.sigilyph.abilities!, 0: 'Sky Fold' };
@@ -25956,7 +25956,7 @@ for (const [id, species] of Object.entries(Pokedex)) {
 // Apply after event assignments and form copies so each form keeps its own other slots.
 const promotedEvents = {
 	0: [
-		'raichu', 'exploud', 'zebstrika', 'gothorita', 'meowsticf', 'crabominable', 'mimikyu',
+		'raichu', 'exploud', 'gothorita', 'meowsticf', 'crabominable', 'mimikyu',
 		'mimikyubusted', 'guzzlord', 'drednaw', 'clefable', 'persian', 'marowak', 'hitmontop',
 		'miltank', 'altaria', 'absol', 'luxray', 'vespiquen', 'honchkrow', 'audino', 'leavanny',
 		'vanilluxe', 'stunfisk', 'chesnaught', 'corviknight', 'thievul', 'frosmoth', 'annihilape',

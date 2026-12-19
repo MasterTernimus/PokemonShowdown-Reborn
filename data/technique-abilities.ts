@@ -168,7 +168,7 @@ function level(holder: Pokemon, foe: Pokemon) {
 function showMarks(foe: Pokemon, leaving?: Pokemon) {
 	if (!foe.isActive || !foe.hp) return;
 	const count = Math.max(0, ...foe.foes().map(p =>
-		p !== leaving && p.hp && p.hasAbility('thundergod') ? level(p, foe) : 0));
+		p !== leaving && p.hp && p.hasAbilityOrPassive('thundergod') ? level(p, foe) : 0));
 	for (const [index, id] of ['positivecharge', 'polarized'].entries()) {
 		if (count !== index + 1) foe.removeVolatile(id);
 		else if (!foe.volatiles[id]) foe.addVolatile(id);

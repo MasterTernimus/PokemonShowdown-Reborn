@@ -29,14 +29,14 @@ describe('Technique abilities', () => {
 		['Maximum Output', 'Clawitzer Armarouge Exploud', 'focusblast'],
 		['Sky Fold', 'Xatu MrMime Orbeetle Swoobat Noctowl Starmie Gardevoir GardevoirVoid Drifblim', 'psychic'],
 		['Thunder God', 'Pawmot Raichu Electivire Toxtricity ToxtricityLowKey', 'thunderpunch'],
-		['Thunder God', 'Luxray Zebstrika', 'wildcharge'],
+		['Thunder God', 'Luxray', 'wildcharge'],
 	]) {
 		it(ability + ' is legal with ' + move + ' on ' + species, () => {
 			const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
 			for (const name of species.split(' ')) {
 				const mon = Dex.species.get(name);
 				const slot = { clawitzer: 'H', exploud: '0', orbeetle: 'H', starmie: 'H', drifblim: 'H',
-					raichu: '0', toxtricity: '1', zebstrika: '0', armarouge: 'H', xatu: 'H',
+					raichu: '0', toxtricity: '1', armarouge: 'H', xatu: 'H',
 					mrmime: '1', swoobat: '1', noctowl: '1', gardevoir: '1', gardevoirvoid: '1', pawmot: '1',
 					electivire: '1', toxtricitylowkey: '1', luxray: '0' }[mon.id] || 'S';
 				assert.equal(mon.abilities[slot], ability);
@@ -46,6 +46,41 @@ describe('Technique abilities', () => {
 			}
 		});
 	}
+	for (const ability of ['Solar Power', 'Lightning Rod', 'Speed Boost']) {
+		it('Zebstrika retains Thunder God and Static with ' + ability, () => {
+			const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
+			const errors = validator.validateTeam([{ species: 'Zebstrika', ability, moves: ['wildcharge'] }]);
+			assert(!errors, String(errors));
+			setup(ability, ['flamecharge', 'spark', 'splash'], 'Zebstrika', { ...bench(), moves: ['tackle', 'splash'] });
+			assert.deepEqual(user.getPassives(), ['thundergod']);
+			assert(user.hasAbilityOrPassive('static'));
+			user.boosts.atk = -4;
+			const spark = Dex.getActiveMove('spark');
+			assert.equal(battle.runEvent('BasePower', user, foe, spark, 100), 115);
+			use('flamecharge');
+			assert(foe.volatiles.positivecharge);
+			use('flamecharge');
+			assert(foe.volatiles.polarized);
+			switchBoth();
+			assert(foe.volatiles.polarized);
+			assert.equal(battle.runEvent('BasePower', user, foe, spark, 100), 150);
+			user.hp = Math.floor(user.maxhp / 2);
+			use('spark');
+			assert(!foe.volatiles.polarized);
+			assert(user.volatiles.mythicalbeastamber);
+		});
+	}
+	it('rolls Static once on contact with passive Thunder God', () => {
+		setup('Solar Power', ['splash'], 'Zebstrika', { ...bench(), moves: ['tackle'] });
+		let rolls = 0;
+		battle.randomChance = (n, d) => {
+			if (n === 3 && d === 10) rolls++;
+			return n >= d || (n === 3 && d === 10);
+		};
+		use('tackle', foe);
+		assert.equal(foe.status, 'par');
+		assert.equal(rolls, 1);
+	});
 	for (const ability of ['Sniper', 'Anchored Battery', 'No Guard']) {
 		it('Octillery uses passive Maximum Output with ' + ability, () => {
 			const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');

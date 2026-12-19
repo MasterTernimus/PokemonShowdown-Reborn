@@ -29,7 +29,7 @@ describe('Special Event promotions', () => {
 		['kecleon', '1', 'Pickpocket', 'Adaptive Cycle'],
 		['banette', '1', 'Intimidate', 'Bloodstained Smile'],
 		['drifblim', 'H', 'Aftermath', 'Sky Fold'],
-		['zebstrika', '0', 'Solar Power', 'Thunder God'],
+		['zebstrika', '0', 'Thunder God', 'Solar Power'],
 		['throh', '1', 'Inner Focus', 'Turnabout'],
 		['zoroarkhisui', '1', 'Opportunist', 'Patchwork Heart'],
 		['gothorita', '0', 'Frisk', 'Empty Library'],

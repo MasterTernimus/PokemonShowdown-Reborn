@@ -367,7 +367,7 @@
     "banette": {"0":"Cursed Keepsake","1":"Bloodstained Smile","H":"Cursed Doll"},
     "drifblim": {"0":"Windy Surge","1":"Unburden","H":"Sky Fold"},
     "drapion": {"0":"Battle Armor","1":"Crimson Scorpion","H":"Crushing Venom","S":"Aevian Toxin"},
-    "zebstrika": {"0":"Thunder God","1":"Lightning Rod","H":"Speed Boost"},
+    "zebstrika": {"0":"Solar Power","1":"Lightning Rod","H":"Speed Boost"},
     "throh": {"0":"Ultra Ego","1":"Turnabout","H":"Mold Breaker"},
     "zoroarkhisui": {"0":"Perfect Illusion","1":"Patchwork Heart","H":"Shadow Tag"},
     "gothorita": {"0":"Empty Library","1":"Competitive","H":"Shadow Tag"},
@@ -756,6 +756,7 @@
   "passives": {
     "volcarona": ["overcoat"],
     "octillery": ["maximumoutput"],
+    "zebstrika": ["thundergod"],
     "absolmega": ["omensightmega"], "absolmegaz": ["omensightmega"],
     "purugly": ["thickfat"], "skuntank": ["liquidooze"], "ninjask": ["mountaineer"],
     "sneasler": ["stickyhold"], "sneasleraevian": ["stickyhold"],

@@ -32,6 +32,8 @@ describe('Exact approved regional passive whitelist', () => {
 		groups.sweetveil.unshift('ribombee');
 		groups.shielddust = groups.shielddust.filter(id => id !== 'volcarona');
 		groups.overcoat.unshift('volcarona');
+		groups.static = groups.static.filter(id => id !== 'zebstrika');
+		groups.thundergod = ['zebstrika'];
 		groups.bigpecks = groups.bigpecks.filter(id => id !== 'swanna');
 		groups.leafguard = groups.leafguard.filter(id => id !== 'jumpluff');
 		groups.stickyhold = groups.stickyhold.filter(id => id !== 'sirfetchd');
