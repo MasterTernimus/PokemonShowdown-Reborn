@@ -138,7 +138,6 @@ describe('Signature pressure and roster updates', () => {
 	});
 	for (const [form, move, charge, ready] of [
 		['meowsticmmega', 'psychic', 'wardcharge', 'wardready'],
-		['meowsticfmega', 'psyshock', 'fracturecharge', 'fractureready'],
 		['flygonmegaz', 'boomburst', 'seismiccharge', 'seismicready'],
 		['greninjamega', 'watershuriken', 'mistcharge', 'mistready'],
 	]) {

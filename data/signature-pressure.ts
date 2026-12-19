@@ -8,7 +8,6 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 
 const pressureCycles = {
 	alchemistsurge: ['wardcharge', 'wardready'],
-	alchemistsight: ['fracturecharge', 'fractureready'],
 	tremor: ['seismiccharge', 'seismicready'],
 	shadowcurrent: ['mistcharge', 'mistready'],
 	wrathshield: ['bastioncharge', 'bastionready'],
@@ -340,14 +339,6 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 					boosts.spa && boosts.spa < 0) delete boosts.spa;
 			};
 		}
-		if (id === 'alchemistsight') {
-			const modifyMove = ability.onModifyMove;
-			ability.onModifyMove = function (move, holder, target) {
-				modifyMove?.call(this, move, holder, target);
-				if ((holder.volatiles[charge] || holder.volatiles[ready]) && move.category === 'Special' &&
-					this.movehasType(move, 'Psychic')) move.ignorePositiveDefensive = true;
-			};
-		}
 		if (id === 'tremor') {
 			ability.onDamagePriority = 1;
 			ability.onDamage = function (damage, holder, source, effect) {
@@ -380,9 +371,6 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 					for (const ally of holder.alliesAndSelf()) {
 						if (ally.hp) this.heal(ally.baseMaxhp / 8, ally, holder, this.effect);
 					}
-				} else if (id === 'alchemistsight') {
-					for (const screen of ['lightscreen', 'auroraveil']) target.side.removeSideCondition(screen);
-					if (target.hp) this.boost({ def: -1, spd: -1 }, target, holder, this.effect);
 				} else if (id === 'wrathshield') {
 					if (!holder.side.getSideCondition('reflect') && holder.side.addSideCondition('reflect', holder, this.effect)) {
 						holder.side.sideConditions.reflect.duration = 3;

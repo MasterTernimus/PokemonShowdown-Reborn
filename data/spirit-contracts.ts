@@ -161,7 +161,7 @@ function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auro
 		onSourceAfterSetStatus(status, foe, p) {
 			if (status.id !== 'frz' || p.isAlly(foe) || p.m.frostTurn === this.turn) return;
 			p.m.frostTurn = this.turn;
-			courtFrost(p);
+			courtFrost(p, foe);
 			addIce(this, p, 1);
 		},
 		onAnyAfterAttackResolved(p, target, move: ContractMove) {

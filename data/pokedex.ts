@@ -3481,7 +3481,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Normal'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 55, atk: 55, def: 50, spa: 45, spd: 65, spe: 55 },
-		abilities: { 0: 'Run Away', 1: 'Adaptability', H: 'Anticipation' },
+		abilities: { 0: 'Run Away', 1: 'Technician', H: 'Anticipation' },
 		heightm: 0.3,
 		weightkg: 6.5,
 		color: 'Brown',
@@ -3580,7 +3580,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Water'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 130, atk: 65, def: 60, spa: 110, spd: 95, spe: 65 },
-		abilities: { 0: 'Tidal Wave', 1: 'Marvel Scale', H: 'Adaptability' },
+		abilities: { 0: 'Tidal Wave', 1: 'Marvel Scale', H: 'Competitive' },
 		heightm: 1,
 		weightkg: 29,
 		color: 'Blue',
@@ -3595,7 +3595,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Electric'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 65, atk: 65, def: 60, spa: 110, spd: 95, spe: 130 },
-		abilities: { 0: 'Livewire', 1: 'Battery', H: 'Adaptability' },
+		abilities: { 0: 'Livewire', 1: 'Battery', H: 'Radiant Malice' },
 		heightm: 0.8,
 		weightkg: 24.5,
 		color: 'Yellow',
@@ -3610,7 +3610,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Fire'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 65, atk: 130, def: 60, spa: 95, spd: 110, spe: 65 },
-		abilities: { 0: 'Kindled Fury', 1: 'Flame Body', H: 'Adaptability' },
+		abilities: { 0: 'Kindled Fury', 1: 'Flame Body', H: 'Reckless' },
 		heightm: 0.9,
 		weightkg: 25,
 		color: 'Red',
@@ -24936,7 +24936,7 @@ Pokedex.watchog.abilities = { '0': 'Illuminate', '1': 'Frisk', H: 'Analytic' };
 Pokedex.alcremie.abilities = { '0': 'Ripen', H: 'Aroma Veil' };
 Pokedex.milcery.abilities = { '0': 'Ripen', H: 'Aroma Veil' };
 Pokedex.swirlix.abilities = { '0': 'Healer', H: 'Unburden' };
-Pokedex.eevee.abilities = { '0': 'Pickup', '1': 'Adaptability', H: 'Anticipation' };
+Pokedex.eevee.abilities = { '0': 'Pickup', '1': 'Technician', H: 'Anticipation' };
 if (Pokedex.vivillonarchipelago)
 	Pokedex.vivillonarchipelago.abilities = {
 		'0': 'Tinted Lens',
@@ -25867,7 +25867,7 @@ Pokedex.salazzle.abilities = { ...Pokedex.salazzle.abilities!, H: 'Mutable Flesh
 
 Pokedex.durant.abilities = { ...Pokedex.durant.abilities!, H: 'Perfect Construction', S: 'Truant' };
 Pokedex.scizor.abilities = { ...Pokedex.scizor.abilities!, 0: 'Perfect Construction', S: 'Pincer Crush' };
-for (const id of ['heliolisk', 'jolteon', 'zeraora', 'accelgor'] as const) {
+for (const id of ['heliolisk', 'zeraora', 'accelgor'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Radiant Malice' };
 }
 Pokedex.delcatty.abilities = { ...Pokedex.delcatty.abilities!, 1: 'False Memories', S: 'Perfect Idol' };
@@ -26046,3 +26046,26 @@ for (const [id, slot, ability] of [
 ] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, [slot]: ability };
 }
+
+// Family roles occupy ordinary slots. Keep both displaced signature abilities available as events.
+for (const [id, slot, ability] of [
+	['heatmor', '1', 'World in Ashes'], ['aromatisse', '1', 'False Memories'],
+	['shiftry', '1', 'Merchant of Death'], ['xatu', '0', 'Predestined End'],
+	['beheeyem', 'S', 'Mirror Chamber'], ['beheeyem', '0', 'Predestined End'],
+	['furret', 'H', 'Loyal Attendant'], ['tyrantrum', '1', 'Colourless King'],
+	['banette', '0', 'Patchwork Heart'], ['porygonz', 'H', 'Patchwork Heart'],
+	['ariados', '1', 'Crimson Scorpion'], ['scolipede', '1', 'Crimson Scorpion'],
+	['oranguru', 'H', "Witch's Counsel"], ['noctowl', 'H', "Witch's Counsel"], ['hypno', 'H', "Witch's Counsel"],
+	['sirfetchd', '0', 'Hollow Hero'], ['mudsdale', '1', 'Broken Sanctuary'],
+	['lickilicky', '0', 'Memory Feast'], ['drifblim', '0', 'Shared Anguish'], ['muk', '1', 'Mutable Flesh'],
+	['escavalier', '1', 'Divine Favor'], ['falinks', '0', 'Divine Favor'],
+	['kangaskhan', '1', 'Unconditional Love'], ['mrmime', '0', 'Unconditional Love'],
+	['forretress', 'H', 'Perfect Construction'],
+] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, [slot]: ability };
+}
+for (const id of ['gourgeist', 'gourgeistsmall', 'gourgeistlarge', 'gourgeistsuper'] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, 0: 'World in Ashes', S: 'Soul Fire' };
+}
+Pokedex.watchog.abilities = { 0: 'Stakeout', 1: 'Infiltrator', H: 'Loyal Attendant' };
+Pokedex.watchog.baseStats = { hp: 75, atk: 100, def: 85, spa: 55, spd: 85, spe: 95 };

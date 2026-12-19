@@ -1,3 +1,4 @@
+import { extend } from './pride-if';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
@@ -115,6 +116,7 @@ export function installDivineFavor(abilities: AbilityDataTable) {
 		onSourceAfterDamageApplied: strike,
 	} satisfies AbilityDataTable[ID];
 
+	extend(abilities.phalanxform, favor);
 	const edge = abilities.sacrededge;
 	const modify = edge.onModifyMove!, power = edge.onBasePower!;
 	abilities.sacrededge = {

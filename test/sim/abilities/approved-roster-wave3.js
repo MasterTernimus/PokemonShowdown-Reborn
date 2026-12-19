@@ -51,7 +51,7 @@ describe('Approved third roster pass', () => {
 			['Eelektross', 'Motor Drive', 'Motor Drive'],
 			['Goodra', 'Toxic Serenity', 'Poison Heal'],
 			['Drednaw', 'River Shell', 'Shell Armor'],
-			['Mudsdale', 'Battle Armor', 'Battle Armor'],
+			['Mudsdale', 'Broken Sanctuary', 'Broken Sanctuary'],
 			['Annihilape', 'Shared Anguish', 'Shared Anguish'],
 		]) {
 			assert(Object.values(Dex.species.get(species).abilities).includes(ability));
@@ -336,9 +336,9 @@ describe('Approved third roster pass', () => {
 		battle.damage(10, p, p, battle.dex.conditions.get('psn'));
 		assert(p.hp > hp);
 	});
-	it('Mud Temper is removed and Mudsdale selects Battle Armor directly', () => {
+	it('Mud Temper is removed and Mudsdale selects Broken Sanctuary directly', () => {
 		assert(!Dex.abilities.get('mudtemper').exists);
-		assert.equal(Dex.species.get('mudsdale').abilities[1], 'Battle Armor');
+		assert.equal(Dex.species.get('mudsdale').abilities[1], 'Broken Sanctuary');
 	});
 	it('Skywarden creates five-turn Mist after Defog clears hazards', () => {
 		const [p, , foe] = make('Skywarden');

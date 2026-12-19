@@ -170,7 +170,7 @@ describe('Approved Mega component/passive splits', () => {
 		assert.equal(battle.runEvent('ModifyDamage', q, ally, Dex.getActiveMove('tackle'), 100), 100);
 		assert.equal(Dex.abilities.get('ironwill').onDamage, undefined);
 		assert.equal(Dex.abilities.get('ironwill').onResidual, undefined);
-		assert.equal(Dex.species.get('kangaskhan').abilities[1], 'Healer');
+		assert.equal(Dex.species.get('kangaskhan').abilities[1], 'Unconditional Love');
 	});
 	it('retains full local Cursed Body and Infiltrator in Haunting Veil', () => {
 		const [p, q] = setup('Froslass', 'Haunting Veil');
@@ -178,11 +178,14 @@ describe('Approved Mega component/passive splits', () => {
 		const move = Dex.getActiveMove('tackle'); battle.runEvent('ModifyMove', p, q, move, move);
 		assert(move.infiltrates); assert(Dex.abilities.get('hauntingveil').onFaint);
 	});
-	for (const species of ['Eevee-Starter', 'Eevee-Starter-Alt']) it(species + ' has Adaptability only until Unstable Evo changes its actual species', () => {
-		const [p, q] = setup(species, 'Unstable Evo'); assert.deepEqual(p.getPassives(), ['adaptability']);
-		const normal = Dex.getActiveMove('tackle'); assert.equal(battle.runEvent('ModifySTAB', p, q, normal, 1.5), 2);
+	for (const species of ['Eevee-Starter', 'Eevee-Starter-Alt']) it(species + ' has Scrappy only until Unstable Evo changes its actual species', () => {
+		const [p, q] = setup(species, 'Unstable Evo'); assert.deepEqual(p.getPassives(), ['scrappy']);
+		const normal = Dex.getActiveMove('tackle');
+		assert.equal(battle.runEvent('ModifySTAB', p, q, normal, 1.5), 1.5);
+		battle.runEvent('ModifyMove', p, q, normal, normal);
+		assert(normal.ignoreImmunity.Normal);
 		battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('bouncybubble'), 0);
 		assert.equal(p.species.id, 'vaporeon'); assert.deepEqual(p.getPassives(), Dex.species.get('vaporeon').passives);
-		assert(!p.getPassives().includes('adaptability'));
+		assert(!p.getPassives().includes('scrappy'));
 	});
 });

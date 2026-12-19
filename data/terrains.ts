@@ -1,3 +1,4 @@
+import { protectsVoiceSpeed } from './borrowed-voices';
 import { resolveEruption, summitSteam, warnEruption } from './summit-eruption';
 import { mountainWindTurn } from './mountain-wind';
 import { categoryPower } from '../sim/signature-category-power';
@@ -2339,7 +2340,8 @@ export const Terrains: { [k: string]: TerrainData } = {
 		condition: {
 			effectType: "Terrain",
 			onModifySpe(spe, pokemon) {
-				if (pokemon.isGrounded() && !pokemon.hasAbilityOrPassive(['limber', 'duskilate', 'webassassin', 'spiralevolution'])) {
+				if (pokemon.isGrounded() && !pokemon.volatiles.colourlessend && !protectsVoiceSpeed(pokemon) &&
+					!pokemon.hasAbilityOrPassive(['limber', 'duskilate', 'webassassin', 'spiralevolution'])) {
 					return this.chainModify(0.75);
 				}
 			},

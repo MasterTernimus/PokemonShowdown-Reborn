@@ -1,3 +1,4 @@
+import { voiceChoices } from '../data/borrowed-voices';
 /**
  * Simulator Side
  * Pokemon Showdown - http://pokemonshowdown.com/
@@ -43,6 +44,7 @@ export interface ChosenAction {
 	targetLoc?: number; // relative location of the target to pokemon (move action only)
 	moveid?: string; // a move to use (move action only)
 	move?: ActiveMove; // the active move corresponding to moveid (move action only)
+	memoryChoice?: { id: ID, ability?: ID, species: ID };
 	moveSlot?: number; // the move's index in the Pokémon's moveset (undefined if submitted through the "Fight" button)
 	target?: Pokemon; // the target of the action
 	index?: number; // the chosen index in Team Preview
@@ -128,6 +130,7 @@ export interface MoveRequestData {
 }
 
 export interface PokemonMoveRequestData {
+	voiceOptions?: { move: string, species: string, target: string }[];
 	moves: MoveRequestData[];
 	pulseMoves?: MoveRequestData[];
 	megaXMoves?: MoveRequestData[];
@@ -368,7 +371,8 @@ export class Side {
 			.map(action => {
 				switch (action.choice) {
 				case 'move':
-					let details = ``;
+					let details = action.memoryChoice && voiceChoices(action.pokemon!)?.[1]?.id === action.memoryChoice.id ?
+						' previous' : '';
 					if (action.targetLoc && this.active.length > 1)
 						details += ` ${action.targetLoc > 0 ? '+' : ''}${action.targetLoc}`;
 					if (action.mega)
@@ -674,7 +678,7 @@ export class Side {
 		return this.choice.actions.length >= this.active.length;
 	}
 
-	chooseMove(moveText?: string | number, targetLoc = 0, event: MoveEvent = '') {
+	chooseMove(moveText?: string | number, targetLoc = 0, event: MoveEvent = '', previous = false) {
 		if (this.requestState !== 'move') {
 			return this.emitChoiceError(`Can't move: You need a ${this.requestState} response`);
 		}
@@ -762,6 +766,12 @@ export class Side {
 				break;
 			}
 		}
+		const options = moveid === 'mimic' ? voiceChoices(pokemon) : undefined;
+		const memoryChoice = options?.[previous ? 1 : 0];
+		if (previous && (!memoryChoice || event.includes('zmove') || event === 'dynamax')) {
+			return this.emitChoiceError('That memory is unavailable.');
+		}
+		if (memoryChoice) targetType = this.battle.dex.moves.get(memoryChoice.id).target;
 		const move = this.battle.dex.getActiveMove(moveid);
 		// Short sets display Slash in slot four, but store only real moves for PP and battle effects.
 		const form = event === 'mega' ? pokemon.canMegaEvo : event === 'megax' ? pokemon.canMegaEvoX : pokemon.species.id;
@@ -993,7 +1003,7 @@ export class Side {
 			pokemon,
 			targetLoc,
 			moveid,
-			moveSlot: actualSlot,
+			moveSlot: actualSlot, memoryChoice,
 			mega: mega || ultra,
 			megax,
 			megay,
@@ -1411,6 +1421,7 @@ export class Side {
 					this.emitChoiceError(`Conflicting arguments for "move": ${original}`);
 				let targetLoc: number | undefined;
 				let event: MoveEvent = '';
+				let previous = false;
 				const addEvent = (nextEvent: Exclude<MoveEvent, '' | 'zmove-terastallize'>) => {
 					if (!event) {
 						event = nextEvent;
@@ -1434,6 +1445,10 @@ export class Side {
 						if (targetLoc !== undefined) return error();
 						targetLoc = parseInt(data.slice(-2));
 						data = data.slice(0, -2).trim();
+					} else if (data.endsWith(' previous')) {
+						if (previous) return error();
+						previous = true;
+						data = data.slice(0, -9);
 					} else if (data.endsWith(' mega')) {
 						if (!addEvent('mega')) return error();
 						data = data.slice(0, -5);
@@ -1468,7 +1483,7 @@ export class Side {
 						break;
 					}
 				}
-				if (!this.chooseMove(data, targetLoc, event)) return false;
+				if (!this.chooseMove(data, targetLoc, event, previous)) return false;
 				break;
 			case 'switch':
 				if (!this.chooseSwitch(data)) return false;

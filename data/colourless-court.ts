@@ -19,6 +19,8 @@ function count(members: string[]) {
 }
 interface Court {
 	points: number;
+	checkmate?: boolean;
+	coldUntil?: number;
 	complete: boolean;
 	marks: Pokemon[];
 	rescued?: boolean;
@@ -33,7 +35,7 @@ function court(side: Side) {
 	if (!team.court) {
 		const chosen = side.pokemon.map(p => roles[p.battle.toID(p.set.ability)]);
 		const complete = chosen.includes('king') && count(chosen) === 3;
-		team.court = { points: complete ? 1 : 0, complete, marks: [] };
+		team.court = { points: complete ? (side.battle.field.isTerrain('chessboardterrain') ? 2 : 1) : 0, complete, marks: [] };
 	}
 	return team.court;
 }
@@ -94,6 +96,11 @@ function earn(p: Pokemon, n = 1) {
 }
 
 export const CourtConditions: ConditionDataTable = {
+	courtcheckmate: {
+		name: 'Checkmate', duration: 2, noCopy: true,
+		onStart(p) { this.add('-message', p.name + ' is trapped by Checkmate through the next turn!'); },
+		onTrapPokemon(p) { p.tryTrap(); },
+	},
 	courtmark: {
 		name: 'Court Mark', noCopy: true,
 		onStart(p) { this.add('-start', p, 'Court Mark', '[silent]'); },
@@ -128,7 +135,17 @@ export function courtSwitch(p: Pokemon) {
 	if (!p.hp) return;
 	if (p.foes().some(foe => marked(foe, p))) p.addVolatile('courtmark');
 	if (from?.kind === 'shadow' && from.clone) p.addVolatile('shadowclone');
-	if (from?.kind === 'attendant' && heal(p, from.old, 8) && role(p)) earn(p);
+	if (from?.kind === 'attendant' && heal(p, from.old, 8)) {
+		if (role(p)) earn(p);
+		if (p.battle.field.isTerrain('bewitchedwoodsterrain') && Object.values(p.boosts).some(n => n < 0)) {
+			for (const stat of Object.keys(p.boosts) as BoostID[]) if (p.boosts[stat] < 0) p.boosts[stat] = 0;
+			p.battle.add('-clearnegativeboost', p, '[from] ability: Loyal Attendant');
+		}
+	}
+	if (from?.kind === 'shadow' && from.clone && p.battle.field.isTerrain('chessboardterrain')) {
+		for (const trap of ['trapped', 'partiallytrapped', 'meanlook']) p.removeVolatile(trap);
+		p.trapped = false;
+	}
 	if (!role(p)) return;
 	if (guard(role(p)) && from?.kind === 'king') p.m.coverTurn = p.battle.turn;
 	if (role(p) === 'shadow' && from?.kind === 'azure' && from.blade) heal(p, p, 8);
@@ -143,7 +160,9 @@ function finishKing(p: Pokemon) {
 	delete p.m.loneKing;
 	if (p.status) p.cureStatus();
 	heal(p, p, 3);
-	p.addVolatile('colourlessend');
+	if (p.addVolatile('colourlessend') && p.battle.field.isTerrain('newworldterrain')) {
+		p.volatiles.colourlessend.duration = 4;
+	}
 	p.battle.add('-message', 'A world without colour. The King stands alone!');
 }
 
@@ -167,6 +186,7 @@ export function courtFaint(p: Pokemon) {
 			else ice.m.courtIce = 3;
 		}
 	} else if (r !== 'king' && !(guard(r) ? live.some(guard) : live.includes(r))) {
+		if (r === 'ice' && p.battle.field.isTerrain('coldeclipseterrain')) c.coldUntil = p.battle.turn + 1;
 		c.points = Math.max(0, c.points - 1);
 		if (c.complete && !c.last && live.length === 1 && live[0] === 'king') {
 			c.last = true;
@@ -186,12 +206,14 @@ export function glaciationStep(p: Pokemon, old: number, next: number) {
 		display(p.side);
 	}
 }
-export function courtFrost(p: Pokemon) {
-	earn(p);
+export function courtFrost(p: Pokemon, foe: Pokemon) {
+	earn(p, p.battle.field.isTerrain('coldeclipseterrain') && marked(p, foe) ? 2 : 1);
 }
 function disable(p: Pokemon, foe: Pokemon) {
 	if (!foe.hp || !foe.m.courtAttack || foe.volatiles.disable) return false;
-	return foe.addVolatile('disable', p, p.battle.dex.abilities.get('shadowretainer'));
+	if (!foe.addVolatile('disable', p, p.battle.dex.abilities.get('shadowretainer'))) return false;
+	if (p.battle.field.isTerrain('bewitchedwoodsterrain')) foe.volatiles['disable' as ID].duration!++;
+	return true;
 }
 
 function purge(p: Pokemon, foe: Pokemon, r: string) {
@@ -210,6 +232,10 @@ function purge(p: Pokemon, foe: Pokemon, r: string) {
 	} else if (r === 'attendant') {
 		for (const member of living(p.side)) heal(member, p, 4);
 	}
+	if (foe.hp && c.complete && !c.checkmate && p.battle.field.isTerrain('chessboardterrain')) {
+		c.checkmate = true;
+		foe.addVolatile('courtcheckmate', p);
+	}
 	if (c.complete && !c.cleansed) {
 		c.cleansed = true;
 		for (const ally of p.side.pokemon) if (ally.hp && ally.status) ally.cureStatus();
@@ -222,12 +248,18 @@ function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 	const c = court(p.side);
 	const turn = p.battle.turn;
 	if (r === 'king' && !marked(p, foe) && foe.hp &&
-		c.marks.length < (c.complete && p.battle.gameType === 'doubles' ? 2 : 1)) {
+		c.marks.length < ((c.complete || p.battle.field.isTerrain('chessboardterrain')) &&
+			p.battle.gameType === 'doubles' ? 2 : 1)) {
 		c.marks.push(foe);
 		foe.addVolatile('courtmark', p);
 		earn(p);
 	}
 	if (r === 'azure') p.m.azureHit = true;
+	if (p.battle.field.isTerrain('chessboardterrain') && marked(p, foe) && foe.hp &&
+		r === 'ice' && move.type === 'Ice' && !p.abilityState.chessIce) {
+		p.abilityState.chessIce = true;
+		p.battle.boost({ spe: -1 }, foe, p, p.getAbility());
+	}
 	if (r === 'azure' && move.flags.slicing && !move.swordUsed) {
 		move.swordUsed = true;
 		p.m.dreamSword = !p.m.dreamSword;
@@ -246,7 +278,12 @@ function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 		purge(p, foe, r);
 		return;
 	}
-	if (guard(r) && marked(p, foe)) earn(p);
+	if (guard(r) && marked(p, foe)) {
+		const extra = r === 'azure' && move.flags.slicing && !p.abilityState.chessBlade &&
+			p.battle.field.isTerrain('chessboardterrain');
+		if (extra) p.abilityState.chessBlade = true;
+		earn(p, extra ? 2 : 1);
+	}
 	if (foe.m.courtTurn !== turn) {
 		foe.m.courtTurn = turn;
 		foe.m.courtTeam = [];
@@ -319,7 +356,9 @@ export function installCourt(a: AbilityDataTable) {
 			if (count(kinds(p.side)) === 3) return a.prankster.onModifyPriority!.call(this, priority, p, foe, move);
 		},
 		onSetStatus(status, p) {
-			if (has(p, 'ice')) return false;
+			if (has(p, 'ice') || ((court(p.side).coldUntil ?? -1) >= this.turn && this.field.isTerrain('coldeclipseterrain'))) {
+				return false;
+			}
 		},
 		onBasePower(bp, p) {
 			if (has(p, 'azure')) this.chainModify(1.2);
@@ -331,10 +370,11 @@ export function installCourt(a: AbilityDataTable) {
 		onDamagePriority: -100,
 		onDamage(damage, p, foe, effect) {
 			if (effect?.effectType !== 'Move' || !foe || p.isAlly(foe) || damage < p.hp || court(p.side).rescued) return;
-			const ally = living(p.side).find(q => roles[q.ability] === 'attendant' && q.hp > Math.floor(q.baseMaxhp / 4));
+			const cost = this.field.isTerrain('chessboardterrain') ? 8 : 4;
+			const ally = living(p.side).find(q => roles[q.ability] === 'attendant' && q.hp > Math.floor(q.baseMaxhp / cost));
 			if (!ally) return;
 			court(p.side).rescued = true;
-			ally.damage(Math.max(1, Math.floor(ally.baseMaxhp / 4)), ally, ally.getAbility());
+			ally.damage(Math.max(1, Math.floor(ally.baseMaxhp / cost)), ally, ally.getAbility());
 			this.add('-activate', p, 'ability: Loyal Attendant');
 			if (ally.isActive) this.add('-damage', ally, ally.getHealth, '[from] ability: Loyal Attendant');
 			return p.hp - 1;
@@ -386,7 +426,8 @@ export function installCourt(a: AbilityDataTable) {
 			display(p.side);
 		};
 		ability.onImmunity = function (type, p) {
-			if (type === 'hail' && ((key === 'colourlessking' && has(p, 'ice')) ||
+			if (type === 'hail' && ((this.field.isTerrain('coldeclipseterrain') && has(p, 'ice')) ||
+				(key === 'colourlessking' && has(p, 'ice')) ||
 				p.side.active.some(q => q?.hp && q.volatiles.beastoftheend))) return false;
 			return immunity?.call(this, type, p);
 		};

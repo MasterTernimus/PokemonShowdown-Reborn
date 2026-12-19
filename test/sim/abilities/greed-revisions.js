@@ -116,8 +116,7 @@ describe('Greed IF and the copy roster', () => {
 				ally.hp = 200;
 				revise(p, 5);
 				hit(p, q, 'psychic', { secondaries: null, multihit: 2 });
-				// Alchemist Sight also earns a separate 1/16 heal on its first Fracture charge.
-				assert.equal(p.hp, user === pig ? 1200 : 1300);
+				assert.equal(p.hp, 1200);
 				assert.equal(ally.hp, 400);
 				assert.equal(battle.p1.pokemon[2].hp, 1200);
 				assert.equal(battle.p1.pokemon[3].hp, 1000);
@@ -177,12 +176,12 @@ describe('Greed IF and the copy roster', () => {
 		assert(!p.side.sideConditions.stealthrock);
 		assert(!hit(p, q, 'tackle').ignoreScreens);
 	});
-	it('preserves Alchemist Sight Fracture and absorbs once per entry', () => {
+	it('uses only Revisions on Alchemist Sight and absorbs once per entry', () => {
 		const [p, q] = start([mon('Meowstic-F-Mega', 'Alchemist Sight')]);
 		hit(q, p, 'shadowball');
 		assert.equal(p.hp, 1400);
 		hit(p, q, 'psychic');
-		assert(p.volatiles.fracturecharge);
+		assert(!p.volatiles.fracturecharge);
 		const hp = p.hp;
 		hit(q, p, 'shadowball');
 		assert(p.hp < hp);

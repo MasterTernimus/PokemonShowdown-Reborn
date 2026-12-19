@@ -12,10 +12,11 @@ describe('Eevee and Eeveelution ability updates', () => {
 	});
 
 	it('sets the requested HP and ability slots', () => {
+		assert.equal(Dex.species.get('Eevee').abilities[1], 'Technician');
 		assert.equal(Dex.species.get('Eevee-Gmax').baseStats.hp, 150);
-		assert.deepEqual(Dex.species.get('Vaporeon').abilities, { 0: 'Tidal Wave', 1: 'Marvel Scale', H: 'Adaptability' });
-		assert.deepEqual(Dex.species.get('Jolteon').abilities, { 0: 'Livewire', 1: 'Battery', H: 'Adaptability', S: 'Radiant Malice' });
-		assert.deepEqual(Dex.species.get('Flareon').abilities, { 0: 'Kindled Fury', 1: 'Flame Body', H: 'Adaptability' });
+		assert.deepEqual(Dex.species.get('Vaporeon').abilities, { 0: 'Tidal Wave', 1: 'Marvel Scale', H: 'Competitive' });
+		assert.deepEqual(Dex.species.get('Jolteon').abilities, { 0: 'Livewire', 1: 'Battery', H: 'Radiant Malice' });
+		assert.deepEqual(Dex.species.get('Flareon').abilities, { 0: 'Kindled Fury', 1: 'Flame Body', H: 'Reckless' });
 	});
 
 	it('lets Tidal Wave absorb Water attacks and retain its component effects', () => {

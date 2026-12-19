@@ -1,3 +1,4 @@
+import { voiceChoices } from '../data/borrowed-voices';
 import { collectDisable, techniqueChanged, techniqueName } from '../data/technique-families';
 import { smileSupport } from '../data/pride-if';
 import { formSignature, signatureTarget } from '../data/form-signatures';
@@ -1509,6 +1510,14 @@ export class Pokemon {
 		const data: PokemonMoveRequestData = {
 			moves,
 		};
+
+		if (!lockedMove && moves.some(slot => slot.id === 'mimic' && !slot.disabled)) {
+			const options = voiceChoices(this);
+			if (options) data.voiceOptions = options.map(rec => ({
+				move: this.battle.dex.moves.get(rec.id).name, species: this.battle.dex.species.get(rec.species).name,
+				target: this.battle.dex.moves.get(rec.id).target,
+			}));
+		}
 
 		if (hardLocked || !isLastActive) {
 			this.maybeDisabled = false;
@@ -3024,7 +3033,7 @@ export class Pokemon {
 		];
 		if (this.ability === 'unstableevo') pending.push(...unstableEvoComponents(this));
 		if (this.borrowedTraits?.ability) pending.push(this.borrowedTraits.ability);
-		if (this.ability === 'patchworkheart') {
+		if (this.ability === 'patchworkheart' || this.ability === 'cursedmarionette') {
 			if (this.volatiles.borrowedtalent?.talent) pending.push(this.volatiles.borrowedtalent.talent);
 			if (this.m.voiceInherited) pending.push('sniper', 'longreach');
 		}

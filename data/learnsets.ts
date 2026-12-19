@@ -113474,6 +113474,7 @@ for (const [move, ids] of Object.entries({
 }
 
 for (const [id, moves] of Object.entries({
+	watchog: ['uturn', 'helpinghand'], tyrantrum: ['snarl'], falinks: ['slash'],
 	ninjask: ['nightslash'], purugly: ['followme', 'helpinghand', 'wish'], skuntank: ['uturn', 'slackoff'],
 })) {
 	for (const move of moves) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];

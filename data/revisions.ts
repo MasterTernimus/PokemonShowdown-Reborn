@@ -7,7 +7,8 @@ import { markHunt, role, showSmile } from './family-links';
 
 export const rules = ' Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, a foe lowering your stats or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. ' +
 	'1: Attacks never miss. 2: Take 10% less attack damage. 3: Ignore defensive boosts. 4: Foes cannot lower your stats. ' +
-	'5: Perfect Outcome gives your next damaging hit 25% more power, bypasses abilities and screens, and heals you by 1/8 HP. Keep two Revisions.';
+	'5: Perfect Outcome gives your next damaging hit 25% more power, bypasses abilities and screens, and heals you by 1/8 HP. Keep two Revisions. In New World the first payoff clears drops and keeps three. ' +
+	'In Starlight Arena, switching paths after combat clears one negative stage and the first weakness hit grants an extra Revision.';
 export const RevisionText = {
 	endlesspursuit: {
 		name: 'Endless Pursuit', shortDesc: 'Sturdy earns 2 Revisions. Counter and Mirror Coat return either category.',
@@ -23,7 +24,7 @@ export const RevisionText = {
 	},
 	emptylibrary: {
 		name: 'Empty Library', shortDesc: 'Telepathy. Absorb Psychic or Ghost once per entry. Hitting with either type helps a teammate.',
-		desc: 'Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and two Revisions. In doubles, a partner on another Hollow Paradise path also takes 20% less from the next attack. First Psychic or Ghost hit each entry gains one and heals the most injured family teammate by 1/8. Perfect Outcome heals each other family member by 1/8 HP instead of just the weakest.' + rules,
+		desc: 'Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and two Revisions. In doubles, a partner on another Hollow Paradise path also takes 20% less from the next attack. First Psychic or Ghost hit each entry gains one and heals the most injured family teammate by 1/8. Perfect Outcome heals each other family member by 1/8 HP instead of just the weakest. New World records the absorbed move to weaken the next hit by 25%.' + rules,
 	},
 	brokensanctuary: {
 		name: 'Broken Sanctuary', shortDesc: 'Battle Armor. Below half HP, take 20% less physical damage. Perfect Outcome clears hazards.',
@@ -31,14 +32,17 @@ export const RevisionText = {
 	},
 	witchscounsel: {
 		name: "Witch's Counsel", shortDesc: 'Forewarn. Survive the predicted move to earn a Revision and heal the family by 1/8.',
-		desc: 'Forewarn. Revealing a move earns one Revision. Surviving it once per entry earns another and heals the family by 1/8 HP. Perfect Outcome cures family status and clears active allies’ drops.' + rules,
+		desc: 'Forewarn. Revealing a move earns one Revision. Surviving it once per entry earns another and heals the family by 1/8 HP. New World weakens the next predicted hit by 25%. Perfect Outcome cures family status and clears active allies’ drops.' + rules,
 	},
 };
 const paths: Record<string, string> = { tomeofavarice: 'tomeofavarice', alchemistsight: 'emptylibrary' };
 for (const key of Object.keys(RevisionText)) paths[key] = key;
-type History = { count: number, swapTurn?: number, tomeTurn?: number, pairTurn?: number };
+type History = {
+	rewrite?: boolean, starlight?: boolean, warning?: ID,
+	count: number, swapTurn?: number, tomeTurn?: number, pairTurn?: number,
+};
 type RevisionMove = ActiveMove & {
-	lastWish?: boolean, revisions?: number, perfect?: boolean, fulfilled?: boolean,
+	rewriteGuard?: Pokemon, lastWish?: boolean, revisions?: number, perfect?: boolean, fulfilled?: boolean,
 	avenging?: boolean, avenged?: boolean, savedCrit?: Pokemon[],
 };
 function history(side: Side) {
@@ -69,7 +73,7 @@ RevisionConditions.paradiseguard.onSourceModifyDamage = function (damage, source
 	if (source.isAlly(target) || !path(target)) return;
 	if (this.effectState.attack && this.effectState.attack !== move) return;
 	this.effectState.attack = move;
-	return this.chainModify(0.8);
+	if (!guardWarning(target, move)) return this.chainModify(0.8);
 };
 RevisionConditions.paradiseguard.onAnyAfterAttackResolved = function (user, target, move) {
 	if (move && move === this.effectState.attack) this.effectState.target.removeVolatile('paradiseguard');
@@ -137,6 +141,13 @@ export function revisionSwitch(p: Pokemon) {
 	const bank = history(p.side);
 	if (bank.swapTurn === p.battle.turn) return;
 	bank.swapTurn = p.battle.turn;
+	if (p.battle.field.isTerrain('starlightarenaterrain')) {
+		const stat = (Object.keys(p.boosts) as BoostID[]).find(k => p.boosts[k] < 0);
+		if (stat) {
+			p.boosts[stat]++;
+			p.battle.add('-setboost', p, stat, p.boosts[stat], '[from] ability: ' + p.getAbility().name);
+		}
+	}
 	earn(p, 1);
 }
 
@@ -153,6 +164,21 @@ export function revisionFaint(fallen: Pokemon) {
 
 function family(user: Pokemon) {
 	return user.side.pokemon.filter(p => p.hp && path(p));
+}
+function recordWarning(p: Pokemon, id?: ID) {
+	if (!id || !p.battle.field.isTerrain('newworldterrain')) return;
+	history(p.side).warning = id;
+	p.battle.add('-message', 'Hollow Paradise recorded ' + p.battle.dex.moves.get(id).name + ' for the next hit!');
+}
+function guardWarning(p: Pokemon, move: RevisionMove) {
+	const bank = history(p.side);
+	if (!move || move.category === 'Status' || !p.battle.field.isTerrain('newworldterrain')) return false;
+	if (move.rewriteGuard === p) return true;
+	if (bank.warning !== move.id || !move.id) return false;
+	delete bank.warning;
+	move.rewriteGuard = p;
+	p.battle.add('-message', 'Hollow Paradise weakened the recorded attack!');
+	return true;
 }
 function clearDrops(p: Pokemon) {
 	if (!Object.values(p.boosts).some(n => n < 0)) return;
@@ -177,8 +203,14 @@ function partnerPlan(user: Pokemon, foe: Pokemon) {
 function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 	if (!move.perfect || move.fulfilled) return;
 	move.fulfilled = true;
-	setCount(user.side, 2);
 	const battle = user.battle;
+	const rewrite = battle.field.isTerrain('newworldterrain') && !history(user.side).rewrite;
+	setCount(user.side, rewrite ? 3 : 2);
+	if (rewrite) {
+		history(user.side).rewrite = true;
+		clearDrops(user);
+		battle.add('-message', 'The laws of this world have been rewritten! Three Revisions remain.');
+	}
 	battle.add('-activate', user, 'Perfect Outcome');
 	restore(user, user, 8);
 	const fire = target.side.sideConditions.greatfire;
@@ -226,7 +258,10 @@ function addPath(ability: AbilityDataTable[ID]) {
 	const prior = { ...ability };
 	ability.onStart = function (user) {
 		prior.onStart?.call(this, user);
-		if (user.ability === 'witchscounsel' && user.volatiles.warnedmoves) revise(user);
+		if (user.ability === 'witchscounsel' && user.volatiles.warnedmoves) {
+			recordWarning(user, user.volatiles.warnedmoves.forewarn);
+			revise(user);
+		}
 		display(user, history(user.side).count);
 	};
 	ability.onEnd = function (user) {
@@ -254,7 +289,17 @@ function addPath(ability: AbilityDataTable[ID]) {
 	};
 	ability.onSourceModifyDamage = function (damage, source, holder, move) {
 		const result = prior.onSourceModifyDamage?.call(this, damage, source, holder, move);
-		if (history(holder.side).count >= 2 && !source.isAlly(holder)) this.chainModify(0.9);
+		if (source && !source.isAlly(holder)) {
+			if (guardWarning(holder, move)) {
+				if (!holder.volatiles.frostguard) {
+					const sanctuary = holder.ability === 'brokensanctuary' && move.category === 'Physical' &&
+						holder.hp * 2 < holder.maxhp;
+					this.chainModify(sanctuary ? 0.75 / 0.8 : 0.75);
+				}
+			} else if (history(holder.side).count >= 2) {
+				this.chainModify(0.9);
+			}
+		}
 		return result;
 	};
 	ability.onTryBoost = function (boost, holder, source, effect) {
@@ -281,7 +326,13 @@ function addPath(ability: AbilityDataTable[ID]) {
 		if (user.ability === 'brokensanctuary' && user.hp * 2 < user.maxhp &&
 			(user.hp + damage) * 2 >= user.maxhp) revise(user);
 		if (move.lastWish) revise(user);
-		if (user.getMoveHitData(move).typeMod > 0 || move.savedCrit?.includes(user)) revise(user);
+		if (user.getMoveHitData(move).typeMod > 0 || move.savedCrit?.includes(user)) {
+			const bank = history(user.side);
+			const star = user.getMoveHitData(move).typeMod > 0 && !bank.starlight && bank.count < 5 &&
+				user.m.revisionTurn !== this.turn && this.field.isTerrain('starlightarenaterrain');
+			if (star) bank.starlight = true;
+			revise(user, star ? 2 : 1);
+		}
 		if (user.ability === 'witchscounsel' && user.m.counselEntry !== user.m.ultraRivalryEntryToken &&
 			protectsWarnedMove(user, source, effect)) {
 			user.m.counselEntry = user.m.ultraRivalryEntryToken;
@@ -373,6 +424,7 @@ export function installRevisions(a: AbilityDataTable) {
 				user.m.libraryEntry === user.m.ultraRivalryEntryToken) return;
 			user.m.libraryEntry = user.m.ultraRivalryEntryToken;
 			this.add('-immune', user, '[from] ability: Empty Library');
+			recordWarning(user, move.id);
 			this.heal(user.baseMaxhp / 4, user, user, this.effect);
 			revise(user, 2);
 			if (this.gameType === 'doubles') {

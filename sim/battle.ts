@@ -15,7 +15,7 @@ import { RipenSeedItems } from '../data/ripen-seeds';
 import { replaceFalseSalvationBoosts } from '../data/jackpot-salvation';
 import { recordFinisherKO } from './finisher-cost';
 import { starFaint } from '../data/twin-stars';
-import { voiceFaint, recordVoiceAttack } from '../data/borrowed-voices';
+import { voiceFaint, recordVoiceAttack, voiceRole } from '../data/borrowed-voices';
 import { revisionFaint } from '../data/revisions';
 import { crossfireReduction, crossfireTier, recordAttack } from './crossfire';
 import { raidDamage, raidResistance, recordRaidHit, tickRaids } from './gmax-raid';
@@ -702,15 +702,17 @@ export class Battle {
 			if (
 				eventid === 'SwitchIn' &&
 				handler.effectHolder instanceof Pokemon &&
-				handler.effectHolder.m.soulEscortEntry &&
-				[
-					'spikes',
-					'toxicspikes',
-					'stealthrock',
-					'stickyweb',
-					'gmaxsteelsurge',
-					'dragonrend',
-				].includes(effect.id)
+				(handler.effectHolder.m.soulEscortEntry ||
+					(handler.effectHolder.m.courtFrom?.kind === 'shadow' && handler.effectHolder.m.courtFrom.clone &&
+						this.field.isTerrain('chessboardterrain'))) &&
+						[
+							'spikes',
+							'toxicspikes',
+							'stealthrock',
+							'stickyweb',
+							'gmaxsteelsurge',
+							'dragonrend',
+						].includes(effect.id)
 			)
 				continue;
 			if ((handler.effectHolder as Pokemon).fainted) {
@@ -1748,7 +1750,7 @@ export class Battle {
 			);
 		}
 		const talent = pokemon.volatiles.borrowedtalent;
-		if (talent?.talent && pokemon.ability === 'patchworkheart' && callbackName !== 'onSwitchIn' &&
+		if (talent?.talent && voiceRole(pokemon.ability) === 'patchworkheart' && callbackName !== 'onSwitchIn' &&
 			pokemon.borrowedTraits?.ability !== talent.talent) {
 			const effect = this.dex.abilities.get(talent.talent);
 			callback = this.getCallback(pokemon, effect, callbackName);
@@ -4091,6 +4093,7 @@ export class Battle {
 		case 'move':
 			if (!action.pokemon.isActive) return false;
 			if (action.pokemon.fainted) return false;
+			action.pokemon.m.voiceSelection = action.memoryChoice;
 			this.actions.runMove(action.move, action.pokemon, action.targetLoc, {
 				sourceEffect: action.sourceEffect,
 				zMove: action.zmove,
@@ -4098,6 +4101,7 @@ export class Battle {
 				originalTarget: action.originalTarget,
 				moveSlot: action.moveSlot,
 			});
+			delete action.pokemon.m.voiceSelection;
 			// A completed move action (including a prevented attempt), never merely a switch or Mega Evolution.
 			action.pokemon.m.lastCompletedActionTurn = this.turn;
 			action.pokemon.m.lastCompletedActionEntry = action.pokemon.previouslySwitchedIn;

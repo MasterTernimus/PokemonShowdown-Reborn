@@ -1,3 +1,4 @@
+import { igniteSmileField } from './pride-if';
 import { devotion, orderPower, passage } from './colourless-court';
 import type { MoveDataTable } from '../sim/dex-moves';
 
@@ -6,6 +7,9 @@ import { stolenAttack, reconstructed } from './borrowed-voices';
 const identity = { base: 'mimic', name: 'Stolen Identity', ability: 'patchworkheart' };
 const snipe = { base: 'pinmissile', name: 'Hell’s Snipe', ability: 'crimsonscorpion' };
 export const VoiceSignatures: Record<string, typeof identity> = {
+	banette: identity, porygonz: identity, banettemega: { ...identity, ability: 'cursedmarionette' },
+	ariados: snipe, scolipede: snipe, ariadosmega: { ...snipe, ability: 'silkendecoy' },
+	scolipedemega: { ...snipe, ability: 'venombastion' },
 	mimikyu: identity, zoroarkhisui: identity, silvally: identity,
 	drapion: snipe, gliscor: snipe, gliscoralt: snipe,
 };
@@ -18,6 +22,8 @@ const sphere = { base: 'flashcannon', name: 'Perfect Sphere', ability: 'perfectc
 const light = { base: 'swift', name: 'Lightfall', ability: 'radiantmalice' };
 
 export const PrideSignatures = {
+	aromatisse: mercy, xatu: fate, beheeyem: fate, heatmor: fire,
+	gourgeist: fire, gourgeistsmall: fire, gourgeistlarge: fire, gourgeistsuper: fire,
 	delcatty: mercy, indeedeef: mercy, audino: mercy, audinomega: { ...mercy, ability: 'divineintervention' },
 	gothitelle: fate, delphox: fate, delphoxmega: { ...fate, ability: 'astralwitchcraft' },
 	houndoom: fire, houndoomvoid: fire,
@@ -31,7 +37,8 @@ export const PrideSignatures = {
 
 export const SkillSignatures = {
 	...PrideSignatures,
-	durant: sphere, scizor: sphere, wormadamtrash: sphere, scizormega: { ...sphere, ability: 'ironvise' },
+	forretress: sphere, durant: sphere,
+	scizor: sphere, wormadamtrash: sphere, scizormega: { ...sphere, ability: 'ironvise' },
 	heliolisk: light, jolteon: light, zeraora: light, accelgor: light,
 };
 
@@ -41,7 +48,7 @@ const counter = { base: 'counter', name: 'Return to Zero', ability: 'endlesspurs
 const copy = { base: 'mimic', name: 'Pure Love', ability: 'unconditionallove' };
 export const EchoSignatures = {
 	wobbuffet: counter, runerigus: counter, spiritomb: counter, clefable: counter,
-	marowak: copy, marowakalola: copy, mimikyu: copy,
+	kangaskhan: copy, mrmime: copy, marowak: copy, marowakalola: copy, mimikyu: copy,
 	ledian: { base: 'cometpunch', name: 'Star Barrage', ability: 'starplatinum' },
 	spinda: { base: 'dizzypunch', name: 'Stumbling Fist', ability: 'drunkenmaster' },
 };
@@ -53,10 +60,12 @@ export const StarSignatures = {
 
 export const CourtSignatures: Record<string, typeof identity> = {};
 for (const [ability, base, name, species] of [
-	['colourlessking', 'snarl', 'Purge Order', 'thievul mightyena mightyenadeso mightyenagrim kingambit honchkrow'],
-	['azureflash', 'nightslash', 'Azure Sever', 'scyther ninjask samurotthisui samurotthisuialt doublade zangoose'],
+	['colourlessking', 'snarl', 'Purge Order',
+		'tyrantrum thievul mightyena mightyenadeso mightyenagrim kingambit honchkrow'],
+	['azureflash', 'nightslash', 'Azure Sever',
+		'scyther ninjask samurotthisui samurotthisuialt doublade zangoose'],
 	['shadowretainer', 'uturn', 'Shadow Passage', 'greninja accelgor zoroark lokix sneasler'],
-	['loyalattendant', 'fakeout', 'Fierce Devotion', 'lopunny purugly skuntank'],
+	['loyalattendant', 'fakeout', 'Fierce Devotion', 'lopunny purugly skuntank watchog furret'],
 	['uncheckedassault', 'fakeout', 'Fierce Devotion', 'lopunnymega'],
 ]) {
 	for (const id of species.split(' ')) CourtSignatures[id] = { ability, base, name };
@@ -108,7 +117,8 @@ export const PrideMoveText = {
 		name: light.name, shortDesc: 'Adaptive. Uses the primary type. 105 BP during Sublight. Hits adjacent foes.',
 	},
 	mercysdebt: {
-		name: mercy.name, shortDesc: 'Heals an ally by half. Against foes, drains 1/8 max HP and blocks healing for 3 turns.',
+		name: mercy.name,
+		shortDesc: 'Heals an ally by half and cures burn. Against foes, drains 1/8 max HP and blocks healing for 3 turns.',
 	},
 	writtenfate: {
 		name: fate.name, shortDesc: 'Adaptive. Strikes next turn. Ignores screens and Substitute against burned foes.',
@@ -116,7 +126,7 @@ export const PrideMoveText = {
 	capitalablaze: {
 		name: fire.name, shortDesc: 'Adaptive. 50% burn. Great Fire raises power to 130 and guarantees burn.',
 		desc: 'Uses the higher offense. Has a 50% chance to burn. During The Great Fire, has 130 power and always burns. ' +
-			'Ignites Flower Garden at stage 3+ unless rain or Water Sport prevents it.',
+			'Ignites Forest, Grassy, Superheated or Garden 3+ unless rain or Water Sport prevents it.',
 	},
 	crimsoncarve: {
 		name: slice.name, shortDesc: 'Adaptive. High critical rate. Blocks healing below half HP for 2 turns.',
@@ -222,7 +232,10 @@ export function installPrideMoves(moves: MoveDataTable) {
 		pp: 10, accuracy: true, basePower: 0, priority: 0, target: 'any',
 		flags: { protect: 1, distance: 1, heal: 1, pulse: 1 },
 		onHit(target, source) {
-			if (target.isAlly(source)) return !!this.heal(target.baseMaxhp / 2, target, source, this.effect);
+			if (target.isAlly(source)) {
+				const cured = target.status === 'brn' && target.cureStatus();
+				return !!this.heal(target.baseMaxhp / 2, target, source, this.effect) || !!cured;
+			}
 			const block = target.volatiles.healblock;
 			if (block) block.duration = Math.max(3, block.duration || 0);
 			else if (target.addVolatile('healblock', source, this.effect)) target.volatiles.healblock.duration = 3;
@@ -251,7 +264,7 @@ export function installPrideMoves(moves: MoveDataTable) {
 		pp: 15, accuracy: 100, basePower: 100, priority: 0, target: 'normal',
 		flags: { protect: 1, mirror: 1, adaptivecategory: 1 }, secondary: { chance: 50, status: 'brn' },
 		onAfterHit(foe, user, move) {
-			if (!user.isAlly(foe)) this.field.igniteFlowerGarden(user, move);
+			if (!user.isAlly(foe)) igniteSmileField(user, move);
 		},
 		onModifyMove(move, user) {
 			if (user.volatiles.thegreatfire || user.side.sideConditions.greatfire?.shared) {
@@ -300,8 +313,8 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 	const route = prideRoute(user, move.id);
 	if (!route || route.name === move.name || move.isZ || move.isMax) return;
 	if (route.base === 'mimic' || route.base === 'counter' || route.base === 'cometpunch' || route.base === 'dizzypunch') {
-		const stolen = route === identity && stolenAttack(user);
-		const recorded = (stolen && stolen.id) || (route === copy && user.m.loveCopy);
+		const stolen = route.name === identity.name ? stolenAttack(user) : undefined;
+		const recorded = stolen?.id || (route === copy && user.m.loveCopy);
 		const replacement = user.battle.dex.getActiveMove(recorded || route.name);
 		if (recorded || replacement.flags.adaptivecategory) {
 			replacement.category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';

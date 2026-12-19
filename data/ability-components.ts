@@ -1104,6 +1104,12 @@ export const starsCompositeIds = [
 ] as const;
 for (const id of starsCompositeIds) (AbilityComponents[id] ??= []).push('misalignedstars');
 AbilityComponents.temporalshift = ['misalignedstars'];
+for (const [id, part] of Object.entries({
+	cursedmarionette: 'patchworkheart', venombastion: 'crimsonscorpion',
+	silkendecoy: 'crimsonscorpion', phalanxform: 'divinefavor',
+})) {
+	AbilityComponents[id] = [...(AbilityComponents[id] || []), part];
+}
 AbilityComponents.tomeofavarice = ['misalignedstars', 'immutable'];
 AbilityComponents.frameperfect = ['innerfocus'];
 AbilityComponents.insight = ['limitless', 'ultrainstinct'];

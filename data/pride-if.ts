@@ -8,7 +8,7 @@ import {
 import { interruptRevisions } from './revisions';
 
 type Attack = ActiveMove & {
-	greatFireIgnition?: Pokemon, smileHits?: Set<Pokemon>,
+	burnHunt?: Pokemon, greatFireIgnition?: Pokemon, smileHits?: Set<Pokemon>,
 	obsessionHits?: Set<Pokemon>, packHits?: Set<Pokemon>, frenzyTarget?: Pokemon, frenzySpent?: boolean,
 	firstMark?: Pokemon, packStrike?: boolean, dulled?: boolean, dollCrit?: boolean,
 };
@@ -27,7 +27,7 @@ export const PrideText = {
 	falsememories: {
 		name: 'False Memories',
 		shortDesc: 'Natural Cure and Water STAB. A fallen Smile ally triggers a cure and team recovery once.',
-		desc: 'Natural Cure and Water STAB. Healing moves restore 1/8 more max HP below half. Heal Pulse becomes Mercy’s Debt. Once per battle, when a Fallen Smile ally faints, cure status and heal 1/4 HP now or on return. The next different teammate to enter heals 1/8 HP.' + ' Healing or curing a member builds Obsession. Fire restores 1/8 HP per turn. Last Wish cures and heals the family by 1/4.' + family('Water'),
+		desc: 'Natural Cure and Water STAB. Healing moves restore 1/8 more max HP below half. Heal Pulse becomes Mercy’s Debt and cures allied burns. Once per battle, when a Fallen Smile ally faints, cure status and heal 1/4 HP now or on return. The next different teammate to enter heals 1/8 HP.' + ' Healing or curing a member builds Obsession. Fire restores 1/8 HP per turn. Last Wish cures and heals the family by 1/4.' + family('Water'),
 	},
 	predestinedend: {
 		name: 'Predestined End',
@@ -39,7 +39,7 @@ export const PrideText = {
 		shortDesc: 'Frisk. Once per entry, mark a foe. An ally’s next hit deals 25% more and heals the ally by 1/8.',
 		desc: 'Frisk. Once per entry, Oil Delivery marks the first foe to survive a hit. A teammate’s next hit ' +
 			'deals 25% more damage and restores 1/8 of that teammate’s max HP. The mark ends if the foe switches.' +
-			' Delivering or consuming Oil builds Obsession. Fire oils each foe once. Last Wish oils all active foes.' + family('Normal'),
+			' Delivering or consuming Oil builds Obsession. Fire oils each foe once. Consuming oil in Great Fire extends Heal Block by one turn. Last Wish oils all active foes.' + family('Normal'),
 	},
 	worldinashes: {
 		name: 'World in Ashes',
@@ -48,7 +48,7 @@ export const PrideText = {
 			'Great Fire gives attacks a 30% burn chance. Last Wish burns the attacker and powers the next hit by 30%. ' +
 			'Solo: three charges heal 1/8, then guard 25%, then ignite. Solo fire gives Fire STAB and +30% power, ' +
 			'ignores positive defenses, blocks recovery and costs 1/16 HP per turn. Both fires damage foes each turn ' +
-			'(1/16, or 1/8 if burned) and ignite Flower Garden at stage 3+ unless rain or Water Sport protects it.' + family('Fire'),
+			'(1/16, or 1/8 if burned) and ignite Garden 3+, Forest, Grassy or Superheated unless rain or Water Sport protects it. Great Fire lasts one turn longer on Burning, Volcanic or Volcanic Top.' + family('Fire'),
 	},
 	bloodstainedsmile: {
 		name: 'Bloodstained Smile',
@@ -56,7 +56,7 @@ export const PrideText = {
 		desc: 'Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. ' +
 			'Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP ' +
 			'activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. ' +
-			'Slices bypass Reflect against Hunted foes.' + ' Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit.' + family('Slicing'),
+			'Slices bypass Reflect against Hunted foes. Critical hits Hunt burned foes.' + ' Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit.' + family('Slicing'),
 	},
 	witchbeasttamer: {
 		name: 'Witchbeast Tamer',
@@ -64,7 +64,7 @@ export const PrideText = {
 		desc: 'Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across ' +
 			'switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. ' +
 			'First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one ' +
-			'50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress.' + ' Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker.' + family('Dark'),
+			'50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress.' + ' First attack each turn against a burned foe treats it as Hunted. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker.' + family('Dark'),
 	},
 };
 
@@ -110,6 +110,9 @@ export const PrideConditions: ConditionDataTable = {
 			const merchant = this.effectState.source;
 			const gifted = this.effectState.fireOil;
 			foe.removeVolatile('oildelivery');
+			if (attacker.side.sideConditions.greatfire && foe.volatiles.healblock?.duration) {
+				foe.volatiles.healblock.duration++;
+			}
 			if (gifted) return;
 			if (role(merchant) === 'merchant' && role(attacker)) contribute(merchant);
 			this.heal(attacker.baseMaxhp / 8, attacker, attacker, this.effect);
@@ -237,16 +240,33 @@ function fireMark(side: Side, foe: Pokemon) {
 	}
 }
 
+export function igniteSmileField(source: Pokemon, effect: Effect) {
+	const field = source.battle.field;
+	if (field.flowerGardenStage() >= 3) return field.igniteFlowerGarden(source, effect);
+	if (!field.isTerrain(['forestterrain', 'grassyterrain', 'superheatedterrain']) ||
+		field.isWeather(['raindance', 'primordialsea']) || field.pseudoWeather.watersport ||
+		source.battle.getAllActive().some(p => p.volatiles.watersport)) return;
+	if (field.changeTerrain('burningterrain', source, effect)) {
+		source.battle.add('-message', 'The Great Fire spread beyond their control!');
+	}
+}
+
 function ignite(holder: Pokemon) {
 	const battle = holder.battle;
 	smileHistory(holder.side).oiled = [];
 	holder.side.addSideCondition('greatfire', holder, holder.getAbility());
 	if (!familyFire(holder.side)) holder.addVolatile('thegreatfire');
-	if (battle.field.flowerGardenStage() >= 3) {
+	if (battle.field.isTerrain(['burningterrain', 'volcanicterrain', 'volcanictopterrain'])) {
+		holder.side.sideConditions.greatfire.remaining++;
+		if (familyFire(holder.side)) showSmile(holder.side);
+	} else if (battle.field.isTerrain('infernaleclipseterrain')) {
+		const target = holder.foes().find(p => p.hp && !markedHunt(holder.side, p));
+		if (target) markHunt(holder, target);
+	} else {
 		if (battle.activeMove && battle.activePokemon) {
 			(battle.activeMove as Attack).greatFireIgnition = holder;
 		} else {
-			battle.field.igniteFlowerGarden(holder, holder.getAbility());
+			igniteSmileField(holder, holder.getAbility());
 		}
 	}
 	battle.add('-message', "If I cannot defeat the hero... then I'll burn down the world that needs one!");
@@ -256,7 +276,7 @@ export function finishIgnition(move: Attack | null) {
 	const source = move?.greatFireIgnition;
 	if (source && move) {
 		delete move.greatFireIgnition;
-		source.battle.field.igniteFlowerGarden(source, move);
+		igniteSmileField(source, move);
 	}
 }
 
@@ -501,6 +521,7 @@ const sharedPerks: AbilityDataTable[ID] = {
 		if (role(holder) === 'smile') {
 			const crit = foe.getMoveHitData(move).crit;
 			if (crit || (foe.hp + damage) * 2 < foe.maxhp) contribute(holder);
+			if (crit && foe.hp && foe.status === 'brn') markHunt(holder, foe);
 			if (crit) trioBonus(holder, foe, true);
 		}
 		if (familyFire(holder.side) && smileRoles(holder.side).includes('pride') && foe.hp && !foe.status &&
@@ -754,7 +775,14 @@ const tamer: AbilityDataTable[ID] = {
 		}
 	},
 	onModifyDamage(damage, holder, foe, move: Attack) {
-		if (holder.m.huntedFoe === foe && move.firstMark !== foe) return this.chainModify(1.2);
+		if (foe.status === 'brn' && !holder.isAlly(foe) && holder.m.burnHuntTurn !== this.turn) {
+			holder.m.burnHuntTurn = this.turn;
+			markHunt(holder, foe);
+			move.burnHunt = foe;
+		}
+		if (move.burnHunt === foe || (holder.m.huntedFoe === foe && move.firstMark !== foe)) {
+			return this.chainModify(1.2);
+		}
 	},
 	onSourceModifyDamage(damage, foe, holder) {
 		if (holder.m.huntedFoe === foe) return this.chainModify(0.8);
@@ -820,7 +848,7 @@ const tamer: AbilityDataTable[ID] = {
 };
 
 // Preserve the Mega's own hooks and the original return conventions for vetoes and modifiers.
-function extend(base: AbilityDataTable[ID], addition: AbilityDataTable[ID]) {
+export function extend(base: AbilityDataTable[ID], addition: AbilityDataTable[ID]) {
 	for (const [key, value] of Object.entries(addition)) {
 		if (!key.startsWith('on')) continue;
 		const old = Reflect.get(base, key);

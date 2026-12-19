@@ -6,19 +6,19 @@ export const archbishopText = {
 		shortDesc: 'Once per entry, disable the foe’s last move and heal 1/5 HP. Dream Eater hits disabled foes.',
 		desc: 'Once per entry, after damaging a foe, disable its last move for two turns and heal ' +
 			'1/5 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. ' +
-			'Dream Eater also works on awake targets with a disabled move.',
+			'Dream Eater also works on awake targets with a disabled move. On Psychic or Haunted, it takes one positive stage.',
 	},
 	sharedanguish: {
 		name: 'Shared Anguish',
 		shortDesc: 'Once a turn, share 40% of HP lost with each foe (50% in FFA).',
 		desc: 'Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that ' +
-			'attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once.',
+			'attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.',
 	},
 	mutableflesh: {
 		name: 'Mutable Flesh',
 		shortDesc: 'Survive a super-effective hit to cure status, heal 1/4 HP and halve later damage of that type.',
 		desc: 'Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. ' +
-			'Further attacks of that type deal half damage to the user until it switches out. Its typing stays the same.',
+			'Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.',
 	},
 };
 
@@ -57,7 +57,16 @@ export const archbishopAbilities: AbilityDataTable = {
 	memoryfeast: {
 		...archbishopText.memoryfeast, num: 33998, rating: 3.5, flags: {},
 		onSourceAfterDamageApplied(damage, foe, holder, move: SinMove) {
-			if (!direct(damage, foe, holder, move) || holder.m.feastEntry === holder.previouslySwitchedIn) return;
+			if (!direct(damage, foe, holder, move)) return;
+			if (foe.hp && move.id === 'dreameater' && foe.volatiles.disable &&
+				this.field.isTerrain(['psychicterrain', 'hauntedterrain'])) {
+				const stat = (Object.keys(foe.boosts) as BoostID[]).find(k => foe.boosts[k] > 0);
+				if (stat) {
+					foe.boosts[stat]--;
+					this.add('-setboost', foe, stat, foe.boosts[stat], '[from] ability: Memory Feast');
+				}
+			}
+			if (holder.m.feastEntry === holder.previouslySwitchedIn) return;
 			(move.feastTargets ||= new Set()).add(foe);
 		},
 		onAnyAfterAttackResolved(holder, target, move: SinMove) {
@@ -91,6 +100,13 @@ export const archbishopAbilities: AbilityDataTable = {
 			move.anguishLoss!.delete(holder);
 			holder.m.anguishTurn = this.turn;
 			this.add('-activate', holder, 'ability: Shared Anguish');
+			if (source?.hp && this.field.isTerrain(['hauntedterrain', 'infernaleclipseterrain', 'newworldterrain'])) {
+				const slot = source.getMoveData(move.id);
+				if (slot?.pp) {
+					source.deductPP(move.id, 1);
+					this.add('-message', source.name + ' lost 1 extra PP to Shared Anguish!');
+				}
+			}
 			const ffa = this.gameType === 'freeforall';
 			for (const foe of holder.foes()) {
 				const share = Math.min(ffa ? loss / 2 : loss * 2 / 5, foe.baseMaxhp / (ffa ? 5 : 8));
@@ -110,6 +126,13 @@ export const archbishopAbilities: AbilityDataTable = {
 			if (!move?.mutableTargets?.delete(holder) || !holder.hp || !holder.isActive) return;
 			holder.m.mutableEntry = holder.previouslySwitchedIn;
 			holder.m.mutableType = move.type;
+			if (this.field.isTerrain(['corrosiveterrain', 'wastelandterrain'])) {
+				for (const stat of ['def', 'spd'] as const) {
+					if (holder.boosts[stat] >= 0) continue;
+					holder.boosts[stat] = 0;
+					this.add('-setboost', holder, stat, 0, '[from] ability: Mutable Flesh');
+				}
+			}
 			this.add('-activate', holder, 'ability: Mutable Flesh');
 			this.add('-message', holder.name + ' adapted to ' + move.type + '-type attacks!');
 			if (holder.status) holder.cureStatus();

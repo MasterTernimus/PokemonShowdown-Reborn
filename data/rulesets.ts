@@ -98,11 +98,18 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 					side.pokemon[1].Role = 'Pawn';
 				}
 				side.pokemon[side.pokemon.length - 1].Role = 'Queen';
+				// A Court king outranks lead position, the Queen slot, King's Rock and the lowest HP rule.
+				const crowned = side.pokemon.filter(p => p.ability === 'colourlessking');
+				for (const p of crowned) p.Role = 'King';
+				if (crowned.length && !side.pokemon.some(p => p.Role === 'Queen')) {
+					const queen = [...side.pokemon].reverse().find(p => !p.Role);
+					if (queen) queen.Role = 'Queen';
+				}
 				const newPokemon = side.pokemon.filter(newpokemon => !newpokemon.Role);
 				// Small teams can have only pawns and a queen, with no remaining king candidate.
 				if (!newPokemon.length) continue;
 				const kingsRockHolder = newPokemon.find(p => p.item === 'kingsrock');
-				const king =
+				const king = crowned[0] ??
 					kingsRockHolder ??
 					newPokemon.reduce((lowest, p) => (p.baseMaxhp < lowest.baseMaxhp ? p : lowest));
 

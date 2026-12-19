@@ -691,7 +691,7 @@ Object.assign(MegaMigrationPassives, {
 	audinomega: ['friendguard'],
 });
 MegaMigrationPassives.scovillainmega = ['spicyspray'];
-MegaMigrationPassives.eeveestarter = ['adaptability'];
+MegaMigrationPassives.eeveestarter = ['scrappy'];
 Object.assign(MegaMigrationPassives, {
 	arbokmegax: ['regenerator'],
 	arbokmegay: ['shedskin'],
@@ -1408,7 +1408,7 @@ SpeciesPassives.weavile = Object.freeze(['pressure']);
 SpeciesPassives.scrafty = Object.freeze(['gangleader']);
 ThematicPassiveIds.add('gangleader');
 for (const [id, passive] of Object.entries({
-	ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'liquidooze',
+	watchog: 'frisk', ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'liquidooze',
 	sneasler: 'stickyhold', sneasleraevian: 'stickyhold',
 })) {
 	SpeciesPassives[id] = Object.freeze([passive]);

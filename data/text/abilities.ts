@@ -6145,3 +6145,13 @@ import { gripSummary, techniqueText } from '../technique-families';
 Object.assign(AbilitiesText, techniqueText);
 AbilitiesText.reapersgrip.shortDesc = gripSummary;
 AbilitiesText.reapersgrip.desc = (AbilitiesText.reapersgrip.desc || '') + ' ' + techniqueText.cursedcollection.desc;
+
+for (const [id, part] of [
+	['cursedmarionette', 'patchworkheart'], ['venombastion', 'crimsonscorpion'],
+	['silkendecoy', 'crimsonscorpion'], ['phalanxform', 'divinefavor'],
+] as const) {
+	const entry = AbilitiesText[id];
+	const effect = AbilitiesText[part];
+	entry.shortDesc = (entry.shortDesc || '') + ' Includes ' + effect.name + '.';
+	entry.desc = (entry.desc || '') + ' ' + effect.name + ': ' + (effect.desc || effect.shortDesc || '');
+}

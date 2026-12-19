@@ -10,6 +10,8 @@ export const FieldNotes: { [id: string]: string[] } = {
 	psychicterrain: ['Protects grounded, non-semi-invulnerable targets from opposing priority attacks; allies, self-targeting moves and redirection moves are exempt. Grounded Psychic attacks gain 1.5× power. Telepathy doubles Speed. Grounded Expanding Force receives its own additional 1.5× power bonus and targets all adjacent opponents.'],
 	rainbowterrain: ['Eligible secondary-effect chances double unless the user has Serene Grace. Special Normal attacks gain 1.5× power and a random additional type. Sleeping Pokémon heal 1/16 HP; Comatose also qualifies unless combined with Magic Guard. Hail and sandstorm remove the field.'],
 	chessboardterrain: [
+		'Colourless King overrides normal role selection. Full Court starts at 2 Loyalty. First Purge traps for one turn. ' +
+		'Azure Flash earns extra Loyalty, Ice slows a mark, Shadow Passage shields entry and rescue costs 1/8 HP.',
 		'Roles: King adds +1 move priority. Rook and Queen gain +1 Defense and Special Defense on entry. Bishop gains +1 Attack and Special Attack on entry. A full-HP Pawn survives one otherwise lethal direct attack with 1 HP, then becomes a used Pawn.',
 		'Queen attacks gain 1.5× power. Knight attacks against a Queen gain 3×; Knight attacks targeting all adjacent foes gain another 1.25×.',
 		'Ancient Power, Barrage, Continental Crush, Psychic, Rock Throw, Secret Power, Shattered Psyche and Strength gain Rock typing and 1.5× power. They gain another 2× against confused targets or targets with Unaware, Simple, Klutz, Oblivious or Defeatist; Adaptability, Synchronize, Anticipation and Telepathy instead halve them. Barrage also gains its own 2× bonus.',
@@ -66,6 +68,10 @@ export const FieldNotes: { [id: string]: string[] } = {
 	mountainterrain: ['Rock and Flying attacks gain 1.5x. Two turns of hail or snow in total create Snowy Mountain.'],
 	murkwatersurfaceterrain: ['Grounded non-Water Pokémon lose 25% Speed unless protected by Surge Surfer, Swift Swim, Limber, Web Assassin or Spiral Evolution. Toxic water damages eligible grounded Pokémon based on Poison effectiveness and 1/8 HP; Dive quadruples it and vulnerable abilities double it.'],
 	newworldterrain: [
+		'Borrowed Voices keeps four Memories and offers two attacks through Mimic. First faint adds two pages. ' +
+		'First Reconstruction keeps one. Crimson Scorpion with a living Heart ignores the grounded Speed penalty.',
+		'Hollow Paradise clears drops and keeps three on its first payoff. Empty Library and Witch’s Counsel record a hit ' +
+		'to weaken its next use by 25%. The last King gets four turns and avoids the grounded Speed penalty.',
 		'Rejects weather and Auras. Grounded Pokémon lose 25% Speed unless protected by Duskilate, Limber, Web Assassin or Spiral Evolution. Airborne Pokémon normally lose 10% Defense and Sp. Def. Gravity-exempt Pokémon and Void Crossing avoid this penalty. Fortress Shell grants +1 Defense and Sp. Def once per qualifying field. Terrain Pulse chooses a random type.',
 		'Misaligned Stars reduces a repeat attack to 1/3 damage instead of half, once per turn.',
 	],
@@ -74,6 +80,7 @@ export const FieldNotes: { [id: string]: string[] } = {
 	snowymountainterrain: ['Snow, wind, ice and mountain move bonuses are listed below. Field-history and weather conditions affect certain attacks.'],
 	snowyterrain: ['Snowscape creates Snowy Field for 5 turns without hail or Frozen Aura. Ice power is 1.5x and Fire power 0.5x. Grounded non-Ice Pokemon lose 25% Speed except Limber, Slush Rush, Ice Body, Snow Cloak and Refrigerate. Ice types gain 1.5x Special Defense in hail. Rain becomes hail at turn end; hail lasts 8 turns. Elemental Seed grants +1 Special Defense, Wish and five-turn Safeguard. Aurora Veil works here. Heating attacks clear the field.'],
 	starlightarenaterrain: [
+		'Hollow Paradise clears one negative stage on a path change. First qualifying weakness hit adds an extra Revision.',
 		'Weather can suppress starlight attack bonuses. Fortress Shell grants +1 Defense and Special Defense once per qualifying field. Cosmic and beam move modifiers are listed below.',
 		'Misaligned Stars heals 1/3 max HP after surviving a repeat attack, or 1/6 on the first repeat of that move after switching back in. Once per turn.',
 	],

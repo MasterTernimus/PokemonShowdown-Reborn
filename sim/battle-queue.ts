@@ -23,6 +23,7 @@ import type { Battle } from './battle';
 
 /** A move action */
 export interface MoveAction {
+	memoryChoice?: { id: ID, ability?: ID, species: ID };
 	moveSlot?: number;
 	/** action type */
 	choice: 'move' | 'beforeTurnMove' | 'priorityChargeMove';
