@@ -28,8 +28,6 @@ export const megaMeters = [
 		'Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP.'],
 	['perfectform', 'machamp', 'Kiai', 'Fighting or punching',
 		'Gain Laser Focus for the next attack and heal 1/8 HP.'],
-	['titansknuckles', 'machampgmax', 'Titan Chi', 'Fighting or punching',
-		'Set Reflect and Mist for 3 turns and heal 1/8 HP.'],
 	['dynamoheart', 'electivire', 'Dynamo', 'Electric or Fighting',
 		'Paralyze one surviving foe and set Light Screen for 3 turns.'],
 	['furnaceheart', 'magmortar', 'Furnace', 'Fire or Fighting',
@@ -97,8 +95,7 @@ function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 	case 'goldentalons': return move.flags.slicing || battle.movehasType(move, ['Steel', 'Flying']);
 	case 'crushingvenom': return !!move.flags.bite || battle.movehasType(move, ['Dark', 'Poison', 'Bug']);
 	case 'wingedwraith': return !!move.drain || battle.movehasType(move, ['Flying', 'Poison']);
-	case 'perfectform':
-	case 'titansknuckles': return !!move.flags.punch || battle.movehasType(move, 'Fighting');
+	case 'perfectform': return !!move.flags.punch || battle.movehasType(move, 'Fighting');
 	case 'windchime': return !!move.flags.sound || battle.movehasType(move, 'Steel');
 	case 'hauntedchime': return !!move.flags.sound || battle.movehasType(move, 'Ghost');
 	case 'adaptivecore': return true;
@@ -212,11 +209,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 	case 'abysssniper':
 		holder.addVolatile('laserfocus', holder, battle.effect);
 		if (id === 'perfectform') heal(8);
-		break;
-	case 'titansknuckles':
-		screen(battle, holder, 'reflect');
-		screen(battle, holder, 'mist');
-		heal(8);
 		break;
 	case 'dynamoheart':
 	case 'furnaceheart':
@@ -379,7 +371,6 @@ export function installMegaMeters(
 				!(id === 'dawnherald' && source.species.id === 'ironmoth') &&
 				!(id === 'wingedwraith' && source.species.id === 'crobatalt') &&
 				!(id === 'perfectform' && source.species.id === 'machampalt') &&
-				!(id === 'titansknuckles' && source.species.id === 'machampgmaxalt') &&
 				!(id === 'voidvoice' && source.species.id === 'gardevoirmegaalt')) return;
 			if (move.packStrike || !source.hp || damage <= 0 || source.isAlly(target) || move.effectType !== 'Move' ||
 				move.category === 'Status' || move.flags.futuremove || !qualifies(this, id, move, types)) return;
@@ -443,7 +434,6 @@ const meterSummaries: Record<Meter, string> = {
 	gentleembrace: 'Hydration and 20% less contact damage. Dewdrop heals the active team and sets Safeguard.',
 	shellboundfury: 'Physical hits raise Sp. Atk once a turn. Shellguard clears stat drops and sets Reflect.',
 	perfectform: 'Punches gain 40% power and bypass Defense boosts. Kiai heals 1/8 HP and grants Laser Focus.',
-	titansknuckles: 'Punches gain 40% power and break screens. Crits heal. Titan Chi sets Reflect and Mist.',
 	dynamoheart: 'Vital Spirit and an Electric opening boost. Dynamo charges paralysis and Light Screen.',
 	furnaceheart: 'Vital Spirit and a Fire opening boost. Furnace charges burn and Reflect.',
 	windchime: 'Armorize. Sound or Steel hits charge a free Heal Bell.',

@@ -100,25 +100,20 @@ describe('Machamp rework', () => {
 		p.addVolatile('gastroacid', t);
 		assert.equal(b.runEvent('BasePower', p, t, b.dex.getActiveMove('machpunch'), 100), 100);
 	});
-	it('Titan breaks only the specified screens and heals critical hits once per turn', () => {
+	it('Titan breaks screens without critical healing or a second raid meter', () => {
 		const [p, t] = start("Titan's Knuckles", 'Machamp-Gmax');
 		t.hp = t.maxhp = t.baseMaxhp = 3000;
 		p.hp = 100;
 		for (const id of ['reflect', 'lightscreen', 'auroraveil']) t.side.addSideCondition(id, t);
 		hit(p, t, 'machpunch', { willCrit: true });
 		for (const id of ['reflect', 'lightscreen', 'auroraveil']) assert(!t.side.sideConditions[id]);
-		const firstCharge = Math.floor(p.baseMaxhp / 16);
-		const criticalHeal = Math.floor(p.baseMaxhp / 8);
-		assert(p.volatiles.titanchicharge);
-		assert.equal(p.hp, 100 + firstCharge + criticalHeal);
-		hit(p, t, 'machpunch', { willCrit: true });
-		assert(p.volatiles.titanchiready);
-		assert.equal(p.hp, 100 + firstCharge + criticalHeal);
-		b.turn++;
-		hit(p, t, 'machpunch', { willCrit: true });
-		const releaseHeal = Math.floor(p.baseMaxhp / 8);
-		assert(!p.volatiles.titanchiready);
-		assert.equal(p.hp, 100 + firstCharge + 2 * criticalHeal + releaseHeal);
+		for (let i = 0; i < 2; i++) {
+			assert(!p.volatiles.titanchicharge && !p.volatiles.titanchiready);
+			b.turn++;
+			hit(p, t, 'machpunch', { willCrit: true });
+		}
+		assert.equal(p.hp, 100);
+		assert(!p.side.sideConditions.reflect && !p.side.sideConditions.mist);
 	});
 	it('blocked punches do not shatter screens or heal; suppression removes both effects', () => {
 		const [p, t] = start("Titan's Knuckles", 'Machamp-Gmax');
@@ -148,12 +143,12 @@ describe('Machamp rework', () => {
 		hit(t, p, 'seismictoss', { damage: 100 });
 		assert.equal(p.hp, 825);
 	});
-	it('Titan heals through Substitute once even with several critical hits', () => {
+	it('Titan retains punch power without healing on critical hits through Substitute', () => {
 		const [p, t] = start("Titan's Knuckles", 'Machamp-Gmax');
 		p.hp = 100;
 		t.addVolatile('substitute');
 		hit(p, t, 'machpunch', { willCrit: true, multihit: 3, basePower: 1 });
-		assert.equal(p.hp, 100 + Math.floor(p.baseMaxhp / 8));
+		assert.equal(p.hp, 100);
 		assert.equal(b.runEvent('BasePower', p, t, b.dex.getActiveMove('machpunch'), 100), 140);
 	});
 	it('Inner Focus prevents flinching and Intimidate when selected', () => {

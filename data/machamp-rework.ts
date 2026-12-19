@@ -63,8 +63,8 @@ export function installMachampRework(abilities: AbilityDataTable) {
 		...abilities.ironfist,
 		name: "Titan's Knuckles",
 		num: 12086,
-		shortDesc: 'Punches: 1.4x power, break screens. Critical hits heal 1/8 HP once per turn.',
-		desc: 'Punching attacks gain 40% power and break Reflect, Light Screen and Aurora Veil before damage. A critical hit damaging an opponent or its Substitute restores 1/8 max HP, once per turn.',
+		shortDesc: 'Punches gain 40% power and break screens.',
+		desc: 'Punching moves gain 40% power and break Reflect, Light Screen and Aurora Veil before damage.',
 		onModifyMove(move) {
 			if (!move.flags.punch) return;
 			const previous = move.onTryHit;
@@ -77,18 +77,5 @@ export function installMachampRework(abilities: AbilityDataTable) {
 				return result;
 			};
 		},
-		onSourceDamagingHit(damage, target, source, move) {
-			if (
-				damage <= 0 ||
-				source.isAlly(target) ||
-				!source.hp ||
-				!target.getMoveHitData(move).crit ||
-				source.m.titanHealTurn === this.turn
-			)
-				return;
-			source.m.titanHealTurn = this.turn;
-			this.heal(source.baseMaxhp / 8, source, source, this.effect);
-		},
 	};
-	abilities.titansknuckles.onSourceAfterSubDamage = abilities.titansknuckles.onSourceDamagingHit;
 }

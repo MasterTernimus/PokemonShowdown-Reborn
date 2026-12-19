@@ -7915,9 +7915,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onHit(source) {
 				for (const pokemon of source.alliesAndSelf()) {
 					pokemon.addVolatile('gmaxchistrike');
-					if (source.species.id === 'machampgmax' || source.species.id === 'machampgmaxalt') {
-						this.heal(pokemon.baseMaxhp / 8, pokemon, source, this.effect);
-					}
 				}
 			},
 		},
@@ -7930,7 +7927,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				}
 			},
 			onRestart(target, source, effect) {
-				if (this.effectState.layers >= 3) return false;
+				if (this.gen >= 9 || this.effectState.layers >= 3) return false;
 				this.effectState.layers++;
 				if (!['costar', 'imposter', 'psychup', 'transform'].includes(effect?.id)) {
 					this.add('-start', target, 'move: G-Max Chi Strike');
@@ -25795,7 +25792,8 @@ const gmaxWindups: Record<string, string> = {
 	gmaxdeathroll: 'Feraligatr snapped its jaws and twisted into a death roll!',
 };
 for (const [id, line] of Object.entries(gmaxWindups)) {
-	Moves[id as ID].onUseMoveMessage = function () {
+	Moves[id as ID].onUseMoveMessage = function (source) {
+		if (id === 'gmaxchistrike' && this.gen >= 9 && source.volatiles.gmaxchistrike) return;
 		this.add('-message', line);
 	};
 }

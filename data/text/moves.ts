@@ -2578,8 +2578,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxchistrike: {
 		name: 'G-Max Chi Strike',
-		desc: "Uses the base move's Max power. Raises the user’s and active allies’ critical-hit ratio by 1 stage, up to 3. G-Max Machamp also restores 1/8 max HP to each of them.",
-		shortDesc: 'Team crit rate +1, up to +3. G-Max Machamp heals the active team by 1/8 HP.',
+		desc: "Uses the base move's Max power. The user and active allies gain one critical-hit stage until they switch out. Repeated uses do not stack.",
+		shortDesc: 'User and active allies gain +1 crit stage until switching. Does not stack.',
 
 		start: '#focusenergy',
 	},

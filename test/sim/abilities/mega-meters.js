@@ -37,7 +37,7 @@ describe('Mega Pressure cycles', () => {
 		abysssniper: 'snipeshot', patriarchswrath: 'poisonjab', matriarchsvigil: 'earthpower',
 		wingedwraith: 'airslash', gentleembrace: 'dragonpulse', shellboundfury: 'flashcannon',
 		deepbore: 'drillrun', corrosiveburn: 'venoshock', crushingvenom: 'crunch',
-		perfectform: 'chistrike', titansknuckles: 'brickbreak', dynamoheart: 'thunderpunch', furnaceheart: 'flamethrower',
+		perfectform: 'chistrike', dynamoheart: 'thunderpunch', furnaceheart: 'flamethrower',
 		windchime: 'flashcannon', hauntedchime: 'shadowball',
 		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun', unleashedego: 'watergun',
 		woolyconductor: 'dragonpulse', stormfright: 'thundershock',
@@ -178,9 +178,6 @@ describe('Mega Pressure cycles', () => {
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
 				hit('bulletpunch');
 				assert(!user.volatiles.laserfocus); break;
-			case 'titansknuckles':
-				assert.equal(sides.reflect.duration, 3); assert.equal(sides.mist.duration, 3);
-				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
 			case 'dynamoheart':
 				assert.equal(foe.status, 'par'); assert.equal(sides.lightscreen.duration, 3); break;
 			case 'furnaceheart':

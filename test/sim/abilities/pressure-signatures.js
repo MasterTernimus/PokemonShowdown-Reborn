@@ -105,7 +105,7 @@ describe('Partner Pressure and signature moves', () => {
 			assert(!user.volatiles[meter + 'ready']);
 		});
 	}
-	it('G-Max Chi Strike stacks crit stages and heals active allies while retaining the raid form', () => {
+	it('G-Max Chi Strike gives one crit stage per recipient without healing or repeating the salute', () => {
 		battle = common.createBattle({ gameType: 'doubles' }, [[
 			{ species: 'Machamp', ability: 'Perfect Form', moves: ['chistrike'], gigantamax: true }, filler,
 		], [filler, filler]]);
@@ -116,8 +116,13 @@ describe('Partner Pressure and signature moves', () => {
 		battle.makeChoices('move 1 1 dynamax, move 1', 'auto');
 		assert.equal(user.species.id, 'machampgmax');
 		assert.equal(user.ability, 'titansknuckles');
-		assert(user.volatiles.titanchicharge);
-		assert.equal(ally.hp, 1 + Math.floor(ally.baseMaxhp / 8));
+		assert.equal(user.m.raid.role, 'ravager');
+		const start = battle.log.length;
+		for (let i = 0; i < 2; i++) battle.actions.useMove('gmaxchistrike', user, { target: foe });
+		assert(!user.volatiles.titanchicharge && !user.volatiles.titanchiready);
+		assert.equal(ally.hp, 1);
+		assert(!battle.log.slice(start).some(line => /salute|move: G-Max Chi Strike|Titan Chi|\[from\] undefined/.test(line)));
+		assert.equal(battle.log.filter(line => line.includes('four fists')).length, 1);
 		assert.equal(ally.volatiles.gmaxchistrike.layers, 1);
 		assert.equal(user.volatiles.gmaxchistrike.layers, 1);
 		assert(!user.addVolatile('flinch'));

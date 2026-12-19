@@ -82,13 +82,13 @@ describe('Triple Arrows without self or ally critical stacks', () => {
 		]);
 		assert(!/Chi Strike|ally crit|raises the critical|user.s side/i.test(m.desc + ' ' + m.shortDesc));
 	});
-	it('leaves G-Max Chi Strike volatile scope, cap and switch reset intact', () => {
+	it('keeps Gen 9 G-Max Chi Strike at one stage per active Pokémon until switching', () => {
 		const [p, t] = start('Machamp', 'No Ability', true);
 		const m = battle.dex.getActiveMove('gmaxchistrike');
 		for (let i = 0; i < 4; i++) battle.singleEvent('Hit', m.self, {}, p, p, m);
 		for (const ally of p.alliesAndSelf()) {
-			assert.equal(ally.volatiles.gmaxchistrike.layers, 3);
-			assert.equal(crit(ally), 4);
+			assert.equal(ally.volatiles.gmaxchistrike.layers, 1);
+			assert.equal(crit(ally), 2);
 		}
 		assert.equal(layers(p), 0);
 		p.clearVolatile();
