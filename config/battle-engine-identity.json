@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "4b6b6a84988eadf0a8b85e3a1d18a56fcced86f9034b1dd5f529e9048ba6b311",
-  "packageManifestSHA256": "8d897445e260dbac1c43c44d483f6a90b4fac6594d3bc2ad493417a42c8d3761",
-  "mechanicsSHA256": "136f832f9e62ba3ca6c25e6457e61403cbff054356fe423e59b0e6ff4f978821",
+  "packageEngineRevision": "f96ce936c7eb30616949716a1249ca7445bc73b8a2510d0042064e07c46e4469",
+  "packageManifestSHA256": "6c5f27a940dc6bddbdcd089f2799fed805191285f313b060cbee12e96f1656de",
+  "mechanicsSHA256": "cea7f93d5b8b00e84836eb85623d3772b74234efdf6ddf245cb4ae6c6ffdd5fe",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -539,7 +539,7 @@
     },
     {
       "file": "dist/data/machamp-rework.js",
-      "sha256": "efcf2ff781fae497a639aad5b71cee4703bc30e50efd2205dd2951755c60c39e"
+      "sha256": "97c605e032ae1fd955af3b23542b2514821648ccb155c11fbe216cb7e4ff024d"
     },
     {
       "file": "dist/data/malignant-light-pinsir.js",
@@ -555,7 +555,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "4adeda64d72540128888279bcea683adf24d7f3f45ff1ef95f5d6a0b51a010eb"
+      "sha256": "2414e332900b44c451a6ab682ffe00877c0c9caa5db3ef0b346c57fe2e47bab2"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -767,7 +767,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "dad07667369d49a9cb7066fff9aafc227dbc9cf10a82d10528670f763895f3e1"
+      "sha256": "dca3d2c1a1eb68ac7b3fc1e6a431290b5ffc5532058d9c5936ec45bb5ad82f1b"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -1175,7 +1175,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "c007f850df05b8163dd8bc94c523aed5ff87bc6615da7633bbef6d99aac7605b"
+      "sha256": "fa4c3df74642bbc9e2fba68e0cd9672d582a71c7488b2162eb911f0ad3c75605"
     },
     {
       "file": "dist/data/text/pokedex.js",
