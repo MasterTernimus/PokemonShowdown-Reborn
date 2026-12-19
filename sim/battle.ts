@@ -14,7 +14,7 @@ import { finishRotomEjections } from '../data/rotom-eject';
 import { RipenSeedItems } from '../data/ripen-seeds';
 import { replaceFalseSalvationBoosts } from '../data/jackpot-salvation';
 import { recordFinisherKO } from './finisher-cost';
-import { recordStarAttack, starFaint } from '../data/twin-stars';
+import { starFaint } from '../data/twin-stars';
 import { voiceFaint, recordVoiceAttack } from '../data/borrowed-voices';
 import { revisionFaint } from '../data/revisions';
 import { crossfireReduction, crossfireTier, recordAttack } from './crossfire';
@@ -3179,10 +3179,7 @@ export class Battle {
 				targetDamage,
 			);
 			if (targetDamage > 0) {
-				if (source && effect.effectType === 'Move') {
-					recordVoiceAttack(source, target, effect);
-					recordStarAttack(source, target, effect);
-				}
+				if (source && effect.effectType === 'Move') recordVoiceAttack(source, target, effect);
 				this.runEvent('AfterDamageApplied', target, source, effect, targetDamage);
 			}
 			if (targetDamage !== 0) target.hurtThisTurn = target.hp;

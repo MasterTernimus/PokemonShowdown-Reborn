@@ -1135,8 +1135,6 @@ AbilityComponents.perfectidol = ['dazzling', 'wonderskin'];
 AbilityComponents.agonyflame = ['unnerve'];
 AbilityComponents.alleyambush = ['unburden'];
 AbilityComponents.finalcut = ['infiltrator'];
-AbilityComponents.chasingstars = ['competitive'];
-AbilityComponents.coldread = ['infiltrator'];
 AbilityComponents.fortressshell = ['waterbarrage', 'stalwart', 'friendguard'];
 
 AbilityComponents.cruelshell = [];

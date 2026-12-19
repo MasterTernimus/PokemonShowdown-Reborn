@@ -15,8 +15,6 @@ const summaries: Record<string, string> = {
 	radiantmalice: 'Illuminate. Hit the same foe twice to give the next attack +1 priority and 30% power.',
 	falsememories: 'Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.',
 	predestinedend: 'Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.',
-	chasingstars: 'Competitive and sound STAB. Start Spotlight with a sound hit to guard your team.',
-	coldread: 'Infiltrator. Take 25% less from repeat attacks. Mark foes that KO an ally.',
 	perfectidol: 'Dazzling and sound STAB. A White Star weakens the next attack and heals the target.',
 	finalcut: 'Infiltrator. Mark foes that hit you, boost or KO an ally. Strike harder and heal.',
 	gildedgrace: 'Technician. Blocks the first Sp. Atk drop from your own damaging move per entry.',
@@ -113,21 +111,12 @@ const points: Record<string, string[]> = {
 	radiantmalice: ['Lightfall uses your primary type. 85 BP normally, 105 during Sublight. Wait two turns to charge again.'],
 	falsememories: ['Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns.'],
 	predestinedend: ['Your next neutral hit against that foe becomes super effective. Written Fate bypasses screens and Substitute on burned foes.'],
-	chasingstars: [
-		'Spotlight lasts 3 turns. Take 15% less damage, or 20% with Cold Read active beside you.',
-		'Shining Dream clears your drops and cures team status once per Spotlight.',
-		'Spend a Black Star to heal the singer and extend Spotlight once.',
-	],
-	coldread: [
-		'Final Scene lowers the last attacker\'s higher offense. A Black Star also disables the recorded move.',
-		'Spend a Black Star to ignore defensive boosts and heal 1/6 HP. Spotlight can mark the last attacker.',
-	],
 	perfectidol: [
-		'With Final Cut active, guard the whole side. Spent White Stars turn black with Final Cut or Cold Read.',
+		'With both partners active, protect the whole side. Spent White Stars turn black with Final Cut.',
 		'Starlit Lie clears your stat drops.',
 	],
 	finalcut: [
-		'Perfect Idol and Chasing Stars share the heal, even benched. Return one White Star per entry with Perfect Idol.',
+		'Perfect Idol shares the heal, even benched. Return one White Star per entry.',
 		'Curtain Fall clears the highest boosted stat.',
 	],
 	froststalker: [

@@ -15,7 +15,7 @@ describe('Muk-Pulse custom effects', () => {
 		const muk = Dex.species.get('Muk');
 		const pulse = Dex.species.get('Muk-Pulse');
 		assert.deepEqual(muk.baseStats, { hp: 105, atk: 105, def: 75, spa: 85, spd: 100, spe: 30 });
-		assert.deepEqual(muk.abilities, { 0: 'Accumulation', 1: 'Mutable Flesh', H: 'Regenerator' });
+		assert.deepEqual(muk.abilities, { 0: 'Accumulation', 1: 'Poison Touch', H: 'Regenerator' });
 		assert.deepEqual(muk.otherFormes, ['Muk-Alola', 'Muk-Pulse']);
 		assert.deepEqual(pulse.baseStats, { hp: 105, atk: 105, def: 75, spa: 108, spd: 167, spe: 40 });
 		assert.deepEqual(pulse.abilities, { 0: 'Pulse Waste' });

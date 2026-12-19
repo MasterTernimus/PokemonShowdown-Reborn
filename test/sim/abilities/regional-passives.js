@@ -38,7 +38,6 @@ describe('Exact approved regional passive whitelist', () => {
 		groups.leafguard = groups.leafguard.filter(id => id !== 'jumpluff');
 		groups.stickyhold = groups.stickyhold.filter(id => id !== 'sirfetchd');
 		groups.steadfast.unshift('sirfetchd');
-		groups.sweetveil = groups.sweetveil.filter(id => !['indeedee', 'indeedeef'].includes(id));
 		assert.deepEqual(RegionalPassiveGroups, groups);
 		for (const [p, ids] of Object.entries(require('./latest-passives-approved.json').groups)) for (const id of ids) expected[id] = [p];
 		require('./passive-approval-overlays').passives(expected);

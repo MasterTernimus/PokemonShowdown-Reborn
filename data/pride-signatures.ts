@@ -45,14 +45,10 @@ export const EchoSignatures = {
 	ledian: { base: 'cometpunch', name: 'Star Barrage', ability: 'starplatinum' },
 	spinda: { base: 'dizzypunch', name: 'Stumbling Fist', ability: 'drunkenmaster' },
 };
-const dream = { base: 'alluringvoice', name: 'Shining Dream', ability: 'chasingstars' };
-const scene = { base: 'psychic', name: 'Final Scene', ability: 'coldread' };
 export const StarSignatures = {
 	delcatty: idol, swanna: idol, altaria: idol, wigglytuff: idol,
 	persian: director, liepard: director, honchkrow: director, mightyena: director,
 	mightyenadeso: director, mightyenagrim: director,
-	meowsticf: dream, indeedeef: dream, sylveon: dream,
-	meowstic: scene, indeedee: scene, zoroark: scene,
 };
 
 export const CourtSignatures: Record<string, typeof identity> = {};
@@ -99,13 +95,6 @@ export const PrideMoveText = {
 	purelove: { name: copy.name, shortDesc: 'Adaptive. Copies the last eligible hit. Drains 25% during Full Bond.' },
 	starbarrage: { name: 'Star Barrage', shortDesc: 'Three punches. Uses Sp. Def if higher than Attack.' },
 	stumblingfist: { name: 'Stumbling Fist', shortDesc: 'Adaptive punch. 50% chance to confuse.' },
-	shiningdream: {
-		name: dream.name, shortDesc: 'Adaptive sound. Clears your drops. Cures team status once per Spotlight.',
-	},
-	finalscene: {
-		name: scene.name,
-		shortDesc: 'Adaptive. Lowers a recorded foe\'s higher offense. Black Star disables its recorded attack for 2 turns.',
-	},
 	starlitlie: {
 		name: 'Starlit Lie', shortDesc: 'Adaptive sound. Confuses foes that gained stats this turn. White Star clears user’s stat drops.',
 	},
@@ -208,16 +197,6 @@ export function installPrideMoves(moves: MoveDataTable) {
 		basePower: 90, accuracy: 100, pp: 10, target: 'normal', priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, punch: 1, adaptivecategory: 1 },
 		secondary: { chance: 50, volatileStatus: 'confusion' },
-	};
-	moves.shiningdream = {
-		...moves.alluringvoice, ...PrideMoveText.shiningdream, num: 34381, isNonstandard: 'Custom',
-		basePower: 90, flags: { ...moves.alluringvoice.flags, adaptivecategory: 1 },
-		onHit: undefined, secondary: null, secondaries: null,
-	};
-	moves.finalscene = {
-		...moves.psychic, ...PrideMoveText.finalscene, num: 34382, isNonstandard: 'Custom',
-		basePower: 90, flags: { ...moves.psychic.flags, adaptivecategory: 1 },
-		secondary: null, secondaries: null,
 	};
 	moves.starlitlie = {
 		...moves.alluringvoice, ...PrideMoveText.starlitlie, num: 34206, isNonstandard: 'Custom',

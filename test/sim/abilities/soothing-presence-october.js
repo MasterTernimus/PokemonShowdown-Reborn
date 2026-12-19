@@ -29,7 +29,7 @@ describe('Soothing Presence', () => {
 	}
 	it('keeps Aroma Veil in Soothing Presence and offers Natural Cure separately', () => {
 		assert.deepEqual(Dex.species.get('Sylveon').abilities, {
-			0: 'Chasing Stars',
+			0: 'Competitive',
 			1: 'Soothing Presence',
 			H: 'Natural Cure',
 		});

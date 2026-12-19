@@ -12,7 +12,7 @@ describe('Eeveelution event abilities', () => {
 		battle = null;
 	});
 
-	for (const [species, ability, stat] of [['Umbreon', 'Defiant', 'atk'], ['Meowstic-F', 'Chasing Stars', 'spa']]) {
+	for (const [species, ability, stat] of [['Umbreon', 'Defiant', 'atk'], ['Meowstic-F', 'Competitive', 'spa']]) {
 		it(species + ' retaliates against opposing stat drops only', () => {
 			battle = common.createBattle({}, [[{ species, ability, moves: ['splash'] }],
 				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);

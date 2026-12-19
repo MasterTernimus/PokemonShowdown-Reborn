@@ -1,10 +1,6 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
-    "indeedee": {"0":"Neutralization","1":"Cold Read","H":"Psychic Surge"},
-    "meowstic": {"0":"Symbiosis","1":"Cold Read","H":"Prankster"},
-    "sylveon": {"0":"Chasing Stars","1":"Soothing Presence","H":"Natural Cure"},
-    "muk": {"0":"Accumulation","1":"Mutable Flesh","H":"Regenerator"},
     "cursola": {"0":"Cursed Collection"},
     "polteageist": {"1":"Cursed Collection"},
     "trevenant": {"1":"Cursed Collection"},
@@ -300,7 +296,7 @@
     "leavanny": {"0":"Spirit Knight","1":"Chlorophyll","H":"Sharpness"},
     "crustle": {"0":"Stonewall","1":"Emergency Shell","H":"Weak Armor"},
     "scrafty": {"0":"Shed Skin","1":"Hot Streak","H":"Intimidate"},
-    "zoroark": {"0":"Perfect Illusion","1":"Cold Read","H":"Shadow Retainer"},
+    "zoroark": {"0":"Perfect Illusion","1":"Mutable Flesh","H":"Shadow Retainer"},
     "gothitelle": {"0":"Shadow Tag","1":"Temporal Shift","H":"Predestined End"},
     "vanilluxe": {"0":"Frozen Devotion","1":"Snow Warning","H":"Slush Rush"},
     "chandelure": {"0":"Soul Siphon","1":"Cursed Collection","H":"World in Ashes","S":"Soul Fire"},
@@ -341,7 +337,7 @@
     "ceruledge": {"0":"Soul Fire","1":"Twin Blades","H":"Spirit Knight"},
     "annihilape": {"0":"Shared Anguish","1":"Raging Heart","H":"Defiant"},
     "milotic": {"0":"Prism Scale","1":"Competitive","H":"Queenly Majesty"},
-    "indeedeef": {"0":"False Memories","1":"Chasing Stars","H":"Psychic Surge"},
+    "indeedeef": {"0":"False Memories","1":"Friend Guard","H":"Psychic Surge"},
     "ninetalesalola": {"0":"Frozen Promise","1":"Frozen Devotion","H":"Snow Warning"},
     "weavile": {"0":"Cold Open","1":"Infiltrator","H":"Witchbeast Tamer","S":"Bad Seeds"},
     "hoopa": {"0":"Infiltrator","1":"Ring Trick","S":"Rift Herald"},
@@ -378,7 +374,7 @@
     "escavalier": {"0":"Dual Wield","1":"Royal Decree","H":"Ruined Sky"},
     "stunfiskgalar": {"0":"Iron Clamp","1":"Baited Counter","H":"Adaptive Cycle"},
     "delphox": {"0":"Guardian Flame","1":"Magic Guard","H":"Predestined End"},
-    "meowsticf": {"0":"Empty Library","1":"Infiltrator","H":"Chasing Stars"},
+    "meowsticf": {"0":"Empty Library","1":"Infiltrator","H":"Competitive"},
     "doublade": {"0":"No Guard","1":"Spirit Knight","H":"Crossguard","S":"Azure Flash"},
     "clawitzer": {"0":"Mega Launcher","1":"Swift Swim","H":"Maximum Output"},
     "heliolisk": {"0":"Hydroelectric","1":"Radiant Malice","H":"Frill Flash"},
@@ -758,8 +754,6 @@
     }
   },
   "passives": {
-    "indeedee": ["friendguard"],
-    "indeedeef": ["friendguard"],
     "volcarona": ["overcoat"],
     "octillery": ["maximumoutput"],
     "zebstrika": ["thundergod"],
