@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "068841f6d8910e594a9b67c02ee08b160a64aab9bc204d4486f01a31deffd11f",
-  "packageManifestSHA256": "fee1b3c438f506dcfe47281b1a35e80b42ff94dbcec5c9a683a999c696306ec6",
-  "mechanicsSHA256": "6f53a317f563bb43ae263d3e1d54f1363a4f9b0e245638c3e71b81c83d467df5",
+  "packageEngineRevision": "8f238016d21c116a70cb9465ee4ca3bb335d2d86ed094b0240bf042a64782119",
+  "packageManifestSHA256": "76cf9456f690c77375a30060bd6ebe1501244aaf0154b5e00b216a334d955079",
+  "mechanicsSHA256": "f7e662fa06b326ed2932119abe0282c1a8edbe6a81a2c21c8b60e6acd56645d6",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -311,7 +311,7 @@
     },
     {
       "file": "dist/data/field-guide-reference-details.js",
-      "sha256": "0bb28a8addd5c12c7bdcf82ad65001b8b51ebaa84a85318ea3a7a1f0eaf5cc69"
+      "sha256": "5a9ca5120688311a6f6c8f96509a2ba82e27522117a7da7939316745a49c36ec"
     },
     {
       "file": "dist/data/field-guide-reviewed-reference-data.js",
@@ -319,7 +319,7 @@
     },
     {
       "file": "dist/data/field-guide.js",
-      "sha256": "0d08b84f71e3c8147b90beaea045205390ca911ea5be97fe22869b9c4b1a368c"
+      "sha256": "412fde218a54cf68064a5b74aaf610ebecd948dd27bfdff004a529ba2885daaa"
     },
     {
       "file": "dist/data/field-message-triggers.js",
@@ -335,7 +335,7 @@
     },
     {
       "file": "dist/data/field-setter-reductions.js",
-      "sha256": "f59696868ce2fe4ad25a8d749c83720ab0a56e88a1358bfcafb049f3b97228f2"
+      "sha256": "df583f11aa3512ffeb738ad75d5ce5d50571a08d08f10d2e7e618307c61ef6b5"
     },
     {
       "file": "dist/data/final-passive-migrations.js",
@@ -1159,7 +1159,7 @@
     },
     {
       "file": "dist/data/terrains.js",
-      "sha256": "2f2b03b4119244e1794f70d686110c1a5ff61ab597695e6fb271e246b5171643"
+      "sha256": "6957b2bc2958eba365772768eb50eef37e4275d0e5e72e774446bfa142cdeb68"
     },
     {
       "file": "dist/data/text/abilities.js",
