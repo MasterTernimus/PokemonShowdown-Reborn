@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "fcc531dc27cf2b86a0a23c05ca678bc23855050eba2cdb97a133a15e9c2b33ad",
-  "packageManifestSHA256": "48d62a9e6f996faa4c6ecd35d7988e82da2d8079a15e6637a9bf0e58397444a5",
-  "mechanicsSHA256": "d732a782dc76a5656e0fba4819367ad9238043f579dcebcdeac3a3296c9639b4",
+  "packageEngineRevision": "4b6b6a84988eadf0a8b85e3a1d18a56fcced86f9034b1dd5f529e9048ba6b311",
+  "packageManifestSHA256": "8d897445e260dbac1c43c44d483f6a90b4fac6594d3bc2ad493417a42c8d3761",
+  "mechanicsSHA256": "136f832f9e62ba3ca6c25e6457e61403cbff054356fe423e59b0e6ff4f978821",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -159,7 +159,7 @@
     },
     {
       "file": "dist/data/borrowed-voices.js",
-      "sha256": "409dd1c8544826cff0a386df8366f674ec316b7c88a564da4652a59e755dded8"
+      "sha256": "fce046e246505041c1549c059699904f76b01906a168c18ed338a7a7c09d061d"
     },
     {
       "file": "dist/data/burning-rage-display.js",
@@ -435,7 +435,7 @@
     },
     {
       "file": "dist/data/illusion-split.js",
-      "sha256": "24759e78887adec71cd0f97a246923bb155df36132a6392ddd312e2a6ae4e6fb"
+      "sha256": "b6078dd088d1bce0c0e944cb90210c640f98717f3e5ab20f46c0796a9e79ef5b"
     },
     {
       "file": "dist/data/items.js",
@@ -1347,7 +1347,7 @@
     },
     {
       "file": "dist/sim/battle.js",
-      "sha256": "48cf2f06a3e320c954c35e1b91a5bfd096a527ee49f525381dcf79356e58712c"
+      "sha256": "0f41cc190c3dece0b9094950d310d62b02e0fde2919091b0727ba220c0b30d09"
     },
     {
       "file": "dist/sim/beast-hunter.js",
