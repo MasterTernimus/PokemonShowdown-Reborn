@@ -11,6 +11,12 @@ describe('Public Field Guide', () => {
 			assert.match(text, /temporary Dragon.s Den.*remaining field turns plus 2/);
 		}
 	});
+	it('omits Predator from field boosts now that it only traps on Flying hits', () => {
+		for (const entry of publicFieldGuide().entries) {
+			const refs = Object.values(entry.referenceDetails || {}).flat();
+			assert(!refs.some(ref => ref.id === 'predator'), entry.id);
+		}
+	});
 	it('lists Black Testament’s power and healing rules only in their respective fields', () => {
 		const fields = publicFieldGuide().entries.filter(entry => entry.kind === 'field');
 		const powerFields = [
