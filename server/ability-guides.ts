@@ -62,6 +62,7 @@ const summaries: Record<string, string> = {
 	heartofthefurnace: 'Flame Body. Fire and Fighting hits build Heat. Fighting hits burned foes 10% harder.',
 	ultrainstinct: 'Takes 30% less from the first attack each turn. Hitting first can add 20% power.',
 	convergence: 'Land one physical and one special hit to charge a 1.5× attack that pierces defenses.',
+	cursedcollection: 'Cursed Body. Collect four curses for Maximum Uzumaki. The first heals you by 1/16 HP.',
 	limitless: 'Charge with physical and special hits to halve one incoming attack and strike at 1.5×.',
 	skyfold: 'Cuts a ranged hit by 40%. Your next attack bypasses screens and defensive boosts.',
 	relentlesshunt: 'Attacks up to 60 BP gain +1 priority. The limit is 70 BP on Cold Eclipse.',
@@ -97,6 +98,7 @@ export const abilityIndicators: Record<string, string> = {
 	royalsun: '☀ Pride 1/2 means one charge. ☀ High Noon is ready to heal the team. Release with Pride Roar to lower each damaged foe’s higher offense by 1.',
 	coldlogic: 'Mega Metagross shows a light ∞ while charging and a filled ∞ when ready. Hover to check the shield.',
 	insight: '∞ appears when Limitless is ready. Hover to check whether the shield is still active.',
+	cursedcollection: 'Curses 0/4 → Uzumaki. With both partners ready, choose one joint finisher.',
 	limitless: 'A filled ∞ means the 1.5× attack is ready. Hover to check the shield. Mega Metagross also shows a light ∞ while charging.',
 };
 
@@ -104,11 +106,16 @@ for (const id of [
 	'worldinashes', 'bloodstainedsmile', 'witchbeasttamer', 'merchantofdeath', 'falsememories', 'predestinedend',
 	'hellfireeclipse', 'soulcremation', 'sirius', 'omenedge', 'froststalker', 'divineintervention', 'astralwitchcraft',
 ]) {
-	abilityIndicators[id] = '♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges.';
+	abilityIndicators[id] = '♦ Obsession 5/6 saves one member at 1 HP. At 6/6, Great Fire lasts 4 turns.';
 }
 
 const voicePages = 'Each faint adds 1 page. Drain 1/16 of damage at 1. Take 10% less at 2. At 3, spend all pages to heal 1/8 HP instead of draining.';
 const points: Record<string, string[]> = {
+	cursedcollection: [
+		'Faints and successful Disables add one curse. Direct KOs add two. Limitless charges and shields add one.',
+		'At two, take 15% less damage. At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted.',
+		'At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Unbound Uzumaki and Hollow Purple share one use.',
+	],
 	patchworkheart: [
 		voicePages,
 		'Mimic uses the last eligible attack of a fallen Pokémon. Reconstruction steals boosts and borrows the target’s ability for 3 turns.',

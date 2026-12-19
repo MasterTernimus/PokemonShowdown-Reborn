@@ -16,7 +16,7 @@ function family(attack: string) {
 	return ' Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit ' +
 		'for +1 each per turn. Each loss adds two. Each lost role grants one wish. ' +
 		'1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. ' +
-		'4: drain 1/8. 5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. ' +
+		'5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. ' +
 		'World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. ' +
 		'All six roles can rekindle it once for two turns at three more charges. ' +
 		'With three roles, the final survivor heals half, cures status, raises its higher ' +
@@ -496,7 +496,6 @@ const sharedPerks: AbilityDataTable[ID] = {
 			showSmile(holder.side);
 		}
 		holder.m.smileHit = true;
-		if (smileStage(holder) >= 4) this.heal(damage / 8, holder, holder, this.effect);
 		if (move.smileHits?.has(foe)) return;
 		(move.smileHits ||= new Set()).add(foe);
 		if (role(holder) === 'smile') {

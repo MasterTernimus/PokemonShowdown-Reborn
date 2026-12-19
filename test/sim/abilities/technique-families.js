@@ -188,14 +188,32 @@ describe('Hidden Inventory', () => {
 		assert.equal(q.boosts.atk, 0);
 		assert.equal(q.boosts.spe, -1);
 	});
+	for (const doubles of [false, true]) {
+		it('keeps the first curse heal personal, including on the bench in ' +
+			(doubles ? 'doubles' : 'singles'), () => {
+			start([collector, limit], doubles);
+			const [p, ally] = battle.p1.pokemon;
+			p.hp = ally.hp = 1000;
+			faint(battle.p2.pokemon[3]);
+			assert.equal(p.m.curses, 1);
+			assert.equal(p.hp, 1200);
+			assert.equal(ally.hp, 1000);
+			battle.turn++;
+			faint(battle.p2.pokemon[2]);
+			assert.equal(p.m.curses, 2);
+			assert.equal(p.hp, 1200);
+			assert.equal(ally.hp, 1000);
+		});
+	}
 	it('covers a lethal hit, then applies focus fire only to the other foe’s first move', () => {
 		const [a, q, foe, other] = start([limit, collector], true);
 		a.hp = q.hp = 1000;
 		ready(a, foe);
-		assert.equal(a.hp, 1200);
-		assert.equal(q.hp, 1400);
+		assert.equal(a.hp, 1000);
+		assert.equal(q.hp, 1200);
 		q.hp = 100;
-		assert.equal(damage(foe, q), -160); // 40 damage and the second 1/16 partnership heal.
+		assert.equal(damage(foe, q), 40);
+		assert.equal(q.hp, 60);
 		assert.equal(q.m.curses, 2);
 		q.hp = 2000;
 		assert.equal(damage(other, q), 64);

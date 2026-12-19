@@ -439,7 +439,7 @@ describe('Family interaction battles', () => {
 		assert.equal(a.hp, 1200);
 		assert.equal(battle.log.filter(line => line.includes('followed up on')).length, 1);
 	});
-	it('trades stacking mark bonuses for protection, defense bypass and drain at the right stages', () => {
+	it('keeps marked protection and defense bypass without shared drain', () => {
 		const [p, q, a] = start([blade, fire, hunter], undefined, true);
 		const damage = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
 		const base = damage();
@@ -460,8 +460,26 @@ describe('Family interaction battles', () => {
 		contribute(p);
 		const hp = p.hp;
 		hit(p, q, 'tackle', { damage: 160 });
-		assert.equal(p.hp, hp + 20);
+		assert.equal(p.hp, hp);
 	});
+	for (const doubles of [false, true]) {
+		it('keeps only native slicing drain from four charges through Great Fire in ' +
+			(doubles ? 'doubles' : 'singles'), () => {
+			const [p, q] = start([blade, fire], undefined, doubles);
+			contribute(p, 4);
+			assert.equal(p.hp, 1200); // First charge still heals the family.
+			for (const stage of [4, 5, 6]) {
+				assert.equal(smileHistory(p.side).count, stage);
+				const before = p.hp;
+				hit(p, q, 'tackle', { damage: 80 });
+				assert.equal(p.hp, before);
+				const hp = q.hp;
+				hit(p, q, 'slash', { damage: 80 });
+				assert.equal(p.hp, before + Math.floor((hp - q.hp) / 4));
+				if (stage < 6) contribute(p);
+			}
+		});
+	}
 	it('the fire continues after the source faints and the last wish is held through a protected turn', () => {
 		const [p, q, a] = start([fire, mercy, blade], undefined, true);
 		for (let i = 0; i < 6; i++) hit(p, q);

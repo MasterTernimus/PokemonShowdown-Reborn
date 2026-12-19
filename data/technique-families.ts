@@ -5,7 +5,11 @@ export const techniqueText = {
 	cursedcollection: {
 		name: 'Cursed Collection',
 		shortDesc: 'Cursed Body. Faints and disables build four curses for Maximum Uzumaki.',
-		desc: 'Faints, successful Disables and allied Limitless charges or shield uses add a curse. Direct KOs add two. At 1 heal 1/16, at 2 take 15% less, at 3 gain 20% Ghost/Dark power (does not stack with boosted Mourning Vessel). At 4 Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Pair with Limitless for shared healing and a single joint finisher.',
+		desc: 'Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. ' +
+			'The first curse in each cycle heals the collector by 1/16 HP. At two, take 15% less damage. ' +
+			'At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted. ' +
+			'At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. ' +
+			'When both are ready, the pair can use one joint finisher per battle.',
 	},
 };
 export const techniqueMoves = {
@@ -119,19 +123,6 @@ function collect(p: Pokemon, n = 1) {
 	p.m.curses = Math.min(cap(p), before + n);
 	if (before === p.m.curses) return;
 	if (!before) restore(p, 1 / 16);
-	const allies = live(p, infinity);
-	if (allies.length) {
-		const bonus = Math.min(Math.max(0, 2 - (p.m.gifts || 0)), p.m.curses - before);
-		if (bonus) {
-			p.m.gifts = (p.m.gifts || 0) + bonus;
-			restore(p, bonus / 16);
-		}
-		for (const q of allies) {
-			if (q.m.curseTurn === p.battle.turn) continue;
-			q.m.curseTurn = p.battle.turn;
-			restore(q, 1 / 16);
-		}
-	}
 	display(p.side);
 }
 export function collectDisable(p: Pokemon | null | undefined, foe: Pokemon) {
