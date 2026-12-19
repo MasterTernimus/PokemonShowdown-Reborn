@@ -1,33 +1,33 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
-const rules = ' Bring both roles to share pages, even on the bench. Each faint on either side adds one. ' +
-	'1 page drains 1/8 of damage. 2 also cuts incoming attack damage by 15%. ' +
-	'At 3, the next hit spends all pages for Reconstruction (+25% power and 1/4 HP back, except Hell’s Snipe gets five hits instead of extra power). ' +
-	'Memories stay. Keep three distinct highest base stats from fallen Pokémon. HP heals 1/16 each turn, Speed gives +20%, ' +
-	'Atk or SpA gives +15% damage and Def or SpD reduces damage by 15% in that category. ' +
-	'In doubles, both hitting the same foe heals each by 1/8 once per turn. Losing a role fills the book and heals the survivor by 1/3 once.';
+const rules = ' Bring both to share a book. Each faint adds a page, even while benched. ' +
+	'At 1, drain 1/16 of damage. At 2, also take 10% less attack damage. ' +
+	'At 3, the next hit spends all pages and heals the user by 1/8 instead of draining. It gains 25% power except for Hell’s Snipe. ' +
+	'Keep three different Memories based on fallen Pokémon’s highest base stats. HP cuts damage by 10% at half HP or less. ' +
+	'Speed gives +20%. Atk or SpA adds 15% damage and Def or SpD cuts 15% in that category. ' +
+	'Only the strongest book, Memory or repeat reduction applies. In doubles, hit the same foe for +1 crit stage on the second partner’s attack. ' +
+	'Losing the last partner fills the book once.';
 export const VoiceText = {
 	patchworkheart: {
-		name: 'Patchwork Heart', shortDesc: 'Opportunist. Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.',
-		desc: 'Opportunist. Repeated attacks deal 20% less. Beside Crimson Scorpion, remember hits on either partner and reduce repeats on it by 10%. ' +
+		name: 'Patchwork Heart', shortDesc: 'Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.',
+		desc: 'Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. ' +
 			'Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. ' +
 			'Reconstruction steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach.' + rules,
 	},
 	crimsonscorpion: {
 		name: 'Crimson Scorpion', shortDesc: 'Sniper + Long Reach. Bug and Poison STAB. Pin Missile becomes Hell’s Snipe.',
-		desc: 'Sniper and Long Reach. Bug and Poison STAB. +1 crit stage against foes that hurt an ally, ' +
-			'plus one if they hit your active Patchwork Heart partner this turn. Once per entry, an ally dropping below ' +
+		desc: 'Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below ' +
 			'half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. ' +
-			'Pin Missile becomes Hell’s Snipe. Reconstruction heals a Heart partner by 1/4 and other attacks add a 30 BP hit. ' +
-			'After the last Heart falls, inherit its protection and Hell’s Snipe rises to 35 BP per hit.' + rules,
+			'Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. ' +
+			'After the last Heart falls, inherit its protection against repeated attacks.' + rules,
 	},
 };
 type Memory = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 const stats: Memory[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 type RecordHit = { id: ID, species: ID, ability?: ID };
 type Book = {
-	pages: number, memories: Memory[], record?: RecordHit, alone?: string, combo?: number,
+	pages: number, memories: Memory[], record?: RecordHit, alone?: string,
 };
 type VoiceMove = ActiveMove & {
 	voiceFinish?: boolean, voiceSpent?: boolean, voiceExtra?: boolean, voiceTarget?: Pokemon,
@@ -51,11 +51,6 @@ function active(p: Pokemon, id: string) {
 }
 function partner(p: Pokemon, id: string) {
 	if (p.battle.gameType === 'doubles' && book(p.side)) return p.allies().find(a => active(a, id));
-}
-function heal(p: Pokemon, denominator: number) {
-	const hp = Math.floor(p.baseMaxhp / denominator);
-	if (p.isActive) p.battle.heal(hp, p, p, p.getAbility());
-	else p.heal(hp, p, p.getAbility());
 }
 // While disguised, keep both the role and its battle feedback on the owner's channel.
 function voiceLog(p: Pokemon, parts: (string | Pokemon)[], other?: Pokemon) {
@@ -104,16 +99,6 @@ export function recordVoiceAttack(user: Pokemon, target: Pokemon, move: VoiceMov
 			user.m.voiceAttack = move.id;
 		}
 	}
-	for (const owner of target.alliesAndSelf()) {
-		if (owner === target || !active(owner, claw)) continue;
-		const attackers: Pokemon[] = owner.m.voiceThreats ||= [];
-		if (!attackers.includes(user)) attackers.push(user);
-		if (active(target, heart) && book(owner.side)) {
-			if (owner.m.voiceThreatTurn !== battle.turn) owner.m.voiceHeartThreats = [];
-			owner.m.voiceThreatTurn = battle.turn;
-			if (!owner.m.voiceHeartThreats.includes(user)) owner.m.voiceHeartThreats.push(user);
-		}
-	}
 }
 
 export function voiceFaint(fallen: Pokemon) {
@@ -140,13 +125,12 @@ export function voiceFaint(fallen: Pokemon) {
 				b.alone = survivor;
 				b.pages = 3;
 				voiceLog(remaining[0], ['-message', 'Borrowed Voices filled the book for the survivor!',
-					'[why] The last partner fell. The survivor recovers up to 1/3 HP and inherits its partner’s perks.']);
+					'[why] The last partner fell. The survivor inherits its partner’s perks.']);
 				for (const p of remaining) {
 					p.m.voiceInherited = true;
 					if (survivor === claw) {
 						p.m.voiceHits = [...new Set([...(p.m.voiceHits || []), ...(fallen.m.voiceHits || [])])];
 					}
-					heal(p, 3);
 				}
 			}
 		}
@@ -169,9 +153,9 @@ function finish(user: Pokemon, foe: Pokemon, move: VoiceMove, b: Book) {
 	move.voiceSpent = true;
 	b.pages = 0;
 	const battle = user.battle;
-	const details = ['Spent 3 pages. Memories stay. Recover up to 1/4 HP.'];
+	const details = ['Spent 3 pages. Memories stay. Recover up to 1/8 HP.'];
 	if (move.name !== 'Hell’s Snipe') details.push('+25% power.');
-	heal(user, 4);
+	battle.heal(user.baseMaxhp / 8, user, user, user.getAbility());
 	if (user.ability === heart) {
 		const boosts: SparseBoostsTable = {};
 		for (const key of Object.keys(foe.boosts) as BoostID[]) {
@@ -197,11 +181,6 @@ function finish(user: Pokemon, foe: Pokemon, move: VoiceMove, b: Book) {
 			}
 		}
 	} else {
-		const ally = user.side.pokemon.find(p => p.hp && selected(p) === heart);
-		if (ally) {
-			heal(ally, 4);
-			details.push('Partner recovers up to 1/4 HP.');
-		}
 		if (move.name === 'Hell’s Snipe') {
 			details.push('Up to five hits.');
 		} else {
@@ -213,20 +192,6 @@ function finish(user: Pokemon, foe: Pokemon, move: VoiceMove, b: Book) {
 	display(user.side);
 }
 
-function follow(user: Pokemon, foe: Pokemon, b: Book) {
-	if (user.battle.gameType !== 'doubles' || b.combo === user.battle.turn) return;
-	const other = partner(user, user.ability === heart ? claw : heart);
-	if (!other) return;
-	if (user.m.voiceTurn !== user.battle.turn) user.m.voiceTargets = [];
-	user.m.voiceTurn = user.battle.turn;
-	if (!user.m.voiceTargets.includes(foe)) user.m.voiceTargets.push(foe);
-	if (other.m.voiceTurn !== user.battle.turn || !other.m.voiceTargets?.includes(foe)) return;
-	b.combo = user.battle.turn;
-	voiceLog(user, ['-message', 'Borrowed Voices: both partners hit the same foe!',
-		'[why] Each recovers up to 1/8 HP once per turn. No pages spent.'], other);
-	heal(user, 8);
-	heal(other, 8);
-}
 function record(p: Pokemon, move: VoiceMove) {
 	const hits: ID[] = p.m.voiceHits ||= [];
 	if (!hits.includes(move.id)) hits.push(move.id);
@@ -248,8 +213,9 @@ const shared: AbilityDataTable[ID] = {
 	onModifySpe(spe, p) {
 		if (book(p.side)?.memories.includes('spe')) return this.chainModify(1.2);
 	},
-	onResidual(p) {
-		if (p.hp && book(p.side)?.memories.includes('hp')) heal(p, 16);
+	onModifyCritRatio(ratio, user, foe) {
+		const other = partner(user, user.ability === heart ? claw : heart);
+		if (other && other.m.voiceTurn === this.turn && other.m.voiceTargets?.includes(foe)) return ratio + 1;
 	},
 	onModifyDamage(damage, user, foe, move: VoiceMove) {
 		if (user.isAlly(foe)) return;
@@ -262,13 +228,15 @@ const shared: AbilityDataTable[ID] = {
 	onSourceModifyDamage(damage, foe, p, move: VoiceMove) {
 		if (p.isAlly(foe)) return;
 		const b = book(p.side);
-		if (b?.memories.includes(move.category === 'Physical' ? 'def' : 'spd')) this.chainModify(0.85);
-		if (b && b.pages >= 2) this.chainModify(0.85);
 		const own = p.ability === heart || loneVoice(p);
 		const reader = own ? p : partner(p, heart);
-		if (!reader) return;
-		if ((move.hit || 1) === 1 && reader.m.voiceHits?.includes(move.id)) (move.voiceBlocked ||= []).push(p);
-		if (move.voiceBlocked?.includes(p)) this.chainModify(own ? 0.8 : 0.9);
+		if ((move.hit || 1) === 1 && reader?.m.voiceHits?.includes(move.id)) (move.voiceBlocked ||= []).push(p);
+		const repeat = move.voiceBlocked?.includes(p);
+		if (repeat && own) return this.chainModify(0.8);
+		if (b?.memories.includes(move.category === 'Physical' ? 'def' : 'spd')) return this.chainModify(0.85);
+		if (repeat || (b && b.pages >= 2) || (b?.memories.includes('hp') && p.hp * 2 <= p.maxhp)) {
+			return this.chainModify(0.9);
+		}
 	},
 	onAfterDamageApplied(damage, p, foe, effect) {
 		if (!damage || !foe || p.isAlly(foe) || effect.effectType !== 'Move' || effect.category === 'Status') return;
@@ -282,27 +250,23 @@ const shared: AbilityDataTable[ID] = {
 		if (!damage || !user.hp || user.isAlly(foe) || move.effectType !== 'Move' || move.category === 'Status') return;
 		const b = book(user.side);
 		if (!b) return;
-		if (b.pages || move.voiceSpent) this.heal(damage / 8, user, user, this.effect);
-		if (move.voiceExtra) return;
-		follow(user, foe, b);
+		if (move.voiceExtra || move.voiceSpent) return;
+		if (b.pages && !move.voiceFinish) this.heal(damage / 16, user, user, this.effect);
+		if (this.gameType === 'doubles') {
+			if (user.m.voiceTurn !== this.turn) user.m.voiceTargets = [];
+			user.m.voiceTurn = this.turn;
+			if (!user.m.voiceTargets.includes(foe)) user.m.voiceTargets.push(foe);
+		}
 		finish(user, foe, move, b);
 	},
 };
 
 export function installVoices(a: AbilityDataTable) {
 	a.patchworkheart = {
-		...a.opportunist, ...shared, ...VoiceText.patchworkheart, num: 34301, rating: 4,
-		// Opportunist's onAnySwitchIn suppresses the engine's usual onStart fallback.
-		onSwitchIn(p) {
-			a.patchworkheart.onStart!.call(this, p);
-		},
+		...shared, ...VoiceText.patchworkheart, num: 34301, rating: 4,
 		onStart(p) {
 			if (loneVoice(p)) a.sniper.onStart!.call(this, p);
 			showVoices(p);
-		},
-		onResidual(p) {
-			a.opportunist.onResidual?.call(this, p);
-			shared.onResidual!.call(this, p);
 		},
 	};
 	a.crimsonscorpion = {
@@ -310,11 +274,6 @@ export function installVoices(a: AbilityDataTable) {
 		onStart(p) {
 			a.sniper.onStart!.call(this, p);
 			showVoices(p);
-		},
-		onModifyCritRatio(ratio, p, target) {
-			if (p.m.voiceThreats?.includes(target)) ratio++;
-			if (partner(p, heart) && p.m.voiceThreatTurn === this.turn && p.m.voiceHeartThreats?.includes(target)) ratio++;
-			return ratio;
 		},
 		onModifyPriority(priority, p, target, move) {
 			if (p.m.voiceQuick && move.category !== 'Status') {

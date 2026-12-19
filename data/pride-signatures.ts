@@ -1,7 +1,7 @@
 import { devotion, orderPower, passage } from './colourless-court';
 import type { MoveDataTable } from '../sim/dex-moves';
 
-import { stolenAttack, reconstructed, loneVoice } from './borrowed-voices';
+import { stolenAttack, reconstructed } from './borrowed-voices';
 
 const identity = { base: 'mimic', name: 'Stolen Identity', ability: 'patchworkheart' };
 const snipe = { base: 'pinmissile', name: 'Hell’s Snipe', ability: 'crimsonscorpion' };
@@ -172,7 +172,6 @@ export function installPrideMoves(moves: MoveDataTable) {
 				this.dex.getEffectiveness(type, foe) : -Infinity;
 			move.type = score('Poison') > score('Bug') ? 'Poison' : 'Bug';
 			move.category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
-			if (move.multihit && loneVoice(user)) move.basePower = 35;
 			if (move.multihit && reconstructed(user)) move.multihit = 5;
 		},
 	};

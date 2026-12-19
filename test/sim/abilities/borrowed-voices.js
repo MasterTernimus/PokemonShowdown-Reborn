@@ -60,7 +60,8 @@ describe('Borrowed Voices', () => {
 			assert(markers.some(line => line.includes('[role] patchworkheart')));
 			if (doubles) battle.makeChoices('move splash, move splash', 'move swordsdance, move splash');
 			else battle.makeChoices('move splash', 'move swordsdance');
-			assert.equal(p.boosts.atk, 2);
+			assert.equal(p.boosts.atk, 0);
+			assert(!p.hasAbility('opportunist'));
 		});
 	}
 	for (const doubles of [false, true]) {
@@ -106,14 +107,15 @@ describe('Borrowed Voices', () => {
 		assert.match(badge, /\[pages\] 0.*\[stored\] dragonhammer.*\[origin\] machamp.*\[talent\] swarm/);
 		assert(badge.endsWith('[until] ' + (battle.turn + 2)));
 	});
-	it('keeps every multi-hit HP update without repeating the healing narration', () => {
+	it('heals only once for a five-hit Reconstruction', () => {
 		const [p, q] = start([claw, heart]);
 		p.side.voices.pages = 3;
 		const before = battle.log.length;
 		hit(p, q, 'pinmissile');
 		const lines = extractChannelMessages(battle.log.slice(before).join('\n'), [0])[0];
 		const heals = lines.filter(line => line.startsWith('|-heal|'));
-		assert(heals.length >= 5);
+		assert.equal(heals.length, 1);
+		assert.equal(p.hp, 1500);
 		assert(heals.every(line => line.endsWith('|[silent]')));
 		assert.equal(lines.filter(line => line.includes('used Reconstruction!')).length, 1);
 		assert(lines.some(line => line.includes('Up to five hits.')));
@@ -134,7 +136,7 @@ describe('Borrowed Voices', () => {
 		}
 		next();
 		battle.fieldEvent('Residual');
-		assert.equal(p.hp, 1350);
+		assert.equal(p.hp, 1200);
 		next();
 		assert.equal(p.getStat('spe'), Math.round(speed * 1.2));
 		next();
@@ -260,7 +262,7 @@ describe('Borrowed Voices', () => {
 		assert.equal(book.pages, 0);
 		assert.equal(q.boosts.def, 0);
 		assert.equal(p.boosts.def, 1);
-		assert(p.hp >= 1800);
+		assert.equal(p.hp, 1500);
 		assert(p.hasAbility('levitate'));
 		for (let i = 0; i < 3; i++) battle.fieldEvent('Residual');
 		assert(!p.hasAbility('levitate'));
@@ -278,7 +280,7 @@ describe('Borrowed Voices', () => {
 		battle.makeChoices('move mimic 1, move pinmissile 1', 'move splash, move splash');
 		assert.equal(p.side.voices.pages, 0);
 		assert.equal(battle.log.filter(line => line.includes('used Reconstruction!')).length, 1);
-		assert.equal(battle.log.filter(line => line.includes('both partners hit the same foe')).length, 1);
+		assert.equal(battle.log.filter(line => line.includes('both partners hit the same foe')).length, 0);
 	});
 	it('starts a copied entry ability once and loses it on switch', () => {
 		const [p, q, a] = start(undefined, [mon('Intimidate')]);
@@ -291,7 +293,7 @@ describe('Borrowed Voices', () => {
 		assert(!p.hasAbility('intimidate'));
 		assert.equal(q.boosts.atk, -1);
 	});
-	it('fires five shots, pays once and restores the benched partner', () => {
+	it('fires five shots, pays once and leaves the benched partner alone', () => {
 		const [p, q, a] = start([claw, heart]);
 		p.side.voices.pages = 3;
 		const attack = hit(p, q, 'pinmissile');
@@ -299,7 +301,7 @@ describe('Borrowed Voices', () => {
 		assert.equal(attack.basePower, 30);
 		assert(battle.log.some(line => line.includes('|-hitcount|') && line.endsWith('|5')));
 		assert.equal(p.side.voices.pages, 0);
-		assert.equal(a.hp, 1800);
+		assert.equal(a.hp, 1200);
 	});
 	it('other attacks follow up once without recursion', () => {
 		const [p, q] = start([claw, heart]);
@@ -319,7 +321,7 @@ describe('Borrowed Voices', () => {
 		battle.damage(580, p, q, move);
 		assert.equal(p.hp, 0);
 	});
-	it('shares protection and crit stages only with a present partner', () => {
+	it('shares repeat protection without marking attackers for permanent crit bonuses', () => {
 		const [p, q, a] = start(undefined, undefined, true);
 		const hp = a.hp;
 		hit(q, a, 'watergun');
@@ -329,19 +331,45 @@ describe('Borrowed Voices', () => {
 		assert(Math.abs(later - a.hp - first * 0.9) <= 1);
 		hit(q, p);
 		const ratio = () => battle.runEvent('ModifyCritRatio', a, q, Dex.getActiveMove('tackle'), 1);
-		assert.equal(ratio(), 3);
+		assert.equal(ratio(), 1);
 		battle.turn++;
-		assert.equal(ratio(), 2);
+		assert.equal(ratio(), 1);
 	});
-	it('heals the pair only once even with two spread attacks', () => {
-		const [p, q, a] = start(undefined, undefined, true);
-		hit(p, q, 'swift');
-		hit(a, q, 'swift');
-		assert.equal(a.hp, 1500);
-		assert.equal(p.hp, 1500);
-		hit(a, q);
-		assert.equal(a.hp, 1500);
+	it('drains 1/16 of damage without stacking defensive bonuses or healing from HP memories', () => {
+		const [p, q] = start();
+		const book = p.side.voices;
+		book.pages = 1;
+		hit(p, q, 'seismictoss', { damage: 160 });
+		assert.equal(p.hp, 1210);
+		const taken = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
+		book.memories = ['hp'];
+		assert.equal(taken(), 100);
+		p.hp = 1200;
+		assert.equal(taken(), 90);
+		book.pages = 2;
+		assert.equal(taken(), 90);
+		book.memories.push('def');
+		assert.equal(taken(), 85);
+		hit(q, p);
+		assert.equal(taken(), 80);
 	});
+	for (const first of [heart, claw]) {
+		it(first.ability + ' sets up the other role for crits only on foes it hit this turn', () => {
+			const [p, q, a, b] = start([first, first === heart ? claw : heart], undefined, true);
+			const ratio = foe => battle.runEvent('ModifyCritRatio', a, foe, Dex.getActiveMove('tackle'), 1);
+			hit(p, q);
+			assert.equal(ratio(q), 2);
+			assert.equal(ratio(b), 1);
+			hit(a, q);
+			assert.equal(a.hp, 1200);
+			assert.equal(p.hp, 1200);
+			battle.turn++;
+			assert.equal(ratio(q), 1);
+			hit(p, q, 'swift');
+			assert.equal(ratio(q), 2);
+			assert.equal(ratio(b), 2);
+		});
+	}
 	for (const leader of [heart, claw]) {
 		it('surviving ' + leader.ability + ' inherits only once when the last counterpart falls', () => {
 			const other = leader === heart ? claw : heart;
@@ -351,12 +379,12 @@ describe('Borrowed Voices', () => {
 			swap(p.side.pokemon[2], 1);
 			fall(p.side.active[1]);
 			assert.equal(p.side.voices.pages, 3);
-			assert.equal(p.hp, 2000);
+			assert.equal(p.hp, 1200);
 			if (leader === heart) {
 				assert(p.hasAbility('longreach') && p.hasAbility('sniper'));
 				assert(!hit(p, q).flags.contact);
 			} else {
-				assert.equal(hit(p, q, 'pinmissile').basePower, 35);
+				assert.equal(hit(p, q, 'pinmissile').basePower, 30);
 			}
 		});
 	}
