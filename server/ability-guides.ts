@@ -5,6 +5,8 @@ export interface AbilityGuide {
 }
 
 const summaries: Record<string, string> = {
+	patchworkheart: 'Opportunist. Repeated attacks deal 20% less. Pair with Crimson Scorpion to copy attacks with Mimic.',
+	crimsonscorpion: 'Sniper + Long Reach. Bug and Poison STAB. Pair with Patchwork Heart to power up Pin Missile.',
 	worldinashes: 'Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.',
 	bloodstainedsmile: 'Super Luck. Slices heal. Crits and hits on foes below half HP build Obsession.',
 	witchbeasttamer: 'Unnerve and Pressure. Hunt the first foe hit. Marking or hitting it builds Obsession.',
@@ -105,7 +107,18 @@ for (const id of [
 	abilityIndicators[id] = '♦ Obsession 0/6 → Great Fire · 4. Six roles can rekindle once at 3 charges.';
 }
 
+const voicePages = 'Both roles share 1 page per faint. Drain at 1, take 15% less at 2. The next hit at 3 spends all pages and heals 1/4 HP.';
 const points: Record<string, string[]> = {
+	patchworkheart: [
+		voicePages,
+		'Mimic uses the last eligible attack of a fallen Pokémon. Reconstruction steals boosts and borrows the target’s ability for 3 turns.',
+		'Memories from the highest base stats of fallen Pokémon stay after spending pages.',
+	],
+	crimsonscorpion: [
+		voicePages,
+		'Pin Missile becomes Hell’s Snipe. Reconstruction gives it 5 hits instead of 3, or adds a follow-up to other attacks.',
+		'Hit the same foe as your partner in doubles to heal both by 1/8 once per turn.',
+	],
 	perfectconstruction: ['Flash Cannon becomes a 110 BP adaptive attack through screens and defensive boosts. Armor returns after one full turn following use.'],
 	ironvise: ['Shed armor when ready. It returns after one full turn following use. Bullet Punch still becomes Pincer Jab.'],
 	radiantmalice: ['Lightfall uses your primary type. 85 BP normally, 105 during Sublight. Wait two turns to charge again.'],

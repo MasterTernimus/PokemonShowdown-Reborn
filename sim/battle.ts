@@ -3022,7 +3022,9 @@ export class Battle {
 									pokemon instanceof Pokemon &&
 									(pokemon.ability === effect.id || pokemon.hasAbility(effect.id)),
 							) as Pokemon | undefined;
-							if (holder) this.add('-ability', holder, holder.getAbility().name, 'boost');
+							if (holder && !(holder.illusion && ['patchworkheart', 'crimsonscorpion'].includes(holder.ability))) {
+								this.add('-ability', holder, holder.getAbility().name, 'boost');
+							}
 							boosted = true;
 						}
 						this.add(msg, target, boostName, boostBy);
@@ -3407,6 +3409,9 @@ export class Battle {
 		if (damage <= 0) return 0;
 		const finalDamage = target.heal(damage, source, effect);
 		switch (effect?.id) {
+		// The shared book explains drain and healing. Keep every HP update without a line per hit.
+		case 'patchworkheart':
+		case 'crimsonscorpion':
 		case 'leechseed':
 		case 'rest':
 			this.add('-heal', target, target.getHealth, '[silent]');

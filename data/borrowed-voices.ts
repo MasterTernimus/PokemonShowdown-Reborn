@@ -1,20 +1,18 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
-const rules = ' Borrowed Voices requires both abilities on the chosen team. Each faint on either side adds a page. ' +
-	'1: drain 1/8 of damage. 2: also take 15% less attack damage. 3: the next successful attack spends all three, ' +
-	'gains 25% power and heals 1/4 HP. Hell’s Snipe gets five hits instead of the power bonus. ' +
-	'Keep the last three distinct memories of the fallen across switches and spends. Highest base stat gives ' +
-	'HP: heal 1/16 per turn, Atk/SpA: deal 15% more with that category, Def/SpD: take 15% less from it, Spe: +20% Speed. ' +
-	'In doubles, focus the same foe with both roles to heal each by 1/8 once per turn. ' +
-	'When one role falls, fill the book and heal the remaining role by 1/3 once.';
+const rules = ' Bring both roles to share pages, even on the bench. Each faint on either side adds one. ' +
+	'1 page drains 1/8 of damage. 2 also cuts incoming attack damage by 15%. ' +
+	'At 3, the next hit spends all pages for Reconstruction (+25% power and 1/4 HP back, except Hell’s Snipe gets five hits instead of extra power). ' +
+	'Memories stay. Keep three distinct highest base stats from fallen Pokémon. HP heals 1/16 each turn, Speed gives +20%, ' +
+	'Atk or SpA gives +15% damage and Def or SpD reduces damage by 15% in that category. ' +
+	'In doubles, both hitting the same foe heals each by 1/8 once per turn. Losing a role fills the book and heals the survivor by 1/3 once.';
 export const VoiceText = {
 	patchworkheart: {
-		name: 'Patchwork Heart', shortDesc: 'Opportunist. Takes 20% less from familiar attacks. Mimic becomes Stolen Identity.',
-		desc: 'Opportunist. Remember opposing attacks that hit you. Repeats deal 20% less. ' +
-			'Beside Crimson Scorpion, record its hits taken too and protect it by 10% against repeats. ' +
-			'Mimic becomes Stolen Identity. Reconstruction steals boosts and borrows the target’s ability for three turns. ' +
-			'After the last Scorpion falls, inherit Sniper and Long Reach.' + rules,
+		name: 'Patchwork Heart', shortDesc: 'Opportunist. Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.',
+		desc: 'Opportunist. Repeated attacks deal 20% less. Beside Crimson Scorpion, remember hits on either partner and reduce repeats on it by 10%. ' +
+			'Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. ' +
+			'Reconstruction steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach.' + rules,
 	},
 	crimsonscorpion: {
 		name: 'Crimson Scorpion', shortDesc: 'Sniper + Long Reach. Bug and Poison STAB. Pin Missile becomes Hell’s Snipe.',
@@ -27,7 +25,7 @@ export const VoiceText = {
 };
 type Memory = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
 const stats: Memory[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
-type RecordHit = { id: ID, ability?: ID };
+type RecordHit = { id: ID, species: ID, ability?: ID };
 type Book = {
 	pages: number, memories: Memory[], record?: RecordHit, alone?: string, combo?: number,
 };
@@ -59,18 +57,24 @@ function heal(p: Pokemon, denominator: number) {
 	if (p.isActive) p.battle.heal(hp, p, p, p.getAbility());
 	else p.heal(hp, p, p.getAbility());
 }
-function show(p: Pokemon) {
-	const b = book(p.side);
+// While disguised, keep both the role and its battle feedback on the owner's channel.
+function voiceLog(p: Pokemon, parts: (string | Pokemon)[], other?: Pokemon) {
+	if (p.illusion || other?.illusion) p.battle.addSplit(p.side.id, parts);
+	else p.battle.add(...parts);
+}
+export function showVoices(p: Pokemon) {
 	if (!p.hp || !p.isActive || !(active(p, heart) || active(p, claw))) return;
+	const b = book(p.side);
 	if (!b && !p.m.voiceQuick) return;
 	const ability = p.volatiles.borrowedtalent?.talent;
-	p.battle.add('-start', p, 'Borrowed Voices', '[silent]', '[role] ' + p.ability,
+	voiceLog(p, ['-start', p, 'Borrowed Voices', '[silent]', '[role] ' + p.ability,
 		'[pages] ' + String(b?.pages ?? -1), '[echoes] ' + (b?.memories.join(',') || 'none'),
 		'[alone] ' + (b?.alone || 'none'), '[stored] ' + (b?.record?.id || 'none'),
-		'[quick] ' + (p.m.voiceQuick ? '1' : '0'), '[talent] ' + (ability || 'none'));
+		'[origin] ' + (b?.record?.species || 'none'), '[quick] ' + (p.m.voiceQuick ? '1' : '0'),
+		'[talent] ' + (ability || 'none'), '[until] ' + (p.volatiles.borrowedtalent?.until || 0)]);
 }
 function display(side: Side) {
-	for (const p of side.active) if (p) show(p);
+	for (const p of side.active) if (p) showVoices(p);
 }
 function rememberable(p: Pokemon) {
 	const a = p.getAbility();
@@ -123,7 +127,11 @@ export function voiceFaint(fallen: Pokemon) {
 			b.memories.push(stat);
 			if (b.memories.length > 3) b.memories.shift();
 		}
-		if (fallen.m.voiceAttack) b.record = { id: fallen.m.voiceAttack, ability: rememberable(fallen) };
+		if (fallen.m.voiceAttack) {
+			b.record = {
+				id: fallen.m.voiceAttack, species: (fallen.illusion || fallen).species.id, ability: rememberable(fallen),
+			};
+		}
 		if (!b.alone && fallen.side === side && [heart, claw].includes(selected(fallen))) {
 			const living = side.pokemon.filter(p => p.hp && !p.fainted);
 			const survivor = selected(fallen) === heart ? claw : heart;
@@ -131,7 +139,8 @@ export function voiceFaint(fallen: Pokemon) {
 			if (remaining.length && !living.some(p => selected(p) === selected(fallen))) {
 				b.alone = survivor;
 				b.pages = 3;
-				fallen.battle.add('-message', 'The voices grew quiet. One promise remained.');
+				voiceLog(remaining[0], ['-message', 'Borrowed Voices filled the book for the survivor!',
+					'[why] The last partner fell. The survivor recovers up to 1/3 HP and inherits its partner’s perks.']);
 				for (const p of remaining) {
 					p.m.voiceInherited = true;
 					if (survivor === claw) {
@@ -151,7 +160,7 @@ export const VoiceConditions: ConditionDataTable = {
 			const { talent, talentState } = this.effectState;
 			delete this.effectState.talent;
 			if (talent) this.singleEvent('End', this.dex.abilities.get(talent), talentState, p);
-			show(p);
+			showVoices(p);
 		},
 	},
 };
@@ -160,7 +169,8 @@ function finish(user: Pokemon, foe: Pokemon, move: VoiceMove, b: Book) {
 	move.voiceSpent = true;
 	b.pages = 0;
 	const battle = user.battle;
-	battle.add('-activate', user, 'Reconstruction');
+	const details = ['Spent 3 pages. Memories stay. Recover up to 1/4 HP.'];
+	if (move.name !== 'Hell’s Snipe') details.push('+25% power.');
 	heal(user, 4);
 	if (user.ability === heart) {
 		const boosts: SparseBoostsTable = {};
@@ -169,7 +179,9 @@ function finish(user: Pokemon, foe: Pokemon, move: VoiceMove, b: Book) {
 		}
 		if (Object.keys(boosts).length) {
 			foe.setBoost(Object.fromEntries(Object.keys(boosts).map(k => [k, 0])));
-			battle.add('-clearpositiveboost', foe, user, '[from] ability: Patchwork Heart');
+			if (user.illusion) battle.add('-clearpositiveboost', foe, user);
+			else battle.add('-clearpositiveboost', foe, user, '[from] ability: Patchwork Heart');
+			details.push('Stole positive stat stages.');
 			battle.boost(boosts, user, user, user.getAbility());
 		}
 		const id = rememberable(foe);
@@ -178,15 +190,26 @@ function finish(user: Pokemon, foe: Pokemon, move: VoiceMove, b: Book) {
 			if (user.addVolatile('borrowedtalent', user)) {
 				const state = user.volatiles.borrowedtalent;
 				state.talent = id;
+				state.until = battle.turn + 2;
+				details.push('Borrowed ' + battle.dex.abilities.get(id).name + ' for 3 turns.');
 				state.talentState = battle.initEffectState({ id, target: user });
 				battle.singleEvent('Start', battle.dex.abilities.get(id), state.talentState, user, foe);
 			}
 		}
 	} else {
 		const ally = user.side.pokemon.find(p => p.hp && selected(p) === heart);
-		if (ally) heal(ally, 4);
-		if (move.name !== 'Hell’s Snipe') move.voiceTarget = foe;
+		if (ally) {
+			heal(ally, 4);
+			details.push('Partner recovers up to 1/4 HP.');
+		}
+		if (move.name === 'Hell’s Snipe') {
+			details.push('Up to five hits.');
+		} else {
+			move.voiceTarget = foe;
+			details.push('Extra shot if the target survives.');
+		}
 	}
+	voiceLog(user, ['-message', user.name + ' used Reconstruction!', '[why] ' + details.join(' ')]);
 	display(user.side);
 }
 
@@ -199,7 +222,8 @@ function follow(user: Pokemon, foe: Pokemon, b: Book) {
 	if (!user.m.voiceTargets.includes(foe)) user.m.voiceTargets.push(foe);
 	if (other.m.voiceTurn !== user.battle.turn || !other.m.voiceTargets?.includes(foe)) return;
 	b.combo = user.battle.turn;
-	user.battle.add('-message', 'Their voices joined together!');
+	voiceLog(user, ['-message', 'Borrowed Voices: both partners hit the same foe!',
+		'[why] Each recovers up to 1/8 HP once per turn. No pages spent.'], other);
 	heal(user, 8);
 	heal(other, 8);
 }
@@ -212,7 +236,7 @@ const shared: AbilityDataTable[ID] = {
 	name: 'Borrowed Voices', num: -1, flags: {}, rating: 0,
 	onEnd(p) {
 		p.removeVolatile('borrowedtalent');
-		if (book(p.side) || p.m.voiceQuick) this.add('-end', p, 'Borrowed Voices', '[silent]');
+		if (book(p.side) || p.m.voiceQuick) voiceLog(p, ['-end', p, 'Borrowed Voices', '[silent]']);
 		delete p.m.voiceQuick;
 	},
 	onModifyMove(move: VoiceMove, p) {
@@ -274,7 +298,7 @@ export function installVoices(a: AbilityDataTable) {
 		},
 		onStart(p) {
 			if (loneVoice(p)) a.sniper.onStart!.call(this, p);
-			show(p);
+			showVoices(p);
 		},
 		onResidual(p) {
 			a.opportunist.onResidual?.call(this, p);
@@ -285,7 +309,7 @@ export function installVoices(a: AbilityDataTable) {
 		...shared, ...VoiceText.crimsonscorpion, num: 34302, rating: 4,
 		onStart(p) {
 			a.sniper.onStart!.call(this, p);
-			show(p);
+			showVoices(p);
 		},
 		onModifyCritRatio(ratio, p, target) {
 			if (p.m.voiceThreats?.includes(target)) ratio++;
@@ -302,8 +326,8 @@ export function installVoices(a: AbilityDataTable) {
 			// A hit after queue ordering must not consume priority on an already queued attack.
 			if (p.m.voiceQuick && move.voicePriority) {
 				delete p.m.voiceQuick;
-				if (book(p.side)) show(p);
-				else this.add('-end', p, 'Borrowed Voices', '[silent]');
+				if (book(p.side)) showVoices(p);
+				else voiceLog(p, ['-end', p, 'Borrowed Voices', '[silent]']);
 			}
 		},
 		onAllyDamage(damage, ally, source, effect) {
@@ -311,12 +335,13 @@ export function installVoices(a: AbilityDataTable) {
 			if (!source || p === ally || p.isAlly(source) || effect.effectType !== 'Move') return;
 			if (damage >= ally.hp && !this.effectState.saved && partner(p, heart) === ally) {
 				this.effectState.saved = true;
-				this.add('-activate', p, 'ability: Crimson Scorpion');
+				voiceLog(p, ['-message', 'Crimson Scorpion halved a lethal hit!',
+					'[why] Protects Patchwork Heart once per entry. The reduced hit can still KO.'], ally);
 				damage = Math.max(1, Math.floor(damage / 2));
 			}
 			if (!this.effectState.quick && ally.hp * 2 >= ally.maxhp && (ally.hp - damage) * 2 < ally.maxhp) {
 				p.m.voiceQuick = this.effectState.quick = true;
-				show(p);
+				showVoices(p);
 			}
 			return damage;
 		},

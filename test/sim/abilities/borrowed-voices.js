@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const common = require('../../common');
 const { Dex, TeamValidator } = require('../../../dist/sim');
+const { extractChannelMessages } = require('../../../dist/sim/battle');
 const { VoiceSignatures } = require('../../../dist/data/pride-signatures');
 
 describe('Borrowed Voices', () => {
@@ -62,6 +63,61 @@ describe('Borrowed Voices', () => {
 			assert.equal(p.boosts.atk, 2);
 		});
 	}
+	for (const doubles of [false, true]) {
+		it('keeps the disguised Heart private until hit in ' + (doubles ? 'doubles' : 'singles'), () => {
+			const fox = mon('Patchwork Heart', 'Zoroark-Hisui', ['tackle', 'mimic']);
+			const mask = { ...mon('Crimson Scorpion', 'Gliscor'), name: 'Shaula' };
+			const [p, q] = start([fox, plain, mask], [mon('Swarm'), plain], doubles);
+			assert.equal(p.illusion?.name, 'Shaula');
+			const offset = battle.log.findIndex(line => line.startsWith('|switch|p1a: Shaula'));
+			assert(offset >= 0);
+			p.side.voices.pages = 3;
+			q.boosts.atk = 1;
+			hit(p, q);
+			assert(p.illusion);
+			const logs = extractChannelMessages(battle.log.slice(offset).join('\n'), [0, 1, 2]);
+			assert(logs[1].some(line => line.includes('[role] patchworkheart')));
+			assert(logs[1].some(line => line.includes('Borrowed Swarm for 3 turns')));
+			for (const channel of [0, 2]) {
+				assert.doesNotMatch(logs[channel].join('\n'), /Zoroark|Patchwork Heart|Borrowed Voices|Reconstruction|borrowed Swarm/i);
+				assert(logs[channel].some(line => line.includes('|-heal|p1a: Shaula|') && line.endsWith('[silent]')));
+			}
+			const beforeHit = battle.log.length;
+			hit(q, p, 'watergun');
+			assert(!p.illusion);
+			const after = extractChannelMessages(battle.log.slice(beforeHit).join('\n'), [0, 2]);
+			for (const channel of [0, 2]) {
+				const replace = after[channel].findIndex(line => line.startsWith('|replace|'));
+				const badge = after[channel].findIndex(line => line.includes('[role] patchworkheart'));
+				assert(replace >= 0 && badge > replace);
+				assert.match(after[channel][badge], /\[pages\] 0.*\[talent\] swarm/);
+			}
+		});
+	}
+	it('separates the attack recorded from Machamp from the ability borrowed on a hit', () => {
+		const [p, q, , machamp] = start([heart, claw], [mon('Swarm', 'Galvantula'), mon('No Ability', 'Machamp')], true);
+		hit(machamp, p, 'dragonhammer');
+		fall(machamp);
+		assert.equal(p.side.voices.record.species, 'machamp');
+		p.side.voices.pages = 3;
+		const copied = hit(p, q, 'mimic');
+		assert.equal(copied.name, 'Dragon Hammer');
+		const badge = battle.log.filter(line => line.includes('[role] patchworkheart')).pop();
+		assert.match(badge, /\[pages\] 0.*\[stored\] dragonhammer.*\[origin\] machamp.*\[talent\] swarm/);
+		assert(badge.endsWith('[until] ' + (battle.turn + 2)));
+	});
+	it('keeps every multi-hit HP update without repeating the healing narration', () => {
+		const [p, q] = start([claw, heart]);
+		p.side.voices.pages = 3;
+		const before = battle.log.length;
+		hit(p, q, 'pinmissile');
+		const lines = extractChannelMessages(battle.log.slice(before).join('\n'), [0])[0];
+		const heals = lines.filter(line => line.startsWith('|-heal|'));
+		assert(heals.length >= 5);
+		assert(heals.every(line => line.endsWith('|[silent]')));
+		assert.equal(lines.filter(line => line.includes('used Reconstruction!')).length, 1);
+		assert(lines.some(line => line.includes('Up to five hits.')));
+	});
 	it('keeps Pure Love and normal Mimic separate', () => {
 		const [p, q] = start([mon('Unconditional Love', 'Mimikyu', ['mimic'])], [mon('No Ability', 'Mew', ['mimic'])]);
 		assert.equal(p.getMoves()[0].move, 'Pure Love');
@@ -221,8 +277,8 @@ describe('Borrowed Voices', () => {
 		p.side.voices.pages = 3;
 		battle.makeChoices('move mimic 1, move pinmissile 1', 'move splash, move splash');
 		assert.equal(p.side.voices.pages, 0);
-		assert.equal(battle.log.filter(line => line.endsWith('|Reconstruction')).length, 1);
-		assert.equal(battle.log.filter(line => line.includes('Their voices joined')).length, 1);
+		assert.equal(battle.log.filter(line => line.includes('used Reconstruction!')).length, 1);
+		assert.equal(battle.log.filter(line => line.includes('both partners hit the same foe')).length, 1);
 	});
 	it('starts a copied entry ability once and loses it on switch', () => {
 		const [p, q, a] = start(undefined, [mon('Intimidate')]);

@@ -1,4 +1,5 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
+import { showVoices } from './borrowed-voices';
 export const IllusionDescriptions = {
 	"illusion": {
 		"desc": "Disguises itself as a teammate, including its displayed HP and status on entry. The disguised HP bar follows damage and healing; the owner sees the real HP and status. The optional Initial Disguise teammate is used on the holder’s first entry only; if unavailable, normal automatic selection applies. Auto and later entries use the last eligible healthy teammate in battle order. Direct damaging hits and normal reveal effects, including opposing Mind’s Eye, break the disguise. Types, STAB, abilities and passives are not copied.",
@@ -33,8 +34,10 @@ export function installIllusionSplit(abilities: AbilityDataTable) {
 	const advanced = abilities.illusion;
 	const end = advanced.onEnd! as (this: Battle, pokemon: Pokemon) => void;
 	const clear = function (this: Battle, pokemon: Pokemon) {
+		const disguised = !!pokemon.illusion;
 		end.call(this, pokemon);
 		delete pokemon.m.perfectIllusion;
+		if (disguised && !pokemon.illusion && !pokemon.beingCalledBack) showVoices(pokemon);
 	};
 	abilities.perfectillusion = { ...advanced, name: 'Perfect Illusion', num: 11443,
 		onBeforeSwitchIn(pokemon) {
