@@ -13,7 +13,7 @@ describe('Eeveelution ability order, Verdant Edge, and Permafrost', () => {
 
 	it('checks the Eeveelution abilities and Umbreon’s reduced setup options', () => {
 		assert.deepEqual(Dex.species.get('Flareon').abilities,
-			{ 0: 'Kindled Fury', 1: 'Flame Body', H: 'Reckless' });
+			{ 0: 'Kindled Fury', 1: 'Flame Body', H: 'Furnace Heart' });
 		assert.deepEqual(Dex.species.get('Leafeon').abilities,
 			{ 0: 'Verdant Edge', 1: 'Regenerator', H: 'Technician' });
 		assert.deepEqual(Dex.species.get('Glaceon').abilities,

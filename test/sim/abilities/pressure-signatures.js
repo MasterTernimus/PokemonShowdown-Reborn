@@ -90,6 +90,30 @@ describe('Partner Pressure and signature moves', () => {
 		assert(!user.volatiles.laserfocus);
 		assert(user.volatiles.deadeyecharge);
 	});
+	for (const [species, meter] of [['vaporeon', 'deadeye'], ['flareon', 'furnace']]) {
+		it(species + ' earns its own signature payoff in battle', () => {
+			const { ability, base } = PressureSignatures[species];
+			battle = common.createBattle({}, [[{ species, ability, moves: [base] }], [filler]]);
+			const user = battle.p1.active[0], foe = battle.p2.active[0];
+			foe.hp = foe.maxhp = 9999;
+			for (const stage of ['charge', 'ready']) {
+				battle.makeChoices('move 1', 'move 1');
+				assert(user.volatiles[meter + stage]);
+			}
+			battle.makeChoices('move 1', 'move 1');
+			assert(!user.volatiles[meter + 'ready']);
+			if (species === 'flareon') {
+				assert(user.side.sideConditions.reflect);
+				assert.equal(foe.status, 'brn');
+			} else {
+				assert(user.volatiles.laserfocus);
+				const log = battle.log.length;
+				battle.makeChoices('move 1', 'move 1');
+				assert(battle.log.slice(log).some(line => line.includes('|-crit|')));
+				assert(!user.volatiles.laserfocus);
+			}
+		});
+	}
 	for (const [species, meter] of [['goodra', 'dewdrop'], ['goodrahisui', 'shellguard']]) {
 		it(species + ' charges once per incoming attack and releases only on offense', () => {
 			const { ability, base } = PressureSignatures[species];

@@ -368,6 +368,8 @@ export function installMegaMeters(
 		ability.onSourceAfterDamageApplied = function (damage, target, source, move: MeterMove) {
 			oldHit?.call(this, damage, target, source, move);
 			if (source.species.id !== species &&
+				!(id === 'abysssniper' && source.species.id === 'vaporeon') &&
+				!(id === 'furnaceheart' && source.species.id === 'flareon') &&
 				!(id === 'dawnherald' && source.species.id === 'ironmoth') &&
 				!(id === 'wingedwraith' && source.species.id === 'crobatalt') &&
 				!(id === 'perfectform' && source.species.id === 'machampalt') &&
@@ -469,6 +471,8 @@ export function addMeterText(
 		defensiveMeters.has(id) ? ' Surviving a direct enemy attack also adds one charge.' : '';
 	entry.desc = (entry.desc || entry.shortDesc || '') + extra + ' ' + title + ' Pressure: ' + types +
 		' attacks build once per foe damaged per move. Switching banks progress. ' + description;
-	if (signature) entry.desc += ' Signature move: ' + signature.name + '.';
+	if (id === 'abysssniper') {
+		entry.desc += ' Kingdra turns Snipe Shot into Abyss Shot. Vaporeon turns Water Pulse into Abyss Pulse.';
+	} else if (signature) entry.desc += ' Signature move: ' + signature.name + '.';
 	entry.shortDesc = meterSummaries[id];
 }

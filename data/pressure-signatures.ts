@@ -1,5 +1,6 @@
 import type { MoveDataTable } from '../sim/dex-moves';
 
+const jet = { base: 'flamethrower', name: 'Furnace Jet', ability: 'furnaceheart' };
 const chi = { base: 'chistrike', name: 'Fourfold Chi', ability: 'perfectform' };
 const wing = { base: 'leechlife', name: 'Crimson Drain', ability: 'wingedwraith' };
 export const PressureSignatures = {
@@ -12,7 +13,8 @@ export const PressureSignatures = {
 	drapion: { base: 'crunch', name: 'Vise Crunch', ability: 'crushingvenom' },
 	machamp: chi, machampalt: chi,
 	electivire: { base: 'thunderpunch', name: 'Voltage Fist', ability: 'dynamoheart' },
-	magmortar: { base: 'flamethrower', name: 'Furnace Jet', ability: 'furnaceheart' },
+	magmortar: jet, flareon: jet,
+	vaporeon: { base: 'waterpulse', name: 'Abyss Pulse', ability: 'abysssniper' },
 };
 
 export const PressureMoveText = {
@@ -40,6 +42,11 @@ export const PressureMoveText = {
 		name: PressureSignatures.goodrahisui.name,
 		shortDesc: 'Pulse. 10% to lower Sp. Def.',
 		desc: 'Pulse move with a 10% chance to lower the target’s Sp. Def by 1.',
+	},
+	abysspulse: {
+		name: PressureSignatures.vaporeon.name,
+		shortDesc: 'Adaptive pulse. 20% chance to confuse.',
+		desc: 'Uses the higher attacking stat. Has a 20% chance to confuse the target.',
 	},
 	abyssshot: {
 		name: PressureSignatures.kingdra.name,
@@ -81,6 +88,7 @@ export function installPressureMoves(moves: MoveDataTable) {
 		[PressureSignatures.goodra, 'shelterpulse', 33378, 100],
 		[PressureSignatures.goodrahisui, 'shellcannon', 33379, 100],
 		[PressureSignatures.kingdra, 'abyssshot', 33380, 95],
+		[PressureSignatures.vaporeon, 'abysspulse', 33381, 85],
 	] as const) {
 		const original = moves[route.base as ID];
 		const prior = original.onModifyMove;
