@@ -25,15 +25,20 @@ describe('Signature ability interaction boundaries', () => {
 		Object.assign(move, { accuracy: true, willCrit: false, basePower: 1 }, overrides);
 		battle.actions.runMove(move, source, source.getLocOf(target));
 	}
-	it('native Cinder Scales retains Flame Body and passive Shield Dust against Mold Breaker', () => {
+	it('native Cinder Scales retains Flame Body but does not grant Shield Dust', () => {
 		const [holder, attacker] = setup('Cinder Scales', 'Mold Breaker', 'singles', 'Volcarona');
-		assert.deepEqual(holder.getPassives(), ['shielddust']);
-		attack(attacker, holder, 'bodyslam');
-		assert.equal(attacker.status, 'brn'); assert.equal(holder.status, '');
+		assert.deepEqual(holder.getPassives(), ['overcoat']);
+		attack(attacker, holder, 'bodyslam', { secondaries: [{ chance: 100, status: 'par' }] });
+		assert.equal(attacker.status, 'brn'); assert.equal(holder.status, 'par');
+	});
+	it('Volcarona can still block secondaries by selecting Shield Dust', () => {
+		const [holder, attacker] = setup('Shield Dust', 'No Ability', 'singles', 'Volcarona');
+		attack(attacker, holder, 'bodyslam', { secondaries: [{ chance: 100, status: 'par' }] });
+		assert.equal(holder.status, '');
 	});
 	it('Copied Cinder Scales permits secondaries and preserves Swarm pinch power', () => {
 		const [holder, attacker] = setup('Cinder Scales');
-		attack(attacker, holder, 'bodyslam'); assert.equal(holder.status, 'par');
+		attack(attacker, holder, 'bodyslam', { secondaries: [{ chance: 100, status: 'par' }] }); assert.equal(holder.status, 'par');
 		holder.hp = Math.floor(holder.maxhp / 3);
 		const move = battle.dex.getActiveMove('bugbuzz');
 		assert.equal(battle.runEvent('ModifySpA', holder, attacker, move, 100), 150);

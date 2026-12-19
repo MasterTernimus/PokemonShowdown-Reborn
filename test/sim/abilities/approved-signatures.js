@@ -271,7 +271,7 @@ describe('Approved signature batch', () => {
 		use(source, target, 'bite', { basePower: 10 });
 		assert.equal(source.hp, blocked);
 	});
-	it('Cinder Scales retains Flame Body and Swarm; Shield Dust is native only', () => {
+	it('Cinder Scales retains Flame Body and Swarm while Shield Dust requires its own slot', () => {
 		const [source, target] = start('Cinder Scales');
 		for (const id of ['flamebody', 'swarm']) assert(source.hasAbility(id));
 		battle.field.setTerrain('coldeclipseterrain', source);
@@ -295,7 +295,10 @@ describe('Approved signature batch', () => {
 		);
 		source.formeChange('Volcarona', null, true);
 		source.setAbility('Cinder Scales');
-		assert.deepEqual(source.getPassives(), ['shielddust']);
+		assert.deepEqual(source.getPassives(), ['overcoat']);
+		const tackle = battle.dex.getActiveMove('tackle');
+		assert.deepEqual(battle.runEvent('ModifySecondaries', source, target, tackle, secondary), secondary);
+		source.setAbility('Shield Dust');
 		assert.deepEqual(
 			battle.runEvent(
 				'ModifySecondaries',
