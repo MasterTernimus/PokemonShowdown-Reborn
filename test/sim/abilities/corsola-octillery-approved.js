@@ -20,7 +20,7 @@ describe('Approved Corsola and Octillery refinements', () => {
 		}
 		assert.deepEqual(Dex.species.get('corsolagalar').baseStats, { hp: 60, atk: 55, def: 100, spa: 65, spd: 100, spe: 30 });
 		assert.deepEqual(Dex.species.get('octillery').baseStats, { hp: 81, atk: 105, def: 88, spa: 111, spd: 85, spe: 45 });
-		assert.deepEqual(Dex.species.get('octillery').abilities, { 0: 'Anchored Battery', 1: 'Maximum Output', H: 'No Guard' });
+		assert.deepEqual(Dex.species.get('octillery').abilities, { 0: 'Anchored Battery', 1: 'Sniper', H: 'No Guard' });
 		assert(Dex.species.getLearnsetData('corsola').learnset.flipturn.length);
 		assert(Dex.species.getLearnsetData('octillery').learnset.trickroom.length);
 	});
@@ -34,26 +34,24 @@ describe('Approved Corsola and Octillery refinements', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 3) + Math.floor(p.baseMaxhp / 8)); assert.equal(p.status, '');
 	});
-	it('boosts pulse and bullet moves while Suction Cups remains its passive', () => {
+	it('combines Anchored Battery and Maximum Output on qualifying moves only', () => {
 		const p = setup('Octillery', 'Anchored Battery'); const foe = battle.p2.active[0];
 		assert(p.hasAbility('Mega Launcher'));
 		assert(!p.hasAbility('Suction Cups'));
-		assert(p.hasAbilityOrPassive('Suction Cups'));
-		assert.deepEqual(p.getPassives(), ['suctioncups']);
-		for (const [id, expected] of [['waterpulse', 150], ['octazooka', 150], ['armorcannon', 150], ['surf', 100]]) {
+		assert(!p.hasAbilityOrPassive('Suction Cups'));
+		assert.deepEqual(p.getPassives(), ['maximumoutput']);
+		for (const [id, expected] of [['waterpulse', 180], ['octazooka', 150], ['armorcannon', 180], ['surf', 100]]) {
 			const m = battle.dex.getActiveMove(id); assert.equal(battle.runEvent('BasePower', p, foe, m, 100), expected);
 		}
 	});
-	it('blocks Red Card and move phazing but allows voluntary switching', () => {
+	it('can now be forced out by Red Card', () => {
 		const p = setup('Octillery', 'Anchored Battery', 'No Ability', 'Red Card');
 		battle.makeChoices('move waterpulse', 'move splash');
-		assert.equal(battle.p1.active[0], p); assert.equal(battle.p2.active[0].item, '');
-		battle.makeChoices('move splash', 'move roar'); assert.equal(battle.p1.active[0], p);
-		battle.makeChoices('move splash', 'move dragontail'); assert.equal(battle.p1.active[0], p);
-		battle.makeChoices('switch 2', 'move splash'); assert.equal(battle.p1.active[0].species.id, 'mew');
+		assert.notEqual(battle.p1.active[0], p);
+		assert.equal(battle.p2.active[0].item, '');
 	});
-	it('allows Mold Breaker to bypass its Suction Cups component', () => {
-		setup('Octillery', 'Anchored Battery', 'Mold Breaker');
+	it('can be phazed without Mold Breaker', () => {
+		setup('Octillery', 'Anchored Battery');
 		battle.makeChoices('move splash', 'move roar'); assert.equal(battle.p1.active[0].species.id, 'mew');
 	});
 });

@@ -5229,8 +5229,8 @@ AbilitiesText.railsight = {
 
 AbilitiesText.dawnherald = {
 	name: 'Dawn Herald',
-	desc: 'Full Drought + Friend Guard. On entry, summons sun for 5 turns (8 with Heat Rock). While active, allies take 25% less attack damage; this does not protect the holder. Normal weather blocking, ability suppression and bypass rules apply.',
-	shortDesc: 'Drought + Friend Guard; summons sun; allies take 25% less attack damage.',
+	desc: 'On entry, summons sun for 5 turns (8 with Heat Rock).',
+	shortDesc: 'Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.',
 };
 
 AbilitiesText.venomignition = {

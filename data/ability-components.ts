@@ -547,7 +547,7 @@ AbilityComponents.kickfiend = ['striker', 'violentrush', 'limber'];
 
 AbilityComponents.fluffycraft = ['fluffy', 'technician', 'naturalcure'];
 
-AbilityComponents.dawnherald = ['drought', 'friendguard'];
+AbilityComponents.dawnherald = ['drought'];
 
 AbilityComponents.transfixinggaze = ['frisk'];
 

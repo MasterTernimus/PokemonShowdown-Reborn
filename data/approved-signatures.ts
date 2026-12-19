@@ -603,7 +603,6 @@ export function applyApprovedSignatures(base: AbilityDataTable) {
 
 	base.dawnherald = {
 		...base.drought,
-		...base.friendguard,
 		name: 'Dawn Herald',
 		num: num++,
 	};

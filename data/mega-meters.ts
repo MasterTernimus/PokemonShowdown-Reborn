@@ -4,6 +4,8 @@ import { PressureSignatures } from './pressure-signatures';
 
 // Ability, eligible form, meter, qualifying attacks, payoff.
 export const megaMeters = [
+	['dawnherald', 'volcarona', 'Daybreak', 'Fire or Bug',
+		'Rival weather fills both charges. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.'],
 	['goldentalons', 'skarmorymega', 'Razor Plume', 'Steel, Flying or slicing',
 		'Scatter one layer of Spikes on the target’s side and heal 1/8 HP even if Spikes are full.'],
 	['sunsovereign', 'charizardmegay', 'Suncrest', 'Fire or Flying',
@@ -110,6 +112,7 @@ function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 function fastCharge(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 	const weather = holder.effectiveWeather();
 	switch (id) {
+	case 'dawnherald': return !!weather && !['sunnyday', 'desolateland'].includes(weather);
 	case 'stormfright':
 		return foe.status === 'par' || ['raindance', 'primordialsea'].includes(weather);
 	case 'absolutezero': return ['snow', 'snowscape', 'hail'].includes(weather);
@@ -133,6 +136,13 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		battle.heal(recipient.baseMaxhp / fraction, recipient, holder, battle.effect);
 	const weather = (name: string) => battle.field.setPressureWeather(name, holder, battle.effect);
 	switch (id) {
+	case 'dawnherald':
+		if (battle.field.isWeather(['sunnyday', 'desolateland'])) {
+			heal(8);
+		} else if (!weather('sunnyday')) {
+			return false;
+		}
+		break;
 	case 'goldentalons':
 		foe.side.addSideCondition('spikes', holder, battle.effect);
 		heal(8);
@@ -366,6 +376,7 @@ export function installMegaMeters(
 		ability.onSourceAfterDamageApplied = function (damage, target, source, move: MeterMove) {
 			oldHit?.call(this, damage, target, source, move);
 			if (source.species.id !== species &&
+				!(id === 'dawnherald' && source.species.id === 'ironmoth') &&
 				!(id === 'wingedwraith' && source.species.id === 'crobatalt') &&
 				!(id === 'perfectform' && source.species.id === 'machampalt') &&
 				!(id === 'titansknuckles' && source.species.id === 'machampgmaxalt') &&
@@ -415,6 +426,7 @@ export function installMegaMeters(
 }
 
 const meterSummaries: Record<Meter, string> = {
+	dawnherald: 'Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.',
 	goldentalons: 'Good as Gold + Sharpness. Razor Plume sets Spikes and heals 1/8 HP.',
 	sunsovereign: 'Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears rocks and sets Light Screen.',
 	siegelauncher: 'Tidal Monarch + Stalwart. Breach breaks screens and lowers Sp. Def by 1.',

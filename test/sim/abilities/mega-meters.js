@@ -31,7 +31,7 @@ describe('Mega Pressure cycles', () => {
 		assert(!user.side.sideConditions.auroraveil);
 	});
 	const attacks = {
-		goldentalons: 'steelwing',
+		dawnherald: 'bugbite', goldentalons: 'steelwing',
 		sunsovereign: 'airslash', siegelauncher: 'waterpulse', toxicbloom: 'vinewhip',
 		monarchofice: 'icebeam', emperorsresolve: 'flashcannon',
 		abysssniper: 'snipeshot', patriarchswrath: 'poisonjab', matriarchsvigil: 'earthpower',
@@ -118,6 +118,10 @@ describe('Mega Pressure cycles', () => {
 			assert(!user.volatiles[charge] && !user.volatiles[ready]);
 			const sides = user.side.sideConditions;
 			switch (id) {
+			case 'dawnherald':
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
+				assert.equal(battle.field.weatherState.duration, 5);
+				break;
 			case 'goldentalons':
 				assert.equal(user.lastMoveUsed.name, 'Gilded Wing');
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));

@@ -268,7 +268,8 @@
     "forretress": {"0":"Sturdy","1":"Heatproof","H":"Emergency Shell"},
     "granbull": {"0":"Loyal Guard","1":"Cornered Instinct","H":"Strong Jaw"},
     "ursaring": {"0":"Savage Resolve","1":"Broken Sanctuary","H":"Intimidate"},
-    "octillery": {"0":"Anchored Battery","1":"Maximum Output","H":"No Guard"},
+    "volcarona": {"0":"Cinder Scales","1":"Shield Dust","H":"Dawn Herald"},
+    "octillery": {"0":"Anchored Battery","1":"Sniper","H":"No Guard"},
     "delibird": {"0":"Prankster","1":"Evil Santa","H":"Merchant of Death"},
     "hitmontop": {"0":"Hollow Hero","1":"Intimidate","H":"Cyclone Rhythm"},
     "miltank": {"0":"Holy Cow","1":"Scrappy","H":"Sap Sipper"},
@@ -753,6 +754,8 @@
     }
   },
   "passives": {
+    "volcarona": ["overcoat"],
+    "octillery": ["maximumoutput"],
     "absolmega": ["omensightmega"], "absolmegaz": ["omensightmega"],
     "purugly": ["thickfat"], "skuntank": ["liquidooze"], "ninjask": ["mountaineer"],
     "sneasler": ["stickyhold"], "sneasleraevian": ["stickyhold"],

@@ -26,7 +26,7 @@ describe('Technique abilities', () => {
 		assert.equal(battle.p2.active[0], foe);
 	}
 	for (const [ability, species, move] of [
-		['Maximum Output', 'Clawitzer Octillery Armarouge Exploud', 'focusblast'],
+		['Maximum Output', 'Clawitzer Armarouge Exploud', 'focusblast'],
 		['Sky Fold', 'Xatu MrMime Orbeetle Swoobat Noctowl Starmie Gardevoir GardevoirVoid Drifblim', 'psychic'],
 		['Thunder God', 'Pawmot Raichu Electivire Toxtricity ToxtricityLowKey', 'thunderpunch'],
 		['Thunder God', 'Luxray Zebstrika', 'wildcharge'],
@@ -36,7 +36,7 @@ describe('Technique abilities', () => {
 			for (const name of species.split(' ')) {
 				const mon = Dex.species.get(name);
 				const slot = { clawitzer: 'H', exploud: '0', orbeetle: 'H', starmie: 'H', drifblim: 'H',
-					raichu: '0', toxtricity: '1', zebstrika: '0', octillery: '1', armarouge: 'H', xatu: 'H',
+					raichu: '0', toxtricity: '1', zebstrika: '0', armarouge: 'H', xatu: 'H',
 					mrmime: '1', swoobat: '1', noctowl: '1', gardevoir: '1', gardevoirvoid: '1', pawmot: '1',
 					electivire: '1', toxtricitylowkey: '1', luxray: '0' }[mon.id] || 'S';
 				assert.equal(mon.abilities[slot], ability);
@@ -44,6 +44,29 @@ describe('Technique abilities', () => {
 				const errors = validator.validateTeam([{ species: mon.name, ability, moves: [move] }]);
 				assert(!errors, String(errors));
 			}
+		});
+	}
+	for (const ability of ['Sniper', 'Anchored Battery', 'No Guard']) {
+		it('Octillery uses passive Maximum Output with ' + ability, () => {
+			const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
+			const errors = validator.validateTeam([{ species: 'Octillery', ability, moves: ['focusblast'] }]);
+			assert(!errors, String(errors));
+			setup(ability, ['focusblast'], 'Octillery', { ...bench(), moves: ['tackle'] });
+			assert.deepEqual(user.getPassives(), ['maximumoutput']);
+			assert(user.hasAbilityOrPassive('innerfocus'));
+			assert(!user.addVolatile('flinch', foe));
+			assert.equal(user.getMoves()[0].move, 'Granite Blast');
+			assert.equal(battle.runEvent('BasePower', user, foe, Dex.getActiveMove('icebeam'), 100), 120);
+			use('tackle', foe);
+			assert(user.volatiles.fulloutput);
+			use('focusblast');
+			const shot = battle.activeMove;
+			assert.equal(shot.name, 'Granite Blast');
+			assert(shot.fullOutput && shot.ignoreNegativeOffensive && shot.ignoreScreens);
+			assert.equal(battle.runEvent('BasePower', user, foe, shot, 100), ability === 'Anchored Battery' ? 225 : 150);
+			assert(!user.volatiles.fulloutput);
+			use('tackle', foe);
+			assert(!user.volatiles.fulloutput);
 		});
 	}
 	it('replaces only Tablets of Ruin on Sigilyph', () => {

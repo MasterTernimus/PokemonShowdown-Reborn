@@ -23,12 +23,12 @@ describe('Dawn Herald', () => {
 		for (let i = 0; i < duration; i++) battle.makeChoices('move splash, move splash', 'move splash, move splash');
 		assert.equal(battle.field.weather, '');
 	});
-	it('reduces ally damage once without protecting itself', () => {
+	it('no longer reduces ally damage', () => {
 		const [holder, ally, foe] = setup();
 		const move = battle.dex.getActiveMove('tackle');
-		assert.equal(battle.runEvent('ModifyDamage', foe, ally, move, 100), 75);
+		assert.equal(battle.runEvent('ModifyDamage', foe, ally, move, 100), 100);
 		assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 100), 100);
-		assert.equal(battle.runEvent('ModifyDamage', holder, ally, move, 100), 75);
+		assert.equal(battle.runEvent('ModifyDamage', holder, ally, move, 100), 100);
 	});
 	it('obeys suppression, Mold Breaker and move-based bypass', () => {
 		const [holder, ally, foe] = setup();
@@ -61,14 +61,63 @@ describe('Dawn Herald', () => {
 		assert.equal(battle.field.weather, 'sunnyday');
 		assert.equal(battle.field.effectiveWeather(), '');
 	});
-	it('uses exactly the two full components and Volcarona final slots', () => {
+	function hit(user, foe, name = 'strugglebug') {
+		const move = Object.assign(battle.dex.getActiveMove(name), { accuracy: true, basePower: 1, willCrit: false });
+		battle.actions.useMove(move, user, { target: foe });
+		battle.clearActiveMove();
+	}
+	it('counts spread foes separately, restores lost sun once and leaves a fresh meter', () => {
+		const [user, , foe] = setup();
+		hit(user, foe, 'tackle');
+		assert(!user.volatiles.daybreakcharge);
+		hit(user, foe);
+		assert(user.volatiles.daybreakready);
+		battle.field.setWeather('raindance', foe);
+		hit(user, foe);
+		assert.equal(battle.field.weather, 'sunnyday');
+		assert(!user.volatiles.daybreakready && !user.volatiles.daybreakcharge);
+	});
+	for (const weather of ['raindance', 'sandstorm', 'hail']) {
+		it('accelerates against ' + weather + ' and grows Flower Garden once on release', () => {
+			const [user, , foe] = setup();
+			battle.field.setWeather(weather, foe);
+			hit(user, foe, 'bugbite');
+			assert(user.volatiles.daybreakready);
+			battle.field.setTerrain('flowergarden1', foe);
+			hit(user, foe, 'bugbite');
+			assert.equal(battle.field.weather, 'sunnyday');
+			assert.equal(battle.field.flowerGardenStage(), 2);
+			assert(!user.volatiles.daybreakready);
+		});
+	}
+	it('keeps Daybreak ready when primordial weather blocks the change', () => {
+		const [user, , foe] = setup();
+		foe.setAbility('Primordial Sea');
+		battle.field.setWeather('primordialsea', foe);
+		hit(user, foe, 'bugbite');
+		hit(user, foe, 'bugbite');
+		assert.equal(battle.field.weather, 'primordialsea');
+		assert(user.volatiles.daybreakready);
+	});
+	it('also works for Iron Moth and never boosts a suppressed weather charge', () => {
+		const [user, , foe] = setup();
+		user.formeChange('Iron Moth');
+		foe.setAbility('Cloud Nine');
+		battle.field.setWeather('sandstorm', foe);
+		hit(user, foe, 'ember');
+		assert(user.volatiles.daybreakcharge);
+		foe.setAbility('No Ability');
+		hit(user, foe, 'ember');
+		assert(user.volatiles.daybreakready);
+	});
+	it('exposes Drought without Friend Guard, and the new Volcarona slots', () => {
 		setup();
 		const a = battle.dex.abilities.get('dawnherald');
 		assert.equal(typeof a.onStart, 'function');
-		// Reduction hooks are wrapped independently; behavior is verified above.
-		assert.equal(typeof a.onAnyModifyDamage, 'function');
-		assert.deepEqual(calculatorMetadata().abilityComponents.dawnherald, ['Drought', 'Friend Guard']);
-		assert.deepEqual(battle.dex.species.get('volcarona').abilities, { 0: 'Cinder Scales', 1: 'Overcoat', H: 'Dawn Herald' });
+		assert.deepEqual(battle.dex.species.get('volcarona').passives, ['overcoat']);
+		assert.match(a.desc, /Daybreak/);
+		assert.deepEqual(calculatorMetadata().abilityComponents.dawnherald, ['Drought']);
+		assert.deepEqual(battle.dex.species.get('volcarona').abilities, { 0: 'Cinder Scales', 1: 'Shield Dust', H: 'Dawn Herald' });
 		assert(!a.onModifySpA);
 	});
 });

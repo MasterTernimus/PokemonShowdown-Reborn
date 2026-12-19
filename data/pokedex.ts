@@ -24774,7 +24774,7 @@ Object.assign(Pokedex.chimecho.abilities!, { '1': 'Restorative Chime', H: 'Disso
 Object.assign(Pokedex.gengar.abilities!, { H: 'Grave Hunger' });
 Object.assign(Pokedex.volcarona.abilities!, {
 	'0': 'Cinder Scales',
-	'1': 'Overcoat',
+	'1': 'Shield Dust',
 	H: 'Dawn Herald',
 });
 Object.assign(Pokedex.magcargo.abilities!, {
@@ -25826,7 +25826,7 @@ Pokedex.houndoomvoidmega = {
 	changesFrom: 'Houndoom-Void', battleOnly: 'Houndoom-Void', gen: 9, spriteid: 'houndoomvoid-mega',
 };
 
-for (const id of ['clawitzer', 'octillery', 'armarouge', 'exploud'] as const) {
+for (const id of ['clawitzer', 'armarouge', 'exploud'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Maximum Output' };
 }
 for (const id of ['xatu', 'mrmime', 'orbeetle', 'swoobat', 'noctowl', 'starmie', 'gardevoir', 'drifblim'] as const) {
@@ -25965,7 +25965,7 @@ const promotedEvents = {
 		'tauros', 'taurospaldeacombat', 'taurospaldeablaze', 'taurospaldeaaqua', 'slowkinggalar',
 		'kecleon', 'banette', 'throh', 'zoroarkhisui', 'doublade', 'heliolisk', 'zygarde', 'zygarde10',
 		'zeraora', 'toxtricity', 'sirfetchd', 'zamazenta', 'sneasler', 'persianalola', 'marowakalola',
-		'mrmime', 'noctowl', 'granbull', 'ursaring', 'octillery', 'gardevoir', 'empoleon',
+		'mrmime', 'noctowl', 'granbull', 'ursaring', 'gardevoir', 'empoleon',
 		'electivire', 'gallade', 'galladeazzy', 'stoutland', 'swoobat', 'crustle', 'scrafty',
 		'zoroark', 'chandelure', 'accelgor', 'pangoro', 'aurorus', 'toxtricitylowkey', 'grapploct',
 		'falinks', 'pawmot',

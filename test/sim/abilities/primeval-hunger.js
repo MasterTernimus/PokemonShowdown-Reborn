@@ -17,9 +17,9 @@ describe('Primeval Hunger', () => {
 		const move = battle.dex.getActiveMove('gigadrain'); Object.assign(move, { basePower: 1, accuracy: true, willCrit: false }, extra);
 		battle.actions.runMove(move, p, p.getLocOf(t));
 	}
-	it('gives Volcarona full existing Overcoat alongside Cinder Scales', () => {
+	it('gives Volcarona selectable Shield Dust alongside Cinder Scales', () => {
 		const abilities = Dex.species.get('volcarona').abilities;
-		assert.equal(abilities['0'], 'Cinder Scales'); assert.equal(abilities['1'], 'Overcoat');
+		assert.equal(abilities['0'], 'Cinder Scales'); assert.equal(abilities['1'], 'Shield Dust');
 		assert.equal(abilities.H, 'Dawn Herald');
 	});
 	it('retains every Accumulation callback and component-aware move mechanics', () => {

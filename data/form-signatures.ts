@@ -93,8 +93,12 @@ export function formSignature(pokemon: Pokemon, move: string) {
 	if (stone?.base === move) return stone;
 	const pressure = PressureSignatures[pokemon.species.id as keyof typeof PressureSignatures];
 	if (pressure?.base === move && pokemon.hasAbility(pressure.ability)) return pressure;
-	const entry = techniqueSignature(pokemon.species.id, move) ??
-		FormSignatures[pokemon.species.id as keyof typeof FormSignatures];
+	const technique = techniqueSignature(pokemon.species.id, move);
+	if (technique) {
+		if (technique.base === move && pokemon.hasAbilityOrPassive(technique.ability)) return technique;
+		return;
+	}
+	const entry = FormSignatures[pokemon.species.id as keyof typeof FormSignatures];
 	if (entry?.base !== move || (entry.ability && (!pokemon.hasAbility(entry.ability) ||
 		(entry.ability === 'shadowbond' && pokemon.transformed)))) return;
 	return entry;

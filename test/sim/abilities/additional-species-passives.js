@@ -148,7 +148,7 @@ describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', (
 		use('healbell', p, p);
 		assert.equal(p.status, '');
 	});
-	for (const id of before.groups.suctioncups) it(id + ' blocks forced moves through suppression but permits voluntary switching', () => {
+	for (const id of before.groups.suctioncups.filter(id => id !== 'octillery')) it(id + ' blocks forced moves through suppression but permits voluntary switching', () => {
 		const [p, t] = setup(id); states(p, t, () => {
 			use('roar', t, p);
 			assert.equal(battle.p1.active[0], p);
@@ -159,7 +159,7 @@ describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', (
 		battle.makeChoices('switch 3', 'move splash');
 		assert.notEqual(battle.p1.active[0], p);
 	});
-	for (const [species, move] of [['Grimer-Alola', 'knockoff'], ['Whismur', 'hypervoice'], ['Octillery', 'roar']]) for (const shield of [false, true]) it(species + ' defensive bypass and Ability Shield = ' + shield, () => {
+	for (const [species, move] of [['Grimer-Alola', 'knockoff'], ['Whismur', 'hypervoice'], ['Inkay', 'roar']]) for (const shield of [false, true]) it(species + ' defensive bypass and Ability Shield = ' + shield, () => {
 		const [p, t] = setup(species, 'Pressure', 'Mold Breaker'); if (shield) p.setItem('Ability Shield');
 		p.addVolatile('gastroacid');
 		const hp = p.hp;
@@ -197,7 +197,7 @@ describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', (
 	it('Anchored Battery keeps Mega Launcher and Punk Rock keeps offensive field multipliers', () => {
 		const [p, t] = setup('Octillery', 'Anchored Battery');
 		const pulse = Dex.getActiveMove('waterpulse');
-		assert.equal(battle.runEvent('BasePower', p, t, pulse, 100), 150);
+		assert.equal(battle.runEvent('BasePower', p, t, pulse, 100), 180);
 		p.formeChange('Loudred', null, true);
 		p.setAbility('Punk Rock');
 		const sound = Dex.getActiveMove('hypervoice');

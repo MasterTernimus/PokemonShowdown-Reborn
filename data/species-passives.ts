@@ -125,7 +125,8 @@ for (const id of WingedBugPassiveForms)
 export const AdditionalPassiveGroups = {
 	stickyhold: ['grimeralola', 'mukalola', 'trubbish', 'garbodor'],
 	soundproof: ['whismur', 'loudred', 'exploud'],
-	suctioncups: ['octillery', 'inkay', 'malamar', 'grapploct'],
+	suctioncups: ['inkay', 'malamar', 'grapploct'],
+	maximumoutput: ['octillery'],
 } as const;
 for (const [passive, ids] of Object.entries(AdditionalPassiveGroups)) {
 	ThematicPassiveIds.add(passive);
@@ -266,7 +267,6 @@ export const RegionalPassiveGroups = {
 		'beautifly',
 		'shedinja',
 		'whimsicott',
-		'volcarona',
 		'gourgeist',
 		'gourgeistsmall',
 		'gourgeistlarge',
@@ -353,6 +353,7 @@ export const RegionalPassiveGroups = {
 		'braviary',
 	],
 	overcoat: [
+		'volcarona',
 		'wormadam',
 		'wormadamsandy',
 		'wormadamtrash',

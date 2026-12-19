@@ -2940,8 +2940,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Fire/Ice protection; automatic Stockpiles/releases; drain hits and new seeds block healing and lower a positive attacking stage.',
 	},
 	dawnherald: {
-		desc: 'On entry, summons sun for 5 turns, or 8 with Heat Rock. Allies take 25% less attack damage; the holder does not. Normal weather blocking, ability suppression and bypass rules apply.',
-		shortDesc: 'Summons sun; allies take 25% less attack damage.',
+		desc: 'On entry, summons sun for 5 turns (8 with Heat Rock).',
+		shortDesc: 'Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.',
 	},
 	transfixinggaze: {
 		desc: 'Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While it remains active with its ability functioning, opposing moves cannot switch their user out. The first pivot it stops each entry is also Disabled through the following turn. Manual, forced and item-triggered switches still work.',

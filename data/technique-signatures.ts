@@ -48,7 +48,7 @@ export function installTechniqueMoves(moves: MoveDataTable) {
 		original.onModifyMove = function (move, user, target) {
 			prior?.call(this, move, user, target);
 			const match = techniqueSignature(user.species.id, route.base);
-			if (match?.name !== route.name || move.isZ || move.isMax || !user.hasAbility(match.ability)) return;
+			if (match?.name !== route.name || move.isZ || move.isMax || !user.hasAbilityOrPassive(match.ability)) return;
 			Object.assign(move, stats, { name: route.name });
 			if (id === 'thinicebreaker') {
 				move.category = user.getStat('atk') > user.getStat('spa') ? 'Physical' : 'Special';
