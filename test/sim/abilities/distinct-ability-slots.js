@@ -65,14 +65,14 @@ describe('Distinct ability slots and retained components', () => {
 		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('watergun'), 100), 80);
 	});
 
-	it('Watchog retains Illuminate on Starlight Arena', () => {
-		const [p] = start('Watchog', 'Illuminate', 'gen9starlightarena');
+	it('Staryu retains Illuminate on Starlight Arena', () => {
+		const [p] = start('Staryu', 'Illuminate', 'gen9starlightarena');
 		assert.equal(p.species.abilities[0], 'Illuminate');
 		assert.equal(p.boosts.spa, 2);
 	});
 
-	it('Watchog retains the Illuminate debuff on Mirror Arena', () => {
-		const [, q] = start('Watchog', 'Illuminate', 'gen9mirrorarena');
+	it('Staryu retains the Illuminate debuff on Mirror Arena', () => {
+		const [, q] = start('Staryu', 'Illuminate', 'gen9mirrorarena');
 		assert.equal(q.boosts.accuracy, -1);
 	});
 });

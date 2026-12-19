@@ -3,7 +3,7 @@ const assert = require('assert').strict,
 	common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 let battle;
-function setup(ability = 'Battle Armor', foe = 'No Ability') {
+function setup(ability = 'Broken Sanctuary', foe = 'No Ability') {
 	const set = (species, ability) => ({
 		species,
 		ability,
@@ -34,24 +34,25 @@ describe('Mudsdale passive Stamina on Rocky Terrain', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	for (const ability of ['Unyielding', 'Battle Armor', 'Surefoot'])
-		it(ability + ' keeps passive healing and once-per-turn Defense', () => {
+	for (const ability of ['Unyielding', 'Broken Sanctuary', 'Surefoot'])
+		it(ability + ' heals and raises Defense once per turn', () => {
 			const [p, q] = setup(ability);
 			assert.deepEqual(p.getPassives(), ['stamina']);
 			hit(q, p);
 			assert.equal(p.hp, 2150);
 			assert.equal(p.boosts.def, 1);
 			hit(q, p);
-			assert.equal(p.hp, 2300);
+			assert.equal(p.hp, 2050);
 			assert.equal(p.boosts.def, 1);
 			battle.turn++;
 			hit(q, p);
+			assert.equal(p.hp, 2200);
 			assert.equal(p.boosts.def, 2);
 		});
 	for (const mode of ['plain', 'gastroacid', 'neutralizinggas', 'moldbreaker'])
 		it('Rocky flinch and bullet protection after passive activation: ' + mode, () => {
 			const [p, q] = setup(
-				'Battle Armor',
+				'Broken Sanctuary',
 				mode === 'neutralizinggas' ?
 					'Neutralizing Gas' :
 					mode === 'moldbreaker' ?
@@ -62,7 +63,7 @@ describe('Mudsdale passive Stamina on Rocky Terrain', () => {
 			hit(q, p);
 			hit(q, p, 'headbutt', { secondary: { chance: 100, volatileStatus: 'flinch' } });
 			assert.equal(p.boosts.def, 1);
-			assert.equal(p.hp, 2300);
+			assert.equal(p.hp, 2050);
 			assert(!p.volatiles.flinch);
 			const hp = p.hp;
 			hit(q, p, 'rockwrecker');
@@ -90,7 +91,7 @@ describe('Mudsdale passive Stamina on Rocky Terrain', () => {
 		p.boosts.def = 0;
 		const hp = p.hp;
 		hit(q, p, 'rockwrecker', { secondaries: [], secondary: null });
-		assert.equal(p.hp, hp + 150);
+		assert.equal(p.hp, hp - 100);
 	});
 	it('heals once for a multihit attack and boosts Defense once', () => {
 		const [p, q] = setup();
@@ -105,7 +106,7 @@ describe('Mudsdale passive Stamina on Rocky Terrain', () => {
 		assert.equal(p.hp, 2150);
 		assert.equal(p.boosts.def, 1);
 		hit(q, p);
-		assert.equal(p.hp, 2300);
+		assert.equal(p.hp, 2050);
 		assert.equal(p.boosts.def, 1);
 	});
 	it('does not invent a Rocky Aura', () => {

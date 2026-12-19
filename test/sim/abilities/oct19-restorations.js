@@ -33,7 +33,7 @@ describe('October 19 approved restorations', () => {
 		for (const s of battle.sides) for (const p of s.pokemon) p.hp = p.maxhp = p.baseMaxhp = 4800;
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('Hydra Heart heals once per attack and raises Defense once per turn', () => {
+	it('Hydra Heart heals and raises Defense once per turn', () => {
 		const [p, q] = setup('Hydrapple', 'Hydra Heart');
 		p.hp = 2000;
 		const m = Dex.getActiveMove('tackle');
@@ -44,7 +44,7 @@ describe('October 19 approved restorations', () => {
 		assert.equal(p.hp, 2300);
 		assert.equal(p.boosts.def, 1);
 		battle.runEvent('DamagingHit', p, q, Dex.getActiveMove('tackle'), 100);
-		assert.equal(p.hp, 2600);
+		assert.equal(p.hp, 2300);
 		assert.equal(p.boosts.def, 1);
 		assert(p.hasAbility('hydrabond'));
 		assert(p.hasAbility('stamina'));
@@ -318,7 +318,7 @@ describe('October 19 approved restorations', () => {
 		const [p, q] = setup('Oranguru', 'Wise Counsel', true);
 		const ally = battle.p1.active[1],
 			m = Dex.getActiveMove('tackle');
-		assert.equal(Dex.species.get('oranguru').abilities.H, 'Symbiosis');
+		assert.equal(Dex.species.get('oranguru').abilities.H, "Witch's Counsel");
 		assert.deepEqual(p.getPassives(), ['telepathy']);
 		assert(!p.addVolatile('flinch', q));
 		assert.equal(battle.runEvent('ModifyDamage', q, ally, m, 100), 75);

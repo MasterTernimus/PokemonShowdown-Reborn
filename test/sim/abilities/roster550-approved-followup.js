@@ -76,7 +76,7 @@ describe('Approved Rattled Shield Dust and selected replacements', () => {
 			H: 'Rapid Response',
 		});
 		assert.deepEqual(Dex.species.get('drifblim').abilities, {
-			0: 'Windy Surge',
+			0: 'Shared Anguish',
 			1: 'Unburden',
 			H: 'Sky Fold',
 		});

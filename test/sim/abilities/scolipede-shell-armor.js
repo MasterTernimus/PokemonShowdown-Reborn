@@ -30,7 +30,7 @@ describe('Mega Scolipede Shell Armor passive', () => {
 			assert.deepEqual(Dex.species.get(id).passives, ['merciless']);
 			assert.deepEqual(Dex.species.get(id).abilities, {
 				0: 'Venom Spurs',
-				1: 'Last Brood',
+				1: 'Crimson Scorpion',
 				H: 'Speed Boost',
 			});
 		}

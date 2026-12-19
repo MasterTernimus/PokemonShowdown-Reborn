@@ -52,7 +52,7 @@ describe('Approved Noctowl, Tropius and Dhelmise abilities', () => {
 		for (const [id, abilities, stats] of [
 			[
 				'noctowl',
-				{ 0: 'Duskilate', 1: 'Sky Fold', H: 'Tinted Lens' },
+				{ 0: 'Duskilate', 1: 'Sky Fold', H: "Witch's Counsel" },
 				[100, 50, 70, 95, 101, 79],
 			],
 			[

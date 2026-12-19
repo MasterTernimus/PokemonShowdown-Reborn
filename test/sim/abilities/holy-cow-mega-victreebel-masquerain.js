@@ -59,7 +59,7 @@ describe('Holy Cow, Mega Victreebel, and Masquerain revisions', () => {
 			hit();
 			const stamina = ability === 'Stamina';
 			assert.equal(cow.boosts.def, stamina ? 1 : 0);
-			assert.equal(cow.hp, before - 100 + (stamina ? 2 * Math.floor(cow.maxhp / 16) : 0));
+			assert.equal(cow.hp, before - 100 + (stamina ? Math.floor(cow.maxhp / 16) : 0));
 		});
 	}
 	it('Holy Cow banks two charges, then sets Holy on the next damaging attack for five turns', () => {

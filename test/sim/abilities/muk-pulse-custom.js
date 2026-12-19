@@ -15,20 +15,20 @@ describe('Muk-Pulse custom effects', () => {
 		const muk = Dex.species.get('Muk');
 		const pulse = Dex.species.get('Muk-Pulse');
 		assert.deepEqual(muk.baseStats, { hp: 105, atk: 105, def: 75, spa: 85, spd: 100, spe: 30 });
-		assert.deepEqual(muk.abilities, { 0: 'Accumulation', 1: 'Poison Touch', H: 'Regenerator' });
+		assert.deepEqual(muk.abilities, { 0: 'Accumulation', 1: 'Mutable Flesh', H: 'Regenerator' });
 		assert.deepEqual(muk.otherFormes, ['Muk-Alola', 'Muk-Pulse']);
 		assert.deepEqual(pulse.baseStats, { hp: 105, atk: 105, def: 75, spa: 108, spd: 167, spe: 40 });
 		assert.deepEqual(pulse.abilities, { 0: 'Pulse Waste' });
 		assert.equal(pulse.baseSpecies, 'Muk');
 		assert.equal(Object.values(pulse.baseStats).reduce((sum, stat) => sum + stat, 0), 600);
 		assert.legalTeam([{
-			species: 'Muk', item: 'Anomaly Core', ability: 'Poison Touch', moves: ['sludgebomb'], nature: 'Serious',
+			species: 'Muk', item: 'Anomaly Core', ability: 'Mutable Flesh', moves: ['sludgebomb'], nature: 'Serious',
 		}], 'gen9fairytalefield');
 	});
 
 	it('should apply Pulse Waste contact poisoning', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
-			{ species: 'Muk', item: 'Anomaly Core', ability: 'Poison Touch', moves: ['splash', 'tackle'] },
+			{ species: 'Muk', item: 'Anomaly Core', ability: 'Mutable Flesh', moves: ['splash', 'tackle'] },
 		], [
 			{ species: 'Mew', moves: ['splash'] },
 		]]);
@@ -47,7 +47,7 @@ describe('Muk-Pulse custom effects', () => {
 
 	it('should use Protean and Regenerator through Pulse Waste', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
-			{ species: 'Muk', item: 'Anomaly Core', ability: 'Poison Touch', moves: ['splash', 'watergun'] },
+			{ species: 'Muk', item: 'Anomaly Core', ability: 'Mutable Flesh', moves: ['splash', 'watergun'] },
 			{ species: 'Chansey', moves: ['splash'] },
 		], [
 			{ species: 'Mew', moves: ['splash'] },

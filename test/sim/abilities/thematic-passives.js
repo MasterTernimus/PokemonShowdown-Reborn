@@ -225,7 +225,7 @@ describe('Approved thematic species passives', () => {
 		);
 	});
 	it('Keen Eye entry uses its own state, runs once with overlap, and does not replay on ability changes', () => {
-		const [p, t] = setup('Watchog', 'Keen Eye');
+		const [p, t] = setup('Staraptor', 'Keen Eye');
 		battle.field.setTerrain('mirrorarenaterrain', p);
 		p.boosts.accuracy = 0;
 		battle.makeChoices('switch 3', 'move splash');

@@ -133,11 +133,12 @@ describe('October Rapidash, Alcremie, royal and Mega Parasect additions', () => 
 		});
 	it('Sweet Sanctuary grants one Stamina heal and Defense boost each turn without Decorate healing', () => {
 		const [p, a, q] = setup('Alcremie-Gmax', 'Sweet Sanctuary');
-		p.hp = 500;
+		// Stay above the Titan barrier threshold so both moves damage HP.
+		p.hp = 900;
 		hit(q, p, 'doublehit', { multihit: 2, damage: 100 });
-		assert.equal(p.hp, 362);
+		assert.equal(p.hp, 762);
 		hit(q, p, 'tackle', { damage: 100 });
-		assert.equal(p.hp, 262);
+		assert.equal(p.hp, 662);
 		assert.equal(p.boosts.def, 1);
 		const hp = p.hp;
 		hit(p, a, 'decorate');

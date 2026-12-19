@@ -280,7 +280,7 @@ describe('Approved guard and support species passives', () => {
 		assert.equal(battle.runEvent('Immunity', p, null, null, 'sandstorm'), false);
 		assert.equal(battle.runEvent('Immunity', p, null, null, 'hail'), false);
 		const { AbilityComponents } = require('../../../dist/data/ability-components');
-		assert.deepEqual(AbilityComponents.silkendecoy, ['selfsufficient', 'swarm']);
+		assert.deepEqual(AbilityComponents.silkendecoy, ['selfsufficient', 'swarm', 'crimsonscorpion']);
 		assert.deepEqual(p.getPassives(), ['venomthread']);
 	});
 	it('Restorative Chime sound hits heal self and adjacent ally once across spread/multihit', () => {

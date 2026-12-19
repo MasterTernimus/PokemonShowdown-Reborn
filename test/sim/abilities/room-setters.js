@@ -13,7 +13,7 @@ describe('Dedicated room setters', () => {
 	}
 	it('assigns the chosen slots and gives Lost Epoch to Unown alone', () => {
 		for (const [id, slot, name] of [['lunatone', '1', 'Gravity Well'], ['solrock', '1', 'Gravity Well'],
-			['carbink', '0', 'Arcane Chamber'], ['beheeyem', '0', 'Mirror Chamber'], ['unown', '0', 'Lost Epoch']]) {
+			['carbink', '0', 'Arcane Chamber'], ['beheeyem', 'S', 'Mirror Chamber'], ['unown', '0', 'Lost Epoch']]) {
 			assert.equal(Dex.species.get(id).abilities[slot], name);
 		}
 		assert.deepEqual(Dex.species.all().filter(s => Object.values(s.abilities).includes('Lost Epoch')).map(s => s.name), ['Unown']);

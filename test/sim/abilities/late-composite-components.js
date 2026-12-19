@@ -100,7 +100,7 @@ describe('Late composite components preserve full local behavior', () => {
 		assert.equal(p.hp, 1000);
 		hit();
 		assert.equal(p.boosts.def, 1);
-		assert.equal(p.hp, 1000);
+		assert.equal(p.hp, 900);
 		const recoil = Dex.getActiveMove('doubleedge');
 		assert.equal(battle.runEvent('BasePower', p, q, recoil, 1000), 1200);
 	});

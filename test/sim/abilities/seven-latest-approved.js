@@ -45,7 +45,7 @@ describe('Seven latest approved species abilities', () => {
 			abomasnow: { 0: 'Rimebark', 1: 'Evergreen', H: 'Soundproof' },
 			heracross: { 0: 'Violent Rush', 1: 'Guts', H: 'Moxie' },
 			slurpuff: { 0: 'Unburden', 1: 'Violent Rush', H: 'Scent Scout' },
-			mudsdale: { 0: 'Unyielding', 1: 'Battle Armor', H: 'Surefoot' },
+			mudsdale: { 0: 'Unyielding', 1: 'Broken Sanctuary', H: 'Surefoot' },
 			victreebel: { 0: 'Chlorophyll', 1: 'Corrosion', H: 'Baited Bloom' },
 			rapidash: { 0: 'Fire Mane', 1: 'Speed Boost', H: 'Power Drill' },
 			mandibuzz: { 0: 'Scavenger', 1: 'Stamina', H: 'Carrion Watch' },

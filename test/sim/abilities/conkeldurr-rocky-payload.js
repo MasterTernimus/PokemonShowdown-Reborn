@@ -83,7 +83,7 @@ describe('Conkeldurr Stamina and offensive-only Rocky Payload', () => {
 				assert.equal(p.hp, stamina ? 700 : 600);
 				assert.equal(p.boosts.def, stamina ? 1 : 0);
 				attack();
-				assert.equal(p.hp, stamina ? 600 : 400);
+				assert.equal(p.hp, stamina ? 500 : 400);
 				assert.equal(p.boosts.def, stamina ? 1 : 0);
 				assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('rockslide'), 100), 150);
 				assert.deepEqual(p.getPassives(), ['rockypayload']);

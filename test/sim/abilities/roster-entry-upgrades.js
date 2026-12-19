@@ -26,7 +26,7 @@ describe('Roster entry upgrades', () => {
 			assert(Dex.species.getLearnsetData(species).learnset[move].includes('9L1'));
 		}
 		assert.deepEqual(Dex.species.get('mukalola').abilities, { 0: 'Mold Breaker', 1: 'Poison Touch', H: 'Power of Alchemy' });
-		assert.deepEqual(Dex.species.get('muk').abilities, { 0: 'Accumulation', 1: 'Poison Touch', H: 'Regenerator' });
+		assert.deepEqual(Dex.species.get('muk').abilities, { 0: 'Accumulation', 1: 'Mutable Flesh', H: 'Regenerator' });
 	});
 	it('banks Unova Vanguard through idle turns and resets the offensive boost on re-entry', () => {
 		const [braviary, foe] = start('Braviary', 'Unova Vanguard');

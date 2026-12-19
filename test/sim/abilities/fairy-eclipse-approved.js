@@ -198,7 +198,7 @@ describe('Approved Mime family passive migration', () => {
 			H: 'Stage Sweep',
 		});
 		assert.deepEqual(Dex.species.get('mrmime').abilities, {
-			0: 'Soundproof',
+			0: 'Unconditional Love',
 			1: 'Sky Fold',
 			H: 'Filter',
 		});

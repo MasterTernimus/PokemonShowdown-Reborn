@@ -41,7 +41,11 @@ describe('November Mega signatures from Absol through Falinks', () => {
 				assert.equal(move.name, signature.name);
 				assert.equal(move.category, physical ? 'Physical' : 'Special');
 				assert.equal(move.id, original.id);
-				for (const [flag, on] of Object.entries(original.flags)) if (on) assert(move.flags[flag], flag);
+				for (const [flag, on] of Object.entries(original.flags)) if (on) {
+					// Silken Decoy includes Crimson Scorpion's Long Reach.
+					if (form === 'ariadosmega' && flag === 'contact') assert(!move.flags.contact);
+					else assert(move.flags[flag], flag);
+				}
 			}
 		});
 	}

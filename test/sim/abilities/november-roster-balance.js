@@ -19,7 +19,9 @@ describe('November roster balance', () => {
 			assert.deepEqual(Object.values(p.abilities), abilities, id);
 			assert.deepEqual(p.passives, [passive], id);
 		}
-		for (const id of ['vaporeon', 'jolteon', 'flareon'])assert.equal(Dex.species.get(id).abilities.H, 'Adaptability');
+		for (const [id, ability] of Object.entries({ vaporeon: 'Abyss Sniper', jolteon: 'Radiant Malice', flareon: 'Furnace Heart' })) {
+			assert.equal(Dex.species.get(id).abilities.H, ability);
+		}
 		for (const id of ['leafeon', 'glaceon'])assert.equal(Dex.species.get(id).abilities.H, 'Technician');
 		assert.equal(Dex.species.get('flareon').abilities[1], 'Flame Body');
 	});
