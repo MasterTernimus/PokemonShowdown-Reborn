@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "ec832d03cb1f2c3825443863dc97413b695604da586ebfa3d065074f9b254640",
-  "packageManifestSHA256": "f02d9c94e3d00843a0c405d2391770ee53c008ead59b348dbf64a3c9d3454b2c",
-  "mechanicsSHA256": "e652b9596d2f2fe28677ee7aea30a6841cfa018b5d90b6557dcca3479bbadfac",
+  "packageEngineRevision": "c6395bf9a3f65575e476a9aa28315f223d5f4d57d95e0fb0dfaa561d78314995",
+  "packageManifestSHA256": "e3b2dc1683aa2a5cd25ea2fbc24200d23cd92fe2d7222e1fb25bf539c667f331",
+  "mechanicsSHA256": "821afa65ffb1b919bbff3049825d8c1d5a4cb96d918d1db92cdd07c7bde02558",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -1191,7 +1191,7 @@
     },
     {
       "file": "dist/data/twin-stars.js",
-      "sha256": "3717d55fdbcd6f47b153ca7e2b4d394ad932325ed2ac943dc8585e562ce30b83"
+      "sha256": "2a8577699eaac32715cbd1630732ebb1ec54ac324315d2421678741092152487"
     },
     {
       "file": "dist/data/typechart.js",
