@@ -4386,6 +4386,14 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			duration: 5,
 			noCopy: true, // doesn't get copied by Baton Pass
 			onStart(pokemon, source, effect) {
+				if (effect.id === 'coldread') {
+					const slot = pokemon.getMoveData(source.m.starRead?.id);
+					if (!slot?.pp) return false;
+					this.effectState.move = slot.id;
+					this.effectState.duration = this.queue.willMove(pokemon) ? 2 : 3;
+					this.add('-start', pokemon, 'Disable', slot.move, '[from] ability: Cold Read', `[of] ${source}`);
+					return;
+				}
 				if (effect.id === 'bindingchain' || effect.id === 'shadowretainer') {
 					const slot = pokemon.getMoveData(effect.id === 'shadowretainer' ? pokemon.m.courtAttack : pokemon.m.lastSuccessfulMove);
 					if (!slot?.pp) return false;

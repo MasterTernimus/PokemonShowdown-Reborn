@@ -26038,3 +26038,13 @@ for (const id of ['xatu', 'bronzong'] as const) {
 Pokedex.alakazam.abilities = { ...Pokedex.alakazam.abilities!, 0: 'Limitless' };
 Pokedex.alakazamalt.abilities = { ...Pokedex.alakazam.abilities };
 Pokedex.claydol.abilities = { ...Pokedex.claydol.abilities, H: 'Limitless' };
+
+for (const [id, slot, ability] of [
+	['altaria', 'H', 'Perfect Idol'], ['wigglytuff', '1', 'Perfect Idol'],
+	['honchkrow', 'S', 'Final Cut'], ['mightyena', 'S', 'Final Cut'],
+	['meowsticf', 'H', 'Chasing Stars'], ['indeedeef', '1', 'Chasing Stars'], ['sylveon', '0', 'Chasing Stars'],
+	['meowstic', '1', 'Cold Read'], ['indeedee', '1', 'Cold Read'], ['zoroark', '1', 'Cold Read'],
+	['muk', '1', 'Mutable Flesh'],
+] as const) {
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, [slot]: ability };
+}

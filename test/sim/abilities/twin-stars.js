@@ -38,8 +38,8 @@ describe('Twin Stars and Fallen Smile', () => {
 			assert.equal(p.moveSlots[0].pp, pp - 1);
 			assert.equal(p.lastMoveUsed.name, route.name);
 			assert.equal(p.lastMoveUsed.basePower, 90);
-			assert(p.lastMoveUsed.flags[route.ability === 'finalcut' ? 'pulse' : 'sound']);
-			if (route.ability === 'perfectidol') assert(p.lastMoveUsed.forceSTAB);
+			assert(p.lastMoveUsed.flags[route.ability === 'finalcut' ? 'pulse' : route.ability === 'coldread' ? 'adaptivecategory' : 'sound']);
+			if (['perfectidol', 'chasingstars'].includes(route.ability)) assert(p.lastMoveUsed.forceSTAB);
 		});
 	}
 	it('Liepard converts a spent White Star into a Black Star and cashes it in with Curtain Fall', () => {
@@ -238,6 +238,133 @@ describe('Twin Stars and Fallen Smile', () => {
 		assert.equal(p.boosts.spa, 0);
 		hit(p, q, 'overheat');
 		assert.equal(p.boosts.spa, -2);
+	});
+	const singer = mon('Meowstic-F', 'Chasing Stars', ['alluringvoice', 'hypervoice', 'splash']);
+	const reader = mon('Zoroark', 'Cold Read', ['psychic', 'splash']);
+	it('moves Friend Guard to both Indeedee passives and gives only Kanto Muk Mutable Flesh', () => {
+		for (const id of ['indeedee', 'indeedeef']) {
+			const species = Dex.species.get(id);
+			assert.deepEqual(species.passives, ['friendguard']);
+			assert.equal(species.abilities.H, 'Psychic Surge');
+			assert.equal(species.abilities[1], id === 'indeedee' ? 'Cold Read' : 'Chasing Stars');
+		}
+		assert.equal(Dex.species.get('muk').abilities[1], 'Mutable Flesh');
+		assert.equal(Dex.species.get('mukalola').abilities[1], 'Poison Touch');
+		assert.equal(Dex.species.get('meowsticf').abilities[1], 'Infiltrator');
+	});
+	it('starts a single Spotlight per entry, cures once and lets it expire', () => {
+		const [p, q, bench] = start([singer, mew]);
+		p.setBoost({ atk: -2, def: 1 });
+		bench.setStatus('brn');
+		q.addVolatile('protect');
+		hit(p, q, 'alluringvoice');
+		assert(!p.side.sideConditions.starspotlight);
+		q.removeVolatile('protect');
+		hit(p, q, 'alluringvoice');
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.def, 1);
+		assert.equal(bench.status, '');
+		assert.equal(p.side.sideConditions.starspotlight.duration, 3);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 85);
+		bench.setStatus('par');
+		hit(p, q, 'alluringvoice');
+		assert.equal(bench.status, 'par');
+		for (let i = 0; i < 3; i++) battle.makeChoices('move splash', 'move splash');
+		assert(!p.side.sideConditions.starspotlight);
+		hit(p, q, 'hypervoice');
+		assert(!p.side.sideConditions.starspotlight);
+		battle.actions.switchIn(bench, 0);
+		battle.actions.switchIn(p, 0);
+		hit(p, q, 'hypervoice');
+		assert(p.side.sideConditions.starspotlight);
+	});
+	it('shares protection, reads hits to allies and rewards only one extension in doubles', () => {
+		const [p, q, ally] = start([singer, reader], true);
+		const damage = (foe, move) => battle.runEvent('ModifyDamage', foe, ally, Dex.getActiveMove(move), 100);
+		assert.equal(damage(q, 'watergun'), 100);
+		hit(q, p, 'watergun');
+		assert.equal(damage(q, 'watergun'), 75);
+		assert.equal(damage(q, 'gust'), 100);
+		assert.equal(damage(battle.p2.active[1], 'watergun'), 100);
+		hit(p, q, 'hypervoice');
+		assert.equal(damage(q, 'gust'), 80);
+		assert.equal(damage(q, 'watergun'), 60);
+		assert(q.volatiles.blackstar);
+		const hp = p.hp;
+		q.setBoost({ atk: 2, spa: 0 });
+		hit(ally, q, 'psychic');
+		assert.equal(q.boosts.atk, 1);
+		assert.equal(ally.hp, 1266);
+		assert.equal(p.hp, hp + 200);
+		assert.equal(p.side.sideConditions.starspotlight.duration, 4);
+		assert(!q.volatiles.blackstar);
+		q.addVolatile('blackstar', ally, ally.getAbility());
+		hit(ally, q, 'tackle');
+		assert.equal(p.side.sideConditions.starspotlight.duration, 4);
+	});
+	it('disables only the recorded attack on a marked hit and forgets a switched foe', () => {
+		const [p, q, ally] = start([singer, reader], true);
+		q.moveSlots.push({ ...q.moveSlots[0], id: 'watergun', move: 'Water Gun', pp: 10 });
+		hit(q, p, 'watergun');
+		hit(p, q, 'alluringvoice');
+		hit(q, p, 'splash');
+		hit(ally, q, 'psychic');
+		assert.equal(q.volatiles.disable.move, 'watergun');
+		battle.actions.switchIn(battle.p2.pokemon[2], 0);
+		battle.actions.switchIn(q, 0);
+		assert.equal(battle.runEvent('ModifyDamage', q, ally, Dex.getActiveMove('watergun'), 100), 80);
+	});
+	it('connects all four abilities across switches with one shared mark and no double heal', () => {
+		const [p, q, ally] = start([cat, director, singer, reader], true);
+		hit(p, q, 'alluringvoice');
+		hit(q, p, 'watergun');
+		assert(q.volatiles.blackstar);
+		const ruby = battle.p1.pokemon[2], aqua = battle.p1.pokemon[3];
+		battle.actions.switchIn(ruby, 0);
+		battle.actions.switchIn(aqua, 1);
+		hit(ruby, q, 'hypervoice');
+		const hp = p.hp;
+		hit(aqua, q, 'psychic');
+		assert(q.volatiles.whitestar && !q.volatiles.blackstar);
+		assert.equal(p.hp, hp + 200);
+		assert.equal(ruby.hp, 1200);
+		assert.equal(aqua.hp, 1266);
+		assert.equal(ally.hp, 1000);
+		hit(q, ruby, 'watergun');
+		assert(q.volatiles.blackstar && !q.volatiles.whitestar);
+		battle.actions.switchIn(ally, 1);
+		hit(ally, q, 'darkpulse');
+		assert.equal(ruby.side.sideConditions.starspotlight.duration, 4);
+		assert(!q.volatiles.blackstar);
+	});
+	it('carries a KO mark into singles and spends the guaranteed crit only once', () => {
+		const [p, q, bench] = start([singer, reader]);
+		p.hp = 1;
+		hit(q, p, 'watergun');
+		battle.faintMessages();
+		assert(q.volatiles.blackstar);
+		battle.actions.switchIn(bench, 0);
+		battle.sendUpdates();
+		battle.makeChoices('move psychic', 'move splash');
+		assert.equal(bench.lastMoveUsed.basePower, 117);
+		assert.equal(bench.lastMoveUsed.willCrit, true);
+		assert(!bench.volatiles.lastscene);
+		assert.equal(hit(bench, q, 'psychic').basePower, 90);
+	});
+	it('saves the Special Attack boost for a benched singer and heals once per battle', () => {
+		const [p, q, bench] = start([reader, singer, mew]);
+		p.hp = 1;
+		hit(q, p, 'watergun');
+		battle.faintMessages();
+		assert.equal(bench.hp, 1400);
+		assert.equal(bench.side.sideConditions.starspotlight.duration, 3);
+		battle.actions.switchIn(bench, 0);
+		battle.makeChoices('move splash', 'move splash');
+		assert.equal(bench.boosts.spa, 1);
+		bench.hp = 500;
+		bench.side.pokemon[2].faint();
+		battle.faintMessages();
+		assert.equal(bench.hp, 500);
 	});
 	const roles = {
 		worldinashes: 'ember', bloodstainedsmile: 'slash', witchbeasttamer: 'darkpulse',

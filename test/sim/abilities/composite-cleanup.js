@@ -510,7 +510,7 @@ describe('Composite ability cleanup', () => {
 			0: 'Adaptability', 1: 'Swift Swim', H: 'Cruel Shell',
 		});
 		assert.deepEqual(battle.dex.species.get('Altaria').abilities, {
-			0: 'Echo Fiend', 1: 'Fluffy', H: 'Cloud Nine',
+			0: 'Echo Fiend', 1: 'Fluffy', H: 'Perfect Idol',
 		});
 	});
 
