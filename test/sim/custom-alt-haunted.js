@@ -122,6 +122,7 @@ describe('Custom alts and Haunted field rules', () => {
 			assert(futureMove);
 			assert.equal(futureMove.move, 'doomdesire');
 			assert.equal(futureMove.moveData.category, category);
+			assert.equal(futureMove.moveData.basePower, 100);
 			battle.destroy();
 			battle = null;
 		}

@@ -151,7 +151,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	hellfireeclipse: November16BalanceDescriptions.hellfireeclipse.shortDesc,
 	sacrededge: 'Combines the listed abilities.',
 	omenedge:
-		'Sharpness + Disaster Call. Razor Wind, bites and slices build Ill Omen.',
+		'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.',
 	dreadmaw: 'Doubles Attack; 30% chance of 5-turn Embargo; 50% to cure ally status each turn.',
 	cursedkeepsake: 'Curses attackers; cursed foes deal 0.5x; heals 1/2 Curse damage.',
 	curseddoll: November16BalanceDescriptions.curseddoll.shortDesc,

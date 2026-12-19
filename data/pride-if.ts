@@ -493,6 +493,7 @@ const sharedPerks: AbilityDataTable[ID] = {
 			move.wishSpent = true;
 			if (move.wishCrit) delete bank.critical;
 			if (move.wishPower) delete bank.power;
+			showSmile(holder.side);
 		}
 		holder.m.smileHit = true;
 		if (smileStage(holder) >= 4) this.heal(damage / 8, holder, holder, this.effect);
@@ -893,7 +894,7 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 		['soulcremation', pride, 'Soul Siphon + Flame Body + World in Ashes.'],
 		['hellfireeclipse', pride, 'Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.'],
 		['sirius', smile, 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],
-		['omenedge', smile, 'Sharpness + Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.'],
+		['omenedge', smile, 'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.'],
 		['froststalker', tamer,
 			'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.'],
 	] as const) {

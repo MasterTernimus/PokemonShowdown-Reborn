@@ -4412,6 +4412,24 @@ export class Battle {
 		return false;
 	}
 
+	/** Report the final slot and deadline after scheduling, acceleration or a delay. */
+	private showPendingAttacks() {
+		for (const side of this.sides) {
+			for (const [index, slot] of side.slotConditions.entries()) {
+				const pending = slot.futuremove;
+				if (!pending || !['writtenfate', 'futuresight', 'doomdesire'].includes(pending.move)) continue;
+				const target = side.active[index];
+				if (!target || !pending.endingTurn) continue;
+				const power = pending.moveData?.basePower || 0;
+				const stamp = pending.move + '/' + pending.endingTurn + '/' + power;
+				if (pending.displayedStrike === stamp) continue;
+				pending.displayedStrike = stamp;
+				this.add('-start', target, 'Pending Attack', '[silent]', '[strike] ' + pending.move,
+					'[due] ' + pending.endingTurn, '[power] ' + power);
+			}
+		}
+	}
+
 	/**
 	 * Generally called at the beginning of a turn, to go through the
 	 * turn one action at a time.
@@ -4456,6 +4474,7 @@ export class Battle {
 		let action;
 		while ((action = this.queue.shift())) {
 			this.runAction(action);
+			if (this.gen === 9 && !this.ended) this.showPendingAttacks();
 			if (this.requestState || this.ended) return;
 		}
 

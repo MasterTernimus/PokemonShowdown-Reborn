@@ -8384,7 +8384,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			const result = this.dex.abilities
 				.getHandler('magicbounce', 'onTryHit')
 				?.call(this, target, source, move);
-			if (result === null) target.m.omenPulseCharge = target.m.ultraRivalryEntryToken;
+			if (result === null) target.addVolatile('omenpulsecharged');
 			return result;
 		},
 		onAllyTryHitSide(target, source, move) {
@@ -8392,7 +8392,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.getHandler('magicbounce', 'onAllyTryHitSide')
 				?.call(this, target, source, move);
 			const holder: Pokemon = this.effectState.target;
-			if (result === null) holder.m.omenPulseCharge = holder.m.ultraRivalryEntryToken;
+			if (result === null) holder.addVolatile('omenpulsecharged');
 			return result;
 		},
 		onFaint(pokemon) {
@@ -27311,7 +27311,7 @@ composeSelectedAbility(Abilities, 'stormsong', ['drizzle', 'liquidvoice'], true)
 composeSelectedAbility(Abilities, 'wingedwraith', ['infiltrator', 'merciless']);
 composeSelectedAbility(Abilities, 'hauntedchime', ['cursedbody', 'restorativechime'], true);
 const omenOnFaint = Abilities.omenedge.onFaint;
-composeSelectedAbility(Abilities, 'omenedge', ['sharpness', 'disastercall'], true);
+composeSelectedAbility(Abilities, 'omenedge', ['disastercall'], true);
 Abilities.omenedge.onFaint = omenOnFaint;
 
 import { installSignaturePressure, isFootworkAttack, resolveAbsolDoom } from './signature-pressure';

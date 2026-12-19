@@ -40,6 +40,29 @@ describe('Family interaction battles', () => {
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
 
+	for (const doubles of [false, true]) {
+		it('Mega Absol Z retains Fallen Smile charges, slicing drain and Last Wish in ' +
+			(doubles ? 'doubles' : 'singles'), () => {
+			const [p, q, a] = start([mon('Omen Edge', 'Absol-Mega-Z'), hunter, fire], undefined, doubles);
+			assert(p.hasAbility('bloodstainedsmile'));
+			assert(!p.hasAbility('sharpness'));
+			if (doubles) hit(a, q);
+			const before = p.hp;
+			hit(p, q, 'slash', { willCrit: true });
+			const bank = smileHistory(p.side);
+			assert.equal(bank.count, doubles ? 4 : 1);
+			assert(p.hp > before + (doubles ? 0 : 200));
+			fall(p, q);
+			assert(bank.critical);
+			assert(bank.wishes.includes('smile'));
+			assert.equal(bank.count, doubles ? 6 : 3);
+			if (doubles) {
+				assert(a.m.smileDisplay.includes('[critwish] 1'));
+				hit(a, q);
+				assert(a.m.smileDisplay.includes('[critwish] 0'));
+			}
+		});
+	}
 	it('switches between different participating paths once per side per turn, never from an idle pivot', () => {
 		const [p, q, next] = start([hero, ice, armor]);
 		swap(next);
@@ -250,6 +273,20 @@ describe('Family interaction battles', () => {
 			});
 		});
 	}
+	it('marks the targeted doubles slot for Written Fate and follows the replacement until impact', () => {
+		const [p, q, ally, other] = start([mon('Predestined End', 'Delphox', ['futuresight']), mercy], undefined, true);
+		battle.makeChoices('move futuresight 2, move splash', 'move splash, move splash');
+		const marker = battle.log.filter(line => line.includes('|Pending Attack|'));
+		assert.equal(marker.length, 1);
+		assert.match(marker[0], /p2b: .*\|Pending Attack\|.*\[strike\] writtenfate\|\[due\] 2\|\[power\] 120/);
+		assert(!q.side.slotConditions[0].futuremove);
+		const replacement = other.side.pokemon[2];
+		const hp = replacement.hp;
+		battle.makeChoices('move futuresight 1, move splash', 'move splash, switch 3');
+		assert(replacement.hp < hp);
+		assert(!q.side.slotConditions[1].futuremove);
+		assert(ally.m.smileDisplay && p.m.smileDisplay);
+	});
 	it('credits Written Fate only on impact, even when its caster is on the bench', () => {
 		const [p, q, a] = start([fate, mercy]);
 		hit(p, q, 'writtenfate');

@@ -246,9 +246,6 @@ CheckedFieldReferences.coldeclipseterrain = {
 		burningcrown: [
 			'Cold Eclipse retains its 1.5x move power and Magma Armor frostbite exception; its components no longer grant entry defensive stages here.',
 		],
-		omenedge: [
-			'Sharpness gives no slicing bonus on Cold Eclipse.',
-		],
 		fortressshell: [
 			'Cold Eclipse grants 1.5x move power without the former field-entry Defense and Special Defense boosts. Its ordinary components still apply.',
 		],

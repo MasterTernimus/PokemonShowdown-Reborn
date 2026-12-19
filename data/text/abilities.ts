@@ -5920,6 +5920,10 @@ for (const [id, text] of Object.entries(LoreDescriptions)) AbilitiesText[id as I
 import { TidalPoiseDescription } from '../terajuma-poise';
 AbilitiesText.tidalpoise = TidalPoiseDescription;
 
+AbilitiesText.omensightmega = {
+	name: 'Omen Sight (Mega)',
+	...WarningDescriptions.omensightmega,
+};
 AbilitiesText.omensight = {
 	name: 'Omen Sight',
 	...WarningDescriptions.omensight,

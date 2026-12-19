@@ -76,7 +76,7 @@ describe('Approved scouting distribution', () => {
 		assert.equal(p.boosts.spa, 0);
 		assert.equal(battle.log.slice(from).filter(x => x.includes('ability: Anticipation|')).length, 0);
 		assert(!p.hasAbility('anticipation'));
-		assert.deepEqual(p.getPassives(), ['omensight']);
+		assert.deepEqual(p.getPassives(), ['omensightmega']);
 		assert(p.hasAbility('magicbounce'));
 		assert(p.hasAbility('disastercall'));
 		assert(!p.hasAbility('magicguard'));

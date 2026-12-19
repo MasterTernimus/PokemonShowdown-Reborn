@@ -109,8 +109,8 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 	},
 	absolmega: {
 		base: 'darkpulse', name: 'Omen Pulse', num: 32970,
-		desc: '85 power, with a 20% chance to flinch. Reveals the held item of a foe it damages.',
-		changes: { basePower: 85, onAfterHit(target, source, move) {
+		desc: '90 power, with a 20% chance to flinch. Reveals the held item of a foe it damages.',
+		changes: { basePower: 90, onAfterHit(target, source, move) {
 			if (target.item && damagesFoe(target, source, move)) {
 				this.add('-item', target, target.getItem().name, '[from] move: Omen Pulse', `[of] ${source}`);
 			}
@@ -118,16 +118,11 @@ export const MegaSignaturesWaveThree: Record<string, Signature> = {
 	},
 	absolmegaz: {
 		base: 'nightslash', name: 'Crimson Carve', num: 32971,
-		shortDesc: 'High crit rate. Blocks healing below half HP. Mega Absol Z can break screens.',
-		desc: 'High critical-hit rate. Blocks healing below half HP. On Mega Absol Z, before damage, breaks Reflect, Light Screen and Aurora Veil if its own Ill Omen is pending in the target’s position. Otherwise a damaging critical hit breaks them afterward.',
+		shortDesc: 'High crit rate. Blocks healing below half HP. Mega Absol Z breaks screens with a pending Ill Omen.',
+		desc: 'High critical-hit rate. Blocks healing below half HP. On Mega Absol Z, before damage, breaks Reflect, Light Screen and Aurora Veil if its own Ill Omen is pending in the target’s position.',
 		changes: { basePower: 85, onBasePower(_, source, target) {
 			const omen = target.side.slotConditions[target.position].futuremove;
 			if (!source.isAlly(target) && omen?.illOmen && omen.source === source) {
-				for (const screen of ['reflect', 'lightscreen', 'auroraveil']) target.side.removeSideCondition(screen);
-			}
-		}, onAfterHit(target, source, move) {
-			if (!damagesFoe(target, source, move)) return;
-			if (target.getMoveHitData(move).crit) {
 				for (const screen of ['reflect', 'lightscreen', 'auroraveil']) target.side.removeSideCondition(screen);
 			}
 		} },

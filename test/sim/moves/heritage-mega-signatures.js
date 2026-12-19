@@ -332,7 +332,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		target.removeVolatile('substitute');
 		const move = hit('darkpulse', user, target);
 		assert.equal(move.category, 'Special');
-		assert.equal(move.basePower, 95);
+		assert.equal(move.basePower, 90);
 		assert(move.flags.pulse);
 		assert.equal(reveals(), 1);
 		assert.equal(target.item, 'assaultvest');
@@ -378,7 +378,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		assert(!foe.side.sideConditions.reflect);
 		assert(mark().illOmen);
 	});
-	it('Dread Crescent shatters screens only on a damaging critical hit', () => {
+	it('Crimson Carve leaves screens intact even on a critical hit without a pending omen', () => {
 		const { user, target } = start('absolmegaz');
 		for (const id of ['reflect', 'lightscreen', 'auroraveil']) target.side.addSideCondition(id, target);
 		battle.randomChance = (n, d) => n >= d;
@@ -386,7 +386,7 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		assert(target.side.getSideCondition('reflect'));
 		battle.randomChance = () => true;
 		hit('nightslash', user, target);
-		for (const id of ['reflect', 'lightscreen', 'auroraveil']) assert(!target.side.getSideCondition(id));
+		for (const id of ['reflect', 'lightscreen', 'auroraveil']) assert(target.side.getSideCondition(id));
 	});
 
 	it('Tide Mortar keeps Heavy Artillery’s spread and tracks its target when the ability is suppressed', () => {

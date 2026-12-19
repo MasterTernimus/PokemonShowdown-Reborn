@@ -200,7 +200,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	hellfireeclipse: ['solarpower', 'darkaura'],
 	sacrededge: ['sharpness', 'dualwield', 'divinefavor'],
 	divinefavor: ['innerfocus'],
-	omenedge: ['sharpness', 'disastercall'],
+	omenedge: ['disastercall'],
 	dreadmaw: ['hugepower', 'frisk', 'invigorate'],
 	cursedkeepsake: ['frisk'],
 	cursedmarionette: ['prankster', 'frisk'],
@@ -1022,6 +1022,7 @@ import { TidalPoiseComponents } from './terajuma-poise';
 AbilityComponents.tidalpoise = TidalPoiseComponents;
 
 AbilityComponents.omensight = ['misalignedstars', 'forewarn'];
+AbilityComponents.omensightmega = ['misalignedstars', 'frisk'];
 AbilityComponents.gentleembrace = ['hydration'];
 AbilityComponents.shellboundfury = [];
 AbilityComponents.soulforgedarmor = ['flashfire'];

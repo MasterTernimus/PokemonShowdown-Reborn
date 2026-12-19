@@ -47,12 +47,14 @@ describe('November Mega signatures from Absol through Falinks', () => {
 	}
 	it('Omen Pulse spends its reflected-move bonus even on protection', () => {
 		const { user, target } = setup('absolmega');
-		assert.equal(attack('darkpulse', user, target).basePower, 95);
+		assert.equal(attack('darkpulse', user, target).basePower, 90);
 		attack('thunderwave', target, user);
+		assert(user.volatiles.omenpulsecharged);
 		target.addVolatile('protect', target);
-		assert.equal(attack('darkpulse', user, target).basePower, 115);
+		assert.equal(attack('darkpulse', user, target).basePower, 105);
+		assert(!user.volatiles.omenpulsecharged);
 		target.removeVolatile('protect');
-		assert.equal(attack('darkpulse', user, target).basePower, 95);
+		assert.equal(attack('darkpulse', user, target).basePower, 90);
 	});
 	it('Hood Flare drops Sp. Def only when the foe was already poisoned', () => {
 		const { user, target } = setup('arbokmegay');

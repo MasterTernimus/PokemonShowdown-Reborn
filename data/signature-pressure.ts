@@ -54,7 +54,7 @@ export function recordBastionBlock(battle: Battle, holder: Pokemon, move: Pressu
 }
 
 function queueAbsolDoom(
-	battle: Battle, holder: Pokemon, target: Pokemon, category: 'Physical' | 'Special', power: 60 | 140
+	battle: Battle, holder: Pokemon, target: Pokemon, category: 'Physical' | 'Special', power: 60 | 100
 ) {
 	const slot = target.side.slotConditions[target.position];
 	const cause = power === 60 ? battle.dex.conditions.get('illomenready') : battle.effect;
@@ -79,14 +79,14 @@ export function resolveAbsolDoom(battle: Battle, holder: Pokemon, id: 'omenedge'
 		if (slot.futuremove) {
 			const pending = slot.futuremove;
 			if (pending.illOmen && pending.source === holder && pending.moveData.basePower === 60) {
-				pending.moveData.basePower = 140;
+				pending.moveData.basePower = 100;
 				pending.moveData.category = category;
 				battle.add('-message', name + ' strengthened the foretold disaster!');
 			} else {
 				pending.endingTurn = (pending.endingTurn || battle.turn) + 2;
 				battle.add('-message', name + ' delayed Doom Desire to turn ' + pending.endingTurn + '.');
 			}
-		} else if (queueAbsolDoom(battle, holder, target, category, 140)) {
+		} else if (queueAbsolDoom(battle, holder, target, category, 100)) {
 			battle.add('-start', holder, 'Doom Desire', '[from] ability: ' + name);
 			battle.add('-message', name + "'s Doom Desire will strike on turn " + target.side.slotConditions[target.position].futuremove.endingTurn + '.');
 		}
@@ -125,12 +125,16 @@ function installIllOmen(omen: AbilityDataTable[ID]) {
 	installPressureBank(omen, 'illomencharge', 'illomenready');
 	omen.onSourceDamagingHit = function (damage, target, holder, move: PressureAttack) {
 		if (!damage || !holder.hp || holder.isAlly(target) || move.category === 'Status' ||
-			!disasterAttack(move) || !countTarget(move, holder, target, 'illomenready')) return;
+			this.turn <= holder.m.illOmenRestUntil || !disasterAttack(move) ||
+			!countTarget(move, holder, target, 'illomenready')) return;
 		if (holder.volatiles.illomenready) {
 			if (!target.hp || !queueAbsolDoom(this, holder, target, move.category, 60)) return;
 			if (target.addVolatile('embargo', holder, this.effect)) target.volatiles.embargo.duration = 2;
 			this.add('-message', holder.name + ' foresaw a disaster in ' + target.name + '’s position!');
+			// Only a successful release locks the remaining hits and the next battle turn.
+			holder.m.illOmenRestUntil = this.turn + 1;
 			holder.removeVolatile('illomenready');
+			holder.addVolatile('illomencooling');
 		} else {
 			holder.addVolatile(holder.removeVolatile('illomencharge') ? 'illomenready' : 'illomencharge');
 		}

@@ -210,6 +210,8 @@ export function installCombatSequences(
 	// Future Sight and other delayed hits reach this boundary outside the normal move action.
 	abilities.misalignedstars.onAnyAfterTargetedMove = abilities.misalignedstars.onAnyAfterAttackResolved;
 
+	abilities.omensightmega = { name: 'Omen Sight (Mega)', num: 34785, rating: 4, flags: {} };
+	composeSelectedAbility(abilities, 'omensightmega', ['misalignedstars', 'frisk']);
 	// Omen Sight already checks Anticipation alongside Forewarn in one scouting report.
 	const omenSight = abilities.omensight;
 	const scout = omenSight.onStart!;

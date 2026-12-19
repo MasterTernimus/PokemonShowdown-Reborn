@@ -119,7 +119,7 @@ export const PrideMoveText = {
 	crimsoncarve: {
 		name: slice.name, shortDesc: 'Adaptive. High critical rate. Blocks healing below half HP for 2 turns.',
 		desc: 'Uses the higher offense. High critical rate. A foe left below half HP cannot heal for 2 turns. ' +
-			'Mega Absol Z retains the screen breaks of Dread Crescent.',
+			'Mega Absol Z breaks screens before damage only if its own Ill Omen is pending in that slot.',
 	},
 	witchbeastparade: {
 		name: pack.name, shortDesc: 'Adaptive. 3 hits, 35 power each vs Hunted. Last hit lowers higher offense.',
@@ -273,7 +273,6 @@ export function installPrideMoves(moves: MoveDataTable) {
 			}
 		},
 		onAfterHit(target, user, move) {
-			if (user.species.id === 'absolmegaz') omen.onAfterHit?.call(this, target, user, move);
 			if (target.hp && target.hp * 2 < target.maxhp && !target.isAlly(user) &&
 				!target.getVolatile('healblock') && target.addVolatile('healblock', user, move)) {
 				target.volatiles.healblock.duration = 2;

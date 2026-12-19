@@ -1205,9 +1205,10 @@ ThematicPassiveIds.add('gooey');
 for (const id of ['armarouge', 'ceruledge']) SpeciesPassives[id] = Object.freeze(['soulforgedarmor']);
 ThematicPassiveIds.add('soulforgedarmor');
 
-for (const id of ['absol', 'absolmega', 'absolmegaz'])
-	SpeciesPassives[id] = Object.freeze(['omensight']);
+SpeciesPassives.absol = Object.freeze(['omensight']);
 ThematicPassiveIds.add('omensight');
+for (const id of ['absolmega', 'absolmegaz']) SpeciesPassives[id] = Object.freeze(['omensightmega']);
+ThematicPassiveIds.add('omensightmega');
 
 SpeciesPassives.garchompmega = Object.freeze(['sharpness']);
 ThematicPassiveIds.add('sharpness');

@@ -5560,8 +5560,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		volatileStatus: 'embargo',
 		condition: {
 			duration: 5,
-			onStart(pokemon) {
-				this.add('-start', pokemon, 'Embargo');
+			onStart(pokemon, source, effect) {
+				// Short Embargo effects otherwise set their duration after the start message.
+				const turns = ['omenedge', 'doomwarning', 'voidguile'].includes(effect?.id) ? 2 : (this.effectState.duration ?? 5);
+				this.add('-start', pokemon, 'Embargo', `[until] ${Math.max(1, this.turn) + turns - 1}`);
 				this.singleEvent('End', pokemon.getItem(), pokemon.itemState, pokemon);
 			},
 			// Item suppression implemented in Pokemon.ignoringItem() within sim/pokemon.js

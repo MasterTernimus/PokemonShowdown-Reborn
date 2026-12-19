@@ -55,6 +55,19 @@ for (const [id, name] of Object.entries({
 	};
 }
 
+megaChargeMarkers.omenpulsecharged = {
+	name: 'Omen Pulse Charged', noCopy: true,
+	onStart(holder) { this.add('-start', holder, 'Omen Pulse Charged', '[silent]'); },
+	onEnd(holder) { this.add('-end', holder, 'Omen Pulse Charged', '[silent]'); },
+};
+
+megaChargeMarkers.illomencooling = {
+	name: 'Ill Omen Cooling', noCopy: true, duration: 2,
+	onStart(holder) { this.add('-start', holder, 'Ill Omen Cooling', '[silent]'); },
+	onEnd(holder) { this.add('-end', holder, 'Ill Omen Cooling', '[silent]'); },
+	onResidualOrder: 100,
+};
+
 megaChargeMarkers.furnacecooling = {
 	name: 'Furnace Cooling', noCopy: true, duration: 2,
 	onStart(holder) { this.add('-start', holder, 'Furnace Cooling'); },

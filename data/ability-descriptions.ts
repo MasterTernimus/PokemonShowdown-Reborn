@@ -853,8 +853,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Stronger slicing moves; eligible moves hit twice; entry heals allies by 1/4 HP, or 1/3 on Fairy Tale.',
 	},
 	omenedge: {
-		desc: 'Sharpness boosts slicing moves by 1.5x outside Cold Eclipse. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power physical Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns.',
-		shortDesc: 'Sharpness + Disaster Call. Bites, slices and Razor Wind build Ill Omen.',
+		desc: 'Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. After release, charging resumes after the next turn. Fainting strengthens its pending omen to a 100-power physical Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns.',
+		shortDesc: 'Disaster Call + Bloodstained Smile. Bites, slices and Razor Wind build Ill Omen.',
 	},
 	invigorate: {
 		desc: "Healing received by it and its allies is multiplied by 1.3. At turn end, it has a 50% chance to cure each adjacent ally's status condition.",
@@ -981,7 +981,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Insomnia + ability copy; Miracle Eye; stored attacks; once-per-battle Mega screens.',
 	},
 	doomwarning: {
-		desc: 'Magic Bounce reflects status moves and hazards. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. Fainting strengthens its pending omen to a 140-power special Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. On Mirror Arena, reflecting a targeted move raises its original user’s evasion by 1.',
+		desc: 'Magic Bounce reflects status moves and hazards. Disaster Call: Bites, slices and Razor Wind target the lower defense. Razor Wind skips its first charge per entry and still sets Tailwind. Absol uses its higher offense and gets STAB. Two bites, slices or Razor Wind hits ready Ill Omen. The next one applies Embargo for two turns and schedules a 60-power Steel hit of the same category at the end of the next turn. Switching banks progress. A KO or occupied slot saves the charge. After release, charging resumes after the next turn. Fainting strengthens its pending omen to a 100-power special Doom Desire, schedules one in empty opposing slots and delays other future attacks by two turns. On Mirror Arena, reflecting a targeted move raises its original user’s evasion by 1.',
 		shortDesc: 'Magic Bounce + Disaster Call. Bites, slices and Razor Wind build Ill Omen.',
 	},
 	perfectego: {

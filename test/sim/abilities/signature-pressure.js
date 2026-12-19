@@ -50,7 +50,9 @@ describe('Signature pressure and roster updates', () => {
 	it('Mega Absol Z banks Ill Omen and disables one surviving foe’s item for two turns', () => {
 		const [p, t, ally] = setup('absolmegaz');
 		const other = battle.p2.active[1];
-		assert(p.hasAbility('disastercall')); assert(p.hasAbility('sharpness')); assert(!p.hasAbility('pressure'));
+		assert(p.hasAbility('disastercall')); assert(!p.hasAbility('sharpness')); assert(!p.hasAbility('pressure'));
+		// Isolate the release from Frisk's separate 30% Embargo on re-entry.
+		battle.randomChance = (n, d) => n >= d;
 		t.setItem('leftovers'); other.setItem('leftovers');
 		hit(p, ally, 'bite'); hit(p, t, 'tackle'); hit(p, t, 'darkpulse');
 		t.addVolatile('protect'); hit(p, t, 'bite'); t.removeVolatile('protect');
@@ -67,10 +69,13 @@ describe('Signature pressure and roster updates', () => {
 		delete slot.futuremove;
 		hit(p, t, 'bite');
 		assert(t.ignoringItem()); assert.equal(t.volatiles.embargo.duration, 2);
+		assert(battle.log.some(line => line.endsWith('|Embargo|[until] ' + (battle.turn + 1))));
 		assert(!p.volatiles.illomenready); assert(!other.ignoringItem());
 		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
 		assert.equal(t.volatiles.embargo.duration, 1);
+		assert(p.volatiles.illomencooling);
 		battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
+		assert(!p.volatiles.illomencooling);
 		assert(!t.ignoringItem()); hit(p, t, 'bite'); assert(p.volatiles.illomencharge);
 	});
 	for (const [form, category] of [['absolmega', 'Special'], ['absolmegaz', 'Physical']]) {
@@ -88,6 +93,21 @@ describe('Signature pressure and roster updates', () => {
 			battle.makeChoices('move swordsdance, move swordsdance', 'move swordsdance, move swordsdance');
 			assert(bench.hp < bench.maxhp, battle.log.slice(-35).join("\n")); assert(!slot.futuremove);
 		});
+		it(form + ' skips the rest of the release turn and the next turn before rebuilding Ill Omen', () => {
+			const [p, t] = setup(form);
+			const other = battle.p2.active[1];
+			for (let i = 0; i < 3; i++) hit(p, t, 'bite');
+			assert.equal(t.side.slotConditions[t.position].futuremove.moveData.basePower, 60);
+			assert(p.volatiles.illomencooling);
+			hit(p, other, 'slash');
+			assert(!p.volatiles.illomencharge);
+			battle.turn++;
+			hit(p, other, 'slash');
+			assert(!p.volatiles.illomencharge);
+			battle.turn++;
+			hit(p, other, 'slash');
+			assert(p.volatiles.illomencharge);
+		});
 		it(form + ' upgrades its own existing disaster on fainting at the original deadline', () => {
 			const [p, t] = setup(form);
 			t.addVolatile('embargo');
@@ -97,7 +117,7 @@ describe('Signature pressure and roster updates', () => {
 			const turn = pending.endingTurn;
 			p.faint(t); battle.faintMessages();
 			assert.equal(slot.futuremove, pending); assert.equal(pending.endingTurn, turn);
-			assert.equal(pending.moveData.basePower, 140); assert.equal(pending.moveData.category, category);
+			assert.equal(pending.moveData.basePower, 100); assert.equal(pending.moveData.category, category);
 			const hp = t.hp;
 			battle.turn = turn;
 			battle.singleEvent('Residual', Dex.conditions.get('futuremove'), pending, t);

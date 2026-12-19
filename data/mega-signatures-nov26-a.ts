@@ -36,12 +36,12 @@ const psiScalpel: Signature = {
 export const MegaSignaturesNov26A: Record<string, Signature> = {
 	absolmega: {
 		base: 'darkpulse', name: 'Omen Pulse', num: 32970,
-		desc: '95 power. Reveals the held item of a damaged foe. After Doom Warning reflects a move, the next Omen Pulse this entry has 115 power. Has a 20% chance to flinch.',
-		changes: { basePower: 95,
+		desc: '90 power. Reveals the held item of a damaged foe. After Doom Warning reflects a move, the next Omen Pulse this entry has 105 power. Has a 20% chance to flinch.',
+		changes: { basePower: 90,
 			onModifyMove(move, source) {
-				if (source.m.omenPulseCharge && source.m.omenPulseCharge === source.m.ultraRivalryEntryToken) move.basePower = 115;
+				if (source.volatiles.omenpulsecharged) move.basePower = 105;
 			},
-			onTryMove(source) { delete source.m.omenPulseCharge; },
+			onTryMove(source) { source.removeVolatile('omenpulsecharged'); },
 			onAfterHit(target, source, move) {
 				if (target.item && damagesFoe(target, source, move)) {
 					this.add('-item', target, target.getItem().name, '[from] move: Omen Pulse', `[of] ${source}`);

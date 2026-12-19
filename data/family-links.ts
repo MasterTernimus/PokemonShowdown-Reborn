@@ -57,6 +57,7 @@ export function showSmile(side: Side) {
 			'[count] ' + String(count), '[turns] ' + turns, '[role] ' + role(p),
 			'[guard] ' + String((bank.count || 0) >= 5 && !bank.guardSpent ? 1 : 0),
 			'[last] ' + (bank.last ? '1' : '0'), '[spent] ' + (bank.ignited ? '1' : '0'),
+			'[critwish] ' + (bank.critical ? '1' : '0'), '[powerwish] ' + (bank.power ? '1' : '0'),
 			'[trio] ' + (originalTrio(side) ? '1' : '0'), '[full] ' + (stages.length === 6 ? '1' : '0'),
 			'[rekindle] ' + String(bank.rekindle ?? -1),
 			'[roles] ' + (turns ? stages.join(',') : 'none'),

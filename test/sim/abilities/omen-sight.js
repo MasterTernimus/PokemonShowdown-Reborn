@@ -33,18 +33,32 @@ describe('Omen Sight', () => {
 		assert.equal(battle.p2.slotConditions[0].futuremove.move, 'doomdesire');
 	});
 	for (const [species, ability] of [['Absol-Mega', 'Doom Warning'], ['Absol-Mega-Z', 'Omen Edge']]) {
-		it(species + ' retains Omen Sight without duplicate composite sensing', () => {
-			const p = start([[mon(species, ['splash'], ability)], [mon('Mew', ['moonblast', 'splash'])]], 'gen9nofieldsinglesgame');
-			assert.deepEqual(p.getPassives(), ['omensight']);
-			assert.equal(reports().length, 1);
-			assert(!battle.log.some(line => line.includes('ability: Anticipation|')));
+		it(species + ' trades Forewarn for Frisk on evolution and retains Misaligned Stars', () => {
+			const form = species === 'Absol-Mega' ? 'absolmega' : 'absolmegaz';
+			const item = form === 'absolmega' ? 'Absolite' : 'Absolite Z';
+			const p = start([[{ ...mon('Absol'), item }], [{ ...mon('Mew', ['hyperbeam', 'splash']), item: 'Leftovers' }]],
+				'gen9nofieldsinglesgame');
+			const foe = battle.p2.active[0];
+			assert.equal(damage(p, foe, 'hyperbeam'), 750);
+			battle.randomChance = () => true;
+			assert(battle.actions.runMegaEvo(p));
+			assert.equal(p.getAbility().name, ability);
+			assert.deepEqual(p.getPassives(), ['omensightmega']);
+			assert(p.hasAbilityOrPassive('misalignedstars') && p.hasAbilityOrPassive('frisk'));
+			assert(!p.hasAbilityOrPassive('forewarn'));
+			assert.equal(damage(p, foe, 'hyperbeam'), 1000);
+			assert.equal(battle.log.filter(line => line.includes('Leftovers|[from] ability: Frisk')).length, 1);
+			assert(foe.volatiles.embargo);
+			assert.equal(battle.log.filter(line => line.includes('the stars traced')).length, 1);
+			const stats = form === 'absolmega' ? [65, 120, 65, 160, 65, 125] : [65, 140, 75, 99, 70, 151];
+			assert.deepEqual(Object.values(p.species.baseStats), stats);
 		});
 	}
 	it('on Mega Absol-Z, protects against repeat attacks and leaves slicing moves single-hit', () => {
 		const p = start([[mon('Absol-Mega-Z', ['nightslash'], 'Omen Edge')], [mon('Mew', ['watergun'])]], 'gen9nofieldsinglesgame');
 		const foe = battle.p2.active[0];
 		assert(p.hasAbilityOrPassive('misalignedstars'));
-		assert(p.hasAbility('sharpness') && p.hasAbility('disastercall'));
+		assert(!p.hasAbility('sharpness') && p.hasAbility('disastercall'));
 		assert(!p.hasAbility('pressure'));
 		assert(!p.hasAbilityOrPassive('dualwield'));
 		assert.equal(battle.log.filter(line => line.includes('the stars traced')).length, 1);

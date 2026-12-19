@@ -25,6 +25,7 @@ export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	tatteredmemory: ['cursedbody', 'frisk'],
 	spinyhide: ['roughskin', 'poisonpoint'],
 	omensight: ['misalignedstars', 'forewarn', 'anticipation'],
+	omensightmega: ['misalignedstars', 'frisk', 'anticipation'],
 	breakingnews: ['forewarn'],
 	punchfiend: ['ironfist', 'keeneye'],
 	kickfiend: ['striker', 'limber'],
