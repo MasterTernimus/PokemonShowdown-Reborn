@@ -15,8 +15,8 @@ describe('Ambipom custom data', () => {
 		assert.deepEqual(ambipom.types, ['Normal', 'Fighting']);
 		assert.deepEqual(ambipom.baseStats, { hp: 75, atk: 105, def: 70, spa: 90, spd: 70, spe: 115 });
 		assert.equal(Object.values(ambipom.baseStats).reduce((sum, stat) => sum + stat, 0), 525);
-		assert.deepEqual(ambipom.abilities, { 0: 'Whiplash', 1: 'Pickup', H: 'Scrappy' });
-		assert.deepEqual(ambipom.passives, ['doublestrike']);
+		assert.deepEqual(ambipom.abilities, { 0: 'Whiplash', 1: 'Technician', H: 'Scrappy' });
+		assert.deepEqual(ambipom.passives, ['skilllink']);
 		for (const move of requestedMoves) {
 			assert(Dex.species.getFullLearnset('Ambipom').some(data => data.learnset[move]?.length), `Ambipom should learn ${move}`);
 		}

@@ -32,6 +32,8 @@ describe('Approved Kanto and Johto passive migration', () => {
 			...before.groups,
 			owntempo: before.groups.owntempo.filter(id => id !== 'hypno'),
 			memoryfeast: ['hypno'],
+			healer: before.groups.healer.filter(id => id !== 'miltank'),
+			sapsipper: ['miltank'],
 			soundproof: before.groups.soundproof.filter(id => id !== 'politoed'),
 			zen: ['politoed'],
 		});

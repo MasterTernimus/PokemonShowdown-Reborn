@@ -39,9 +39,32 @@ describe('Holy Cow, Mega Victreebel, and Masquerain revisions', () => {
 		assert(foe.hp < 100);
 	});
 
+	for (const ability of ['Holy Cow', 'Scrappy', 'Stamina']) {
+		it('Miltank absorbs Grass moves with ' + ability + ' without triggering Stamina', () => {
+			const [cow, foe] = start([[{ species: 'Miltank', ability, moves: ['bodypress'] }]],
+				{ species: 'Mew', ability: 'No Ability', moves: ['vinewhip', 'tackle'] });
+			assert.deepEqual(cow.getPassives(), ['sapsipper']);
+			cow.hp -= 100;
+			const before = cow.hp;
+			battle.actions.runMove('vinewhip', foe, foe.getLocOf(cow));
+			assert.equal(cow.hp, before);
+			assert.equal(cow.boosts.atk, 1);
+			assert.equal(cow.boosts.spa, 1);
+			assert.equal(cow.boosts.def, 0);
+			const hit = () => {
+				const move = Object.assign(battle.dex.getActiveMove('tackle'), { damage: 50, accuracy: true, willCrit: false });
+				battle.actions.runMove(move, foe, foe.getLocOf(cow));
+			};
+			hit();
+			hit();
+			const stamina = ability === 'Stamina';
+			assert.equal(cow.boosts.def, stamina ? 1 : 0);
+			assert.equal(cow.hp, before - 100 + (stamina ? 2 * Math.floor(cow.maxhp / 16) : 0));
+		});
+	}
 	it('Holy Cow banks two charges, then sets Holy on the next damaging attack for five turns', () => {
 		const [miltank, foe] = start([[{ species: 'Miltank', ability: 'Holy Cow', moves: ['doublekick', 'splash'] }]]);
-		assert.deepEqual(miltank.species.abilities, { 0: 'Holy Cow', 1: 'Scrappy', H: 'Sap Sipper' });
+		assert.deepEqual(miltank.species.abilities, { 0: 'Holy Cow', 1: 'Scrappy', H: 'Stamina' });
 		assert.notEqual(battle.field.terrain, 'holyterrain');
 		const hit = () => battle.actions.runMove('doublekick', miltank, miltank.getLocOf(foe));
 		hit();
