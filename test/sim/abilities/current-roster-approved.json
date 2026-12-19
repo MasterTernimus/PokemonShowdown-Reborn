@@ -1,6 +1,10 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "indeedee": {"0":"Neutralization","1":"Cold Read","H":"Psychic Surge"},
+    "meowstic": {"0":"Symbiosis","1":"Cold Read","H":"Prankster"},
+    "sylveon": {"0":"Chasing Stars","1":"Soothing Presence","H":"Natural Cure"},
+    "muk": {"0":"Accumulation","1":"Mutable Flesh","H":"Regenerator"},
     "cursola": {"0":"Cursed Collection"},
     "polteageist": {"1":"Cursed Collection"},
     "trevenant": {"1":"Cursed Collection"},
@@ -358,8 +362,8 @@
     "scizor": {"0":"Perfect Construction","1":"Technician","H":"Pincer Crush"},
     "houndoom": {"0":"Agony Flame","1":"Insomnia","H":"World in Ashes"},
     "mightyena": {"0":"Intimidate","1":"Black Fang","H":"Colourless King","S":"Final Cut"},
-    "mightyenagrim": {"0":"Intimidate","1":"Black Fang","H":"Colourless King"},
-    "mightyenadeso": {"0":"Intimidate","1":"Black Fang","H":"Colourless King"},
+    "mightyenagrim": {"0":"Intimidate","1":"Black Fang","H":"Colourless King","S":"Final Cut"},
+    "mightyenadeso": {"0":"Intimidate","1":"Black Fang","H":"Colourless King","S":"Final Cut"},
     "exploud": {"0":"Maximum Output","1":"Scrappy","H":"Resonance Force"},
     "delcatty": {"0":"Prankster","1":"False Memories","H":"Perfect Idol"},
     "grumpig": {"0":"Thick Fat","1":"Magic Bounce","H":"Empty Library"},
@@ -754,6 +758,8 @@
     }
   },
   "passives": {
+    "indeedee": ["friendguard"],
+    "indeedeef": ["friendguard"],
     "volcarona": ["overcoat"],
     "octillery": ["maximumoutput"],
     "zebstrika": ["thundergod"],

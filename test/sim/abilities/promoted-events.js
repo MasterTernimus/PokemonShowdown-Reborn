@@ -57,7 +57,8 @@ describe('Special Event promotions', () => {
 		it(name + ' offers ' + ability + ' once in ' + slot, () => {
 			const { abilities } = Dex.species.get(name);
 			assert.equal(abilities[slot], ability);
-			assert.equal(abilities.S, name === 'doublade' ? 'Azure Flash' : undefined);
+			assert.equal(abilities.S, name === 'doublade' ? 'Azure Flash' :
+				name.startsWith('mightyena') ? 'Final Cut' : undefined);
 			const choices = Object.values(abilities);
 			assert(!choices.includes(removed));
 			assert.equal(choices.filter(a => a === ability).length, 1);

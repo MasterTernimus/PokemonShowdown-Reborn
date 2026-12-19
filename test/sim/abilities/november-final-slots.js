@@ -21,7 +21,7 @@ describe('November final ability slots', () => {
 		q.setItem('Sitrus Berry'); assert(!q.eatItem()); assert.equal(q.item, 'sitrusberry');
 	});
 	it('Sylveon can use Natural Cure with Pixilate without gaining Aroma Veil', () => {
-		assert.deepEqual(Dex.species.get('sylveon').abilities, { 0: 'Competitive', 1: 'Soothing Presence', H: 'Natural Cure' });
+		assert.deepEqual(Dex.species.get('sylveon').abilities, { 0: 'Chasing Stars', 1: 'Soothing Presence', H: 'Natural Cure' });
 		assert.deepEqual(Dex.species.get('sylveon').passives, ['pixilate']);
 		const ally = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [

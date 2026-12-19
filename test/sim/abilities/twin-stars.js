@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const common = require('../../common');
 const { Dex, TeamValidator } = require('../../../dist/sim');
-const { StarSignatures } = require('../../../dist/data/pride-signatures');
+const { StarSignatures, prideRoute } = require('../../../dist/data/pride-signatures');
 const { AbilityComponents } = require('../../../dist/data/ability-components');
 
 describe('Twin Stars and Fallen Smile', () => {
@@ -28,9 +28,18 @@ describe('Twin Stars and Fallen Smile', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
 
 	for (const [species, route] of Object.entries(StarSignatures)) {
+		if (species === 'mightyenagrim') {
+			it('preserves the disabled Grim cosmetic and its base signature mapping', () => {
+				const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
+				assert.deepEqual(validator.validateTeam([mon(species, 'Final Cut', ['darkpulse'])]), ['Mightyena-Grim is disabled.']);
+				assert.equal(prideRoute({ species: Dex.species.get(species), hasAbility: a => a === 'finalcut' }, 'darkpulse').name, 'Curtain Fall');
+			});
+			continue;
+		}
 		it(species + ' converts only its selected signature and spends one PP', () => {
 			const set = mon(species, Dex.abilities.get(route.ability).name, [route.base]);
-			assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
+			const problems = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]);
+			assert.equal(problems, null);
 			const [p] = start([set]);
 			const pp = p.moveSlots[0].pp;
 			assert.equal(p.getMoves()[0].move, route.name);

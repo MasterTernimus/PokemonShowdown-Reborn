@@ -198,7 +198,7 @@ describe('Controlled Fury approved scope and rampages', () => {
 	it('Sylveon keeps Aroma Veil through Soothing Presence and retains its Pixilate passive', () => {
 		const [p, q] = setup('Sylveon', 'Soothing Presence');
 		assert.deepEqual(p.species.abilities, {
-			0: 'Competitive',
+			0: 'Chasing Stars',
 			1: 'Soothing Presence',
 			H: 'Natural Cure',
 		});

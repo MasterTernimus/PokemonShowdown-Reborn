@@ -50,6 +50,7 @@ const scene = { base: 'psychic', name: 'Final Scene', ability: 'coldread' };
 export const StarSignatures = {
 	delcatty: idol, swanna: idol, altaria: idol, wigglytuff: idol,
 	persian: director, liepard: director, honchkrow: director, mightyena: director,
+	mightyenadeso: director, mightyenagrim: director,
 	meowsticf: dream, indeedeef: dream, sylveon: dream,
 	meowstic: scene, indeedee: scene, zoroark: scene,
 };
