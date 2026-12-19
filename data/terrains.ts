@@ -89,6 +89,14 @@ function flowerGardenStage(stage: number): TerrainData {
 				}
 				return this.chainModify(modifier);
 			},
+			onModifyDamage(damage, source, target, move) {
+				if (source === target || move.category === 'Status') return;
+				// One field check per target, so two holders never stack their protection.
+				if (target.hasAbilityOrPassive('eternalflower')) return this.chainModify([100 - 4 * stage, 100]);
+				if (target.allies().some(ally => ally.hp && ally.hasAbilityOrPassive('eternalflower'))) {
+					return this.chainModify([100 - 2 * stage, 100]);
+				}
+			},
 			onEffectiveness(typeMod, target, type, move) {
 				if (stage >= 4 && type === 'Grass' && typeMod > 0) return 0;
 			},

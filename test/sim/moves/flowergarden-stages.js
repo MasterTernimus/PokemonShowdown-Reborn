@@ -14,6 +14,55 @@ function setup(stage, move = 'splash', ability = 'No Ability', foe = 'Mew') {
 function stage(n) { battle.field.changeTerrain(`flowergarden${n}`, null, null, true); }
 describe('Flower Garden stage effects and transitions', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
+	describe('Eternal Flower protection', () => {
+		const holder = { species: 'Floette-Eternal', ability: 'Natural Cure', moves: ['splash'] };
+		const mega = { ...holder, species: 'Floette-Mega', ability: 'Ange' };
+		const mon = { species: 'Mew', ability: 'No Ability', moves: ['splash', 'seismictoss'] };
+		function start(team) {
+			const doubles = team.length > 1;
+			battle = common.createBattle({ formatid: doubles ? 'gen9doublesflowergarden' : 'gen9flowergarden' },
+				[team, doubles ? [mon, mon] : [mon]]);
+			battle.makeChoices('team ' + '123'.slice(0, team.length), doubles ? 'team 12' : 'team 1');
+			return battle.p1.active;
+		}
+		function damage(target, move = 'psychic', source = battle.p2.active[0]) {
+			return battle.runEvent('ModifyDamage', source, target, battle.dex.getActiveMove(move), 100);
+		}
+		for (const form of [holder, mega]) {
+			it(form.species + ' protects itself in singles and leaves fixed damage alone', () => {
+				const [p] = start([form]);
+				for (let n = 1; n <= 5; n++) {
+					if (n > 1) stage(n);
+					assert.equal(damage(p, 'tackle'), 100 - 4 * n);
+					assert.equal(damage(p), 100 - 4 * n);
+				}
+				const hp = p.hp;
+				battle.makeChoices('move splash', 'move seismictoss');
+				assert.equal(hp - p.hp, battle.p2.active[0].level);
+			});
+			it(form.species + ' protects each doubles target once and stops on switch-out', () => {
+				const [p, ally] = start([form, mon, mon]);
+				const foe = battle.p2.active[0];
+				for (const n of [1, 2, 3, 4, 5, 3]) {
+					if (n !== 1) stage(n);
+					assert.equal(damage(p, 'surf'), 100 - 4 * n);
+					assert.equal(damage(ally, 'surf'), 100 - 2 * n);
+					assert.equal(damage(foe, 'surf', p), 100);
+					assert.equal(battle.runEvent('ModifySpA', p, foe, battle.dex.getActiveMove('energyball'), 100), 150);
+				}
+				battle.makeChoices('switch 3, move splash', 'move splash, move splash');
+				assert.equal(damage(ally), 100);
+			});
+		}
+		it('uses the holder rate for both partners and switches off when the garden burns', () => {
+			const pair = start([holder, mega]);
+			stage(5);
+			for (const p of pair) assert.equal(damage(p), 80);
+			battle.field.igniteFlowerGarden(pair[0], battle.dex.moves.get('heatwave'));
+			assert.equal(battle.field.terrain, 'burningterrain');
+			for (const p of pair) assert.equal(damage(p), 100);
+		});
+	});
 	for (const [signature, ordinary, gmax, typePower] of [
 		['wisteriamaelstrom', 'energyball', 'gmaxvinelash', [1, 1.1, 1.3, 1.5, 2]],
 		['swarmsnare', 'bugbuzz', 'gmaxbefuddle', [1, 1, 1.5, 2, 2]],

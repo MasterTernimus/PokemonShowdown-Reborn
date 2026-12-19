@@ -3,6 +3,7 @@
   "fields": {
     "flowergarden1": {
       "abilities": [
+        "eternalflower",
         "flowergift",
         "mimicry",
         "riftdancer",
@@ -21,6 +22,7 @@
     },
     "flowergarden2": {
       "abilities": [
+        "eternalflower",
         "harvest",
         "leafguard"
       ],
@@ -32,6 +34,7 @@
     },
     "flowergarden3": {
       "abilities": [
+        "eternalflower",
         "flowerveil"
       ],
       "moves": [
@@ -43,7 +46,8 @@
     },
     "flowergarden4": {
       "abilities": [
-        "chlorophyll"
+        "chlorophyll",
+        "eternalflower"
       ],
       "moves": [
         "ingrain",
@@ -52,7 +56,9 @@
       "items": []
     },
     "flowergarden5": {
-      "abilities": [],
+      "abilities": [
+        "eternalflower"
+      ],
       "moves": [
         "secretpower",
         "terrainpulse",

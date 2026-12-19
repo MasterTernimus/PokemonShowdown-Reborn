@@ -1,3 +1,5 @@
+import { eternalFlowerGardenNote } from './field-guide';
+
 /** Field-specific effects checked against resolved callbacks and their shared delegates. */
 export const CheckedFieldReferences: {
 	[field: string]: { [kind: string]: { [id: string]: string[] } },
@@ -409,6 +411,12 @@ CheckedFieldReferences.dragonsdenterrain.moves = {
 		'Grants a Dragon-type ally three critical-hit stages. The bonus is determined when the cheer begins.',
 	],
 };
+for (let stage = 1; stage <= 5; stage++) {
+	const field = `flowergarden${stage}`;
+	CheckedFieldReferences[field] ||= {};
+	CheckedFieldReferences[field].abilities ||= {};
+	CheckedFieldReferences[field].abilities.eternalflower = [eternalFlowerGardenNote(stage)];
+}
 for (const field of ['forestterrain', 'grassyterrain']) {
 	CheckedFieldReferences[field] ||= {};
 	CheckedFieldReferences[field].moves ||= {};
