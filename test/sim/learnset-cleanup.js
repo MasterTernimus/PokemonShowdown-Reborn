@@ -130,6 +130,8 @@ describe('Custom learnset cleanup', () => {
 		for (const format of Dex.formats.all()) {
 			const problems = TeamValidator.get(format.id).validateSet({ species: 'Kingambit', moves: ['Psyblade'] });
 			assert(problems?.some(message => message.includes("can't learn Psyblade")), format.id);
+			const farigiraf = TeamValidator.get(format.id).validateSet({ species: 'Farigiraf', moves: ['Instruct'] });
+			assert(farigiraf?.some(message => message.includes("can't learn Instruct")), format.id);
 		}
 		const validator = TeamValidator.get('gen9dragonsden');
 		for (const [species, moves] of Object.entries(ApprovedMoveGrants)) {

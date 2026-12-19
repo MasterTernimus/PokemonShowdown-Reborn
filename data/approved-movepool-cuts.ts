@@ -59,6 +59,7 @@ export const ApprovedMovepoolCuts: Record<string, readonly string[]> = {
 	electivire: ['fusionbolt', 'meteormash', 'fusionflare'],
 	escavalier: ['bulletpunch'],
 	espeon: ['aurasphere', 'flashcannon', 'freezingglare', 'psystrike'],
+	farigiraf: ['instruct'],
 	feraligatr: ['aquastep', 'iciclespear', 'razorshell', 'tripledive'],
 	flapple: ['victorydance', 'dragonenergy'],
 	flygon: ['clangingscales'],
