@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "8f238016d21c116a70cb9465ee4ca3bb335d2d86ed094b0240bf042a64782119",
-  "packageManifestSHA256": "76cf9456f690c77375a30060bd6ebe1501244aaf0154b5e00b216a334d955079",
-  "mechanicsSHA256": "f7e662fa06b326ed2932119abe0282c1a8edbe6a81a2c21c8b60e6acd56645d6",
+  "packageEngineRevision": "9f2c671d1e62a6479e4b9f79fa7410359cfc0373e4e2b3197d169b533d249474",
+  "packageManifestSHA256": "18f2f000a1651a56c58d7579331dc58c5e6e6a5be3be72a231af22db2e44806f",
+  "mechanicsSHA256": "51af119cb849e26e7bbb2bb25f2c90b93bf294e776f047b74cf65be1262b48f4",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -15,11 +15,11 @@
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "8c4611a1300fe6dade50ab501b6aa03a488c440cb13af88ba852eb451d3e108a"
+      "sha256": "2dd86e5e667598f592b2b8d790d14f00f36ecaaafbda37847915abea278d8ddf"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "c33747c5e0ce9e6318f9c516a5f350b3126c67cca1f4517a5f2be0dcb1426c6a"
+      "sha256": "89b3757bbbbf41da0def24e926e3092b3a5836b7f2f620ebf45f88c114fe1fd4"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -95,7 +95,7 @@
     },
     {
       "file": "dist/data/approved-signatures.js",
-      "sha256": "157e8e0efda5e84c9d65f71d1ebe8b732c3a4b01b84c980c2843082129dce1e0"
+      "sha256": "1cad9ecf17a8616447aca4e7b2a4d8aa75aa10c7f20ccec97c89d3f349e05d65"
     },
     {
       "file": "dist/data/approved-support-reworks.js",
@@ -367,7 +367,7 @@
     },
     {
       "file": "dist/data/form-signatures.js",
-      "sha256": "8793a4f8faf479a7f22b7e1327dd1678a819ae4eff41a453b24d050626f9da6e"
+      "sha256": "70a3660db85e9dbd5c078a21e5e8d414f5f988c707baf5532e8cf57924ecb3bd"
     },
     {
       "file": "dist/data/formats-data.js",
@@ -555,7 +555,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "eb12944106b7faeca468fc1903e6c6fc4abaf21e2aac93aba60ea27abb2d21ed"
+      "sha256": "4adeda64d72540128888279bcea683adf24d7f3f45ff1ef95f5d6a0b51a010eb"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -839,7 +839,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "db3b5f484b5311cb26831f911d24697573aa59e02522c3503efa8d23ffd2c3b9"
+      "sha256": "ae2d95bdc943b60bcf87fba7463bff001fcc0c2b8078aeaa605c8df29fa07c1a"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1063,7 +1063,7 @@
     },
     {
       "file": "dist/data/signature-passive-data.js",
-      "sha256": "3eee55bb6a690b9468db388b0d388fd72091ed5938ee075f4776e5b2181a4804"
+      "sha256": "376d38482b6163b4ffdfe30b61ce3e87b5dcd205516530051f1adb841d0e16f0"
     },
     {
       "file": "dist/data/signature-pressure.js",
@@ -1091,7 +1091,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "5686f40a1d7dbe919f1a859e23f7ff76cfe5469ea67823e9390f69c89388a12c"
+      "sha256": "70f515b98a2118ffac97262c057dd6207f81f522fd29324b87e36676a25755cf"
     },
     {
       "file": "dist/data/spirit-contracts.js",
@@ -1151,7 +1151,7 @@
     },
     {
       "file": "dist/data/technique-signatures.js",
-      "sha256": "a7795ac860e3cd8481d55811a4e6b9cd303750ef34f1b33ab9d57948c7542fc3"
+      "sha256": "f49a6402ff2f03e426f067fa62916c0458a2932e65a6a40005476c2d0cfd4f72"
     },
     {
       "file": "dist/data/terajuma-poise.js",
@@ -1163,7 +1163,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "c5b1f40e00e48c32da930cbc269571c54d30b6b0a9b9a65a2c1793db18179bb6"
+      "sha256": "aad50911a133a488fc6d06ec5bab235b0f8b902bb44ce8e421cb8a80aa35401a"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1542,7 +1542,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "99c845a392dbc9dd18d4f02886bf3283c43e85f6ef14a37dcb6c9f5975763f78",
+      "sha256": "8d2e787f67fd17ef210c90f841a219ad701f402e40536969ee3968eacb69d76f",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
