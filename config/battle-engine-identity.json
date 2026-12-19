@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "150bfb761fae38f5fd1fc3c79347a1ef52227690946a4bfa51236605ae7bebc0",
-  "packageManifestSHA256": "735d06fe43d84cb389f55956950b26449e099d4b1e7344039c7c7fa81a416e8e",
-  "mechanicsSHA256": "a1343e752cfb7612e2d7b1fd886bca027cdb9ef41e814582fd7462d010d60624",
+  "packageEngineRevision": "ec832d03cb1f2c3825443863dc97413b695604da586ebfa3d065074f9b254640",
+  "packageManifestSHA256": "f02d9c94e3d00843a0c405d2391770ee53c008ead59b348dbf64a3c9d3454b2c",
+  "mechanicsSHA256": "e652b9596d2f2fe28677ee7aea30a6841cfa018b5d90b6557dcca3479bbadfac",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,7 +11,7 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "4e980872b989ba5deb0cba795dd759e58c0ab257f1f197f60659c2a916214487"
+      "sha256": "708367d06b7ab18c31f5700bc70e01541d529f42f9319f8e569b822ef1987ab5"
     },
     {
       "file": "dist/data/ability-components.js",
@@ -211,7 +211,7 @@
     },
     {
       "file": "dist/data/conditions.js",
-      "sha256": "5e7f49709061ec33facff0e45a910b5eec1293f1ba48e2e42fd85ad79f8a9049"
+      "sha256": "6de3f60abf5f015051c9b47ea0347846ff055444a6830b461f991df3b4ecc52a"
     },
     {
       "file": "dist/data/construction-light.js",
@@ -315,7 +315,7 @@
     },
     {
       "file": "dist/data/field-guide-reviewed-reference-data.js",
-      "sha256": "49f6aa9e2954453011a1c59719ed666c4e0ff07780762ac686f57e71eaeb7e68"
+      "sha256": "4915f53717b42f5dae98a1158e98d2f8dd2e020c38126490c80d4948b34d6929"
     },
     {
       "file": "dist/data/field-guide.js",
@@ -803,7 +803,7 @@
     },
     {
       "file": "dist/data/nov18-roster.js",
-      "sha256": "9f3e2d2bad2642be2e73c0bf3c7778277e48e7162204b9be03c10e6290b8bfa9"
+      "sha256": "70f1eecf09716b4c58ff525b0b8ba9b7b060ba569dfeec52f48a97b974d00791"
     },
     {
       "file": "dist/data/november-roster.js",
@@ -823,7 +823,7 @@
     },
     {
       "file": "dist/data/passive-ability-cleanup.js",
-      "sha256": "3b631fc1965037cf3e54f9c6efd091242b90f88f81dbba2de845b767468089aa"
+      "sha256": "783dc537167e121d046a71b230a6ff84df0e5a3b5dfa8276161c6b4aa9908bf1"
     },
     {
       "file": "dist/data/passive-cleanup-approved.js",
@@ -839,7 +839,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "a0622c89e9ba0544c6f0755295e9a7d540764721f9d62da7f01f3b6264657a11"
+      "sha256": "ee9f6c8024bc4864001b8b4b493a1be51274da367924222524302d2d90732737"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1091,7 +1091,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "a53e23a9579a1d83f645b992f452b08b9fdf3a0d5b4d033de32fcb05d47309b7"
+      "sha256": "586acc799b258219e36ff5f71d7846a3ce052c5744b1ee4e36dc85ab4fd621ca"
     },
     {
       "file": "dist/data/spirit-contracts.js",
@@ -1163,7 +1163,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "aad50911a133a488fc6d06ec5bab235b0f8b902bb44ce8e421cb8a80aa35401a"
+      "sha256": "adf2879b7ec04aa1a6ce6edea7727fb4dc64cb0e8d704fc663102bdd206a5a1f"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1542,7 +1542,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "8d2e787f67fd17ef210c90f841a219ad701f402e40536969ee3968eacb69d76f",
+      "sha256": "51f5948b61d72a9da06f18dda57d46542f006031dcf1b72e56e025e73cd3b903",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
