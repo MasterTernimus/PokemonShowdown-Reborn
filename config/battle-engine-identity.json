@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "f96ce936c7eb30616949716a1249ca7445bc73b8a2510d0042064e07c46e4469",
-  "packageManifestSHA256": "6c5f27a940dc6bddbdcd089f2799fed805191285f313b060cbee12e96f1656de",
-  "mechanicsSHA256": "cea7f93d5b8b00e84836eb85623d3772b74234efdf6ddf245cb4ae6c6ffdd5fe",
+  "packageEngineRevision": "18045093b63f45c6e98bc5f5076ce48780f7d1b15f100d841d9a1fdc0e61851a",
+  "packageManifestSHA256": "4041497e7396b0b2d78eecbf29071c1423647d30ba1fbcaba10714b43248179b",
+  "mechanicsSHA256": "38c898887c6ff1a0de7a8b4af34993728b8accef2888bd5ccddcdd1c81f27691",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -15,7 +15,7 @@
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "2dd86e5e667598f592b2b8d790d14f00f36ecaaafbda37847915abea278d8ddf"
+      "sha256": "947fbe0b7adbc607adad97515ffcbb8c69167a561c29a43c2afc6d08ade345bf"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -159,7 +159,7 @@
     },
     {
       "file": "dist/data/borrowed-voices.js",
-      "sha256": "fce046e246505041c1549c059699904f76b01906a168c18ed338a7a7c09d061d"
+      "sha256": "7207df2a24dc0400a5beb3cb6242741cd84c2a554fa152ecc596fef1369e8490"
     },
     {
       "file": "dist/data/burning-rage-display.js",
@@ -863,7 +863,7 @@
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "b9c6a9fcf3ef7cfa6272958778e06b3fdec105253124708e6347d36f01e9a484"
+      "sha256": "890fb0a6c3875d3f3161c7a97fb03a02ea0552859e64fc5d602eedc19cabc895"
     },
     {
       "file": "dist/data/primarina-approved.js",
