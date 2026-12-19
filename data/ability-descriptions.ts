@@ -106,9 +106,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Absorbs Ground for 1/4 HP; heals on Cave/Desert — first Ground absorption clears hazards. Dig clears one Spikes layer per entry.',
 	},
 	mossarmor: {
-		desc: 'Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move. Switching out cures major status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. switching out heals 1/8 max HP only after a Grass attack dealt opposing HP damage on the current or immediately preceding turn, with no intervening action.',
+		desc: 'Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. The first enemy hit that damages HP each turn raises Defense by 1 and heals 1/16 max HP. Both trigger before later hits of a multi-hit move. Switching out cures major status and heals 1/8 max HP only if a status was cured. Bewitched Woods cures status at turn end without this heal. switching out heals 1/8 max HP only after a Grass attack dealt opposing HP damage on the current or immediately preceding turn, with no intervening action.',
 		shortDesc:
-			'Airborne; immune to Ground attacks unless grounded; Opposing attacks heal 1/16 once per use; +1 Defense once per turn; Switching cures status and heals 1/3 HP if cured; Woods cures status each turn.',
+			'Airborne; immune to Ground attacks unless grounded; First enemy hit each turn heals 1/16 and raises Defense; Switching cures status and heals 1/3 HP if cured; Woods cures status each turn.',
 	},
 	stormpower: {
 		desc: 'If Rain Dance or Primordial Sea is active, its Special Attack is multiplied by 1.5 and it loses 1/8 of its max HP at turn end.',
@@ -999,7 +999,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'8-turn Hail/Veil; frostbite and Disable; FFA faint healing; two-turn faint Curse.',
 	},
 	venombastion: {
-		desc: 'Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move. Once per turn, a poisoned foe that damages it loses one stage of its higher offensive stat. No separate Bug power boost, Merciless or Self Sufficient.',
+		desc: 'The first enemy hit that damages HP each turn raises Defense by 1 and heals 1/16 max HP. Both trigger before later hits of a multi-hit move. Once per turn, a poisoned foe that damages it loses one stage of its higher offensive stat. No separate Bug power boost, Merciless or Self Sufficient.',
 		shortDesc:
 			'HP hits heal 1/16 and boost Defense once per turn; poisoned attackers lose their higher offense once per turn.',
 	},
@@ -1361,9 +1361,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: '1.5x Attack; 0.8x physical accuracy.',
 	},
 	hydraheart: {
-		desc: "Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move.",
+		desc: "Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. The first enemy hit that damages HP each turn raises Defense by 1 and heals 1/16 max HP. Both trigger before later hits of a multi-hit move.",
 		shortDesc:
-			'Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; Opposing attacks heal 1/16 once per use; +1 Defense once per turn.',
+			'Damaging moves hit 3x; hits 2/3 at 30%; FFA singles hit all foes at 1.3x; First enemy hit each turn heals 1/16 and raises Defense.',
 	},
 	sweetresonance: {
 		desc: "On entry, it lowers the evasiveness of adjacent opposing Pokemon by 1 stage every time it switches in. Other Pokemon cannot remove its held item. When it is hit by an attack, the attacker is Embargoed for 5 turns. Heals 1/16 max HP each turn. Immune to sandstorm and hail damage. Eligible single-target damaging moves hit three times; multi-hit moves, spread moves outside Free-for-All, charging moves, delayed attacks, Z/Max moves and moves barred from extra hits are excluded. The second and third hits deal 30% damage and retarget the foe's ally if the first target fainted. In Free-for-All battles, single-target moves hit all foes once at 1.3x power; spread moves hit all foes three times, with later hits at 30% power, and full-power spread moves stay full power. Moves have 1.2x power on Dragon's Den. On entry, gives the first adjacent ally Dragon Cheer. Flower Garden entry also lowers foes' Defense and Sp. Def at stage 3+, Attack and Sp. Atk at stage 4+, and Speed and accuracy at stage 5, all by 1; Substitute blocks these entry drops. Misty Terrain entry lowers its own accuracy by 1.",
@@ -2051,9 +2051,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Early Bird + Flying STAB. Fire, Fighting and kick hits build Footwork and can clear Spikes.',
 	},
 	ragingcurrent: {
-		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move. Same-type moves have 1.3x power. Water Veil and its burn immunity are removed.',
+		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. The first enemy hit that damages HP each turn raises Defense by 1 and heals 1/16 max HP. Both trigger before later hits of a multi-hit move. Same-type moves have 1.3x power. Water Veil and its burn immunity are removed.',
 		shortDesc:
-			'Double Speed in rain and water fields; Absorbs Water; rain/water fields heal; Fire, sun and Desert hurt; Opposing attacks heal 1/16 once per use.',
+			'Double Speed in rain and water fields; Absorbs Water; rain/water fields heal; Fire, sun and Desert hurt; First enemy hit each turn heals 1/16.',
 	},
 	toxicbloom: {
 		desc: "Incoming Fire and Ice attacks use half the attacker's offensive stat. Immune to hail damage. Ignores target Defense/Sp. Def/evasion stages when attacking, and attacker Attack/Defense/Sp. Atk/accuracy stages when defending. Reveals opposing Illusions on entry. All moves have 1.1x accuracy.",
@@ -2093,8 +2093,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Ignores redirection; +1 Sp. Atk on specified fields.',
 	},
 	stamina: {
-		desc: 'Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move.',
-		shortDesc: 'Opposing attacks heal 1/16 once per use; +1 Defense once per turn.',
+		desc: 'The first enemy hit that damages HP each turn raises Defense by 1 and heals 1/16 max HP. Both trigger before later hits of a multi-hit move.',
+		shortDesc: 'First enemy hit each turn heals 1/16 and raises Defense.',
 	},
 	static: {
 		desc: 'Contact attackers have a 30% paralysis chance, or 60% on Electric Terrain and Short-Circuit.',
@@ -2573,9 +2573,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Stall; 1.3x after the target acts; last-action attacks bypass Substitute and heal 1/8 once/turn.',
 	},
 	livingtangle: {
-		desc: 'Contact attackers lose 1 Speed stage. Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move.',
+		desc: 'Contact attackers lose 1 Speed stage. The first enemy hit that damages HP each turn raises Defense by 1 and heals 1/16 max HP. Both trigger before later hits of a multi-hit move.',
 		shortDesc:
-			'Contact attackers lose 1 Speed; Opposing attacks heal 1/16 once per use; +1 Defense once per turn — contact slows foes while opposing hits raise Defense and heal.',
+			'Contact attackers lose 1 Speed; First enemy hit each turn heals 1/16 and raises Defense — contact slows foes while opposing hits raise Defense and heal.',
 	},
 	rootrenewal: {
 		desc: "Heals 1/3 max HP on switching out. Switching out also cures one adjacent active ally's major status condition.",
@@ -2613,9 +2613,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'No move recoil except Struggle — once per turn, recoil-move damage lowers the foe’s Speed.',
 	},
 	rootediron: {
-		desc: "Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move. At the end of turns in which it did not attempt a damaging move, it restores 1/16 max HP. Also has this server's Stamina on-hit Defense gain and healing.",
+		desc: "The first enemy hit that damages HP each turn raises Defense by 1 and heals 1/16 max HP. Both trigger before later hits of a multi-hit move. At the end of turns in which it did not attempt a damaging move, it restores 1/16 max HP. Also has this server's Stamina on-hit Defense gain and healing.",
 		shortDesc:
-			'Opposing attacks heal 1/16 once per use; +1 Defense once per turn — heals 1/16 HP on turns when it does not attack.',
+			'First enemy hit each turn heals 1/16 and raises Defense — heals 1/16 HP on turns when it does not attack.',
 	},
 	encorearia: {
 		desc: 'Doubles move secondary-effect chances and removes charging turns. Once per switch-in, successfully applying a move secondary effect creates Safeguard for 5 turns. A blocked secondary does not trigger this effect.',
@@ -3088,7 +3088,7 @@ AbilityDescriptionOverrides.infernaldominion = {
 };
 
 AbilityDescriptionOverrides.hydraulicarmor = {
-	desc: 'Stamina: damaging enemy hits heal 1/16 maximum HP each hit and grant +1 Defense at most once per turn. Water Pulse and Hydro Pump use Defense if its boosted value exceeds Sp. Atk, following local higher-stat move rules; ties keep Sp. Atk. They remain Special, use normal Special attack modifiers, and target Sp. Def.',
+	desc: 'Stamina grants +1 Defense and heals 1/16 max HP on the first damaging enemy hit each turn. Water Pulse and Hydro Pump use Defense if its boosted value exceeds Sp. Atk, following local higher-stat move rules; ties keep Sp. Atk. They remain Special, use normal Special attack modifiers, and target Sp. Def.',
 	shortDesc:
 		'Stamina; Water Pulse and Hydro Pump use the higher boosted Defense or Sp. Atk, remaining Special.',
 };
@@ -3807,7 +3807,7 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: November16BalanceDescriptions.tidaljaw.shortDesc,
 	},
 	ragingcurrent: {
-		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. Each opposing attack that damages HP heals once for 1/16 max HP. The first such hit each turn also raises Defense by 1, before later hits of a multi-hit move. Water Veil and its burn immunity are removed.',
+		desc: 'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. Absorbs Water moves for 1/4 max HP; incoming Fire moves have 1.25x power. Effective rain heals 1/8 HP per turn; sun costs 1/8. Field healing per turn: 1/16 on Underwater, Swamp, Misty or grounded Water Surface; 1/8 when grounded and Poison-type on Murkwater. Corrosive Mist heals Poison types by 1/8 but damages non-Steel others by 1/8. Desert costs 1/8 HP per turn. The first enemy hit that damages HP each turn raises Defense by 1 and heals 1/16 max HP. Both trigger before later hits of a multi-hit move. Water Veil and its burn immunity are removed.',
 		shortDesc: 'Combines the listed abilities.',
 	},
 	emperorsresolve: {
@@ -5016,7 +5016,7 @@ AbilityDescriptionOverrides.adaptivecore = {
 
 AbilityDescriptionOverrides.mossarmor = {
 	shortDesc: 'Stamina + Natural Cure; Grass hits can grant switch-out healing.',
-	desc: 'Stamina heals 1/16 max HP once per opposing attack and raises Defense once per turn. Natural Cure cures status on switching and heals 1/8 max HP if status was cured. Switching out also heals 1/8 max HP after a Grass attack damaged opposing HP on this or the previous turn, with no intervening action. Retains component field effects.',
+	desc: 'Stamina heals 1/16 max HP and raises Defense on the first damaging enemy hit each turn. Natural Cure cures status on switching and heals 1/8 max HP if status was cured. Switching out also heals 1/8 max HP after a Grass attack damaged opposing HP on this or the previous turn, with no intervening action. Retains component field effects.',
 };
 
 AbilityDescriptionOverrides.desertshell = {

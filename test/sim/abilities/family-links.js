@@ -93,17 +93,18 @@ describe('Family interaction battles', () => {
 		assert.equal(ally.hp, 1000);
 		assert.equal(p.side.revisions.count, 2);
 	});
-	it('earns two on every loss, protects at two and stops recurring healing at four', () => {
+	it('earns one per loss and only starts protecting at two', () => {
 		const [p, q, a] = start([hero, armor, ice, plain], undefined, true);
 		const base = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
 		const normal = base();
 		fall(a, q);
-		assert.equal(p.side.revisions.count, 2);
-		assert.equal(base(), Math.round(normal * 0.9));
+		assert.equal(p.side.revisions.count, 1);
+		assert.equal(base(), normal);
 		const b = p.side.pokemon[2];
 		swap(b, 1);
 		fall(b, q);
-		assert.equal(p.side.revisions.count, 4);
+		assert.equal(p.side.revisions.count, 2);
+		assert.equal(base(), Math.round(normal * 0.9));
 		battle.fieldEvent('Residual');
 		assert.equal(p.hp, 1000);
 	});
@@ -136,7 +137,7 @@ describe('Family interaction battles', () => {
 		battle.damage(4000, s, q, Dex.getActiveMove('watergun'));
 		assert.equal(s.hp, 0);
 	});
-	it('Endless Pursuit saves once after cashing out; Sanctuary grants Safeguard', () => {
+	it('Endless Pursuit saves once after cashing out; Sanctuary leaves Safeguard off', () => {
 		const [p, q, a] = start([mon('Endless Pursuit'), armor], undefined, true);
 		revise(p, 5);
 		hit(p, q);
@@ -144,7 +145,7 @@ describe('Family interaction battles', () => {
 		assert.equal(p.hp, 1);
 		revise(a, 3);
 		hit(a, q);
-		assert(a.side.sideConditions.safeguard);
+		assert(!a.side.sideConditions.safeguard);
 		battle.damage(4000, p, q, Dex.getActiveMove('tackle'));
 		assert.equal(p.hp, 0);
 	});

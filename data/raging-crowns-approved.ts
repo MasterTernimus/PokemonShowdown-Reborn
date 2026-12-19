@@ -352,7 +352,7 @@ export const RagingCrownDescriptions = {
 	},
 	wrathshield: {
 		shortDesc: 'Bulletproof + Stamina + Friend Guard; 20% less attack damage.',
-		desc: 'Immune to bullet, pulse and Mega Launcher-boosted moves; takes 20% less attack damage. Stamina heals 1/16 maximum HP once per opposing HP-damaging attack and raises Defense once per turn on the first such hit. Friend Guard reduces allies attack damage by 25%, not the holder. Entry grants +1 Sp. Def on Cold Eclipse, New World, Starlight Arena or Fairy Tale. Proficient remains separate.',
+		desc: 'Immune to bullet, pulse and Mega Launcher-boosted moves; takes 20% less attack damage. Stamina heals 1/16 max HP and raises Defense on the first damaging enemy hit each turn. Friend Guard reduces allies attack damage by 25%, not the holder. Entry grants +1 Sp. Def on Cold Eclipse, New World, Starlight Arena or Fairy Tale. Proficient remains separate.',
 	},
 	lunardread: {
 		shortDesc: 'Dishearten + Insomnia; Dark and Ghost moves have 1.3x power.',

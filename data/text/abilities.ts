@@ -444,7 +444,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	hydraulicarmor: {
 		name: 'Hydraulic Armor',
-		desc: 'Stamina: damaging enemy hits heal 1/16 maximum HP each hit and grant +1 Defense at most once per turn. Water Pulse and Hydro Pump use Defense if its boosted value exceeds Sp. Atk, following local higher-stat move rules; ties keep Sp. Atk. They remain Special, use normal Special attack modifiers, and target Sp. Def.',
+		desc: 'Stamina grants +1 Defense and heals 1/16 max HP on the first damaging enemy hit each turn. Water Pulse and Hydro Pump use Defense if its boosted value exceeds Sp. Atk, following local higher-stat move rules; ties keep Sp. Atk. They remain Special, use normal Special attack modifiers, and target Sp. Def.',
 		shortDesc:
 			'Stamina; Water Pulse and Hydro Pump use the higher boosted Defense or Sp. Atk, remaining Special.',
 	},
@@ -3948,7 +3948,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	stamina: {
 		name: 'Stamina',
-		shortDesc: 'Enemy hits raise Def and heal 1/16.',
+		shortDesc: 'The first damaging enemy hit each turn raises Def and heals 1/16 HP.',
 	},
 	stancechange: {
 		name: 'Stance Change',

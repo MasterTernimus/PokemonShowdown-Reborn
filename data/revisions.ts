@@ -5,7 +5,7 @@ import { clearEntryHazards } from './dune-carver';
 
 import { markHunt, role, showSmile } from './family-links';
 
-export const rules = ' Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, a foe lowering your stats or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. ' +
+export const rules = ' Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, a foe lowering your stats or a path trigger. Switching paths after combat adds one per turn. Losing a member adds one. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. ' +
 	'1: Attacks never miss. 2: Take 10% less attack damage. 3: Ignore defensive boosts. 4: Foes cannot lower your stats. ' +
 	'5: Perfect Outcome gives your next damaging hit 25% more power, bypasses abilities and screens, and heals you by 1/8 HP. Keep two Revisions. In New World the first payoff clears drops and keeps three. ' +
 	'In Starlight Arena, switching paths after combat clears one negative stage and the first weakness hit grants an extra Revision.';
@@ -16,7 +16,7 @@ export const RevisionText = {
 	},
 	hollowhero: {
 		name: 'Hollow Hero', shortDesc: 'Inner Focus. Each fallen ally gives one priority attack that clears your offensive drops.',
-		desc: 'Inner Focus. Each fallen ally banks +1 priority for one attack. On hit, clear negative Attack and Sp. Atk stages and recover 1/8 HP. Avenging earns one Revision. Perfect Outcome clears drops and raises the higher offense.' + rules,
+		desc: 'Inner Focus. Each fallen ally banks +1 priority for one attack. On hit, clear negative Attack and Sp. Atk stages. Avenging earns one Revision. Perfect Outcome clears drops and raises the higher offense.' + rules,
 	},
 	frozendevotion: {
 		name: 'Frozen Devotion', shortDesc: 'Ice Body. First Ice hit lowers higher offense and shields you. Perfect Outcome sets Veil.',
@@ -28,7 +28,7 @@ export const RevisionText = {
 	},
 	brokensanctuary: {
 		name: 'Broken Sanctuary', shortDesc: 'Battle Armor. Below half HP, take 20% less physical damage. Perfect Outcome clears hazards.',
-		desc: 'Battle Armor. Blocking a crit or crossing below half earns a Revision. Below half HP take another 20% less physical damage. Perfect Outcome clears hazards and sets Safeguard.' + rules,
+		desc: 'Battle Armor. Blocking a crit or crossing below half earns a Revision. Below half HP take another 20% less physical damage. Perfect Outcome clears entry hazards on your side.' + rules,
 	},
 	witchscounsel: {
 		name: "Witch's Counsel", shortDesc: 'Forewarn. Survive the predicted move to earn a Revision and heal the family by 1/8.',
@@ -159,7 +159,7 @@ export function revisionFaint(fallen: Pokemon) {
 	for (const p of fallen.side.pokemon) {
 		if (p !== fallen && p.hp && p.ability === 'hollowhero') p.m.heroTurns = (p.m.heroTurns || 0) + 1;
 	}
-	if (path(fallen)) setCount(fallen.side, history(fallen.side).count + 2);
+	if (path(fallen)) setCount(fallen.side, history(fallen.side).count + 1);
 }
 
 function family(user: Pokemon) {
@@ -249,7 +249,6 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 		break;
 	case 'brokensanctuary':
 		clearEntryHazards(battle, user, 'ability: Broken Sanctuary');
-		user.side.addSideCondition('safeguard', user);
 		break;
 	}
 }
@@ -367,7 +366,6 @@ function addPath(ability: AbilityDataTable[ID]) {
 				user.boosts[stat] = 0;
 				this.add('-setboost', user, stat, 0, '[from] ability: Hollow Hero');
 			}
-			this.heal(user.baseMaxhp / 8, user, user, this.effect);
 		}
 		if (user.ability === 'frozendevotion' && move.type === 'Ice' &&
 			user.m.frostEntry !== user.m.ultraRivalryEntryToken) {

@@ -131,11 +131,13 @@ describe('October Rapidash, Alcremie, royal and Mega Parasect additions', () => 
 			assert.equal(t.boosts.def, -1);
 			assert.equal(t.boosts.spd, -1);
 		});
-	it('Sweet Sanctuary retains local Stamina once-per-move heal and once-turn defense without old Decorate heal', () => {
+	it('Sweet Sanctuary grants one Stamina heal and Defense boost each turn without Decorate healing', () => {
 		const [p, a, q] = setup('Alcremie-Gmax', 'Sweet Sanctuary');
 		p.hp = 500;
 		hit(q, p, 'doublehit', { multihit: 2, damage: 100 });
 		assert.equal(p.hp, 362);
+		hit(q, p, 'tackle', { damage: 100 });
+		assert.equal(p.hp, 262);
 		assert.equal(p.boosts.def, 1);
 		const hp = p.hp;
 		hit(p, a, 'decorate');

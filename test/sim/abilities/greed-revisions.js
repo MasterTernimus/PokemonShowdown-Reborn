@@ -163,18 +163,19 @@ describe('Greed IF and the copy roster', () => {
 		battle.singleEvent('Start', next.getAbility(), next.abilityState, next);
 		assert(next.volatiles.perfectoutcome);
 	});
-	it('banks two for a fallen path and one priority attack per ally', () => {
+	it('banks one for a fallen path and grants priority without revenge healing', () => {
 		const [p, q, ally] = start([hero, pig, bear], undefined, true);
 		ally.faint(q, Dex.moves.get('tackle'));
 		battle.faintMessages();
-		assert.equal(battle.p1.revisions.count, 2);
+		assert.equal(battle.p1.revisions.count, 1);
 		assert.equal(p.m.heroTurns, 1);
 		p.boosts.atk = -2;
 		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), 1);
 		hit(p, q, 'tackle');
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(p.m.heroTurns, 0);
-		assert.equal(p.hp, 1200);
+		assert.equal(p.hp, 1000);
+		assert.equal(battle.p1.revisions.count, 2);
 	});
 	it('blocks a critical hit, clears hazards and ignores no later screens', () => {
 		const [p, q] = start([bear]);
@@ -185,6 +186,7 @@ describe('Greed IF and the copy roster', () => {
 		revise(p, 4);
 		hit(p, q, 'tackle');
 		assert(!p.side.sideConditions.stealthrock);
+		assert(!p.side.sideConditions.safeguard);
 		assert(!hit(p, q, 'tackle').ignoreScreens);
 	});
 	it('uses only Revisions on Alchemist Sight and absorbs once per entry', () => {

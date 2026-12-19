@@ -19961,18 +19961,14 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 242,
 	},
 	stamina: {
-		onDamagingHit(damage, target, source, effect) {
+		onDamagingHit(damage, target, source) {
 			if (skipPassiveComponent(this, this.effectState.target, 'stamina')) return;
 			if (damage <= 0 || !target.hp || !source || target.isAlly(source)) return;
-			const hit = target.getMoveHitData(effect);
-			if (hit.staminaTriggered) return;
-			hit.staminaTriggered = true;
-			if (this.effectState.staminaHitTurn !== this.turn) {
-				this.effectState.staminaHitTurn = this.turn;
-				const before = target.boosts.def;
-				this.boost({ def: 1 }, target, target);
-				if (target.boosts.def > before) target.m.pikeChargeEntry = target.m.ultraRivalryEntryToken;
-			}
+			if (target.m.staminaHitTurn === this.turn) return;
+			target.m.staminaHitTurn = this.turn;
+			const before = target.boosts.def;
+			this.boost({ def: 1 }, target, target);
+			if (target.boosts.def > before) target.m.pikeChargeEntry = target.m.ultraRivalryEntryToken;
 			this.heal(target.baseMaxhp / 16, target, target);
 		},
 		flags: {},

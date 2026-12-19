@@ -5,8 +5,8 @@ import type { ConditionDataTable } from '../sim/dex-conditions';
 export const favorText = {
 	name: 'Divine Favor',
 	shortDesc: 'Inner Focus. Stronger slices ignore defensive boosts. Three blessings ready Heaven’s Verdict.',
-	desc: 'Inner Focus. Slices gain 20% power and ignore defensive boosts. Once each per entry, reduce the first super-effective attack by 25%, heal 1/4 HP when damage drops you below half HP, and cut a foe’s highest boost by one with a slice. ' +
-		'Each earns a blessing, banked through switches. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. ' +
+	desc: 'Inner Focus. Slices gain 20% power and ignore defensive boosts. Take 25% less from the first super-effective attack and heal 1/4 HP the first time damage drops you below half HP each entry. ' +
+		'Each earns a blessing, as does the first slice to hit a boosted foe each entry. Switching keeps blessings. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. ' +
 		'Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
 };
 export const sacredFavorText = {
@@ -80,10 +80,8 @@ function strike(this: Battle, damage: number, foe: Pokemon, holder: Pokemon, mov
 			foe.setBoost(Object.fromEntries(stats.map(stat => [stat, 0])));
 			this.add('-clearpositiveboost', foe, holder, 'ability: Divine Favor');
 		}
-	} else if (foe.hp && stats.length && earn(this, holder, 'judgment')) {
-		const stat = stats.reduce((a, b) => foe.boosts[a] >= foe.boosts[b] ? a : b);
-		foe.setBoost({ [stat]: foe.boosts[stat] - 1 });
-		this.add('-setboost', foe, stat, foe.boosts[stat], '[from] ability: Divine Favor');
+	} else if (stats.length && !holder.m.verdictUsed && (holder.m.divineBlessings || 0) < 3) {
+		earn(this, holder, 'judgment');
 	}
 }
 

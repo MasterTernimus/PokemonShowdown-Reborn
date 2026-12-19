@@ -56,7 +56,7 @@ describe('Divine Favor', () => {
 		q.boosts.def = 2;
 		q.boosts.spe = -1;
 		const firstSlice = hit(p, q, 'slash');
-		assert.equal(q.boosts.atk, 2);
+		assert.equal(q.boosts.atk, 3);
 		assert(p.volatiles.verdictready);
 		hit(p, q, 'swift');
 		assert(p.volatiles.verdictready);
@@ -108,7 +108,7 @@ describe('Divine Favor', () => {
 		assert.equal(p.m.divineBlessings, 1);
 		q.boosts.atk = 2;
 		hit(p, q, 'psychocut');
-		assert.equal(q.boosts.atk, 1);
+		assert.equal(q.boosts.atk, 2);
 		assert(p.volatiles.blessing2);
 	});
 	for (const ability of ['Divine Favor', 'Immutable', 'Sacred Edge']) {
@@ -132,11 +132,11 @@ describe('Divine Favor', () => {
 		hit(p, q, 'slash');
 		assert.equal(p.species.id, 'aegislashblade');
 		assert(p.hasAbility('divinefavor'));
-		assert.equal(q.boosts.atk, 2);
+		assert.equal(q.boosts.atk, 3);
 		hit(p, p, 'kingsshield');
 		assert.equal(p.species.id, 'aegislash');
 		hit(p, q, 'slash');
-		assert.equal(q.boosts.atk, 2);
+		assert.equal(q.boosts.atk, 3);
 		assert.equal(p.m.divineBlessings, 1);
 	});
 	it('cannot earn a second Verdict by switching out after spending it', () => {
@@ -151,7 +151,7 @@ describe('Divine Favor', () => {
 		hit(p, q, 'slash');
 		assert.equal(p.m.divineBlessings, 0);
 		assert(!p.volatiles.verdictready);
-		assert.equal(q.boosts.atk, 1);
+		assert.equal(q.boosts.atk, 2);
 	});
 	it('keeps Competitive exclusive to Y among the Empoleon Megas', () => {
 		const [p, q] = start(2, 'Imperial Ascendant');

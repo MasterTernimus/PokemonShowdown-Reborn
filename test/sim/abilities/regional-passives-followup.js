@@ -84,7 +84,7 @@ describe('Latest approved passive routing and scope preservation', () => {
 		p.hp = p.maxhp - 50;
 		hit(t, p, undefined, { basePower: 1 });
 		assert.equal(p.boosts.def, 1);
-		assert.equal(p.passiveStates.stamina?.staminaHitTurn, battle.turn);
+		assert.equal(p.m.staminaHitTurn, battle.turn);
 		assert.equal(p.abilityState.staminaHitTurn, undefined);
 		p.setAbility('Pressure');
 		hit(t, p, undefined, { basePower: 1 });

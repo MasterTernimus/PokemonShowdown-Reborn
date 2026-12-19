@@ -9,7 +9,7 @@ const rules = ' Bring both to share a book. Each faint adds a page, even while b
 	'Keep three different Memories based on fallen Pokémon’s highest base stats. HP cuts damage by 10% at half HP or less. ' +
 	'Speed gives +20%. Atk or SpA adds 15% damage and Def or SpD cuts 15% in that category. ' +
 	'Only the strongest book, Memory or repeat reduction applies. In doubles, hit the same foe for +1 crit stage on the second partner’s attack. ' +
-	'Losing the last partner fills the book once. New World stores four Memories and two attacks. First faint gives two pages and first Reconstruction keeps one.';
+	'Losing the last partner grants inheritance and the usual pages. New World stores four Memories and two attacks. First faint gives two pages and first Reconstruction keeps one.';
 export const VoiceText = {
 	patchworkheart: {
 		name: 'Patchwork Heart', shortDesc: 'Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.',
@@ -154,9 +154,8 @@ export function voiceFaint(fallen: Pokemon) {
 			if (remaining.length && !living.some(p => selected(p) === selected(fallen))) {
 				b.alone = survivor;
 				if (world) b.permanent = stat;
-				b.pages = 3;
-				voiceLog(remaining[0], ['-message', 'Borrowed Voices filled the book for the survivor!',
-					'[why] The last partner fell. The survivor inherits its partner’s perks.']);
+				voiceLog(remaining[0], ['-message', 'The survivor inherited its partner’s perks!',
+					'[why] Borrowed Voices has ' + String(b.pages) + '/3 pages.']);
 				for (const p of remaining) {
 					p.m.voiceInherited = true;
 					if (survivor === claw) {

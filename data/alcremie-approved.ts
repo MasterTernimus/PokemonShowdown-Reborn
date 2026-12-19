@@ -13,7 +13,7 @@ export const AlcremieDescriptions = {
 	sweetsanctuary: {
 		name: 'Sweet Sanctuary',
 		shortDesc: "Stamina; protects own and allies' Defense/Sp. Def from opposing drops.",
-		desc: 'Full local Stamina: opposing HP hits heal 1/16 max HP; the first each turn also raises Defense by 1. Protects itself and active allies from opposing Defense/Sp. Def drops. Stat resets and self-inflicted drops still apply.',
+		desc: 'Stamina raises Defense by 1 and heals 1/16 max HP on the first damaging enemy hit each turn. Protects itself and active allies from opposing Defense/Sp. Def drops. Stat resets and self-inflicted drops still apply.',
 	},
 };
 export function installAlcremie(abilities: AbilityDataTable) {

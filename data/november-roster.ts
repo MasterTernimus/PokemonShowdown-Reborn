@@ -58,7 +58,7 @@ export const NovemberRosterDescriptions: Record<string, { shortDesc: string, des
 	},
 	territorial: {
 		shortDesc: 'Stamina + Guard Dog.',
-		desc: 'Opposing hits heal 1/16 HP; the first each turn raises Defense. Cannot be forced out; Intimidate raises Attack instead.',
+		desc: 'The first damaging enemy hit each turn heals 1/16 HP and raises Defense. Cannot be forced out; Intimidate raises Attack instead.',
 	},
 	rainrhythm: {
 		shortDesc: 'Damaging sound hits heal 1/16 HP once per turn.',

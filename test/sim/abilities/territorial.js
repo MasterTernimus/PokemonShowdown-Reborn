@@ -43,7 +43,7 @@ describe('Territorial approved rework', () => {
 		assert.equal(holder.hp, 200 - 100 + Math.floor(holder.baseMaxhp / 16));
 		assert.equal(holder.m.territorialDefenseTurn, undefined);
 	});
-	it('accepts special hits, heals successive attacks and resets its boost next turn', () => {
+	it('shares one heal and Defense boost per turn against two different foes', () => {
 		const [holder, foe, , other] = make();
 		holder.hp = 200;
 		hit('watergun', foe, holder);
@@ -51,9 +51,10 @@ describe('Territorial approved rework', () => {
 		const before = holder.hp, move = battle.dex.getActiveMove('tackle');
 		battle.singleEvent('DamagingHit', holder.getAbility(), holder.abilityState, holder, other, move, 1);
 		assert.equal(holder.boosts.def, 1);
-		assert.equal(holder.hp, before + Math.floor(holder.baseMaxhp / 16));
+		assert.equal(holder.hp, before);
 		battle.turn++;
-		hit('tackle', foe, holder);
+		battle.singleEvent('DamagingHit', holder.getAbility(), holder.abilityState, holder, foe, battle.dex.getActiveMove('tackle'), 1);
+		assert.equal(holder.hp, before + Math.floor(holder.baseMaxhp / 16));
 		assert.equal(holder.boosts.def, 2);
 	});
 	it('ignores allied, self, residual and Substitute-only hits', () => {
@@ -68,15 +69,22 @@ describe('Territorial approved rework', () => {
 		assert.equal(holder.hp, hp);
 		assert.equal(holder.boosts.def, 0);
 	});
-	it('uses Stamina ability-state counters across ability replacement and reentry', () => {
+	it('cannot refresh Stamina twice in a turn by replacing its ability or switching', () => {
 		const [holder, foe] = make();
 		const hitOnce = () => battle.singleEvent('DamagingHit', holder.getAbility(), holder.abilityState, holder, foe, battle.dex.getActiveMove('tackle'), 1);
 		holder.hp = 1; hitOnce(); hitOnce();
 		assert.equal(holder.boosts.def, 1);
+		const hp = holder.hp;
 		holder.setAbility('No Ability'); holder.setAbility('Territorial'); hitOnce();
-		assert.equal(holder.boosts.def, 2);
+		assert.equal(holder.hp, hp);
+		assert.equal(holder.boosts.def, 1);
 		battle.actions.switchIn(holder.side.pokemon[2], 0);
 		battle.actions.switchIn(holder, 0); hitOnce();
+		assert.equal(holder.boosts.def, 0);
+		assert.equal(holder.hp, hp);
+		battle.turn++;
+		hitOnce();
+		assert(holder.hp > hp);
 		assert.equal(holder.boosts.def, 1);
 	});
 	it('triggers if later hits break through Substitute and reach HP', () => {

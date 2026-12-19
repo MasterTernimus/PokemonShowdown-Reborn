@@ -140,7 +140,7 @@ describe('Approved Aggron Mimikyu and Aegislash', () => {
 		assert.equal(p.ability, 'ironmountain');
 		assert(!p.side.sideConditions.spikes && !p.side.sideConditions.stealthrock);
 	});
-	it('Stamina heals per hit and raises Defense once per turn without Iron Mountain duplication', () => {
+	it('Stamina heals and raises Defense once per turn without Iron Mountain duplication', () => {
 		const [p, q] = setup('Aggron-Mega', 'Iron Mountain');
 		p.hp = Math.floor(p.maxhp / 2);
 		let heals = 0;
@@ -152,7 +152,7 @@ describe('Approved Aggron Mimikyu and Aegislash', () => {
 		use(q, p, 'tackle');
 		use(q, p, 'tackle');
 		assert.equal(p.boosts.def, 1);
-		assert.equal(heals, 2);
+		assert.equal(heals, 1);
 		assert.equal(Dex.abilities.get('ironmountain').onSourceModifyDamage, undefined);
 	});
 	it('Stamina replaces Hyper Cutter and Brute Force remains', () => {

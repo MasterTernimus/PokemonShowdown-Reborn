@@ -29,10 +29,10 @@ describe('Mudsdale and Rhydon approved rework', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		assert.notEqual(battle.p1.active[0], p);
 	});
-	it('Stamina heals each HP hit and raises Defense once regardless of selected ability', () => {
+	it('Stamina heals and raises Defense once per turn regardless of selected ability', () => {
 		const [p, q] = setup(); p.hp = 2000;
 		for (let i = 0; i < 2; i++) battle.actions.useMove(Object.assign(Dex.getActiveMove('tackle'), { damage: 100 }), q, { target: p });
-		assert.equal(p.boosts.def, 1); assert.equal(p.hp, 2300);
+		assert.equal(p.boosts.def, 1); assert.equal(p.hp, 2050);
 	});
 	it('Surefoot boosts only Ground damage while Defense is positive and respects opposing Defense', () => {
 		const [p, q] = setup('Mudsdale', 'Surefoot');

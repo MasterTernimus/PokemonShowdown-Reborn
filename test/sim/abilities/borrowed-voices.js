@@ -378,7 +378,8 @@ describe('Borrowed Voices', () => {
 			assert.equal(p.side.voices.pages, 1);
 			swap(p.side.pokemon[2], 1);
 			fall(p.side.active[1]);
-			assert.equal(p.side.voices.pages, 3);
+			assert.equal(p.side.voices.pages, 2);
+			assert(p.m.voiceInherited);
 			assert.equal(p.hp, 1200);
 			if (leader === heart) {
 				assert(p.hasAbility('longreach') && p.hasAbility('sniper'));

@@ -5,7 +5,7 @@ export const ApprovedReworkDescriptions = {
 		name: 'Venom Bastion',
 		shortDesc:
 			'Stamina + Bug STAB; once per entry, Poison/Steel hits block a poisoned foe’s healing for 2 turns.',
-		desc: 'Stamina: each opposing HP-damaging attack heals once for 1/16 max HP; the first each turn also gives +1 Defense. Bug moves receive STAB, without changing typing or stacking with Bug STAB. Once per entry, Poison/Steel HP damage to an already-poisoned surviving foe blocks healing through the next turn. Only a newly applied Heal Block spends the use.',
+		desc: 'Stamina raises Defense by 1 and heals 1/16 max HP on the first damaging enemy hit each turn. Bug moves receive STAB, without changing typing or stacking with Bug STAB. Once per entry, Poison/Steel HP damage to an already-poisoned surviving foe blocks healing through the next turn. Only a newly applied Heal Block spends the use.',
 	},
 	rollingfortress: {
 		name: 'Rolling Fortress',

@@ -303,8 +303,8 @@ export const OrdinaryDescriptions: { [id: string]: { shortDesc: string, desc: st
 	},
 	rootediron: {
 		shortDesc:
-			'Stamina: each opposing HP-damaging attack heals once for 1/16; first hit each turn gives +1 Defense.',
-		desc: ' Each opposing attack that damages HP heals once for 1/16 base max HP. The first such hit each turn gives +1 Defense before later multihit strikes.',
+			'Stamina. First damaging enemy hit each turn gives +1 Defense and heals 1/16 HP.',
+		desc: ' The first damaging enemy hit each turn gives +1 Defense and heals 1/16 base max HP before later hits.',
 	},
 	marshconduit: {
 		shortDesc: 'Water Absorb.',
@@ -324,7 +324,7 @@ export const OrdinaryDescriptions: { [id: string]: { shortDesc: string, desc: st
 	},
 	hydraheart: {
 		shortDesc: 'Stamina + Hydra Bond.',
-		desc: 'Each opposing attack that damages HP heals once for 1/16 base max HP; the first such hit each turn gives +1 Defense. Full local Hydra Bond has its multihit, Free-for-All and field effects.',
+		desc: 'The first damaging enemy hit each turn gives +1 Defense and heals 1/16 base max HP. Full local Hydra Bond has its multihit, Free-for-All and field effects.',
 	},
 	curseddoll: {
 		shortDesc: November16BalanceDescriptions.curseddoll.shortDesc,
