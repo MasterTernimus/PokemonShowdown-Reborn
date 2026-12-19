@@ -4779,8 +4779,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	predator: {
 		name: 'Predator',
-		desc: "Stat changes this Pokemon receives are inverted, except those from Z-Power effects. If the target has not moved yet or just switched in, this Pokemon's attacks deal 1.3x damage. Attacks deal 1.5x damage to targets with Neutralization or Royal Decree.",
-		shortDesc: 'Has Contrary; boosts attacks into slower/new targets; 1.5x into authority abilities.',
+		desc: "Reverses stat changes except Z-Power. Raptor's Grip traps the first foe hit by a Flying attack each entry through the end of the next turn.",
+		shortDesc: 'Contrary. First Flying hit each entry traps one foe through next turn.',
 	},
 	royalarmament: {
 		name: 'Royal Armament',

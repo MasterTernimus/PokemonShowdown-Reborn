@@ -54,14 +54,14 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 			assert.deepEqual(q.getPassives(), ['synchronize']);
 		});
 	}
-	it('Contrary reverses changes once while Predator retains its power and no Ultra additions', () => {
+	it('Contrary reverses changes once while Predator grants no power bonus', () => {
 		const [p, q] = setup('Staraptor-Mega');
 		battle.boost({ atk: -1 }, p, p);
 		assert.equal(p.boosts.atk, 1);
 		q.newlySwitched = true;
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 130);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
 		battle.field.terrain = 'mountainterrain';
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 150);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
 		assert(!p.hasAbility('ultraego'));
 		assert(!p.hasAbility('ultrainstinct'));
 		p.setAbility('Contrary');

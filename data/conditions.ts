@@ -1267,6 +1267,20 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		name: 'Void Hex Spent',
 		noCopy: true,
 	},
+	raptorsgrip: {
+		name: "Raptor's Grip",
+		noCopy: true,
+		duration: 2,
+		onStart(target, source) {
+			if (!target.runStatusImmunity('trapped') || target.hasItem('shedshell')) return false;
+			this.add('-activate', target, 'trapped', '[from] ability: Predator', `[of] ${source}`);
+			this.add('-message', `Raptor's Grip trapped ${target.name} through the end of the next turn!`);
+		},
+		onTrapPokemon(pokemon) {
+			pokemon.tryTrap();
+		},
+		onResidualOrder: 100,
+	},
 	apexflytraptrapped: {
 		name: 'Apex Flytrap Trapped',
 		duration: 2,

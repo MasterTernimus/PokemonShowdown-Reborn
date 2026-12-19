@@ -47,23 +47,66 @@ describe('Final approved Predator Aura Precision and Entrenched designs', () => 
 	});
 	for (const field of ['', 'mountainterrain', 'snowymountainterrain', 'rockyterrain', 'fairytaleterrain', 'dragonsdenterrain', 'bigtopterrain']) {
 		for (const ability of ['No Ability', 'Neutralization', 'Royal Decree', 'Empress', 'Ultra Ego', 'Ultra Instinct']) {
-			it(`caps Predator against ${ability} on ${field || 'no field'} without stacking timing and matchup bonuses`, () => {
+			it(`keeps Predator at normal power against ${ability} on ${field || 'no field'}`, () => {
 				const [p, q] = setup('Mew', 'Predator', ability);
 				battle.field.terrain = field;
 				q.newlySwitched = true;
-				const rocky = ['mountainterrain', 'snowymountainterrain', 'rockyterrain'].includes(field);
-				const expected = ['Neutralization', 'Royal Decree', 'Empress'].includes(ability) || rocky ? 150 : 130;
-				assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), expected);
+				assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
 			});
 		}
-		it(`requires switching or a pending action for ordinary Predator power on ${field || 'no field'}`, () => {
+		it(`keeps Predator at normal power regardless of turn order on ${field || 'no field'}`, () => {
 			const [p, q] = setup('Mew', 'Predator', 'No Ability');
 			battle.field.terrain = field;
 			battle.queue.willMove = () => null;
 			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
 			battle.queue.willMove = target => target === q ? { pokemon: q } : null;
-			const expected = ['mountainterrain', 'snowymountainterrain', 'rockyterrain'].includes(field) ? 150 : 130;
-			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), expected);
+			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
+		});
+	}
+	function fly(p, q, move = 'gust') {
+		battle.actions.useMove(Object.assign(Dex.getActiveMove(move), { accuracy: true, willCrit: false }), p, { target: q });
+		battle.clearActiveMove();
+	}
+	it('traps only through the following turn and rearms on a fresh entry', () => {
+		const [p, q] = setup('Staraptor-Mega', 'Predator', 'No Ability');
+		fly(p, q, 'tackle');
+		assert(!q.volatiles.raptorsgrip);
+		q.addVolatile('protect');
+		fly(p, q);
+		assert(!q.volatiles.raptorsgrip);
+		q.removeVolatile('protect');
+		fly(p, q);
+		assert(q.volatiles.raptorsgrip);
+		battle.makeChoices('move splash', 'move splash');
+		assert(q.trapped);
+		assert(battle.p2.activeRequest.active[0].trapped);
+		fly(p, q);
+		battle.makeChoices('move splash', 'move splash');
+		assert(!q.trapped && !q.volatiles.raptorsgrip);
+		fly(p, q);
+		assert(!q.volatiles.raptorsgrip);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		fly(p, q);
+		assert(q.volatiles.raptorsgrip);
+	});
+	it('traps just one foe from a spread Flying attack', () => {
+		const [p, q] = setup('Staraptor-Mega', 'Predator', 'No Ability', true);
+		fly(p, q, 'aircutter');
+		assert(battle.p2.active.every(foe => foe.hp < 1200));
+		assert.equal(battle.p2.active.filter(foe => foe.volatiles.raptorsgrip).length, 1);
+	});
+	for (const escape of ['Ghost', 'Shed Shell']) {
+		it(`respects ${escape} and spends the first hit`, () => {
+			const [p, q] = setup('Staraptor-Mega', 'Predator', 'No Ability');
+			if (escape === 'Ghost') q.setType('Ghost');
+			else q.setItem('shedshell');
+			fly(p, q);
+			assert(!q.volatiles.raptorsgrip);
+			q.setType('Normal');
+			q.setItem('');
+			fly(p, q);
+			assert(!q.volatiles.raptorsgrip);
 		});
 	}
 	it('keeps per-target results separate for a shared spread move', () => {
@@ -71,7 +114,7 @@ describe('Final approved Predator Aura Precision and Entrenched designs', () => 
 		other.newlySwitched = false;
 		q.newlySwitched = true;
 		const move = Dex.getActiveMove('earthquake');
-		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 130);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100);
 		assert.equal(battle.runEvent('BasePower', p, other, move, 100), 100);
 		assert(!move.ignoreAbility && !move.ignoreDefensive && !move.ignorePositiveDefensive);
 	});

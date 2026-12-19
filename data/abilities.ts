@@ -16235,21 +16235,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				boost[i]! *= -1;
 			}
 		},
-		onBasePower(basePower, pokemon, target, move) {
-			if (
-				target.hasAbility('neutralization') ||
-				(target.hasAbility(['royaldecree', 'empress']) &&
-					!this.getAllActive().some(activePokemon => activePokemon.hasAbility('neutralization')))
-			) {
-				this.debug('Predator anti-authority boost');
-				return this.chainModify(1.5);
-			}
-			if (target.newlySwitched || this.queue.willMove(target)) {
-				this.debug('Predator damage boost');
-				if (this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'rockyterrain']))
-					return this.chainModify(1.5);
-				return this.chainModify(1.3);
-			}
+		onSourceAfterDamageApplied(damage, foe, holder, move) {
+			if (damage <= 0 || !holder.hp || holder.isAlly(foe) || move.effectType !== 'Move' ||
+				move.category === 'Status' || move.flags.futuremove || !this.movehasType(move, 'Flying') ||
+				holder.m.raptorGripEntry === holder.m.ultraRivalryEntryToken) return;
+			holder.m.raptorGripEntry = holder.m.ultraRivalryEntryToken;
+			if (foe.hp) foe.addVolatile('raptorsgrip', holder, this.effect);
 		},
 		flags: {},
 		name: 'Predator',
@@ -20869,6 +20860,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	technician: {
 		onBasePowerPriority: 30,
 		onBasePower(basePower, attacker, defender, move) {
+			if (move.multihit && attacker.species.id === 'ambipom' && attacker.getPassives().includes('skilllink')) return;
 			let minimum = 60;
 			if (this.field.isTerrain('factoryterrain')) {
 				minimum = 80;

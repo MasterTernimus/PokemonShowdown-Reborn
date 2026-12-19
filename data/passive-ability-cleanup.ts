@@ -685,8 +685,8 @@ Object.assign(SharedPassiveComponents, {
 Object.assign(SharedPassiveAbilityDescriptions, {
 	predator: {
 		passive: 'contrary',
-		shortDesc: 'Conditional power against newly switched, pending-action and authority foes.',
-		desc: 'Has its conditional power and field bonuses.',
+		desc: "Raptor's Grip traps the first foe hit by a Flying attack each entry through the end of the next turn.",
+		shortDesc: 'First Flying hit each entry traps one foe through next turn.',
 	},
 	nighthunt: {
 		passive: 'strongjaw',
@@ -747,8 +747,8 @@ SharedPassiveAbilityDescriptions.auramaster = {
 };
 SharedPassiveAbilityDescriptions.predator = {
 	passive: 'contrary',
-	shortDesc: '1.3x power against fresh or pending foes. Up to 1.5x on rocky fields or against authority.',
-	desc: 'Attacks have 1.3x power against a foe that just switched in or still has a move queued, rising to 1.5x on Mountain, Snowy Mountain and Rocky. Against Neutralization, or Royal Decree or Empress while Neutralization is absent, attacks have 1.5x power. Only the highest bonus applies.',
+	desc: "Raptor's Grip traps the first foe hit by a Flying attack each entry through the end of the next turn.",
+	shortDesc: 'First Flying hit each entry traps one foe through next turn.',
 };
 // Approved Kalos/Alola recipients; unrelated holders retain their original packages.
 Object.assign(SharedPassiveComponents, {

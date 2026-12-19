@@ -1675,8 +1675,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Status moves gain +1 priority; Dark foes usually block them.',
 	},
 	predator: {
-		desc: 'Stat changes it receives are inverted, except those from Z-Power effects. If the target has not moved yet or just switched in, its attacks deal 1.3x damage. Attacks deal 1.5x damage to targets with Neutralization or Royal Decree.',
-		shortDesc: 'Has Contrary; boosts attacks into slower/new targets; 1.5x into authority abilities.',
+		desc: "Reverses stat changes except Z-Power. Raptor's Grip traps the first foe hit by a Flying attack each entry through the end of the next turn.",
+		shortDesc: 'Contrary. First Flying hit each entry traps one foe through next turn.',
 	},
 	royalarmament: {
 		desc: 'Steel moves receive STAB. Drill and horn moves have 1.5x power, or 2x on Rocky, Mountain, Snowy Mountain, Cave and Volcanic, where they also bypass protection.',
@@ -2174,7 +2174,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Contact attackers lose 1 Speed.',
 	},
 	technician: {
-		desc: 'Moves with effective power of 60 or less have 1.5x power; the threshold is 80 on Factory Field.',
+		desc: 'Moves up to 60 power (80 on Factory) gain 1.5x power. On Ambipom this does not stack with Skill Link.',
 		shortDesc: '1.5x power for moves at 60 power or less (80 on Factory).',
 	},
 	telepathy: {
@@ -4243,8 +4243,8 @@ AbilityDescriptionOverrides.auraguard = {
 };
 AbilityDescriptionOverrides.auraprecision = AuraPrecisionDescription;
 AbilityDescriptionOverrides.predator = {
-	shortDesc: 'Reverses stat changes; boosted damage against authority users and fresh foes.',
-	desc: 'Reverses received stat-stage changes without stacking with Contrary. Attacks have 1.3x power against a foe that just switched in or still has a move queued, rising to 1.5x on Mountain, Snowy Mountain and Rocky. Against Neutralization, or Royal Decree or Empress while Neutralization is absent, attacks have 1.5x power. Only the highest bonus applies.',
+	desc: "Reverses stat changes except Z-Power. Raptor's Grip traps the first foe hit by a Flying attack each entry through the end of the next turn.",
+	shortDesc: 'Contrary. First Flying hit each entry traps one foe through next turn.',
 };
 AbilityDescriptionOverrides.divinemockery = {
 	shortDesc: 'Hydra Bond, Mold Breaker and extra Water STAB.',

@@ -14,7 +14,7 @@ describe('Four approved composite removals', () => {
 		battle.randomChance = (n, d) => n >= d;
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('Ambipom only gains Technician on top of Skill Link when selected', () => {
+	it('Ambipom uses Skill Link on multi-hit moves and Technician on weak single hits', () => {
 		const [p, t] = setup('Scrappy', 'Ambipom'),
 			m = battle.dex.getActiveMove('tailslap');
 		battle.runEvent('ModifyMove', p, t, m, m);
@@ -23,7 +23,7 @@ describe('Four approved composite removals', () => {
 		const punch = battle.dex.getActiveMove('machpunch');
 		assert.equal(battle.runEvent('BasePower', p, t, punch, 40), 40);
 		p.setAbility('Technician');
-		assert.equal(battle.runEvent('BasePower', p, t, m, 40), 90);
+		assert.equal(battle.runEvent('BasePower', p, t, m, 40), 60);
 		assert.equal(battle.runEvent('BasePower', p, t, punch, 40), 60);
 		battle.field.terrain = 'factoryterrain';
 		assert.equal(battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('tackle'), 70), 105);
