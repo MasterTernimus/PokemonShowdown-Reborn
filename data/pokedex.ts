@@ -26059,7 +26059,7 @@ for (const [id, slot, ability] of [
 	['oranguru', 'H', "Witch's Counsel"], ['noctowl', 'H', "Witch's Counsel"], ['hypno', 'H', "Witch's Counsel"],
 	['sirfetchd', '0', 'Hollow Hero'], ['mudsdale', '1', 'Broken Sanctuary'],
 	['lickilicky', '0', 'Memory Feast'], ['drifblim', '0', 'Shared Anguish'], ['muk', '1', 'Mutable Flesh'],
-	['escavalier', '1', 'Divine Favor'], ['falinks', '0', 'Divine Favor'],
+	['escavalier', '1', 'Divine Favor'], ['escavalier', 'S', 'Hollow Hero'], ['falinks', '0', 'Divine Favor'],
 	['kangaskhan', '1', 'Unconditional Love'], ['mrmime', '0', 'Unconditional Love'],
 	['forretress', 'H', 'Perfect Construction'],
 ] as const) {

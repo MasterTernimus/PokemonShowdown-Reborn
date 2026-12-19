@@ -28,6 +28,17 @@ describe('Greed IF and the copy roster', () => {
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
 
+	it('keeps Escavalier’s three ordinary abilities and offers Hollow Hero as an event choice', () => {
+		assert.deepEqual(Dex.species.get('escavalier').abilities, {
+			0: 'Dual Wield', 1: 'Divine Favor', H: 'Ruined Sky', S: 'Hollow Hero',
+		});
+		for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
+			const validator = TeamValidator.get(format + '@@@Obtainable Abilities, Obtainable Moves');
+			const team = [mon('Escavalier', 'Hollow Hero', ['xscissor']), mon('Espeon', 'Empty Library', ['psychic'])];
+			assert.equal(validator.validateTeam(team), null);
+		}
+	});
+
 	it('identifies all Hollow Paradise paths, including the Empty Library composite', () => {
 		for (const id of [
 			'tomeofavarice', 'witchscounsel', 'endlesspursuit', 'hollowhero',
