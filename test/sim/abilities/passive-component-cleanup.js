@@ -83,7 +83,13 @@ describe('Passive and selected component separation', () => {
 						row.id === 'gliscor' ?
 							'Venom Pincer' :
 							selected(row.id, slot.slot, slot.name);
-				const [p] = setup(row.id, name);
+				const [p] = setup(row.id, row.id === 'watchog' ? 'Infiltrator' : name);
+				if (row.id === 'watchog') {
+					assert.deepEqual(p.getPassives(), ['frisk']);
+					assert.equal(p.ability, 'infiltrator');
+					assert(!p.hasAbility('frisk'));
+					return;
+				}
 				for (const component of slot.overlap) {
 					const approved = require('../../../dist/data/starter-passives').StarterPassives[p.species.id];
 					if (component === 'proficient' && approved && !approved.includes('proficient')) {

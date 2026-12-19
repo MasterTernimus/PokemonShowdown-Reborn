@@ -6122,7 +6122,7 @@ AbilitiesText.alchemistsight.desc = (AbilitiesText.alchemistsight.desc || '') +
 	' Includes Empty Library. ' + RevisionText.emptylibrary.desc;
 import { EchoText } from '../echo-abilities';
 Object.assign(AbilitiesText, EchoText);
-import { VoiceText } from '../borrowed-voices';
+import { VoiceText, voiceSummaries } from '../borrowed-voices';
 Object.assign(AbilitiesText, VoiceText);
 AbilitiesText.ironvise.shortDesc = 'Tough Claws + Decoy Pincers + Perfect Construction.';
 AbilitiesText.ironvise.desc = 'Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. ' +
@@ -6152,6 +6152,6 @@ for (const [id, part] of [
 ] as const) {
 	const entry = AbilitiesText[id];
 	const effect = AbilitiesText[part];
-	entry.shortDesc = (entry.shortDesc || '') + ' Includes ' + effect.name + '.';
+	entry.shortDesc = voiceSummaries[id] || (entry.shortDesc || '') + ' Includes ' + effect.name + '.';
 	entry.desc = (entry.desc || '') + ' ' + effect.name + ': ' + (effect.desc || effect.shortDesc || '');
 }

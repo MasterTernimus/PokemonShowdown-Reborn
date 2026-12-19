@@ -8,8 +8,10 @@ const identity = { base: 'mimic', name: 'Stolen Identity', ability: 'patchworkhe
 const snipe = { base: 'pinmissile', name: 'Hell’s Snipe', ability: 'crimsonscorpion' };
 export const VoiceSignatures: Record<string, typeof identity> = {
 	banette: identity, porygonz: identity, banettemega: { ...identity, ability: 'cursedmarionette' },
-	ariados: snipe, scolipede: snipe, ariadosmega: { ...snipe, ability: 'silkendecoy' },
+	ariados: snipe, scolipede: snipe, scolipedeazzy: snipe,
+	ariadosmega: { ...snipe, ability: 'silkendecoy' },
 	scolipedemega: { ...snipe, ability: 'venombastion' },
+	scolipedemegaazzy: { ...snipe, ability: 'venombastion' },
 	mimikyu: identity, zoroarkhisui: identity, silvally: identity,
 	drapion: snipe, gliscor: snipe, gliscoralt: snipe,
 };

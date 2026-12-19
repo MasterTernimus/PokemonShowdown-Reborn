@@ -73,9 +73,9 @@ describe('Family field rules', () => {
 			assert(!p.m.voiceSelection);
 		});
 	}
-	for (const species of ['Ariados', 'Ariados-Mega', 'Scolipede-Mega']) {
+	for (const species of ['Ariados', 'Ariados-Mega', 'Scolipede', 'Scolipede-Mega', 'Scolipede-Azzy', 'Scolipede-Mega-Azzy']) {
 		it('does not stack the partner bonus with a crit item for ' + species, () => {
-			const [p, q, ally] = setup([heart, mon(species, species.includes('-') ?
+			const [p, q, ally] = setup([heart, mon(species, species.includes('-Mega') ?
 				Dex.species.get(species).abilities[0] : 'Crimson Scorpion', 'pinmissile')], null, true);
 			hit(p, q, 'tackle');
 			const ratio = () => b.runEvent('ModifyCritRatio', ally, q, Dex.getActiveMove('hellssnipe'), 2);

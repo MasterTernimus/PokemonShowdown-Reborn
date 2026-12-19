@@ -26055,6 +26055,7 @@ for (const [id, slot, ability] of [
 	['furret', 'H', 'Loyal Attendant'], ['tyrantrum', '1', 'Colourless King'],
 	['banette', '0', 'Patchwork Heart'], ['porygonz', 'H', 'Patchwork Heart'],
 	['ariados', '1', 'Crimson Scorpion'], ['scolipede', '1', 'Crimson Scorpion'],
+	['scolipedeazzy', '1', 'Crimson Scorpion'],
 	['oranguru', 'H', "Witch's Counsel"], ['noctowl', 'H', "Witch's Counsel"], ['hypno', 'H', "Witch's Counsel"],
 	['sirfetchd', '0', 'Hollow Hero'], ['mudsdale', '1', 'Broken Sanctuary'],
 	['lickilicky', '0', 'Memory Feast'], ['drifblim', '0', 'Shared Anguish'], ['muk', '1', 'Mutable Flesh'],

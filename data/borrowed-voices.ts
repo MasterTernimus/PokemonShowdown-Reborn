@@ -18,9 +18,10 @@ export const VoiceText = {
 			'Reconstruction steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach.' + rules,
 	},
 	crimsonscorpion: {
-		name: 'Crimson Scorpion', shortDesc: 'Sniper + Long Reach. Bug and Poison STAB. Crit items do not stack with the partner bonus. New World ignores grounded Speed loss with a living Heart. Pin Missile becomes Hell’s Snipe.',
+		name: 'Crimson Scorpion', shortDesc: 'Sniper + Long Reach. Bug and Poison STAB. Pin Missile becomes Hell’s Snipe.',
 		desc: 'Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below ' +
 			'half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. ' +
+			'In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. ' +
 			'Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. ' +
 			'After the last Heart falls, inherit its protection against repeated attacks.' + rules,
 	},
@@ -38,6 +39,11 @@ type VoiceMove = ActiveMove & {
 };
 const heart = 'patchworkheart';
 const claw = 'crimsonscorpion';
+export const voiceSummaries: Record<string, string> = {
+	cursedmarionette: 'Patchwork Heart + Misaligned Stars. Curses foes and deals 30% more to them.',
+	silkendecoy: 'Crimson Scorpion + Swarm + Self Sufficient. Other faints renew the cocoon.',
+	venombastion: 'Crimson Scorpion + Stamina. Poison or Steel hits can block a poisoned foe’s healing.',
+};
 const roles: Record<string, string> = { cursedmarionette: heart, silkendecoy: claw, venombastion: claw };
 export function voiceRole(id: string) {
 	return roles[id] || id;
@@ -356,7 +362,7 @@ export function installVoices(a: AbilityDataTable) {
 		const part = a[role as ID];
 		extend(ability, part);
 		if (ability.shortDesc) {
-			ability.shortDesc += ' Includes ' + part.name + '.';
+			ability.shortDesc = voiceSummaries[id];
 			ability.desc = (ability.desc || '') + ' ' + part.name + ': ' + (part.desc || part.shortDesc || '');
 		}
 	}

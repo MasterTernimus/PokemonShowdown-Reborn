@@ -14419,7 +14419,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				])
 			)
 				modifier += 5;
-			return modifier;
+			// Keep existing move and partner stages when Merciless grants no stronger effect.
+			return Math.max(critRatio, modifier);
 		},
 		flags: {},
 		name: 'Merciless',
