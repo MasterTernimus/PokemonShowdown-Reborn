@@ -68,11 +68,71 @@ describe('Greed IF and the copy roster', () => {
 		p.hp = 600;
 		const move = hit(p, q, 'swift');
 		assert(move.ignoreScreens);
-		assert.equal(p.hp, 1600);
-		assert.equal(battle.p1.pokemon[2].hp, 1600);
+		assert.equal(p.hp, 800);
+		assert.equal(ally.hp, 1200);
+		assert.equal(battle.p1.pokemon[2].hp, 1200);
 		assert.equal(battle.p1.pokemon[3].hp, 1000);
 		assert.equal(battle.p1.revisions.count, 2);
 		assert(!ally.volatiles.perfectoutcome);
+	});
+	for (const doubles of [false, true]) {
+		const mode = doubles ? 'doubles' : 'singles';
+		it('blocks only foe drops at four and five, then releases protection in ' + mode, () => {
+			const [p, q, ally] = start([pig, hero], undefined, doubles);
+			const drop = (source, target, stat) => battle.boost({ [stat]: -1 }, target, source, Dex.moves.get('growl'));
+			revise(p, 3);
+			drop(q, p, 'atk');
+			assert.equal(p.boosts.atk, -1);
+			battle.turn++;
+			revise(p);
+			battle.boost({ atk: -1, spe: -1, def: 1 }, p, q, Dex.moves.get('growl'));
+			assert.equal(p.boosts.atk, -1);
+			assert.equal(p.boosts.spe, 0);
+			assert.equal(p.boosts.def, 1);
+			drop(p, p, 'spa');
+			assert.equal(p.boosts.spa, -1);
+			if (doubles) {
+				drop(q, ally, 'spe');
+				assert.equal(ally.boosts.spe, 0);
+				drop(ally, p, 'spd');
+				assert.equal(p.boosts.spd, -1);
+			}
+			assert.equal(p.side.revisions.count, 4);
+			battle.turn++;
+			revise(p);
+			drop(q, p, 'accuracy');
+			assert.equal(p.boosts.accuracy, 0);
+			battle.fieldEvent('Residual');
+			assert.equal(p.hp, 1000);
+			const move = hit(p, q, 'tackle');
+			assert.equal(battle.runEvent('BasePower', p, q, move, 100), 125);
+			assert.equal(p.side.revisions.count, 2);
+			drop(q, p, 'accuracy');
+			assert.equal(p.boosts.accuracy, -1);
+		});
+		for (const user of [pig, mon('Meowstic-F-Mega', 'Alchemist Sight')]) {
+			it(user.ability + ' heals each family member once on the first Psychic payoff in ' + mode, () => {
+				const [p, q, ally] = start([user, hero, bear, mew], undefined, doubles);
+				ally.hp = 200;
+				revise(p, 5);
+				hit(p, q, 'psychic', { secondaries: null, multihit: 2 });
+				// Alchemist Sight also earns a separate 1/16 heal on its first Fracture charge.
+				assert.equal(p.hp, user === pig ? 1200 : 1300);
+				assert.equal(ally.hp, 400);
+				assert.equal(battle.p1.pokemon[2].hp, 1200);
+				assert.equal(battle.p1.pokemon[3].hp, 1000);
+				assert.equal(p.side.revisions.count, 2);
+				hit(p, q, 'shadowball', { secondaries: null });
+				assert.equal(ally.hp, 400);
+			});
+		}
+	}
+	it('keeps the existing low-HP physical protection on Broken Sanctuary', () => {
+		const [p, q] = start([bear]);
+		const damage = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
+		const above = damage();
+		p.hp = 799;
+		assert.equal(damage(), Math.round(above * 0.8));
 	});
 	it('earns revisions on misses, immunity and protection, and persists on switch', () => {
 		const [p, q, next] = start([hero, pig], [mon('Mew', 'Levitate')]);

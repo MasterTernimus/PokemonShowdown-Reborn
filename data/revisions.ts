@@ -5,8 +5,9 @@ import { clearEntryHazards } from './dune-carver';
 
 import { markHunt, role, showSmile } from './family-links';
 
-export const rules = ' Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, enemy stat loss or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. ' +
-	'1: Never miss. 2: Take 10% less. 3: Ignore defensive boosts. 4: Heal 1/16 each turn. 5: Next damaging hit breaks screens’ protection, bypasses abilities, gains 30% power and heals 1/4 HP. Keep two. With three paths, the first payoff heals the family by 1/8.';
+export const rules = ' Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, a foe lowering your stats or a path trigger. Switching paths after combat adds one per turn. Losing a member adds two. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. ' +
+	'1: Attacks never miss. 2: Take 10% less attack damage. 3: Ignore defensive boosts. 4: Foes cannot lower your stats. ' +
+	'5: Perfect Outcome gives your next damaging hit 25% more power, bypasses abilities and screens, and heals you by 1/8 HP. Keep two Revisions.';
 export const RevisionText = {
 	endlesspursuit: {
 		name: 'Endless Pursuit', shortDesc: 'Sturdy earns 2 Revisions. Counter and Mirror Coat return either category.',
@@ -22,7 +23,7 @@ export const RevisionText = {
 	},
 	emptylibrary: {
 		name: 'Empty Library', shortDesc: 'Telepathy. Absorb Psychic or Ghost once per entry. Hitting with either type helps a teammate.',
-		desc: 'Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and two Revisions. In doubles, a partner on another Hollow Paradise path also takes 20% less from the next attack. First Psychic or Ghost hit each entry gains one and heals the most injured family teammate by 1/8. Perfect Outcome heals the family by 1/4.' + rules,
+		desc: 'Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and two Revisions. In doubles, a partner on another Hollow Paradise path also takes 20% less from the next attack. First Psychic or Ghost hit each entry gains one and heals the most injured family teammate by 1/8. Perfect Outcome heals each other family member by 1/8 HP instead of just the weakest.' + rules,
 	},
 	brokensanctuary: {
 		name: 'Broken Sanctuary', shortDesc: 'Battle Armor. Below half HP, take 20% less physical damage. Perfect Outcome clears hazards.',
@@ -35,7 +36,7 @@ export const RevisionText = {
 };
 const paths: Record<string, string> = { tomeofavarice: 'tomeofavarice', alchemistsight: 'emptylibrary' };
 for (const key of Object.keys(RevisionText)) paths[key] = key;
-type History = { count: number, shared?: boolean, swapTurn?: number, tomeTurn?: number, pairTurn?: number };
+type History = { count: number, swapTurn?: number, tomeTurn?: number, pairTurn?: number };
 type RevisionMove = ActiveMove & {
 	lastWish?: boolean, revisions?: number, perfect?: boolean, fulfilled?: boolean,
 	avenging?: boolean, avenged?: boolean, savedCrit?: Pokemon[],
@@ -176,15 +177,10 @@ function partnerPlan(user: Pokemon, foe: Pokemon) {
 function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 	if (!move.perfect || move.fulfilled) return;
 	move.fulfilled = true;
-	const bank = history(user.side);
 	setCount(user.side, 2);
 	const battle = user.battle;
 	battle.add('-activate', user, 'Perfect Outcome');
-	restore(user, user, 4);
-	if (!bank.shared && new Set(user.side.pokemon.map(path).filter(Boolean)).size >= 3) {
-		bank.shared = true;
-		for (const p of family(user)) restore(p, user, 8);
-	}
+	restore(user, user, 8);
 	const fire = target.side.sideConditions.greatfire;
 	if (fire && --fire.remaining <= 0) target.side.removeSideCondition('greatfire');
 	else if (fire?.shared) showSmile(target.side);
@@ -213,7 +209,7 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 		if (user.side.addSideCondition('auroraveil', user)) user.side.sideConditions.auroraveil.duration = 4;
 		break;
 	case 'emptylibrary':
-		for (const p of family(user)) restore(p, user, 4);
+		for (const p of family(user)) if (p !== user) restore(p, user, 8);
 		break;
 	case 'witchscounsel':
 		for (const p of family(user)) if (p.status) p.cureStatus();
@@ -254,16 +250,23 @@ function addPath(ability: AbilityDataTable[ID]) {
 	};
 	ability.onBasePower = function (power, user, target, move: RevisionMove) {
 		prior.onBasePower?.call(this, power, user, target, move);
-		if (move.perfect) return this.chainModify(1.3);
+		if (move.perfect) return this.chainModify(1.25);
 	};
 	ability.onSourceModifyDamage = function (damage, source, holder, move) {
 		const result = prior.onSourceModifyDamage?.call(this, damage, source, holder, move);
 		if (history(holder.side).count >= 2 && !source.isAlly(holder)) this.chainModify(0.9);
 		return result;
 	};
-	ability.onResidual = function (holder) {
-		prior.onResidual?.call(this, holder);
-		if (holder.hp && history(holder.side).count >= 4) restore(holder, holder, 16);
+	ability.onTryBoost = function (boost, holder, source, effect) {
+		prior.onTryBoost?.call(this, boost, holder, source, effect);
+		if (!source || holder.isAlly(source) || history(holder.side).count < 4) return;
+		let blocked = false;
+		for (const stat of Object.keys(boost) as BoostID[]) {
+			if (boost[stat]! >= 0) continue;
+			delete boost[stat];
+			blocked = true;
+		}
+		if (blocked) this.add('-message', 'Hollow Paradise prevented the stat drop!');
 	};
 	ability.onAfterEachBoost = function (boost, user, source, effect) {
 		prior.onAfterEachBoost?.call(this, boost, user, source, effect);
@@ -296,9 +299,12 @@ function addPath(ability: AbilityDataTable[ID]) {
 			user.m.libraryRead !== user.m.ultraRivalryEntryToken) {
 			user.m.libraryRead = user.m.ultraRivalryEntryToken;
 			revise(user);
-			const ally = family(user).filter(p => p !== user && p.hp < p.maxhp)
-				.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];
-			if (ally) restore(ally, user, 8);
+			// A Perfect Outcome already heals every other member once, including this teammate.
+			if (!move.perfect) {
+				const ally = family(user).filter(p => p !== user && p.hp < p.maxhp)
+					.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];
+				if (ally) restore(ally, user, 8);
+			}
 		}
 		if (move.avenging) revise(user);
 		outcome(user, foe, move);

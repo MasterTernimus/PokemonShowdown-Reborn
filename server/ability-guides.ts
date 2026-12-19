@@ -110,7 +110,10 @@ for (const id of [
 }
 
 const voicePages = 'Each faint adds 1 page. Drain 1/16 of damage at 1. Take 10% less at 2. At 3, spend all pages to heal 1/8 HP instead of draining.';
+const perfectOutcome = 'At 4 Revisions, foes cannot lower your stats. At 5, your next damaging hit gains 25% power, bypasses abilities and screens and heals you by 1/8 HP. Keep two.';
 const points: Record<string, string[]> = {
+	tomeofavarice: [perfectOutcome, 'Perfect Outcome steals boosts. Mega Sableye can use Greed Gospel at four.'],
+	emptylibrary: [perfectOutcome, 'Perfect Outcome also heals each other Hollow Paradise member by 1/8 HP once.'],
 	cursedcollection: [
 		'Faints and successful Disables add one curse. Direct KOs add two. Limitless charges and shields add one.',
 		'At two, take 15% less damage. At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted.',

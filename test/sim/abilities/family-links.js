@@ -74,24 +74,26 @@ describe('Family interaction battles', () => {
 		swap(next);
 		assert.equal(battle.p1.revisions.count, 1);
 	});
-	it('keeps 2 after spending, ignores abilities and grants a one-time shared heal', () => {
+	it('keeps two Revisions and heals only the attacker even with three distinct paths', () => {
 		const [p, q, ally] = start([hero, armor, ice], [mon('Levitate')]);
 		revise(p, 5);
 		p.boosts.def = -1;
 		const first = hit(p, q, 'earthquake');
 		assert(first.ignoreAbility && first.ignoreScreens && first.ignorePositiveDefensive);
 		assert(q.hp < 1000);
-		assert.equal(ally.hp, 1200);
+		assert.equal(p.hp, 1200);
+		assert.equal(ally.hp, 1000);
 		assert.equal(p.boosts.def, 0);
 		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.side.revisions.count, 2);
 		battle.turn++;
 		revise(p, 3);
 		hit(p, q);
-		assert.equal(ally.hp, 1200);
+		assert.equal(p.hp, 1400);
+		assert.equal(ally.hp, 1000);
 		assert.equal(p.side.revisions.count, 2);
 	});
-	it('earns two on every loss, protects at two and recovers at four', () => {
+	it('earns two on every loss, protects at two and stops recurring healing at four', () => {
 		const [p, q, a] = start([hero, armor, ice, plain], undefined, true);
 		const base = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
 		const normal = base();
@@ -103,7 +105,7 @@ describe('Family interaction battles', () => {
 		fall(b, q);
 		assert.equal(p.side.revisions.count, 4);
 		battle.fieldEvent('Residual');
-		assert.equal(p.hp, 1100);
+		assert.equal(p.hp, 1000);
 	});
 	it('Empty Library heals the weakest partner and only reads one offensive page per entry', () => {
 		const [p, q, a] = start([library, hero, armor]);
