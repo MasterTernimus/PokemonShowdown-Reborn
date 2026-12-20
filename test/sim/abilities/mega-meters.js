@@ -76,7 +76,10 @@ describe('Mega Pressure cycles', () => {
 			if (id === 'phalanxform') user.setBoost({ def: -2, spd: 1 });
 			const before = user.hp;
 			hit(move);
-			if (id !== 'adaptivecore') {
+			if (id === 'crushingvenom') {
+				assert(user.volatiles.pincerguard);
+				assert.equal(user.hp, before);
+			} else if (id !== 'adaptivecore') {
 				assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16));
 			}
 			if (!accelerated) {

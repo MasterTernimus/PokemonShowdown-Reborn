@@ -12,8 +12,8 @@ export const EchoText = {
 		desc: 'Base Ledian uses Sp. Def instead of Attack for physical punches if higher. After three successful punching moves, the next punch gets +1 priority. Comet Punch becomes Star Barrage.',
 	},
 	drunkenmaster: {
-		name: 'Drunken Master', shortDesc: 'Own Tempo. Adaptive contact. Foe stat drops arm confusion. Confused foes deal 20% less.',
-		desc: 'Own Tempo. Contact attacks use the higher offense. After an opposing stat drop, the next damaging hit confuses. Confused foes deal 20% less damage. Dizzy Punch becomes Stumbling Fist.',
+		name: 'Drunken Master', shortDesc: 'Scrappy. Adaptive contact. Foe stat drops arm confusion. Confused foes deal 20% less.',
+		desc: 'Scrappy. Contact attacks use the higher offense. After an opposing stat drop, the next damaging hit confuses. Confused foes deal 20% less damage. Dizzy Punch becomes Stumbling Fist.',
 	},
 	emergencybattery: {
 		name: 'Emergency Battery', shortDesc: 'Cheek Pouch. Berries heal adjacent allies by 1/8. Below half HP, recover a Berry once per entry.',
@@ -153,7 +153,7 @@ export function installEchoes(a: AbilityDataTable) {
 		},
 	};
 	a.drunkenmaster = {
-		...a.owntempo, ...EchoText.drunkenmaster, num: 34216, rating: 3,
+		...a.scrappy, ...EchoText.drunkenmaster, num: 34216, rating: 3,
 		onModifyMove(move, user) {
 			if (move.category !== 'Status' && move.flags.contact) adaptive(user, move);
 		},

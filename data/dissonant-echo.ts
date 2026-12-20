@@ -1,3 +1,4 @@
+import { soundPower } from './draft-support';
 import type { AbilityData, AbilityDataTable } from '../sim/dex-abilities';
 export const DissonantEchoDescriptions = {
 	dissonantecho: {
@@ -90,7 +91,7 @@ export function installDissonantEcho(abilities: AbilityDataTable) {
 		flags: {},
 		...shared,
 		onBasePower(basePower, source, target, move) {
-			if (move.category !== 'Status' && move.flags.sound) return this.chainModify(1.2);
+			if (move.category !== 'Status' && move.flags.sound) return soundPower(this, 1.2);
 		},
 	};
 	for (const hook of [

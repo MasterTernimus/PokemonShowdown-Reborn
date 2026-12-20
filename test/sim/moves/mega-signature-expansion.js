@@ -41,7 +41,8 @@ describe('Mega signature move effects', () => {
 		assert.equal(battle.runEvent('BasePower', user, foe, move, 100), 150);
 		battle.field.setTerrain('desertterrain', user);
 		const ref = battle.runEvent('BasePower', ally, foe, move, 100);
-		assert.equal(battle.runEvent('BasePower', user, foe, move, 100), ref);
+		assert.equal(ref, 130);
+		assert.equal(battle.runEvent('BasePower', user, foe, move, 100), 150);
 	});
 	it('targets one foe with Fault Cleave and keeps Earthquake’s Rocky typing and Dune Carver interaction', () => {
 		const { user, ally, foe, other } = start('Garchomp-Mega', 'earthquake');

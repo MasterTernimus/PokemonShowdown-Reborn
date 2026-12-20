@@ -8,8 +8,9 @@ describe('Echo Fiend revised power', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, battle.dex.getActiveMove('hypervoice'), 100), 120);
 		for (const [terrain, power] of [['', 120], ['mountainterrain', 150], ['snowymountainterrain', 150], ['caveterrain', 150], ['volcanicterrain', 150], ['crystalcavernterrain', 150]]) {
 			battle.field.terrain = terrain; const m = battle.dex.getActiveMove('hypervoice');
-			const context = { field: battle.field, dex: battle.dex, chainModify: n => n };
-			assert.equal(p.getAbility().onBasePower.call(context, 100, p, q, m), power / 100, terrain);
+			const context = { event: {}, field: battle.field, dex: battle.dex, chainModify: n => { context.value = n; } };
+			p.getAbility().onBasePower.call(context, 100, p, q, m);
+			assert.equal(context.value, power / 100, terrain);
 		}
 		battle.field.terrain = ''; assert.equal(p.getAbility().onBasePower.call({ field: battle.field, dex: battle.dex, chainModify: n => n }, 100, p, q, battle.dex.getActiveMove('tackle')), undefined);
 	});

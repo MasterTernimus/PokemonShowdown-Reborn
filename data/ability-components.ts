@@ -191,6 +191,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 
 	deserttyrant: ['sandstream'],
 	desertspirit: ['sandstream', 'overcoat'],
+	positivecircuit: ['battery'], negativecircuit: ['battery'], signallight: ['swarm'], guidingbeacon: ['oblivious'],
 	tremor: ['resonanceforce', 'shielddust'],
 	desertshell: ['skilllink', 'sandstream'],
 	riptideclaws: ['swiftswim', 'toughclaws', 'shellarmor', 'moldbreaker'],
@@ -1174,7 +1175,7 @@ Object.assign(AbilityComponents, {
 	crimsonscorpion: ['sniper', 'longreach'],
 	endlesspursuit: ['sturdy', 'misalignedstars'], hollowhero: ['innerfocus'], frozendevotion: ['icebody'],
 	emptylibrary: ['telepathy'], brokensanctuary: ['battlearmor'], witchscounsel: ['forewarn'],
-	unconditionallove: ['infiltrator'], drunkenmaster: ['owntempo'], emergencybattery: ['cheekpouch'],
+	unconditionallove: ['infiltrator'], drunkenmaster: ['scrappy'], emergencybattery: ['cheekpouch'],
 	lastspring: ['naturalcure'], kingscurse: ['mummy'],
 });
 AbilityComponents.alchemistsight.push('emptylibrary');

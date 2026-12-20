@@ -159,10 +159,18 @@ export function installQueuedAbilities(abilities: AbilityDataTable) {
 		};
 		const forme = seasons[pokemon.effectiveWeather()];
 		if (!forme || forme === pokemon.species.id) return;
+		const springAlias = forme === 'sawsbuckspring' && pokemon.species.id === 'sawsbuck';
 		const slot = pokemon.m.seasonalSlot as keyof typeof pokemon.species.abilities | null;
 		const mapped =
 			slot && pokemon.ability === this.dex.abilities.get(pokemon.species.abilities[slot]).id;
 		if (!pokemon.formeChange(forme, this.effect, false, String(slot ?? '0'), '[msg]')) return;
+		if (!springAlias && pokemon.m.seasonRewardEntry !== pokemon.m.ultraRivalryEntryToken) {
+			pokemon.m.seasonRewardEntry = pokemon.m.ultraRivalryEntryToken;
+			if (forme === 'sawsbuckspring') this.heal(pokemon.baseMaxhp / 8, pokemon);
+			if (forme === 'sawsbucksummer' && pokemon.status) pokemon.cureStatus();
+			if (forme === 'sawsbuckautumn') clearDrops(this, pokemon, ['def', 'spd']);
+			if (forme === 'sawsbuckwinter') pokemon.addVolatile('winterguard');
+		}
 		// Persist the chosen season across ordinary switching without replacing external abilities.
 		pokemon.baseSpecies = pokemon.species;
 		pokemon.details = pokemon.getUpdatedDetails();
@@ -570,3 +578,5 @@ export function resolveBurrowAmbush(battle: Battle) {
 		}
 	}
 }
+
+import { clearDrops } from './draft-support';

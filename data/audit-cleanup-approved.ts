@@ -79,10 +79,6 @@ export function installAuditCleanup(abilities: AbilityDataTable) {
 	delete abilities.caverndrake.onModifyMove;
 	delete abilities.plushwhiplash.onSourceModifyDamage;
 	delete abilities.resonanceforce.onModifyMove;
-	abilities.resonanceforce.onAllyBasePower = function (power, source, target, move) {
-		if (this.effect.id === 'resonanceforce' && source === this.effectState.target) return;
-		if (move.flags.sound) return this.chainModify(1.5);
-	};
 	delete abilities.cactuschorus.onAfterMoveSecondarySelf;
 	delete abilities.noblearmor.onDamagingHit;
 	// Ice Body is now only a partial effect here, so retain its recovery explicitly.

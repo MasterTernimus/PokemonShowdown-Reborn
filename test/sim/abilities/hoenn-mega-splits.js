@@ -131,7 +131,7 @@ describe('Approved nine Hoenn Mega passive migrations', () => {
 			const move = Dex.getActiveMove(id);
 			battle.runEvent('ModifyMove', attacker, q, move, move);
 			assert.equal(!!(move.ignoreScreens || move.infiltrates), bypass);
-			assert.equal(battle.runEvent('BasePower', attacker, q, move, 100), move.flags.sound ? 150 : 100);
+			assert.equal(battle.runEvent('BasePower', attacker, q, move, 100), move.flags.sound ? (attacker === p ? 150 : 130) : 100);
 			const screened = battle.runEvent('ModifyDamage', attacker, q, move, 100);
 			assert(bypass ? screened === 100 : screened < 100);
 		}

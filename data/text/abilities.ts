@@ -6155,3 +6155,59 @@ for (const [id, part] of [
 	entry.shortDesc = voiceSummaries[id] || (entry.shortDesc || '') + ' Includes ' + effect.name + '.';
 	entry.desc = (entry.desc || '') + ' ' + effect.name + ': ' + (effect.desc || effect.shortDesc || '');
 }
+
+Object.assign(AbilitiesText, {
+	sleepwalker: {
+		name: 'Sleepwalker', shortDesc: 'Attacks bypass screens. A successful Rapid Spin restores 1/8 HP.',
+	},
+	positivecircuit: {
+		name: 'Positive Circuit', shortDesc: 'Battery. An ally’s Electric hit heals it by 1/16 once per turn. Pairs with Negative Circuit.',
+		desc: 'Battery. Once per turn, an ally damaging a foe with an Electric move heals 1/16 HP. With Negative Circuit active, both take 15% less attack damage and either’s first Electric hit heals both once per turn. Battery applies once.',
+	},
+	negativecircuit: {
+		name: 'Negative Circuit', shortDesc: 'Battery. After an ally is hit, it takes 30% less from the next Electric or Steel hit once per entry.',
+		desc: 'Battery. Once per entry, after a foe damages an ally, that ally takes 30% less from the next Electric or Steel hit. With Positive Circuit active, both take 15% less attack damage and either’s first Electric hit heals both by 1/16 once per turn. Battery applies once.',
+	},
+	signallight: {
+		name: 'Signal Light', shortDesc: 'Swarm. Bug hits lower a foe’s Sp. Atk once per turn. Tail Glow clears the user’s drops.',
+	},
+	guidingbeacon: {
+		name: 'Guiding Beacon', shortDesc: 'Oblivious. Ally support heals 1/16 once per turn. Helping Hand clears offensive drops.',
+	},
+});
+
+for (const [id, shortDesc, extra] of [
+	['scaleshelter', 'Overcoat. Blocks accuracy drops. First hit before Sticky Web deals 25% less. Setting it heals 1/8.',
+		'With Sticky Web known, the first enemy attack before setting it deals 25% less. Setting a fresh web heals 1/8 HP once per entry.'],
+	['miragedrift', 'Overcoat. Sand heals 1/8, boosts Ground by 30% and lets U-turn or Flip Turn clear hazards.',
+		'Once per entry in sand, damaging a foe with U-turn or Flip Turn clears hazards on the user’s side.'],
+	['relicbeam', 'Defense replaces Sp. Atk. Beams, pulses and bullets gain 50%. Longer screens and defensive Rapid Spin.',
+		'Screens last six turns, or eight with Light Clay. Successful Rapid Spin clears Defense and Sp. Def drops.'],
+	['toxicsignature', 'Poison hits set Toxic Spikes. First placement cuts the next attack by 20%. Unnerve.',
+		'The first layer placed this way each entry reduces the next enemy attack by 20%.'],
+	['whiplash', 'Super Luck. Tail moves gain 50% power and avoid contact.', 'Tail moves do not make contact.'],
+	['seasonalstride', 'Overcoat. Weather changes form and Stomp type. First season change each entry gives a perk.',
+		'First change per entry only. Spring heals 1/8, Summer cures status, Autumn clears defense drops and Winter cuts the next attack by 25%.'],
+	['hospitality', 'Entry heals adjacent allies by 1/4. Base Meganium alone heals itself by 1/8.',
+		'If no ally is adjacent, regular Meganium heals 1/8 of its own HP instead.'],
+	['invigorate', 'Team healing +30%. Each turn, 50% to cure each ally and regular Meganium.',
+		'Regular Meganium also rolls for itself.'],
+] as const) {
+	const entry = AbilitiesText[id];
+	entry.shortDesc = shortDesc;
+	entry.desc = (entry.desc || '') + ' ' + extra;
+}
+AbilitiesText.resonanceforce.shortDesc = 'Sound power rises 50% for the user and 30% for allies. Allied sound attacks spare teammates.';
+AbilitiesText.resonanceforce.desc = AbilitiesText.resonanceforce.shortDesc +
+	' Only the strongest sound ability bonus applies. Sound moves keep their normal offensive stat.';
+AbilitiesText.riotamp.shortDesc = 'Galvanize, Volt Absorb and Resonance Force. Sound power +50% for the user, +30% for allies.';
+AbilitiesText.riotamp.desc = AbilitiesText.riotamp.desc?.replace("Its side's sound moves have 1.5x power",
+	'Sound moves gain 50% power for the user or 30% for allies (strongest sound bonus only)');
+AbilitiesText.tremor.desc = AbilitiesText.tremor.desc?.replace('Allied sound attacks have 1.5× power',
+	'Sound attacks gain 50% power for the user or 30% for allies (strongest sound bonus only)');
+AbilitiesText.pollenengine.shortDesc = 'Grass, Poison or powder hits heal the user and allies once per turn. Sun doubles healing.';
+AbilitiesText.pollenengine.desc =
+	AbilitiesText.pollenengine.desc?.replace('damaging Grass move', 'damaging Grass or Poison move');
+AbilitiesText.staticreserve.shortDesc = 'Static. First paralysis caused by Static or a move each entry grants Charge.';
+AbilitiesText.staticreserve.desc =
+	AbilitiesText.staticreserve.desc?.replace('with Static grants', 'with Static or a move grants');

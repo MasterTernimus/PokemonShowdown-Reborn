@@ -70,7 +70,7 @@ export function applyRosterWave2(base: AbilityDataTable) {
 			if (
 				source.isAlly(target) ||
 				this.effectState.healTurn === this.turn ||
-				!(move.flags['powder'] || (move.type === 'Grass' && move.category !== 'Status'))
+				!(move.flags['powder'] || (['Grass', 'Poison'].includes(move.type) && move.category !== 'Status'))
 			)
 				return;
 			this.effectState.healTurn = this.turn;

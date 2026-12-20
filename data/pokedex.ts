@@ -26070,3 +26070,24 @@ for (const id of ['gourgeist', 'gourgeistsmall', 'gourgeistlarge', 'gourgeistsup
 }
 Pokedex.watchog.abilities = { 0: 'Stakeout', 1: 'Infiltrator', H: 'Loyal Attendant' };
 Pokedex.watchog.baseStats = { hp: 75, atk: 100, def: 85, spa: 55, spd: 85, spe: 95 };
+
+// Lower-usage species. Keep regional and Mega stat spreads independent.
+for (const [id, changes] of Object.entries({
+	flygon: { spa: 90 }, grafaiai: { def: 75 }, klawf: { hp: 85, spd: 70 },
+	stonjourner: { spd: 50 }, pincurchin: { hp: 68, spd: 95 },
+	farfetchd: { hp: 77, atk: 105, def: 65, spd: 72, spe: 65 },
+})) Object.assign(Pokedex[id as ID].baseStats!, changes);
+for (const id of ['squawkabilly', 'squawkabillyblue', 'squawkabillyyellow', 'squawkabillywhite'] as const) {
+	Pokedex[id].baseStats = { ...Pokedex[id].baseStats!, hp: 92, def: 61 };
+}
+Pokedex.klawf.abilities = { 0: 'Anger Shell', 1: 'Solid Rock', H: 'Regenerator' };
+Pokedex.stonjourner.abilities = { 0: 'Power Spot', 1: 'Sturdy', H: 'Solid Rock' };
+Pokedex.komala.abilities = { 0: 'Thick Fat', 1: 'Sap Sipper', H: 'Sleepwalker' };
+Pokedex.pincurchin.abilities = { 0: 'Lightning Rod', 1: 'Electric Surge', H: 'Regenerator' };
+Pokedex.farfetchd.abilities = { 0: 'Sharpness', 1: 'Inner Focus', H: 'Defiant' };
+Pokedex.spinda.abilities = { 0: 'Drunken Master', 1: 'Own Tempo', H: 'Contrary' };
+Pokedex.plusle.abilities = { 0: 'Positive Circuit', 1: 'Lightning Rod', H: 'Friend Guard' };
+Pokedex.minun.abilities = { 0: 'Negative Circuit', 1: 'Lightning Rod', H: 'Symbiosis' };
+Pokedex.volbeat.abilities = { 0: 'Battery', 1: 'Signal Light', H: 'Prankster' };
+Pokedex.illumise.abilities = { 0: 'Guiding Beacon', 1: 'Tinted Lens', H: 'Prankster' };
+Pokedex.carbink.abilities = { 0: 'Arcane Chamber', 1: 'Sturdy', H: 'Filter' };

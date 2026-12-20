@@ -1408,6 +1408,8 @@ SpeciesPassives.weavile = Object.freeze(['pressure']);
 SpeciesPassives.scrafty = Object.freeze(['gangleader']);
 ThematicPassiveIds.add('gangleader');
 for (const [id, passive] of Object.entries({
+	klawf: 'shellarmor', stonjourner: 'rockypayload', komala: 'comatose', pincurchin: 'ironbarbs',
+	squawkabilly: 'windrider', squawkabillyblue: 'windrider', squawkabillyyellow: 'windrider', squawkabillywhite: 'windrider',
 	watchog: 'frisk', ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'liquidooze',
 	sneasler: 'stickyhold', sneasleraevian: 'stickyhold',
 })) {

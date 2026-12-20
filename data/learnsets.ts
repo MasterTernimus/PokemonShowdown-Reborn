@@ -14489,6 +14489,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	farfetchd: {
 		learnset: {
+			sacredsword: ["9M"],
 			acrobatics: ["9L39", "8M", "7M", "7L37", "6M", "6L37", "5M", "5L37"],
 			aerialace: ["9L19", "8L20", "7M", "7L9", "6M", "6L9", "5M", "5L13", "4M", "4L13", "3M", "3S1"],
 			agility: ["9L43", "8M", "8L60", "8V", "7L31", "7V", "6L31", "5L31", "4L31", "3L36"],
@@ -48756,6 +48757,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	whiscash: {
 		learnset: {
+			flipturn: ["9M"],
 			fishiousrend: ["9M"],
          aerialace: ["9L1"], 
 			amnesia: ["9L25", "8M", "8L18", "7L15", "6L15", "5L18", "4L18", "3L21"],
@@ -80365,6 +80367,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	carbink: {
 		learnset: {
+			helpinghand: ["9M"],
 			afteryou: ["9E", "7T", "6T"],
 			allyswitch: ["9M", "8M", "7T"],
 			ancientpower: ["9L25", "8L20", "7L31", "6L31"],
@@ -94445,6 +94448,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	pincurchin: {
 		learnset: {
+			voltswitch: ["9M"],
 			spikecannon: ["9M"],
 			acupressure: ["9L35", "8L55"],
 			assurance: ["9M", "8M"],
@@ -94617,6 +94621,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	stonjourner: {
 		learnset: {
+			helpinghand: ["9M"],
 			ancientpower: ["9E", "8E"],
 			arenitewall: [],
 		assurance: ["9M", "8M"],

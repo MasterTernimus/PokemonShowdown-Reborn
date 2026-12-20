@@ -17,11 +17,11 @@ describe('Grafaiai Prankster passive', () => {
 		b.makeChoices('team 12', 'team 12');
 		return [b.p1.active[0], b.p2.active[0]];
 	}
-	it('changes only passive, preserving all slots and stats', () => {
+	it('uses the revised Defense while preserving all slots', () => {
 		const [p] = setup();
 		assert.deepEqual(p.getPassives(), ['prankster']);
 		assert.deepEqual(p.species.abilities, { 0: 'Unburden', 1: 'Toxic Signature', H: 'Sticky Hold' });
-		assert.deepEqual(p.species.baseStats, { hp: 63, atk: 95, def: 65, spa: 80, spd: 72, spe: 110 });
+		assert.deepEqual(p.species.baseStats, { hp: 63, atk: 95, def: 75, spa: 80, spd: 72, spe: 110 });
 	});
 	for (const ability of ['Unburden', 'Toxic Signature', 'Prankster'])
 		it('grants exactly +1 status priority under ' + ability, () => {

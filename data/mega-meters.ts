@@ -25,7 +25,7 @@ export const megaMeters = [
 	['corrosiveburn', 'salazzlemega', 'Fever', 'Fire or Poison',
 		'Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP.'],
 	['crushingvenom', 'drapion', 'Pincer', 'Dark, Poison, Bug or biting',
-		'Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP.'],
+		'Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP. U-turn heals the replacement instead.'],
 	['perfectform', 'machamp', 'Kiai', 'Fighting or punching',
 		'Gain Laser Focus for the next attack and heal 1/8 HP.'],
 	['dynamoheart', 'electivire', 'Dynamo', 'Electric or Fighting',
@@ -203,7 +203,11 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		break;
 	case 'crushingvenom':
 		if (foe.hp) battle.boost({ def: -1, spe: -1 }, foe, holder, battle.effect);
-		heal(8);
+		if (holder.switchFlag === 'uturn' && battle.canSwitch(holder.side)) {
+			holder.side.addSlotCondition(holder, 'pincerrelay', holder, battle.effect);
+		} else {
+			heal(8);
+		}
 		break;
 	case 'perfectform':
 	case 'abysssniper':
@@ -405,7 +409,9 @@ export function installMegaMeters(
 				return;
 			}
 			const partial = holder.removeVolatile(charge);
-			if (!partial && id !== 'adaptivecore' && id !== 'unleashedego') {
+			if (!partial && id === 'crushingvenom') {
+				holder.addVolatile('pincerguard');
+			} else if (!partial && id !== 'adaptivecore' && id !== 'unleashedego') {
 				this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
 			}
 			if (id === 'woolyconductor' && foes.length >= 2) {
@@ -429,7 +435,7 @@ const meterSummaries: Record<Meter, string> = {
 	abysssniper: 'Sniper + Stalwart. Water and Dragon hits build to Laser Focus for the next attack.',
 	deepbore: 'Mold Breaker + Power Drill. Ground and Steel hits charge Reflect and a Speed drop.',
 	corrosiveburn: 'Corrosion + Oblivious. Fever inflicts toxic poison or blocks healing and restores 1/6 HP.',
-	crushingvenom: 'Strong Jaw, Bug STAB and first-bite Heal Block. Pincer lowers Defense and Speed and heals 1/8 HP.',
+	crushingvenom: 'Strong Jaw, Bug STAB, first-bite Heal Block. Pincer guards, then drops Def and Speed and heals 1/8.',
 	patriarchswrath: 'Power Drill + Whiplash. Siege breaks screens and lowers both defenses.',
 	matriarchsvigil: 'Thick Fat + Power Drill + Sweet Veil. Regency heals active allies and sets Mist.',
 	wingedwraith: 'Infiltrator + Merciless. Bloodwing poisons foes and restores HP.',
@@ -464,7 +470,8 @@ export function addMeterText(
 ) {
 	const twoHits = id === 'woolyconductor' || id === 'adaptivecore';
 	const description = twoHits ? reward :
-		(id === 'unleashedego' ? '' : 'The first heals 1/16 HP. ') +
+		(id === 'crushingvenom' ? 'First charge cuts the next attack by 25%. ' :
+		id === 'unleashedego' ? '' : 'The first heals 1/16 HP. ') +
 		'After two charges the next qualifying hit releases the effect. ' + reward;
 	const signature = Object.values(PressureSignatures).find(route => route.ability === id);
 	const extra = id === 'crushingvenom' ? ' Bug attacks also get STAB.' :

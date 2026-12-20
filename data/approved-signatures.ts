@@ -152,7 +152,11 @@ export function applyApprovedSignatures(base: AbilityDataTable) {
 				foeHit(damage, target, source) &&
 				!target.side.sideConditions['toxicspikes']
 			) {
-				target.side.addSideCondition('toxicspikes', source, this.effect);
+				if (target.side.addSideCondition('toxicspikes', source, this.effect) &&
+					source.m.toxicGuardEntry !== source.m.ultraRivalryEntryToken) {
+					source.m.toxicGuardEntry = source.m.ultraRivalryEntryToken;
+					source.addVolatile('toxicguard');
+				}
 			}
 		},
 	});

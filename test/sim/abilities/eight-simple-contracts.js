@@ -108,7 +108,7 @@ describe('Eight approved simple ability contracts', () => {
 		p.storedStats.spa = 10;
 		assert.equal(modify(p, q, 'hypervoice').overrideOffensiveStat, undefined);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('hypervoice'), 100), 150);
-		assert.equal(battle.runEvent('BasePower', ally, q, Dex.getActiveMove('hypervoice'), 100), 150);
+		assert.equal(battle.runEvent('BasePower', ally, q, Dex.getActiveMove('hypervoice'), 100), 130);
 		use(ally, p, 'boomburst');
 		assert.equal(p.hp, 4000);
 		assert(q.hp < 4000);

@@ -2974,3 +2974,6 @@ Conditions.raidmark = {
 
 import { CourtConditions } from './colourless-court';
 Object.assign(Conditions, CourtConditions);
+
+import { DraftConditions } from './draft-support';
+Object.assign(Conditions, DraftConditions);

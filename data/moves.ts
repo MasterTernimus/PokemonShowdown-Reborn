@@ -1023,7 +1023,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return 5;
+				return source?.hasAbility('relicbeam') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target)) {
@@ -1372,8 +1372,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onBasePower(basePower, pokemon, target) {
-			if (adaptiveEnvironment(target, 'fields') && !(target.status || target.hasAbility('comatose'))) return;
-			if (target.status || target.hasAbility('comatose') || this.field.isTerrain(['corrosivemistterrain', 'murkwatersurfaceterrain', 'corrosiveterrain', 'wastelandterrain'])) {
+			if (adaptiveEnvironment(target, 'fields') && !(target.status || target.hasAbilityOrPassive('comatose'))) return;
+			if (target.status || target.hasAbilityOrPassive('comatose') || this.field.isTerrain(['corrosivemistterrain', 'murkwatersurfaceterrain', 'corrosiveterrain', 'wastelandterrain'])) {
 				return this.chainModify(2);
 			}
 		},
@@ -1763,7 +1763,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			}
 		},
 		basePowerCallback(pokemon, target, move) {
-			if (target.status || target.hasAbility('comatose')) {
+			if (target.status || target.hasAbilityOrPassive('comatose')) {
 				this.debug('BP doubled from status condition');
 				return move.basePower * 2;
 			}
@@ -5062,7 +5062,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, mirror: 1, heal: 1, metronome: 1 },
 		drain: [1, 2],
 		onTryImmunity(target, source) {
-			return target.status === 'slp' || target.hasAbility('comatose') || source.hasAbility(['nightrealm', 'dreamrefuge']) ||
+			return target.status === 'slp' || target.hasAbilityOrPassive('comatose') || source.hasAbility(['nightrealm', 'dreamrefuge']) ||
 				(!!target.volatiles.disable && source.hasAbilityOrPassive('memoryfeast'));
 		},
 		target: "normal",
@@ -10114,7 +10114,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				disabled?.source === pokemon && disabled.sourceEffect?.id === 'cursedbody' &&
 				pokemon.m.cursedHexEntry !== pokemon.m.ultraRivalryEntryToken;
 			if (cursedHex) (move as ActiveMove & { cursedHexTarget?: Pokemon }).cursedHexTarget = target;
-			if (cursedHex || target.volatiles.kingsmark || target.status || target.hasAbility('comatose') || this.field.isTerrain('infernaleclipseterrain') || (pokemon.hasAbility('hauntingpresence') &&
+			if (cursedHex || target.volatiles.kingsmark || target.status || target.hasAbilityOrPassive('comatose') || this.field.isTerrain('infernaleclipseterrain') || (pokemon.hasAbility('hauntingpresence') &&
 				['taunt', 'encore', 'disable', 'healblock'].some(id => !!target.volatiles[id]))) {
 				this.debug('BP doubled from status condition');
 				return move.basePower * 2;
@@ -11095,9 +11095,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 65,
 		basePowerCallback(pokemon, target, move) {
-			if (adaptiveEnvironment(target, 'fields') && !target.status && !target.hasAbility('comatose') && !pokemon.hasAbility('sinisterblaze')) return move.basePower;
+			if (adaptiveEnvironment(target, 'fields') && !target.status && !target.hasAbilityOrPassive('comatose') && !pokemon.hasAbility('sinisterblaze')) return move.basePower;
 			if (
-				target.status || target.hasAbility('comatose') ||
+				target.status || target.hasAbilityOrPassive('comatose') ||
 				this.field.isTerrain('hauntedterrain') ||
 				pokemon.hasAbility('sinisterblaze')
 			) return move.basePower * 2;
@@ -12028,7 +12028,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return 5;
+				return source?.hasAbility('relicbeam') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Special') {
@@ -14774,7 +14774,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		condition: {
 			noCopy: true,
 			onStart(pokemon, source) {
-				if ((pokemon.status !== 'slp' && !pokemon.hasAbility('comatose') && !source?.hasAbility('nightrealm') && !this.field.isTerrain('infernaleclipseterrain')) || this.field.isTerrain('rainbowterrain')) {
+				if ((pokemon.status !== 'slp' && !pokemon.hasAbilityOrPassive('comatose') && !source?.hasAbility('nightrealm') && !this.field.isTerrain('infernaleclipseterrain')) || this.field.isTerrain('rainbowterrain')) {
 					return false;
 				}
 				this.effectState.nightRealm = !!source?.hasAbility('nightrealm');
@@ -14782,7 +14782,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onResidualOrder: 11,
 			onResidual(pokemon) {
-				if (!this.field.isTerrain('infernaleclipseterrain') && pokemon.status !== 'slp' && !pokemon.hasAbility('comatose') && !this.effectState.nightRealm) {
+				if (!this.field.isTerrain('infernaleclipseterrain') && pokemon.status !== 'slp' && !pokemon.hasAbilityOrPassive('comatose') && !this.effectState.nightRealm) {
 					pokemon.removeVolatile('nightmare'); this.add('-end', pokemon, 'Nightmare'); return;
 				}
 				if (this.field.isTerrain('hauntedterrain')) {
@@ -17332,7 +17332,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return 5;
+				return source?.hasAbility('relicbeam') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Physical') {
@@ -17469,7 +17469,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { snatch: 1, heal: 1, metronome: 1 },
 		onTry(source) {
-			if ((source.status === 'slp' || source.hasAbility('comatose')) && !this.field.isTerrain('glitchterrain')) return false;
+			if ((source.status === 'slp' || source.hasAbilityOrPassive('comatose')) && !this.field.isTerrain('glitchterrain')) return false;
 
 			if (source.hp === source.maxhp) {
 				this.add('-fail', source, 'heal');
@@ -19875,7 +19875,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { failencore: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failmimic: 1, failinstruct: 1 },
 		sleepUsable: true,
 		onTry(source) {
-			return source.status === 'slp' || source.hasAbility('comatose');
+			return source.status === 'slp' || source.hasAbilityOrPassive('comatose');
 		},
 		onHit(pokemon) {
 			const moves = [];
@@ -20255,7 +20255,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, mirror: 1, sound: 1, bypasssub: 1 },
 		sleepUsable: true,
 		onTry(source) {
-			return source.status === 'slp' || source.hasAbility('comatose');
+			return source.status === 'slp' || source.hasAbilityOrPassive('comatose');
 		},
 		secondary: {
 			chance: 30,
@@ -21240,13 +21240,20 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { reflectable: 1, metronome: 1 },
 		sideCondition: 'stickyweb',
 		condition: {
-			onSideStart(side) {
+			onSideStart(side, setter, sourceEffect) {
 				this.add('-sidestart', side, 'move: Sticky Web');
 				if (this.field.isTerrain('wastelandterrain')) {
 					this.add('-message', 'The waste swallowed up the sticky web!');
 					this.add('-sideend', side, 'move: Sticky Web');
 					side.removeSideCondition('stickyweb');
 					this.field.terrainState.stickyweb.push(side.id);
+					return;
+				}
+				if (setter?.hasAbility('scaleshelter') && setter.side !== side &&
+					sourceEffect?.id === 'stickyweb' && setter.m.webEntry !== setter.m.ultraRivalryEntryToken) {
+					setter.m.webEntry = setter.m.ultraRivalryEntryToken;
+					setter.removeVolatile('webguard');
+					this.heal(setter.baseMaxhp / 8, setter, setter, this.dex.abilities.get('scaleshelter'));
 				}
 			},
 			onSwitchIn(pokemon) {
@@ -24167,7 +24174,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 70,
 		basePowerCallback(pokemon, target, move) {
-			if (target.status === 'slp' || target.hasAbility('comatose')) {
+			if (target.status === 'slp' || target.hasAbilityOrPassive('comatose')) {
 				this.debug('BP doubled on sleeping target');
 				return move.basePower * 2;
 			}
@@ -24938,7 +24945,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, reflectable: 1, mirror: 1, metronome: 1 },
 		volatileStatus: 'yawn',
 		onTryHit(target) {
-			if (target.status || target.hasAbility('comatose') || !target.runStatusImmunity('slp')) {
+			if (target.status || target.hasAbilityOrPassive('comatose') || !target.runStatusImmunity('slp')) {
 				return false;
 			}
 		},

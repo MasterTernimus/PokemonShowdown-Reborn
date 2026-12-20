@@ -3830,7 +3830,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (
 				this.field.isTerrain('infernaleclipseterrain') &&
 				pokemon.isAdjacent(this.effectState.target) &&
-				(pokemon.status === 'slp' || pokemon.hasAbility('comatose'))
+				(pokemon.status === 'slp' || pokemon.hasAbilityOrPassive('comatose'))
 			)
 				pokemon.tryTrap(true);
 		},
@@ -3840,7 +3840,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.field.isTerrain('infernaleclipseterrain') &&
 				source &&
 				pokemon.isAdjacent(source) &&
-				(pokemon.status === 'slp' || pokemon.hasAbility('comatose'))
+				(pokemon.status === 'slp' || pokemon.hasAbilityOrPassive('comatose'))
 			)
 				pokemon.maybeTrapped = true;
 		},
@@ -3849,7 +3849,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidual(pokemon) {
 			if (!pokemon.hp || this.field.isTerrain('rainbowterrain')) return;
 			for (const target of pokemon.foes()) {
-				if (target.status === 'slp' || target.hasAbility('comatose') ||
+				if (target.status === 'slp' || target.hasAbilityOrPassive('comatose') ||
 					target.volatiles.nightmarerealm?.source === pokemon) {
 					this.damage(
 						target.baseMaxhp / (this.field.isTerrain('infernaleclipseterrain') ? 4 : 8),
@@ -3878,14 +3878,14 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (this.field.isTerrain('electricterrain')) {
 				modifier *= 1.5;
 			}
-			return this.chainModify(categoryPower(move, 'Special', modifier));
+			return batteryPower(this, categoryPower(move, 'Special', modifier));
 		},
 		onAllyBasePowerPriority: 22,
 		onAllyBasePower(basePower, attacker, defender, move) {
 			if (skipPassiveComponent(this, this.effectState.target, 'battery')) return;
 			if (attacker !== this.effectState.target) {
 				this.debug('Battery boost');
-				return this.chainModify(categoryPower(move, 'Special', 1.3));
+				return batteryPower(this, categoryPower(move, 'Special', 1.3));
 			}
 		},
 		flags: {},
@@ -9428,8 +9428,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 						'snowymountainterrain',
 					])
 				)
-					return this.chainModify(1.5);
-				return this.chainModify(1.2);
+					return soundPower(this, 1.5);
+				return soundPower(this, 1.2);
 			}
 		},
 		onAnyTryHit(target, source, move) {
@@ -10033,10 +10033,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onBasePowerPriority: 23,
 		onBasePower(basePower, pokemon, target, move) {
-			let modifier = 1;
-			if (move.typeChangerBoosted === this.effect) modifier *= 1.2;
-			if (move.flags['sound']) modifier *= 1.5;
-			if (modifier !== 1) return this.chainModify(modifier);
+			if (move.typeChangerBoosted === this.effect) this.chainModify(1.2);
+			if (move.flags.sound) soundPower(this, 1.5);
 		},
 		onAllyBasePowerPriority: 8,
 		onAllyBasePower(basePower, attacker, defender, move) {
@@ -11383,7 +11381,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	venomcanticle: {
 		onBasePower(basePower, source, target, move) {
-			if (move.category !== 'Status' && move.flags.sound) return this.chainModify(1.2);
+			if (move.category !== 'Status' && move.flags.sound) return soundPower(this, 1.2);
 		},
 		onModifyTypePriority: -1,
 		onModifyType(move) {
@@ -12132,7 +12130,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidualOrder: 5,
 		onResidualSubOrder: 3,
 		onResidual(pokemon) {
-			for (const allyActive of pokemon.adjacentAllies()) {
+			const allies = pokemon.adjacentAllies();
+			if (pokemon.species.id === 'meganium') allies.push(pokemon);
+			for (const allyActive of allies) {
 				if (allyActive.status && this.randomChance(1, 2)) {
 					this.add('-activate', pokemon, 'ability: Invigorate');
 					allyActive.cureStatus();
@@ -12256,7 +12256,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	hospitality: {
 		onSwitchInPriority: -2,
 		onStart(pokemon) {
-			for (const ally of pokemon.adjacentAllies()) {
+			const allies = pokemon.adjacentAllies();
+			if (!allies.length && pokemon.species.id === 'meganium') this.heal(pokemon.baseMaxhp / 8, pokemon);
+			for (const ally of allies) {
 				this.heal(ally.baseMaxhp / 4, ally, pokemon);
 			}
 		},
@@ -13925,7 +13927,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onBasePower(basePower, source, target, move) {
 			if (move.flags.sound) {
-				return this.chainModify(1.2);
+				return soundPower(this, 1.2);
 			}
 		},
 		flags: {},
@@ -16623,9 +16625,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (move.flags['sound']) {
 				this.debug('Punk Rock boost');
 				if (this.field.isTerrain('bigtopterrain') || this.field.isTerrain('caveterrain')) {
-					return this.chainModify(1.5);
+					return soundPower(this, 1.5);
 				} else {
-					return this.chainModify(1.3);
+					return soundPower(this, 1.3);
 				}
 			}
 		},
@@ -19539,11 +19541,11 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	resonanceforce: {
 		onBasePowerPriority: 8,
 		onBasePower(basePower, attacker, defender, move) {
-			if (move.flags['sound']) return this.chainModify(1.5);
+			if (move.flags['sound']) return soundPower(this, 1.5);
 		},
 		onAllyBasePowerPriority: 8,
 		onAllyBasePower(basePower, attacker, defender, move) {
-			if (move.flags['sound']) return this.chainModify(1.5);
+			if (attacker !== this.effectState.target && move.flags.sound) soundPower(this, 1.3);
 		},
 		onModifyMove(move, pokemon) {
 			if (move.flags['sound'] && move.category !== 'Status' && !move.flags.megasignature) {
@@ -27383,3 +27385,6 @@ installCourt(Abilities);
 
 import { installFamilyTechniques } from './technique-families';
 installFamilyTechniques(Abilities);
+
+import { installDraftSupport, soundPower, batteryPower } from './draft-support';
+installDraftSupport(Abilities);
