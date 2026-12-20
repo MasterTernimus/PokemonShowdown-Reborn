@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "fb4800c14c844de3c40c1c342399f7bce3aa8c17228756dcace6a124e7282367",
-  "packageManifestSHA256": "7aae9d4e5a19c1c88d62365a15b66f4d0dfa6edc82699c7989472dc5f0d2eab5",
-  "mechanicsSHA256": "bdb7fb454c14287a762fc0f221fb9f855655fc28d35757f14fe56305223914b8",
+  "packageEngineRevision": "43bdb0ad50eb2718cd12a0055f59210cac931c3c871f1cec32649d05b0bba02f",
+  "packageManifestSHA256": "e352211db1b4f2274ff655eff2f443d8518040ac64d7269ca76f4adae89fb562",
+  "mechanicsSHA256": "66addc73284b0b0d07f1539bc6aa44f125c2ca9d2bb39ea9fa1582a9f65bc96e",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -207,7 +207,7 @@
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
-      "sha256": "2cf1b17519fdd1660eced9ae999ab93320311d81dfe0aa663869ca03c6777d2f"
+      "sha256": "f7c41eab7a6b139ad9ac906ebf18a2bf94ccaadb91016f4b069d71170b871640"
     },
     {
       "file": "dist/data/conditions.js",
@@ -291,7 +291,7 @@
     },
     {
       "file": "dist/data/fairy-eclipse-approved.js",
-      "sha256": "2404673fba90f9f9f4f92e4d3b60d59458bf76f7cbf4c95930780fd3d15abfd2"
+      "sha256": "8a60f2ce392e159b4b86070f2dc8a502d9fe5a30eb18e7a603d0e818e1a2d39f"
     },
     {
       "file": "dist/data/family-links.js",
@@ -483,7 +483,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "2dd9dd42124c4d0de10bdcae804165d6e4306cd7eebd352e26003e7735bf5243"
+      "sha256": "8841c584025c9bd20a381a05d1ff525646e4ddae448c7bf92a0dbeef2cce5a0b"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "fe2f703c130318f9f3f9be9b969a75c9c0e5c6df410d360dd392ee04b2f2404e"
+      "sha256": "6ad7ab75c30ac7226cf070ff00565dbc434036bc532156f6c7564c7eedbecc0c"
     },
     {
       "file": "dist/data/pokemongo.js",
