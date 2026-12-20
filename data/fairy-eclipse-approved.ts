@@ -9,8 +9,8 @@ export const FairyEclipseDescriptions = {
 	},
 	taptempo: {
 		name: 'Tap Tempo',
-		shortDesc: 'Own Tempo; damaging Ice/Psychic attacks have one 30% Speed-drop roll.',
-		desc: "Full local Own Tempo. After an Ice- or Psychic-type attack damages an opponent, attempts to lower that opponent's Speed by one stage with 30% probability, once per whole move. Does not trigger on allies or Substitute-only damage.",
+		shortDesc: 'Own Tempo. First Ice or Psychic hit per entry lowers one foe’s Speed by 1.',
+		desc: "Own Tempo. Once per entry, after the first Ice or Psychic attack that damages a foe, lower one surviving target's Speed by one stage. Hits on allies and Substitutes do not count.",
 	},
 	prismskimmer: {
 		name: 'Prism Skimmer',
@@ -74,21 +74,26 @@ export function installFairyEclipse(abilities: AbilityDataTable) {
 			return abilities.prankster.onModifyPriority!.call(this, priority, pokemon, target, move);
 		},
 	};
+	type TempoMove = ActiveMove & { tapTempoTargets?: Set<Pokemon> };
 	abilities.taptempo = {
 		...abilities.owntempo,
 		name: 'Tap Tempo',
 		num: 11476,
 		rating: 4,
 		onSourceDamagingHit(damage, target, source, move) {
-			if (damage > 0 && !target.isAlly(source) && ['Ice', 'Psychic'].includes(move.type))
-				((move as any).tapTempoTargets ||= new Set()).add(target);
+			if (damage <= 0 || target.isAlly(source) || !['Ice', 'Psychic'].includes(move.type) ||
+				source.m.tapTempoEntry === source.m.ultraRivalryEntryToken) return;
+			((move as TempoMove).tapTempoTargets ??= new Set()).add(target);
 		},
 		onAnyAfterAttackResolved(this: Battle, source: Pokemon, target: Pokemon, move: ActiveMove) {
 			if (source !== this.effectState.target) return;
-			const targets = (move as any).tapTempoTargets;
-			delete (move as any).tapTempoTargets;
-			const foe = [...(targets || [])].find((p: Pokemon) => p.hp);
-			if (foe && this.randomChance(3, 10)) this.boost({ spe: -1 }, foe, source, this.effect);
+			const targets = (move as TempoMove).tapTempoTargets;
+			if (!targets?.size) return;
+			delete (move as TempoMove).tapTempoTargets;
+			if (source.m.tapTempoEntry === source.m.ultraRivalryEntryToken) return;
+			source.m.tapTempoEntry = source.m.ultraRivalryEntryToken;
+			const foe = [...targets].find(p => p.hp && p.isActive);
+			if (foe) this.boost({ spe: -1 }, foe, source, this.effect);
 		},
 	};
 	abilities.prismskimmer = {

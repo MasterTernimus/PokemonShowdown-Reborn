@@ -276,6 +276,8 @@
     "greninja": {"H":"Shadow Retainer"}
   },
   "exactSlots": {
+    "dugtrioalola": {"0":"Sturdy","1":"Tangling Hair","H":"Sand Force"},
+    "orthworm": {"0":"Sturdy","1":"Filter","H":"Sand Spit"},
     "passimian": {"0":"Receiver","1":"Rear Guard","H":"Defiant"},
     "flapple": {"0":"Levitate","1":"Hustle","H":"Wind Rider"},
     "klawf": {"0":"Anger Shell","1":"Solid Rock","H":"Regenerator"},
@@ -1542,6 +1544,7 @@
     "emboarmegaalt": ["ultraego"]
   },
   "stats": {
+    "qwilfish": {"hp":75,"atk":95,"def":85,"spa":55,"spd":55,"spe":85},
     "gogoat": {"hp":123,"atk":100,"def":72,"spa":87,"spd":81,"spe":68},
     "morpeko": {"hp":58,"atk":115,"def":65,"spa":70,"spd":65,"spe":107},
     "morpekohangry": {"hp":58,"atk":115,"def":65,"spa":70,"spd":65,"spe":107},

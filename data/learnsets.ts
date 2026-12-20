@@ -113494,6 +113494,17 @@ for (const [id, moves] of Object.entries({
 	for (const move of moves) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
 }
 
+// Give Alde its own copy of the inherited moves without teaching ordinary Togekiss Healing Wish.
+Learnsets.togekissalde = { learnset: { ...Learnsets.togekiss.learnset, healingwish: ['9M'] } };
+for (const [id, move] of Object.entries({
+	arboliva: 'floralhealing', basculin: 'feint', flamigo: 'helpinghand', tropius: 'pollenpuff',
+	veluza: 'leafblade', salazzle: 'afteryou', goodrahisui: 'safeguard', feraligatr: 'taunt',
+	hitmonlee: 'quickguard', electivire: 'quickguard', victreebel: 'pollenpuff', golisopodaevian: 'rapidspin',
+	typhlosionhisui: 'snarl', slowking: 'lifedew', ferrothorn: 'helpinghand',
+})) {
+	Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
+}
+
 // Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.
 for (const [id, entry] of Object.entries(Learnsets)) {
 	if (!entry.learnset) continue;

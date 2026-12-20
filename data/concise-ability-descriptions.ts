@@ -647,8 +647,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "Technician + Prankster; Mimecraft screens total +1 priority.",
 	},
 	"taptempo": {
-		"desc": "Own Tempo. After an Ice- or Psychic-type attack damages an opponent, attempts to lower that opponent's Speed by one stage with 30% probability, once per whole move. Does not trigger on allies or Substitute-only damage.",
-		"shortDesc": "Own Tempo; damaging Ice/Psychic attacks have one 30% Speed-drop roll.",
+		"desc": "Own Tempo. Once per entry, after the first Ice or Psychic attack that damages a foe, lower one surviving target's Speed by one stage. Hits on allies and Substitutes do not count.",
+		"shortDesc": "Own Tempo. First Ice or Psychic hit per entry lowers one foe’s Speed by 1.",
 	},
 	"prismskimmer": {
 		"desc": "Water attacks receive ordinary 1.5x STAB without stacking extra STAB when already Water. Incoming Fire, Water, Ice and Steel attack damage is halved, without adding Water typing or weaknesses. Gains ordinary two-turn Laser Focus on genuine entry and once after surviving opposing attack HP damage; no ally, residual or Substitute-only triggers.",

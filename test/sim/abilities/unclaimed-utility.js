@@ -91,4 +91,73 @@ describe('Unclaimed roster utility', () => {
 			battle.makeChoices('move splash', 'move splash');
 		}
 	});
+	for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
+		it('allows the next twenty picks in ' + format, () => {
+			const validator = new TeamValidator(format + '@@@Obtainable Abilities,Obtainable Moves');
+			const moves = {
+				arboliva: 'floralhealing', basculin: 'feint', basculinbluestriped: 'feint', flamigo: 'helpinghand',
+				tropius: 'pollenpuff', veluza: 'leafblade', salazzle: 'afteryou', togekissalde: 'healingwish',
+				goodrahisui: 'safeguard', feraligatr: 'taunt', hitmonlee: 'quickguard', electivire: 'quickguard',
+				victreebel: 'pollenpuff', golisopodaevian: 'rapidspin', typhlosionhisui: 'snarl', slowking: 'lifedew',
+				ferrothorn: 'helpinghand', dugtrioalola: 'earthquake', orthworm: 'bodypress', qwilfish: 'spikes', mrrime: 'psychic',
+			};
+			for (const [id, move] of Object.entries(moves)) {
+				const p = Dex.species.get(id);
+				const ability = id === 'orthworm' ? 'Sand Spit' : p.abilities[0];
+				assert.equal(validator.validateSet(set(p.name, ability, [move]), {}), null, id);
+			}
+			for (const [id, move] of [
+				['togekiss', 'healingwish'], ['basculinwhitestriped', 'feint'], ['basculegion', 'feint'],
+				['basculegionf', 'feint'], ['slowkinggalar', 'lifedew'],
+			]) {
+				const p = Dex.species.get(id);
+				assert(!Dex.species.getMovePool(p.id, true).has(move), id);
+				assert(validator.validateSet(set(p.name, p.abilities[0], [move]), {})?.some(e => e.includes("can't learn")), id);
+			}
+		});
+	}
+	it('limits the form and slot changes to the intended users', () => {
+		assert.equal(Dex.species.get('diglettalola').abilities[0], 'Sand Veil');
+		assert.equal(Dex.species.get('dugtrioalola').abilities[0], 'Sturdy');
+		assert.equal(Dex.species.get('orthworm').abilities.H, 'Sand Spit');
+		assert.equal(Dex.species.get('qwilfish').baseStats.hp, 75);
+		assert.equal(Dex.species.get('qwilfishhisui').baseStats.hp, 65);
+		const original = Dex.species.getMovePool('togekiss', true);
+		const alde = Dex.species.getMovePool('togekissalde', true);
+		assert.deepEqual(alde, new Set([...original, 'healingwish']));
+	});
+	it('reserves Tap Tempo for direct HP damage, and refreshes it on a real switch', () => {
+		const [p, foe] = start([set('Mr. Rime', 'Tap Tempo', ['Psychic', 'Tackle']), set('Chansey')],
+			[set('Mew', 'No Ability', ['Protect', 'Splash'])]);
+		battle.makeChoices('move psychic', 'move protect');
+		assert.equal(foe.boosts.spe, 0);
+		battle.makeChoices('move tackle', 'move splash');
+		assert.equal(foe.boosts.spe, 0);
+		foe.addVolatile('substitute', foe);
+		foe.volatiles.substitute.hp = 1;
+		battle.makeChoices('move psychic', 'move splash');
+		assert.equal(foe.boosts.spe, 0);
+		foe.hp = foe.maxhp;
+		battle.makeChoices('move psychic', 'move splash');
+		assert.equal(foe.boosts.spe, -1);
+		p.addVolatile('gastroacid');
+		p.removeVolatile('gastroacid');
+		foe.hp = foe.maxhp;
+		battle.makeChoices('move psychic', 'move splash');
+		assert.equal(foe.boosts.spe, -1);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		foe.hp = foe.maxhp;
+		battle.makeChoices('move psychic', 'move splash');
+		assert.equal(foe.boosts.spe, -2);
+	});
+	it('Tap Tempo spares allies and lowers just one foe after a spread attack', () => {
+		const [p, ally, q, r] = start([set('Mr. Rime', 'Tap Tempo', ['Blizzard', 'Psybeam']), set()], [set(), set()]);
+		battle.makeChoices('move psybeam -2, move splash', 'move splash, move splash');
+		assert.equal(ally.boosts.spe, 0);
+		battle.actions.useMove(Object.assign(Dex.getActiveMove('blizzard'), { accuracy: true }), p, { target: q });
+		assert(q.hp < q.maxhp && r.hp < r.maxhp);
+		assert.deepEqual([q.boosts.spe, r.boosts.spe].sort(), [-1, 0]);
+		assert(p.hasAbility('owntempo'));
+	});
 });

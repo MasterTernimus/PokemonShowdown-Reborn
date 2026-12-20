@@ -267,7 +267,7 @@ describe('Approved Coils, Skimmer and Mime selected abilities', () => {
 			assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove(id), 0), 1);
 		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), 0);
 	});
-	it('Tap Tempo rolls once after a whole multi-hit attack', () => {
+	it('Tap Tempo lowers Speed once after a whole multi-hit attack without a roll', () => {
 		const [p, q] = setup('Mr. Rime', 'Tap Tempo');
 		let rolls = 0;
 		battle.randomChance = () => {
@@ -281,7 +281,9 @@ describe('Approved Coils, Skimmer and Mime selected abilities', () => {
 		});
 		battle.actions.useMove(move, p, { target: q });
 		assert.equal(q.boosts.spe, -1);
-		assert.equal(rolls, 1);
+		assert.equal(rolls, 0);
+		use(p, q, 'psybeam');
+		assert.equal(q.boosts.spe, -1);
 	});
 	it('Skimmer applies Water benefits once under suppression and copied selected ability', () => {
 		const [p, q] = setup('Masquerain', 'Prism Skimmer');
