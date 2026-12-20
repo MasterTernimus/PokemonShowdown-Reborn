@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "b43398ba0a884bf156d499e310d22936bb374bc99ea34360fe10d1af2638b4af",
-  "packageManifestSHA256": "d03fb96f4c9e5bdff240f6c28d8c2f6bf8cc8687e295ff36c07551a231a63d27",
-  "mechanicsSHA256": "b3efa3bea67d8f08fb9a8cf68043fb31465929122cd401fe51bce757d3dea3a5",
+  "packageEngineRevision": "a72b7dda54829340dd40831e36db517387833034b770bd1433817b4247ecd21f",
+  "packageManifestSHA256": "698cd9093ae5973ba1ee536cb8a67f279936b91081427a2ae812d4e5024d9fe4",
+  "mechanicsSHA256": "a8ddc67a1bdda04bf0a321a520c29711955241fa5bef7c5a7ae23605c60efcac",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -479,7 +479,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "dc9306a333818a0a52ba720653b9314d54437ae2450d660129ac846e7092c551"
+      "sha256": "ae3be132ef7b41a7e23db65f04ab11c52c245b21b7bd4a47a151293b2481c545"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -839,7 +839,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "4d8cb533bea0eda14a4429eefea55099740c0ffb363329a26ade82853378c0b9"
+      "sha256": "36e4ccc0efc092eb41c8fb19174a4f2702acb2415ba182af1b66717f67ca5163"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1115,7 +1115,7 @@
     },
     {
       "file": "dist/data/stat-balance-approved.js",
-      "sha256": "56334672981c2d5acf5dfec2bd2097330a6dd33eca6f05d31710a39e17c47f8f"
+      "sha256": "e7eeca10fe2ac9a670aca6ba720b3b5e00c9bbd956693a850ec6485515690bbf"
     },
     {
       "file": "dist/data/stone-signatures.js",
