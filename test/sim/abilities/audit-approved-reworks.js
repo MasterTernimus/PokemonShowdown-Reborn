@@ -116,7 +116,7 @@ describe('Approved balance audit reworks', () => {
 	});
 	it('applies modest stats, pre-evolution Sing restrictions and Golduck replacement', () => {
 		for (const [id, hp] of [
-			['luvdisc', 63],
+			['luvdisc', 78],
 			['spinda', 70],
 			['farfetchd', 67],
 		])

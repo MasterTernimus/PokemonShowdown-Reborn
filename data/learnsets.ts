@@ -52059,6 +52059,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			frustration: ["9M", "7M", "6M", "5M", "4M", "3M"],
 			hail: ["9M", "7M", "6M", "5M", "4M", "3M"],
 			healpulse: ["9E", "7E", "6E", "5E"],
+			helpinghand: ["9M"],
 			heartstamp: ["9L40", "7L22"],
 			hiddenpower: ["9M", "7M", "6M", "5M", "4M", "3M"],
 			hydropump: ["9L55", "7L46", "6L40", "5L40"],

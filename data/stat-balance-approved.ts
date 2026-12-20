@@ -1,6 +1,12 @@
 /** Approved stat changes and redistributions. */
 export const ApprovedStatRebalances: Record<string, StatsTable> = {
-	luvdisc: { hp: 63, atk: 30, def: 55, spa: 40, spd: 65, spe: 97 },
+	luvdisc: { hp: 78, atk: 30, def: 55, spa: 60, spd: 65, spe: 97 },
+	maractus: { hp: 75, atk: 86, def: 77, spa: 106, spd: 77, spe: 60 },
+	perrserker: { hp: 70, atk: 110, def: 100, spa: 50, spd: 70, spe: 50 },
+	wugtrio: { hp: 45, atk: 100, def: 50, spa: 50, spd: 70, spe: 120 },
+	spidops: { hp: 75, atk: 79, def: 92, spa: 52, spd: 86, spe: 35 },
+	gumshoos: { hp: 88, atk: 110, def: 70, spa: 55, spd: 70, spe: 45 },
+	pachirisu: { hp: 70, atk: 45, def: 70, spa: 45, spd: 90, spe: 95 },
 	spinda: { hp: 70, atk: 60, def: 70, spa: 60, spd: 70, spe: 60 },
 	farfetchd: { hp: 67, atk: 90, def: 55, spa: 58, spd: 62, spe: 60 },
 	froslassmega: { hp: 70, atk: 80, def: 80, spa: 140, spd: 100, spe: 130 },
@@ -128,7 +134,7 @@ export const ApprovedStatRebalances: Record<string, StatsTable> = {
 	lucario: { hp: 80, atk: 110, def: 75, spa: 120, spd: 75, spe: 95 },
 	lucariomega: { hp: 80, atk: 145, def: 98, spa: 140, spd: 80, spe: 112 },
 	lucariomegaz: { hp: 80, atk: 110, def: 77, spa: 164, spd: 73, spe: 151 },
-	lumineon: { hp: 78, atk: 69, def: 78, spa: 84, spd: 86, spe: 91 },
+	lumineon: { hp: 86, atk: 69, def: 78, spa: 84, spd: 86, spe: 91 },
 	lunatone: { hp: 93, atk: 55, def: 81, spa: 105, spd: 91, spe: 70 },
 	lurantis: { hp: 79, atk: 105, def: 90, spa: 80, spd: 90, spe: 71 },
 	mabosstiff: { hp: 100, atk: 130, def: 90, spa: 60, spd: 70, spe: 85 },

@@ -20743,7 +20743,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Spidops',
 		types: ['Bug'],
 		baseStats: { hp: 60, atk: 79, def: 92, spa: 52, spd: 86, spe: 35 },
-		abilities: { 0: 'Insomnia', H: 'Stakeout' },
+		abilities: { 0: 'Insomnia', 1: 'Frisk', H: 'Stakeout' },
 		heightm: 1,
 		weightkg: 16.5,
 		color: 'Green',
