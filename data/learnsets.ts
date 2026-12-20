@@ -113495,7 +113495,10 @@ for (const [id, moves] of Object.entries({
 }
 
 // Give Alde its own copy of the inherited moves without teaching ordinary Togekiss Healing Wish.
-Learnsets.togekissalde = { learnset: { ...Learnsets.togekiss.learnset, healingwish: ['9M'] } };
+Learnsets.togekissalde = {
+	...Learnsets.togekiss,
+	learnset: { ...Learnsets.togekiss.learnset, healingwish: ['9M'] },
+};
 for (const [id, move] of Object.entries({
 	arboliva: 'floralhealing', basculin: 'feint', flamigo: 'helpinghand', tropius: 'pollenpuff',
 	veluza: 'leafblade', salazzle: 'afteryou', goodrahisui: 'safeguard', feraligatr: 'taunt',

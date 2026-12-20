@@ -80,12 +80,12 @@ describe('Arboliva-Aevian approved independent form', () => {
 		for (const id of ['dazzlinggleam', 'alluringvoice', 'naturepower', 'encore'])
 			assert(!Dex.species.getLearnsetData('arbolivaaevian').learnset[id]);
 	});
-	it('leaves normal Arboliva completely unchanged', () => {
+	it('keeps normal Arboliva independent with its approved Floral Healing addition', () => {
 		const before = require('../../../artifacts/arboliva-aevian/normal-before.json');
 		assert.deepEqual(JSON.parse(JSON.stringify(Dex.species.get('arboliva'))), before.species);
 		assert.deepEqual(JSON.parse(JSON.stringify(Dex.species.getLearnsetData('arboliva'))), {
 			...before.learnset,
-			learnset: sortedSources(before.learnset.learnset),
+			learnset: sortedSources({ ...before.learnset.learnset, floralhealing: ['9M'] }),
 		});
 	});
 	for (const ability of ['Harvest', 'Bad Seeds', "Winter's Malice", 'Arena Trap'])

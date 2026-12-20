@@ -26,7 +26,8 @@ describe('Golisopod-Aevian', () => {
 		assert(!standard.otherFormes.includes('Golisopod-Aevian'));
 
 		const moves = Dex.data.Learnsets.golisopodaevian.learnset;
-		assert.equal(Object.keys(moves).length, 99);
+		assert.equal(Object.keys(moves).length, 100);
+		assert.deepEqual(moves.rapidspin, ['9M']);
 		assert.deepEqual(moves.firstimpression, ['9L1']);
 		for (const id of ['irritation', 'slashandburn', 'astonish', 'metalclaw', 'shadowsneak', 'wideguard']) {
 			assert.deepEqual(moves[id], ['9M']);
