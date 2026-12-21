@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d76e6ea221f9a3f80321303e66d21a67bce5ded9244ff6ddb53ce5e783a1b91d",
-  "packageManifestSHA256": "7e801e373a0378b1d0abebc91be9de3243667c608cb8b3d9ad382eb3270f9ccb",
-  "mechanicsSHA256": "c699a314106191d18b9f7d5e33c4cb2beb910f33e7eba93a9a8caf15b20234ad",
+  "packageEngineRevision": "749e4d5b77aa40131ff33669781ed5f6baf733bc25d13f7d227a9e3ddb64d6a3",
+  "packageManifestSHA256": "fe443b9fec0c7373c09815212ca35b6a7670b2f3ceb9b09d918cb08f37967c1f",
+  "mechanicsSHA256": "ce7a17d0909dbeba499021ccff8bfc1f05ea9e40358222194084aaf3872afdcd",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "66591a2bb4644d63e10c41df9ec52354a021fe274fcb6efd0f6432e07a0af291"
+      "sha256": "1c1429546bdabbd6202876105c9e0241e7c9f5cae794c9ed930ea388a7a6475b"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -919,7 +919,7 @@
     },
     {
       "file": "dist/data/random-teams.js",
-      "sha256": "5b6e5a35d7b0794635b39fde9d55213dd26b3558fb715d14fbd67fb3534d93ef"
+      "sha256": "e9047a3c396d5d3ed5a0a272c04c23b0c4fb174a194a4ebddf8637e94496d0a7"
     },
     {
       "file": "dist/data/reborn-avatars.js",
