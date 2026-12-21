@@ -283,6 +283,7 @@ export const RegionalPassiveGroups = {
 		'slowbrogalar',
 		'spinda',
 	],
+	receiver: ['passimian'],
 	stickyhold: [
 		'delcatty',
 		'kecleon',
@@ -294,7 +295,6 @@ export const RegionalPassiveGroups = {
 		'goodra',
 		'klefki',
 		'araquanid',
-		'passimian',
 		'pyukumuku',
 		'dhelmise',
 		'greedent',

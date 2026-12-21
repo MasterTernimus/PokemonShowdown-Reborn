@@ -1,4 +1,24 @@
 export const SandDreamDescriptions = {
+	protocolzgr: {
+		name: 'Protocol ZGR',
+		shortDesc: 'Uses the higher unboosted offense for both categories, then applies each category’s own stages.',
+		desc: 'Uses the higher of Attack and Sp. Atk before boosts. Physical attacks still use Attack stages and special attacks use Sp. Atk stages. Defense-based attacks and Foul Play keep their usual stats.',
+	},
+	clockworkcore: {
+		name: 'Clockwork Core',
+		shortDesc: 'Filter. Once a turn, heals 1/6 HP when its own move lowers Attack or Sp. Atk.',
+		desc: 'Filter reduces attack damage by 10%, then by another 25% on super-effective hits. Once per turn, restores 1/6 max HP if its own move lowers Attack or Sp. Atk.',
+	},
+	heavenlyrestriction: {
+		name: 'Heavenly Restriction',
+		shortDesc: 'Itemless: immune to priority attacks. Contact attacks bypass abilities and screens.',
+		desc: 'While holding no item, opposing priority attacks fail against this Pokémon. Its damaging contact moves ignore breakable abilities, Reflect, Light Screen and Aurora Veil. Protect, Substitute and type immunities still apply.',
+	},
+	mourningmist: {
+		name: 'Mourning Mist',
+		shortDesc: '3-turn Misty Aura. +5% damage per fallen ally, −3% taken per fallen foe. Faints heal allies.',
+		desc: 'Sets Misty Aura for 3 turns on entry. Deals 5% more attack damage per fainted ally and takes 3% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/16 max HP once per turn.',
+	},
 	leekguard: {
 		name: 'Leek Guard',
 		shortDesc: 'Sharpness + 1.5× Defense and Sp. Def. Does not stack with Eviolite.',

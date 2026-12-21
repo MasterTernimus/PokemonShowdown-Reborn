@@ -18760,6 +18760,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	soulheart: {
 		onAnyFaintPriority: 1,
 		onAnyFaint() {
+			if (skipPassiveComponent(this, this.effectState.target, 'soulheart')) return;
 			if (this.field.isTerrain(['mistyterrain', 'rainbowterrain'])) {
 				this.boost({ spa: 1, spd: 2 }, this.effectState.target);
 			} else {
@@ -27213,6 +27214,33 @@ Abilities.tripwirekick = {
 };
 
 import { SandDreamDescriptions } from './sand-dream-descriptions';
+// Protocol ZGR applies in the damage formula before Attack or Sp. Atk stages.
+Abilities.protocolzgr = { name: 'Protocol ZGR', num: 47634, rating: 4, flags: {} };
+Abilities.clockworkcore = {
+	...Abilities.filter,
+	name: 'Clockwork Core', num: 47635, rating: 4,
+	onAfterBoost(boost, target, source, effect) {
+		if (target !== source || effect?.effectType !== 'Move' || target.m.clockworkHealTurn === this.turn ||
+			((boost.atk || 0) >= 0 && (boost.spa || 0) >= 0)) return;
+		target.m.clockworkHealTurn = this.turn;
+		this.heal(target.baseMaxhp / 6, target, target, this.dex.abilities.get('clockworkcore'));
+	},
+};
+Abilities.heavenlyrestriction = {
+	name: 'Heavenly Restriction', num: 47632, rating: 3.5, flags: { breakable: 1 },
+	onTryHitPriority: 1,
+	onTryHit(target, source, move) {
+		if (target.item || target.isAlly(source) || move.category === 'Status' || move.priority <= 0.1) return;
+		this.add('-immune', target, '[from] ability: Heavenly Restriction');
+		return null;
+	},
+	onModifyMovePriority: -5,
+	onModifyMove(move, source) {
+		if (source.item || !move.flags.contact || move.category === 'Status') return;
+		move.ignoreAbility = true;
+		move.ignoreScreens = true;
+	},
+};
 Abilities.leekguard = {
 	...Abilities.sharpness,
 	name: 'Leek Guard', num: 47627, rating: 4, flags: {},
@@ -27393,15 +27421,6 @@ Abilities.mimecraft = { ...Abilities.technician, ...Abilities.mimecraft };
 Abilities.holycow = { ...Abilities.thickfat, ...Abilities.holycow };
 composeSelectedAbility(Abilities, 'royalscales', AbilityComponents.royalscales, true);
 
-// Keep the G-Max aura and the Mega's Fever cycle alongside the new components.
-const majesty = Abilities.bewitchingmajesty;
-Abilities.bewitchingmajesty = {
-	...Abilities.silentreprisal, ...majesty,
-	onStart(holder) {
-		majesty.onStart!.call(this, holder);
-		Abilities.silentreprisal.onStart!.call(this, holder);
-	},
-};
 const burn = Abilities.corrosiveburn;
 Abilities.corrosiveburn = {
 	...burn,

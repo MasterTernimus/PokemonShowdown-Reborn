@@ -26,9 +26,8 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 			' Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.',
 	},
 	bewitchingmajesty: {
-		shortDesc:
-			'Magic Bounce + Queenly Majesty; 5-turn Bewitched Aura. Smite can turn it into Bewitched Woods.',
-		desc: 'Reflects eligible status moves and protects its side from opposing priority moves. Entry creates 5-turn Bewitched Aura: Psychic/Fairy attacks gain 20% power, once even with both types. G-Max Smite damaging a foe already confused before the attack can convert the field into Bewitched Woods for 5 turns if the holder survives. On conversion, cures one major status, preferring an adjacent ally over the user. Respects field locks; consumes the Aura only on success and cannot extend an existing matching field. Later entries can create the Aura again; ability restarts cannot. Suppression stops new triggers and protections; an existing Aura persists.',
+		shortDesc: 'Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.',
+		desc: 'Protects its side from priority moves. Sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.',
 	},
 	relentlesshunt: {
 		shortDesc: 'Rough Skin. Low-power attacks gain +1 priority and field power boosts.',
@@ -67,6 +66,50 @@ function convert(battle: Battle, source: Pokemon, ability: string, aura: string,
 		return true;
 	}
 }
+function fallen(holder: Pokemon, allied: boolean) {
+	let count = 0;
+	for (const side of holder.battle.sides) {
+		if ((side === holder.side || side === holder.side.allySide) !== allied) continue;
+		for (const p of side.pokemon) {
+			if (p.fainted && ++count === 5) return count;
+		}
+	}
+	return count;
+}
+
+function mourningEffects(max: boolean): Pick<AbilityDataTable[ID],
+	'onStart' | 'onModifyDamage' | 'onSourceModifyDamage' | 'onAnyFaint' | 'onAnyFaintPriority'> {
+	const id = max ? 'bewitchingmajesty' : 'mourningmist';
+	return {
+		onStart(holder) {
+			if (holder.volatiles[id]) return;
+			holder.addVolatile(id);
+			const duration = max ? 5 : 3;
+			if (this.field.isAura('mistyterrain') && this.field.auraTurns >= duration) return;
+			this.field.setAura('mistyterrain', duration, holder, this.dex.abilities.get(id), true);
+		},
+		onModifyDamage(damage, source, target) {
+			if (source.isAlly(target)) return;
+			const count = fallen(source, true);
+			if (count) return this.chainModify(1 + count * (max ? 0.15 : 0.05));
+		},
+		onSourceModifyDamage(damage, source, target) {
+			if (source.isAlly(target)) return;
+			const count = fallen(target, false);
+			if (count) return this.chainModify(1 - count * (max ? 0.10 : 0.03));
+		},
+		onAnyFaintPriority: max ? 1 : 0,
+		onAnyFaint() {
+			const holder: Pokemon = this.effectState.target;
+			if (!holder.hp || holder.side.mourningHealTurn === this.turn) return;
+			holder.side.mourningHealTurn = this.turn;
+			for (const ally of holder.alliesAndSelf()) {
+				if (ally.hp) this.heal(ally.baseMaxhp / (max ? 8 : 16), ally, holder, this.dex.abilities.get(id));
+			}
+		},
+	};
+}
+
 export function installAuditReworks(a: AbilityDataTable) {
 	a.cursedkeepsake = {
 		name: 'Cursed Keepsake',
@@ -147,21 +190,19 @@ export function installAuditReworks(a: AbilityDataTable) {
 				convert(this, source, 'reapersgrip', 'hauntedaura', 'hauntedterrain');
 		},
 	};
-	const bounce = a.magicbounce,
-		queen = a.queenlymajesty;
+	a.mourningmist = {
+		name: 'Mourning Mist', num: 47633, rating: 3.5, flags: { breakable: 1 },
+		condition: { noCopy: true },
+		...mourningEffects(false),
+	};
 	a.bewitchingmajesty = {
 		name: 'Bewitching Majesty',
 		num: a.bewitchingmajesty.num,
 		rating: 5,
 		flags: { breakable: 1 },
 		condition: { noCopy: true },
-		onStart(pokemon) {
-			auraEntry(this, pokemon, 'bewitchingmajesty', 'bewitchedaura', 'bewitchedwoodsterrain');
-		},
-		onTryHitPriority: bounce.onTryHitPriority,
-		onTryHit: bounce.onTryHit,
-		onAllyTryHitSide: bounce.onAllyTryHitSide,
-		onFoeTryMove: queen.onFoeTryMove,
+		...mourningEffects(true),
+		onFoeTryMove: a.queenlymajesty.onFoeTryMove,
 		onModifyMove(move, source) {
 			if (move.id === 'gmaxsmite')
 				(move as ActiveMove & { bewitchedTargets?: Pokemon[] }).bewitchedTargets = source
@@ -178,7 +219,8 @@ export function installAuditReworks(a: AbilityDataTable) {
 		},
 		onAfterMove(source, target, move) {
 			if (!(move as ActiveMove & { bewitchedReady?: boolean }).bewitchedReady ||
-				!convert(this, source, 'bewitchingmajesty', 'bewitchedaura', 'bewitchedwoodsterrain')) return;
+				this.field.auraState.sourceEffect?.id !== 'bewitchingmajesty' ||
+				!convert(this, source, 'bewitchingmajesty', 'mistyterrain', 'bewitchedwoodsterrain')) return;
 			const recipient = source.adjacentAllies().find(p => p.hp && p.status) || source;
 			if (recipient.status) recipient.cureStatus();
 		},

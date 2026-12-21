@@ -677,13 +677,13 @@ export class Pokemon {
 		this.speed = this.getActionSpeed();
 	}
 
-	calculateStat(statName: StatIDExceptHP, boost: number, modifier?: number, statUser?: Pokemon) {
+	calculateStat(statName: StatIDExceptHP, boost: number, modifier?: number, statUser?: Pokemon, baseOverride?: number) {
 		statName = toID(statName) as StatIDExceptHP;
 		// @ts-expect-error type checking prevents 'hp' from being passed, but we're paranoid
 		if (statName === 'hp') throw new Error('Please read `maxhp` directly');
 
 		// base stat
-		let stat = this.storedStats[statName];
+		let stat = baseOverride ?? this.storedStats[statName];
 		if (statName === 'spa' && this.hasAbilityOrPassive('twinfang')) stat = this.storedStats.atk;
 
 		// Wonder Room swaps defenses before calculating anything else

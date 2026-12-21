@@ -23,10 +23,9 @@ describe('Soul-Heart', () => {
 		battle.makeChoices('move sleeptalk, move finalgambit 2', 'auto');
 		assert.statStage(magearna, 'spa', 2);
 
-		const log = battle.getDebugLog();
-		const soulHeartFirstIndex = log.indexOf('|Soul-Heart');
-		const soulHeartSecondIndex = log.lastIndexOf('|Soul-Heart');
-		assert.notEqual(soulHeartFirstIndex, soulHeartSecondIndex, 'Soul-Heart should have activated twice.');
+		// Passive triggers log the actual boosts rather than two active ability announcements.
+		const boosts = battle.log.filter(line => line.startsWith('|-boost|p2a: Magearna|spa|1'));
+		assert.equal(boosts.length, 2, 'Soul-Heart should have activated once per KO.');
 	});
 
 	it(`should not activate if two Soul-Hearts are KOed on the same side`, () => {

@@ -11430,7 +11430,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Samurott',
 		types: ['Water', 'Fighting'],
 		genderRatio: { M: 0.875, F: 0.125 },
-		baseStats: { hp: 90, atk: 100, def: 85, spa: 105, spd: 80, spe: 75 },
+		baseStats: { hp: 95, atk: 100, def: 95, spa: 105, spd: 90, spe: 75 },
 		abilities: { 0: 'Swift Swim', 1: 'Blade Mastery', H: 'Sheer Force', S: 'Shogun Stance' },
 		heightm: 1.5,
 		weightkg: 94.6,
@@ -13675,7 +13675,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Bisharp',
 		types: ['Dark', 'Steel'],
 		baseStats: { hp: 65, atk: 125, def: 100, spa: 60, spd: 70, spe: 70 },
-		abilities: { 0: 'Defiant', 1: 'Sharpness', H: 'Pressure' },
+		abilities: { 0: 'Defiant', 1: 'Sharpness', H: 'Heavenly Restriction' },
 		heightm: 1.6,
 		weightkg: 70,
 		color: 'Red',
@@ -17139,7 +17139,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Passimian',
 		types: ['Fighting'],
 		baseStats: { hp: 100, atk: 120, def: 90, spa: 40, spd: 60, spe: 80 },
-		abilities: { 0: 'Receiver', 1: 'Rear Guard', H: 'Defiant' },
+		abilities: { 0: 'Heavenly Restriction', 1: 'Rear Guard', H: 'Defiant' },
 		heightm: 2,
 		weightkg: 82.8,
 		color: 'White',
@@ -18259,14 +18259,14 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel', 'Fairy'],
 		gender: 'N',
 		baseStats: { hp: 80, atk: 95, def: 115, spa: 130, spd: 115, spe: 65 },
-		abilities: { 0: 'Soul-Heart' },
+		abilities: { 0: 'Clear Body', 1: 'Analytic', H: 'Filter' },
 		heightm: 1,
 		weightkg: 80.5,
 		color: 'Gray',
 		eggGroups: ['Undiscovered'],
 		tags: ['Mythical'],
-		otherFormes: ['Magearna-Original', 'Magearna-Mega', 'Magearna-Original-Mega'],
-		formeOrder: ['Magearna', 'Magearna-Original', 'Magearna-Mega', 'Magearna-Original-Mega'],
+		otherFormes: ['Magearna-Original', 'Magearna-Mega', 'Magearna-Original-Mega', 'Magearna-Mega-Z'],
+		formeOrder: ['Magearna', 'Magearna-Original', 'Magearna-Mega', 'Magearna-Original-Mega', 'Magearna-Mega-Z'],
 	},
 	magearnaoriginal: {
 		num: 801,
@@ -18276,7 +18276,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel', 'Fairy'],
 		gender: 'N',
 		baseStats: { hp: 80, atk: 95, def: 115, spa: 130, spd: 115, spe: 65 },
-		abilities: { 0: 'Soul-Heart' },
+		abilities: { 0: 'Clear Body', 1: 'Analytic', H: 'Filter' },
 		heightm: 1,
 		weightkg: 80.5,
 		color: 'Red',
@@ -18290,7 +18290,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel', 'Fairy'],
 		gender: 'N',
 		baseStats: { hp: 80, atk: 125, def: 115, spa: 170, spd: 115, spe: 95 },
-		abilities: { 0: 'Soul-Heart' },
+		abilities: { 0: 'Clockwork Core' },
 		heightm: 1.3,
 		weightkg: 248.1,
 		color: 'Gray',
@@ -18306,13 +18306,29 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel', 'Fairy'],
 		gender: 'N',
 		baseStats: { hp: 80, atk: 125, def: 115, spa: 170, spd: 115, spe: 95 },
-		abilities: { 0: 'Soul-Heart' },
+		abilities: { 0: 'Clockwork Core' },
 		heightm: 1.3,
 		weightkg: 248.1,
 		color: 'Red',
 		eggGroups: ['Undiscovered'],
 		requiredItem: 'Magearnite',
 		battleOnly: 'Magearna-Original',
+		gen: 9,
+	},
+	magearnamegaz: {
+		num: 801,
+		name: 'Magearna-Mega-Z',
+		baseSpecies: 'Magearna',
+		forme: 'Mega-Z',
+		types: ['Steel', 'Fairy'],
+		gender: 'N',
+		baseStats: { hp: 80, atk: 125, def: 100, spa: 144, spd: 100, spe: 151 },
+		abilities: { 0: 'Protocol ZGR' },
+		heightm: 1.3,
+		weightkg: 248.1,
+		color: 'Gray',
+		eggGroups: ['Undiscovered'],
+		requiredItem: 'Magearnite Z',
 		gen: 9,
 	},
 	marshadow: {
@@ -24842,7 +24858,7 @@ Pokedex.golemalola.abilities!['0'] = 'Siege Magnet';
 Pokedex.inteleon.abilities!['1'] = 'Patient Marksman';
 Pokedex.rabsca.abilities!['0'] = 'Cradle Ward';
 Pokedex.sunflora.abilities!['0'] = 'Sun Reserve';
-Pokedex.hatterene.abilities!['1'] = 'Silent Reprisal';
+Pokedex.hatterene.abilities!['1'] = 'Mourning Mist';
 Pokedex.musharna.abilities!['1'] = 'Dream Refuge';
 Pokedex.klinklang.abilities!['0'] = 'Closed Circuit';
 
@@ -25475,7 +25491,7 @@ Pokedex.raichualola.abilities![1] = 'Telepathy';
 
 Pokedex.vanilluxe.abilities![0] = 'Levitate';
 
-Pokedex.mienshao.abilities!.H = 'Infiltrator';
+Pokedex.mienshao.abilities!.H = 'Heavenly Restriction';
 
 Pokedex.pelipper.abilities![1] = 'Rain Dish';
 // Emboar-Ego intentionally shares this ordinary ability table; Reborn and Megas do not.
@@ -26248,3 +26264,4 @@ for (const [id, species] of Object.entries(Pokedex)) {
 	}
 	species.abilities = abilities;
 }
+Pokedex.ceruledge.abilities!.S = 'Heavenly Restriction';

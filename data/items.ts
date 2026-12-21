@@ -4161,6 +4161,17 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		num: 883,
 		gen: 7,
 	},
+	magearnitez: {
+		name: "Magearnite Z",
+		spritenum: 509,
+		megaStone: { "Magearna": "Magearna-Mega-Z", "Magearna-Original": "Magearna-Mega-Z" },
+		itemUser: ["Magearna", "Magearna-Original"],
+		onTakeItem(item, source) {
+			return source.baseSpecies.baseSpecies !== 'Magearna';
+		},
+		num: 20005,
+		gen: 9,
+	},
 	magearnite: {
 		name: "Magearnite",
 		spritenum: 509,

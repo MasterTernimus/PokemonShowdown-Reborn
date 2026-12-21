@@ -66,7 +66,10 @@ export function applyMegaSignatureCategory(move: ActiveMove, source: Pokemon, na
 	const physicalStat = signature.overrideOffensiveStat === 'def' ? 'def' : 'atk';
 	const physical = source.getStat(physicalStat, false, true);
 	const special = source.getStat('spa', false, true);
-	const usePhysical = physical > special || (physical === special && signature.category === 'Physical');
+	const usePhysical = name === 'Fleur Shift' && source.hasAbility('protocolzgr') ?
+		source.boosts.atk > source.boosts.spa :
+		physical > special || (physical === special && signature.category === 'Physical');
+	if (name === 'Fleur Shift') move.self = { boosts: usePhysical ? { atk: -2 } : { spa: -2 } };
 	move.flags = { ...move.flags, adaptivecategory: 1, megasignature: 1 };
 	move.category = usePhysical ? 'Physical' : 'Special';
 	move.overrideOffensiveStat = usePhysical ? physicalStat : 'spa';

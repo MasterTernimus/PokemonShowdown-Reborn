@@ -3358,7 +3358,10 @@ export class BattleActions {
 			defBoosts = 0;
 		}
 
-		let attack = attacker.calculateStat(attackStat, atkBoosts, 1, source);
+		// Share the pre-stage value only. Keep category-specific boosts, criticals and damage modifiers.
+		const sharedOffense = attacker === source && (attackStat === 'atk' || attackStat === 'spa') &&
+			source.hasAbility('protocolzgr') ? Math.max(source.storedStats.atk, source.storedStats.spa) : undefined;
+		let attack = attacker.calculateStat(attackStat, atkBoosts, 1, source, sharedOffense);
 		let defense = defender.calculateStat(defenseStat, defBoosts, 1, target);
 
 		// Dark Clasp uses modified Sp. Def offensively, while remaining a special attack.

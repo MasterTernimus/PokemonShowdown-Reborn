@@ -57,7 +57,7 @@ describe('Approved fourth roster pass', () => {
 		}
 		assert.equal(Dex.species.get('Hydreigon').abilities[0], 'Intimidate');
 		assert.equal(Dex.species.get('Hydreigon').abilities[1], 'Puppet Strings');
-		assert.equal(Dex.species.get('Mienshao').abilities.H, 'Infiltrator');
+		assert.equal(Dex.species.get('Mienshao').abilities.H, 'Heavenly Restriction');
 		assert.equal(Dex.species.get('Goodra').abilities[1], 'Gentle Embrace');
 		assert.equal(Dex.species.get('Goodra-Hisui').abilities[1], 'Filter');
 		assert.equal(Dex.species.get('Baxcalibur').abilities[1], 'Rimeplate');

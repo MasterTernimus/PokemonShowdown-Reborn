@@ -67,12 +67,9 @@ export const legendaryPassiveGroups: Record<string, string[]> = {
 	overcoat: ['volcanion'],
 	battlearmor: ['typenull'],
 	islandwatch: ['tapukoko', 'tapulele', 'tapubulu', 'tapufini'],
+	soulheart: ['magearna', 'magearnaoriginal', 'magearnamega', 'magearnaoriginalmega', 'magearnamegaz'],
 	owntempo: [
 		'lunala',
-		'magearna',
-		'magearnaoriginal',
-		'magearnamega',
-		'magearnaoriginalmega',
 		'kubfu',
 		'glastrier',
 		'munkidori',

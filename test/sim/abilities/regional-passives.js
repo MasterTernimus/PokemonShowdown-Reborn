@@ -36,7 +36,8 @@ describe('Exact approved regional passive whitelist', () => {
 		groups.thundergod = ['zebstrika'];
 		groups.bigpecks = groups.bigpecks.filter(id => id !== 'swanna');
 		groups.leafguard = groups.leafguard.filter(id => id !== 'jumpluff');
-		groups.stickyhold = groups.stickyhold.filter(id => !['sirfetchd', 'thievul'].includes(id));
+		groups.stickyhold = groups.stickyhold.filter(id => !['sirfetchd', 'thievul', 'passimian'].includes(id));
+		groups.receiver = ['passimian'];
 		groups.stakeout = ['thievul'];
 		groups.frisk = groups.frisk.filter(id => id !== 'wyrdeer');
 		groups.sapsipper.push('wyrdeer');

@@ -53,7 +53,7 @@ describe('Fifteen newly approved signatures', () => {
 			inteleon: { 0: 'Infiltrator', 1: 'Rising Marksman', H: 'Calculated Shot' },
 			rabsca: { 0: 'Cradle Ward', 1: 'Elevate', H: 'Telepathy' },
 			sunflora: { 0: 'Sun Reserve', 1: 'Solar Power', H: 'Chlorophyll' },
-			hatterene: { 0: 'Invigorate', 1: 'Silent Reprisal', H: 'Tinted Lens' },
+			hatterene: { 0: 'Invigorate', 1: 'Mourning Mist', H: 'Tinted Lens' },
 			musharna: { 0: 'Neutralization', 1: 'Dream Refuge', H: 'False Salvation', S: 'Aevian Dream' },
 			klinklang: { 0: 'Closed Circuit', 1: 'Galvanize', H: 'Light Metal' },
 		};

@@ -95,6 +95,11 @@ export const MegaSignaturesNov26B: Record<string, Signature> = {
 		desc: '145 power. A damaging hit empowers this entry’s next Wish to heal an additional 1/8 of Jirachi’s max HP. Holds one charge.',
 		changes: { basePower: 145 },
 	},
+	magearnamegaz: {
+		base: 'fleurcannon', name: 'Fleur Shift', num: 33395,
+		desc: '130 power and 100% accuracy. Lowers the attacking stat used by 2 stages. Protocol ZGR compares stages and prefers Special on ties.',
+		changes: { accuracy: 100 },
+	},
 	magearnamega: fleurSalvo,
 	magearnaoriginalmega: fleurSalvo,
 	malamarmega: {

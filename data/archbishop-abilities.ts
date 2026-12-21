@@ -26,9 +26,6 @@ export function addArchbishopText(entries: Record<Lowercase<string>, { shortDesc
 	const silent = entries.silentreprisal;
 	silent.shortDesc = 'Misaligned Stars + Shared Anguish. Remembers moves and shares damage with foes.';
 	silent.desc = 'Misaligned Stars: ' + entries.misalignedstars.desc! + ' Shared Anguish: ' + archbishopText.sharedanguish.desc;
-	const majesty = entries.bewitchingmajesty;
-	majesty.shortDesc = 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura. G-Max Smite can create Bewitched Woods.';
-	majesty.desc = majesty.desc! + ' Silent Reprisal: ' + silent.desc;
 	const scales = entries.royalscales;
 	scales.shortDesc = 'Prism Scale + Dragonize. Normal attacks become Dragon and gain 20% power.';
 	scales.desc = 'Mutable Flesh: ' + archbishopText.mutableflesh.desc +

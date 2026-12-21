@@ -394,8 +394,8 @@ describe('Greed IF and the copy roster', () => {
 		battle.runEvent('Update', p);
 		assert(!p.item);
 	});
-	it('keeps Bisharp and Kecleon on their prior rosters and gives Espeon the library', () => {
-		assert.deepEqual(Dex.species.get('Bisharp').abilities, { 0: 'Defiant', 1: 'Sharpness', H: 'Pressure' });
+	it('keeps Unconditional Love off Bisharp and Kecleon and gives Espeon the library', () => {
+		assert.deepEqual(Dex.species.get('Bisharp').abilities, { 0: 'Defiant', 1: 'Sharpness', H: 'Heavenly Restriction' });
 		assert.deepEqual(Dex.species.get('Kecleon').abilities, {
 			0: 'Shed Skin', 1: 'Adaptive Cycle', H: 'Mimicry',
 		});

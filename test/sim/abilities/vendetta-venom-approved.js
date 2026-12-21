@@ -134,12 +134,12 @@ describe('Approved Vendetta, poison armor and Mienshao', () => {
 		b.boost({ atk: -1 }, p, q, Dex.moves.get('growl'));
 		assert.equal(p.boosts.atk, -2);
 	});
-	it('Mienshao Infiltrator actually bypasses Substitute', () => {
-		const [p, q] = setup('Infiltrator', 'Mienshao');
+	it('Heavenly Restriction cannot bypass Substitute', () => {
+		const [p, q] = setup('Heavenly Restriction', 'Mienshao');
 		q.addVolatile('substitute');
 		const hp = q.hp;
 		hit(p, q);
-		assert(q.hp < hp);
+		assert.equal(q.hp, hp);
 		assert(q.volatiles.substitute);
 	});
 	for (const ability of ['Venom Armor', 'Toxic Armor'])
@@ -168,7 +168,7 @@ describe('Approved Vendetta, poison armor and Mienshao', () => {
 	});
 	it('Mienshao changes only the approved slot', () => {
 		const s = Dex.species.get('mienshao');
-		assert.deepEqual(s.abilities, { 0: 'Frame Perfect', 1: 'Regenerator', H: 'Infiltrator' });
+		assert.deepEqual(s.abilities, { 0: 'Frame Perfect', 1: 'Regenerator', H: 'Heavenly Restriction' });
 		assert.deepEqual(s.passives, ['limber']);
 		assert.deepEqual(s.types, ['Fighting']);
 		assert.deepEqual(Object.values(s.baseStats), [65, 125, 60, 95, 60, 105]);

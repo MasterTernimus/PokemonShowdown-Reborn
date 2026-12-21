@@ -195,12 +195,4 @@ export function applyStarterLinkDescriptions(
 					''),
 		};
 	}
-	text.bewitchingmajesty = {
-		...text.bewitchingmajesty,
-		shortDesc: 'Queenly Majesty; creates Bewitched Aura. Smite can create Bewitched Woods.',
-		desc: text.bewitchingmajesty.desc.replace(
-			'Reflects eligible status moves and protects',
-			'Protects',
-		),
-	};
 }

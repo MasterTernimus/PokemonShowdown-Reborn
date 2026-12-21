@@ -1160,7 +1160,7 @@ AbilityDisplaySummaries.silentreprisal = 'Misaligned Stars + Shared Anguish.';
 AbilityDisplaySummaries.ironvise = 'Two hits turn Flash Cannon into Perfect Sphere.';
 AbilityDisplaySummaries.divineintervention = 'Water STAB. A fallen Smile ally triggers team recovery once.';
 AbilityDisplaySummaries.astralwitchcraft = 'Punishes repeated attacks. Status and Hexfire drops build Hex Pressure.';
-AbilityDisplaySummaries.bewitchingmajesty = 'Queenly Majesty + Silent Reprisal. Sets Bewitched Aura.';
+AbilityDisplaySummaries.bewitchingmajesty = 'Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.';
 AbilityDisplaySummaries.royalscales = 'Prism Scale + Dragonize.';
 AbilityDisplaySummaries.corrosiveburn = 'Corrosion + Venom Ignition + Mutable Flesh. Fire and Poison hits build Fever.';
 

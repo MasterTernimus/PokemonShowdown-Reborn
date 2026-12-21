@@ -178,7 +178,7 @@ describe('Approved balance audit reworks', () => {
 	});
 	for (const [ability, aura] of [
 		['Reaper’s Grip', 'hauntedaura'],
-		['Bewitching Majesty', 'bewitchedaura'],
+		['Bewitching Majesty', 'mistyterrain'],
 	])
 		it(ability + ' starts an Aura, not a field, without restart refresh', () => {
 			const [p] = setup(ability);
@@ -188,12 +188,10 @@ describe('Approved balance audit reworks', () => {
 			b.singleEvent('Start', p.getAbility(), p.abilityState, p);
 			assert.equal(b.field.auraTurns, 2);
 		});
-	it('new Auras give 1.2x once for dual-type attacks and no matching-field stack', () => {
+	it('sets Misty Aura instead of the old Psychic boost', () => {
 		const [p, q] = setup('Bewitching Majesty');
-		const m = Object.assign(Dex.getActiveMove('psychic'), { types: ['Psychic', 'Fairy'] });
-		assert.equal(b.field.auraPowerMultiplier(p, q, m), 1.2);
-		b.field.terrain = 'bewitchedwoodsterrain';
-		assert.equal(b.field.auraPowerMultiplier(p, q, m), 1);
+		assert.equal(b.field.auraPowerMultiplier(p, q, Dex.getActiveMove('psychic')), 1);
+		assert.equal(b.field.auraPowerMultiplier(p, q, Dex.getActiveMove('moonblast')), 1.3);
 	});
 	it('Reaper drains Ghost HP damage but not Substitute damage or damage under suppression', () => {
 		const [p, q] = setup('Reaper’s Grip');
@@ -233,7 +231,7 @@ describe('Approved balance audit reworks', () => {
 			hit('gmaxsmite', p, q);
 			assert.equal(p.status, confused ? '' : 'brn');
 			assert.equal(b.field.terrain, confused ? 'bewitchedwoodsterrain' : '');
-			assert.equal(b.field.auraField, confused ? '' : 'bewitchedaura');
+			assert.equal(b.field.auraField, confused ? '' : 'mistyterrain');
 		});
 	it('later genuine entry can recreate an Aura', () => {
 		const [p, q] = setup('Reaper’s Grip');

@@ -132,7 +132,7 @@ describe('Mega signatures from Last Blossom to Echo Break', () => {
 		use('wish', user, user);
 		assert.equal(user.hp, 5001);
 	});
-	it('Fleur Salvo only halves its normal two-stage self-drop on a knockout', () => {
+	it('Fleur Salvo drops one stage on a KO before passive Soul-Heart restores it', () => {
 		const { user, target } = setup('magearnamega');
 		user.setAbility('No Ability');
 		use('fleurcannon', user, target);
@@ -141,7 +141,8 @@ describe('Mega signatures from Last Blossom to Echo Break', () => {
 		target.hp = 1;
 		use('fleurcannon', user, target);
 		assert.equal(target.hp, 0);
-		assert.equal(user.boosts.spa, -1);
+		assert.equal(user.boosts.spa, 0);
+		assert(battle.log.some(line => line.startsWith('|-unboost|') && line.includes('|spa|1')));
 	});
 	it('Echo Break remembers other sound moves for exactly the next turn', () => {
 		const { user, target } = setup('noivernmega', ['boomburst', 'hypervoice']);

@@ -68,27 +68,17 @@ describe('Archbishop abilities and Razor Plume', () => {
 			assert.equal(foe.hp, after);
 		});
 	}
-	for (const [species, ability] of [['Hatterene', 'Silent Reprisal'], ['Hatterene-Gmax', 'Bewitching Majesty']]) {
-		it(species + ' shares actual damage once and heals on repeats', () => {
+	for (const [species, ability] of [['Hatterene', 'Mourning Mist'], ['Hatterene-Gmax', 'Bewitching Majesty']]) {
+		it(species + ' keeps passive bounce and loses the two Silent Reprisal components', () => {
 			setup(ability, false, species);
-			assert(holder.hasAbility('misalignedstars'));
-			assert(holder.hasAbility('sharedanguish'));
-			assert(!holder.hasAbility('soundproof'));
-			if (species === 'Hatterene-Gmax') {
-				assert(holder.hasAbility('queenlymajesty'));
-				assert.equal(battle.field.auraField, 'bewitchedaura');
-			}
-			holder.hp = 1000;
+			assert(holder.hasAbilityOrPassive('magicbounce'));
+			assert(!holder.hasAbility('misalignedstars'));
+			assert(!holder.hasAbility('sharedanguish'));
+			assert.equal(holder.hasAbility('queenlymajesty'), species === 'Hatterene-Gmax');
+			assert.equal(battle.field.auraField, 'mistyterrain');
+			assert.equal(battle.field.auraTurns, species === 'Hatterene-Gmax' ? 5 : 3);
 			hit('tackle', foe, holder);
-			const loss = 1000 - holder.hp;
-			assert(loss > 0);
-			assert.equal(foe.hp, 2400 - Math.floor(loss * 2 / 5));
-			battle.makeChoices('move 1', 'move 1');
-			const before = holder.hp, enemy = foe.hp;
-			hit('tackle', foe, holder);
-			const reduced = before + 600 - holder.hp;
-			assert(Math.abs(reduced - loss / 2) <= 1);
-			assert.equal(foe.hp, enemy - Math.floor(reduced * 2 / 5));
+			assert.equal(foe.hp, 2400);
 		});
 	}
 	for (const [species, ability, attack] of [

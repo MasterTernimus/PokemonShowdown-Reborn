@@ -1294,6 +1294,10 @@ export const ItemsText: { [id: IDEntry]: ItemText } = {
 		name: 'Magical Seed',
 		shortDesc: 'Triggers once on a matching Magical field. The effect depends on the field.',
 	},
+	magearnitez: {
+		name: 'Magearnite Z',
+		shortDesc: 'Allows Magearna or Magearna-Original to Mega Evolve into Magearna-Mega-Z.',
+	},
 	magearnite: {
 		name: 'Magearnite',
 		shortDesc: 'Magearna can Mega Evolve.',
