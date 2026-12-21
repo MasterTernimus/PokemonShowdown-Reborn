@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "1246322511a3e0ca8ced7ee3b8f6c24e9f4151315fa9705cea3f7ca5683f0321",
-  "packageManifestSHA256": "9247eedd96b88833a5d44f8bae48834b288dbdc246351961a37f83abcd9121c7",
-  "mechanicsSHA256": "fafe700825d62887e736fcf5b399ac903fc2c970987c045068730e42bcba403e",
+  "packageEngineRevision": "b5297308d36967a48cb87398b5affc890f7251dcb568f1f4282eb5e83ba93699",
+  "packageManifestSHA256": "1bd646680371aeee614c9a439e71a54777026e06896fb2a3be205c5603833efd",
+  "mechanicsSHA256": "067f50ae0cefa4034ec83752e1c1bb7851d6b489ee3a138c8c85aeb3718b2eab",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "7b5a989a0bfa139659bc431f9fab4080460cd03950658d905a42418e55759fd0"
+      "sha256": "2d548b3db043c57c0b2b7f2f18919b517d7ed5242bce380e0a7a08a66cb1440f"
     },
     {
       "file": "dist/data/pokemongo.js",
