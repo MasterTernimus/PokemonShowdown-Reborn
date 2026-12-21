@@ -18,19 +18,23 @@ describe('Event lineup interactions', () => {
 
 	for (const [id, ability, move] of [
 		['pyukumuku', 'Endless Pursuit', 'counter'], ['spidops', 'Endless Pursuit', 'counter'],
-		['farfetchd', 'Hollow Hero', 'nightslash'], ['chimecho', 'Empty Library', 'psychic'],
+		['farfetchd', 'Hollow Hero', 'nightslash'], ['kadabra', 'Empty Library', 'psychic'],
 		['corsola', 'Broken Sanctuary', 'surf'], ['shiinotic', "Witch's Counsel", 'moonblast'],
-		['lunatone', "Witch's Counsel", 'psychic'], ['kricketune', 'Bloodstained Smile', 'nightslash'],
-		['liepard', 'Bloodstained Smile', 'nightslash'], ['raticate', 'Witchbeast Tamer', 'beatup'],
+		['solrock', "Witch's Counsel", 'psychic'], ['kricketune', 'Bloodstained Smile', 'nightslash'],
+		['dewott', 'Bloodstained Smile', 'nightslash'], ['raticate', 'Witchbeast Tamer', 'beatup'],
 		['linoone', 'Merchant of Death', 'return'], ['pachirisu', 'Merchant of Death', 'uturn'],
-		['chimecho', 'False Memories', 'healpulse'], ['lunatone', 'Predestined End', 'futuresight'],
+		['bayleef', 'False Memories', 'healpulse'], ['lunatone', 'Predestined End', 'futuresight'],
 		['swoobat', 'Predestined End', 'futuresight'], ['farfetchd', 'Azure Flash', 'nightslash'],
 		['spidops', 'Shadow Retainer', 'uturn'], ['delibird', 'Frozen Promise', 'auroraveil'],
 		['dewgong', 'Frozen Promise', 'icebeam'],
 	]) {
 		it(id + ' can select ' + ability + ' in singles and doubles', () => {
 			const species = Dex.species.get(id);
-			assert([species.abilities.S, species.abilities.E].includes(ability));
+			if (id === 'farfetchd') {
+				assert.equal(species.abilities[ability === 'Hollow Hero' ? 0 : 1], ability);
+			} else {
+				assert([species.abilities.S, species.abilities.E].includes(ability));
+			}
 			for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
 				const validator = TeamValidator.get(format + '@@@Obtainable Abilities, Obtainable Moves');
 				const team = [

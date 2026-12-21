@@ -1,4 +1,14 @@
 export const SandDreamDescriptions = {
+	leekguard: {
+		name: 'Leek Guard',
+		shortDesc: 'Defense and Sp. Def are 1.5×. Does not stack with Eviolite.',
+		desc: 'Boosts Defense and Sp. Def by 50% without requiring a held item. Does not stack with Eviolite.',
+	},
+	cleansweep: {
+		name: 'Clean Sweep',
+		shortDesc: 'First critical hit on a foe per entry clears allied hazards and raises Speed by 1.',
+		desc: 'Once per entry, landing a critical hit on a foe clears entry hazards from your side and raises Speed by one stage.',
+	},
 	restlessdrive: {
 		name: 'Restless Drive',
 		shortDesc: 'Once per entry, +1 Speed after striking back on the turn a foe hits it.',

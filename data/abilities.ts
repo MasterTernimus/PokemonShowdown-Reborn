@@ -26723,7 +26723,7 @@ installTidalPoise(Abilities);
 import { installGoodraArmorReworks } from './goodra-armor-reworks';
 installGoodraArmorReworks(Abilities);
 
-import { DuneCarver, removeSpikesLayer } from './dune-carver';
+import { clearEntryHazards, DuneCarver, removeSpikesLayer } from './dune-carver';
 Abilities.dunecarver = DuneCarver;
 
 import { installFieldSetterReductions } from './field-setter-reductions';
@@ -27213,6 +27213,28 @@ Abilities.tripwirekick = {
 };
 
 import { SandDreamDescriptions } from './sand-dream-descriptions';
+Abilities.leekguard = {
+	name: 'Leek Guard', num: 47627, rating: 4, flags: {},
+	onModifyDefPriority: 2,
+	onModifyDef(def, user) {
+		if (!(user.baseSpecies.nfe && user.hasItem('eviolite'))) return this.chainModify(1.5);
+	},
+	onModifySpDPriority: 2,
+	onModifySpD(spd, user) {
+		if (!(user.baseSpecies.nfe && user.hasItem('eviolite'))) return this.chainModify(1.5);
+	},
+};
+Abilities.cleansweep = {
+	name: 'Clean Sweep', num: 47628, rating: 3, flags: {},
+	onSourceAfterDamageApplied(damage, target, user, move) {
+		if (!damage || !user.hp || target.isAlly(user) || move.effectType !== 'Move' ||
+			!target.getMoveHitData(move).crit || user.m.cleanSweepEntry === user.m.ultraRivalryEntryToken) return;
+		user.m.cleanSweepEntry = user.m.ultraRivalryEntryToken;
+		clearEntryHazards(this, user, 'ability: Clean Sweep');
+		this.boost({ spe: 1 }, user, user, this.dex.abilities.get('cleansweep'));
+	},
+};
+Abilities.cleansweep.onSourceAfterSubDamage = Abilities.cleansweep.onSourceAfterDamageApplied;
 Abilities.restlessdrive = {
 	name: 'Restless Drive', num: 33307, rating: 2.5, flags: {},
 	onAfterDamageApplied(damage, target, source, effect) {

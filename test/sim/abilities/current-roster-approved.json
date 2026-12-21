@@ -270,13 +270,17 @@
     "greninja": {"H":"Swift Swim"}
   },
   "exactSlots": {
+    "dewott": {"0":"Torrent","H":"Shell Armor","S":"Bloodstained Smile"},
+    "bayleef": {"0":"Overgrow","H":"Invigorate","S":"False Memories"},
+    "kadabra": {"0":"Synchronize","1":"Inner Focus","H":"Magic Guard","S":"Empty Library"},
+    "solrock": {"0":"Solar Idol","1":"Gravity Well","H":"Full Metal Body","S":"Witch's Counsel"},
     "dewgong": {"0":"Snow Warning","1":"Ice Scales","H":"Fur Coat","S":"Frozen Promise"},
     "linoone": {"0":"Pickup","1":"Scrappy","H":"Quick Feet","S":"Merchant of Death"},
     "raticate": {"0":"Cornered Fang","1":"Strong Jaw","H":"Hustle","S":"Witchbeast Tamer"},
-    "lunatone": {"0":"Lunar Idol","1":"Gravity Well","H":"Shadow Shield","S":"Witch's Counsel","E":"Predestined End"},
+    "lunatone": {"0":"Lunar Idol","1":"Gravity Well","H":"Shadow Shield","S":"Predestined End"},
     "shiinotic": {"0":"Guiding Glow","1":"Neutralization","H":"Rainlit Growth","S":"Witch's Counsel"},
     "corsola": {"0":"Withering Shell","1":"Perish Body","H":"Lightning Rod","S":"Broken Sanctuary"},
-    "chimecho": {"0":"Temple Chime","1":"Restorative Chime","H":"Dissonant Chime","S":"Empty Library","E":"False Memories"},
+    "chimecho": {"0":"Temple Chime","1":"Restorative Chime","H":"Dissonant Chime"},
     "pyukumuku": {"0":"Innards Out","H":"Unaware","S":"Endless Pursuit"},
     "farigiraf": {"0":"Gluttony","1":"Twin Focus","H":"Sap Sipper"},
     "kilowattrel": {"0":"Wind Power","1":"Hydration","H":"Storm Power"},
@@ -333,7 +337,7 @@
     "stonjourner": {"0":"Power Spot","1":"Sturdy","H":"Solid Rock"},
     "komala": {"0":"Thick Fat","1":"Sap Sipper","H":"Sleepwalker"},
     "pincurchin": {"0":"Lightning Rod","1":"Electric Surge","H":"Regenerator"},
-    "farfetchd": {"0":"Sharpness","1":"Inner Focus","H":"Defiant","S":"Hollow Hero","E":"Azure Flash"},
+    "farfetchd": {"0":"Hollow Hero","1":"Azure Flash","H":"Clean Sweep"},
     "spinda": {"0":"Drunken Master","1":"Own Tempo","H":"Contrary"},
     "plusle": {"0":"Positive Circuit","1":"Lightning Rod","H":"Friend Guard"},
     "minun": {"0":"Negative Circuit","1":"Lightning Rod","H":"Symbiosis"},
@@ -531,7 +535,7 @@
     "golisopodmega": {
       "0": "Armored Shell"
     },
-    "liepard": {"0":"Prankster","1":"Pickpocket","H":"Alley Ambush","S":"Final Cut","E":"Bloodstained Smile"},
+    "liepard": {"0":"Prankster","1":"Pickpocket","H":"Alley Ambush","S":"Final Cut"},
     "druddigon": {
       "0": "Sheer Force",
       "1": "Mold Breaker",
@@ -843,6 +847,11 @@
     }
   },
   "passives": {
+    "dewott": ["hypercutter"],
+    "grovyle": ["limber"],
+    "wartortle": ["hydration"],
+    "bayleef": ["aromaveil"],
+    "farfetchd": ["leekguard"],
     "sandslash": ["sandrush"],
     "sandslashreborn": ["sandrush"],
     "sandslashalola": ["slushrush"],
@@ -1603,6 +1612,11 @@
     "emboarmegaalt": ["ultraego"]
   },
   "stats": {
+    "dewott": {"hp":75,"atk":90,"def":60,"spa":83,"spd":60,"spe":70},
+    "grovyle": {"hp":50,"atk":85,"def":45,"spa":85,"spd":65,"spe":105},
+    "wartortle": {"hp":70,"atk":63,"def":80,"spa":75,"spd":80,"spe":58},
+    "bayleef": {"hp":75,"atk":62,"def":80,"spa":63,"spd":90,"spe":60},
+    "vigoroth": {"hp":80,"atk":95,"def":80,"spa":55,"spd":55,"spe":95},
     "qwilfish": {"hp":75,"atk":95,"def":85,"spa":55,"spd":55,"spe":85},
     "gogoat": {"hp":123,"atk":100,"def":72,"spa":87,"spd":81,"spe":68},
     "morpeko": {"hp":58,"atk":115,"def":65,"spa":70,"spd":65,"spe":107},
@@ -1613,7 +1627,7 @@
     "klawf": {"hp":85,"atk":100,"def":115,"spa":35,"spd":70,"spe":75},
     "stonjourner": {"hp":100,"atk":125,"def":135,"spa":20,"spd":50,"spe":70},
     "pincurchin": {"hp":68,"atk":101,"def":95,"spa":91,"spd":95,"spe":15},
-    "farfetchd": {"hp":77,"atk":105,"def":65,"spa":58,"spd":72,"spe":65},
+    "farfetchd": {"hp":77,"atk":105,"def":65,"spa":58,"spd":72,"spe":80},
     "squawkabilly": {"hp":92,"atk":96,"def":61,"spa":45,"spd":51,"spe":92},
     "squawkabillyblue": {"hp":92,"atk":96,"def":61,"spa":45,"spd":51,"spe":92},
     "squawkabillywhite": {"hp":92,"atk":96,"def":61,"spa":45,"spd":51,"spe":92},

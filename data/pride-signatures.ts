@@ -24,7 +24,7 @@ const sphere = { base: 'flashcannon', name: 'Perfect Sphere', ability: 'perfectc
 const light = { base: 'swift', name: 'Lightfall', ability: 'radiantmalice' };
 
 export const PrideSignatures = {
-	chimecho: mercy, lunatone: fate, swoobat: fate,
+	bayleef: mercy, lunatone: fate, swoobat: fate,
 	aromatisse: mercy, xatu: fate, beheeyem: fate, heatmor: fire,
 	gourgeist: fire, gourgeistsmall: fire, gourgeistlarge: fire, gourgeistsuper: fire,
 	delcatty: mercy, indeedeef: mercy, audino: mercy, audinomega: { ...mercy, ability: 'divineintervention' },
@@ -32,7 +32,7 @@ export const PrideSignatures = {
 	houndoom: fire, houndoomvoid: fire,
 	houndoommega: { ...fire, ability: 'hellfireeclipse' }, houndoomvoidmega: { ...fire, ability: 'hellfireeclipse' },
 	chandelure: fire, chandeluremega: { ...fire, ability: 'soulcremation' },
-	kricketune: slice, liepard: slice, kabutops: slice, banette: slice, seviper: slice, absol: slice,
+	kricketune: slice, dewott: slice, kabutops: slice, banette: slice, seviper: slice, absol: slice,
 	sevipermega: { ...slice, ability: 'sirius' }, absolmegaz: { ...slice, ability: 'omenedge' },
 	weavile: pack, weavilemega: { ...pack, ability: 'froststalker' },
 	raticate: pack, thievul: pack, honchkrow: pack, persianalola: pack, vespiquen: pack,

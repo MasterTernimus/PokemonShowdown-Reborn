@@ -1343,7 +1343,8 @@ for (const [id, passive] of Object.entries(revisedPassives)) {
 }
 for (const [id, passive] of Object.entries({
 	abysseon: 'misalignedstars', divineon: 'misalignedstars',
-	vigoroth: 'vitalspirit',
+	vigoroth: 'vitalspirit', farfetchd: 'leekguard', bayleef: 'aromaveil', wartortle: 'hydration',
+	grovyle: 'limber', dewott: 'hypercutter',
 	drampa: 'kindredfury', gigalith: 'mineralheart', grapploct: 'abyssalgrip', toucannon: 'siegebeak',
 	heatran: 'flashfire', heatranmega: 'watercompaction',
 	tatsugiri: 'sushisavvy', tatsugiridroopy: 'sushisavvy', tatsugiristretchy: 'sushisavvy',

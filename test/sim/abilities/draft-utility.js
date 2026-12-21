@@ -23,7 +23,7 @@ describe('Draft utility and sound balance', () => {
 
 	it('keeps base stat changes isolated and permits all additions', () => {
 		for (const [id, bst] of Object.entries({
-			klawf: 480, stonjourner: 500, pincurchin: 465, farfetchd: 442, spinda: 430,
+			klawf: 480, stonjourner: 500, pincurchin: 465, farfetchd: 457, spinda: 430,
 			flygon: 530, flygonmega: 620, flygonmegaz: 620, grafaiai: 495, seviper: 505,
 			squawkabilly: 437, squawkabillyblue: 437, squawkabillywhite: 437, squawkabillyyellow: 437,
 		})) assert.equal(Dex.species.get(id).bst, bst, id);
@@ -32,7 +32,7 @@ describe('Draft utility and sound balance', () => {
 			for (const [species, ability, move] of [
 				['Klawf', 'Solid Rock', 'Rock Slide'], ['Stonjourner', 'Sturdy', 'Helping Hand'],
 				['Komala', 'Sleepwalker', 'Rapid Spin'], ['Pincurchin', 'Regenerator', 'Volt Switch'],
-				['Farfetchd', 'Sharpness', 'Sacred Sword'], ['Carbink', 'Filter', 'Helping Hand'],
+				['Farfetchd', 'Clean Sweep', 'Slash'], ['Carbink', 'Filter', 'Helping Hand'],
 				['Whiscash', 'Unaware', 'Flip Turn'], ['Spinda', 'Own Tempo', 'Dizzy Punch'],
 				['Plusle', 'Positive Circuit', 'Thunderbolt'], ['Minun', 'Negative Circuit', 'Thunderbolt'],
 				['Volbeat', 'Signal Light', 'Tail Glow'], ['Illumise', 'Guiding Beacon', 'Helping Hand'],
@@ -40,6 +40,40 @@ describe('Draft utility and sound balance', () => {
 		}
 	});
 
+	it('gives Kanto Farfetchd passive defenses with any choice and no extra Eviolite boost', () => {
+		for (const ability of ['Hollow Hero', 'Azure Flash', 'Clean Sweep']) {
+			for (const item of ['', 'Leek', 'Eviolite']) {
+				const [p] = start([set('Farfetchd', ability, ['slash'], item)]);
+				assert.equal(p.baseSpecies.nfe, false);
+				assert.deepEqual(p.getPassives(), ['leekguard']);
+				for (const stat of ['def', 'spd']) assert.equal(p.getStat(stat), Math.floor(p.storedStats[stat] * 1.5));
+			}
+		}
+		assert.equal(Dex.species.get('farfetchdgalar').nfe, true);
+		assert.deepEqual(Dex.species.get('sirfetchd').passives, ['steadfast']);
+	});
+	it('clears only allied hazards on the first critical hit and rearms after switching', () => {
+		const [p, q] = start([set('Farfetchd', 'Clean Sweep', ['slash', 'tackle'], 'Leek'), set()], [set('Registeel')]);
+		q.hp = q.maxhp = q.baseMaxhp = 2000;
+		p.side.addSideCondition('spikes', q);
+		q.side.addSideCondition('stealthrock', p);
+		battle.actions.runMove(Object.assign(Dex.getActiveMove('tackle'), { willCrit: false }), p, 1);
+		assert(p.side.sideConditions.spikes);
+		assert.equal(p.boosts.spe, 0);
+		play('move slash');
+		assert(!p.side.sideConditions.spikes);
+		assert(q.side.sideConditions.stealthrock);
+		assert.equal(p.boosts.spe, 1);
+		p.side.addSideCondition('spikes', q);
+		play('move slash');
+		assert(p.side.sideConditions.spikes);
+		assert.equal(p.boosts.spe, 1);
+		play('switch 2');
+		play('switch 2');
+		play('move slash');
+		assert.equal(p.boosts.spe, 1);
+		assert(!p.side.sideConditions.spikes);
+	});
 	it('uses the best sound boost once per target, preserving non-sound power', () => {
 		for (const [a, b, expected] of [
 			['Resonance Force', 'Resonance Force', 150], ['Tremor', 'Riot Amp', 150],
@@ -173,7 +207,7 @@ describe('Draft utility and sound balance', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, tail, 100), 150);
 		const [s] = start([set('Spinda', 'Drunken Master')]);
 		assert(s.hasAbility('scrappy') && !s.hasAbility('owntempo'));
-		const [f, foe] = start([set('Farfetchd', 'Sharpness')]);
+		const [f, foe] = start([set('Sirfetchd', 'Sharpness')]);
 		assert.equal(battle.runEvent('BasePower', f, foe, Dex.getActiveMove('sacredsword'), 100), 150);
 	});
 	it('restores team HP only once for a Poison spread move, twice as much in sun', () => {

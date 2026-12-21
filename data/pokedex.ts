@@ -26075,7 +26075,9 @@ Pokedex.watchog.baseStats = { hp: 75, atk: 100, def: 85, spa: 55, spd: 85, spe: 
 for (const [id, changes] of Object.entries({
 	flygon: { spa: 90 }, grafaiai: { def: 75 }, klawf: { hp: 85, spd: 70 },
 	stonjourner: { spd: 50 }, pincurchin: { hp: 68, spd: 95 },
-	farfetchd: { hp: 77, atk: 105, def: 65, spd: 72, spe: 65 },
+	farfetchd: { hp: 77, atk: 105, def: 65, spd: 72, spe: 80 },
+	vigoroth: { atk: 95, spe: 95 }, dewott: { atk: 90, spe: 70 },
+	wartortle: { hp: 70, spa: 75 }, bayleef: { hp: 75, spd: 90 }, grovyle: { atk: 85, spe: 105 },
 })) Object.assign(Pokedex[id as ID].baseStats!, changes);
 for (const id of ['squawkabilly', 'squawkabillyblue', 'squawkabillyyellow', 'squawkabillywhite'] as const) {
 	Pokedex[id].baseStats = { ...Pokedex[id].baseStats!, hp: 92, def: 61 };
@@ -26084,7 +26086,7 @@ Pokedex.klawf.abilities = { 0: 'Anger Shell', 1: 'Solid Rock', H: 'Regenerator' 
 Pokedex.stonjourner.abilities = { 0: 'Power Spot', 1: 'Sturdy', H: 'Solid Rock' };
 Pokedex.komala.abilities = { 0: 'Thick Fat', 1: 'Sap Sipper', H: 'Sleepwalker' };
 Pokedex.pincurchin.abilities = { 0: 'Lightning Rod', 1: 'Electric Surge', H: 'Regenerator' };
-Pokedex.farfetchd.abilities = { 0: 'Sharpness', 1: 'Inner Focus', H: 'Defiant' };
+Pokedex.farfetchd.abilities = { 0: 'Hollow Hero', 1: 'Azure Flash', H: 'Clean Sweep' };
 Pokedex.spinda.abilities = { 0: 'Drunken Master', 1: 'Own Tempo', H: 'Contrary' };
 Pokedex.plusle.abilities = { 0: 'Positive Circuit', 1: 'Lightning Rod', H: 'Friend Guard' };
 Pokedex.minun.abilities = { 0: 'Negative Circuit', 1: 'Lightning Rod', H: 'Symbiosis' };
@@ -26117,9 +26119,9 @@ const familyChoices: Record<string, FamilyChoices> = {
 	audino: { 0: 'Healer' },
 	aurorus: { 1: 'Solid Rock' },
 	banette: { 0: 'Insomnia', 1: 'Infiltrator' },
+	bayleef: { event: 'False Memories' },
 	beheeyem: { 0: 'Synchronize' },
 	bronzong: { 1: 'Heavy Metal' },
-	chimecho: { event: ['Empty Library', 'False Memories'] },
 	cinccino: { event: 'Loyal Attendant' },
 	cinccinodeso: { event: 'Loyal Attendant' },
 	claydol: { H: 'Clear Body' },
@@ -26131,11 +26133,11 @@ const familyChoices: Record<string, FamilyChoices> = {
 	delibird: { H: 'Hustle', event: 'Frozen Promise' },
 	delphox: { H: 'Flame Body' },
 	dewgong: { event: 'Frozen Promise' },
+	dewott: { event: 'Bloodstained Smile' },
 	drapion: { 1: 'Unnerve' },
 	dusknoir: { H: 'Frisk' },
 	empoleon: { 1: 'Defiant' },
 	espeon: { 1: 'Synchronize' },
-	farfetchd: { event: ['Hollow Hero', 'Azure Flash'] },
 	frosmoth: { 0: 'Shield Dust' },
 	furret: { H: 'Frisk' },
 	gliscor: { 1: 'Infiltrator' },
@@ -26157,16 +26159,17 @@ const familyChoices: Record<string, FamilyChoices> = {
 	indeedee: { event: 'Loyal Attendant' },
 	indeedeef: { 0: 'Telepathy' },
 	kabutops: { event: 'Bloodstained Smile' },
+	kadabra: { event: 'Empty Library' },
 	kingambit: { H: 'Inner Focus' },
 	kricketune: { event: 'Bloodstained Smile' },
 	krookodile: { event: 'Colourless King' },
 	lapras: { H: 'Thick Fat' },
 	laprasazzy: { H: 'Thick Fat' },
-	liepard: { 1: 'Pickpocket', event: 'Bloodstained Smile' },
+	liepard: { 1: 'Pickpocket' },
 	linoone: { event: 'Merchant of Death' },
 	lokix: { 1: 'Unnerve' },
 	lopunny: { H: 'Scrappy' },
-	lunatone: { event: ["Witch's Counsel", 'Predestined End'] },
+	lunatone: { event: 'Predestined End' },
 	maushold: { event: 'Loyal Attendant' },
 	mausholdfour: { event: 'Loyal Attendant' },
 	meowsticf: { 0: 'Prankster' },
@@ -26201,6 +26204,7 @@ const familyChoices: Record<string, FamilyChoices> = {
 	skuntank: { H: 'Unnerve' },
 	slowkinggalar: { 0: 'Oblivious', 1: 'Cloud Nine' },
 	sneasler: { 0: 'Unburden', 1: 'Poison Touch' },
+	solrock: { event: "Witch's Counsel" },
 	spidops: { event: ['Endless Pursuit', 'Shadow Retainer'] },
 	spiritomb: { 1: 'Unnerve', H: 'Infiltrator' },
 	swanna: { H: 'Competitive' },
