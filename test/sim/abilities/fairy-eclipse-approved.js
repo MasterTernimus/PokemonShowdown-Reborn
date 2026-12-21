@@ -46,6 +46,7 @@ describe('Fairy Ring approved passive', () => {
 			0: 'Guiding Glow',
 			1: 'Neutralization',
 			H: 'Rainlit Growth',
+			S: "Witch's Counsel",
 		});
 		assert.deepEqual(p.getPassives(), ['fairyring']);
 		assert.equal(battle.runEvent('ModifySpD', p, q, Dex.getActiveMove('surf'), 100), 130);

@@ -258,7 +258,7 @@ describe('Twin Stars and Fallen Smile', () => {
 	const members = Dex.species.all().flatMap(s => Object.values(s.abilities).map(a => [s.name, a, family(Dex.abilities.get(a).id)]))
 		.filter(row => row[2]);
 	it('checks the direct and composite family roster', () => {
-		assert.equal(members.length, 37);
+		assert.equal(members.length, 45);
 		assert.equal(new Set(members.map(row => row[2])).size, 6);
 	});
 	for (const [species, ability, role] of members) {
