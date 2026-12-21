@@ -56,14 +56,14 @@ describe('Approved Sandslash paired claws', () => {
 			assert.deepEqual(Dex.species.get(id).abilities, {
 				0: 'Dune Claws',
 				1: 'Sturdy',
-				H: 'Sand Force',
-				S: 'Broken Sanctuary',
+				H: 'Broken Sanctuary',
+				S: 'Sand Force',
 			});
 		assert.deepEqual(Dex.species.get('sandslashalola').abilities, {
 			0: 'Glacier Claws',
 			1: 'Heatproof',
-			H: 'Battle Armor',
-			S: 'Frozen Devotion',
+			H: 'Frozen Devotion',
+			S: 'Battle Armor',
 		});
 		for (const id of ['sandslash', 'sandslashreborn', 'sandslashalola'])
 			assert.deepEqual(Dex.species.get(id).passives, id === 'sandslashalola' ? ['slushrush'] : ['sandrush']);

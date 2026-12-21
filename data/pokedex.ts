@@ -25339,8 +25339,8 @@ Pokedex.annihilape.abilities = { 0: 'Unbound Spirit', 1: 'Raging Heart', H: 'Def
 Pokedex.donphan.abilities = { 0: 'Sturdy', 1: 'Rolling Fortress', H: 'Siege Tusks', S: 'Aevian Frost' };
 
 for (const id of ['sandslash', 'sandslashalt', 'sandslashreborn'] as const)
-	if (Pokedex[id]) Pokedex[id].abilities = { 0: 'Dune Claws', 1: 'Sturdy', H: 'Own Tempo' };
-Pokedex.sandslashalola.abilities = { 0: 'Glacier Claws', 1: 'Heatproof', H: 'Battle Armor' };
+	if (Pokedex[id]) Pokedex[id].abilities = { 0: 'Dune Claws', 1: 'Sturdy', H: 'Broken Sanctuary', S: 'Sand Force' };
+Pokedex.sandslashalola.abilities = { 0: 'Glacier Claws', 1: 'Heatproof', H: 'Frozen Devotion', S: 'Battle Armor' };
 
 Pokedex.umbreon.abilities!['1'] = 'Lunar Ward';
 
@@ -25890,9 +25890,9 @@ for (const [id, ability, atk, def, spa, spd] of [
 for (const [ability, ids] of Object.entries({
 	'Endless Pursuit': ['runerigus', 'spiritomb', 'clefable'],
 	'Hollow Hero': ['empoleon', 'talonflame', 'hitmontop'],
-	'Frozen Devotion': ['sandslashalola', 'lapras', 'vanilluxe', 'miloticaevian'],
+	'Frozen Devotion': ['lapras', 'vanilluxe', 'miloticaevian'],
 	'Empty Library': ['gothorita', 'grumpig', 'meowsticf'],
-	'Broken Sanctuary': ['pangoro', 'ursaring', 'sandslash'],
+	'Broken Sanctuary': ['pangoro', 'ursaring'],
 	"Witch's Counsel": ['slowkinggalar'],
 	'Unconditional Love': ['marowak', 'marowakalola'],
 	'Star Platinum': ['ledian'],
@@ -25971,7 +25971,7 @@ const promotedEvents = {
 		'falinks', 'pawmot',
 	],
 	H: [
-		'sandslash', 'sandslashalt', 'starmie', 'scizor', 'houndoom', 'houndoomvoid', 'mightyena',
+		'starmie', 'scizor', 'houndoom', 'houndoomvoid', 'mightyena',
 		'mightyenagrim', 'mightyenadeso', 'delcatty', 'grumpig', 'drifblim', 'escavalier',
 		'stunfiskgalar', 'delphox', 'clawitzer', 'orbeetle', 'electrode', 'electrodehisui', 'lapras',
 		'laprasazzy', 'ledian', 'xatu', 'wobbuffet', 'forretress', 'delibird', 'cherrim',
@@ -26180,8 +26180,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	porygonz: { H: 'Analytic' },
 	purugly: { H: 'Vital Spirit' },
 	pyroar: { event: 'Colourless King' },
-	sandslash: { H: 'Sand Force' },
-	sandslashalt: { H: 'Sand Force' },
 	scolipede: { 1: 'Swarm' },
 	scolipedeazzy: { 1: 'Swarm' },
 	scyther: { 1: 'Hyper Cutter' },

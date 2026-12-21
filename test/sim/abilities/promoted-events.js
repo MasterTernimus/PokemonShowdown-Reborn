@@ -9,8 +9,9 @@ describe('Special Event promotions', () => {
 	afterEach(() => battle?.destroy());
 	for (const [name, slot, removed, ability] of [
 		['raichu', '0', 'Quick Feet', 'Thunder God'],
-		['sandslash', 'S', 'Own Tempo', 'Broken Sanctuary'],
-		['sandslashalt', 'S', 'Own Tempo', 'Broken Sanctuary'],
+		['sandslash', 'H', 'Own Tempo', 'Broken Sanctuary'],
+		['sandslashalt', 'H', 'Own Tempo', 'Broken Sanctuary'],
+		['sandslashalola', 'H', 'Ice Body', 'Frozen Devotion'],
 		['starmie', 'H', 'Victory Star', 'Sky Fold'],
 		['tauros', '1', 'Rousing Feast', 'Hot Streak'],
 		['taurospaldeacombat', '1', 'Rousing Feast', 'Hot Streak'],
