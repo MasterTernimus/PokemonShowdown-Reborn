@@ -124,27 +124,14 @@ describe('Paradox passives and Farigiraf', () => {
 		battle.singleEvent('ModifyMove', volt, {}, p, q, volt, volt);
 		assert(!volt.recoil);
 	});
-	it('Farigiraf keeps Armor Tail and transfers Royal Decree to regular Slowking', () => {
+	it('Farigiraf keeps Armor Tail and transfers Royal Decree to Vespiquen', () => {
 		const species = Dex.species.get('Farigiraf');
 		assert.deepEqual(species.passives, ['armortail']);
-		assert.deepEqual(Object.values(species.abilities), ['Cud Chew', 'Twin Focus', 'Sap Sipper']);
+		assert.deepEqual(Object.values(species.abilities), ['Gluttony', 'Twin Focus', 'Sap Sipper']);
 		const king = Dex.species.get('Slowking');
 		assert.deepEqual(king.passives, ['analytic']);
-		assert.deepEqual(Object.values(king.abilities), ['Royal Decree', 'Measured Counsel', 'Regenerator']);
+		assert.deepEqual(Object.values(king.abilities), ['Neutralization', 'Measured Counsel', 'Regenerator']);
 		assert(!Object.values(Dex.species.get('Slowking-Galar').abilities).includes('Royal Decree'));
-	});
-	it('Farigiraf can repeat a Berry and keep Armor Tail', () => {
-		const [p] = setup('Farigiraf', 'Cud Chew', 'Sitrus Berry');
-		p.hp = Math.floor(p.maxhp / 4);
-		assert(p.eatItem());
-		const hp = p.hp;
-		battle.makeChoices('move splash', 'move splash');
-		assert(p.hp > hp);
-		assert(p.volatiles.cudchew);
-		const healed = p.hp;
-		battle.makeChoices('move splash', 'move quickattack');
-		assert.equal(p.hp, healed);
-		assert(p.volatiles.cudchew);
 	});
 	it('Farigiraf absorbs Grass with Sap Sipper and still blocks priority', () => {
 		const [p, q] = setup('Farigiraf', 'Sap Sipper');
@@ -153,8 +140,8 @@ describe('Paradox passives and Farigiraf', () => {
 		battle.makeChoices('move splash', 'move quickattack');
 		assert.equal(p.hp, p.maxhp);
 	});
-	it('Slowking clears opposing boosts and screens on entry with Royal Decree', () => {
-		const [p, q] = setup('Slowking', 'Royal Decree');
+	it('Vespiquen clears opposing boosts and screens and keeps its Royal Hive stance changes', () => {
+		const [p, q] = setup('Vespiquen', 'Royal Decree');
 		battle.makeChoices('switch 2', 'move splash');
 		q.boosts.atk = 2;
 		q.side.addSideCondition('reflect', q, Dex.moves.get('reflect'));
@@ -163,6 +150,13 @@ describe('Paradox passives and Farigiraf', () => {
 		assert.equal(p, battle.p1.active[0]);
 		assert.equal(q.boosts.atk, 0);
 		assert(!q.side.sideConditions.reflect);
+		assert.equal(p.boosts.atk, 1);
+		battle.makeChoices('move splash', 'move splash');
+		assert.equal(p.boosts.def, 1);
+		assert.equal(p.boosts.atk, 0);
+		battle.makeChoices('move tackle', 'move splash');
+		assert.equal(p.boosts.def, 0);
+		assert.equal(p.boosts.atk, 1);
 	});
 	it('uses the current counterpart signatures rather than generic substitutes', () => {
 		const expected = {

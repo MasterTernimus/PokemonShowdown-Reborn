@@ -30,6 +30,23 @@ describe('Nine roster support interactions', () => {
 		hit(p, t, 'psychicnoise');
 		assert.equal(t.boosts.spa, -1);
 	});
+	it('Twin Focus gives each Psychic hit 15% more power without boosting coverage', () => {
+		const [p, t] = start('Farigiraf', 'Twin Focus', ['twinbeam', 'psyshock', 'hypervoice']);
+		const damage = (id, basePower) => {
+			const move = Object.assign(b.dex.getActiveMove(id), { basePower, willCrit: false, accuracy: true });
+			const hp = t.hp;
+			b.actions.useMove(move, p, { target: t });
+			b.clearActiveMove();
+			return hp - t.hp;
+		};
+		const twin = damage('twinbeam', 60);
+		const psychic = damage('psyshock', 100);
+		const normal = damage('hypervoice', 100);
+		p.setAbility('No Ability');
+		assert.equal(twin, damage('twinbeam', 69));
+		assert.equal(psychic, damage('psyshock', 115));
+		assert.equal(normal, damage('hypervoice', 100));
+	});
 	for (const screen of ['lightscreen', 'auroraveil']) it('Twin Focus respects ' + screen + ' on both Twin Beam hits', () => {
 		const [p, t] = start('Farigiraf', 'Twin Focus', ['twinbeam']);
 		const plain = hit(p, t, 'twinbeam');

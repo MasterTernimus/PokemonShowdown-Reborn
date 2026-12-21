@@ -4981,8 +4981,8 @@ AbilityDescriptionOverrides.armortail = {
 	desc: 'Protects its side from opposing priority moves. Takes 20% less attack damage; only the strongest ability/passive or Mist, Safeguard and Lucky Chant reduction applies. Fairy Tale entry still raises Defense and Sp. Def by 1.',
 };
 AbilityDescriptionOverrides.twinfocus = {
-	shortDesc: 'Psychic attacks ignore the target’s Defense and Sp. Def boosts.',
-	desc: 'Damaging Psychic moves ignore the target’s positive Defense and Sp. Def stages.',
+	shortDesc: 'Psychic attacks gain 15% power and ignore Defense and Sp. Def boosts.',
+	desc: 'Psychic attacks gain 15% power per hit and ignore the target’s positive Defense and Sp. Def stages. Screens still apply.',
 };
 
 AbilityDescriptionOverrides.astralwitchcraft = {

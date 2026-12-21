@@ -19407,7 +19407,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				if (
 					target === source &&
 					target.hasAbility(['royaldecree', 'empress']) &&
-					(boost[stat]! > 0 || effect.effectType === 'Move')
+					(boost[stat]! > 0 || effect.effectType === 'Move' || effect.id === 'royalhive')
 				)
 					continue;
 				delete boost[stat];
@@ -26859,6 +26859,9 @@ Abilities.twinfocus = {
 	num: 32501,
 	rating: 3,
 	flags: {},
+	onBasePower(basePower, attacker, defender, move) {
+		if (move.type === 'Psychic' && move.category !== 'Status') return this.chainModify([4710, 4096]);
+	},
 	onModifyMove(move) {
 		if (move.type === 'Psychic' && move.category !== 'Status') move.ignorePositiveDefensive = true;
 	},

@@ -74,7 +74,7 @@ describe('Approved ordinary-species shortlist', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 130);
 		p.addVolatile('gastroacid'); assert.equal(battle.runEvent('BasePower', p, q, move, 100), 130);
 	});
-	for (const ability of ['Cud Chew', 'Twin Focus', 'Sap Sipper']) it('Farigiraf eats its Liechi Berry at quarter HP with ' + ability, () => {
+	for (const ability of ['Gluttony', 'Twin Focus', 'Sap Sipper']) it('Farigiraf uses the correct Liechi Berry threshold with ' + ability, () => {
 		const [p] = setup('Farigiraf', ability);
 		p.setItem('liechiberry');
 		p.hp = p.maxhp / 2 + 1;
@@ -82,9 +82,11 @@ describe('Approved ordinary-species shortlist', () => {
 		assert.equal(p.item, 'liechiberry');
 		p.hp--;
 		battle.singleEvent('Update', p.getItem(), p.itemState, p);
-		assert.equal(p.item, 'liechiberry');
-		p.hp = p.maxhp / 4;
-		battle.singleEvent('Update', p.getItem(), p.itemState, p);
+		if (ability !== 'Gluttony') {
+			assert.equal(p.item, 'liechiberry');
+			p.hp = p.maxhp / 4;
+			battle.singleEvent('Update', p.getItem(), p.itemState, p);
+		}
 		assert.equal(p.item, '');
 		assert.equal(p.boosts.atk, 1);
 		assert.equal(p.boosts.spa, 0);
