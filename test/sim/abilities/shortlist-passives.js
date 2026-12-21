@@ -74,7 +74,7 @@ describe('Approved ordinary-species shortlist', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 130);
 		p.addVolatile('gastroacid'); assert.equal(battle.runEvent('BasePower', p, q, move, 100), 130);
 	});
-	for (const ability of ['Twin Appetite', 'Twin Focus', 'Royal Decree']) it('Farigiraf eats its Liechi Berry at quarter HP with ' + ability, () => {
+	for (const ability of ['Cud Chew', 'Twin Focus', 'Sap Sipper']) it('Farigiraf eats its Liechi Berry at quarter HP with ' + ability, () => {
 		const [p] = setup('Farigiraf', ability);
 		p.setItem('liechiberry');
 		p.hp = p.maxhp / 2 + 1;
@@ -87,7 +87,7 @@ describe('Approved ordinary-species shortlist', () => {
 		battle.singleEvent('Update', p.getItem(), p.itemState, p);
 		assert.equal(p.item, '');
 		assert.equal(p.boosts.atk, 1);
-		assert.equal(p.boosts.spa, ability === 'Twin Appetite' ? 1 : 0);
+		assert.equal(p.boosts.spa, 0);
 	});
 	it('Twin Appetite needs the Berry to be eaten', () => {
 		const [p, q] = setup('Farigiraf', 'Twin Appetite');

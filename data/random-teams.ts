@@ -1185,7 +1185,7 @@ export class RandomTeams {
 		// doubles, multi, and ffa
 		if (isDoubles) {
 			if (species.id === 'gumshoos' || species.id === 'porygonz') return 'Adaptability';
-			if (species.id === 'farigiraf') return 'Armor Tail';
+			if (species.id === 'farigiraf' && abilities.has('Twin Focus') && counter.get('Psychic')) return 'Twin Focus';
 			if (species.id === 'dragapult') return 'Clear Body';
 			if (species.id === 'altaria') return 'Cloud Nine';
 			if (species.id === 'meowsticf') return 'Competitive';

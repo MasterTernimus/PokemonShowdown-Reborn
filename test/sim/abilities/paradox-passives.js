@@ -124,10 +124,45 @@ describe('Paradox passives and Farigiraf', () => {
 		battle.singleEvent('ModifyMove', volt, {}, p, q, volt, volt);
 		assert(!volt.recoil);
 	});
-	it('Farigiraf retains Royal Decree and replaces Gluttony with Armor Tail', () => {
+	it('Farigiraf keeps Armor Tail and transfers Royal Decree to regular Slowking', () => {
 		const species = Dex.species.get('Farigiraf');
 		assert.deepEqual(species.passives, ['armortail']);
-		assert.deepEqual(Object.values(species.abilities), ['Twin Appetite', 'Twin Focus', 'Royal Decree']);
+		assert.deepEqual(Object.values(species.abilities), ['Cud Chew', 'Twin Focus', 'Sap Sipper']);
+		const king = Dex.species.get('Slowking');
+		assert.deepEqual(king.passives, ['analytic']);
+		assert.deepEqual(Object.values(king.abilities), ['Royal Decree', 'Measured Counsel', 'Regenerator']);
+		assert(!Object.values(Dex.species.get('Slowking-Galar').abilities).includes('Royal Decree'));
+	});
+	it('Farigiraf can repeat a Berry and keep Armor Tail', () => {
+		const [p] = setup('Farigiraf', 'Cud Chew', 'Sitrus Berry');
+		p.hp = Math.floor(p.maxhp / 4);
+		assert(p.eatItem());
+		const hp = p.hp;
+		battle.makeChoices('move splash', 'move splash');
+		assert(p.hp > hp);
+		assert(p.volatiles.cudchew);
+		const healed = p.hp;
+		battle.makeChoices('move splash', 'move quickattack');
+		assert.equal(p.hp, healed);
+		assert(p.volatiles.cudchew);
+	});
+	it('Farigiraf absorbs Grass with Sap Sipper and still blocks priority', () => {
+		const [p, q] = setup('Farigiraf', 'Sap Sipper');
+		battle.actions.useMove('energyball', q, { target: p });
+		assert.equal(p.boosts.spa, 1);
+		battle.makeChoices('move splash', 'move quickattack');
+		assert.equal(p.hp, p.maxhp);
+	});
+	it('Slowking clears opposing boosts and screens on entry with Royal Decree', () => {
+		const [p, q] = setup('Slowking', 'Royal Decree');
+		battle.makeChoices('switch 2', 'move splash');
+		q.boosts.atk = 2;
+		q.side.addSideCondition('reflect', q, Dex.moves.get('reflect'));
+		assert(q.side.sideConditions.reflect);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(p, battle.p1.active[0]);
+		assert.equal(q.boosts.atk, 0);
+		assert(!q.side.sideConditions.reflect);
 	});
 	it('uses the current counterpart signatures rather than generic substitutes', () => {
 		const expected = {
