@@ -9,7 +9,7 @@ const summaries: Record<string, string> = {
 	crimsonscorpion: 'Sniper + Long Reach. Bug and Poison STAB. Pair with Patchwork Heart to power up Pin Missile.',
 	worldinashes: 'Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.',
 	bloodstainedsmile: 'Super Luck. Slices heal. Crits and hits on foes below half HP build Obsession.',
-	witchbeasttamer: 'Unnerve and Pressure. Hunt the first foe hit. Marking or hitting it builds Obsession.',
+	witchbeasttamer: 'Unnerve. Hunt one foe to deal 20% more and take 20% less against it.',
 	merchantofdeath: 'Frisk. Oil empowers an ally’s next hit. Delivering and spending Oil build Obsession.',
 	perfectconstruction: 'Armor blocks crits and reduces damage by 20% until two foes are hit.',
 	ironvise: 'Tough Claws, Decoy Pincers and Perfect Construction. Two hits ready Perfect Sphere.',
@@ -106,12 +106,19 @@ for (const id of [
 	'worldinashes', 'bloodstainedsmile', 'witchbeasttamer', 'merchantofdeath', 'falsememories', 'predestinedend',
 	'hellfireeclipse', 'soulcremation', 'sirius', 'omenedge', 'froststalker', 'divineintervention', 'astralwitchcraft',
 ]) {
-	abilityIndicators[id] = '♦ Obsession 5/6 saves one member at 1 HP. At 6/6, Great Fire lasts 4 turns.';
+	abilityIndicators[id] = '♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.';
 }
 
+const teamwork = 'Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.';
 const voicePages = 'Each faint adds 1 page. Drain 1/16 of damage at 1. Take 10% less at 2. At 3, spend all pages to heal 1/8 HP instead of draining.';
-const perfectOutcome = 'At 4 Revisions, foes cannot lower your stats. At 5, your next damaging hit gains 25% power, bypasses abilities and screens and heals you by 1/8 HP. Keep two.';
+const perfectOutcome = 'At 5 Revisions, hit 25% harder through abilities and screens, heal ⅛ HP and keep 2 Revisions.';
 const points: Record<string, string[]> = {
+	witchbeasttamer: [
+		teamwork,
+		'Mark or hit your quarry for +1. Defeat it to heal ¼ HP and clear stat drops once per entry.',
+	],
+	bloodstainedsmile: [teamwork],
+	merchantofdeath: [teamwork],
 	tomeofavarice: [perfectOutcome, 'Perfect Outcome steals boosts. Mega Sableye can use Greed Gospel at four.'],
 	emptylibrary: [perfectOutcome, 'Perfect Outcome also heals each other Hollow Paradise member by 1/8 HP once.'],
 	cursedcollection: [
@@ -132,8 +139,14 @@ const points: Record<string, string[]> = {
 	perfectconstruction: ['Flash Cannon becomes a 110 BP adaptive attack through screens and defensive boosts. Armor returns after one full turn following use.'],
 	ironvise: ['Shed armor when ready. It returns after one full turn following use. Bullet Punch still becomes Pincer Jab.'],
 	radiantmalice: ['Lightfall uses your primary type. 85 BP normally, 105 during Sublight. Wait two turns to charge again.'],
-	falsememories: ['Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns.'],
-	predestinedend: ['Your next neutral hit against that foe becomes super effective. Written Fate bypasses screens and Substitute on burned foes.'],
+	falsememories: [
+		teamwork,
+		'Heal Pulse becomes Mercy’s Debt. Heal an ally by half or drain ⅛ from a foe and block healing for three turns.',
+	],
+	predestinedend: [
+		teamwork,
+		'Your next neutral hit is super effective. Written Fate bypasses screens and Substitute on burned foes.',
+	],
 	perfectidol: [
 		'With both partners active, protect the whole side. Spent White Stars turn black with Final Cut.',
 		'Starlit Lie clears your stat drops.',
@@ -146,6 +159,7 @@ const points: Record<string, string[]> = {
 		'Each foe damaged adds one charge per move. Build two charges. The next damaging move triggers Feeding Frenzy.',
 	],
 	worldinashes: [
+		teamwork,
 		'Each foe hit and each burn adds one. Ignite for 3 turns at 3 solo charges or 4 turns at 6 shared charges.',
 		'Six roles can rekindle the fire for 2 turns. Earn 3 more charges after it ends.',
 	],

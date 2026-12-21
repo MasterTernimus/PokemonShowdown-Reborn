@@ -7,6 +7,15 @@ const { abilityDescriptionLines } = require('../../dist/data/ability-display');
 const { Utils } = require('../../dist/lib');
 
 describe('Player ability previews', () => {
+	it('keeps family text compact and does not advertise Pressure on Tamer', () => {
+		assert.doesNotMatch(JSON.stringify(abilityGuides.witchbeasttamer), /Pressure/i);
+		assert.match(abilityGuides.witchbeasttamer.summary, /Unnerve/);
+		for (const ability of Dex.abilities.all()) {
+			if (/Fallen Smile|Hollow Paradise/.test(ability.desc)) {
+				assert(ability.desc.length <= 400, ability.name);
+			}
+		}
+	});
 	it('shows the Heat cycle and outgoing-only Ultra Ego recovery', () => {
 		assert.match(abilityGuides.heartofthefurnace.points[0], /Heat 1\/2.*Meltdown.*Cooling/);
 		const guide = abilityGuides.ultraego.points.join(' ');

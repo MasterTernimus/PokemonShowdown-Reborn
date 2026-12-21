@@ -498,6 +498,36 @@ describe('Family interaction battles', () => {
 		hit(a, q);
 		assert(!smileHistory(p.side).power);
 	});
+	it('allows a different role to follow up next turn once, even on a multi-hit move', () => {
+		const [p, q, a, other] = start([fate, mercy], undefined, true);
+		hit(p, q);
+		battle.turn++;
+		hit(a, other);
+		assert(!smileHistory(p.side).count);
+		hit(a, q, 'doublekick');
+		hit(p, other);
+		assert.equal(smileHistory(p.side).count, 1);
+		assert.equal(battle.log.filter(line => line.includes('followed up on')).length, 1);
+		battle.turn += 2;
+		hit(p, other);
+		assert.equal(smileHistory(p.side).count, 1);
+	});
+	it('allows a singles revenge follow-up after a KO and never doubles a switch bonus', () => {
+		const [p, q, a] = start([fate, mercy]);
+		hit(p, q);
+		fall(p, q);
+		assert.equal(smileHistory(p.side).count, 2);
+		swap(a);
+		battle.turn++;
+		hit(a, q);
+		assert.equal(smileHistory(p.side).count, 3);
+		battle.destroy();
+		const [lead, foe, next] = start([fate, mercy]);
+		hit(lead, foe);
+		swap(next);
+		hit(next, foe);
+		assert.equal(smileHistory(lead.side).count, 1);
+	});
 	it('Fallen Smile rewards two active roles focusing the same foe once per turn', () => {
 		const [p, q, a, b] = start([fate, mercy], undefined, true);
 		hit(p, q);

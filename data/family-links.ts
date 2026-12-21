@@ -10,6 +10,7 @@ export function role(p: Pokemon | string) {
 export function smileHistory(side: Side) {
 	const team = side as Side & { smileHistory?: {
 		wishes: string[], last?: boolean, critical?: boolean, power?: boolean, comboTurn?: number, swapTurn?: number,
+		hits?: { member: Pokemon, role: string, foe: Pokemon, turn: number }[],
 		count?: number, guardSpent?: boolean, ignited?: boolean, roles?: string[], oiled?: Pokemon[],
 		rekindle?: number, trioTurn?: number, critTurn?: number, critFoe?: Pokemon,
 	}, };

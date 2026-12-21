@@ -5,34 +5,37 @@ import { clearEntryHazards } from './dune-carver';
 
 import { markHunt, role, showSmile } from './family-links';
 
-export const rules = ' Hollow Paradise shares 5 Revisions. Gain one per holder per turn from a failed attack, surviving a weakness hit, a foe lowering your stats or a path trigger. Switching paths after combat adds one per turn. Losing a member adds one. In doubles, two different paths hitting the same foe add one per turn and cut the next attack against each by 20%. ' +
-	'1: Attacks never miss. 2: Take 10% less attack damage. 3: Ignore defensive boosts. 4: Foes cannot lower your stats. ' +
-	'5: Perfect Outcome gives your next damaging hit 25% more power, bypasses abilities and screens, and heals you by 1/8 HP. Keep two Revisions. In New World the first payoff clears drops and keeps three. ' +
-	'In Starlight Arena, switching paths after combat clears one negative stage and the first weakness hit grants an extra Revision.';
+export const rules = ' Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.';
 export const RevisionText = {
 	endlesspursuit: {
-		name: 'Endless Pursuit', shortDesc: 'Sturdy earns 2 Revisions. Counter and Mirror Coat return either category.',
-		desc: 'Sturdy saves grant two Revisions. Counter becomes Return to Zero, returning 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. A successful counter earns two. Perfect Outcome lets you survive one lethal attack per battle.' + rules,
+		name: 'Endless Pursuit', shortDesc: 'Sturdy saves and successful counters earn 2 Revisions.',
+		desc: 'Sturdy saves and successful counters earn 2 Revisions. ' +
+			'Counter becomes Return to Zero for 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. Perfect Outcome grants one extra survival per battle.' + rules,
 	},
 	hollowhero: {
-		name: 'Hollow Hero', shortDesc: 'Inner Focus. Each fallen ally gives one priority attack that clears your offensive drops.',
-		desc: 'Inner Focus. Each fallen ally banks +1 priority for one attack. On hit, clear negative Attack and Sp. Atk stages. Avenging earns one Revision. Perfect Outcome clears drops and raises the higher offense.' + rules,
+		name: 'Hollow Hero', shortDesc: 'Inner Focus. Each fallen ally grants +1 priority for one attack.',
+		desc: 'Inner Focus. Each fallen ally grants +1 priority for one attack. ' +
+			'An avenging hit clears offensive drops and earns a Revision. Perfect Outcome clears all drops and raises your higher offense.' + rules,
 	},
 	frozendevotion: {
-		name: 'Frozen Devotion', shortDesc: 'Ice Body. First Ice hit lowers higher offense and shields you. Perfect Outcome sets Veil.',
-		desc: 'Ice Body. Once per entry an Ice hit lowers the foe’s higher offense and cuts the next incoming attack by 25%. First Ice hit and first Ice Body heal in hail can earn a Revision. Perfect Outcome sets Aurora Veil for four turns.' + rules,
+		name: 'Frozen Devotion', shortDesc: 'Ice Body. Your first Ice hit weakens the foe and shields you.',
+		desc: 'Ice Body. Your first Ice hit weakens the foe and shields you. ' +
+			'Once per entry, lower the foe’s higher offense and take 25% less from the next hit. Ice hits and hail recovery can earn Revisions. Perfect Outcome sets Aurora Veil for 4 turns.' + rules,
 	},
 	emptylibrary: {
-		name: 'Empty Library', shortDesc: 'Telepathy. Absorb Psychic or Ghost once per entry. Hitting with either type helps a teammate.',
-		desc: 'Telepathy. Once per entry, absorb an opposing Psychic or Ghost attack for 1/4 HP and two Revisions. In doubles, a partner on another Hollow Paradise path also takes 20% less from the next attack. First Psychic or Ghost hit each entry gains one and heals the most injured family teammate by 1/8. Perfect Outcome heals each other family member by 1/8 HP instead of just the weakest. New World records the absorbed move to weaken the next hit by 25%.' + rules,
+		name: 'Empty Library', shortDesc: 'Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions.',
+		desc: 'Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. ' +
+			'Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members instead.' + rules,
 	},
 	brokensanctuary: {
-		name: 'Broken Sanctuary', shortDesc: 'Battle Armor. Below half HP, take 20% less physical damage. Perfect Outcome clears hazards.',
-		desc: 'Battle Armor. Blocking a crit or crossing below half earns a Revision. Below half HP take another 20% less physical damage. Perfect Outcome clears entry hazards on your side.' + rules,
+		name: 'Broken Sanctuary', shortDesc: 'Battle Armor. Below half HP, take 20% less physical damage.',
+		desc: 'Battle Armor. Below half HP, take 20% less physical damage. ' +
+			'Blocking a crit or dropping below half HP earns a Revision. Perfect Outcome clears hazards from your side.' + rules,
 	},
 	witchscounsel: {
-		name: "Witch's Counsel", shortDesc: 'Forewarn. Survive the predicted move to earn a Revision and heal the family by 1/8.',
-		desc: 'Forewarn. Revealing a move earns one Revision. Surviving it once per entry earns another and heals the family by 1/8 HP. New World weakens the next predicted hit by 25%. Perfect Outcome cures family status and clears active allies’ drops.' + rules,
+		name: "Witch's Counsel", shortDesc: 'Forewarn. Survive the predicted move to heal the family by ⅛ HP.',
+		desc: 'Forewarn. Survive the predicted move to heal the family by ⅛ HP. ' +
+			'Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family and clears active allies’ stat drops.' + rules,
 	},
 };
 const paths: Record<string, string> = { tomeofavarice: 'tomeofavarice', alchemistsight: 'emptylibrary' };

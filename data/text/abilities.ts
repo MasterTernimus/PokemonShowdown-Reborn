@@ -6119,7 +6119,7 @@ Object.assign(AbilitiesText, StarText);
 import { RevisionText } from '../revisions';
 Object.assign(AbilitiesText, RevisionText);
 AbilitiesText.alchemistsight.desc = (AbilitiesText.alchemistsight.desc || '') +
-	' Includes Empty Library. ' + RevisionText.emptylibrary.desc;
+	' Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions.';
 import { EchoText } from '../echo-abilities';
 Object.assign(AbilitiesText, EchoText);
 import { VoiceText, voiceSummaries } from '../borrowed-voices';

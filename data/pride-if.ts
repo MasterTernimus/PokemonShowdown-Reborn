@@ -12,59 +12,43 @@ type Attack = ActiveMove & {
 	obsessionHits?: Set<Pokemon>, packHits?: Set<Pokemon>, frenzyTarget?: Pokemon, frenzySpent?: boolean,
 	firstMark?: Pokemon, packStrike?: boolean, dulled?: boolean, dollCrit?: boolean,
 };
-function family(attack: string) {
-	return ' Fallen Smile: two different roles share six Obsession. Focus one foe in doubles or switch roles after a hit ' +
-		'for +1 each per turn. Each loss adds two. Each lost role grants one wish. ' +
-		'1: heal 1/8. 2: burned, Hunted or oiled foes deal 10% less. 3: ignore their defensive boosts. ' +
-		'5: survive one lethal attack at 1 HP, shared. 6: Great Fire gives +20% damage for four turns. ' +
-		'World in Ashes, Bloodstained Smile and Witchbeast Tamer together earn +1 per turn for burning or critting a Hunted foe. ' +
-		'All six roles can rekindle it once for two turns at three more charges. ' +
-		'With three roles, the final survivor heals half, cures status, raises its higher ' +
-		'offense and lights or extends the fire by one turn. ' + attack + ' attacks gain 10% with a partner, +5% per lost role ' +
-		'(max 20%) outside the fire. Burning, Volcanic and Superheated add 10%.';
-}
+const family = ' Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.';
 export const PrideText = {
 	falsememories: {
 		name: 'False Memories',
-		shortDesc: 'Natural Cure and Water STAB. A fallen Smile ally triggers a cure and team recovery once.',
-		desc: 'Natural Cure and Water STAB. Healing moves restore 1/8 more max HP below half. Heal Pulse becomes Mercy’s Debt and cures allied burns. Once per battle, when a Fallen Smile ally faints, cure status and heal 1/4 HP now or on return. The next different teammate to enter heals 1/8 HP.' + ' Healing or curing a member builds Obsession. Fire restores 1/8 HP per turn. Last Wish cures and heals the family by 1/4.' + family('Water'),
+		shortDesc: 'Natural Cure + Water STAB. A fallen teammate triggers recovery.',
+		desc: 'Natural Cure + Water STAB. A fallen teammate triggers recovery. ' +
+			'Heal Pulse becomes Mercy’s Debt. Heals give ⅛ more below half HP. Once per battle, a fallen member cures you and restores ¼ HP. The next switch-in heals ⅛.' + family,
 	},
 	predestinedend: {
 		name: 'Predestined End',
-		shortDesc: 'Magician. Punishes a repeated attack once per foe per entry. Future Sight becomes Written Fate.',
-		desc: 'Magician. Once per foe per entry, take 30% less from its repeated attack. Your next damaging hit against that foe becomes super effective if neutral. Future Sight becomes Written Fate.' + ' Predictions and Written Fate hits build Obsession. During the fire, repeated attacks deal 30% less. Last Wish disables the KO move for three turns.' + family('Psychic'),
+		shortDesc: 'Magician. Take 30% less from a repeated attack once per foe per entry.',
+		desc: 'Magician. Take 30% less from a repeated attack once per foe per entry. ' +
+			'After that repeat, your next neutral hit on that foe is super effective. Future Sight becomes Written Fate.' + family,
 	},
 	merchantofdeath: {
 		name: 'Merchant of Death',
-		shortDesc: 'Frisk. Once per entry, mark a foe. An ally’s next hit deals 25% more and heals the ally by 1/8.',
-		desc: 'Frisk. Once per entry, Oil Delivery marks the first foe to survive a hit. A teammate’s next hit ' +
-			'deals 25% more damage and restores 1/8 of that teammate’s max HP. The mark ends if the foe switches.' +
-			' Delivering or consuming Oil builds Obsession. Fire oils each foe once. Consuming oil in Great Fire extends Heal Block by one turn. Last Wish oils all active foes.' + family('Normal'),
+		shortDesc: 'Frisk. Mark a foe for an ally to hit 25% harder and heal ⅛ HP.',
+		desc: 'Frisk. Mark a foe for an ally to hit 25% harder and heal ⅛ HP. ' +
+			'Once per entry, oil the first foe that survives your hit. A teammate can cash in the mark once before the foe switches.' + family,
 	},
 	worldinashes: {
 		name: 'World in Ashes',
-		shortDesc: 'Infiltrator. Will-O-Wisp becomes Capital Ablaze. Ignite at 3 solo or 6 shared Obsession.',
-		desc: 'Infiltrator. Will-O-Wisp becomes Capital Ablaze. Each foe hit or burned builds Obsession. In a family, ' +
-			'Great Fire gives attacks a 30% burn chance. Last Wish burns the attacker and powers the next hit by 30%. ' +
-			'Solo: three charges heal 1/8, then guard 25%, then ignite. Solo fire gives Fire STAB and +30% power, ' +
-			'ignores positive defenses, blocks recovery and costs 1/16 HP per turn. Both fires damage foes each turn ' +
-			'(1/16, or 1/8 if burned) and ignite Garden 3+, Forest, Grassy or Superheated unless rain or Water Sport protects it. Great Fire lasts one turn longer on Burning, Volcanic or Volcanic Top.' + family('Fire'),
+		shortDesc: 'Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze.',
+		desc: 'Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze. ' +
+			'Solo, 3 charges start Great Fire for 3 turns. Fire attacks gain STAB and 30% power. Foes take chip damage. You lose 1/16 HP per turn.' + family,
 	},
 	bloodstainedsmile: {
 		name: 'Bloodstained Smile',
-		shortDesc: 'Super Luck. Slices drain 1/4 or 1/3 on crits. Once below 25% HP, heals half and cures status.',
-		desc: 'Super Luck. Night Slash becomes Crimson Carve. Slices without existing drain heal 1/4 of damage, or 1/3 on critical hits. ' +
-			'Ignores positive Defense stages against foes below half HP. Once per battle, surviving below 1/4 HP ' +
-			'activates Cursed Doll, curing status, restoring 50% max HP and guaranteeing the next slicing crit. ' +
-			'Slices bypass Reflect against Hunted foes. Critical hits Hunt burned foes.' + ' Crits or hitting foes below half build Obsession. Fire raises critical-hit ratio by one. Last Wish guarantees the next family critical hit.' + family('Slicing'),
+		shortDesc: 'Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit.',
+		desc: 'Super Luck. Slices drain ¼ damage, or ⅓ on a critical hit. ' +
+			'Night Slash becomes Crimson Carve. Once per battle below ¼ HP, cure status, heal half and guarantee your next slicing crit.' + family,
 	},
 	witchbeasttamer: {
 		name: 'Witchbeast Tamer',
-		shortDesc: 'Unnerve. Hunts the first foe hit for +20% damage dealt and −20% received. Beat Up changes.',
-		desc: 'Unnerve. Beat Up becomes Witchbeast Parade. Hunts the first foe damaged until it faints, even across ' +
-			'switches. Deal 20% more and take 20% less against it. Feeding Frenzy counts each foe damaged per attack. ' +
-			'First heals 1/8 HP. Second weakens the hunted foe’s next attack by 40%. Next damaging move adds one ' +
-			'50-power adaptive Dark strike. Guiltylowe clears stat drops and heals 1/4 HP on the first KO of a Hunted foe per entry. Switching banks progress.' + ' First attack each turn against a burned foe treats it as Hunted. Marking or hitting Hunted foes builds Obsession. Fire Hunts all foes. Last Wish permanently Hunts the attacker.' + family('Dark'),
+		shortDesc: 'Unnerve. Deal 20% more to your quarry and take 20% less from it.',
+		desc: 'Unnerve. Deal 20% more to your quarry and take 20% less from it. ' +
+			'Hunt the first foe that survives a hit. KO it to clear drops and heal ¼ HP once per entry. Beat Up becomes Witchbeast Parade. At 2 charges, your next attack adds a 50-power Dark hit.' + family,
 	},
 };
 
@@ -346,7 +330,7 @@ export function smileSwitch(p: Pokemon) {
 	delete p.m.smileFrom;
 	if (!from || !p.hp || !role(p) || from === role(p) || p.ignoringAbility()) return;
 	const bank = smileHistory(p.side);
-	if (bank.swapTurn === p.battle.turn) return;
+	if (bank.swapTurn === p.battle.turn || bank.comboTurn === p.battle.turn) return;
 	bank.swapTurn = p.battle.turn;
 	contribute(p);
 }
@@ -443,10 +427,23 @@ function familyFaint(this: Battle, fallen: Pokemon, killer?: Pokemon, effect?: E
 	}
 }
 
-function followUp(user: Pokemon, target: Pokemon) {
-	if (user.battle.gameType !== 'doubles' || smileHistory(user.side).comboTurn === user.battle.turn) return;
-	return user.allies().find(ally => ally.hp && role(ally) && role(ally) !== role(user) && !ally.ignoringAbility() &&
-		ally.m.smileTurn === user.battle.turn && ally.m.smileTargets?.includes(target));
+// One follow-up for the whole side. Store the role at impact so changing forms cannot create a partner.
+function followUp(user: Pokemon, foe: Pokemon) {
+	const side = user.side;
+	const turn = user.battle.turn;
+	const bank = smileHistory(side);
+	if (smileRoles(side).length < 2 || side.sideConditions.greatfire ||
+		(bank.ignited && (bank.rekindle === undefined || bank.rekindle >= 3))) return;
+	const kind = role(user);
+	const hits = bank.hits = (bank.hits || []).filter(hit => hit.turn >= turn - 1);
+	const partner = hits.find(hit => hit.member !== user && hit.role !== kind && hit.foe === foe);
+	if (!hits.some(hit => hit.member === user && hit.foe === foe && hit.turn === turn)) {
+		hits.push({ member: user, role: kind, foe, turn });
+	}
+	if (!partner || bank.comboTurn === turn || bank.swapTurn === turn) return;
+	bank.comboTurn = turn;
+	user.battle.add('-message', 'Fallen Smile! ' + user.name + ' followed up on a teammate’s attack!');
+	contribute(user);
 }
 type FamilyMove = Attack & {
 	lastWish?: boolean, wishCrit?: boolean, wishPower?: boolean, wishSpent?: boolean,
@@ -497,17 +494,6 @@ const sharedPerks: AbilityDataTable[ID] = {
 	},
 	onSourceAfterDamageApplied(damage, foe, holder, move: FamilyMove) {
 		if (!damage || !holder.hp || holder.isAlly(foe) || move.effectType !== 'Move' || move.category === 'Status') return;
-		if (this.gameType === 'doubles') {
-			const ally = followUp(holder, foe);
-			if (ally) {
-				smileHistory(holder.side).comboTurn = this.turn;
-				this.add('-message', 'Fallen Smile! ' + holder.name + ' followed up on ' + ally.name + '’s attack!');
-				contribute(holder);
-			}
-			if (holder.m.smileTurn !== this.turn) holder.m.smileTargets = [];
-			holder.m.smileTurn = this.turn;
-			if (!holder.m.smileTargets.includes(foe)) holder.m.smileTargets.push(foe);
-		}
 		if (move.lastWish && !move.wishSpent) {
 			const bank = smileHistory(holder.side);
 			move.wishSpent = true;
@@ -518,6 +504,7 @@ const sharedPerks: AbilityDataTable[ID] = {
 		holder.m.smileHit = true;
 		if (move.smileHits?.has(foe)) return;
 		(move.smileHits ||= new Set()).add(foe);
+		followUp(holder, foe);
 		if (role(holder) === 'smile') {
 			const crit = foe.getMoveHitData(move).crit;
 			if (crit || (foe.hp + damage) * 2 < foe.maxhp) contribute(holder);
@@ -914,27 +901,25 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 }
 
 export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
-	for (const [id, extra, short] of [
-		['divineintervention', healer, 'Vital Signs + False Salvation + Regenerator + False Memories.'],
-		['astralwitchcraft', oracle, 'Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.'],
-		['soulcremation', pride, 'Soul Siphon + Flame Body + World in Ashes.'],
-		['hellfireeclipse', pride, 'Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.'],
-		['sirius', smile, 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.'],
-		['omenedge', smile, 'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.'],
-		['froststalker', tamer,
-			'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.'],
+	for (const [id, short, detail] of [
+		['divineintervention', 'Vital Signs + False Salvation + Regenerator + False Memories.',
+			'Boosts healing by 30%. Once per teammate, surviving a foe’s hit at half HP or less cures status and restores ¼ HP.'],
+		['astralwitchcraft', 'Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.',
+			'Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2.'],
+		['soulcremation', 'Soul Siphon + Flame Body + World in Ashes.',
+			'Absorb Fire. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn.'],
+		['hellfireeclipse', 'Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.',
+			'Fire and Dark hits block healing for 2 turns and can burn. Sun gives +1 Obsession on your first hit each turn. Void also gets this on New World.'],
+		['sirius', 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.',
+			'Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block.'],
+		['omenedge', 'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.',
+			'Target the lower defense. After 2 qualifying hits, the next one applies Embargo and queues a 60-power Steel attack. Fainting strengthens pending omens.'],
+		['froststalker', 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.',
+			'Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, the next attack adds a 50-power Dark hit that blocks healing for 3 turns.'],
 	] as const) {
 		const entry = entries[id];
 		if (!entry?.shortDesc) continue;
 		entry.shortDesc = short;
-		if (!entry.desc?.includes(extra.name + ': ')) {
-			entry.desc = (entry.desc || '') + ' ' + extra.name + ': ' + (extra.desc || '');
-			if (id === 'hellfireeclipse') {
-				entry.desc += ' The first damaging hit each turn in sun grants one extra Obsession. Void Mega also ' +
-					'gets this bonus on New World. Hitting an already burned foe during The Great Fire prevents ' +
-					'its solo self-damage that turn.';
-			}
-			if (id === 'froststalker') entry.desc += ' Feeding Frenzy’s extra hit blocks healing for 3 turns.';
-		}
+		entry.desc = short + ' ' + detail + family;
 	}
 }
