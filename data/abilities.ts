@@ -27227,6 +27227,7 @@ Abilities.clockworkcore = {
 	},
 };
 Abilities.heavenlyrestriction = {
+	...Abilities.defiant,
 	name: 'Heavenly Restriction', num: 47632, rating: 3.5, flags: { breakable: 1 },
 	onTryHitPriority: 1,
 	onTryHit(target, source, move) {

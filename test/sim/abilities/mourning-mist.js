@@ -56,6 +56,21 @@ describe('Mourning Mist, Heavenly Restriction and Unovan Samurott', () => {
 			assert.equal(hit('quickattack', foe, user) === 0, species === 'Hatterene-Gmax');
 		});
 	}
+	for (const species of ['Bisharp', 'Passimian', 'Mienshao', 'Ceruledge']) {
+		for (const item of ['', 'Leftovers']) {
+			it(species + ' gains Defiant with ' + (item || 'no item') + ' only on opposing drops', () => {
+				const [user, foe, ally] = start(mon(species, 'Heavenly Restriction', item), mon(), mon(), true);
+				assert(!Object.values(user.species.abilities).includes('Defiant'));
+				assert(user.hasAbility('defiant'));
+				battle.boost({ def: -1 }, user, ally);
+				battle.boost({ spd: -1 }, user, user);
+				assert.equal(user.boosts.atk, 0);
+				battle.boost({ def: -1 }, user, foe);
+				assert.equal(user.boosts.atk, 2);
+				assert.equal(hit('aquajet', foe, user) === 0, !item);
+			});
+		}
+	}
 	it('protects only the itemless holder against priority attacks and stops on item gain', () => {
 		const [user, foe, ally] = start(mon('Mienshao', 'Heavenly Restriction'), mon(), mon(), true);
 		assert.equal(hit('quickattack', foe, user), 0);

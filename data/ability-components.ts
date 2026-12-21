@@ -1188,3 +1188,4 @@ AbilityComponents.cursedcollection = ['cursedbody'];
 AbilityComponents.leekguard = ['sharpness'];
 AbilityComponents.cleansweep = ['innerfocus'];
 AbilityComponents.clockworkcore = ['filter'];
+AbilityComponents.heavenlyrestriction = ['defiant'];
