@@ -17059,7 +17059,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				move.category !== 'Status' &&
 				(!defender.gender || defender.gender === 'N' || attacker.gender === defender.gender)
 			) {
-				return this.chainModify(1.3);
+				return this.chainModify(1.2);
 			}
 		},
 		onAnyModifyDamage(damage, source, target, move) {

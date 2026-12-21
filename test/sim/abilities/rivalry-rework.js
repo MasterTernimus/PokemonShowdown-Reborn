@@ -30,7 +30,7 @@ describe('Approved Rivalry without drawbacks', () => {
 				q.gender = d;
 				assert.equal(
 					battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000),
-					!d || d === 'N' || a === d ? 1300 : 1000
+					!d || d === 'N' || a === d ? 1200 : 1000
 				);
 				p.addVolatile('gastroacid', q);
 				assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1000);
@@ -104,8 +104,8 @@ describe('Approved Rivalry without drawbacks', () => {
 			q = battle.p2.active[0];
 		q.gender = 'N';
 		assert(p.getPassives().includes('rivalry'));
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		p.addVolatile('gastroacid', q);
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 	});
 });

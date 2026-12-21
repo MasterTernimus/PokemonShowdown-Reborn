@@ -23,10 +23,10 @@ describe('November roster changes', () => {
 			for (const ability of Object.values(slots)) assert(Dex.abilities.get(ability).exists, ability);
 		}
 	});
-	it('Thievul steals an item and only gets Stakeout against a fresh target', () => {
+	it('Thievul keeps Unburden and only gets Stakeout against a fresh target', () => {
 		battle = common.createBattle({}, [
-			[mon('Thievul', 'Magician', '', ['Dark Pulse'])],
-			[mon('Mew', 'No Ability'), mon('Umbreon', 'No Ability', 'Leftovers')],
+			[mon('Thievul', 'Unburden', '', ['Dark Pulse'])],
+			[mon('Mew', 'No Ability'), mon('Umbreon', 'No Ability')],
 		]);
 		const thief = battle.p1.active[0];
 		const modifiers = [];
@@ -35,9 +35,7 @@ describe('November roster changes', () => {
 			if (source === thief) modifiers.push(battle.event.modifier);
 		});
 		battle.makeChoices('move 1', 'switch 2');
-		assert.equal(thief.item, 'leftovers');
-		const switched = battle.p2.active[0];
-		assert.equal(switched.item, '');
+		assert.equal(thief.ability, 'unburden');
 		battle.makeChoices('move 1', 'move 1');
 		assert.deepEqual(modifiers, [2, 1]);
 	});

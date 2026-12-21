@@ -18784,7 +18784,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Thievul',
 		types: ['Normal', 'Dark'],
 		baseStats: { hp: 80, atk: 58, def: 63, spa: 102, spd: 97, spe: 115 },
-		abilities: { 0: 'Technician', 1: 'Unburden', H: 'Magician' },
+		abilities: { 0: 'Technician', 1: 'Unburden', H: 'Stakeout' },
 		heightm: 1.2,
 		weightkg: 19.9,
 		color: 'Brown',
@@ -26092,7 +26092,8 @@ Pokedex.volbeat.abilities = { 0: 'Battery', 1: 'Signal Light', H: 'Prankster' };
 Pokedex.illumise.abilities = { 0: 'Guiding Beacon', 1: 'Tinted Lens', H: 'Prankster' };
 Pokedex.carbink.abilities = { 0: 'Arcane Chamber', 1: 'Sturdy', H: 'Filter' };
 
-// These three keep selected family roles in their normal or hidden slots.
+// These species keep selected family roles in their normal or hidden slots.
+Pokedex.thievul.abilities!.H = 'Unburden';
 Pokedex.chandelure.abilities = {
 	0: 'Soul Siphon', 1: 'Flame Body', H: 'Cursed Collection', S: 'Soul Fire', E: 'World in Ashes',
 };
@@ -26145,7 +26146,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	greedent: { H: 'Gluttony' },
 	greninja: { H: 'Swift Swim' },
 	grumpig: { H: 'Gluttony' },
-	heatmor: { 1: 'Gluttony' },
 	hitmontop: { 0: 'Limber' },
 	houndoom: { H: 'Solar Power' },
 	houndoomvoid: { H: 'Solar Power' },
@@ -26171,7 +26171,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	mudsdale: { 1: 'Own Tempo' },
 	ninetalesalola: { 0: 'Competitive', 1: 'Clear Body' },
 	ninjask: { H: 'Infiltrator' },
-	noctowl: { H: 'Tinted Lens' },
 	oranguru: { H: 'Symbiosis' },
 	palossand: { 1: 'Sand Force' },
 	pangoro: { 1: 'Iron Fist' },
@@ -26196,7 +26195,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	spiritomb: { 1: 'Unnerve', H: 'Infiltrator' },
 	swanna: { H: 'Competitive' },
 	talonflame: { H: 'Infiltrator' },
-	thievul: { 0: 'Unburden', 1: 'Strong Jaw' },
 	trevenant: { 1: 'Frisk' },
 	tyranitar: { event: 'Colourless King' },
 	tyrantrum: { 1: 'Strong Jaw' },
@@ -26207,7 +26205,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	weavile: { H: 'Pickpocket' },
 	wigglytuff: { 1: 'Competitive' },
 	wobbuffet: { 1: 'Oblivious' },
-	wyrdeer: { H: 'Frisk' },
 	xatu: { 0: 'Synchronize', 1: 'Tinted Lens' },
 	zangoose: { 0: 'Quick Feet' },
 	zoroark: { H: 'Unnerve' },

@@ -23,7 +23,7 @@ describe('Explicit Braviary and Mandibuzz Rivalry passives', () => {
 				assert.deepEqual(p.getPassives(), ['rivalry']);
 				// Remove selected offensive effects so this check isolates the species passive.
 				p.setAbility('No Ability');
-				assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 130);
+				assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 120);
 			} finally { b.destroy(); }
 		});
 	}

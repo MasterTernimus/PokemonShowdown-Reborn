@@ -103,7 +103,7 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 				q.gender = defender;
 				assert.equal(
 					battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000),
-					!defender || defender === 'N' || attacker === defender ? 1300 : 1000
+					!defender || defender === 'N' || attacker === defender ? 1200 : 1000
 				);
 			});
 	it('Twin Fang retains unboosted Attack copying and its independent Special Attack stages', () => {
@@ -119,13 +119,13 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 		assert(p.getPassives().includes('twinfang'));
 		assert(p.hasAbilityOrPassive('rivalry'));
 		q.gender = 'N';
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
 			3072
 		);
 		p.addVolatile('gastroacid');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
 			3072
@@ -135,7 +135,7 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 		const [p, q] = setup('Twin Fang', 'Nidoqueen');
 		assert(p.getPassives().includes('rivalry'));
 		q.gender = 'N';
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
 			3072
@@ -181,9 +181,9 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 		assert.deepEqual(p.getPassives(), ['rivalry']);
 		assert(!p.hasAbilityOrPassive('twinfang'));
 		assert.equal(p.getStat('spa', true), p.storedStats.spa);
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		p.addVolatile('gastroacid');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
 			3072
@@ -220,7 +220,7 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 		assert.equal(p.ability, 'ragingoverlord');
 		assert.deepEqual(p.getPassives(), ['twinfang']);
 		assert.equal(p.getStat('spa', true), p.storedStats.atk);
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
 			3072
@@ -230,7 +230,7 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 		assert.deepEqual(p.getPassives(), ['rivalry']);
 		assert.equal(p.ability, 'sharpness');
 		assert.equal(p.getStat('spa', true), p.storedStats.spa);
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1300);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		assert.equal(strikes(), 1);
 	});
 	it('keeps exactly one contact follow-up and does not retarget it after a KO', () => {

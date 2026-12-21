@@ -37,8 +37,7 @@ describe('Mirrored techniques and Mega Pressure', () => {
 		assert.deepEqual(Dex.species.get('wyrdeer').abilities, {
 			0: 'Intimidate',
 			1: 'Magic Guard',
-			H: 'Frisk',
-			S: 'Limitless',
+			H: 'Limitless',
 		});
 		for (const mon of Dex.species.all()) {
 			const choices = Object.values(mon.abilities);

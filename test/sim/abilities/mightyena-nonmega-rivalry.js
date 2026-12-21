@@ -28,9 +28,9 @@ describe('Confirmed non-Mega Mightyena Rivalry scope', () => {
 				const p = b.p1.active[0],
 					q = b.p2.active[0];
 				assert.deepEqual(p.getPassives(), ['rivalry']);
-				assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 130);
+				assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 120);
 				p.addVolatile('gastroacid');
-				assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 130);
+				assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 120);
 			} finally {
 				b.destroy();
 			}

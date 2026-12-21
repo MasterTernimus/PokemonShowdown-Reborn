@@ -71,7 +71,7 @@ describe('Event lineup interactions', () => {
 			const [user, foe] = start(species, ability);
 			const active = battle.dex.getActiveMove(move);
 			const power = battle.runEvent('BasePower', user, foe, active, 60);
-			assert.equal(power, species === 'Luxray' ? 78 : 90);
+			assert.equal(power, species === 'Luxray' ? 72 : 90);
 		});
 	}
 
