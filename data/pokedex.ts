@@ -25339,8 +25339,8 @@ Pokedex.annihilape.abilities = { 0: 'Unbound Spirit', 1: 'Raging Heart', H: 'Def
 Pokedex.donphan.abilities = { 0: 'Sturdy', 1: 'Rolling Fortress', H: 'Siege Tusks', S: 'Aevian Frost' };
 
 for (const id of ['sandslash', 'sandslashalt', 'sandslashreborn'] as const)
-	if (Pokedex[id]) Pokedex[id].abilities = { 0: 'Dune Claws', 1: 'Sand Rush', H: 'Own Tempo' };
-Pokedex.sandslashalola.abilities = { 0: 'Glacier Claws', 1: 'Slush Rush', H: 'Ice Body' };
+	if (Pokedex[id]) Pokedex[id].abilities = { 0: 'Dune Claws', 1: 'Sturdy', H: 'Own Tempo' };
+Pokedex.sandslashalola.abilities = { 0: 'Glacier Claws', 1: 'Heatproof', H: 'Battle Armor' };
 
 Pokedex.umbreon.abilities!['1'] = 'Lunar Ward';
 
@@ -25890,7 +25890,7 @@ for (const [id, ability, atk, def, spa, spd] of [
 for (const [ability, ids] of Object.entries({
 	'Endless Pursuit': ['runerigus', 'spiritomb', 'clefable'],
 	'Hollow Hero': ['empoleon', 'talonflame', 'hitmontop'],
-	'Frozen Devotion': ['lapras', 'vanilluxe', 'miloticaevian'],
+	'Frozen Devotion': ['sandslashalola', 'lapras', 'vanilluxe', 'miloticaevian'],
 	'Empty Library': ['gothorita', 'grumpig', 'meowsticf'],
 	'Broken Sanctuary': ['pangoro', 'ursaring', 'sandslash'],
 	"Witch's Counsel": ['slowkinggalar'],

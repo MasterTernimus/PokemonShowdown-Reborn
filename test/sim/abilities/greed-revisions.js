@@ -180,7 +180,7 @@ describe('Greed IF and the copy roster', () => {
 	it('blocks a critical hit, clears hazards and ignores no later screens', () => {
 		const [p, q] = start([bear]);
 		hit(q, p, 'tackle', { willCrit: true });
-		assert(p.volatiles.revisionone);
+		assert(p.volatiles.revisiontwo);
 		p.side.addSideCondition('stealthrock', q);
 		battle.turn++;
 		revise(p, 4);
@@ -189,6 +189,72 @@ describe('Greed IF and the copy roster', () => {
 		assert(!p.side.sideConditions.safeguard);
 		assert(!hit(p, q, 'tackle').ignoreScreens);
 	});
+	it('banks once for entering on multiple hazards and once for contact per turn', () => {
+		const [p, q, slash] = start([mew, mon('Sandslash', 'Broken Sanctuary')]);
+		p.side.addSideCondition('stealthrock', q);
+		p.side.addSideCondition('spikes', q);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(p.side.revisions.count, 1);
+		hit(q, slash, 'swift', { basePower: 5 });
+		assert.equal(p.side.revisions.count, 1);
+		hit(q, slash, 'doublehit', { basePower: 5 });
+		hit(q, slash, 'tackle', { basePower: 5 });
+		assert.equal(p.side.revisions.count, 2);
+		battle.turn++;
+		hit(q, slash, 'tackle', { basePower: 5 });
+		assert.equal(p.side.revisions.count, 3);
+	});
+	it('upgrades an earlier contact to two credits without paying twice for multi-hit crits', () => {
+		const [p, q] = start([bear]);
+		hit(q, p, 'tackle');
+		assert.equal(p.side.revisions.count, 1);
+		hit(q, p, 'doublehit', { willCrit: true });
+		assert.equal(p.side.revisions.count, 2);
+	});
+	it('keeps Starlight’s extra Revision on super-effective contact', () => {
+		const [p, q] = start([bear]);
+		battle.field.setTerrain('starlightarenaterrain', p);
+		hit(q, p, 'machpunch');
+		assert.equal(p.side.revisions.count, 2);
+	});
+	it('rebuilds on a hit, heals a quarter and protects both active slots independently', () => {
+		const [p, q, ally] = start([bear, mew], undefined, true);
+		battle.field.setWeather('hail', p);
+		revise(p, 5);
+		hit(p, q, 'tackle');
+		assert.equal(p.hp, 1400);
+		assert.equal(p.side.sideConditions.mist.duration, 5);
+		assert(p.volatiles.sanctuaryguard && ally.volatiles.sanctuaryguard);
+		assert(!q.volatiles.sanctuaryguard);
+		hit(q, ally, 'growl');
+		assert(ally.volatiles.sanctuaryguard);
+		assert.equal(ally.boosts.atk, 0);
+		const before = ally.hp;
+		hit(q, ally, 'doublehit');
+		const guarded = before - ally.hp;
+		assert(!ally.volatiles.sanctuaryguard);
+		assert(p.volatiles.sanctuaryguard);
+		hit(q, ally, 'doublehit');
+		assert(Math.abs(guarded - (before - guarded - ally.hp) * 0.75) <= 2);
+		battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		assert(p.volatiles.sanctuaryguard);
+		battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		assert(!p.volatiles.sanctuaryguard);
+	});
+	for (const [ability, effect, duration] of [
+		['Empty Library', 'luckychant', 5], ['Alchemist Sight', 'luckychant', 5], ["Witch's Counsel", 'safeguard', 3],
+	]) {
+		it(ability + ' sets only ' + effect + ' on a successful Perfect Outcome', () => {
+			const [p, q] = start([mon('Mew', ability)]);
+			battle.turn++;
+			revise(p, 5);
+			assert(!p.side.sideConditions[effect]);
+			hit(p, q, 'tackle');
+			assert.equal(p.side.sideConditions[effect].duration, duration);
+			assert(!q.side.sideConditions[effect]);
+			assert(!p.side.sideConditions.mist);
+		});
+	}
 	it('uses only Revisions on Alchemist Sight and absorbs once per entry', () => {
 		const [p, q] = start([mon('Meowstic-F-Mega', 'Alchemist Sight')]);
 		hit(q, p, 'shadowball');

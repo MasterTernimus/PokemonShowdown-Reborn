@@ -55,17 +55,18 @@ describe('Approved Sandslash paired claws', () => {
 		for (const id of ['sandslash', 'sandslashreborn'])
 			assert.deepEqual(Dex.species.get(id).abilities, {
 				0: 'Dune Claws',
-				1: 'Sand Rush',
+				1: 'Sturdy',
 				H: 'Sand Force',
 				S: 'Broken Sanctuary',
 			});
 		assert.deepEqual(Dex.species.get('sandslashalola').abilities, {
 			0: 'Glacier Claws',
-			1: 'Slush Rush',
-			H: 'Ice Body',
+			1: 'Heatproof',
+			H: 'Battle Armor',
+			S: 'Frozen Devotion',
 		});
 		for (const id of ['sandslash', 'sandslashreborn', 'sandslashalola'])
-			assert.deepEqual(Dex.species.get(id).passives, ['ironbarbs']);
+			assert.deepEqual(Dex.species.get(id).passives, id === 'sandslashalola' ? ['slushrush'] : ['sandrush']);
 		for (const [old, id] of [
 			['bedrockclaw', 'duneclaws'],
 			['rimeclaw', 'glacierclaws'],
@@ -128,7 +129,8 @@ describe('Approved Sandslash paired claws', () => {
 		p.addVolatile('gastroacid');
 		use(p, q, 'earthpower');
 		assert(p.side.sideConditions.spikes);
-		assert(p.hasAbilityOrPassive('ironbarbs'));
+		assert(p.hasAbilityOrPassive('sandrush'));
+		assert(!p.hasAbilityOrPassive('ironbarbs'));
 	});
 	it('settles once after a whole multihit including knockout', () => {
 		const [p, q] = setup();
@@ -195,17 +197,24 @@ describe('Approved Sandslash paired claws', () => {
 		b.singleEvent('FoeTrapPokemon', q.getAbility(), q.abilityState, p);
 		assert(p.trapped);
 	});
-	it('plain runners have no old hazard extras and Iron Barbs applies once', () => {
-		const [p, q] = setup('Sandslash-Alola', 'Slush Rush');
-		hazards(p, q);
-		b.field.setWeather('snow');
-		assert(p.side.sideConditions.spikes);
-		const hp = p.hp;
-		b.damage(10, p, q, b.dex.conditions.get('stealthrock'));
-		assert.equal(p.hp, hp - 10);
-		p.setAbility('Iron Barbs');
-		const before = q.hp;
-		use(q, p, 'tackle');
-		assert.equal(before - q.hp, Math.floor(q.baseMaxhp / 8));
-	});
+	for (const [species, ability, weather] of [
+		['Sandslash', 'Broken Sanctuary', 'sandstorm'],
+		['Sandslash-Reborn', 'Sturdy', 'sandstorm'],
+		['Sandslash-Alola', 'Frozen Devotion', 'hail'],
+		['Sandslash-Alola', 'Heatproof', 'hail'],
+	]) {
+		it(species + ' doubles Speed during ' + weather + ' alongside ' + ability, () => {
+			const [p, q] = setup(species, ability);
+			const speed = p.getStat('spe');
+			hazards(p, q);
+			b.field.setWeather(weather, p);
+			assert.equal(p.getStat('spe'), speed * 2);
+			assert(p.side.sideConditions.spikes);
+			const before = q.hp;
+			use(q, p, 'tackle');
+			assert.equal(q.hp, before);
+			b.field.clearWeather();
+			assert.equal(p.getStat('spe'), speed);
+		});
+	}
 });

@@ -6119,7 +6119,8 @@ Object.assign(AbilitiesText, StarText);
 import { RevisionText } from '../revisions';
 Object.assign(AbilitiesText, RevisionText);
 AbilitiesText.alchemistsight.desc = (AbilitiesText.alchemistsight.desc || '') +
-	' Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions.';
+	' Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions. ' +
+	'Perfect Outcome sets Lucky Chant and heals other members by ⅛ HP.';
 import { EchoText } from '../echo-abilities';
 Object.assign(AbilitiesText, EchoText);
 import { VoiceText, voiceSummaries } from '../borrowed-voices';

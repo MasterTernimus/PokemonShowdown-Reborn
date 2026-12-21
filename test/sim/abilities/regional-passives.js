@@ -148,7 +148,7 @@ describe('Exact approved regional passive whitelist', () => {
 		use('hypervoice', p, ally);
 		assert.equal(ally.hp, allyhp);
 	});
-	it('field-only interactions recognize assigned Sand Force through suppression', () => {
+	it('Sandslash still resists sandstorm through suppression', () => {
 		const [p] = setup('Sandslash');
 		p.addVolatile('gastroacid');
 		battle.field.setWeather('sandstorm', p);

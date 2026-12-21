@@ -13979,7 +13979,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			duration: 5,
 			durationCallback(source, user, effect) {
 				if (effect?.name === 'Polar Prism') return 3;
-				if (effect?.id === 'stormcall') return 5;
+				if (effect?.id === 'stormcall' || effect?.id === 'brokensanctuary') return 5;
 				if (this.field.getPseudoWeather('magicroom')) return 8;
 				if (source?.effectiveWeather && ['hail', 'snow'].includes(source.effectiveWeather())) return 8;
 				return 5;
@@ -14007,7 +14007,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onSideStart(side, source, effect) {
 				this.add('-sidestart', side, 'Mist',
-					...(effect?.name === 'Polar Prism' || effect?.id === 'stormcall' || this.field.getPseudoWeather('magicroom') ? [`[turns] ${this.effectState.duration}`] : []));
+					...(effect?.name === 'Polar Prism' || effect?.id === 'stormcall' || effect?.id === 'brokensanctuary' || this.field.getPseudoWeather('magicroom') ? [`[turns] ${this.effectState.duration}`] : []));
 				if (this.field.getPseudoWeather('magicroom') && this.effectState.duration === 8) {
 					this.add('-message', 'Magic Room wove Mist into an 8-turn barrier!');
 				}
@@ -18227,9 +18227,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target.side === this.effectState.target && move.category !== 'Status') return this.chainModify(0.9);
 			},
-			onSideStart(side, source) {
+			onSideStart(side, source, effect) {
 				this.add('-sidestart', side, 'Safeguard',
-					...(this.field.getPseudoWeather('magicroom') ? [`[turns] ${this.effectState.duration}`] : []));
+					...(effect?.id === 'witchscounsel' || this.field.getPseudoWeather('magicroom') ? [`[turns] ${this.effectState.duration}`] : []));
 				if (this.field.getPseudoWeather('magicroom')) {
 					this.add('-message', 'Magic Room wove Safeguard into an 8-turn barrier!');
 				}

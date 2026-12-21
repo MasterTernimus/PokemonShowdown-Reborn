@@ -1015,8 +1015,9 @@ for (const [passive, ids] of Object.entries(GuardPassiveGroups)) {
 SpeciesPassives.donphan = Object.freeze(['battlearmor']);
 for (const id of ['scolipedemega', 'scolipedemegaazzy'])
 	SpeciesPassives[id] = Object.freeze(['merciless']);
-for (const id of ['sandslash', 'sandslashreborn', 'sandslashalola'])
-	SpeciesPassives[id] = Object.freeze(['ironbarbs']);
+for (const id of ['sandslash', 'sandslashreborn'])
+	SpeciesPassives[id] = Object.freeze(['sandrush']);
+SpeciesPassives.sandslashalola = Object.freeze(['slushrush']);
 for (const [id, passive] of Object.entries(EeveeCloysterPassives)) {
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);

@@ -1,7 +1,7 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 import { protectsWarnedMove } from './warned-moves';
-import { clearEntryHazards } from './dune-carver';
+import { clearEntryHazards, entryHazards } from './dune-carver';
 
 import { markHunt, role, showSmile } from './family-links';
 
@@ -25,17 +25,19 @@ export const RevisionText = {
 	emptylibrary: {
 		name: 'Empty Library', shortDesc: 'Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions.',
 		desc: 'Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. ' +
-			'Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members instead.' + rules,
+			'Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members and sets Lucky Chant.' + rules,
 	},
 	brokensanctuary: {
 		name: 'Broken Sanctuary', shortDesc: 'Battle Armor. Below half HP, take 20% less physical damage.',
 		desc: 'Battle Armor. Below half HP, take 20% less physical damage. ' +
-			'Blocking a crit or dropping below half HP earns a Revision. Perfect Outcome clears hazards from your side.' + rules,
+			'+1 Revision on entering hazards. Contact or dropping below half earns 1 per turn, 2 for a blocked crit. ' +
+			'At 5 Hollow Paradise Revisions, hit 25% harder through abilities and screens, heal ¼, clear hazards and set Mist. ' +
+			'Active allies and user take 25% less from the next attack within 2 turns.',
 	},
 	witchscounsel: {
 		name: "Witch's Counsel", shortDesc: 'Forewarn. Survive the predicted move to heal the family by ⅛ HP.',
 		desc: 'Forewarn. Survive the predicted move to heal the family by ⅛ HP. ' +
-			'Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family and clears active allies’ stat drops.' + rules,
+			'Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family, clears active allies’ stat drops and sets Safeguard.' + rules,
 	},
 };
 const paths: Record<string, string> = { tomeofavarice: 'tomeofavarice', alchemistsight: 'emptylibrary' };
@@ -76,7 +78,7 @@ RevisionConditions.paradiseguard.onSourceModifyDamage = function (damage, source
 	if (source.isAlly(target) || !path(target)) return;
 	if (this.effectState.attack && this.effectState.attack !== move) return;
 	this.effectState.attack = move;
-	if (!guardWarning(target, move)) return this.chainModify(0.8);
+	if (!guardWarning(target, move) && !target.volatiles.sanctuaryguard) return this.chainModify(0.8);
 };
 RevisionConditions.paradiseguard.onAnyAfterAttackResolved = function (user, target, move) {
 	if (move && move === this.effectState.attack) this.effectState.target.removeVolatile('paradiseguard');
@@ -86,10 +88,22 @@ RevisionConditions.frostguard.onSourceModifyDamage = function (damage, source, t
 	if (source.isAlly(target) || !target.hasAbility('frozendevotion')) return;
 	if (this.effectState.attack && this.effectState.attack !== move) return;
 	this.effectState.attack = move;
-	return this.chainModify(0.75);
+	if (!target.volatiles.sanctuaryguard) return this.chainModify(0.75);
 };
 RevisionConditions.frostguard.onAnyAfterAttackResolved = function (user, target, move) {
 	if (move && move === this.effectState.attack) this.effectState.target.removeVolatile('frostguard');
+};
+
+badge('sanctuaryguard', 'Sanctuary Guard');
+Object.assign(RevisionConditions.sanctuaryguard, { duration: 2, onResidualOrder: 25 });
+RevisionConditions.sanctuaryguard.onSourceModifyDamage = function (damage, source, target, move) {
+	if (source.isAlly(target) || move.category === 'Status') return;
+	if (this.effectState.attack && this.effectState.attack !== move) return;
+	this.effectState.attack = move;
+	return this.chainModify(0.75);
+};
+RevisionConditions.sanctuaryguard.onAnyAfterAttackResolved = function (user, target, move) {
+	if (move && move === this.effectState.attack) this.effectState.target.removeVolatile('sanctuaryguard');
 };
 
 function display(p: Pokemon, count: number) {
@@ -140,6 +154,7 @@ export function outgoingPath(user: Pokemon) {
 export function revisionSwitch(p: Pokemon) {
 	const outgoing = p.m.outgoingPath;
 	delete p.m.outgoingPath;
+	if (p.hp && path(p) === 'brokensanctuary' && entryHazards.some(id => p.side.sideConditions[id])) earn(p, 1);
 	if (!outgoing || !p.hp || !path(p) || path(p) === outgoing) return;
 	const bank = history(p.side);
 	if (bank.swapTurn === p.battle.turn) return;
@@ -215,7 +230,7 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 		battle.add('-message', 'The laws of this world have been rewritten! Three Revisions remain.');
 	}
 	battle.add('-activate', user, 'Perfect Outcome');
-	restore(user, user, 8);
+	restore(user, user, path(user) === 'brokensanctuary' ? 4 : 8);
 	const fire = target.side.sideConditions.greatfire;
 	if (fire && --fire.remaining <= 0) target.side.removeSideCondition('greatfire');
 	else if (fire?.shared) showSmile(target.side);
@@ -244,14 +259,20 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 		if (user.side.addSideCondition('auroraveil', user)) user.side.sideConditions.auroraveil.duration = 4;
 		break;
 	case 'emptylibrary':
+		user.side.addSideCondition('luckychant', user, user.getAbility());
 		for (const p of family(user)) if (p !== user) restore(p, user, 8);
 		break;
 	case 'witchscounsel':
+		user.side.addSideCondition('safeguard', user, user.getAbility());
 		for (const p of family(user)) if (p.status) p.cureStatus();
 		for (const ally of user.alliesAndSelf()) clearDrops(ally);
 		break;
 	case 'brokensanctuary':
 		clearEntryHazards(battle, user, 'ability: Broken Sanctuary');
+		user.side.addSideCondition('mist', user, user.getAbility());
+		for (const ally of user.alliesAndSelf()) {
+			if (ally.hp) ally.addVolatile('sanctuaryguard', user, user.getAbility());
+		}
 		break;
 	}
 }
@@ -293,7 +314,7 @@ function addPath(ability: AbilityDataTable[ID]) {
 		const result = prior.onSourceModifyDamage?.call(this, damage, source, holder, move);
 		if (source && !source.isAlly(holder)) {
 			if (guardWarning(holder, move)) {
-				if (!holder.volatiles.frostguard) {
+				if (!holder.volatiles.frostguard && !holder.volatiles.sanctuaryguard) {
 					const sanctuary = holder.ability === 'brokensanctuary' && move.category === 'Physical' &&
 						holder.hp * 2 < holder.maxhp;
 					this.chainModify(sanctuary ? 0.75 / 0.8 : 0.75);
@@ -325,15 +346,25 @@ function addPath(ability: AbilityDataTable[ID]) {
 			effect.category === 'Status') return;
 		user.m.revisionCombat = true;
 		const move = effect as RevisionMove;
-		if (user.ability === 'brokensanctuary' && user.hp * 2 < user.maxhp &&
-			(user.hp + damage) * 2 >= user.maxhp) revise(user);
-		if (move.lastWish) revise(user);
-		if (user.getMoveHitData(move).typeMod > 0 || move.savedCrit?.includes(user)) {
+		const sanctuary = user.ability === 'brokensanctuary';
+		const weakness = user.getMoveHitData(move).typeMod > 0;
+		const blockedCrit = sanctuary && move.savedCrit?.includes(user);
+		if (weakness || blockedCrit || move.lastWish || (sanctuary && (this.checkMoveMakesContact(move, source, user) ||
+			(user.hp * 2 < user.maxhp && (user.hp + damage) * 2 >= user.maxhp)))) {
 			const bank = history(user.side);
-			const star = user.getMoveHitData(move).typeMod > 0 && !bank.starlight && bank.count < 5 &&
+			const star = weakness && !bank.starlight && bank.count < 5 &&
 				user.m.revisionTurn !== this.turn && this.field.isTerrain('starlightarenaterrain');
 			if (star) bank.starlight = true;
-			revise(user, star ? 2 : 1);
+			// A later blocked crit upgrades this turn's single credit, even on a multi-hit move.
+			if (blockedCrit && user.m.sanctuaryContactTurn === this.turn) {
+				delete user.m.sanctuaryContactTurn;
+				earn(user, 1);
+			} else {
+				if (sanctuary && !blockedCrit && !star && user.m.revisionTurn !== this.turn && bank.count < 5) {
+					user.m.sanctuaryContactTurn = this.turn;
+				}
+				revise(user, star || blockedCrit ? 2 : 1);
+			}
 		}
 		if (user.ability === 'witchscounsel' && user.m.counselEntry !== user.m.ultraRivalryEntryToken &&
 			protectsWarnedMove(user, source, effect)) {

@@ -121,7 +121,13 @@ const points: Record<string, string[]> = {
 	bloodstainedsmile: [teamwork],
 	merchantofdeath: [teamwork],
 	tomeofavarice: [perfectOutcome, 'Perfect Outcome steals boosts. Mega Sableye can use Greed Gospel at four.'],
-	emptylibrary: [perfectOutcome, 'Perfect Outcome also heals each other Hollow Paradise member by 1/8 HP once.'],
+	brokensanctuary: [
+		'Contact or falling below half HP earns a Revision. Block a crit for 2. Enter on hazards for an extra 1.',
+		'At 5, hit 25% harder through abilities and screens, heal ¼ HP, clear hazards and set Mist.',
+		'Each active teammate, including you, takes 25% less from the next attack within 2 turns.',
+	],
+	witchscounsel: [perfectOutcome, 'Cure the family, clear active allies’ drops and set Safeguard.'],
+	emptylibrary: [perfectOutcome, 'Perfect Outcome sets Lucky Chant and heals every other family member by 1/8 HP.'],
 	cursedcollection: [
 		'Faints and successful Disables add one curse. Direct KOs add two. Limitless charges and shields add one.',
 		'At two, take 15% less damage. At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted.',

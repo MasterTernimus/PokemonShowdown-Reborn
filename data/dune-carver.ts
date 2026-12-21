@@ -11,9 +11,11 @@ export function removeSpikesLayer(battle: Battle, side: Side) {
 	for (let i = 0; i < remaining; i++) battle.add('-sidestart', side, 'Spikes');
 }
 
+export const entryHazards = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'dragonrend'];
+
 export function clearEntryHazards(battle: Battle, source: Pokemon, from: string) {
 	let cleared = false;
-	for (const id of ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'dragonrend']) {
+	for (const id of entryHazards) {
 		if (!source.side.removeSideCondition(id)) continue;
 		cleared = true;
 		battle.add('-sideend', source.side, battle.dex.conditions.get(id).name, '[from] ' + from, `[of] ${source}`);

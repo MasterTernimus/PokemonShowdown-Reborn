@@ -270,6 +270,7 @@
     "greninja": {"H":"Swift Swim"}
   },
   "exactSlots": {
+    "farigiraf": {"0":"Gluttony","1":"Twin Focus","H":"Sap Sipper"},
     "kilowattrel": {"0":"Wind Power","1":"Hydration","H":"Storm Power"},
     "pachirisu": {"0":"Run Away","1":"Volt Absorb","H":"Electric Surge"},
     "raticatealola": {"0":"Pickup","1":"Night Hoard","H":"Thick Fat"},
@@ -433,9 +434,10 @@
     "froslass": {"0":"Haunting Veil","1":"Frozen Promise","H":"Cursed Collection","S":"Bad Seeds"},
     "ninetalesreborn": {"0":"Solar Enchanter","1":"Cursed Body","H":"Soul Fire","S":"Ashen Seeds"},
     "raichu": {"0":"Thunder God","1":"Grounding Tail","H":"Lightning Rod"},
-    "sandslash": {"0":"Dune Claws","1":"Sand Rush","H":"Sand Force","S":"Broken Sanctuary"},
-    "sandslashreborn": {"0":"Dune Claws","1":"Sand Rush","H":"Sand Force","S":"Broken Sanctuary"},
-    "sandslashalt": {"0":"Dune Claws","1":"Sand Rush","H":"Sand Force","S":"Broken Sanctuary"},
+    "sandslashalola": {"0":"Glacier Claws","1":"Heatproof","H":"Battle Armor","S":"Frozen Devotion"},
+    "sandslash": {"0":"Dune Claws","1":"Sturdy","H":"Sand Force","S":"Broken Sanctuary"},
+    "sandslashreborn": {"0":"Dune Claws","1":"Sturdy","H":"Sand Force","S":"Broken Sanctuary"},
+    "sandslashalt": {"0":"Dune Claws","1":"Sturdy","H":"Sand Force","S":"Broken Sanctuary"},
     "starmie": {"0":"Cosmic Analysis","1":"Misaligned Stars","H":"Sky Fold"},
     "tauros": {"0":"Intimidate","1":"Hot Streak","H":"Brute Force"},
     "taurospaldeacombat": {"0":"Intimidate","1":"Hot Streak","H":"Ultra Ego"},
@@ -833,6 +835,9 @@
     }
   },
   "passives": {
+    "sandslash": ["sandrush"],
+    "sandslashreborn": ["sandrush"],
+    "sandslashalola": ["slushrush"],
     "greedent": ["gluttony"],
     "palossand": ["watercompaction"],
     "grumpig": ["thickfat"],
