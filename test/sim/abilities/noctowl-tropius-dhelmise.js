@@ -70,19 +70,19 @@ describe('Approved Noctowl, Tropius and Dhelmise abilities', () => {
 			assert.deepEqual(Object.values(Dex.species.get(id).baseStats), stats);
 		}
 	});
-	it('Night Watch retains Insomnia alongside Noctowl’s independent Frisk passive', () => {
+	it('Night Watch retains Insomnia alongside Noctowl’s independent Keen Eye passive', () => {
 		const [p, t] = start('Night Watch');
 		assert(!p.hasAbility('keeneye'));
-		assert(p.hasAbilityOrPassive('frisk'));
+		assert(p.hasAbilityOrPassive('keeneye'));
 		assert(p.hasAbility('insomnia'));
 		assert.equal(p.trySetStatus('slp', t), false);
 		assert(!p.addVolatile('yawn', t));
 		const m = battle.dex.getActiveMove('darkpulse');
 		battle.runEvent('ModifyMove', p, t, m, m);
-		assert(!m.ignoreEvasion);
+		assert(m.ignoreEvasion);
 		assert.equal(battle.runEvent('BasePower', p, t, m, 1000), 1300);
 		battle.boost({ accuracy: -1 }, p, t);
-		assert.equal(p.boosts.accuracy, -1);
+		assert.equal(p.boosts.accuracy, 0);
 	});
 	// Night Watch now responds to a successful opposing status hit, not repeated self-setup.
 	it('Disables the first successful opposing status hit and can respond again', () => {

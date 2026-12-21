@@ -408,12 +408,12 @@
     "silvallywater": {"0":"RKS System","1":"Adaptive Arsenal","H":"Clear Body","S":"Patchwork Heart"},
     "greedent": {"0":"Cheek Pouch","1":"Accumulation","H":"Gluttony","S":"Merchant of Death"},
     "corviknight": {"0":"Burning Quake","1":"Skywarden","H":"Steelwing Escort"},
-    "thievul": {"0":"Unburden","1":"Strong Jaw","H":"Stakeout","S":"Witchbeast Tamer","E":"Colourless King"},
+    "thievul": {"0":"Unburden","1":"Strong Jaw","H":"Magician","S":"Witchbeast Tamer","E":"Colourless King"},
     "toxtricitylowkey": {"0":"Punk Rock","1":"Thunder God","H":"Technician"},
     "grapploct": {"0":"Contrary","1":"Turnabout","H":"Regenerator"},
     "falinks": {"0":"Divine Favor","1":"Rear Guard","H":"Defiant"},
     "frosmoth": {"0":"Shield Dust","1":"Silk Ward","H":"Ice Scales","S":"Frozen Promise"},
-    "wyrdeer": {"0":"Intimidate","1":"Magic Guard","H":"Sap Sipper","S":"Limitless"},
+    "wyrdeer": {"0":"Intimidate","1":"Magic Guard","H":"Frisk","S":"Limitless"},
     "pawmot": {"0":"Volt Absorb","1":"Thunder God","H":"Iron Fist"},
     "armarouge": {"0":"Heat Reservoir","1":"Twin Cannons","H":"Maximum Output"},
     "ceruledge": {"0":"Soul Fire","1":"Twin Blades","H":"Spirit Knight"},
@@ -1039,8 +1039,14 @@
     "togetic": [
       "serenegrace"
     ],
+    "thievul": [
+      "stakeout"
+    ],
+    "wyrdeer": [
+      "sapsipper"
+    ],
     "noctowl": [
-      "frisk"
+      "keeneye"
     ],
     "ninetales": [
       "flashfire"

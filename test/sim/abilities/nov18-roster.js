@@ -23,6 +23,36 @@ describe('November roster changes', () => {
 			for (const ability of Object.values(slots)) assert(Dex.abilities.get(ability).exists, ability);
 		}
 	});
+	it('Thievul steals an item and only gets Stakeout against a fresh target', () => {
+		battle = common.createBattle({}, [
+			[mon('Thievul', 'Magician', '', ['Dark Pulse'])],
+			[mon('Mew', 'No Ability'), mon('Umbreon', 'No Ability', 'Leftovers')],
+		]);
+		const thief = battle.p1.active[0];
+		const modifiers = [];
+		battle.randomChance = (n, d) => n >= d;
+		battle.onEvent('ModifySpA', battle.format, -100, (stat, source) => {
+			if (source === thief) modifiers.push(battle.event.modifier);
+		});
+		battle.makeChoices('move 1', 'switch 2');
+		assert.equal(thief.item, 'leftovers');
+		const switched = battle.p2.active[0];
+		assert.equal(switched.item, '');
+		battle.makeChoices('move 1', 'move 1');
+		assert.deepEqual(modifiers, [2, 1]);
+	});
+	it('Wyrdeer absorbs allied Grass moves once while retaining Intimidate in doubles', () => {
+		battle = common.createBattle({ gameType: 'doubles' }, [
+			[mon('Wyrdeer', 'Intimidate'), mon('Mew', 'No Ability', '', ['Vine Whip'])],
+			[mon('Mew', 'No Ability'), mon('Mew', 'No Ability')],
+		]);
+		const deer = battle.p1.active[0];
+		for (const foe of battle.p2.active) assert.equal(foe.boosts.atk, -1);
+		battle.makeChoices('move 1, move 1 -1', 'move 1, move 1');
+		assert.equal(deer.hp, deer.maxhp);
+		assert.equal(deer.boosts.atk, 1);
+		assert.equal(deer.boosts.spa, 1);
+	});
 	it('Froslass keeps Cursed Body through Cursed Collection and Haunting Veil', () => {
 		const holder = start(mon('Froslass', 'Cursed Collection'));
 		const foe = battle.p2.active[0];

@@ -28,7 +28,7 @@ export const revisedSlots: Record<string, SpeciesData['abilities']> = {
 
 export const revisedPassives: Record<string, string> = {
 	liepard: 'limber',
-	noctowl: 'frisk',
+	noctowl: 'keeneye',
 	togetic: 'serenegrace',
 	xatu: 'magicbounce',
 	qwilfishhisui: 'ironbarbs',
