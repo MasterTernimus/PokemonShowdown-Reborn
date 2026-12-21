@@ -24,6 +24,7 @@ const sphere = { base: 'flashcannon', name: 'Perfect Sphere', ability: 'perfectc
 const light = { base: 'swift', name: 'Lightfall', ability: 'radiantmalice' };
 
 export const PrideSignatures = {
+	chimecho: mercy, lunatone: fate, swoobat: fate,
 	aromatisse: mercy, xatu: fate, beheeyem: fate, heatmor: fire,
 	gourgeist: fire, gourgeistsmall: fire, gourgeistlarge: fire, gourgeistsuper: fire,
 	delcatty: mercy, indeedeef: mercy, audino: mercy, audinomega: { ...mercy, ability: 'divineintervention' },
@@ -31,10 +32,10 @@ export const PrideSignatures = {
 	houndoom: fire, houndoomvoid: fire,
 	houndoommega: { ...fire, ability: 'hellfireeclipse' }, houndoomvoidmega: { ...fire, ability: 'hellfireeclipse' },
 	chandelure: fire, chandeluremega: { ...fire, ability: 'soulcremation' },
-	kabutops: slice, banette: slice, seviper: slice, absol: slice,
+	kricketune: slice, liepard: slice, kabutops: slice, banette: slice, seviper: slice, absol: slice,
 	sevipermega: { ...slice, ability: 'sirius' }, absolmegaz: { ...slice, ability: 'omenedge' },
 	weavile: pack, weavilemega: { ...pack, ability: 'froststalker' },
-	thievul: pack, honchkrow: pack, persianalola: pack, vespiquen: pack,
+	raticate: pack, thievul: pack, honchkrow: pack, persianalola: pack, vespiquen: pack,
 };
 
 export const SkillSignatures = {
@@ -49,7 +50,7 @@ const idol = { base: 'alluringvoice', name: 'Starlit Lie', ability: 'perfectidol
 const counter = { base: 'counter', name: 'Return to Zero', ability: 'endlesspursuit' };
 const copy = { base: 'mimic', name: 'Pure Love', ability: 'unconditionallove' };
 export const EchoSignatures = {
-	wobbuffet: counter, runerigus: counter, spiritomb: counter, clefable: counter,
+	pyukumuku: counter, spidops: counter, wobbuffet: counter, runerigus: counter, spiritomb: counter, clefable: counter,
 	kangaskhan: copy, mrmime: copy, marowak: copy, marowakalola: copy, mimikyu: copy,
 	ledian: { base: 'cometpunch', name: 'Star Barrage', ability: 'starplatinum' },
 	spinda: { base: 'dizzypunch', name: 'Stumbling Fist', ability: 'drunkenmaster' },
@@ -65,8 +66,8 @@ for (const [ability, base, name, species] of [
 	['colourlessking', 'snarl', 'Purge Order',
 		'tyrantrum thievul mightyena mightyenadeso mightyenagrim kingambit honchkrow pyroar krookodile tyranitar'],
 	['azureflash', 'nightslash', 'Azure Sever',
-		'scyther ninjask samurotthisui samurotthisuialt doublade zangoose'],
-	['shadowretainer', 'uturn', 'Shadow Passage', 'greninja accelgor zoroark lokix sneasler'],
+		'farfetchd scyther ninjask samurotthisui samurotthisuialt doublade zangoose'],
+	['shadowretainer', 'uturn', 'Shadow Passage', 'greninja accelgor zoroark lokix sneasler spidops'],
 	['loyalattendant', 'fakeout', 'Fierce Devotion',
 		'lopunny purugly skuntank watchog furret indeedee cinccino cinccinodeso maushold mausholdfour'],
 	['uncheckedassault', 'fakeout', 'Fierce Devotion', 'lopunnymega'],

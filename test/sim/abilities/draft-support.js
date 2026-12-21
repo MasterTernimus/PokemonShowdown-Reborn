@@ -23,7 +23,9 @@ describe('Lower usage draft support', () => {
 	});
 
 	it('keeps both existing Spidops choices and permits the support sets in either format', () => {
-		assert.deepEqual(Dex.species.get('spidops').abilities, { 0: 'Insomnia', 1: 'Frisk', H: 'Stakeout' });
+		assert.deepEqual(Dex.species.get('spidops').abilities, {
+			0: 'Insomnia', 1: 'Frisk', H: 'Stakeout', S: 'Endless Pursuit', E: 'Shadow Retainer',
+		});
 		for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
 			const validator = new TeamValidator(format + '@@@Obtainable Abilities,Obtainable Moves');
 			for (const [species, ability, move] of [

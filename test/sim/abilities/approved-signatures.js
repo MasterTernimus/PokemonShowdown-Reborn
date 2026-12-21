@@ -70,6 +70,8 @@ describe('Approved signature batch', () => {
 			0: 'Temple Chime',
 			1: 'Restorative Chime',
 			H: 'Dissonant Chime',
+			S: 'Empty Library',
+			E: 'False Memories',
 		});
 		assert.equal(Dex.species.get('glaliemega').abilities[0], 'Freezer Burn');
 	});

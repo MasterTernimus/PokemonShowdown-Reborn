@@ -2,7 +2,7 @@
 
 const assert = require('node:assert/strict');
 const common = require('../../common');
-const { Dex } = require('../../../dist/sim');
+const { Dex, TeamValidator } = require('../../../dist/sim');
 
 describe('Event lineup interactions', () => {
 	let battle;
@@ -14,6 +14,32 @@ describe('Event lineup interactions', () => {
 		]);
 		if (battle.requestState === 'teampreview') battle.makeChoices('team 1', 'team 1');
 		return [battle.p1.active[0], battle.p2.active[0]];
+	}
+
+	for (const [id, ability, move] of [
+		['pyukumuku', 'Endless Pursuit', 'counter'], ['spidops', 'Endless Pursuit', 'counter'],
+		['farfetchd', 'Hollow Hero', 'nightslash'], ['chimecho', 'Empty Library', 'psychic'],
+		['corsola', 'Broken Sanctuary', 'surf'], ['shiinotic', "Witch's Counsel", 'moonblast'],
+		['lunatone', "Witch's Counsel", 'psychic'], ['kricketune', 'Bloodstained Smile', 'nightslash'],
+		['liepard', 'Bloodstained Smile', 'nightslash'], ['raticate', 'Witchbeast Tamer', 'beatup'],
+		['linoone', 'Merchant of Death', 'return'], ['pachirisu', 'Merchant of Death', 'uturn'],
+		['chimecho', 'False Memories', 'healpulse'], ['lunatone', 'Predestined End', 'futuresight'],
+		['swoobat', 'Predestined End', 'futuresight'], ['farfetchd', 'Azure Flash', 'nightslash'],
+		['spidops', 'Shadow Retainer', 'uturn'], ['delibird', 'Frozen Promise', 'auroraveil'],
+		['dewgong', 'Frozen Promise', 'icebeam'],
+	]) {
+		it(id + ' can select ' + ability + ' in singles and doubles', () => {
+			const species = Dex.species.get(id);
+			assert([species.abilities.S, species.abilities.E].includes(ability));
+			for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
+				const validator = TeamValidator.get(format + '@@@Obtainable Abilities, Obtainable Moves');
+				const team = [
+					{ species: species.name, ability, moves: [move] },
+					{ species: 'Mew', ability: Dex.species.get('mew').abilities[0], moves: ['psychic'] },
+				];
+				assert.equal(validator.validateTeam(team), null);
+			}
+		});
 	}
 
 	it('keeps Seeds, Rift Herald and Battle Bond separate', () => {

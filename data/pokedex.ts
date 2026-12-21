@@ -26105,7 +26105,7 @@ Pokedex.froslass.abilities = {
 };
 
 // Move the remaining family choices into events without displacing existing ones.
-type FamilyChoices = Partial<Record<'0' | '1' | 'H' | 'event', string>>;
+type FamilyChoices = Partial<Record<'0' | '1' | 'H', string>> & { event?: string | string[] };
 const familyChoices: Record<string, FamilyChoices> = {
 	absol: { 0: 'Intimidate' },
 	accelgor: { H: 'Unburden' },
@@ -26119,19 +26119,23 @@ const familyChoices: Record<string, FamilyChoices> = {
 	banette: { 0: 'Insomnia', 1: 'Infiltrator' },
 	beheeyem: { 0: 'Synchronize' },
 	bronzong: { 1: 'Heavy Metal' },
+	chimecho: { event: ['Empty Library', 'False Memories'] },
 	cinccino: { event: 'Loyal Attendant' },
 	cinccinodeso: { event: 'Loyal Attendant' },
 	claydol: { H: 'Clear Body' },
 	clefable: { 0: 'Competitive' },
+	corsola: { event: 'Broken Sanctuary' },
 	cryogonal: { 0: 'Slush Rush' },
 	cursola: { 0: 'Weak Armor' },
 	delcatty: { 1: 'Fluffy', H: 'Normalize' },
-	delibird: { H: 'Hustle' },
+	delibird: { H: 'Hustle', event: 'Frozen Promise' },
 	delphox: { H: 'Flame Body' },
+	dewgong: { event: 'Frozen Promise' },
 	drapion: { 1: 'Unnerve' },
 	dusknoir: { H: 'Frisk' },
 	empoleon: { 1: 'Defiant' },
 	espeon: { 1: 'Synchronize' },
+	farfetchd: { event: ['Hollow Hero', 'Azure Flash'] },
 	frosmoth: { 0: 'Shield Dust' },
 	furret: { H: 'Frisk' },
 	gliscor: { 1: 'Infiltrator' },
@@ -26154,12 +26158,15 @@ const familyChoices: Record<string, FamilyChoices> = {
 	indeedeef: { 0: 'Telepathy' },
 	kabutops: { event: 'Bloodstained Smile' },
 	kingambit: { H: 'Inner Focus' },
+	kricketune: { event: 'Bloodstained Smile' },
 	krookodile: { event: 'Colourless King' },
 	lapras: { H: 'Thick Fat' },
 	laprasazzy: { H: 'Thick Fat' },
-	liepard: { 1: 'Pickpocket' },
+	liepard: { 1: 'Pickpocket', event: 'Bloodstained Smile' },
+	linoone: { event: 'Merchant of Death' },
 	lokix: { 1: 'Unnerve' },
 	lopunny: { H: 'Scrappy' },
+	lunatone: { event: ["Witch's Counsel", 'Predestined End'] },
 	maushold: { event: 'Loyal Attendant' },
 	mausholdfour: { event: 'Loyal Attendant' },
 	meowsticf: { 0: 'Prankster' },
@@ -26172,6 +26179,7 @@ const familyChoices: Record<string, FamilyChoices> = {
 	ninetalesalola: { 0: 'Competitive', 1: 'Clear Body' },
 	ninjask: { H: 'Infiltrator' },
 	oranguru: { H: 'Symbiosis' },
+	pachirisu: { event: 'Merchant of Death' },
 	palossand: { 1: 'Sand Force' },
 	pangoro: { 1: 'Iron Fist' },
 	persian: { 0: 'Unnerve', 1: 'Adaptability' },
@@ -26180,18 +26188,23 @@ const familyChoices: Record<string, FamilyChoices> = {
 	porygonz: { H: 'Analytic' },
 	purugly: { H: 'Vital Spirit' },
 	pyroar: { event: 'Colourless King' },
+	pyukumuku: { event: 'Endless Pursuit' },
+	raticate: { event: 'Witchbeast Tamer' },
 	scolipede: { 1: 'Swarm' },
 	scolipedeazzy: { 1: 'Swarm' },
 	scyther: { 1: 'Hyper Cutter' },
 	seviper: { 0: 'Infiltrator' },
 	shiftry: { 1: 'Pickpocket' },
+	shiinotic: { event: "Witch's Counsel" },
 	silvally: { H: 'Clear Body' },
 	sirfetchd: { 0: 'Sharpness' },
 	skuntank: { H: 'Unnerve' },
 	slowkinggalar: { 0: 'Oblivious', 1: 'Cloud Nine' },
 	sneasler: { 0: 'Unburden', 1: 'Poison Touch' },
+	spidops: { event: ['Endless Pursuit', 'Shadow Retainer'] },
 	spiritomb: { 1: 'Unnerve', H: 'Infiltrator' },
 	swanna: { H: 'Competitive' },
+	swoobat: { event: 'Predestined End' },
 	talonflame: { H: 'Infiltrator' },
 	trevenant: { 1: 'Frisk' },
 	tyranitar: { event: 'Colourless King' },
@@ -26212,15 +26225,21 @@ for (const [id, species] of Object.entries(Pokedex)) {
 	const changes = familyChoices[species.baseSpecies === 'Silvally' ? 'silvally' : id];
 	if (!changes) continue;
 	const abilities = { ...species.abilities! };
-	for (const slot of ['0', '1', 'H', 'event'] as const) {
+	const events: string[] = [];
+	for (const slot of ['0', '1', 'H'] as const) {
 		const replacement = changes[slot];
 		if (!replacement) continue;
-		const event = slot === 'event' ? replacement : abilities[slot];
-		if (slot !== 'event') abilities[slot] = replacement;
+		const event = abilities[slot];
+		if (!event) throw new Error(`Missing family ability for ${id} (${slot})`);
+		abilities[slot] = replacement;
 		// Kabutops takes over Bloodstained Smile from Sneasler.
 		if (id === 'sneasler' && event === 'Bloodstained Smile') continue;
+		events.push(event);
+	}
+	if (changes.event) events.push(...(Array.isArray(changes.event) ? changes.event : [changes.event]));
+	for (const event of events) {
 		const open = (['S', 'E', 'F', 'G'] as const).find(key => !abilities[key]);
-		if (!event || !open) throw new Error(`Invalid family ability migration for ${id} (${slot})`);
+		if (!open) throw new Error(`No event slot for ${id} (${event})`);
 		abilities[open] = event;
 	}
 	species.abilities = abilities;
