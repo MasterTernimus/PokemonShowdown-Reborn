@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "bdb26a8c1a1d284d3e585df3cebe360c0b5aaeec0d02717cb19fd79cb0323c68",
-  "packageManifestSHA256": "f8de1c966fc26a044277136217537198e2654a734e68bf1f0ef23da1f014a10a",
-  "mechanicsSHA256": "0bb254780142ebaa1c21953ec2033966c7c56277becaf11764f273957895f98b",
+  "packageEngineRevision": "862ea03f810941b5f0965c530d5e136f7a57ad8c05c37f4b66155552ecbad93a",
+  "packageManifestSHA256": "2d7a242fe9c2a69f7fbf63259b676ba4c1d10be60f1373ae1f29195efb12ce03",
+  "mechanicsSHA256": "df511a0a5d3730906f324891de94b08095d5eb6c42aa8eaf6de768ef1ac69592",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "fd959c24dd22f0111d5114a33cc5a69579635a42eccc82ee136000f549be4b28"
+      "sha256": "b61128bec738d509507a1689a02eb66f262f5174cd564fd637501ed55a1f6a28"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "2ca9b1d6b5504679106b448513c24a541e856370bfecb771b994736e02a96464"
+      "sha256": "a67faa62067c18bab9ff99e2924e471a954ec38e3df58d2fd0fae6853f54a6f6"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "4143d7c4740689e40080092770a1c49903738939a80e377492ede75f29d5da59"
+      "sha256": "94c718e9c15fa75727ff71ae16b334606786aef680b8aba737b57f5e6b6e3070"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1023,7 +1023,7 @@
     },
     {
       "file": "dist/data/sand-dream-descriptions.js",
-      "sha256": "87a426da499e587fbf0b176d912bd76048773a69ccedc35b25321636de024fcc"
+      "sha256": "139eda9060be94f0d9f1fbc6081e13646edd72cca897479b332fba3e13b7b32b"
     },
     {
       "file": "dist/data/sandslash-rework.js",
