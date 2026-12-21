@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "4571479afef90c581ccb83b3fa2aadbb83c56cb834f8210e561aefb29bb92ea8",
-  "packageManifestSHA256": "a36c70dcffea34e33d88f495ee13cc7a4fec5c53cec3c62be641eb0fa20c22b8",
-  "mechanicsSHA256": "8881dfcb651261b736cda144d12dbd576df73a742906d651f27724b07a1941b4",
+  "packageEngineRevision": "bdb26a8c1a1d284d3e585df3cebe360c0b5aaeec0d02717cb19fd79cb0323c68",
+  "packageManifestSHA256": "f8de1c966fc26a044277136217537198e2654a734e68bf1f0ef23da1f014a10a",
+  "mechanicsSHA256": "0bb254780142ebaa1c21953ec2033966c7c56277becaf11764f273957895f98b",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -1411,7 +1411,7 @@
     },
     {
       "file": "dist/sim/dual-wield-power.js",
-      "sha256": "9df31ae8c593a549fd6c2c87b017953e70f0c4422d8729daa9a629bdb1bb9b93"
+      "sha256": "d4174b799c373ca9f4a48285b264140a3d5d4d9b85e441bc4b96af9001faf50f"
     },
     {
       "file": "dist/sim/encore-aria.js",
