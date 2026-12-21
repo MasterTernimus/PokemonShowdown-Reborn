@@ -122,7 +122,7 @@ describe('Approved balance audit reworks', () => {
 		])
 			assert.equal(Dex.species.get(id).baseStats.hp, hp);
 		assert.equal(Dex.species.get('spinda').baseStats.def, 70);
-		assert.equal(Dex.species.get('golduck').abilities.H, 'Limitless');
+		assert.equal(Dex.species.get('golduck').abilities.S, 'Limitless');
 		const v = new TeamValidator('gen9nofieldsinglesgame');
 		for (const id of ['pidgey', 'pidgeotto'])
 			assert(v.checkCanLearn(Dex.moves.get('sing'), Dex.species.get(id)));

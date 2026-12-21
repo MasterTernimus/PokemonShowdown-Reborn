@@ -35,7 +35,10 @@ describe('Mirrored techniques and Mega Pressure', () => {
 	}
 	it('assigns Limitless directly to six species and keeps Shrine unassigned', () => {
 		assert.deepEqual(Dex.species.get('wyrdeer').abilities, {
-			0: 'Intimidate', 1: 'Magic Guard', H: 'Limitless',
+			0: 'Intimidate',
+			1: 'Magic Guard',
+			H: 'Sap Sipper',
+			S: 'Limitless',
 		});
 		for (const mon of Dex.species.all()) {
 			const choices = Object.values(mon.abilities);

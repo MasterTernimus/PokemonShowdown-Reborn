@@ -259,8 +259,9 @@ describe('Composite ability cleanup', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
 		const base = {
 			0: 'Competitive',
-			1: 'Hollow Hero',
+			1: 'Defiant',
 			H: 'Royal Decree',
+			S: 'Hollow Hero',
 		};
 		assert.deepEqual(battle.dex.species.get('Empoleon').abilities, base);
 		assert.deepEqual(battle.dex.species.get('Empoleon-Mega').abilities, { 0: "Imperial Eternal" });
@@ -491,10 +492,17 @@ describe('Composite ability cleanup', () => {
 			0: 'Aegis Shield',
 		});
 		assert.deepEqual(battle.dex.species.get('Greninja').abilities, {
-			0: 'Guardian Tide', 1: 'Protean', H: 'Shadow Retainer', S: 'Battle Bond',
+			0: 'Guardian Tide',
+			1: 'Protean',
+			H: 'Swift Swim',
+			S: 'Battle Bond',
+			E: 'Shadow Retainer',
 		});
 		assert.deepEqual(battle.dex.species.get('Delphox').abilities, {
-			0: 'Guardian Flame', 1: 'Magic Guard', H: 'Predestined End',
+			0: 'Guardian Flame',
+			1: 'Magic Guard',
+			H: 'Flame Body',
+			S: 'Predestined End',
 		});
 	});
 
@@ -510,7 +518,10 @@ describe('Composite ability cleanup', () => {
 			0: 'Adaptability', 1: 'Swift Swim', H: 'Cruel Shell',
 		});
 		assert.deepEqual(battle.dex.species.get('Altaria').abilities, {
-			0: 'Echo Fiend', 1: 'Fluffy', H: 'Perfect Idol',
+			0: 'Echo Fiend',
+			1: 'Fluffy',
+			H: 'Cloud Nine',
+			S: 'Perfect Idol',
 		});
 	});
 

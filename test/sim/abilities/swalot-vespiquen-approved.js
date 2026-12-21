@@ -107,9 +107,10 @@ describe('Approved Vespiquen stance and packages', () => {
 	});
 	it('exact slots and passive replace the former Order package', () => {
 		assert.deepEqual(Dex.species.get('vespiquen').abilities, {
-			0: 'Witchbeast Tamer',
+			0: 'Pressure',
 			1: 'Queenly Majesty',
 			H: 'Hive Sanctuary',
+			S: 'Witchbeast Tamer',
 		});
 		assert.deepEqual(Dex.species.get('vespiquen').passives, ['royalhive']);
 		assert.equal(Dex.abilities.get('royalescort').id, 'royalpresence');

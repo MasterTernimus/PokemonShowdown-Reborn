@@ -31,10 +31,11 @@ describe('Approved rival and support queue', () => {
 	});
 	it('exact rival slots, passives, Mega stats and approved Mega Parasect migration', () => {
 		assert.deepEqual(Dex.species.get('zangoose').abilities, {
-			0: 'Azure Flash',
+			0: 'Quick Feet',
 			1: 'Toxic Boost',
 			H: 'Scrappy',
 			S: 'Cornered Instinct',
+			E: 'Azure Flash',
 		});
 		assert.deepEqual(Dex.species.get('zangoose').passives, ['rivalresolve']);
 		assert.deepEqual(Dex.species.get('zangoosemega').passives, ['counterclaw']);

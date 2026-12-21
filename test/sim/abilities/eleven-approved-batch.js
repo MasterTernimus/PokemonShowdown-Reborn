@@ -127,23 +127,24 @@ describe('Approved eleven-species batch', () => {
 
 	it('keeps current selectable slots separate from native passives', () => {
 		for (const [id, slot, name] of [
-			['slowkinggalar', '1', "Witch's Counsel"],
+			['slowkinggalar', 'E', "Witch's Counsel"],
 			['charizard', '1', 'Rivalry'],
 			['blastoise', 'H', 'Hydration'],
 			['gengar', '1', 'Haunting Presence'],
 			['snorlax', '1', 'Slumbering Giant'],
 			['lapras', '1', 'Ocean Lullaby'],
-			['greninja', 'H', 'Shadow Retainer'],
+			['greninja', 'E', 'Shadow Retainer'],
 			['clefable', 'H', 'Unaware'],
 			['flygon', '0', 'Mirage Drift'],
-			['delphox', 'H', 'Predestined End'],
+			['delphox', 'S', 'Predestined End'],
 		])
 			assert.equal(Dex.species.get(id).abilities[slot], name);
 		assert.deepEqual(Dex.species.get('greninja').abilities, {
 			0: 'Guardian Tide',
 			1: 'Protean',
-			H: 'Shadow Retainer',
+			H: 'Swift Swim',
 			S: 'Battle Bond',
+			E: 'Shadow Retainer',
 		});
 		assert.equal(Dex.species.get('garchomp').abilities.H, 'Void Wrath');
 		assert.equal(Dex.species.get('greninjaash').abilities[0], 'Shadow Bond');

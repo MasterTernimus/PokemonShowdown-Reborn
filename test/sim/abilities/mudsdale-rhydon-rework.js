@@ -13,7 +13,12 @@ function setup(species = 'Mudsdale', ability = 'Unyielding', foeAbility = 'No Ab
 describe('Mudsdale and Rhydon approved rework', () => {
 	afterEach(() => battle?.destroy());
 	it('uses exact ability slots and one passive per species', () => {
-		assert.deepEqual(Dex.species.get('mudsdale').abilities, { 0: 'Unyielding', 1: 'Broken Sanctuary', H: 'Surefoot' });
+		assert.deepEqual(Dex.species.get('mudsdale').abilities, {
+			0: 'Unyielding',
+			1: 'Own Tempo',
+			H: 'Surefoot',
+			S: 'Broken Sanctuary',
+		});
 		assert.deepEqual(Dex.species.get('mudsdale').passives, ['stamina']);
 		assert.deepEqual(Dex.species.get('rhydon').abilities, { 0: 'Grand Strategy', 1: 'Lightning Rod', H: 'Brute Force' });
 		assert.deepEqual(Dex.species.get('rhydon').passives, ['powerdrill']);

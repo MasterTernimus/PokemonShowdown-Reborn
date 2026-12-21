@@ -38,11 +38,13 @@ describe('Approved Cinccino packages', () => {
 			0: 'Plush Whiplash',
 			1: 'Skill Link',
 			H: 'Silken Salvo',
+			S: 'Loyal Attendant',
 		});
 		assert.deepEqual(Dex.species.get('cinccinodeso').abilities, {
 			0: 'Plush Whiplash',
 			1: 'Skill Link',
 			H: 'Silken Salvo',
+			S: 'Loyal Attendant',
 		});
 		for (const id of ['cinccino', 'cinccinodeso']) {
 			assert.deepEqual(Dex.species.get(id).passives, ['shielddust']);

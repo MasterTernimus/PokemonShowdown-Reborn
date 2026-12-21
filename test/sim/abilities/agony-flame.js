@@ -39,7 +39,7 @@ describe('Agony Flame', () => {
 		const [p] = setup();
 		assert.deepEqual(p.species.baseStats, { hp: 75, atk: 100, def: 60, spa: 115, spd: 85, spe: 100 });
 		assert.equal(p.species.bst, 535);
-		assert.deepEqual(p.species.abilities, { 0: 'Agony Flame', 1: 'Insomnia', H: 'World in Ashes' });
+		assert.deepEqual(p.species.abilities, { 0: 'Agony Flame', 1: 'Insomnia', H: 'Solar Power', S: 'World in Ashes' });
 		const mega = b.dex.species.get('houndoommega');
 		assert.deepEqual(mega.baseStats, { hp: 75, atk: 100, def: 100, spa: 145, spd: 95, spe: 120 });
 		assert.equal(mega.bst, 635);

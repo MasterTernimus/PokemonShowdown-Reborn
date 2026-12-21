@@ -15,7 +15,12 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		battle.makeChoices('team 12', 'team 1');
 		const mon = battle.p1.active[0];
 		assert.deepEqual(mon.species.baseStats, { hp: 58, atk: 113, def: 135, spa: 69, spd: 135, spe: 45 });
-		assert.deepEqual(mon.species.abilities, { 0: 'Requiem', 1: 'Misaligned Stars', H: 'Cursed Collection' });
+		assert.deepEqual(mon.species.abilities, {
+			0: 'Requiem',
+			1: 'Misaligned Stars',
+			H: 'Frisk',
+			S: 'Cursed Collection',
+		});
 		assert.equal(mon.canMegaEvo, 'Dusknoir-Mega');
 		battle.makeChoices('move splash mega', 'move splash');
 		return mon;

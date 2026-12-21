@@ -30,7 +30,7 @@ describe('Pride IF', () => {
 		it(species + ' learns and uses ' + route.name, () => {
 			const mon = Dex.species.get(species);
 			if (species === 'weavile') {
-				assert.deepEqual(mon.abilities, { 0: 'Cold Open', 1: 'Infiltrator', H: 'Witchbeast Tamer', S: 'Bad Seeds' });
+				assert.deepEqual(mon.abilities, { 0: 'Cold Open', 1: 'Infiltrator', H: 'Pickpocket', S: 'Bad Seeds', E: 'Witchbeast Tamer' });
 			}
 			const ability = Dex.abilities.get(route.ability).name;
 			assert(Object.values(mon.abilities).includes(ability), species);
@@ -97,7 +97,7 @@ describe('Pride IF', () => {
 		assert.equal(user.m.obsession, 3);
 	});
 	it('Cursed Doll heals half once, cures status and guarantees one slicing crit', () => {
-		setup('sneasler');
+		setup('kabutops');
 		user.setStatus('brn');
 		battle.damage(401, user, foe, Dex.getActiveMove('tackle'));
 		battle.eachEvent('Update');
@@ -287,8 +287,8 @@ describe('Pride IF', () => {
 		}
 	});
 	for (const species of ['persian', 'greedent', 'delibird']) {
-		it(species + ' can select Merchant of Death as a regular ability', () => {
-			assert.equal(Dex.species.get(species).abilities[species === 'persian' ? 0 : 'H'], 'Merchant of Death');
+		it(species + ' can select Merchant of Death as an event ability', () => {
+			assert.equal(Dex.species.get(species).abilities.S, 'Merchant of Death');
 			const errors = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities')
 				.validateTeam([{ species, ability: 'Merchant of Death', moves: ['protect'] }]);
 			assert(!errors, String(errors));

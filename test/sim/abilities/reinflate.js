@@ -39,8 +39,9 @@ describe('Reinflate', () => {
 		assert.equal(p.species.bst, 505);
 		assert.deepEqual(p.species.abilities, {
 			0: 'Fluffy',
-			1: 'Perfect Idol',
+			1: 'Competitive',
 			H: 'Perfect Apple',
+			S: 'Perfect Idol',
 		});
 		assert(battle.dex.species.getLearnsetData('wigglytuff').learnset.roar.length);
 	});

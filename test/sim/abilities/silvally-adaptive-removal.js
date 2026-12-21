@@ -5,7 +5,7 @@ describe('Silvally Adaptive Cycle selection removal', () => {
 		const forms = Dex.species.all().filter(s => s.baseSpecies === 'Silvally');
 		assert.equal(forms.length, 18);
 		for (const s of forms) {
-			assert.deepEqual(s.abilities, { 0: 'RKS System', 1: 'Adaptive Arsenal', H: 'Patchwork Heart' }, s.id);
+			assert.deepEqual(s.abilities, { 0: 'RKS System', 1: 'Adaptive Arsenal', H: 'Clear Body', S: 'Patchwork Heart' }, s.id);
 			for (const a of Object.values(s.abilities))assert(Dex.abilities.get(a).exists);
 		}
 	});

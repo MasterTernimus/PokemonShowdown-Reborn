@@ -36,7 +36,7 @@ describe('Final approved passive migrations', () => {
 			{ 0: 'Empress', 1: 'Supreme Overlord', H: 'Imperial Princess' },
 		],
 		['porygon2', 'download', { 0: 'Trace', 1: 'Defragment', H: 'Memory Leak' }],
-		['porygonz', 'download', { 0: 'Defragment', 1: 'Adaptability', H: 'Patchwork Heart' }],
+		['porygonz', 'download', { 0: 'Defragment', 1: 'Adaptability', H: 'Analytic', S: 'Patchwork Heart' }],
 		['medicham', 'purepower', { 0: 'Limber', 1: 'Telepathy', H: 'Apophyll Mind' }],
 	])
 		it(id + ' exact passive and selected slots', () => {

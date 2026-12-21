@@ -38,26 +38,26 @@ describe('Hidden Inventory', () => {
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
 
-	for (const [id, [slot, old, ability]] of Object.entries({
-		golduck: ['H', 'Competitive', 'Limitless'],
-		dusknoir: ['H', 'Iron Fist', 'Cursed Collection'],
-		spiritomb: ['1', 'Bound Spirits', 'Cursed Collection'],
-		palossand: ['1', 'Storm Drain', 'Cursed Collection'],
-		cursola: ['0', 'Cursed Body', 'Cursed Collection'],
-		polteageist: ['1', 'Innards Out', 'Cursed Collection'],
-		trevenant: ['1', 'Tough Claws', 'Cursed Collection'],
-		froslass: ['1', 'Insomnia', 'Cursed Collection'],
-		slowkinggalar: ['0', 'Neutralization', 'Cursed Collection'],
-		xatu: ['1', 'Neutralization', 'Limitless'],
-		bronzong: ['1', 'Heavy Metal', 'Limitless'],
-		alakazam: ['0', 'Insomnia', 'Limitless'],
-		claydol: ['H', 'Filter', 'Limitless'],
+	for (const [id, [slot, ability]] of Object.entries({
+		golduck: ['S', 'Limitless'],
+		dusknoir: ['S', 'Cursed Collection'],
+		spiritomb: ['S', 'Cursed Collection'],
+		palossand: ['S', 'Cursed Collection'],
+		cursola: ['S', 'Cursed Collection'],
+		polteageist: ['S', 'Cursed Collection'],
+		trevenant: ['S', 'Cursed Collection'],
+		froslass: ['E', 'Cursed Collection'],
+		slowkinggalar: ['S', 'Cursed Collection'],
+		xatu: ['E', 'Limitless'],
+		bronzong: ['E', 'Limitless'],
+		alakazam: ['E', 'Limitless'],
+		claydol: ['S', 'Limitless'],
 	})) {
-		it(id + ' uses its existing slot and legal source moves', () => {
+		it(id + ' uses its event slot and legal source moves', () => {
 			const slots = Dex.species.get(id).abilities;
 			assert.equal(slots[slot], ability);
-			assert(!Object.values(slots).includes(old));
-			assert.notEqual(slots.S, ability);
+			assert(['S', 'E', 'F'].includes(slot));
+			assert.equal(Object.values(slots).filter(a => a === ability).length, 1);
 			const collecting = ability === 'Cursed Collection';
 			const learnset = Dex.species.getFullLearnset(id);
 			const moves = collecting ? ['shadowball'] : [id === 'golduck' ? 'flipturn' : 'zenheadbutt', 'psychic'];
@@ -81,9 +81,14 @@ describe('Hidden Inventory', () => {
 			}
 		});
 	}
-	it('gives Chandelure regular Cursed Collection and event Soul Fire', () => {
+	it('keeps Cursed Collection and Soul Fire as distinct Chandelure events', () => {
 		assert.deepEqual(Dex.species.get('chandelure').abilities, {
-			0: 'Soul Siphon', 1: 'Cursed Collection', H: 'World in Ashes', S: 'Soul Fire',
+			0: 'Soul Siphon',
+			1: 'Flame Body',
+			H: 'Levitate',
+			S: 'Soul Fire',
+			E: 'Cursed Collection',
+			F: 'World in Ashes',
 		});
 		const set = { species: 'Chandelure', ability: 'Cursed Collection', moves: ['darkpulse', 'shadowball'] };
 		assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);

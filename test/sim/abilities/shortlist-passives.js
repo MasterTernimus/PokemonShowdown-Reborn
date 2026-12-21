@@ -143,7 +143,13 @@ describe('Approved ordinary-species shortlist', () => {
 	it('Klinklang remains unchanged and Galarian Slowking uses the approved replacement', () => {
 		assert.deepEqual(Dex.species.get('klinklang').abilities, { 0: 'Closed Circuit', 1: 'Galvanize', H: 'Light Metal' });
 		assert.deepEqual(Dex.species.get('klinklang').passives, ['aimassist']);
-		assert.deepEqual(Dex.species.get('slowkinggalar').abilities, { 0: 'Cursed Collection', 1: "Witch's Counsel", H: 'Regenerator' });
+		assert.deepEqual(Dex.species.get('slowkinggalar').abilities, {
+			0: 'Oblivious',
+			1: 'Cloud Nine',
+			H: 'Regenerator',
+			S: 'Cursed Collection',
+			E: "Witch's Counsel",
+		});
 		assert.deepEqual(Dex.species.get('slowkinggalar').passives, ['eldritchremedy']);
 	});
 	it('calculator applies each new damage passive once', () => {

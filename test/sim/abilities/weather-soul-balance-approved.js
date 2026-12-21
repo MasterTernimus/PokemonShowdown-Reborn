@@ -44,6 +44,7 @@ describe('Approved weather choices, faint scaling and Soul Fire matchup', () => 
 			0: 'Earth Eater',
 			1: 'Battle Armor',
 			H: 'Dread Presence',
+			S: 'Colourless King',
 		});
 		assert.deepEqual(Dex.species.get('abomasnow').abilities, {
 			0: 'Rimebark',

@@ -38,7 +38,7 @@ describe('Ruined Sky approved signature', () => {
 						gallade: { 1: 'Ruptured Heaven' },
 						skarmory: { H: 'Burning Quake' },
 						corviknight: { 1: 'Skywarden', H: 'Steelwing Escort', 0: 'Burning Quake' },
-						dusknoir: { H: 'Cursed Collection' },
+						dusknoir: { H: 'Frisk', S: 'Cursed Collection' },
 						overqwil: { 1: 'Swift Venom' },
 
 					}[old.id] || {}),

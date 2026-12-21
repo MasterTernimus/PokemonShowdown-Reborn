@@ -18,7 +18,8 @@ describe('Johto, Sinnoh, and heritage Mega signatures', () => {
 		const mega = Dex.species.get(form);
 		const base = Dex.species.get(mega.battleOnly || mega.baseSpecies);
 		const spec = MegaSignaturesWaveThree[form];
-		const set = { species: base.name, ability: base.abilities[0], item: mega.requiredItems[0],
+		const set = { species: base.name, ability: form === 'absolmegaz' ? base.abilities.S : base.abilities[0],
+			item: mega.requiredItems[0],
 			moves: [spec.base], nature: 'Serious', evs: { hp: 252, spe: 252 } };
 		assert.equal(new TeamValidator('gen9nofieldsinglesgame@@@Obtainable Abilities,Obtainable Moves').validateTeam([set]), null);
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [

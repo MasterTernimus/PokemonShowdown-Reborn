@@ -8,7 +8,12 @@ describe('November final ability slots', () => {
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
 	it('keeps Tyranitar Sand Stream and replaces only regular ability choices', () => {
-		assert.deepEqual(Dex.species.get('tyranitar').abilities, { 0: 'Earth Eater', 1: 'Battle Armor', H: 'Dread Presence' });
+		assert.deepEqual(Dex.species.get('tyranitar').abilities, {
+			0: 'Earth Eater',
+			1: 'Battle Armor',
+			H: 'Dread Presence',
+			S: 'Colourless King',
+		});
 		assert.deepEqual(Dex.species.get('tyranitar').passives, ['sandstream']);
 		assert.equal(Dex.species.get('tyranitarmega').abilities[0], 'Sand Sovereign');
 	});

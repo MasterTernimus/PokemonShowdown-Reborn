@@ -338,7 +338,7 @@ describe('Approved third roster pass', () => {
 	});
 	it('Mud Temper is removed and Mudsdale selects Broken Sanctuary directly', () => {
 		assert(!Dex.abilities.get('mudtemper').exists);
-		assert.equal(Dex.species.get('mudsdale').abilities[1], 'Broken Sanctuary');
+		assert.equal(Dex.species.get('mudsdale').abilities.S, 'Broken Sanctuary');
 	});
 	it('Skywarden creates five-turn Mist after Defog clears hazards', () => {
 		const [p, , foe] = make('Skywarden');

@@ -170,6 +170,7 @@ describe('Controlled Fury Anger Point and Raging Heart Inner Focus', () => {
 			0: 'Intimidate',
 			1: 'Dread Jaw',
 			H: 'Dune Hunter',
+			S: 'Colourless King',
 		});
 		assert.deepEqual(Dex.species.get('krookodile').passives, ['controlledfury']);
 		assert.deepEqual(Dex.species.get('annihilape').abilities, {

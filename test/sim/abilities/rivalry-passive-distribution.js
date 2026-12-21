@@ -6,7 +6,7 @@ const selected = {
 	luxray: { 0: 'Thunder God', 1: 'Galvanize', H: 'Intimidate' },
 	beautifly: { 0: 'Windy Surge', 1: 'Pastel Sanctuary', H: 'Gale Bloom' },
 	dustox: { 0: 'Night Forager', 1: 'Unaware', H: 'Shield Dust' },
-	pyroar: { 0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall' },
+	pyroar: { 0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall', S: 'Colourless King' },
 	unfezant: { 0: 'Unova Wing', 1: 'Aevian Wing' },
 	unfezantrejuv: { 0: 'Unova Wing', 1: 'Aevian Wing' },
 	haxorus: { 0: 'Sharpness', 1: 'Raging Storm', H: 'Supreme Overlord' },

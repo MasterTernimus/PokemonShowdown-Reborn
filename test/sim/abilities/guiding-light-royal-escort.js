@@ -59,9 +59,10 @@ describe('Approved Guiding Light and Royal Escort', () => {
 		});
 		assert.deepEqual(Object.values(Dex.species.get('lanturn').baseStats), [125, 58, 75, 100, 90, 67]);
 		assert.deepEqual(Dex.species.get('vespiquen').abilities, {
-			0: 'Witchbeast Tamer',
+			0: 'Pressure',
 			1: 'Queenly Majesty',
 			H: 'Hive Sanctuary',
+			S: 'Witchbeast Tamer',
 		});
 		assert.deepEqual(
 			Object.values(Dex.species.get('vespiquen').baseStats),

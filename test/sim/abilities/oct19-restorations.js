@@ -318,7 +318,7 @@ describe('October 19 approved restorations', () => {
 		const [p, q] = setup('Oranguru', 'Wise Counsel', true);
 		const ally = battle.p1.active[1],
 			m = Dex.getActiveMove('tackle');
-		assert.equal(Dex.species.get('oranguru').abilities.H, "Witch's Counsel");
+		assert.equal(Dex.species.get('oranguru').abilities.S, "Witch's Counsel");
 		assert.deepEqual(p.getPassives(), ['telepathy']);
 		assert(!p.addVolatile('flinch', q));
 		assert.equal(battle.runEvent('ModifyDamage', q, ally, m, 100), 75);

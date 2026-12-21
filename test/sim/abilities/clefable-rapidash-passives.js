@@ -10,9 +10,10 @@ describe('Clefable and Galarian Rapidash passive updates', () => {
 	});
 	it('preserves exact form scope and other slots', () => {
 		assert.deepEqual(Dex.species.get('clefable').abilities, {
-			0: 'Endless Pursuit',
+			0: 'Competitive',
 			1: 'Magic Guard',
 			H: 'Unaware',
+			S: 'Endless Pursuit',
 		});
 		assert.deepEqual(Dex.species.get('clefable').passives, ['friendguard']);
 		assert.deepEqual(Dex.species.get('clefablemega').passives, ['magicbounce']);

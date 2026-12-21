@@ -32,8 +32,8 @@ describe('Spirit contracts', () => {
 		battle.makeChoices('switch 2', 'move 1');
 	}
 	for (const [species, slot, ability] of [
-		['ninetalesalola', '0', 'Frozen Promise'], ['aurorus', '1', 'Frozen Promise'],
-		['frosmoth', '0', 'Frozen Promise'], ['froslass', 'H', 'Frozen Promise'],
+		['ninetalesalola', 'S', 'Frozen Promise'], ['aurorus', 'S', 'Frozen Promise'],
+		['frosmoth', 'S', 'Frozen Promise'], ['froslass', 'F', 'Frozen Promise'],
 		['leavanny', '0', 'Spirit Knight'], ['ceruledge', 'H', 'Spirit Knight'], ['doublade', '1', 'Spirit Knight'],
 	]) it(species + ' can select ' + ability, () => {
 		assert.equal(Dex.species.get(species).abilities[slot], ability);

@@ -29,7 +29,6 @@ describe('Event lineup interactions', () => {
 
 	for (const [species, ability] of [
 		['Weavile', 'Witchbeast Tamer'], ['Weavile', 'Infiltrator'], ['Corviknight', 'Steelwing Escort'],
-		['Honchkrow', 'Witchbeast Tamer'],
 	]) {
 		it(species + ' with ' + ability + ' applies Pressure exactly once', () => {
 			const [, foe] = start(species, ability);
@@ -38,6 +37,21 @@ describe('Event lineup interactions', () => {
 			const pp = foe.moveSlots[0].pp;
 			battle.makeChoices('move splash', 'move tackle');
 			assert.equal(pp - foe.moveSlots[0].pp, 2);
+		});
+	}
+
+	for (const [species, ability] of [
+		['Honchkrow', 'Witchbeast Tamer'], ['Weavile-Mega', 'Frost Stalker'],
+	]) {
+		it(species + ' hunts with Unnerve without adding Pressure', () => {
+			const [user, foe] = start(species, ability);
+			assert(user.hasAbility('unnerve'));
+			assert(!user.hasAbilityOrPassive('pressure'));
+			assert.equal(foe.boosts.def, 0);
+			assert.equal(foe.boosts.spd, 0);
+			const pp = foe.moveSlots[0].pp;
+			battle.makeChoices('move splash', 'move tackle');
+			assert.equal(pp - foe.moveSlots[0].pp, 1);
 		});
 	}
 

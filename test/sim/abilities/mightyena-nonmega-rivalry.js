@@ -16,7 +16,13 @@ describe('Confirmed non-Mega Mightyena Rivalry scope', () => {
 		it(id + ' has exactly one Rivalry passive without a selected-slot duplication', () => {
 			const s = Dex.species.get(id);
 			assert.deepEqual(s.passives, ['rivalry']);
-			assert.deepEqual(s.abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Colourless King', S: 'Final Cut' });
+			assert.deepEqual(s.abilities, {
+				0: 'Intimidate',
+				1: 'Black Fang',
+				H: 'Quick Feet',
+				S: 'Final Cut',
+				E: 'Colourless King',
+			});
 			const b = setup(id);
 			try {
 				const p = b.p1.active[0],

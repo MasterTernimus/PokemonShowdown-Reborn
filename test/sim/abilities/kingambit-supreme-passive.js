@@ -37,7 +37,8 @@ describe('Kingambit Supreme Overlord extraction', () => {
 		assert.deepEqual(Dex.species.get('kingambit').abilities, {
 			0: 'Defiant',
 			1: "Conqueror's Will",
-			H: 'Colourless King',
+			H: 'Inner Focus',
+			S: 'Colourless King',
 		});
 		assert.deepEqual(
 			require('../../../dist/data/ability-components').AbilityComponents.conquerorswill,

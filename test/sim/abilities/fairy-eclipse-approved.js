@@ -144,7 +144,7 @@ describe('Approved Eclipse and Shadow Tag numeric/passive changes', () => {
 	it('Gothitelle replaces Forewarn with Eclipse Vision and uses Astral Concord in the vacated slot', () => {
 		const [p, q] = setup('Gothitelle', 'Eclipse Vision');
 		assert.deepEqual(p.getPassives(), ['eclipsevision']);
-		assert.equal(p.species.abilities.H, 'Predestined End');
+		assert.equal(p.species.abilities.S, 'Predestined End');
 		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('psychic'), 100), 130);
 		p.addVolatile('gastroacid');
 		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('psychic'), 100), 130);

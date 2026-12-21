@@ -29,6 +29,7 @@ describe('Approved Pyroar ability swap', () => {
 			0: 'Fire Mane',
 			1: 'Royal Decree',
 			H: 'Pridecall',
+			S: 'Colourless King',
 		});
 		assert.equal(Dex.species.get('pyroarmega').abilities[0], 'Royal Sun');
 	});

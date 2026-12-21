@@ -49,11 +49,11 @@ describe('Archbishop abilities and Razor Plume', () => {
 		hit('dreameater');
 		assert.equal(foe.hp, 2400);
 	});
-	for (const ability of ['Pendulum Swing', 'Neutralizing Gas', 'Forewarn']) {
+	for (const ability of ['Pendulum Swing', 'Neutralizing Gas', 'Inner Focus', "Witch's Counsel"]) {
 		it('Hypno uses passive Memory Feast with ' + ability, () => {
 			setup(ability, false, 'Hypno');
 			assert.deepEqual(holder.getPassives(), ['memoryfeast']);
-			assert(!holder.species.abilities.S);
+			assert.equal(holder.species.abilities.S, "Witch's Counsel");
 			battle.makeChoices('move 1', 'move 2');
 			holder.hp = 1000;
 			hit('tackle');

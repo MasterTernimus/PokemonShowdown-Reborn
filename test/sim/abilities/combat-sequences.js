@@ -38,7 +38,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 	for (const [species, slot] of [
 		['Typhlosion-Hisui', 'H'], ['Gengar-Mega', '0'], ['Banette-Mega', '0'], ['Banette-Mega-Z', '0'],
 		['Froslass-Mega', '0'], ['Dragapult', '1'], ['Wishiwashi-Sevii', '0'], ['Starmie-Mega', '0'],
-		['Spiritomb', 'H'], ['Mimikyu', '1'],
+		['Spiritomb', 'E'], ['Mimikyu', '1'],
 	]) {
 		it(species + ' announces the stars on entry and blocks repeated opposing moves', () => {
 			const ability = Dex.species.get(species).abilities[slot];
@@ -210,7 +210,8 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.deepEqual(Dex.species.get('accelgor').abilities, {
 			0: 'Silk Shuriken',
 			1: 'Radiant Malice',
-			H: 'Shadow Retainer',
+			H: 'Unburden',
+			S: 'Shadow Retainer',
 		});
 		assert(Dex.abilities.get('riftherald').exists);
 	});

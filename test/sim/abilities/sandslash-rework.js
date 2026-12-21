@@ -56,7 +56,8 @@ describe('Approved Sandslash paired claws', () => {
 			assert.deepEqual(Dex.species.get(id).abilities, {
 				0: 'Dune Claws',
 				1: 'Sand Rush',
-				H: 'Broken Sanctuary',
+				H: 'Sand Force',
+				S: 'Broken Sanctuary',
 			});
 		assert.deepEqual(Dex.species.get('sandslashalola').abilities, {
 			0: 'Glacier Claws',

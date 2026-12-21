@@ -46,8 +46,7 @@ describe('Colourless Court', () => {
 				assert(Object.values(Dex.species.get(species).abilities).includes(set.ability));
 			} else if (species !== 'lopunnymega') {
 				assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
-				assert(Dex.species.getLearnsetData(species).learnset?.[route.base] ||
-					Dex.species.getLearnsetData(Dex.species.get(species).changesFrom).learnset?.[route.base]);
+				assert(Dex.species.getMovePool(species, true).has(route.base));
 			}
 			const [p] = start([set, mew]);
 			const pp = p.moveSlots[0].pp;
@@ -61,7 +60,7 @@ describe('Colourless Court', () => {
 	it('Gliscor keeps Poison Heal and resists opposing Attack drops without Sand Rush', () => {
 		const [p, q] = start([mon('Gliscor', 'Hyper Cutter')]);
 		for (const id of ['gliscor', 'gliscoralt']) {
-			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Hyper Cutter', 1: 'Crimson Scorpion', H: 'Wind Rider' });
+			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Hyper Cutter', 1: 'Infiltrator', H: 'Wind Rider', S: 'Crimson Scorpion' });
 			assert.deepEqual(Dex.species.get(id).passives, ['poisonheal']);
 		}
 		battle.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));

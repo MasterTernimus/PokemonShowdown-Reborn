@@ -95,9 +95,11 @@ describe('Alolan Ninetales Crystal Ward', () => {
 		assert.deepEqual(Dex.species.get('ninetalesalola').passives, ['cursedbody']);
 		assert.deepEqual(Dex.species.get('ninetales').passives, ['flashfire']);
 		assert.deepEqual(Dex.species.get('ninetalesalola').abilities, {
-			0: 'Frozen Promise',
-			1: 'Frozen Devotion',
+			0: 'Competitive',
+			1: 'Clear Body',
 			H: 'Snow Warning',
+			S: 'Frozen Promise',
+			E: 'Frozen Devotion',
 		});
 	});
 });

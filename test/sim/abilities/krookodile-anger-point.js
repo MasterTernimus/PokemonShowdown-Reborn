@@ -21,7 +21,12 @@ describe('Krookodile Controlled Fury passive', () => {
 	it('uses Controlled Fury with the current Dune Hunter option', () => {
 		const [p] = setup();
 		assert.deepEqual(p.getPassives(), ['controlledfury']);
-		assert.deepEqual(p.species.abilities, { 0: 'Intimidate', 1: 'Dread Jaw', H: 'Dune Hunter' });
+		assert.deepEqual(p.species.abilities, {
+			0: 'Intimidate',
+			1: 'Dread Jaw',
+			H: 'Dune Hunter',
+			S: 'Colourless King',
+		});
 		assert(Dex.abilities.get('vendetta').onDamagingHit);
 	});
 	for (const suppressed of [false, true])

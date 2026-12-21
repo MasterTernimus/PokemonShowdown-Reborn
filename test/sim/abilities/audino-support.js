@@ -37,9 +37,10 @@ describe('Approved Audino support rework', () => {
 	});
 	it('preserves stats, types and normal slots alongside the False Memories event', () => {
 		assert.deepEqual(Dex.species.get('Audino').abilities, {
-			0: 'False Memories',
+			0: 'Healer',
 			1: 'Regenerator',
 			H: 'Triage',
+			S: 'False Memories',
 		});
 		assert.deepEqual(Dex.species.get('Audino').baseStats, {
 			hp: 103,
@@ -334,7 +335,7 @@ describe('Approved Audino support rework', () => {
 			'Heals and cures each teammate once when an attack leaves it at half HP or less.'
 		);
 		const metadata = require('../../../dist/sim/custom-calculator').calculatorMetadata();
-		assert.equal(metadata.species.find(s => s.name === 'Audino').abilities[0], 'False Memories');
+		assert.equal(metadata.species.find(s => s.name === 'Audino').abilities.S, 'False Memories');
 		assert.deepEqual(metadata.abilityComponents.divineintervention, [
 			'Vital Signs',
 			'False Salvation',

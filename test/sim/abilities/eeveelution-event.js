@@ -38,7 +38,12 @@ describe('Eeveelution event abilities', () => {
 			0: 'Permafrost', 1: 'Slush Rush', H: 'Technician', S: 'Mind Freeze',
 		});
 		assert.deepEqual(Dex.species.get('Espeon').abilities, {
-			0: 'Trace', 1: 'Empty Library', H: 'Psychic Surge', S: 'Mind Freeze', E: 'Eclipse',
+			0: 'Trace',
+			1: 'Synchronize',
+			H: 'Psychic Surge',
+			S: 'Mind Freeze',
+			E: 'Eclipse',
+			F: 'Empty Library',
 		});
 	});
 

@@ -25,12 +25,17 @@ describe('Seviper ability split', () => {
 		battle.clearActiveMove();
 	}
 	it('sets the slots, preserves old ability imports and keeps the separate Venam move', () => {
-		assert.deepEqual(Dex.species.get('seviper').abilities, { 0: 'Bloodstained Smile', 1: 'Whiplash', H: "Venam's Strike" });
+		assert.deepEqual(Dex.species.get('seviper').abilities, {
+			0: 'Infiltrator',
+			1: 'Whiplash',
+			H: "Venam's Strike",
+			S: 'Bloodstained Smile',
+		});
 		for (const id of ['seviper', 'sevipermega']) assert.deepEqual(Dex.species.get(id).passives, ['rivalmalice']);
 		assert.equal(Dex.abilities.get("Venam's Kiss").id, 'venamsstrike');
 		assert.equal(Dex.moves.get("Venam's Kiss").id, 'venamskiss');
 	});
-	for (const ability of ['Bloodstained Smile', 'Whiplash', "Venam's Strike"]) {
+	for (const ability of ['Infiltrator', 'Whiplash', "Venam's Strike", 'Bloodstained Smile']) {
 		it(ability + ' gets one Strong Jaw boost from Rival Malice', () => {
 			const [p, q] = start(ability);
 			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('crunch'), 100), 150);

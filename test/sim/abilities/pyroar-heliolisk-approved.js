@@ -48,6 +48,7 @@ describe('Approved Pyroar and Heliolisk signatures', () => {
 			0: 'Fire Mane',
 			1: 'Royal Decree',
 			H: 'Pridecall',
+			S: 'Colourless King',
 		});
 		assert.deepEqual(Dex.species.get('heliolisk').abilities, {
 			0: 'Hydroelectric',
