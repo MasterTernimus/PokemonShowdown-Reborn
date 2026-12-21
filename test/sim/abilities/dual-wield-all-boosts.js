@@ -95,6 +95,21 @@ describe('Dual Wield actual offensive ability boost family', () => {
 	it('lists every current final-damage ability hook for explicit pure eligibility coverage', () => {
 		for (const ability of Dex.abilities.all()) if (ability.onModifyDamage) assert(DualWieldFinalDamageHooks.has(ability.id), ability.id);
 	});
+	for (const id of ['mourningmist', 'bewitchingmajesty']) {
+		it(id + ' qualifies against opponents only after an ally faints', () => {
+			const [p, q] = setup();
+			const { dualWieldFinalDamageBoost } = require('../../../dist/sim/dual-wield-power');
+			const check = target => dualWieldFinalDamageBoost(battle, id, p, target, Dex.getActiveMove('bite'));
+			assert(!check(q));
+			p.side.pokemon.push({ fainted: true });
+			try {
+				assert(check(q));
+				assert(!check(p));
+			} finally {
+				p.side.pokemon.pop();
+			}
+		});
+	}
 	it('does not invent an Omen Edge bonus for physical bites against Dragons', () => {
 		const [p, q] = setup('Omen Edge', ['dualwield'], 'bite');
 		const { dualWieldFinalDamageBoost } = require('../../../dist/sim/dual-wield-power');

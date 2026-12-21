@@ -28,6 +28,7 @@ describe('Galarian Rapidash Guiding Gallop passive', () => {
 			0: 'Psychic Surge',
 			1: 'Speed Boost',
 			H: 'Rapid Response',
+			S: 'False Memories',
 		});
 		const normal = battle.dex.species.get('rapidash');
 		assert.deepEqual(normal.abilities, { 0: 'Fire Mane', 1: 'Speed Boost', H: 'Power Drill' });

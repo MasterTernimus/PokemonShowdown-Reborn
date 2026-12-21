@@ -391,7 +391,7 @@ describe('Dex data', () => {
 	// Reviewed Reborn catalog: custom forms extend the mainline counts. Ordinary and
 	// Large Gourgeist are intentionally unavailable; Small and Super remain selectable.
 	Object.assign(species, { 7: 806, 8: 663, 9: 733 });
-	Object.assign(formes, { 7: 229, 8: 133, 9: 265 });
+	Object.assign(formes, { 7: 229, 8: 133, 9: 266 });
 	it('preserves the supported Gourgeist sizes', () => {
 		for (const gen of [7, 8, 9]) {
 			const dex = Dex.forGen(gen);

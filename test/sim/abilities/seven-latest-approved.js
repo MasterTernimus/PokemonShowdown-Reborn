@@ -59,6 +59,7 @@ describe('Seven latest approved species abilities', () => {
 			0: 'Psychic Surge',
 			1: 'Speed Boost',
 			H: 'Rapid Response',
+			S: 'False Memories',
 		});
 		assert.deepEqual(m.abilityComponents.evergreen, ['Harvest']);
 	});

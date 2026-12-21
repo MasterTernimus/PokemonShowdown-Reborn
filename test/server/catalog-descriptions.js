@@ -31,6 +31,6 @@ describe('Current catalog descriptions', () => {
 		assert.match(Dex.items.get('torterranite').shortDesc, /Torterra X or Mega Torterra Y/);
 		assert.match(Dex.items.get('primordialorb').desc, /Dragon, Electric, Ice, Rock and Steel.*50%/);
 		assert.match(Dex.abilities.get('ironvise').shortDesc, /Perfect Construction/);
-		assert.equal(Dex.abilities.get('froststalker').desc.match(/slicing moves/gi).length, 1);
+		assert.equal(Dex.abilities.get('froststalker').desc.match(/50-power Dark hit/gi).length, 1);
 	});
 });

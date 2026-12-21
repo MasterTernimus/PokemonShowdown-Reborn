@@ -72,7 +72,7 @@ export const DualWieldFinalDamageHooks = new Set([
 	'voidpromise', 'corrosiveburn', 'abysssniper', 'freezerburn', 'voidvoice', 'eternalflower', 'neuroforce',
 	'pastelveil', 'queenlymajesty', 'rkssystem', 'sniper', 'tintedlens', 'prismwings', 'spentforce', 'venomignition',
 	'patientmarksman', 'guidinggallop', 'crushingdepths', 'pastelsanctuary',
-	'witchbeasttamer', 'froststalker',
+	'witchbeasttamer', 'froststalker', 'mourningmist', 'bewitchingmajesty',
 	// Family effects apply at damage time only. Their shared bonuses do not also power up Dual Wield.
 	'sirius', 'hellfireeclipse', 'omenedge', 'divineintervention', 'soulcremation', 'astralwitchcraft',
 	'falsememories', 'predestinedend', 'merchantofdeath', 'worldinashes', 'bloodstainedsmile',
@@ -91,6 +91,9 @@ export function dualWieldFinalDamageBoost(
 		return !!(move as ActiveMove & { convergenceAttack?: boolean }).convergenceAttack;
 	case 'frameperfect':
 		return ((move as ActiveMove & { frameMomentum?: number }).frameMomentum ?? 0) > 0;
+	case 'mourningmist': case 'bewitchingmajesty':
+		return !source.isAlly(target) && battle.sides.some(side =>
+			(side === source.side || side === source.side.allySide) && side.pokemon.some(p => p.fainted));
 	case 'witchbeasttamer': case 'froststalker': return source.m.huntedFoe === target;
 	case 'corrosiveburn': case 'venomignition':
 		return battle.movehasType(move, 'Fire') && ['psn', 'tox'].includes(target.status);

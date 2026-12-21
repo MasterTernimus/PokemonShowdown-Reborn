@@ -16,7 +16,10 @@ describe('Withering Shell custom effects', () => {
 			const species = Dex.species.get(name);
 			assert.deepEqual(species.types, ['Water', 'Rock']);
 			assert.deepEqual(species.baseStats, { hp: 85, atk: 55, def: 100, spa: 105, spd: 120, spe: 30 });
-			assert.deepEqual(species.abilities, { 0: 'Withering Shell', 1: 'Perish Body', H: 'Lightning Rod' });
+			assert.deepEqual(species.abilities, {
+				0: 'Withering Shell', 1: 'Perish Body', H: 'Lightning Rod',
+				...(name === 'Corsola' ? { S: 'Broken Sanctuary' } : {}),
+			});
 		}
 	});
 

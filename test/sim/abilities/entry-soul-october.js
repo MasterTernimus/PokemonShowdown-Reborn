@@ -37,13 +37,13 @@ describe('Coalossal entry and Soul-Heart field correction', () => {
 	for (const ability of ['Soul-Heart', 'Celestial Heart'])
 		for (const field of ['', 'dragonsdenterrain', 'mistyterrain', 'rainbowterrain'])
 			it(ability + ' grants the approved rewards on ' + (field || 'no field'), () => {
-				const [p] = setup(
+				const [p, foe] = setup(
 					'gen9nofieldsinglesgame',
-					ability,
+					ability === 'Soul-Heart' ? 'Clear Body' : ability,
 					ability === 'Soul-Heart' ? 'Magearna' : 'Dragonite-Mega'
 				);
 				battle.field.terrain = field;
-				battle.singleEvent('AnyFaint', p.getAbility(), p.abilityState, p);
+				battle.runEvent('Faint', foe, p);
 				assert.equal(p.boosts.spa, 1);
 				assert.equal(p.boosts.spd, ['mistyterrain', 'rainbowterrain'].includes(field) ? 2 : 0);
 			});

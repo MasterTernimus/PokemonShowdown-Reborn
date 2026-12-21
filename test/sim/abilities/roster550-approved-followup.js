@@ -74,6 +74,7 @@ describe('Approved Rattled Shield Dust and selected replacements', () => {
 			0: 'Psychic Surge',
 			1: 'Speed Boost',
 			H: 'Rapid Response',
+			S: 'False Memories',
 		});
 		assert.deepEqual(Dex.species.get('drifblim').abilities, {
 			0: 'Shared Anguish',

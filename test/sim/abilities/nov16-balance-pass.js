@@ -25,8 +25,8 @@ describe('November 16 approved balance changes', () => {
 			const meter = require('../../../dist/data/mega-meters').megaMeters.find(([key]) => key === id);
 			if (id === 'hellfireeclipse') {
 				assert(!meter);
-				assert(a.desc.startsWith(expected.desc), id);
-				assert(a.desc.includes('extra Obsession'), id);
+				assert.match(a.desc, /Fire and Dark hits block healing for 2 turns/);
+				assert.match(a.desc, /Sun gives 1 extra Obsession on your first hit each turn/);
 				assert(a.shortDesc.startsWith('Dark Aura + Agony Flame + World in Ashes.'), id);
 				continue;
 			}
