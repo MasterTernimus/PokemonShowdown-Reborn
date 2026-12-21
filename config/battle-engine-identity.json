@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "e1764d57c8d1c211c7c424b552fda6e9b76c51b85d0d37b63dc295058ef39fdc",
-  "packageManifestSHA256": "235957d892d501de0f3922380fcb7a52aef2f597f91810c6c3e1e9164a613e80",
-  "mechanicsSHA256": "784bea4f3686ea5f08de9d9e6fbc12aeaea3943f9b551c5bc3a8fed5a6d8b78d",
+  "packageEngineRevision": "0cc3f1b1942aaa55bb56895752e8e9e69fd5196f7d4496fd55463582b6552da1",
+  "packageManifestSHA256": "4f70ade5997f85956e585880a3abf92c245f0f6afa1ded9825de61b32762b606",
+  "mechanicsSHA256": "dc54ac84782379248dd6a0223d7b5d4d1065d48b88f31840c6c9735db6971df3",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "eff8874f35c938b3837f61397a619411fbfa69d8cc3a1f7d37b871b3307fb957"
+      "sha256": "852caca40339bb080e8d08dad44be4e7a82b33b5cca43e0af3bff095bd2df5d9"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "4e9ea9db0ce1025e03bc9ade523471d62fa78395ec0286b5aec8b283cb38d25e"
+      "sha256": "2cf898b18f84810c8dcf1c4315773e6f7bd6a92761d4bff2b8afc657795b9958"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "4642c80a24758d5dc15f1438cb32fba7625e043341314ec2d6b48d1f38a6244a"
+      "sha256": "13b2089acec30d45564be2e5c9e562fa18fc4d6b46107a8b60d2e8a923216deb"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -867,7 +867,7 @@
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "5b0ffe07998bceb92f4b26bc4da24fd0f1211d15600c0080077181ed5821f49f"
+      "sha256": "8387b29d36370e0aa5300ecd95b68f0b4f5221c9f60d9805c409a80c9ecc0bde"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -1023,7 +1023,7 @@
     },
     {
       "file": "dist/data/sand-dream-descriptions.js",
-      "sha256": "c7c56e18dccb2a312524bc5eb7e0807483b6dcc09c5e80f2072417bac966edfc"
+      "sha256": "c6fbb6cab917d728fcf11d6e86e1bed0337888dcfdbc192ef2194362762a812d"
     },
     {
       "file": "dist/data/sandslash-rework.js",
@@ -1067,7 +1067,7 @@
     },
     {
       "file": "dist/data/signature-passive-data.js",
-      "sha256": "682a8fd18172885fd7baaa035886fa51eeeb4c7cb22d0366adbaa2eeb71c8fe9"
+      "sha256": "8e088a2e8a9018296bc92ecc899c104f26bcda95e9356605be7350d71dfc8fb8"
     },
     {
       "file": "dist/data/signature-pressure.js",
@@ -1339,7 +1339,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "46a6888b10a6a60d39372295ce37df8de2c22c8706278080f09fc3288f259597"
+      "sha256": "57910609463654be86de3b4fb444bada20ee05c7b4a4e6632aac880683c358f2"
     },
     {
       "file": "dist/sim/battle-queue.js",
