@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "749e4d5b77aa40131ff33669781ed5f6baf733bc25d13f7d227a9e3ddb64d6a3",
-  "packageManifestSHA256": "fe443b9fec0c7373c09815212ca35b6a7670b2f3ceb9b09d918cb08f37967c1f",
-  "mechanicsSHA256": "ce7a17d0909dbeba499021ccff8bfc1f05ea9e40358222194084aaf3872afdcd",
+  "packageEngineRevision": "1135f9e0a08d3e59219370d11d26a34232d7f433a6f02bee4310406332f4b054",
+  "packageManifestSHA256": "b0c5214e34eeecc7e8c7552f9d1da1d3456f4f9a0e90abeb7eb5d7d738875cce",
+  "mechanicsSHA256": "9624fd0e4b042c00023c673740950a489fda2a9c7e7c3b338509f3940ba837d7",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,7 +11,7 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "59030b8bc2cfd9bfa48fba6d2a20b298ced5e8bccc5369a109ddfcc9f8c2004e"
+      "sha256": "f7f13334b10d6643302c6609101047056914b786433aa38713c6e58fdccc7c97"
     },
     {
       "file": "dist/data/ability-components.js",
@@ -795,7 +795,7 @@
     },
     {
       "file": "dist/data/nov16-balance-descriptions.js",
-      "sha256": "eae4338d0df8ea8f3acda9ddf353c94db79b47e32b02586db32ea9cd77479238"
+      "sha256": "aff08e748ee46be2196ceaefe0325210415cb109c643300eda2c99c2354fbb64"
     },
     {
       "file": "dist/data/nov16-movepool-removals.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "1c1429546bdabbd6202876105c9e0241e7c9f5cae794c9ed930ea388a7a6475b"
+      "sha256": "451f007cfd7ade7e5c4832cda62123cfc1f1459ff9873c13255cd7ff7cb71aa6"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -863,7 +863,7 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "9c244e7d1a286afbdfa6827d269ee640e9cf888698fd26ddedeed40948d4cb01"
+      "sha256": "3ec979204bd88dfd6cc361cde56e59028b736ac1c4017e5278897c02a5817b79"
     },
     {
       "file": "dist/data/pride-signatures.js",
@@ -959,7 +959,7 @@
     },
     {
       "file": "dist/data/revisions.js",
-      "sha256": "24d63d47f1c3dd2b772e06520209709f71bbb7a28e7724f8c4cc8a036b03b07e"
+      "sha256": "fb9e99e3933fa129a41d0165670403f9997f1edfa9537472ae1e7123730766b9"
     },
     {
       "file": "dist/data/ripen-seeds.js",
@@ -1167,7 +1167,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "59e1f7bedb3cf518e6e8d4656b51081ec75ec8c785cc6ea92282e4581b627ea1"
+      "sha256": "f139b19a54918a2fa643848a3c23445b2757d617bae1e40445e7cee7f49de65a"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1546,7 +1546,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "48ad56ba481824abb4a4ec2844242fada34b26c9fa9b73e80b408e22165e057c",
+      "sha256": "968979e91731537d35c960f06dca1f763fe0269077148d2be856529bf25f0611",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
