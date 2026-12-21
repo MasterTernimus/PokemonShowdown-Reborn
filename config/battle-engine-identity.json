@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "6ceae1881ae5d19624f014b3bdfebda38e1a569d3eb80c27c0c891a06d94fef5",
-  "packageManifestSHA256": "8dbc234d690edcc6f634999a48dda3319f7356dc15a042401caf297d40859feb",
-  "mechanicsSHA256": "59b1a70ebaad97fe2d6d67255eb9337899ee43f9144ed79d2b5e168afc50d455",
+  "packageEngineRevision": "d76e6ea221f9a3f80321303e66d21a67bce5ded9244ff6ddb53ce5e783a1b91d",
+  "packageManifestSHA256": "7e801e373a0378b1d0abebc91be9de3243667c608cb8b3d9ad382eb3270f9ccb",
+  "mechanicsSHA256": "c699a314106191d18b9f7d5e33c4cb2beb910f33e7eba93a9a8caf15b20234ad",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -1451,7 +1451,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "be6aaf99e08842d49725cdc8a5f89c8a6f4d54e01366c006e34fb537766e4361"
+      "sha256": "5ee548ea3f757488ca26ffcd4b7ccb4f31c16ffa4a42a706fd34592ecd69207e"
     },
     {
       "file": "dist/sim/prng.js",
