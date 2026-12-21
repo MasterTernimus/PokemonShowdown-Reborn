@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "7ab6b78a179d90cd3544721c113589ad3a5551d652783849eb6cb2c5abbf8749",
-  "packageManifestSHA256": "053f2e6658dc6579e3ce3994a0417ff521cb698df2ba6ba588991349e048e8ec",
-  "mechanicsSHA256": "aa2551b87216eb2936a362691e43ffb9542ea3279ebb115e3d94286e3b3201eb",
+  "packageEngineRevision": "749b183d6727c8ff4cb2bef5be6973fc5fb747d72b45d7033aefc00652c15c8e",
+  "packageManifestSHA256": "f02b3b2208a764a67588c3be8c2a7ba4e3ff7434eab47e13bb086f04e496785f",
+  "mechanicsSHA256": "85cfef28d72bb006d56e7eab863f3825c71c83ad8239a77e3c3310b7fbeef15b",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -807,7 +807,7 @@
     },
     {
       "file": "dist/data/nov18-roster.js",
-      "sha256": "c026733edde88a3e178cb70be7c162e660899afe4ccf96ea2103b59d348030a2"
+      "sha256": "8f492619ec0ea03f18893f2aa0c3a7c184c06b06f0c2f47f9b123cdb120cc33b"
     },
     {
       "file": "dist/data/november-roster.js",
