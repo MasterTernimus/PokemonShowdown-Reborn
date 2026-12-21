@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "a1d86ed984376b844c98e392b180e5631c1db5ce01fb3bc5a9f60dfb67773cae",
-  "packageManifestSHA256": "6e9982bc9065b4b8c598045b69fa86b15615931f4143e2bbd0c99978a1724c92",
-  "mechanicsSHA256": "119e8148981ec4a3184df0706fb27a09004305a93efcb0eaff3ab27482108aef",
+  "packageEngineRevision": "692268ba404ce279a31d64e79a962a26d191a234c894da0dc79ed3a5d436f74e",
+  "packageManifestSHA256": "68d3905632ba7a29713230f4ce206ddc6cd294e33ddb6f31e24c561b8a738fa1",
+  "mechanicsSHA256": "70ce71446a8a3f87ed3e754fc2bc3171bdc77ff7a288be4eb5cf14b2195df97f",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -259,7 +259,7 @@
     },
     {
       "file": "dist/data/dune-carver.js",
-      "sha256": "45a7e81bc835d5379d464aa9ff1af7c12ce2cc5eaf0fb8db7bb6ef3aaba277fe"
+      "sha256": "59b5f9b869f54af3cab069ab33af6324baf41913c815acfa388d92ef80807249"
     },
     {
       "file": "dist/data/dustox-approved.js",
@@ -771,7 +771,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "5b0bbc7b8e55093d889bf7b21900ce2042f13e641a7b2b322e4e065731dbfb6a"
+      "sha256": "7b9afa018b3b275570a8a954223547d4ac70761dca872cc57bf5c1bb870f762f"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "451f007cfd7ade7e5c4832cda62123cfc1f1459ff9873c13255cd7ff7cb71aa6"
+      "sha256": "5c279031c49fc6442c16958e62b22a26896e1e7f30e48727af55bf42d79fe5a3"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -959,7 +959,7 @@
     },
     {
       "file": "dist/data/revisions.js",
-      "sha256": "fb9e99e3933fa129a41d0165670403f9997f1edfa9537472ae1e7123730766b9"
+      "sha256": "14b8c8a229e260dbe1486ae64da0a52edb0c05aa5ae5585bef232f03577cdb92"
     },
     {
       "file": "dist/data/ripen-seeds.js",
@@ -1095,7 +1095,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "92ba4c3526ae6fff1094a8fbfac2985245958107e834c32ee817aa2a8ad8e7d7"
+      "sha256": "f01ba31548d329bfd5ea9a54e81b6f412978606b2f859e394bfd53118e5c87fb"
     },
     {
       "file": "dist/data/spirit-contracts.js",
@@ -1167,7 +1167,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "f139b19a54918a2fa643848a3c23445b2757d617bae1e40445e7cee7f49de65a"
+      "sha256": "45b8d593e2fb8aa4389ffe04d566c6f36122904b7ec603a7ca53ba7915a7cbca"
     },
     {
       "file": "dist/data/text/default.js",
