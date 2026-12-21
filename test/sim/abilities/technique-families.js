@@ -46,17 +46,17 @@ describe('Hidden Inventory', () => {
 		cursola: ['S', 'Cursed Collection'],
 		polteageist: ['S', 'Cursed Collection'],
 		trevenant: ['S', 'Cursed Collection'],
-		froslass: ['E', 'Cursed Collection'],
+		froslass: ['H', 'Cursed Collection'],
 		slowkinggalar: ['S', 'Cursed Collection'],
 		xatu: ['E', 'Limitless'],
 		bronzong: ['E', 'Limitless'],
 		alakazam: ['E', 'Limitless'],
 		claydol: ['S', 'Limitless'],
 	})) {
-		it(id + ' uses its event slot and legal source moves', () => {
+		it(id + ' uses its reviewed slot and legal source moves', () => {
 			const slots = Dex.species.get(id).abilities;
 			assert.equal(slots[slot], ability);
-			assert(['S', 'E', 'F'].includes(slot));
+			assert(id === 'froslass' ? slot === 'H' : ['S', 'E', 'F'].includes(slot));
 			assert.equal(Object.values(slots).filter(a => a === ability).length, 1);
 			const collecting = ability === 'Cursed Collection';
 			const learnset = Dex.species.getFullLearnset(id);
@@ -81,14 +81,13 @@ describe('Hidden Inventory', () => {
 			}
 		});
 	}
-	it('keeps Cursed Collection and Soul Fire as distinct Chandelure events', () => {
+	it('keeps Cursed Collection hidden and Soul Fire available as an event', () => {
 		assert.deepEqual(Dex.species.get('chandelure').abilities, {
 			0: 'Soul Siphon',
 			1: 'Flame Body',
-			H: 'Levitate',
+			H: 'Cursed Collection',
 			S: 'Soul Fire',
-			E: 'Cursed Collection',
-			F: 'World in Ashes',
+			E: 'World in Ashes',
 		});
 		const set = { species: 'Chandelure', ability: 'Cursed Collection', moves: ['darkpulse', 'shadowball'] };
 		assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);

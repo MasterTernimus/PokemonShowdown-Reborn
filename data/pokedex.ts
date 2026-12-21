@@ -26092,7 +26092,18 @@ Pokedex.volbeat.abilities = { 0: 'Battery', 1: 'Signal Light', H: 'Prankster' };
 Pokedex.illumise.abilities = { 0: 'Guiding Beacon', 1: 'Tinted Lens', H: 'Prankster' };
 Pokedex.carbink.abilities = { 0: 'Arcane Chamber', 1: 'Sturdy', H: 'Filter' };
 
-// Keep the regular and hidden slots usable without joining a family. Preserve pre-existing events.
+// These three keep selected family roles in their normal or hidden slots.
+Pokedex.chandelure.abilities = {
+	0: 'Soul Siphon', 1: 'Flame Body', H: 'Cursed Collection', S: 'Soul Fire', E: 'World in Ashes',
+};
+Pokedex.honchkrow.abilities = {
+	0: 'Final Cut', 1: 'Void Command', H: 'Insomnia', S: 'Witchbeast Tamer', E: 'Colourless King',
+};
+Pokedex.froslass.abilities = {
+	0: 'Haunting Veil', 1: 'Frozen Promise', H: 'Cursed Collection', S: 'Bad Seeds',
+};
+
+// Move the remaining family choices into events without displacing existing ones.
 type FamilyChoices = Partial<Record<'0' | '1' | 'H' | 'event', string>>;
 const familyChoices: Record<string, FamilyChoices> = {
 	absol: { 0: 'Intimidate' },
@@ -26107,7 +26118,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	banette: { 0: 'Insomnia', 1: 'Infiltrator' },
 	beheeyem: { 0: 'Synchronize' },
 	bronzong: { 1: 'Heavy Metal' },
-	chandelure: { 1: 'Flame Body', H: 'Levitate' },
 	cinccino: { event: 'Loyal Attendant' },
 	cinccinodeso: { event: 'Loyal Attendant' },
 	claydol: { H: 'Clear Body' },
@@ -26121,7 +26131,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	dusknoir: { H: 'Frisk' },
 	empoleon: { 1: 'Defiant' },
 	espeon: { 1: 'Synchronize' },
-	froslass: { 1: 'Snow Warning', H: 'Competitive' },
 	frosmoth: { 0: 'Shield Dust' },
 	furret: { H: 'Frisk' },
 	gliscor: { 1: 'Infiltrator' },
@@ -26138,7 +26147,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	grumpig: { H: 'Gluttony' },
 	heatmor: { 1: 'Gluttony' },
 	hitmontop: { 0: 'Limber' },
-	honchkrow: { 0: 'Super Luck', H: 'Insomnia' },
 	houndoom: { H: 'Solar Power' },
 	houndoomvoid: { H: 'Solar Power' },
 	hypno: { H: 'Inner Focus' },
