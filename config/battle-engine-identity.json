@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "b404abbfc24d9a84c8765b5d4f9bb5893215785f63eec346207ef1ea043ee92c",
-  "packageManifestSHA256": "1375980105587a4ddce3c1581837d6bb8e3dcce5d4f8b8a2db5c67577fecfbe5",
-  "mechanicsSHA256": "7ce9edc8642524db5d60274f461876c37086704952d6f4bdd6c9929e8df29445",
+  "packageEngineRevision": "8e046644839d24acd169015856e9f4fdd9ef51bdc825e40c00ab7292cc1c3ffa",
+  "packageManifestSHA256": "68b9c70c9954034d583c7bb49a921649b82c294d8f5381ffabeee703925ba013",
+  "mechanicsSHA256": "739c2999aabf73f2ed763fede715bf95ab1ee991ddca5a44f49ec739957ee8a5",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "e2cd338b440ef95c3f3f9442216ee55c5078d435647468d720faff7ec2c79d83"
+      "sha256": "3bdaa52d490fa2b5f78825ff1ee33c7b3acd54b2ea47a69a917c1a8218cd873e"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -867,7 +867,7 @@
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "477e27dfe1b60447f131779a2780afb476f2ed50966d45380321740a9ab3452f"
+      "sha256": "5887ca1a25c50910408a795f281c3fb6156cd6dee4da17fef5082e7a31ca8217"
     },
     {
       "file": "dist/data/primarina-approved.js",
