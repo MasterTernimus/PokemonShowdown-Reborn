@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "1135f9e0a08d3e59219370d11d26a34232d7f433a6f02bee4310406332f4b054",
-  "packageManifestSHA256": "b0c5214e34eeecc7e8c7552f9d1da1d3456f4f9a0e90abeb7eb5d7d738875cce",
-  "mechanicsSHA256": "9624fd0e4b042c00023c673740950a489fda2a9c7e7c3b338509f3940ba837d7",
+  "packageEngineRevision": "6c622fd9f4766120590099c124acbe659f27820014e212778b7de9e4a5c1cb69",
+  "packageManifestSHA256": "6ab26fb9a5947dc0480ba594ee8d61032d63a35b797fc12d40cdd65cc8f19964",
+  "mechanicsSHA256": "b14b595eac95e21829c738bfe729925fc6619229c5e2bfa86a14a92abe64be62",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -863,7 +863,7 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "3ec979204bd88dfd6cc361cde56e59028b736ac1c4017e5278897c02a5817b79"
+      "sha256": "25025752f822a4af72c944543681bbf0aedd4656d451c03d95e49128fb5080a3"
     },
     {
       "file": "dist/data/pride-signatures.js",
