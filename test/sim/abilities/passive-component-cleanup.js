@@ -137,10 +137,9 @@ describe('Passive and selected component separation', () => {
 						continue;
 					}
 					if (row.id === 'noctowl') {
-						assert.deepEqual(p.getPassives(), ['keeneye']);
+						assert.deepEqual(p.getPassives(), ['telepathy']);
 						assert.equal(p.ability, 'nightwatch');
-						assert(!p.hasAbility(component));
-						assert(p.hasAbilityOrPassive(component));
+						assert(!p.hasAbilityOrPassive(component));
 						continue;
 					}
 					if (row.id === 'dustox') {

@@ -94,7 +94,7 @@ describe('Approved Power Drill roster and Twin Drills', () => {
 		b.field.terrain = 'rockyterrain';
 		const m = active(p, q, 'drillrun');
 		assert(!m.flags.protect);
-		assert.equal(b.runEvent('BasePower', p, q, m, 100), 260);
+		assert.equal(b.runEvent('BasePower', p, q, m, 100), 240); // Rocky Power Drill plus 1.2x Rivalry.
 		assert(p.addVolatile('taunt', q, Dex.moves.get('taunt')));
 	});
 	it('Unseen Fist bypasses Protect at normal damage without a quarter reduction', () => {

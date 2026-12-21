@@ -4,7 +4,7 @@ const assert = require('assert').strict,
 	{ Dex } = require('../../../dist/sim/dex');
 let battle;
 function start(ability, mode = 'singles', foeAbility = 'No Ability', item = '') {
-	const species = { 'Night Watch': 'Noctowl', 'Fruitful Bough': 'Tropius', 'Soul Anchor': 'Dhelmise' }[
+	const species = { Duskilate: 'Noctowl', 'Night Watch': 'Noctowl', 'Fruitful Bough': 'Tropius', 'Soul Anchor': 'Dhelmise' }[
 		ability
 	];
 	const p = { species, ability, item, moves: ['splash', 'anchorshot', 'protect', 'sleeptalk'] };
@@ -70,19 +70,35 @@ describe('Approved Noctowl, Tropius and Dhelmise abilities', () => {
 			assert.deepEqual(Object.values(Dex.species.get(id).baseStats), stats);
 		}
 	});
-	it('Night Watch retains Insomnia alongside Noctowl’s independent Keen Eye passive', () => {
+	it('Noctowl avoids allied attacks and doubles Speed on Psychic terrain', () => {
+		const [owl, foe] = start('Duskilate', 'doubles');
+		const ally = battle.p1.active[1];
+		const speed = owl.getStat('spe');
+		hit(ally, owl, 'surf');
+		hit(ally, owl, 'watergun');
+		assert.equal(owl.hp, owl.maxhp);
+		assert(owl.hasAbilityOrPassive('telepathy'));
+		hit(foe, owl, 'watergun');
+		assert(owl.hp < owl.maxhp, battle.log.slice(-12).join('\n'));
+		assert(foe.hp < foe.maxhp, battle.log.slice(-12).join('\n'));
+		battle.field.terrain = 'psychicterrain';
+		assert.equal(owl.getStat('spe'), speed * 2);
+		battle.field.terrain = '';
+		assert.equal(owl.getStat('spe'), speed);
+	});
+	it('Night Watch retains Insomnia alongside Noctowl’s independent Telepathy passive', () => {
 		const [p, t] = start('Night Watch');
 		assert(!p.hasAbility('keeneye'));
-		assert(p.hasAbilityOrPassive('keeneye'));
+		assert(p.hasAbilityOrPassive('telepathy'));
 		assert(p.hasAbility('insomnia'));
 		assert.equal(p.trySetStatus('slp', t), false);
 		assert(!p.addVolatile('yawn', t));
 		const m = battle.dex.getActiveMove('darkpulse');
 		battle.runEvent('ModifyMove', p, t, m, m);
-		assert(m.ignoreEvasion);
+		assert(!m.ignoreEvasion);
 		assert.equal(battle.runEvent('BasePower', p, t, m, 1000), 1300);
 		battle.boost({ accuracy: -1 }, p, t);
-		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(p.boosts.accuracy, -1);
 	});
 	// Night Watch now responds to a successful opposing status hit, not repeated self-setup.
 	it('Disables the first successful opposing status hit and can respond again', () => {
