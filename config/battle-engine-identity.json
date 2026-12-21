@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "0cc3f1b1942aaa55bb56895752e8e9e69fd5196f7d4496fd55463582b6552da1",
-  "packageManifestSHA256": "4f70ade5997f85956e585880a3abf92c245f0f6afa1ded9825de61b32762b606",
-  "mechanicsSHA256": "dc54ac84782379248dd6a0223d7b5d4d1065d48b88f31840c6c9735db6971df3",
+  "packageEngineRevision": "7f82520231490321bb6a4ff69c144505fb05f33402b79f53eacffc7a83dfe70c",
+  "packageManifestSHA256": "0869cdccd68607c32d7ec85916be179f818d7c289f1bd8af450f83f4f06aac12",
+  "mechanicsSHA256": "67e4e2f4fde3ea4ff1d6522e64b01478003e4d9de74823709798d93af7b9033b",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "852caca40339bb080e8d08dad44be4e7a82b33b5cca43e0af3bff095bd2df5d9"
+      "sha256": "6b76f08c72f5bcfa9d662dd6598d8adedda2af0e63b679cd2b672f69150681d9"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "2cf898b18f84810c8dcf1c4315773e6f7bd6a92761d4bff2b8afc657795b9958"
+      "sha256": "4deb0eb32a703fc451a8006415280bd06f207797b8fb47f5a988806167c8df24"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "89b3757bbbbf41da0def24e926e3092b3a5836b7f2f620ebf45f88c114fe1fd4"
+      "sha256": "1fe21c16c1002a2d6b696660a7dcb1b875ba1e9b81e34edc09ae16003cbd4908"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "d8ac71637dab1db3db5d56a72d6b90214ee5496e3662088adc60791a225c2927"
+      "sha256": "8e263486d6455b68d06f6d694f833da44186a98a6a6d4a72faf60148efa028d8"
     },
     {
       "file": "dist/data/absorption.js",
@@ -111,7 +111,7 @@
     },
     {
       "file": "dist/data/archbishop-abilities.js",
-      "sha256": "a0d677632c27769783d72f4c40722eca38ad935cbb62d02d5d413e7bc83ee2d5"
+      "sha256": "3cd08fe0a1e37af91f5ab809fbea40f94d5dce41c5c29575086164a44da88bc5"
     },
     {
       "file": "dist/data/armor-reductions.js",
@@ -123,7 +123,7 @@
     },
     {
       "file": "dist/data/audit-reworks-approved.js",
-      "sha256": "032ac52ca359b60aa2215ce6d835c614784cd5bbc6bbe5d95cc32826d649ccb5"
+      "sha256": "5aefad5aacc9de80353864a4716f37312f8b096a45169ca8e167eb09f7c6606b"
     },
     {
       "file": "dist/data/aura-gaze-approved.js",
@@ -371,7 +371,7 @@
     },
     {
       "file": "dist/data/form-signatures.js",
-      "sha256": "70a3660db85e9dbd5c078a21e5e8d414f5f988c707baf5532e8cf57924ecb3bd"
+      "sha256": "7ae52ebd5d3c0e75698eb52caa26d2e6cfd9083cf88f4d4461d92c2e0c024fb8"
     },
     {
       "file": "dist/data/formats-data.js",
@@ -443,7 +443,7 @@
     },
     {
       "file": "dist/data/items.js",
-      "sha256": "9539fe91f8739b2ef143ffc0628fa35b4ab22cfd617c9491a2c286bb254b804b"
+      "sha256": "9b2f4eb46909eb3c95a2a1dad065eb824dcd2550ed977a305aba2c4e8774e5d8"
     },
     {
       "file": "dist/data/jackpot-salvation.js",
@@ -483,7 +483,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "8eb4bab4c34b62e0597f162871695a1cabe1efa6e541acf0aa15f76a2d630b8e"
+      "sha256": "57ac89d328fc61f2c8f31659c0b810804b434ab5a47bf5f6bf68f07e2e137b76"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -515,7 +515,7 @@
     },
     {
       "file": "dist/data/legendary-roster.js",
-      "sha256": "7c8dc79b9aab2d1af5e86a22088cb364d253128c0f897cee343073f80006bc09"
+      "sha256": "8dbe042a908ae840030378723abb2b8c648fe4307c91714b999d1a61a2901f8c"
     },
     {
       "file": "dist/data/lore-entry-approved.js",
@@ -583,7 +583,7 @@
     },
     {
       "file": "dist/data/mega-signatures-nov26-b.js",
-      "sha256": "49307b41f5862b1974c5f425a66b2becf95b14b993442ebee7507b0fd83f2f21"
+      "sha256": "6c6a6cf85c44e38a8d52e06a0fe4cf512b4a8c39b265e27c96af2378e04d786e"
     },
     {
       "file": "dist/data/mega-signatures-nov26-c.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "13b2089acec30d45564be2e5c9e562fa18fc4d6b46107a8b60d2e8a923216deb"
+      "sha256": "d21b05095809eb508f3820e6c61deafb6d483ff973fd2df163775417037d6f2d"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1023,7 +1023,7 @@
     },
     {
       "file": "dist/data/sand-dream-descriptions.js",
-      "sha256": "c6fbb6cab917d728fcf11d6e86e1bed0337888dcfdbc192ef2194362762a812d"
+      "sha256": "87a426da499e587fbf0b176d912bd76048773a69ccedc35b25321636de024fcc"
     },
     {
       "file": "dist/data/sandslash-rework.js",
@@ -1095,7 +1095,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "8702c818ba9f2d9fac7913ee14014d76d0ea074c2c1c448ba7c9cac8a852ed8e"
+      "sha256": "4eb028e764b7aa3fc34385d0c48228214ec53b8c97720bbfc6c055b868f2e51c"
     },
     {
       "file": "dist/data/spirit-contracts.js",
@@ -1107,7 +1107,7 @@
     },
     {
       "file": "dist/data/starter-family-links.js",
-      "sha256": "bd3f81fe2f8c1bb008c0e1f3a4647e0c27f4d453942cb29d89430fae118e0163"
+      "sha256": "ab2ea68bfeea57efbe8b6bdf11fcdb710f1e99eda29cea36bb8baa789a034279"
     },
     {
       "file": "dist/data/starter-finish-approved.js",
@@ -1175,7 +1175,7 @@
     },
     {
       "file": "dist/data/text/items.js",
-      "sha256": "dca9db24bebc0c92975c6bd7beb0341659434515bcbda29e37acba5de3753db5"
+      "sha256": "14818f0b1834e36158f1f9a5553f89546388ee95960b1ac3c06786f563017702"
     },
     {
       "file": "dist/data/text/moves.js",
@@ -1339,7 +1339,7 @@
     },
     {
       "file": "dist/sim/battle-actions.js",
-      "sha256": "57910609463654be86de3b4fb444bada20ee05c7b4a4e6632aac880683c358f2"
+      "sha256": "84a68697f8c6e99db0a817958c5d7cc221e8b5fa1070a8203970e2ccede8791d"
     },
     {
       "file": "dist/sim/battle-queue.js",
@@ -1451,7 +1451,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "5ee548ea3f757488ca26ffcd4b7ccb4f31c16ffa4a42a706fd34592ecd69207e"
+      "sha256": "3c1befb3881f5790bbaef631cf8456ab031474a906997992d6e6a91acd9b6779"
     },
     {
       "file": "dist/sim/prng.js",
