@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "b5297308d36967a48cb87398b5affc890f7251dcb568f1f4282eb5e83ba93699",
-  "packageManifestSHA256": "1bd646680371aeee614c9a439e71a54777026e06896fb2a3be205c5603833efd",
-  "mechanicsSHA256": "067f50ae0cefa4034ec83752e1c1bb7851d6b489ee3a138c8c85aeb3718b2eab",
+  "packageEngineRevision": "851e89152e14cd9aa1131d3df792e8e2082fef38421d6e233670589073e1c3d9",
+  "packageManifestSHA256": "96fbebf4184c25fc528a00dc50e2f35f40008a57bc4f050f1f37ce0cf6b5f320",
+  "mechanicsSHA256": "3a1636f434122b58a5f0e19f63bb77fd323cdde0cd5f656ddc41afbebe292d30",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -807,7 +807,7 @@
     },
     {
       "file": "dist/data/nov18-roster.js",
-      "sha256": "70f1eecf09716b4c58ff525b0b8ba9b7b060ba569dfeec52f48a97b974d00791"
+      "sha256": "c026733edde88a3e178cb70be7c162e660899afe4ccf96ea2103b59d348030a2"
     },
     {
       "file": "dist/data/november-roster.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "2d548b3db043c57c0b2b7f2f18919b517d7ed5242bce380e0a7a08a66cb1440f"
+      "sha256": "8bee6d5ef5c4ce6345510fab33ad479e4c0d9de293e28f9c19d3852181c150b9"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1095,7 +1095,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "5c1b64494423310b66aeacae3a175a9825a465f941d70a18bd6cb6eec3d23d08"
+      "sha256": "5e4ec0b8fac7b489ed2947b1ee7145a1941219ff3f7f8467c58a1a5248954ff1"
     },
     {
       "file": "dist/data/spirit-contracts.js",
