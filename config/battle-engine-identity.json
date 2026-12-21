@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "7f82520231490321bb6a4ff69c144505fb05f33402b79f53eacffc7a83dfe70c",
-  "packageManifestSHA256": "0869cdccd68607c32d7ec85916be179f818d7c289f1bd8af450f83f4f06aac12",
-  "mechanicsSHA256": "67e4e2f4fde3ea4ff1d6522e64b01478003e4d9de74823709798d93af7b9033b",
+  "packageEngineRevision": "4571479afef90c581ccb83b3fa2aadbb83c56cb834f8210e561aefb29bb92ea8",
+  "packageManifestSHA256": "a36c70dcffea34e33d88f495ee13cc7a4fec5c53cec3c62be641eb0fa20c22b8",
+  "mechanicsSHA256": "8881dfcb651261b736cda144d12dbd576df73a742906d651f27724b07a1941b4",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "6b76f08c72f5bcfa9d662dd6598d8adedda2af0e63b679cd2b672f69150681d9"
+      "sha256": "fd959c24dd22f0111d5114a33cc5a69579635a42eccc82ee136000f549be4b28"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "4deb0eb32a703fc451a8006415280bd06f207797b8fb47f5a988806167c8df24"
+      "sha256": "2ca9b1d6b5504679106b448513c24a541e856370bfecb771b994736e02a96464"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "1fe21c16c1002a2d6b696660a7dcb1b875ba1e9b81e34edc09ae16003cbd4908"
+      "sha256": "9eb680582ee06da734e448f55d756de4e43dacd1ae02a2de65cddc33661c1907"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -27,7 +27,7 @@
     },
     {
       "file": "dist/data/ability-readability.js",
-      "sha256": "8e263486d6455b68d06f6d694f833da44186a98a6a6d4a72faf60148efa028d8"
+      "sha256": "e97a5491c63bfaeb2122b2dac32815bbdd98f6ede2c7665cb3b90f3ef7e1abb0"
     },
     {
       "file": "dist/data/absorption.js",
@@ -123,7 +123,7 @@
     },
     {
       "file": "dist/data/audit-reworks-approved.js",
-      "sha256": "5aefad5aacc9de80353864a4716f37312f8b096a45169ca8e167eb09f7c6606b"
+      "sha256": "80957a6e671252d7fcead8ebeebd4d34fd7ae563a2e5983f399ea881afb6c1a3"
     },
     {
       "file": "dist/data/aura-gaze-approved.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "d21b05095809eb508f3820e6c61deafb6d483ff973fd2df163775417037d6f2d"
+      "sha256": "4143d7c4740689e40080092770a1c49903738939a80e377492ede75f29d5da59"
     },
     {
       "file": "dist/data/pokemongo.js",
