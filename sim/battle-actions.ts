@@ -3392,7 +3392,7 @@ export class BattleActions {
 			((source.hasAbility('liquidarsenal') &&
 				this.battle.movehasType(move, 'Water') &&
 				!move.overrideDefensiveStat) ||
-				(source.hasAbility('psychedominion') && this.battle.movehasType(move, 'Psychic')) ||
+				(source.hasAbility(['psychedominion', 'spoonbend']) && this.battle.movehasType(move, 'Psychic')) ||
 				keenLightApplies ||
 				move.name === 'Thin Ice Breaker' ||
 				(move.name === 'Granite Blast' && (move as ActiveMove & { fullOutput?: boolean }).fullOutput) ||

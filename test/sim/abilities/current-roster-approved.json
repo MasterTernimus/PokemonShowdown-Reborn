@@ -270,9 +270,11 @@
     "greninja": {"H":"Swift Swim"}
   },
   "exactSlots": {
-    "dewott": {"0":"Torrent","H":"Shell Armor","S":"Bloodstained Smile"},
-    "bayleef": {"0":"Overgrow","H":"Invigorate","S":"False Memories"},
-    "kadabra": {"0":"Synchronize","1":"Inner Focus","H":"Magic Guard","S":"Empty Library"},
+    "lurantis": {"0":"Intimidate","1":"Chlorophyll","H":"Contrary","S":"Bloodstained Smile"},
+    "rapidashgalar": {"0":"Psychic Surge","1":"Speed Boost","H":"Rapid Response","S":"False Memories"},
+    "dewott": {"0":"Torrent","1":"Shell Draw","H":"Shell Armor"},
+    "bayleef": {"0":"Overgrow","1":"Leaf Balm","H":"Invigorate"},
+    "kadabra": {"0":"Spoon Bend","1":"Inner Focus","H":"Magic Guard"},
     "solrock": {"0":"Solar Idol","1":"Gravity Well","H":"Full Metal Body","S":"Witch's Counsel"},
     "dewgong": {"0":"Snow Warning","1":"Ice Scales","H":"Fur Coat","S":"Frozen Promise"},
     "linoone": {"0":"Pickup","1":"Scrappy","H":"Quick Feet","S":"Merchant of Death"},
@@ -486,7 +488,7 @@
     "mimikyubusted": {"0":"Unnerve","1":"Misaligned Stars","H":"Unconditional Love","S":"Patchwork Heart"},
     "guzzlord": {"0":"Memory Feast","1":"Strong Jaw","H":"Endless Gullet"},
     "zeraora": {"0":"Volt Absorb","1":"Radiant Malice","H":"Scrappy"},
-    "orbeetle": {"0":"Magic Bounce","1":"Psychic Surge","H":"Sky Fold"},
+    "orbeetle": {"0":"Magic Bounce","1":"Psychic Surge","H":"Sky Fold","S":"Empty Library"},
     "drednaw": {"0":"Emergency Shell","1":"Brute Force","H":"River Shell"},
     "toxtricity": {"0":"Punk Rock","1":"Thunder God","H":"Technician"},
     "sirfetchd": {"0":"Sharpness","1":"Ruined Sky","H":"Scrappy","S":"Hollow Hero"},

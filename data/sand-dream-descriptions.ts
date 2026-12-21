@@ -1,13 +1,28 @@
 export const SandDreamDescriptions = {
 	leekguard: {
 		name: 'Leek Guard',
-		shortDesc: 'Defense and Sp. Def are 1.5×. Does not stack with Eviolite.',
-		desc: 'Boosts Defense and Sp. Def by 50% without requiring a held item. Does not stack with Eviolite.',
+		shortDesc: 'Sharpness + 1.5× Defense and Sp. Def. Does not stack with Eviolite.',
+		desc: 'Sharpness boosts slicing moves by 50% outside Cold Eclipse. Defense and Sp. Def rise by 50% without stacking with Eviolite.',
 	},
 	cleansweep: {
 		name: 'Clean Sweep',
-		shortDesc: 'First critical hit on a foe per entry clears allied hazards and raises Speed by 1.',
-		desc: 'Once per entry, landing a critical hit on a foe clears entry hazards from your side and raises Speed by one stage.',
+		shortDesc: 'Inner Focus. First crit on a foe per entry clears allied hazards and gives +1 Speed.',
+		desc: 'Inner Focus blocks flinching and Intimidate. Once per entry, a critical hit on a foe clears allied hazards and raises Speed by one stage.',
+	},
+	shelldraw: {
+		name: 'Shell Draw',
+		shortDesc: 'Slicing attacks get +1 priority on the first turn after entering.',
+		desc: 'If its first action after switching in is a damaging slicing move, it gains +1 priority.',
+	},
+	leafbalm: {
+		name: 'Leaf Balm',
+		shortDesc: 'Once per entry, a Grass hit cures and heals the weakest active teammate by ⅙ HP.',
+		desc: 'Once per entry, damaging a foe with a Grass move cures status and restores ⅙ HP to the active teammate with the lowest HP percentage, including the user. Waits until someone needs aid.',
+	},
+	spoonbend: {
+		name: 'Spoon Bend',
+		shortDesc: 'Psychic attacks target the lower of Defense and Sp. Def.',
+		desc: 'Psychic attacks use each foe’s lower Defense or Sp. Def after modifiers. The attacking stat and move category stay the same.',
 	},
 	restlessdrive: {
 		name: 'Restless Drive',

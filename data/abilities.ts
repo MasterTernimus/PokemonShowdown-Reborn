@@ -27214,6 +27214,7 @@ Abilities.tripwirekick = {
 
 import { SandDreamDescriptions } from './sand-dream-descriptions';
 Abilities.leekguard = {
+	...Abilities.sharpness,
 	name: 'Leek Guard', num: 47627, rating: 4, flags: {},
 	onModifyDefPriority: 2,
 	onModifyDef(def, user) {
@@ -27225,6 +27226,7 @@ Abilities.leekguard = {
 	},
 };
 Abilities.cleansweep = {
+	...Abilities.innerfocus,
 	name: 'Clean Sweep', num: 47628, rating: 3, flags: {},
 	onSourceAfterDamageApplied(damage, target, user, move) {
 		if (!damage || !user.hp || target.isAlly(user) || move.effectType !== 'Move' ||
@@ -27235,6 +27237,28 @@ Abilities.cleansweep = {
 	},
 };
 Abilities.cleansweep.onSourceAfterSubDamage = Abilities.cleansweep.onSourceAfterDamageApplied;
+Abilities.shelldraw = {
+	name: 'Shell Draw', num: 47629, rating: 3, flags: {},
+	onModifyPriority(priority, user, target, move) {
+		if (!user.activeMoveActions && move?.flags.slicing && move.category !== 'Status') return priority + 1;
+	},
+};
+Abilities.leafbalm = {
+	name: 'Leaf Balm', num: 47630, rating: 3, flags: {},
+	onSourceAfterDamageApplied(damage, target, user, move) {
+		if (!damage || !user.hp || target.isAlly(user) || move.effectType !== 'Move' ||
+			move.category === 'Status' || !this.movehasType(move, 'Grass') ||
+			user.m.leafBalmEntry === user.m.ultraRivalryEntryToken) return;
+		const patient = user.alliesAndSelf().filter(p => p.hp && (p.hp < p.maxhp || p.status))
+			.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];
+		if (!patient) return;
+		user.m.leafBalmEntry = user.m.ultraRivalryEntryToken;
+		if (patient.status) patient.cureStatus();
+		this.heal(patient.baseMaxhp / 6, patient, user, this.dex.abilities.get('leafbalm'));
+	},
+};
+// The per-target defense comparison runs alongside Psyche Dominion in BattleActions.
+Abilities.spoonbend = { name: 'Spoon Bend', num: 47631, rating: 3.5, flags: {} };
 Abilities.restlessdrive = {
 	name: 'Restless Drive', num: 33307, rating: 2.5, flags: {},
 	onAfterDamageApplied(damage, target, source, effect) {

@@ -1185,3 +1185,5 @@ Object.assign(AbilityComponents, {
 });
 
 AbilityComponents.cursedcollection = ['cursedbody'];
+AbilityComponents.leekguard = ['sharpness'];
+AbilityComponents.cleansweep = ['innerfocus'];

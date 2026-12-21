@@ -74,6 +74,72 @@ describe('Draft utility and sound balance', () => {
 		assert.equal(p.boosts.spe, 1);
 		assert(!p.side.sideConditions.spikes);
 	});
+	it('applies Sharpness only once with every Kanto choice and keeps Clean Sweep focused', () => {
+		for (const ability of ['Clean Sweep', 'Azure Flash', 'Hollow Hero']) {
+			const [p, foe] = start([set('Farfetchd', ability)]);
+			assert(p.hasAbilityOrPassive('sharpness'));
+			const power = id => battle.runEvent('BasePower', p, foe, Dex.getActiveMove(id), 100);
+			assert.equal(power('slash'), 150, ability);
+			assert.equal(power('tackle'), 100);
+			battle.field.setTerrain('coldeclipseterrain', p);
+			assert.equal(power('slash'), 100);
+			if (ability !== 'Clean Sweep') continue;
+			assert(p.hasAbilityOrPassive('innerfocus'));
+			assert(!p.addVolatile('flinch', foe));
+			battle.boost({ atk: -1 }, p, foe, Dex.abilities.get('intimidate'));
+			assert.equal(p.boosts.atk, 0);
+			battle.boost({ atk: -1 }, p, foe, Dex.moves.get('growl'));
+			assert.equal(p.boosts.atk, -1);
+		}
+	});
+	it('gives Dewott priority only for an opening slice', () => {
+		const [p, foe] = start([set('Dewott', 'Shell Draw', ['razorshell', 'tackle'])]);
+		const priority = id => battle.runEvent('ModifyPriority', p, foe, Dex.getActiveMove(id), 0);
+		assert.equal(priority('razorshell'), 1);
+		assert.equal(priority('nightslash'), 1);
+		assert.equal(priority('tackle'), 0);
+		play('move tackle');
+		assert.equal(priority('razorshell'), 0);
+	});
+	it('waits for a patient and heals only the weakest active teammate once per entry', () => {
+		const [p, ally, foe] = start([set('Bayleef', 'Leaf Balm', ['tackle', 'vinewhip']), set()], [set(), set()]);
+		const attack = () => battle.actions.runMove(Object.assign(Dex.getActiveMove('vinewhip'), { basePower: 5 }), p, 1);
+		attack();
+		ally.setStatus('par', foe);
+		ally.hp = 20;
+		p.hp -= 10;
+		attack();
+		assert.equal(ally.hp, 20 + Math.floor(ally.baseMaxhp / 6));
+		assert(!ally.status);
+		assert.equal(p.hp, p.maxhp - 10);
+		const hp = ally.hp;
+		attack();
+		assert.equal(ally.hp, hp);
+	});
+	it('cures Bayleef in singles and ignores non-Grass attacks', () => {
+		const [p, foe] = start([set('Bayleef', 'Leaf Balm', ['tackle', 'vinewhip'])]);
+		p.hp = 100;
+		p.setStatus('brn', foe);
+		battle.actions.runMove('tackle', p, 1);
+		assert.equal(p.hp, 100);
+		battle.actions.runMove('vinewhip', p, 1);
+		assert(!p.status);
+		assert.equal(p.hp, 100 + Math.floor(p.baseMaxhp / 6));
+	});
+	it('uses the lower modified defense for Kadabra only for Psychic attacks', () => {
+		const [p, foe] = start([set('Kadabra', 'Spoon Bend')]);
+		battle.randomizer = n => n;
+		const damage = id => battle.actions.getDamage(p, foe, Object.assign(Dex.getActiveMove(id), { willCrit: false }));
+		const normal = damage('psychic');
+		const dark = damage('darkpulse');
+		foe.boosts.spd = 3;
+		assert.equal(damage('psychic'), normal);
+		assert(damage('darkpulse') < dark);
+		foe.boosts.def = 3;
+		assert(damage('psychic') < normal);
+		foe.boosts.spd = 0;
+		assert.equal(damage('psychic'), normal);
+	});
 	it('uses the best sound boost once per target, preserving non-sound power', () => {
 		for (const [a, b, expected] of [
 			['Resonance Force', 'Resonance Force', 150], ['Tremor', 'Riot Amp', 150],

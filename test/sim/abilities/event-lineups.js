@@ -18,12 +18,12 @@ describe('Event lineup interactions', () => {
 
 	for (const [id, ability, move] of [
 		['pyukumuku', 'Endless Pursuit', 'counter'], ['spidops', 'Endless Pursuit', 'counter'],
-		['farfetchd', 'Hollow Hero', 'nightslash'], ['kadabra', 'Empty Library', 'psychic'],
+		['farfetchd', 'Hollow Hero', 'nightslash'], ['orbeetle', 'Empty Library', 'psychic'],
 		['corsola', 'Broken Sanctuary', 'surf'], ['shiinotic', "Witch's Counsel", 'moonblast'],
 		['solrock', "Witch's Counsel", 'psychic'], ['kricketune', 'Bloodstained Smile', 'nightslash'],
-		['dewott', 'Bloodstained Smile', 'nightslash'], ['raticate', 'Witchbeast Tamer', 'beatup'],
+		['lurantis', 'Bloodstained Smile', 'nightslash'], ['raticate', 'Witchbeast Tamer', 'beatup'],
 		['linoone', 'Merchant of Death', 'return'], ['pachirisu', 'Merchant of Death', 'uturn'],
-		['bayleef', 'False Memories', 'healpulse'], ['lunatone', 'Predestined End', 'futuresight'],
+		['rapidashgalar', 'False Memories', 'healpulse'], ['lunatone', 'Predestined End', 'futuresight'],
 		['swoobat', 'Predestined End', 'futuresight'], ['farfetchd', 'Azure Flash', 'nightslash'],
 		['spidops', 'Shadow Retainer', 'uturn'], ['delibird', 'Frozen Promise', 'auroraveil'],
 		['dewgong', 'Frozen Promise', 'icebeam'],
