@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "fe2f0048106b284b1571c17886174a682b44751de4085b5549bfe2cc7d5035ed",
-  "packageManifestSHA256": "1f7a74e5d74ebc32c1f059ea0f7e17e3aec32cd16e928d6b4263c2ed0beff9c3",
-  "mechanicsSHA256": "bdb89d33a85a6050b218eecc9812ff269f47ca330e39e3646a889f21f251fcdc",
+  "packageEngineRevision": "1246322511a3e0ca8ced7ee3b8f6c24e9f4151315fa9705cea3f7ca5683f0321",
+  "packageManifestSHA256": "9247eedd96b88833a5d44f8bae48834b288dbdc246351961a37f83abcd9121c7",
+  "mechanicsSHA256": "fafe700825d62887e736fcf5b399ac903fc2c970987c045068730e42bcba403e",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -15,7 +15,7 @@
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "b243053c96c7c0d2602f8aa27725387d9abe3340609759143d41589ff7fa8f89"
+      "sha256": "4e9ea9db0ce1025e03bc9ade523471d62fa78395ec0286b5aec8b283cb38d25e"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -363,7 +363,7 @@
     },
     {
       "file": "dist/data/form-balance-text.js",
-      "sha256": "74fa22dc525ecef2dc20dba3c10bc77d091fba7299828e0bc5578e59b1505ac3"
+      "sha256": "ddd6b66a38586ab6c74a14822f9b8ef64aac807db614e27eca270a054ed879a5"
     },
     {
       "file": "dist/data/form-move-aliases.js",
@@ -827,7 +827,7 @@
     },
     {
       "file": "dist/data/passive-ability-cleanup.js",
-      "sha256": "783dc537167e121d046a71b230a6ff84df0e5a3b5dfa8276161c6b4aa9908bf1"
+      "sha256": "5a29b482a324003677964eae6ef3543ad3ea468bc576662d25dfa599ba52f0b9"
     },
     {
       "file": "dist/data/passive-cleanup-approved.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "6ad7ab75c30ac7226cf070ff00565dbc434036bc532156f6c7564c7eedbecc0c"
+      "sha256": "7b5a989a0bfa139659bc431f9fab4080460cd03950658d905a42418e55759fd0"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -863,11 +863,11 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "a2c417ae35190c094fbc474df147a197801c1c3a0587adb89f1815863c8cfc34"
+      "sha256": "9c244e7d1a286afbdfa6827d269ee640e9cf888698fd26ddedeed40948d4cb01"
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "0af07031881df0771759d6ccb4c6d201724c4bf7dd6e7afdc80ca24f1ce740fc"
+      "sha256": "477e27dfe1b60447f131779a2780afb476f2ed50966d45380321740a9ab3452f"
     },
     {
       "file": "dist/data/primarina-approved.js",
