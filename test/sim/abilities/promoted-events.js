@@ -25,7 +25,7 @@ describe('Special Event promotions', () => {
 		['mightyenadeso', 'E', 'Cornered Instinct', 'Colourless King'],
 		['exploud', '0', 'Conductivity', 'Maximum Output'],
 		['delcatty', 'E', 'Wonder Skin', 'Perfect Idol'],
-		['grumpig', 'S', 'Own Tempo', 'Empty Library'],
+		['grumpig', 'S', 'Thick Fat', 'Empty Library'],
 		['kecleon', '1', 'Pickpocket', 'Adaptive Cycle'],
 		['banette', 'E', 'Intimidate', 'Bloodstained Smile'],
 		['drifblim', 'H', 'Aftermath', 'Sky Fold'],

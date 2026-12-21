@@ -2833,7 +2833,11 @@ export class Pokemon {
 		this.ability = ability.id;
 		if (oldAbility.id === 'grandstrategy' && ability.id !== oldAbility.id)
 			clearGrandStrategyMarks(this.battle, this);
+		// Luxray's passive already triggered on entry. Night Hunt should not trigger it again on Mega Evolution.
+		const keepIntimidate = isFromFormeChange && !isTransform && ability.id === 'nighthunt' &&
+			this.abilityState.intimidateActivated;
 		this.abilityState = this.battle.initEffectState({ id: ability.id, target: this });
+		if (keepIntimidate) this.abilityState.intimidateActivated = true;
 		if (sourceEffect && !isFromFormeChange && !isTransform) {
 			switch (sourceEffect.id) {
 			case 'mummy':

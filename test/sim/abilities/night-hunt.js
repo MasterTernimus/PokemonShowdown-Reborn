@@ -6,13 +6,17 @@ describe("Night Hunt and Reaper's Grip", () => {
 	afterEach(() => battle?.destroy());
 	it('Mega Evolves Luxray with Strong Jaw, Intimidate and Illuminate', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Luxray', item: 'Luxranite', ability: 'Strong Jaw', moves: ['splash'] }],
+			[
+				{ species: 'Luxray', item: 'Luxranite', ability: 'Galvanize', moves: ['splash'] },
+				{ species: 'Mew', ability: 'Synchronize', moves: ['splash'] },
+			],
 			[{ species: 'Mew', ability: 'Synchronize', moves: ['splash'] }],
 		]);
-		battle.makeChoices('team 1', 'team 1');
+		battle.makeChoices('team 12', 'team 1');
 		const mon = battle.p1.active[0],
 			foe = battle.p2.active[0];
 		assert.equal(mon.canMegaEvo, 'Luxray-Mega');
+		assert.statStage(foe, 'atk', -1);
 		battle.makeChoices('move splash mega', 'move splash');
 		assert.deepEqual(mon.species.baseStats, {
 			hp: 85,
@@ -29,6 +33,9 @@ describe("Night Hunt and Reaper's Grip", () => {
 		assert(!move.infiltrates);
 		assert(move.ignoreEvasion);
 		assert.equal(battle.runEvent('BasePower', mon, foe, move, 100), 150);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		assert.statStage(foe, 'atk', -2);
 	});
 	it("takes weather damage and receives no idle healing with Reaper's Grip", () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
