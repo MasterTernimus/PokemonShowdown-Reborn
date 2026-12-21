@@ -6,7 +6,7 @@ const { Dex } = require('../../../dist/sim');
 
 describe('Event lineup interactions', () => {
 	let battle;
-	afterEach(() => battle?.destroy());
+	afterEach(() => { battle?.destroy(); battle = null; });
 	function start(species, ability, moves = ['splash']) {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 			[{ species, ability, moves }],
@@ -64,16 +64,95 @@ describe('Event lineup interactions', () => {
 		assert.equal(user.boosts.atk, 1);
 	});
 
-	for (const [species, ability, move] of [
-		['Mr. Mime', 'Sky Fold', 'swift'], ['Luxray', 'Intimidate', 'bite'],
-	]) {
-		it(species + ' gets its passive power boost only once', () => {
-			const [user, foe] = start(species, ability);
-			const active = battle.dex.getActiveMove(move);
-			const power = battle.runEvent('BasePower', user, foe, active, 60);
-			assert.equal(power, species === 'Luxray' ? 72 : 90);
+	it('Mr. Mime gets its passive power boost only once', () => {
+		const [user, foe] = start('Mr. Mime', 'Sky Fold');
+		assert.equal(battle.runEvent('BasePower', user, foe, Dex.getActiveMove('swift'), 60), 90);
+	});
+
+	it('Luxray opens with Intimidate, keeps Unnerve and loses the Rivalry bonus', () => {
+		const [user, foe] = start('Luxray', 'Unnerve');
+		assert.equal(foe.boosts.atk, -1);
+		assert(user.hasAbility('unnerve'));
+		assert.equal(battle.runEvent('BasePower', user, foe, Dex.getActiveMove('bite'), 60), 60);
+	});
+
+	it('Granbull keeps Rattled and all its previous choices', () => {
+		const bull = Dex.species.get('granbull');
+		assert.deepEqual(bull.passives, ['rattled']);
+		assert.deepEqual(bull.abilities, { 0: 'Loyal Guard', 1: 'Cornered Instinct', H: 'Strong Jaw' });
+	});
+
+	for (const [species, ability] of [['Greedent', 'Cheek Pouch'], ['Raticate-Alola', 'Night Hoard']]) {
+		it(species + ' eats its Liechi Berry at half HP with passive Gluttony', () => {
+			const [user] = start(species, ability);
+			user.setItem('liechiberry');
+			user.hp = Math.floor(user.maxhp / 2) + 1;
+			battle.runEvent('Update', user);
+			assert.equal(user.item, 'liechiberry');
+			user.hp--;
+			const before = user.hp;
+			battle.runEvent('Update', user);
+			assert.equal(user.item, '');
+			assert.equal(user.boosts.atk, 1);
+			assert(user.hp > before);
 		});
 	}
+
+	it('Pachirisu heals from Cheek Pouch while running Volt Absorb', () => {
+		const [user] = start('Pachirisu', 'Volt Absorb');
+		user.setItem('oranberry');
+		user.hp = 1;
+		battle.runEvent('Update', user);
+		assert.equal(user.hp, 11 + Math.floor(user.baseMaxhp / 3));
+	});
+
+	it('Kilowattrel absorbs Electric attacks and Hydration cures status in rain', () => {
+		const [user, foe] = start('Kilowattrel', 'Hydration');
+		user.hp = Math.floor(user.maxhp / 2);
+		const before = user.hp;
+		battle.actions.useMove('thundershock', foe, { target: user });
+		assert(user.hp > before);
+		user.setStatus('brn', foe);
+		assert.equal(user.status, 'brn');
+		battle.field.setWeather('raindance', foe);
+		battle.fieldEvent('Residual');
+		assert.equal(user.status, '');
+	});
+
+	it('Palossand uses Water Compaction and Sand Spit on the same Water hit', () => {
+		const [user, foe] = start('Palossand', 'Sand Spit');
+		battle.actions.useMove('watergun', foe, { target: user });
+		assert.equal(user.boosts.def, 2);
+		assert.equal(battle.field.weather, 'sandstorm');
+	});
+
+	it('Grumpig halves both Fire and Ice attacks with Own Tempo selected', () => {
+		const [user, foe] = start('Grumpig', 'Own Tempo');
+		assert(!user.addVolatile('confusion', foe));
+		for (const move of ['flamethrower', 'icebeam']) {
+			assert.equal(battle.runEvent('ModifySpA', foe, user, Dex.getActiveMove(move), 100), 50);
+		}
+	});
+
+	it('Bombirdier gets one Rocky Payload modifier with Unnerve', () => {
+		const [user, foe] = start('Bombirdier', 'Unnerve');
+		const move = Dex.getActiveMove('rockslide');
+		assert.equal(battle.runEvent('ModifyAtk', user, foe, move, 100), 150);
+		battle.field.terrain = 'mountainterrain';
+		assert.equal(battle.runEvent('ModifyAtk', user, foe, move, 100), 200);
+	});
+
+	it('Flamigo copies dances and hits Ghosts through passive Scrappy', () => {
+		battle = common.createBattle({}, [
+			[{ species: 'Flamigo', ability: 'Dancer', moves: ['splash', 'machpunch'] }],
+			[{ species: 'Gengar', ability: 'No Ability', moves: ['swordsdance', 'splash'] }],
+		]);
+		const user = battle.p1.active[0], foe = battle.p2.active[0];
+		battle.makeChoices('move 1', 'move 1');
+		assert.equal(user.boosts.atk, 2);
+		battle.makeChoices('move 2', 'move 2');
+		assert(foe.hp < foe.maxhp);
+	});
 
 	for (const [species, ability] of [
 		['Milotic', 'Prism Scale'], ['Milotic-Aevian', 'Prism Scale'],

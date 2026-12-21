@@ -3,7 +3,6 @@ const assert = require('assert').strict;
 const { Battle, Dex } = require('../../../dist/sim');
 const { SpeciesPassives } = require('../../../dist/data/species-passives');
 const selected = {
-	luxray: { 0: 'Thunder God', 1: 'Galvanize', H: 'Intimidate' },
 	beautifly: { 0: 'Windy Surge', 1: 'Pastel Sanctuary', H: 'Gale Bloom' },
 	dustox: { 0: 'Night Forager', 1: 'Unaware', H: 'Shield Dust' },
 	pyroar: { 0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall', S: 'Colourless King' },
@@ -56,7 +55,7 @@ describe('Approved Rivalry passive replacements', () => {
 		assert(!mega.passives.includes('rivalry'));
 	});
 	it('retains existing users and excludes distinct battle forms and pre-evolutions', () => {
-		assert.deepEqual(Dex.species.all().filter(s => s.passives.includes('rivalry')).map(s => s.id).sort(), ['beautifly', 'braviary', 'braviaryhisui', 'dustox', 'haxorus', 'luxray', 'mandibuzz', 'mightyena', 'mightyenadeso', 'mightyenagrim', 'nidoking', 'nidoqueen', 'pyroar', 'unfezant', 'unfezantrejuv']);
-		for (const id of ['shinx', 'luxio', 'wurmple', 'silcoon', 'litleo', 'pidove', 'tranquill', 'luxraymega', 'pyroarmega']) assert(!Dex.species.get(id).passives.includes('rivalry'), id);
+		assert.deepEqual(Dex.species.all().filter(s => s.passives.includes('rivalry')).map(s => s.id).sort(), ['beautifly', 'braviary', 'braviaryhisui', 'dustox', 'haxorus', 'mandibuzz', 'mightyena', 'mightyenadeso', 'mightyenagrim', 'nidoking', 'nidoqueen', 'pyroar', 'unfezant', 'unfezantrejuv']);
+		for (const id of ['shinx', 'luxio', 'luxray', 'wurmple', 'silcoon', 'litleo', 'pidove', 'tranquill', 'luxraymega', 'pyroarmega']) assert(!Dex.species.get(id).passives.includes('rivalry'), id);
 	});
 });

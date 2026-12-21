@@ -1138,7 +1138,6 @@ SpeciesPassives.annihilape = Object.freeze(['controlledfury']);
 
 // Approved Rivalry passives; Mega Haxorus retains its separate Twin Fang passive.
 for (const id of [
-	'luxray',
 	'beautifly',
 	'dustox',
 	'pyroar',
@@ -1411,6 +1410,9 @@ for (const [id, passive] of Object.entries({
 	squawkabilly: 'windrider', squawkabillyblue: 'windrider', squawkabillyyellow: 'windrider', squawkabillywhite: 'windrider',
 	watchog: 'frisk', ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'liquidooze',
 	sneasler: 'stickyhold', sneasleraevian: 'stickyhold',
+	greedent: 'gluttony', palossand: 'watercompaction', grumpig: 'thickfat',
+	kilowattrel: 'voltabsorb', pachirisu: 'cheekpouch', raticatealola: 'gluttony',
+	bombirdier: 'rockypayload', luxray: 'intimidate', flamigo: 'scrappy',
 })) {
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);
