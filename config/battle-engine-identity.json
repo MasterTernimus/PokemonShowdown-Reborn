@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "851e89152e14cd9aa1131d3df792e8e2082fef38421d6e233670589073e1c3d9",
-  "packageManifestSHA256": "96fbebf4184c25fc528a00dc50e2f35f40008a57bc4f050f1f37ce0cf6b5f320",
-  "mechanicsSHA256": "3a1636f434122b58a5f0e19f63bb77fd323cdde0cd5f656ddc41afbebe292d30",
+  "packageEngineRevision": "7ab6b78a179d90cd3544721c113589ad3a5551d652783849eb6cb2c5abbf8749",
+  "packageManifestSHA256": "053f2e6658dc6579e3ce3994a0417ff521cb698df2ba6ba588991349e048e8ec",
+  "mechanicsSHA256": "aa2551b87216eb2936a362691e43ffb9542ea3279ebb115e3d94286e3b3201eb",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,7 +11,7 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "1fc8115883582a0544bf65deda059f10695c2f6df0e928302de1b148cee1ccbb"
+      "sha256": "59030b8bc2cfd9bfa48fba6d2a20b298ced5e8bccc5369a109ddfcc9f8c2004e"
     },
     {
       "file": "dist/data/ability-components.js",
@@ -831,7 +831,7 @@
     },
     {
       "file": "dist/data/passive-cleanup-approved.js",
-      "sha256": "7d264064aff6a73a3f47d93779ee4a2dab0ed7bb8dce459c8ea520bb4e8939dc"
+      "sha256": "738e08de0dc89312f585e619a3fa9cdcc66e802af5cd40bb02c43264cedb39d4"
     },
     {
       "file": "dist/data/pearl-hydraulic-approved.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "8bee6d5ef5c4ce6345510fab33ad479e4c0d9de293e28f9c19d3852181c150b9"
+      "sha256": "325c9b1a3a3c4b2e79ecd4a9e6ecdd044f0483d5f850b7e90eb44efa88a34e71"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -971,7 +971,7 @@
     },
     {
       "file": "dist/data/rival-support-descriptions.js",
-      "sha256": "98449288d15553df5248569bd0465f6bfd1b22a6da411d9feba422b1267f190c"
+      "sha256": "fa7da20a368d5ba18d57075f247ef75a5b1d81def4d9c0377a84d2cab4c2e3c7"
     },
     {
       "file": "dist/data/rks-system-memory.js",
@@ -1546,7 +1546,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "e7c61f1c9499c8ac04c289362d6c8201a2f3129f3413ddbf65bef95ae054eebf",
+      "sha256": "48ad56ba481824abb4a4ec2844242fada34b26c9fa9b73e80b408e22165e057c",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
