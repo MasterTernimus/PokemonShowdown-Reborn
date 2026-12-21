@@ -109,7 +109,8 @@ for (const id of [
 	abilityIndicators[id] = '♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.';
 }
 
-const teamwork = 'Switch roles after a hit or hit the same foe with two roles this turn or next for +1 per turn. A loss gives +2.';
+const teamwork = 'Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). ' +
+	'Each once per turn. A loss gives +2.';
 const voicePages = 'Each faint adds 1 page. Drain 1/16 of damage at 1. Take 10% less at 2. At 3, spend all pages to heal 1/8 HP instead of draining.';
 const perfectOutcome = 'At 5 Revisions, hit 25% harder through abilities and screens, heal ⅛ HP and keep 2 Revisions.';
 const points: Record<string, string[]> = {

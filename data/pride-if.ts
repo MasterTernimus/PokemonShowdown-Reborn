@@ -330,7 +330,7 @@ export function smileSwitch(p: Pokemon) {
 	delete p.m.smileFrom;
 	if (!from || !p.hp || !role(p) || from === role(p) || p.ignoringAbility()) return;
 	const bank = smileHistory(p.side);
-	if (bank.swapTurn === p.battle.turn || bank.comboTurn === p.battle.turn) return;
+	if (bank.swapTurn === p.battle.turn) return;
 	bank.swapTurn = p.battle.turn;
 	contribute(p);
 }
@@ -440,7 +440,7 @@ function followUp(user: Pokemon, foe: Pokemon) {
 	if (!hits.some(hit => hit.member === user && hit.foe === foe && hit.turn === turn)) {
 		hits.push({ member: user, role: kind, foe, turn });
 	}
-	if (!partner || bank.comboTurn === turn || bank.swapTurn === turn) return;
+	if (!partner || bank.comboTurn === turn) return;
 	bank.comboTurn = turn;
 	user.battle.add('-message', 'Fallen Smile! ' + user.name + ' followed up on a teammate’s attack!');
 	contribute(user);

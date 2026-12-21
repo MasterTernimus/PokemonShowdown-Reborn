@@ -245,9 +245,9 @@ describe('Family interaction battles', () => {
 				assert.equal(smileHistory(p.side).count, 2);
 				if (!doubles) swap(a);
 				hit(a, q, 'tackle', { multihit: 3, damage: 10 });
-				assert.equal(smileHistory(p.side).count, 4);
+				assert.equal(smileHistory(p.side).count, doubles ? 4 : 5);
 				hit(a, q);
-				assert.equal(smileHistory(p.side).count, 5);
+				assert.equal(smileHistory(p.side).count, doubles ? 5 : 6);
 			});
 			it('rewards healing and curing a real injury without recursively charging off shared recovery', () => {
 				const [p, q, a] = start([mercy, blade], undefined, doubles);
@@ -312,8 +312,10 @@ describe('Family interaction battles', () => {
 		swap(p);
 		assert.equal(smileHistory(p.side).count, 1);
 		hit(p, q);
+		// World in Ashes earns one for the hit and another for following up.
+		assert.equal(smileHistory(p.side).count, 3);
 		swap(a);
-		assert.equal(smileHistory(p.side).count, 2);
+		assert.equal(smileHistory(p.side).count, 3);
 	});
 	it('keeps shared charges and refreshes the single badge on Mega Evolution', () => {
 		const [p, q] = start([mon('World in Ashes', 'Houndoom'), blade]);
@@ -512,7 +514,7 @@ describe('Family interaction battles', () => {
 		hit(p, other);
 		assert.equal(smileHistory(p.side).count, 1);
 	});
-	it('allows a singles revenge follow-up after a KO and never doubles a switch bonus', () => {
+	it('allows a singles revenge follow-up after a KO', () => {
 		const [p, q, a] = start([fate, mercy]);
 		hit(p, q);
 		fall(p, q);
@@ -521,12 +523,29 @@ describe('Family interaction battles', () => {
 		battle.turn++;
 		hit(a, q);
 		assert.equal(smileHistory(p.side).count, 3);
-		battle.destroy();
+	});
+	it('awards a switch and a follow-up independently, each once per turn', () => {
 		const [lead, foe, next] = start([fate, mercy]);
+		const bank = smileHistory(lead.side);
 		hit(lead, foe);
 		swap(next);
-		hit(next, foe);
-		assert.equal(smileHistory(lead.side).count, 1);
+		assert.equal(bank.count, 1);
+		hit(next, foe, 'doublekick');
+		assert.equal(bank.count, 2);
+		swap(lead);
+		hit(lead, foe);
+		assert.equal(bank.count, 2);
+	});
+	it('allows a role switch after a doubles spread follow-up on the same turn', () => {
+		const [lead, foe, partner] = start([fate, mercy, blade], undefined, true);
+		const bank = smileHistory(lead.side);
+		hit(lead, foe, 'swift');
+		hit(partner, foe, 'swift');
+		assert.equal(bank.count, 1);
+		swap(lead.side.pokemon[2]);
+		assert.equal(bank.count, 2);
+		assert.equal(bank.swapTurn, battle.turn);
+		assert.equal(bank.comboTurn, battle.turn);
 	});
 	it('Fallen Smile rewards two active roles focusing the same foe once per turn', () => {
 		const [p, q, a, b] = start([fate, mercy], undefined, true);
