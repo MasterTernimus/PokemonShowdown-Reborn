@@ -11458,7 +11458,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Hisui',
 		types: ['Water', 'Dark'],
 		genderRatio: { M: 0.875, F: 0.125 },
-		baseStats: { hp: 90, atk: 115, def: 80, spa: 100, spd: 65, spe: 85 },
+		baseStats: { hp: 95, atk: 115, def: 90, spa: 100, spd: 75, spe: 85 },
 		abilities: { 0: 'Lightning Rod', 1: 'Blade Mastery', H: 'Swift Swim', S: 'Shogun Stance' },
 		heightm: 1.5,
 		weightkg: 58.2,
@@ -24858,7 +24858,7 @@ Pokedex.golemalola.abilities!['0'] = 'Siege Magnet';
 Pokedex.inteleon.abilities!['1'] = 'Patient Marksman';
 Pokedex.rabsca.abilities!['0'] = 'Cradle Ward';
 Pokedex.sunflora.abilities!['0'] = 'Sun Reserve';
-Pokedex.hatterene.abilities!['1'] = 'Mourning Mist';
+Pokedex.hatterene.abilities!['1'] = 'Silent Reprisal';
 Pokedex.musharna.abilities!['1'] = 'Dream Refuge';
 Pokedex.klinklang.abilities!['0'] = 'Closed Circuit';
 
@@ -25878,7 +25878,7 @@ for (const [ability, users] of [
 	for (const id of users) Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: ability };
 }
 Pokedex.swalot.abilities = { ...Pokedex.swalot.abilities, 1: 'Memory Feast' };
-Pokedex.hatterene.abilities = { ...Pokedex.hatterene.abilities!, H: 'Tinted Lens' };
+Pokedex.hatterene.abilities = { ...Pokedex.hatterene.abilities!, H: 'Mourning Mist' };
 Pokedex.salazzle.abilities = { ...Pokedex.salazzle.abilities!, H: 'Mutable Flesh' };
 
 Pokedex.durant.abilities = { ...Pokedex.durant.abilities!, H: 'Perfect Construction', S: 'Truant' };

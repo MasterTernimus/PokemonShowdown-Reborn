@@ -1094,7 +1094,7 @@ import { NovemberRosterComponents, NovemberAbilityNames } from './november-roste
 Object.assign(AbilityComponents, NovemberRosterComponents);
 AbilityComponents.ironmountain = ['stamina', 'bruteforce'];
 
-AbilityComponents.bewitchingmajesty = ['queenlymajesty'];
+AbilityComponents.bewitchingmajesty = ['queenlymajesty', 'silentreprisal', 'mourningmist'];
 AbilityComponents.solareruption = ['flamebody'];
 
 AbilityComponents.convergence = ['keeneye'];

@@ -25,12 +25,13 @@ describe('Mourning Mist, Heavenly Restriction and Unovan Samurott', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
 	for (const [species, ability, scale, guard, heal] of [
 		['Hatterene', 'Mourning Mist', 1050, 970, 150],
-		['Hatterene-Gmax', 'Bewitching Majesty', 1150, 900, 300],
+		['Hatterene-Gmax', 'Bewitching Majesty', 1150, 810, 300],
 	]) {
 		it(species + ' counts the correct side and heals the active team only once on a double KO', () => {
 			const [user, foe, ally] = start(mon(species, ability), mon(), mon(), true);
 			const damage = (a, b) => battle.runEvent('ModifyDamage', a, b, Dex.getActiveMove('tackle'), 1000);
 			assert.equal(damage(user, foe), 1000);
+			assert.equal(damage(foe, user), species === 'Hatterene-Gmax' ? 900 : 1000);
 			user.hp = ally.hp = 1200;
 			battle.p2.active[1].faint();
 			battle.faintMessages();
@@ -102,7 +103,9 @@ describe('Mourning Mist, Heavenly Restriction and Unovan Samurott', () => {
 			for (const form of ['samurott', 'samurottalt', 'samurotthisui', 'samurotthisuialt']) {
 				const p = Dex.species.get(form);
 				const hisui = form.includes('hisui');
-				assert.equal(p.bst, hisui ? 535 : 560);
+				assert.equal(p.bst, 560);
+				assert.deepEqual(Object.values(p.baseStats), hisui ?
+					[95, 115, 90, 100, 75, 85] : [95, 100, 95, 105, 90, 75]);
 				for (const move of ['lifedew', 'haze']) {
 					const errors = v.validateSet({ species: p.name, ability: 'Shogun Stance', moves: [move] }, {});
 					assert.equal(!!errors, hisui, form + ' ' + move);

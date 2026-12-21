@@ -26,8 +26,8 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 			' Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.',
 	},
 	bewitchingmajesty: {
-		shortDesc: 'Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.',
-		desc: 'Protects its side from priority moves. Sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.',
+		shortDesc: 'Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.',
+		desc: 'Protects its side from priority. Silent Reprisal grants Misaligned Stars and Shared Anguish. Enhanced Mourning Mist sets Misty Aura for 5 turns on entry. Deals 15% more attack damage per fainted ally and takes 10% less per fainted foe, counting up to five each. After a faint, heals the active team by 1/8 max HP once per turn. G-Max Smite hitting an already confused foe can turn this mist into Bewitched Woods for 5 turns and cure one ally’s status, preferring a teammate.',
 	},
 	relentlesshunt: {
 		shortDesc: 'Rough Skin. Low-power attacks gain +1 priority and field power boosts.',

@@ -17,7 +17,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	fossilfrenzy: 'Surviving each opposing attack gives +1 Attack/Speed and confusion. Confusion still hurts.',
 	fallenstar: 'Arrows gain priority at 1/4 HP. Takes 25% less after an arrow or 20% less at half HP.',
 	voidcommand: 'Insomnia + Super Luck; first successful Z-Move gives +1 higher offense.',
-	bewitchingmajesty: 'Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.',
+	bewitchingmajesty: 'Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.',
 	omenedge: 'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.',
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',

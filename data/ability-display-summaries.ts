@@ -1160,7 +1160,7 @@ AbilityDisplaySummaries.silentreprisal = 'Misaligned Stars + Shared Anguish.';
 AbilityDisplaySummaries.ironvise = 'Two hits turn Flash Cannon into Perfect Sphere.';
 AbilityDisplaySummaries.divineintervention = 'Water STAB. A fallen Smile ally triggers team recovery once.';
 AbilityDisplaySummaries.astralwitchcraft = 'Punishes repeated attacks. Status and Hexfire drops build Hex Pressure.';
-AbilityDisplaySummaries.bewitchingmajesty = 'Blocks priority. Misty Aura. +15% damage per fallen ally, −10% per fallen foe. Faints heal allies.';
+AbilityDisplaySummaries.bewitchingmajesty = 'Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.';
 AbilityDisplaySummaries.royalscales = 'Prism Scale + Dragonize.';
 AbilityDisplaySummaries.corrosiveburn = 'Corrosion + Venom Ignition + Mutable Flesh. Fire and Poison hits build Fever.';
 

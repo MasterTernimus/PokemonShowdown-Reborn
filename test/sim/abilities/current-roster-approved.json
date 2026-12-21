@@ -52,7 +52,7 @@
     "dedenne": {"0":"Volt Absorb"},
     "cofagrigus": {"0":"King's Curse"},
     "swalot": {"1":"Memory Feast"},
-    "hatterene": {"1":"Mourning Mist","H":"Tinted Lens"},
+    "hatterene": {"1":"Silent Reprisal","H":"Mourning Mist"},
     "salazzle": {"H":"Mutable Flesh"},
     "umbreon": { "0": "Dark Aura", "H": "Defiant" },
     "umbreonperfect": { "0": "Dark Aura", "H": "Defiant" },
@@ -2129,19 +2129,19 @@
       "spe": 75
     },
     "samurotthisui": {
-      "hp": 90,
+      "hp": 95,
       "atk": 115,
-      "def": 80,
+      "def": 90,
       "spa": 100,
-      "spd": 65,
+      "spd": 75,
       "spe": 85
     },
     "samurotthisuialt": {
-      "hp": 90,
+      "hp": 95,
       "atk": 115,
-      "def": 80,
+      "def": 90,
       "spa": 100,
-      "spd": 65,
+      "spd": 75,
       "spe": 85
     },
     "chesnaught": {

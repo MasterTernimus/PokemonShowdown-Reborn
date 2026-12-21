@@ -27416,6 +27416,20 @@ installSpiritContracts(Abilities);
 import { archbishopAbilities, addArchbishopText } from './archbishop-abilities';
 Object.assign(Abilities, archbishopAbilities);
 composeSelectedAbility(Abilities, 'silentreprisal', AbilityComponents.silentreprisal, true);
+// Majesty implements the stronger mist itself. Keep both entry and damage callbacks
+// without also applying the base version's aura, healing or faint multipliers.
+const majesty = Abilities.bewitchingmajesty;
+Abilities.bewitchingmajesty = {
+	...Abilities.silentreprisal, ...majesty,
+	onStart(holder) {
+		majesty.onStart!.call(this, holder);
+		Abilities.silentreprisal.onStart!.call(this, holder);
+	},
+	onSourceModifyDamage(damage, source, target, move) {
+		Abilities.silentreprisal.onSourceModifyDamage!.call(this, damage, source, target, move);
+		majesty.onSourceModifyDamage!.call(this, damage, source, target, move);
+	},
+};
 Abilities.prismscale = { ...Abilities.mutableflesh, ...Abilities.prismscale };
 Abilities.mimecraft = { ...Abilities.technician, ...Abilities.mimecraft };
 Abilities.holycow = { ...Abilities.thickfat, ...Abilities.holycow };
