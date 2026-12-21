@@ -885,7 +885,6 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 	extend(abilities.omenedge, abilities.bloodstainedsmile);
 	abilities.witchbeasttamer = { ...tamer };
 	extend(abilities.witchbeasttamer, abilities.unnerve);
-	extend(abilities.witchbeasttamer, abilities.pressure);
 	extend(abilities.froststalker, abilities.witchbeasttamer);
 	for (const [id, entry] of Object.entries(abilities)) {
 		if (!role(id)) continue;

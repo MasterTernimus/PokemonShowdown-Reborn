@@ -26047,7 +26047,7 @@ for (const [id, slot, ability] of [
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, [slot]: ability };
 }
 
-// Family roles occupy ordinary slots. Keep both displaced signature abilities available as events.
+// Original family lineups before event selection. Keep displaced signature abilities available.
 for (const [id, slot, ability] of [
 	['heatmor', '1', 'World in Ashes'], ['aromatisse', '1', 'False Memories'],
 	['shiftry', '1', 'Merchant of Death'], ['xatu', '0', 'Predestined End'],
@@ -26091,3 +26091,134 @@ Pokedex.minun.abilities = { 0: 'Negative Circuit', 1: 'Lightning Rod', H: 'Symbi
 Pokedex.volbeat.abilities = { 0: 'Battery', 1: 'Signal Light', H: 'Prankster' };
 Pokedex.illumise.abilities = { 0: 'Guiding Beacon', 1: 'Tinted Lens', H: 'Prankster' };
 Pokedex.carbink.abilities = { 0: 'Arcane Chamber', 1: 'Sturdy', H: 'Filter' };
+
+// Keep the regular and hidden slots usable without joining a family. Preserve pre-existing events.
+type FamilyChoices = Partial<Record<'0' | '1' | 'H' | 'event', string>>;
+const familyChoices: Record<string, FamilyChoices> = {
+	absol: { 0: 'Intimidate' },
+	accelgor: { H: 'Unburden' },
+	alakazam: { 0: 'Synchronize' },
+	alakazamalt: { 0: 'Synchronize' },
+	altaria: { H: 'Cloud Nine' },
+	ariados: { 1: 'Compound Eyes' },
+	aromatisse: { 1: 'Healer' },
+	audino: { 0: 'Healer' },
+	aurorus: { 1: 'Solid Rock' },
+	banette: { 0: 'Insomnia', 1: 'Infiltrator' },
+	beheeyem: { 0: 'Synchronize' },
+	bronzong: { 1: 'Heavy Metal' },
+	chandelure: { 1: 'Flame Body', H: 'Levitate' },
+	cinccino: { event: 'Loyal Attendant' },
+	cinccinodeso: { event: 'Loyal Attendant' },
+	claydol: { H: 'Clear Body' },
+	clefable: { 0: 'Competitive' },
+	cryogonal: { 0: 'Slush Rush' },
+	cursola: { 0: 'Weak Armor' },
+	delcatty: { 1: 'Fluffy', H: 'Normalize' },
+	delibird: { H: 'Hustle' },
+	delphox: { H: 'Flame Body' },
+	drapion: { 1: 'Unnerve' },
+	dusknoir: { H: 'Frisk' },
+	empoleon: { 1: 'Defiant' },
+	espeon: { 1: 'Synchronize' },
+	froslass: { 1: 'Snow Warning', H: 'Competitive' },
+	frosmoth: { 0: 'Shield Dust' },
+	furret: { H: 'Frisk' },
+	gliscor: { 1: 'Infiltrator' },
+	gliscoralt: { 1: 'Infiltrator' },
+	golduck: { H: 'Competitive' },
+	gothitelle: { H: 'Frisk' },
+	gothorita: { 0: 'Frisk' },
+	gourgeist: { 0: 'Frisk' },
+	gourgeistlarge: { 0: 'Frisk' },
+	gourgeistsmall: { 0: 'Frisk' },
+	gourgeistsuper: { 0: 'Frisk' },
+	greedent: { H: 'Gluttony' },
+	greninja: { H: 'Swift Swim' },
+	grumpig: { H: 'Gluttony' },
+	heatmor: { 1: 'Gluttony' },
+	hitmontop: { 0: 'Limber' },
+	honchkrow: { 0: 'Super Luck', H: 'Insomnia' },
+	houndoom: { H: 'Solar Power' },
+	houndoomvoid: { H: 'Solar Power' },
+	hypno: { H: 'Inner Focus' },
+	indeedee: { event: 'Loyal Attendant' },
+	indeedeef: { 0: 'Telepathy' },
+	kabutops: { event: 'Bloodstained Smile' },
+	kingambit: { H: 'Inner Focus' },
+	krookodile: { event: 'Colourless King' },
+	lapras: { H: 'Thick Fat' },
+	laprasazzy: { H: 'Thick Fat' },
+	liepard: { 1: 'Pickpocket' },
+	lokix: { 1: 'Unnerve' },
+	lopunny: { H: 'Scrappy' },
+	maushold: { event: 'Loyal Attendant' },
+	mausholdfour: { event: 'Loyal Attendant' },
+	meowsticf: { 0: 'Prankster' },
+	mightyena: { H: 'Quick Feet' },
+	mightyenadeso: { H: 'Quick Feet' },
+	mightyenagrim: { H: 'Quick Feet' },
+	mimikyu: { 0: 'Unnerve' },
+	mimikyubusted: { 0: 'Unnerve' },
+	mudsdale: { 1: 'Own Tempo' },
+	ninetalesalola: { 0: 'Competitive', 1: 'Clear Body' },
+	ninjask: { H: 'Infiltrator' },
+	noctowl: { H: 'Tinted Lens' },
+	oranguru: { H: 'Symbiosis' },
+	palossand: { 1: 'Sand Force' },
+	pangoro: { 1: 'Iron Fist' },
+	persian: { 0: 'Unnerve', 1: 'Adaptability' },
+	persianalola: { 1: 'Technician' },
+	polteageist: { 1: 'Weak Armor' },
+	porygonz: { H: 'Analytic' },
+	purugly: { H: 'Vital Spirit' },
+	pyroar: { event: 'Colourless King' },
+	sandslash: { H: 'Sand Force' },
+	sandslashalt: { H: 'Sand Force' },
+	scolipede: { 1: 'Swarm' },
+	scolipedeazzy: { 1: 'Swarm' },
+	scyther: { 1: 'Hyper Cutter' },
+	seviper: { 0: 'Infiltrator' },
+	shiftry: { 1: 'Pickpocket' },
+	silvally: { H: 'Clear Body' },
+	sirfetchd: { 0: 'Sharpness' },
+	skuntank: { H: 'Unnerve' },
+	slowkinggalar: { 0: 'Oblivious', 1: 'Cloud Nine' },
+	sneasler: { 0: 'Unburden', 1: 'Poison Touch' },
+	spiritomb: { 1: 'Unnerve', H: 'Infiltrator' },
+	swanna: { H: 'Competitive' },
+	talonflame: { H: 'Infiltrator' },
+	thievul: { 0: 'Unburden', 1: 'Strong Jaw' },
+	trevenant: { 1: 'Frisk' },
+	tyranitar: { event: 'Colourless King' },
+	tyrantrum: { 1: 'Strong Jaw' },
+	ursaring: { 1: 'Unnerve' },
+	vanilluxe: { 0: 'Weak Armor' },
+	vespiquen: { 0: 'Pressure' },
+	watchog: { H: 'Analytic' },
+	weavile: { H: 'Pickpocket' },
+	wigglytuff: { 1: 'Competitive' },
+	wobbuffet: { 1: 'Oblivious' },
+	wyrdeer: { H: 'Sap Sipper' },
+	xatu: { 0: 'Synchronize', 1: 'Tinted Lens' },
+	zangoose: { 0: 'Quick Feet' },
+	zoroark: { H: 'Unnerve' },
+	zoroarkhisui: { 1: 'Infiltrator' },
+};
+for (const [id, species] of Object.entries(Pokedex)) {
+	const changes = familyChoices[species.baseSpecies === 'Silvally' ? 'silvally' : id];
+	if (!changes) continue;
+	const abilities = { ...species.abilities! };
+	for (const slot of ['0', '1', 'H', 'event'] as const) {
+		const replacement = changes[slot];
+		if (!replacement) continue;
+		const event = slot === 'event' ? replacement : abilities[slot];
+		if (slot !== 'event') abilities[slot] = replacement;
+		// Kabutops takes over Bloodstained Smile from Sneasler.
+		if (id === 'sneasler' && event === 'Bloodstained Smile') continue;
+		const open = (['S', 'E', 'F', 'G'] as const).find(key => !abilities[key]);
+		if (!event || !open) throw new Error(`Invalid family ability migration for ${id} (${slot})`);
+		abilities[open] = event;
+	}
+	species.abilities = abilities;
+}

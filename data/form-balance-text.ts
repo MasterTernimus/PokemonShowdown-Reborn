@@ -3,7 +3,7 @@ export const formSummaries: Record<string, string> = {
 	mimecraft: 'Technician. Priority screens heal the weakest ally once per entry.',
 	holycow: 'Thick Fat. Two charges let the next hit set Holy. Milk Drink can cure status.',
 	steelwingescort: 'Pressure + Sworn Duty. U-turn shields the replacement from hazards.',
-	witchbeasttamer: 'Pressure + Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.',
+	witchbeasttamer: 'Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.',
 	frozenpromise: 'Ice Body. First hit deals 25% less. Ice and Fairy hits build toward hail.',
 	endlesspursuit: 'Misaligned Stars + Sturdy. A Sturdy save grants two Revisions. Upgrades counters.',
 	prismscale: 'Friend Guard + Swift Swim + Mutable Flesh.',
@@ -49,9 +49,7 @@ export function applyFormText(table: Record<Lowercase<string>, { shortDesc?: str
 	revise('mimecraft', d => 'Technician boosts attacks of 60 power or less by 50%. ' + d);
 	revise('prismscale', d => d + ' Mutable Flesh cures status and heals 1/4 HP after surviving a super-effective hit once per entry, ' +
 		'then halves damage from that type until switching.');
-	for (const id of ['witchbeasttamer', 'steelwingescort', 'froststalker']) {
-		revise(id, d => 'Pressure lowers opposing defenses on entry and drains extra PP. ' + d);
-	}
+	revise('steelwingescort', d => 'Pressure lowers opposing defenses on entry and drains extra PP. ' + d);
 	revise('endlesspursuit', d => 'Includes Misaligned Stars against repeated attacks. ' + d);
 	for (const id of ['frozenpromise', 'auroradomain']) {
 		revise(id, d => 'Ice Body restores HP in hail and can frostbite on contact. ' + d);

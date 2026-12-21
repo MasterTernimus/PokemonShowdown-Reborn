@@ -31,7 +31,7 @@ export const PrideSignatures = {
 	houndoom: fire, houndoomvoid: fire,
 	houndoommega: { ...fire, ability: 'hellfireeclipse' }, houndoomvoidmega: { ...fire, ability: 'hellfireeclipse' },
 	chandelure: fire, chandeluremega: { ...fire, ability: 'soulcremation' },
-	sneasler: slice, banette: slice, seviper: slice, absol: slice,
+	kabutops: slice, banette: slice, seviper: slice, absol: slice,
 	sevipermega: { ...slice, ability: 'sirius' }, absolmegaz: { ...slice, ability: 'omenedge' },
 	weavile: pack, weavilemega: { ...pack, ability: 'froststalker' },
 	thievul: pack, honchkrow: pack, persianalola: pack, vespiquen: pack,
@@ -63,11 +63,12 @@ export const StarSignatures = {
 export const CourtSignatures: Record<string, typeof identity> = {};
 for (const [ability, base, name, species] of [
 	['colourlessking', 'snarl', 'Purge Order',
-		'tyrantrum thievul mightyena mightyenadeso mightyenagrim kingambit honchkrow'],
+		'tyrantrum thievul mightyena mightyenadeso mightyenagrim kingambit honchkrow pyroar krookodile tyranitar'],
 	['azureflash', 'nightslash', 'Azure Sever',
 		'scyther ninjask samurotthisui samurotthisuialt doublade zangoose'],
 	['shadowretainer', 'uturn', 'Shadow Passage', 'greninja accelgor zoroark lokix sneasler'],
-	['loyalattendant', 'fakeout', 'Fierce Devotion', 'lopunny purugly skuntank watchog furret'],
+	['loyalattendant', 'fakeout', 'Fierce Devotion',
+		'lopunny purugly skuntank watchog furret indeedee cinccino cinccinodeso maushold mausholdfour'],
 	['uncheckedassault', 'fakeout', 'Fierce Devotion', 'lopunnymega'],
 ]) {
 	for (const id of species.split(' ')) CourtSignatures[id] = { ability, base, name };

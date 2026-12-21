@@ -1159,7 +1159,7 @@ for (const id of ['argentdevotion']) AbilityComponents[id].push('skyfold');
 AbilityComponents.merchantofdeath = ['frisk'];
 AbilityComponents.worldinashes = ['infiltrator'];
 AbilityComponents.bloodstainedsmile = ['superluck'];
-AbilityComponents.witchbeasttamer = ['unnerve', 'pressure'];
+AbilityComponents.witchbeasttamer = ['unnerve'];
 AbilityComponents.soulcremation.push('worldinashes');
 AbilityComponents.hellfireeclipse.push('worldinashes');
 AbilityComponents.sirius.push('bloodstainedsmile');
