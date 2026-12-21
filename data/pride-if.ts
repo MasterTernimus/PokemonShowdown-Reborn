@@ -907,15 +907,15 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 		['astralwitchcraft', 'Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.',
 			'Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2.'],
 		['soulcremation', 'Soul Siphon + Flame Body + World in Ashes.',
-			'Absorb Fire. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn.'],
+			'Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn.'],
 		['hellfireeclipse', 'Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.',
-			'Fire and Dark hits block healing for 2 turns and can burn. Sun gives +1 Obsession on your first hit each turn. Void also gets this on New World.'],
+			'Fire and Dark hits block healing for 2 turns and can burn. Sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World.'],
 		['sirius', 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.',
 			'Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block.'],
 		['omenedge', 'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.',
-			'Target the lower defense. After 2 qualifying hits, the next one applies Embargo and queues a 60-power Steel attack. Fainting strengthens pending omens.'],
+			'Target the lower defense. After 2 qualifying hits, the next one applies Embargo for two turns and queues a 60-power Steel attack. Fainting strengthens pending omens.'],
 		['froststalker', 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.',
-			'Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, the next attack adds a 50-power Dark hit that blocks healing for 3 turns.'],
+			'Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns.'],
 	] as const) {
 		const entry = entries[id];
 		if (!entry?.shortDesc) continue;
