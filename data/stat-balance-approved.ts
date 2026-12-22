@@ -275,7 +275,7 @@ export const SpeedAdjustments: Record<string, Partial<StatsTable>> = {
 	marowak: { spe: 55 },
 	marowakalola: { spe: 55 },
 	sunflora: { atk: 65, spe: 40 },
-	druddigon: { spe: 57 },
+	druddigon: { spa: 65, spe: 57 },
 	machamp: { spe: 63 },
 	rabsca: { spe: 53 },
 	bombirdier: { spe: 89 },

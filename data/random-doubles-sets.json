@@ -1194,8 +1194,8 @@
             },
             {
                 "role": "Doubles Wallbreaker",
-                "movepool": ["Brave Bird", "Drill Run", "Foul Play", "Ice Shard", "Ice Spinner"],
-                "teraTypes": ["Dark", "Flying", "Ground", "Ice"]
+                "movepool": ["Brave Bird", "Brick Break", "Foul Play", "Ice Shard", "Ice Spinner"],
+                "teraTypes": ["Dark", "Flying", "Fighting", "Ice"]
             }
         ]
     },

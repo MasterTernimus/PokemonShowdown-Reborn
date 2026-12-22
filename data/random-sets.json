@@ -1354,8 +1354,8 @@
         "sets": [
             {
                 "role": "Wallbreaker",
-                "movepool": ["Brave Bird", "Drill Run", "Ice Shard", "Ice Spinner"],
-                "teraTypes": ["Flying", "Ground", "Ice"]
+                "movepool": ["Brave Bird", "Brick Break", "Ice Shard", "Ice Spinner"],
+                "teraTypes": ["Flying", "Fighting", "Ice"]
             },
             {
                 "role": "Fast Support",
