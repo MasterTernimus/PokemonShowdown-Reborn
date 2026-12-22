@@ -217,7 +217,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		hit('watergun', foe, holder);
 		assert.equal(holder.hp, 1600 - first);
 	});
-	it('Razor Plume charges once per foe, banks through switches and still heals at the Spikes cap', () => {
+	it('Razor Plume charges once per foe, banks through switches and grants no payoff heal at the Spikes cap', () => {
 		setup('Golden Talons', false, 'Skarmory-Mega');
 		hit('tackle');
 		assert(!holder.volatiles.razorplumecharge);
@@ -232,7 +232,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		for (let i = 0; i < 3; i++) foe.side.addSideCondition('spikes', holder);
 		holder.hp = 1000;
 		hit('steelwing');
-		assert.equal(holder.hp, 1300);
+		assert.equal(holder.hp, 1000);
 		assert.equal(foe.side.sideConditions.spikes.layers, 3);
 		assert(!holder.volatiles.razorplumeready);
 	});

@@ -104,7 +104,9 @@ for (let stage = 1; stage <= 5; stage++) {
 		`Flower Garden stage ${stage}/5. ${effects[stage - 1]}`,
 		eternalFlowerGardenNote(stage),
 		'Starting rain or sun with a Pressure payoff grows the garden once, up to stage 5. Ongoing weather adds no stages.',
-		`Wisteria Maelstrom and Swarm Snare gain an extra ${stage < 3 ? 1.1 : stage === 3 ? 1.2 : 1.5}x power, including G-Max attacks based on them.`,
+		stage >= 4 ?
+			'Wisteria Maelstrom gains an extra 1.5x power and Swarm Snare gains 1.25x. Both bonuses carry over to G-Max attacks.' :
+			`Wisteria Maelstrom and Swarm Snare gain an extra ${stage < 3 ? 1.1 : 1.2}x power, including G-Max attacks based on them.`,
 		`Growth raises Attack and Sp. Atk by ${stage < 3 ? 2 : 3} stages and advances the garden. ${stage > 1 ? 'Cut, X-Scissor and Breaking Swipe lower it one stage.' : 'Cut, X-Scissor and Breaking Swipe cannot lower it further.'} ${stage >= 3 ? 'Ignition starts Burning Terrain. Each turn burning costs one stage until the garden returns at stage 1 or is doused.' : 'This stage cannot ignite.'} Auras are rejected.`,
 	];
 }

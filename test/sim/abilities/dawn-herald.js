@@ -78,9 +78,11 @@ describe('Dawn Herald', () => {
 		assert(!user.volatiles.daybreakready && !user.volatiles.daybreakcharge);
 	});
 	for (const weather of ['raindance', 'sandstorm', 'hail']) {
-		it('accelerates against ' + weather + ' and grows Flower Garden once on release', () => {
+		it('earns one charge per foe in ' + weather + ' and grows Flower Garden once on release', () => {
 			const [user, , foe] = setup();
 			battle.field.setWeather(weather, foe);
+			hit(user, foe, 'bugbite');
+			assert(user.volatiles.daybreakcharge && !user.volatiles.daybreakready);
 			hit(user, foe, 'bugbite');
 			assert(user.volatiles.daybreakready);
 			battle.field.setTerrain('flowergarden1', foe);
@@ -94,6 +96,7 @@ describe('Dawn Herald', () => {
 		const [user, , foe] = setup();
 		foe.setAbility('Primordial Sea');
 		battle.field.setWeather('primordialsea', foe);
+		hit(user, foe, 'bugbite');
 		hit(user, foe, 'bugbite');
 		hit(user, foe, 'bugbite');
 		assert.equal(battle.field.weather, 'primordialsea');

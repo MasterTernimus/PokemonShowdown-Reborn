@@ -183,7 +183,7 @@ describe('Draft utility and sound balance', () => {
 		play('move stickyweb');
 		assert.equal(p.hp, hp);
 	});
-	it('banks Pincer and relays a ready U-turn heal to the incoming ally', () => {
+	it('releases Pincer on U-turn without healing either teammate', () => {
 		const [p] = start([set('Drapion', 'Crushing Venom', ['Poison Sting', 'U-turn']), set('Chansey')]);
 		const ally = p.side.pokemon[1];
 		ally.hp -= 150;
@@ -198,7 +198,7 @@ describe('Draft utility and sound balance', () => {
 		assert.equal(battle.p2.active[0].boosts.def, -1);
 		assert.equal(battle.p2.active[0].boosts.spe, -1);
 		play('switch 2', '');
-		assert.equal(ally.hp, hp + Math.floor(ally.baseMaxhp / 8));
+		assert.equal(ally.hp, hp);
 		assert.equal(p.hp, p.maxhp - 60);
 	});
 	it('grants Toxic Guard only for a new hazard and cuts damage once', () => {

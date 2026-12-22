@@ -48,13 +48,6 @@ export const DraftConditions: ConditionDataTable = {
 	winterguard: guard('Winter Guard', 0.75),
 	toxicguard: guard('Toxic Guard', 0.8),
 	webguard: guard('Web Guard', 0.75),
-	pincerrelay: {
-		name: 'Pincer Relay', duration: 1,
-		onSwitchIn(target) {
-			target.side.removeSlotCondition(target, 'pincerrelay');
-			this.heal(target.baseMaxhp / 8, target, this.effectState.source, this.dex.abilities.get('crushingvenom'));
-		},
-	},
 };
 
 function partner(user: Pokemon) {

@@ -5226,7 +5226,7 @@ AbilitiesText.railsight = {
 AbilitiesText.dawnherald = {
 	name: 'Dawn Herald',
 	desc: 'On entry, summons sun for 5 turns (8 with Heat Rock).',
-	shortDesc: 'Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.',
+	shortDesc: 'Drought. Daybreak charges once per foe hit by Fire or Bug moves. Restores sun or heals in sun.',
 };
 
 AbilitiesText.venomignition = {

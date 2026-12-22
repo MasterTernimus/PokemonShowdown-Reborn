@@ -82,7 +82,8 @@ function flowerGardenStage(stage: number): TerrainData {
 				const gmax = move.isMax && (move.id.startsWith('gmax') || source.species.id.includes('gmax'));
 				const signature = gmax ? move.baseMove : move.id;
 				if (signature === 'wisteriamaelstrom' || signature === 'swarmsnare') {
-					modifier *= adaptiveFieldMultiplier(this, source, target, stage < 3 ? 1.1 : stage === 3 ? 1.2 : 1.5);
+					const lateBonus = signature === 'swarmsnare' ? 1.25 : 1.5;
+					modifier *= adaptiveFieldMultiplier(this, source, target, stage < 3 ? 1.1 : stage === 3 ? 1.2 : lateBonus);
 				}
 				if (stage >= 2 && move.id === 'cut') modifier *= adaptiveFieldMultiplier(this, source, target, target.hasType('Grass') ? 2 : 1.5);
 				if (stage >= 3 && ['fleurcannon', 'flowertrick', 'petalblizzard', 'petaldance', 'springtidestorm'].includes(move.id)) {

@@ -1,5 +1,6 @@
 /** Approved October 31 field/Aura additions; baseline behavior remains available off-field. */
-const gardenPower = ' Flower Garden grants extra power at stages 1-2 (1.1x), 3 (1.2x) and 4-5 (1.5x), even as a G-Max source.';
+const gardenPower = (lateBonus: number) =>
+	` Flower Garden grants extra power at stages 1-2 (1.1x), 3 (1.2x) and 4-5 (${lateBonus}x), even as a G-Max source.`;
 export const YangBonusDescriptions: Record<string, string> = {
 	kaboom:
 		'Electric Field/Aura, Factory or Short Circuit: no recoil; opposing HP damage breaks the target side’s Reflect, Light Screen and Aurora Veil.',
@@ -45,13 +46,13 @@ export const YangBonusDescriptions: Record<string, string> = {
 	airstreamassault:
 		'A hit starts 3 turns of Strong Winds on Mountain, Snowy Mountain, Volcanic Top or Sky Field. On Mountain and Snowy Mountain it also starts 3 turns of Tailwind and frees the user from binding on direct HP damage. Existing timers stay unchanged.',
 	wisteriamaelstrom:
-		'Flower Garden: opposing HP damage also heals active allied Grass/Bug Pokémon by 1/16 maximum HP, or 1/8 if the attack began at stage 5, once per use.' + gardenPower,
+		'Flower Garden: opposing HP damage also heals active allied Grass/Bug Pokémon by 1/16 maximum HP, or 1/8 if the attack began at stage 5, once per use.' + gardenPower(1.5),
 	deiludicium:
 		'Holy or Rainbow Aura: opposing HP damage clears the user’s negative Attack/Sp. Atk stages. Holy also heals 1/8 maximum HP, once per use.',
 	nostraswish:
 		'When its Wish restores HP on Starlight or New World, it also cures the recipient’s major status and confusion. Checks the field when healing resolves; no extra attack multiplier.',
 	swarmsnare:
-		'Forest or Flower Garden: new binds last 3 turns without refreshing. While the source remains active and alive, it heals half the actual residual HP damage this bind inflicts on these fields.' + gardenPower,
+		'Forest or Flower Garden: new binds last 3 turns without refreshing. While the source remains active and alive, it heals half the actual residual HP damage this bind inflicts on these fields.' + gardenPower(1.25),
 };
 export function describeYangBonuses(text: Record<string, { desc: string, shortDesc: string }>) {
 	for (const [id, rule] of Object.entries(YangBonusDescriptions)) {

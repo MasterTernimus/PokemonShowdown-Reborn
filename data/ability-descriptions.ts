@@ -2939,7 +2939,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 	},
 	dawnherald: {
 		desc: 'On entry, summons sun for 5 turns (8 with Heat Rock).',
-		shortDesc: 'Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.',
+		shortDesc: 'Drought. Daybreak charges once per foe hit by Fire or Bug moves. Restores sun or heals in sun.',
 	},
 	transfixinggaze: {
 		desc: 'Frisk: removes opposing Illusions, reveals their held items, and each revealed item holder has a 30% chance of Embargo. While it remains active with its ability functioning, opposing moves cannot switch their user out. The first pivot it stops each entry is also Disabled through the following turn. Manual, forced and item-triggered switches still work.',

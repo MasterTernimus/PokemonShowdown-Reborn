@@ -325,7 +325,9 @@ const gardenAbilities = (stage: number) => [
 	...(stage >= 4 ? ['Chlorophyll doubles Speed without sunlight.'] : []),
 ];
 const gardenMoves = (stage: number) => [
-	`Wisteria Maelstrom and Swarm Snare gain an extra ${stage < 3 ? 1.1 : stage === 3 ? 1.2 : 1.5}x power, including G-Max attacks based on them.`,
+	stage >= 4 ?
+		'Wisteria Maelstrom gains an extra 1.5x power and Swarm Snare gains 1.25x. Both bonuses carry over to G-Max attacks.' :
+		`Wisteria Maelstrom and Swarm Snare gain an extra ${stage < 3 ? 1.1 : 1.2}x power, including G-Max attacks based on them.`,
 	'Rototiller gives +2 Attack and Sp. Atk to the user and all grounded Grass types.',
 	`Growth gives +${stage >= 3 ? 3 : 2} Attack and Sp. Atk. Ingrain heals 1/${stage >= 4 ? 4 : stage >= 2 ? 8 : 16} maximum HP each turn.`,
 	stage === 1 ? 'Flower Shield gives Grass types +1 Defense.' :

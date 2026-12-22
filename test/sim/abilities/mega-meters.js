@@ -127,13 +127,13 @@ describe('Mega Pressure cycles', () => {
 				break;
 			case 'goldentalons':
 				assert.equal(user.lastMoveUsed.name, 'Gilded Wing');
-				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
+				assert.equal(user.hp, hp);
 				assert.equal(foe.side.sideConditions.spikes.layers, 1); break;
 			case 'sunsovereign':
 				assert(!sides.stealthrock);
-				assert.equal(sides.lightscreen.duration, 3); break;
+				assert(!sides.lightscreen); break;
 			case 'siegelauncher':
-				assert.equal(foe.boosts.spd, -1);
+				assert.equal(foe.boosts.spd, 0);
 				for (const screen of ['reflect', 'lightscreen', 'auroraveil']) assert(!foe.side.sideConditions[screen]);
 				break;
 			case 'toxicbloom':
@@ -165,17 +165,17 @@ describe('Mega Pressure cycles', () => {
 				assert.equal(sides.reflect.duration, 3);
 				assert.equal(user.boosts.atk, 0); assert.equal(user.boosts.spa, 1); break;
 			case 'deepbore':
-				assert.equal(sides.reflect.duration, 3); assert.equal(foe.boosts.spe, -1); break;
+				assert.equal(sides.reflect.duration, 3); assert.equal(foe.boosts.spe, 0); break;
 			case 'corrosiveburn':
 				assert.equal(foe.status, 'tox');
 				hit(move); hit(move);
 				user.hp = hp;
 				hit(move);
 				assert.equal(foe.volatiles.healblock.duration, 3);
-				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 6)); break;
+				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
 			case 'crushingvenom':
 				assert.equal(foe.boosts.spe, -1); assert.equal(foe.boosts.def, -1);
-				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
+				assert.equal(user.hp, hp); break;
 			case 'perfectform':
 				assert(user.volatiles.laserfocus);
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
@@ -351,17 +351,18 @@ describe('Mega Pressure cycles', () => {
 		assert(user.volatiles.breachready);
 		foe.removeVolatile('protect');
 		hit('watergun');
-		assert.equal(foe.boosts.spd, -1);
+		assert.equal(foe.boosts.spd, 0);
 		assert(!user.volatiles.breachready);
 	});
 	for (const immune of [true, false]) {
-		it('Wild Bloom weakens a ' + (immune ? 'poison-immune' : 'statused') + ' foe without replacing status', () => {
+		it('Wild Bloom leaves the offenses of a ' + (immune ? 'poison-immune' : 'statused') + ' foe unchanged', () => {
 			setup('Venusaur-Mega', 'Virulence', 'vinewhip');
 			if (immune) foe.setType('Steel');
 			else foe.setStatus('par');
 			foe.setBoost({ spa: 2 });
 			hit('vinewhip'); hit('vinewhip'); hit('vinewhip');
-			assert.equal(foe.boosts.spa, 1);
+			assert.equal(foe.boosts.spa, 2);
+			assert.equal(foe.boosts.atk, 0);
 			assert.equal(foe.status, immune ? '' : 'par');
 			assert(!user.volatiles.wildbloomready);
 		});

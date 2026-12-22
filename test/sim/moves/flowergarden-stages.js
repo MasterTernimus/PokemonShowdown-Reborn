@@ -82,11 +82,11 @@ describe('Flower Garden stage effects and transitions', () => {
 			for (const p of pair) assert.equal(damage(p), 100);
 		});
 	});
-	for (const [signature, ordinary, gmax, typePower] of [
-		['wisteriamaelstrom', 'energyball', 'gmaxvinelash', [1, 1.1, 1.3, 1.5, 2]],
-		['swarmsnare', 'bugbuzz', 'gmaxbefuddle', [1, 1, 1.5, 2, 2]],
+	for (const [signature, ordinary, gmax, typePower, lateBonus] of [
+		['wisteriamaelstrom', 'energyball', 'gmaxvinelash', [1, 1.1, 1.3, 1.5, 2], 1.5],
+		['swarmsnare', 'bugbuzz', 'gmaxbefuddle', [1, 1, 1.5, 2, 2], 1.25],
 	]) {
-		for (const [index, extra] of [1.1, 1.1, 1.2, 1.5, 1.5].entries()) {
+		for (const [index, extra] of [1.1, 1.1, 1.2, lateBonus, lateBonus].entries()) {
 			it(`Stage ${index + 1} stacks ${signature} power once, including its own G-Max conversion`, () => {
 				const [p, q] = setup(index + 1, signature);
 				const power = move => battle.runEvent('BasePower', p, q, move, 100);

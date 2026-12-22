@@ -483,7 +483,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'Ghost HP hits drain 25%; halves foe healing and takes prevented HP (combined cap 1/8 per turn).',
 	primevalhunger:
 		'Stockpile every 2 eligible turns; drain hits and new seeds block healing and lower a positive attacking stage.',
-	dawnherald: 'Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.',
+	dawnherald: 'Drought. Daybreak charges once per foe hit by Fire or Bug moves. Restores sun or heals in sun.',
 	transfixinggaze: 'Opposing moves cannot pivot while it stays active.',
 	freshplumage:
 		'First Flying attack has 1.2x power; successful Roost restores the charge once per entry.',

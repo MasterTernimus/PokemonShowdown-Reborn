@@ -5,15 +5,15 @@ import { PressureSignatures } from './pressure-signatures';
 // Ability, eligible form, meter, qualifying attacks, payoff.
 export const megaMeters = [
 	['dawnherald', 'volcarona', 'Daybreak', 'Fire or Bug',
-		'Rival weather fills both charges. Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.'],
+		'Restore sun or heal 1/8 HP in sun. Blocked weather changes keep Daybreak ready.'],
 	['goldentalons', 'skarmorymega', 'Razor Plume', 'Steel, Flying or slicing',
-		'Scatter one layer of Spikes on the target’s side and heal 1/8 HP even if Spikes are full.'],
+		'Scatter one layer of Spikes on the target’s side.'],
 	['sunsovereign', 'charizardmegay', 'Suncrest', 'Fire or Flying',
-		'Clear Stealth Rock from your side and set Light Screen for 3 turns.'],
+		'Clear Stealth Rock from your side.'],
 	['siegelauncher', 'blastoisemega', 'Breach', 'Water, pulse or bullet',
-		'After damage, break Reflect, Light Screen and Aurora Veil on the target’s side and lower its Sp. Def by 1.'],
+		'After damage, break Reflect, Light Screen and Aurora Veil on the target’s side.'],
 	['toxicbloom', 'venusaurmega', 'Wild Bloom', 'Grass or Poison',
-		'Poison one surviving foe. If it already has a status or cannot be poisoned, lower its higher attacking stat by 1.'],
+		'Poison one surviving foe if possible.'],
 	['monarchofice', 'empoleonmegax', 'Ice Crown', 'Water, Steel or Ice',
 		'Recover 1/8 HP and start 3 turns of hail unless it is already hailing.'],
 	['emperorsresolve', 'empoleonmegay', 'Tide Crown', 'Water, Steel or Flying',
@@ -21,11 +21,11 @@ export const megaMeters = [
 	['abysssniper', 'kingdra', 'Deadeye', 'Water or Dragon',
 		'Gain Laser Focus for the next attack.'],
 	['deepbore', 'excadrillmega', 'Bedrock', 'Ground or Steel',
-		'Set Reflect for 3 turns and lower one surviving foe’s Speed by one stage.'],
+		'Set Reflect for 3 turns.'],
 	['corrosiveburn', 'salazzlemega', 'Fever', 'Fire or Poison',
-		'Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/6 HP.'],
+		'Badly poison one healthy foe. Against a poisoned foe, block healing for 3 turns and recover 1/8 HP.'],
 	['crushingvenom', 'drapion', 'Pincer', 'Dark, Poison, Bug or biting',
-		'Lower one surviving foe’s Defense and Speed by one stage each and recover 1/8 HP. U-turn heals the replacement instead.'],
+		'Lower one surviving foe’s Defense and Speed by one stage each.'],
 	['perfectform', 'machamp', 'Kiai', 'Fighting or punching',
 		'Gain Laser Focus for the next attack and heal 1/8 HP.'],
 	['dynamoheart', 'electivire', 'Dynamo', 'Electric or Fighting',
@@ -109,7 +109,6 @@ function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 function fastCharge(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 	const weather = holder.effectiveWeather();
 	switch (id) {
-	case 'dawnherald': return !!weather && !['sunnyday', 'desolateland'].includes(weather);
 	case 'stormfright':
 		return foe.status === 'par' || ['raindance', 'primordialsea'].includes(weather);
 	case 'absolutezero': return ['snow', 'snowscape', 'hail'].includes(weather);
@@ -142,24 +141,18 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		break;
 	case 'goldentalons':
 		foe.side.addSideCondition('spikes', holder, battle.effect);
-		heal(8);
 		break;
 	case 'sunsovereign':
 		if (holder.side.removeSideCondition('stealthrock')) {
 			battle.add('-sideend', holder.side, 'move: Stealth Rock', '[from] ability: Sun Sovereign', `[of] ${holder}`);
 		}
-		screen(battle, holder, 'lightscreen');
 		break;
 	case 'siegelauncher':
 		for (const barrier of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(barrier);
-		if (foe.hp) battle.boost({ spd: -1 }, foe, holder, battle.effect);
 		break;
 	case 'toxicbloom':
 		if (!foe.hp) return false;
-		if (foe.status || !foe.trySetStatus('psn', holder, battle.effect)) {
-			const stat = foe.getStat('atk') >= foe.getStat('spa') ? 'atk' : 'spa';
-			battle.boost({ [stat]: -1 }, foe, holder, battle.effect);
-		}
+		if (!foe.status) foe.trySetStatus('psn', holder, battle.effect);
 		break;
 	case 'monarchofice':
 		if (!['hail', 'snow', 'snowscape'].includes(battle.field.weather)) weather('hail');
@@ -188,7 +181,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		break;
 	case 'deepbore':
 		screen(battle, holder, 'reflect');
-		if (foe.hp) battle.boost({ spe: -1 }, foe, holder, battle.effect);
 		break;
 	case 'corrosiveburn':
 		if (!foe.hp) return false;
@@ -196,18 +188,13 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 			if (!foe.getVolatile('healblock') && foe.addVolatile('healblock', holder, battle.effect)) {
 				foe.volatiles.healblock.duration = 3;
 			}
-			heal(6);
+			heal(8);
 		} else if (foe.status || !foe.trySetStatus('tox', holder, battle.effect)) {
 			return false;
 		}
 		break;
 	case 'crushingvenom':
 		if (foe.hp) battle.boost({ def: -1, spe: -1 }, foe, holder, battle.effect);
-		if (holder.switchFlag === 'uturn' && battle.canSwitch(holder.side)) {
-			holder.side.addSlotCondition(holder, 'pincerrelay', holder, battle.effect);
-		} else {
-			heal(8);
-		}
 		break;
 	case 'perfectform':
 	case 'abysssniper':
@@ -425,17 +412,17 @@ export function installMegaMeters(
 }
 
 const meterSummaries: Record<Meter, string> = {
-	dawnherald: 'Drought. Fire or Bug hits charge Daybreak faster in rival weather to restore sun or heal in sun.',
-	goldentalons: 'Good as Gold + Sharpness. Razor Plume sets Spikes and heals 1/8 HP.',
-	sunsovereign: 'Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears rocks and sets Light Screen.',
-	siegelauncher: 'Tidal Monarch + Stalwart. Breach breaks screens and lowers Sp. Def by 1.',
-	toxicbloom: 'Verdant Monarch + Self Sufficient. Wild Bloom poisons or lowers the foe’s higher offense.',
+	dawnherald: 'Drought. Daybreak charges once per foe hit by Fire or Bug moves. Restores sun or heals in sun.',
+	goldentalons: 'Good as Gold + Sharpness. Razor Plume sets Spikes.',
+	sunsovereign: 'Infernal Dominion + White Smoke. Drought lasts 8 turns. Suncrest clears Stealth Rock.',
+	siegelauncher: 'Tidal Monarch + Stalwart. Breach breaks screens.',
+	toxicbloom: 'Verdant Monarch + Self Sufficient. Wild Bloom poisons one foe.',
 	monarchofice: 'Ice STAB. 30% frostbite. Crit and thaw frostbitten foes. Ice Crown heals 1/8 HP and starts hail.',
 	emperorsresolve: 'Competitive + Flying STAB. Water, Steel or Flying hits charge Tide Crown for rain and 1/8 HP.',
 	abysssniper: 'Sniper + Stalwart. Water and Dragon hits build to Laser Focus for the next attack.',
-	deepbore: 'Mold Breaker + Power Drill. Ground and Steel hits charge Reflect and a Speed drop.',
-	corrosiveburn: 'Corrosion + Oblivious. Fever inflicts toxic poison or blocks healing and restores 1/6 HP.',
-	crushingvenom: 'Strong Jaw, Bug STAB, first-bite Heal Block. Pincer guards, then drops Def and Speed and heals 1/8.',
+	deepbore: 'Mold Breaker + Power Drill. Ground and Steel hits charge a 3-turn Reflect.',
+	corrosiveburn: 'Corrosion + Oblivious. Fever inflicts toxic poison or blocks healing and restores 1/8 HP.',
+	crushingvenom: 'Strong Jaw, Bug STAB, first-bite Heal Block. Pincer guards, then drops Def and Speed.',
 	patriarchswrath: 'Power Drill + Whiplash. Siege breaks screens and lowers both defenses.',
 	matriarchsvigil: 'Thick Fat + Power Drill + Sweet Veil. Regency heals active allies and sets Mist.',
 	wingedwraith: 'Infiltrator + Merciless. Bloodwing poisons foes and restores HP.',
