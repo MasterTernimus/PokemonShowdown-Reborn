@@ -221,6 +221,7 @@ export const SpeedAdjustments: Record<string, Partial<StatsTable>> = {
 	volbeat: { spe: 100 },
 	mightyena: { spa: 90, spe: 85 },
 	wishiwashischool: { spe: 45 },
+	wishiwashiseviischooling: { spe: 45 },
 	lurantis: { spe: 61 },
 	delcatty: { spe: 105 },
 	absol: { spd: 75, spe: 90 },
