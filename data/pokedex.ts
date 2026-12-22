@@ -25142,7 +25142,7 @@ Pokedex.sirfetchd.abilities!['S'] = 'Ruined Sky';
 // Approved Fire Emblem choices; distinct forms retain their own kits.
 Pokedex.tinkaton.abilities!['1'] = 'Apocalyptic Flame';
 Pokedex.gallade.abilities!['S'] = 'Ruptured Heaven';
-for (const id of ['leavanny', 'ceruledge', 'doublade'] as const) {
+for (const id of ['leavanny', 'doublade'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Spirit Knight' };
 }
 for (const id of ['ninetalesalola', 'aurorus', 'frosmoth'] as const) {
@@ -25996,7 +25996,6 @@ const promotedEvents = {
 		'silvallyelectric', 'silvallyfairy', 'silvallyfighting', 'silvallyfire', 'silvallyflying',
 		'silvallyghost', 'silvallygrass', 'silvallyground', 'silvallyice', 'silvallypoison',
 		'silvallypsychic', 'silvallyrock', 'silvallysteel', 'silvallywater', 'greedent', 'wyrdeer',
-		'armarouge', 'ceruledge',
 	],
 };
 Pokedex.ninetalesalola.abilities = { 0: 'Frozen Promise', 1: 'Frozen Devotion', H: 'Snow Warning' };
@@ -26264,7 +26263,7 @@ for (const [id, species] of Object.entries(Pokedex)) {
 	}
 	species.abilities = abilities;
 }
-Pokedex.ceruledge.abilities!.S = 'Heavenly Restriction';
+Pokedex.ceruledge.abilities = { ...Pokedex.ceruledge.abilities!, S: 'Heavenly Restriction', E: 'Spirit Knight' };
 
 for (const [id, changes] of Object.entries(SpeedAdjustments)) {
 	const species = Pokedex[id as ID];

@@ -163,6 +163,16 @@ describe('Goodra and Soulforged Armor reworks', () => {
 		assert.equal(p.boosts.spa, 0);
 	});
 	for (const species of ['Armarouge', 'Ceruledge']) {
+		it(species + ' can use hidden Weak Armor alongside passive Soulforged Armor', () => {
+			assert.equal(Dex.species.get(species).abilities.H, 'Weak Armor');
+			const [p, foe] = start(mon(species, 'Weak Armor'));
+			assert.deepEqual(p.getPassives(), ['soulforgedarmor']);
+			hit('watergun', foe, p);
+			assert.equal(p.boosts.spe, 0);
+			hit('aquajet', foe, p);
+			assert.equal(p.boosts.def, -1);
+			assert.equal(p.boosts.spe, 2);
+		});
 		it(species + ' reduces super-effective damage by 20%, not neutral damage', () => {
 			const [p, foe] = start(mon(species));
 			assert.deepEqual(p.getPassives(), ['soulforgedarmor']);

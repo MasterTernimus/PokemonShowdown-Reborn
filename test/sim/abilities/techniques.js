@@ -36,7 +36,7 @@ describe('Technique abilities', () => {
 			for (const name of species.split(' ')) {
 				const mon = Dex.species.get(name);
 				const slot = { clawitzer: 'H', exploud: '0', orbeetle: 'H', starmie: 'H', drifblim: 'H',
-					raichu: '0', toxtricity: '1', armarouge: 'H', xatu: 'H',
+					raichu: '0', toxtricity: '1', xatu: 'H',
 					mrmime: '1', swoobat: '1', noctowl: '1', gardevoir: '1', gardevoirvoid: '1', pawmot: '1',
 					electivire: '1', toxtricitylowkey: '1', luxray: '0' }[mon.id] || 'S';
 				assert.equal(mon.abilities[slot], ability);
