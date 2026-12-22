@@ -4,11 +4,11 @@ const { Battle, Dex, TeamValidator } = require('../../../dist/sim');
 const additions = ['encore', 'disable', 'willowisp', 'partingshot', 'astonish'];
 const abilities = { 0: 'Prankster', 1: 'Fluffy', H: 'Normalize', S: 'False Memories', E: 'Perfect Idol' };
 describe('Explicit Delcatty redesign', () => {
-	it('has Normal/Ghost, the approved 550 BST and Moonlit Prowl passive', () => {
+	it('has Normal/Ghost, the approved 540 BST and Moonlit Prowl passive', () => {
 		const s = Dex.species.get('delcatty');
 		assert.deepEqual(s.types, ['Normal', 'Ghost']);
-		assert.deepEqual(s.baseStats, { hp: 90, atk: 70, def: 75, spa: 100, spd: 100, spe: 115 });
-		assert.equal(s.bst, 550);
+		assert.deepEqual(s.baseStats, { hp: 90, atk: 70, def: 75, spa: 100, spd: 100, spe: 105 });
+		assert.equal(s.bst, 540);
 		assert.deepEqual(s.abilities, abilities);
 		assert.deepEqual(s.passives, ['moonlitprowl']);
 		assert(!Object.values(s.abilities).includes('Moonlit Prowl'));

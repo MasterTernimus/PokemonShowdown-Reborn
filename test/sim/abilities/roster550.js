@@ -1,5 +1,5 @@
 'use strict'; const assert = require('assert').strict, { Dex } = require('../../../dist/sim'); let battle;
-const stats = { mightyena: [85, 105, 75, 75, 75, 100], mightyenadeso: [85, 105, 75, 75, 75, 100], mightyenagrim: [85, 105, 75, 75, 75, 100], mightyenamega: [85, 130, 100, 85, 95, 120], mightyenamegagrim: [85, 130, 100, 85, 95, 120], cinccino: [75, 105, 75, 70, 75, 120], cinccinodeso: [75, 105, 75, 70, 75, 120], toxicroak: [83, 115, 70, 105, 70, 92], toxicroakdeso: [83, 115, 70, 105, 70, 92] };
+const stats = { mightyena: [85, 105, 75, 90, 75, 85], mightyenadeso: [85, 105, 75, 90, 75, 85], mightyenagrim: [85, 105, 75, 90, 75, 85], mightyenamega: [85, 130, 100, 85, 95, 120], mightyenamegagrim: [85, 130, 100, 85, 95, 120], cinccino: [75, 105, 75, 70, 75, 120], cinccinodeso: [75, 105, 75, 70, 75, 120], toxicroak: [83, 115, 70, 105, 70, 92], toxicroakdeso: [83, 115, 70, 105, 70, 92] };
 describe('Approved roster spreads and passives', () => {
 	afterEach(() => { battle?.destroy(); battle = null; });
 	for (const [id, values] of Object.entries(stats))it(id + ' exact spread and passive', () => {

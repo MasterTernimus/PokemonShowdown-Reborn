@@ -13,7 +13,7 @@ describe('Schooling custom effects', () => {
 
 	it('should expose the requested data, stats, and moves', () => {
 		assert.deepEqual(Dex.species.get('Wishiwashi-School').baseStats, {
-			hp: 80, atk: 135, def: 130, spa: 135, spd: 130, spe: 60,
+			hp: 80, atk: 135, def: 130, spa: 135, spd: 130, spe: 45,
 		});
 		assert.equal(Dex.species.get('Wishiwashi').baseStats.hp, 80);
 		assert.deepEqual(Dex.species.get('Wishiwashi-Sevii').types, ['Ghost']);

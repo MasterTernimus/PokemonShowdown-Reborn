@@ -8,11 +8,11 @@ describe('Approved Kingdra Storm Drain slot', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('has the approved three legal slots, Swift Swim and 570 BST', () => {
+	it('has the approved three legal slots, Swift Swim and 565 BST', () => {
 		const s = Dex.species.get('kingdra');
 		assert.deepEqual(s.abilities, { 0: 'Damp', 1: 'Abyss Sniper', H: 'Storm Drain' });
 		assert.deepEqual(s.passives, ['swiftswim']);
-		assert.deepEqual(s.baseStats, { hp: 85, atk: 105, def: 90, spa: 105, spd: 90, spe: 95 });
+		assert.deepEqual(s.baseStats, { hp: 85, atk: 105, def: 90, spa: 105, spd: 90, spe: 90 });
 	});
 	for (const suppressed of [false, true])
 		it('Water immunity and both offensive boosts; suppressed=' + suppressed, () => {

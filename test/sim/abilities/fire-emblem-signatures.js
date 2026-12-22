@@ -83,7 +83,7 @@ describe('Approved Fire Emblem signatures', () => {
 		});
 	it('Absol learns adaptive STAB Razor Wind with any ability and Disaster Call saves Power Herb', () => {
 		const [p, q] = setup('Absol', 'Disaster Call');
-		assert.deepEqual(p.species.baseStats, { hp: 65, atk: 105, def: 65, spa: 100, spd: 65, spe: 100 });
+		assert.deepEqual(p.species.baseStats, { hp: 65, atk: 105, def: 65, spa: 100, spd: 75, spe: 90 });
 		p.setItem('powerherb');
 		battle.actions.useMove('razorwind', p, { target: q });
 		assert.equal(p.item, 'powerherb');

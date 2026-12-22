@@ -148,10 +148,10 @@ describe('Gyarados and Honchkrow approved passive swaps', () => {
 describe('Approved local Kingdra balance and scope', () => {
 	it('keeps 105 offenses with Damp selected and Swift Swim passive', () => {
 		const s = Dex.species.get('kingdra');
-		assert.deepEqual(s.baseStats, { hp: 85, atk: 105, def: 90, spa: 105, spd: 90, spe: 95 });
+		assert.deepEqual(s.baseStats, { hp: 85, atk: 105, def: 90, spa: 105, spd: 90, spe: 90 });
 		assert.equal(
 			Object.values(s.baseStats).reduce((a, b) => a + b),
-			570
+			565
 		);
 		assert.deepEqual(s.abilities, { 0: 'Damp', 1: 'Abyss Sniper', H: 'Storm Drain' });
 		assert.deepEqual(s.passives, ['swiftswim']);

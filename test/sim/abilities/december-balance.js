@@ -28,13 +28,33 @@ describe('December balance pass', () => {
 		return hp - target.hp;
 	}
 	afterEach(() => battle?.destroy());
+	it('checks all reviewed Speed changes and preserves the excluded forms', () => {
+		const { SpeedAdjustments } = require('../../../dist/data/stat-balance-approved');
+		for (const id of Object.keys(SpeedAdjustments)) {
+			assert.deepEqual(Dex.species.get(id).baseStats, roster.stats[id], id);
+			assert(!/^(castform|pikachu|beedrill|alakazam|manectric)/.test(id), id);
+		}
+		assert.equal(Dex.species.get('mothim').baseStats.spe, 95);
+		assert.deepEqual(Dex.species.get('altariamega').baseStats, {
+			hp: 85, atk: 110, def: 115, spa: 115, spd: 110, spe: 85,
+		});
+		assert.equal(Dex.species.get('altariamega').bst - Dex.species.get('altaria').bst, 100);
+		const pool = Dex.species.getMovePool('delibird', true);
+		for (const move of ['present', 'auroraveil', 'tailwind', 'rapidspin', 'fakeout', 'iceshard', 'iciclecrash']) {
+			assert(pool.has(move), move);
+		}
+		for (const move of ['partingshot', 'destinybond', 'memento', 'milkdrink', 'flipturn', 'deluge',
+			'futuresight', 'gunkshot', 'drillrun', 'dynamicpunch', 'tripleaxel', 'wideguard']) {
+			assert(!pool.has(move), move);
+		}
+	});
 	it('checks all approved spreads and Mega gains', () => {
 		for (const id of 'mightyena mightyenamega medicham medichammega beedrill beedrillmega dustox beautifly furret mothim corsola magcargo azumarill chatot kecleon diggersby sunflora sunfloramega mightyenadeso mightyenagrim mightyenamegagrim'.split(' ')) {
 			const s = Dex.species.get(id);
 			assert.deepEqual(s.baseStats, roster.stats[id], id);
 			if (s.isMega) assert.equal(s.bst, Dex.species.get(s.baseSpecies).bst + 100, id);
 		}
-		assert.equal(Dex.species.get('beautifly').bst, 495);
+		assert.equal(Dex.species.get('beautifly').bst, 480);
 		assert.deepEqual(Dex.species.get('starmiemega').passives, ['purepower']);
 		assert.deepEqual(AbilityComponents.astralcore, ['starlens', 'misalignedstars']);
 		assert.deepEqual(AbilityComponents.unleashedego, ['ultraego', 'levitate']);

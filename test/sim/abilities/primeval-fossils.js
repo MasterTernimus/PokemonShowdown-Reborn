@@ -24,7 +24,7 @@ describe('Primeval fossil pair', () => {
 		assert.deepEqual(rampardos.abilities, { 0: 'Intrepid Sword', 1: 'Mold Breaker', H: 'Primeval Skull' });
 		assert.deepEqual(bastiodon.abilities, { 0: 'Dauntless Shield', 1: 'Rampart Watch', H: 'Primeval Shield', S: 'Hold the Line' });
 		assert.deepEqual(bastiodon.baseStats, { hp: 80, atk: 65, def: 168, spa: 49, spd: 138, spe: 30 });
-		assert.equal(rampardos.bst, 530); assert.equal(bastiodon.bst, 530);
+		assert.equal(rampardos.bst, 520); assert.equal(bastiodon.bst, 530);
 		assert.deepEqual(rampardos.passives, ['relicarmor']); assert.deepEqual(bastiodon.passives, ['relicarmor']);
 		for (const name of ['Cranidos', 'Shieldon']) assert(!Object.values(Dex.species.get(name).abilities).some(a => a.startsWith('Primeval')));
 		const validator = new TeamValidator('gen9nofieldsinglesgame');

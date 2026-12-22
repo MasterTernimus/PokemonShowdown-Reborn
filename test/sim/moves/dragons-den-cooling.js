@@ -52,8 +52,8 @@ describe('Dragon Den cooling', () => {
 		assert.equal(battle.field.terrain, 'dragonsdenterrain');
 		assert.equal(battle.field.terrainState.terrainChanges.get('caveterrain'), 1);
 	});
-	it('Chatot receives the modest 490-stat-total nerf', () => {
-		assert.deepEqual(Dex.species.get('chatot').baseStats, { hp: 80, atk: 70, def: 60, spa: 105, spd: 65, spe: 110 });
+	it('Chatot receives the modest 485-stat-total nerf', () => {
+		assert.deepEqual(Dex.species.get('chatot').baseStats, { hp: 80, atk: 70, def: 60, spa: 105, spd: 65, spe: 105 });
 	});
 
 	it('strong cooling moves need one use and heat cannot produce negative progress', () => {

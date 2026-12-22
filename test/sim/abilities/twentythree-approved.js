@@ -83,14 +83,7 @@ describe('Twenty-three selected families', () => {
 				1: 'Memory Leak',
 				H: 'Climate Reserve',
 			});
-		assert.deepEqual(Dex.species.get('delibird').baseStats, {
-			hp: 75,
-			atk: 114,
-			def: 70,
-			spa: 35,
-			spd: 80,
-			spe: 116,
-		});
+		assert.deepEqual(Dex.species.get('delibird').baseStats, { hp: 70, atk: 90, def: 65, spa: 70, spd: 75, spe: 95 });
 		assert.equal(Dex.species.get('sandacondagmax').abilities[0], 'Dune Terror');
 		assert.equal(Dex.species.get('pinsirmega').abilities[0], 'Unbridled Flight');
 		assert.equal(Dex.species.get('crabominablemega').abilities[0], 'Rime Knuckle');

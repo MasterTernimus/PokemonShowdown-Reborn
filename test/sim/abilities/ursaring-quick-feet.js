@@ -35,6 +35,6 @@ describe('Ursaring Quick Feet passive', () => {
 	it('keeps approved selected slots and stats', () => {
 		const s = Dex.species.get('ursaring');
 		assert.deepEqual(s.abilities, { 0: 'Savage Resolve', 1: 'Unnerve', H: 'Intimidate', S: 'Broken Sanctuary' });
-		assert.deepEqual(s.baseStats, { hp: 100, atk: 130, def: 80, spa: 40, spd: 80, spe: 70 });
+		assert.deepEqual(s.baseStats, { hp: 100, atk: 130, def: 80, spa: 40, spd: 80, spe: 65 });
 	});
 });

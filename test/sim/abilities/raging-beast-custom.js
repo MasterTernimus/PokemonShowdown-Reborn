@@ -15,14 +15,14 @@ describe('Raging Beast and related species updates', () => {
 		assert.deepEqual(Dex.species.get('Zangoose').types, ['Normal', 'Fighting']);
 		assert.deepEqual(Dex.species.get('Beartic').abilities, { 0: 'Raging Beast', 1: 'Floe Hunter', H: 'Swift Swim' });
 		assert.deepEqual(Dex.species.get('Beartic').baseStats, {
-			hp: 100, atk: 130, def: 86, spa: 70, spd: 83, spe: 61,
+			hp: 100, atk: 130, def: 86, spa: 70, spd: 83, spe: 56,
 		});
 		assert.deepEqual(Dex.species.get('Pangoro').baseStats, {
-			hp: 105, atk: 126, def: 76, spa: 69, spd: 69, spe: 70,
+			hp: 105, atk: 126, def: 76, spa: 69, spd: 69, spe: 65,
 		});
-		assert.equal(Object.values(Dex.species.get('Pangoro').baseStats).reduce((sum, stat) => sum + stat, 0), 515);
+		assert.equal(Object.values(Dex.species.get('Pangoro').baseStats).reduce((sum, stat) => sum + stat, 0), 510);
 		assert.deepEqual(Dex.species.get('Ursaring').baseStats, {
-			hp: 100, atk: 130, def: 80, spa: 40, spd: 80, spe: 70,
+			hp: 100, atk: 130, def: 80, spa: 40, spd: 80, spe: 65,
 		});
 		assert.equal(Dex.species.get('Ursaring').abilities[0], 'Savage Resolve');
 	});

@@ -11,7 +11,7 @@ describe('Torterra and Torterra-Mega-Y', () => {
 	it('registers the revised base form and a separate Mega Y', () => {
 		const base = Dex.species.get('Torterra');
 		const mega = Dex.species.get('Torterra-Mega-Y');
-		assert.deepEqual(base.baseStats, { hp: 95, atk: 109, def: 105, spa: 75, spd: 85, spe: 66 });
+		assert.deepEqual(base.baseStats, { hp: 95, atk: 109, def: 105, spa: 80, spd: 85, spe: 61 });
 		assert.equal(base.bst, 535);
 		assert.deepEqual(base.abilities, { '0': 'Stamina', '1': 'Shell Armor', H: 'Terra Legacy' });
 		assert.deepEqual(base.otherFormes, ['Torterra-Mega-X', 'Torterra-Mega-Y', 'Torterra-Rift', 'Torterra-Rift-Shatter']);

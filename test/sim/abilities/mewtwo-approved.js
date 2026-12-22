@@ -283,17 +283,17 @@ describe('Approved Mewtwo package', () => {
 			hp: 106,
 			atk: 195,
 			def: 130,
-			spa: 99,
+			spa: 109,
 			spd: 100,
-			spe: 150,
+			spe: 140,
 		});
 		assert.deepEqual(Dex.species.get('mewtwomegay').baseStats, {
 			hp: 106,
-			atk: 90,
+			atk: 95,
 			def: 100,
 			spa: 199,
 			spd: 130,
-			spe: 155,
+			spe: 150,
 		});
 		assert.equal(Dex.species.get('mewtwomegax').bst, 780);
 		assert.equal(Dex.species.get('mewtwomegay').bst, 780);

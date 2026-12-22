@@ -12,10 +12,10 @@ const selected = {
 };
 
 describe('Approved Rivalry passive replacements', () => {
-	it('Beautifly retains its special attacker role at 495 BST', () => {
+	it('Beautifly retains its special attacker role at 480 BST', () => {
 		const species = Dex.species.get('beautifly');
-		assert.deepEqual(species.baseStats, { hp: 75, atk: 50, def: 75, spa: 115, spd: 75, spe: 105 });
-		assert.equal(species.bst, 495);
+		assert.deepEqual(species.baseStats, { hp: 75, atk: 50, def: 75, spa: 115, spd: 75, spe: 90 });
+		assert.equal(species.bst, 480);
 	});
 	for (const [id, abilities] of Object.entries(selected)) {
 		it(id + ' has Rivalry without changing selected abilities', () => {

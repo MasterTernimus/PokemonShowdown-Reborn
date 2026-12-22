@@ -40,11 +40,11 @@ describe('Dustox Night Forager', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('keeps Unaware and Rivalry with Shield Dust at 490 BST', () => {
+	it('keeps Unaware and Rivalry with Shield Dust at 485 BST', () => {
 		const [p] = setup('Night Forager', false, 'Dustox');
 		assert.deepEqual(p.species.abilities, { 0: 'Night Forager', 1: 'Unaware', H: 'Shield Dust' });
 		assert.deepEqual(p.getPassives(), ['rivalry']);
-		assert.deepEqual(p.species.baseStats, { hp: 85, atk: 50, def: 85, spa: 75, spd: 115, spe: 80 });
+		assert.deepEqual(p.species.baseStats, { hp: 85, atk: 50, def: 85, spa: 75, spd: 115, spe: 75 });
 		assert.equal(Dex.abilities.get('compoundeyes').num, 14);
 		assert(Dex.abilities.get('compoundeyes').onSourceModifyAccuracy);
 	});

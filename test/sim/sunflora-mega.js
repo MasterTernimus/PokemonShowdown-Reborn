@@ -19,7 +19,7 @@ describe('Sunflora-Mega', () => {
 		return battle.p1.active[0];
 	}
 	it('lowers base defenses and Mega Evolves with the requested profile and Grassy Surge', () => {
-		assert.deepEqual(Dex.species.get('Sunflora').baseStats, { hp: 90, atk: 60, def: 70, spa: 120, spd: 85, spe: 45 });
+		assert.deepEqual(Dex.species.get('Sunflora').baseStats, { hp: 90, atk: 65, def: 70, spa: 120, spd: 85, spe: 40 });
 		const sunflora = setup();
 		assert.equal(sunflora.species.name, 'Sunflora-Mega');
 		assert.deepEqual(sunflora.species.baseStats, { hp: 90, atk: 70, def: 95, spa: 150, spd: 105, spe: 60 });

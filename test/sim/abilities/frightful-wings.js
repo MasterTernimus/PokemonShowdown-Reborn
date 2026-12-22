@@ -22,7 +22,7 @@ describe('Approved Swellow and Masquerain', () => {
 			spe: 130,
 		});
 		const m = Dex.species.get('masquerain');
-		assert.deepEqual(m.baseStats, { hp: 78, atk: 60, def: 72, spa: 104, spd: 89, spe: 92 });
+		assert.deepEqual(m.baseStats, { hp: 78, atk: 60, def: 72, spa: 104, spd: 89, spe: 87 });
 		assert.deepEqual(m.abilities, { 0: 'Frightful Wings', 1: 'Scale Shelter', H: 'Storm Drain' });
 	});
 	it('normal entry Intimidate and component identity', () => {

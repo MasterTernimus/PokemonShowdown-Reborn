@@ -6,10 +6,10 @@ const { Dex } = require('../../../dist/sim/dex');
 const { Learnsets } = require('../../../dist/data/learnsets');
 
 describe('Venomoth', () => {
-	it('has 500 BST, Corrosion, and Expanding Force', () => {
+	it('has 495 BST, Corrosion, and Expanding Force', () => {
 		const species = Dex.species.get('Venomoth');
-		assert.deepEqual(species.baseStats, { hp: 70, atk: 65, def: 70, spa: 110, spd: 85, spe: 100 });
-		assert.equal(Object.values(species.baseStats).reduce((sum, stat) => sum + stat, 0), 500);
+		assert.deepEqual(species.baseStats, { hp: 70, atk: 65, def: 70, spa: 110, spd: 85, spe: 95 });
+		assert.equal(Object.values(species.baseStats).reduce((sum, stat) => sum + stat, 0), 495);
 		assert.equal(species.abilities.H, 'Corrosion');
 		assert(!Object.values(species.abilities).includes('Shield Dust'));
 		assert.deepEqual(Learnsets.venomoth.learnset.expandingforce, ['9M']);

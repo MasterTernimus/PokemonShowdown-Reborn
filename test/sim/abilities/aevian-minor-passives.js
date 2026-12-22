@@ -53,8 +53,8 @@ describe('Aevian passive additions and approved stats', () => {
 			assert.equal(stats.reduce((a, b) => a + b), id.endsWith('mega') ? 600 : 500, id);
 			assert.deepEqual(species.types, id.startsWith('glalie') ? ['Grass', 'Rock'] : ['Grass', 'Water']);
 		}
-		assert.deepEqual(Object.values(Dex.species.get('glalie').baseStats), [80, 80, 85, 80, 85, 90]);
-		assert.deepEqual(Object.values(Dex.species.get('froslassmega').baseStats), [70, 80, 80, 140, 100, 130]);
+		assert.deepEqual(Object.values(Dex.species.get('glalie').baseStats), [80, 80, 85, 80, 90, 85]);
+		assert.deepEqual(Object.values(Dex.species.get('froslassmega').baseStats), [70, 85, 80, 140, 100, 125]);
 	});
 	for (const [species, ability] of [['Glimmora-Aevian', 'Filter'], ['Glimmora-Aevian-Mega', 'Adaptive Core']])it(species + ' heals exactly once through Self Repair even when its ability is suppressed', () => {
 		const mon = (species, ability) => ({ species, ability, moves: ['splash'] });

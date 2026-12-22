@@ -17,7 +17,7 @@ describe('Apex Flytrap and approved roster adjustments', () => {
 
 	it('uses the approved stats and ability slots', () => {
 		const [holder] = start();
-		assert.deepEqual(holder.species.baseStats, { hp: 75, atk: 114, def: 84, spa: 90, spd: 75, spe: 67 });
+		assert.deepEqual(holder.species.baseStats, { hp: 75, atk: 114, def: 84, spa: 90, spd: 75, spe: 57 });
 		assert.deepEqual(holder.species.abilities, { 0: 'Apex Flytrap', 1: 'Dry Skin', H: 'Regenerator' });
 		const toad = battle.dex.species.get('Seismitoad');
 		assert.deepEqual(toad.baseStats, { hp: 105, atk: 103, def: 84, spa: 94, spd: 84, spe: 75 });

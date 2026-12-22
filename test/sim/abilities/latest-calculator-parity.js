@@ -33,7 +33,7 @@ describe('Latest approved calculator engine parity', () => {
 					const p = mons[0],
 						base = p.storedStats.spe;
 					assert.deepEqual(p.getPassives(), ['quickfeet']);
-					assert.equal(p.getStat('spe'), Math.floor(base * 1.5) * (field ? 2 : status ? 1.5 : 1));
+					assert.equal(p.getStat('spe'), Math.floor(Math.floor(base * 1.5) * (field ? 2 : status ? 1.5 : 1)));
 					assert.equal(
 						battle.runEvent('ModifyAtk', p, mons[1], Dex.getActiveMove('tackle'), 100),
 						status ? 150 : 100

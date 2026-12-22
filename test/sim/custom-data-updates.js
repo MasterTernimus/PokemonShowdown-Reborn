@@ -175,9 +175,9 @@ describe('Custom battle data updates', () => {
 		assert.deepEqual(zangoose.baseStats, { hp: 83, atk: 115, def: 75, spa: 60, spd: 68, spe: 94 });
 		assert.equal(Object.values(zangoose.baseStats).reduce((sum, stat) => sum + stat, 0), 495);
 		assert.equal(zangoose.bst, 495);
-		assert.deepEqual(seviper.baseStats, { hp: 75, atk: 104, def: 74, spa: 100, spd: 68, spe: 84 });
-		assert.equal(Object.values(seviper.baseStats).reduce((sum, stat) => sum + stat, 0), 505);
-		assert.equal(seviper.bst, 505);
+		assert.deepEqual(seviper.baseStats, { hp: 75, atk: 104, def: 74, spa: 100, spd: 68, spe: 79 });
+		assert.equal(Object.values(seviper.baseStats).reduce((sum, stat) => sum + stat, 0), 500);
+		assert.equal(seviper.bst, 500);
 		assert.deepEqual(dex.species.get('Kingler').baseStats, { hp: 73, atk: 130, def: 115, spa: 59, spd: 68, spe: 75 });
 		assert.deepEqual(dex.species.get('Kingler-Gmax').baseStats, { hp: 120, atk: 135, def: 115, spa: 60, spd: 80, spe: 75 });
 		assert.equal(dex.species.get('Yanmega').abilities.H, 'Slipstream');

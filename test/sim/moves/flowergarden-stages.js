@@ -29,6 +29,25 @@ describe('Flower Garden stage effects and transitions', () => {
 			return battle.runEvent('ModifyDamage', source, target, battle.dex.getActiveMove(move), 100);
 		}
 		for (const form of [holder, mega]) {
+			it(form.species + ' keeps resistances, neutralizes weaknesses and does not change ally typing', () => {
+				const [p, ally] = start([form, mon]);
+				const check = (target, id) => target.runEffectiveness(battle.dex.getActiveMove(id));
+				for (let n = 1; n <= 5; n++) {
+					if (n > 1) stage(n);
+					assert.equal(check(p, 'sludgebomb'), -1);
+					assert.equal(check(p, 'energyball'), -1);
+					assert.equal(check(p, 'flashcannon'), 0);
+					assert.equal(check(p, 'darkpulse'), -1);
+					assert.equal(check(ally, 'shadowball'), 1);
+					const move = battle.dex.getActiveMove('flashcannon');
+					battle.actions.getDamage(battle.p2.active[0], p, move);
+					assert.equal(p.getMoveHitData(move).typeMod, 0);
+				}
+				battle.field.changeTerrain('burningterrain', p, null, true);
+				assert.equal(check(p, 'flashcannon'), 1);
+				assert.equal(check(p, 'sludgebomb'), -1);
+				assert.equal(check(p, 'energyball'), -1);
+			});
 			it(form.species + ' protects itself in singles and leaves fixed damage alone', () => {
 				const [p] = start([form]);
 				for (let n = 1; n <= 5; n++) {

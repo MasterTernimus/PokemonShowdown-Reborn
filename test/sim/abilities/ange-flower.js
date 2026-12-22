@@ -5,7 +5,7 @@ const { Dex } = require('../../../dist/sim');
 
 describe('Ange flower strike and Eternal Floette', () => {
 	let battle;
-	afterEach(() => battle?.destroy());
+	afterEach(() => { battle?.destroy(); battle = null; });
 	function setup(ability = 'Ange') {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Mew', ability, moves: ['moonblast', 'dazzlinggleam', 'tackle', 'drainingkiss'] },
@@ -22,6 +22,30 @@ describe('Ange flower strike and Eternal Floette', () => {
 		return battle.log.slice(start);
 	}
 	const damages = log => log.filter(line => line.startsWith('|-damage|p2a:'));
+	it('boosts both Eternal Flower offenses on Holy Field and stacks the Grass bonus only once', () => {
+		const [p, q] = setup('Eternal Flower');
+		battle.field.startTerrain('holyterrain');
+		for (const [event, id, power] of [
+			['ModifyAtk', 'tackle', 150], ['ModifySpA', 'shadowball', 150],
+			['ModifyAtk', 'leafblade', 225], ['ModifySpA', 'energyball', 225],
+		]) {
+			assert.equal(battle.runEvent(event, p, q, Dex.getActiveMove(id), 100), power, id);
+		}
+	});
+	for (const species of ['Eevee-Starter', 'Umbreon', 'Divineon']) {
+		it(species + ' gains exactly two offensive stages upon Holy entry through Ascendance', () => {
+			battle = common.createBattle({ formatid: 'gen9holyfield' }, [
+				[{ species, ability: 'Ascendance', moves: ['tackle'] }],
+				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
+			]);
+			battle.makeChoices('team 1', 'team 1');
+			const p = battle.p1.active[0];
+			assert.equal(p.species.id, 'divineon');
+			assert.equal(p.boosts.atk, 2);
+			assert.equal(p.boosts.spa, 2);
+			assert.equal(p.boosts.spe, 0);
+		});
+	}
 	it('replaces base Magic Guard while keeping the shared Eternal Flower passive', () => {
 		assert.equal(Dex.species.get('floetteeternal').abilities[1], 'Natural Cure');
 		for (const id of ['floetteeternal', 'floettemega']) {

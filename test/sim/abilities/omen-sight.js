@@ -50,7 +50,7 @@ describe('Omen Sight', () => {
 			assert.equal(battle.log.filter(line => line.includes('Leftovers|[from] ability: Frisk')).length, 1);
 			assert(foe.volatiles.embargo);
 			assert.equal(battle.log.filter(line => line.includes('the stars traced')).length, 1);
-			const stats = form === 'absolmega' ? [65, 120, 65, 160, 65, 125] : [65, 140, 75, 99, 70, 151];
+			const stats = form === 'absolmega' ? [65, 125, 65, 160, 65, 120] : [65, 140, 75, 99, 70, 151];
 			assert.deepEqual(Object.values(p.species.baseStats), stats);
 		});
 	}

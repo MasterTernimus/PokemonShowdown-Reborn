@@ -54,7 +54,7 @@ describe('Approved roster expansion and component search', () => {
 		assert.deepEqual(Dex.species.get('Dustox').abilities, { 0: 'Night Forager', 1: 'Unaware', H: 'Shield Dust' });
 		assert.deepEqual(Dex.species.get('Dustox').passives, ['rivalry']);
 		assert.deepEqual(Dex.species.get('Beautifly').abilities, { 0: 'Windy Surge', 1: 'Pastel Sanctuary', H: 'Gale Bloom' });
-		for (const [name, bst] of [['Raticate', 480], ['Raticate-Alola', 480], ['Dustox', 490], ['Beautifly', 495], ['Kricketune', 500]])
+		for (const [name, bst] of [['Raticate', 480], ['Raticate-Alola', 480], ['Dustox', 485], ['Beautifly', 480], ['Kricketune', 495]])
 			assert.equal(Dex.species.get(name).bst, bst);
 		assert.equal(Dex.species.get('Scolipede-Mega').abilities[0], 'Venom Bastion');
 		assert.equal(Dex.species.get('Gengar').abilities[0], 'Shadow Shield');

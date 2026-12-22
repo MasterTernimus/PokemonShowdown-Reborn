@@ -22,7 +22,7 @@ describe('Approved Conkeldurr, Seismitoad, and Frosmoth abilities', () => {
 		assert.equal(holder.hasAbility('guts'), true);
 		assert.equal(battle.dex.species.get('Frosmoth').abilities[1], 'Silk Ward');
 		assert.deepEqual(battle.dex.species.get('Frosmoth').baseStats,
-			{ hp: 75, atk: 55, def: 65, spa: 130, spd: 100, spe: 75 });
+			{ hp: 75, atk: 55, def: 65, spa: 130, spd: 100, spe: 70 });
 	});
 
 	it('Forge Grit keeps Guts and raises Defense only on the first foe hit while statused', () => {

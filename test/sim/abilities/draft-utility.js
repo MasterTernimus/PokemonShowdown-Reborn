@@ -23,8 +23,8 @@ describe('Draft utility and sound balance', () => {
 
 	it('keeps base stat changes isolated and permits all additions', () => {
 		for (const [id, bst] of Object.entries({
-			klawf: 480, stonjourner: 500, pincurchin: 465, farfetchd: 457, spinda: 430,
-			flygon: 530, flygonmega: 620, flygonmegaz: 620, grafaiai: 495, seviper: 505,
+			klawf: 480, stonjourner: 500, pincurchin: 465, farfetchd: 447, spinda: 430,
+			flygon: 530, flygonmega: 620, flygonmegaz: 620, grafaiai: 495, seviper: 500,
 			squawkabilly: 437, squawkabillyblue: 437, squawkabillywhite: 437, squawkabillyyellow: 437,
 		})) assert.equal(Dex.species.get(id).bst, bst, id);
 		for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
