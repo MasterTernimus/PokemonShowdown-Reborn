@@ -12,7 +12,7 @@ describe('Salazzle-Mega', () => {
 		const mega = battle.dex.species.get('Salazzle-Mega');
 		assert(base.otherFormes.includes('Salazzle-Mega'));
 		assert.deepEqual(mega.types, ['Poison', 'Fire']);
-		assert.deepEqual(mega.baseStats, { hp: 68, atk: 74, def: 70, spa: 148, spd: 80, spe: 140 });
+		assert.deepEqual(mega.baseStats, { hp: 68, atk: 104, def: 70, spa: 128, spd: 80, spe: 130 });
 		assert.equal(mega.bst, 580);
 		assert.equal(mega.abilities[0], 'Corrosive Burn');
 		assert.equal(mega.requiredItem, 'Salazzite');

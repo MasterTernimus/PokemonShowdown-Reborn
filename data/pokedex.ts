@@ -17020,7 +17020,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Mega',
 		types: ['Poison', 'Fire'],
 		gender: 'F',
-		baseStats: { hp: 68, atk: 74, def: 70, spa: 148, spd: 80, spe: 140 },
+		baseStats: { hp: 68, atk: 104, def: 70, spa: 128, spd: 80, spe: 130 },
 		abilities: { 0: 'Corrosive Burn' },
 		heightm: 1.2,
 		weightkg: 22.2,
