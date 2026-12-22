@@ -1541,7 +1541,7 @@ export const ReviewedReferenceDetails = {
 				"On entry, raises Defense by 1 if foes’ combined Attack is higher or tied; otherwise raises Sp. Def by 1. Fairy Tale raises both by 1. Once per battle, locks onto the active foes for two turns.",
 			],
 			"eternalflower": [
-				"Fairy Tale and Cold Eclipse multiply both offensive stats by 2; New World, Starlight Arena and Bewitched Woods use 1.5× instead. Its separate 1.5× offensive-stat bonus for Grass attacks stacks with this. On fainting, it attempts to establish Bewitched Woods for five turns; a blocked field change does not set that duration.",
+				"Fairy Tale and Cold Eclipse double both offenses. Holy Field, New World, Starlight Arena and Bewitched Woods multiply both by 1.5. Grass attacks gain a further 1.5×. The holder resists Grass and Poison. Once per battle, fainting heals its replacement by 25% after hazards.",
 			],
 			"ancientbloom": [
 				"On Fairy Tale, New World, Cold Eclipse or Starlight Arena entry, gains +1 Defense and Special Defense. New World, Cold Eclipse and Starlight Arena also multiply its move power by 1.5. Its Verdant Monarch, Self-Sufficient and Friend Guard components continue independently.",
@@ -1712,7 +1712,7 @@ export const ReviewedReferenceDetails = {
 				"On entry, raises Defense by 1 if foes’ combined Attack is higher or tied; otherwise raises Sp. Def by 1. Fairy Tale raises both by 1. Once per battle, locks onto the active foes for two turns.",
 			],
 			"eternalflower": [
-				"Fairy Tale and Cold Eclipse multiply both offensive stats by 2; New World, Starlight Arena and Bewitched Woods use 1.5× instead. Its separate 1.5× offensive-stat bonus for Grass attacks stacks with this. On fainting, it attempts to establish Bewitched Woods for five turns; a blocked field change does not set that duration.",
+				"Fairy Tale and Cold Eclipse double both offenses. Holy Field, New World, Starlight Arena and Bewitched Woods multiply both by 1.5. Grass attacks gain a further 1.5×. The holder resists Grass and Poison. Once per battle, fainting heals its replacement by 25% after hazards.",
 			],
 			"ancientbloom": [
 				"On Fairy Tale, New World, Cold Eclipse or Starlight Arena entry, gains +1 Defense and Special Defense. New World, Cold Eclipse and Starlight Arena also multiply its move power by 1.5. Its Verdant Monarch, Self-Sufficient and Friend Guard components continue independently.",
@@ -1842,7 +1842,7 @@ export const ReviewedReferenceDetails = {
 				"On entry, raises Defense by 1 if foes’ combined Attack is higher or tied; otherwise raises Sp. Def by 1. Fairy Tale raises both by 1. Once per battle, locks onto the active foes for two turns.",
 			],
 			"eternalflower": [
-				"Fairy Tale and Cold Eclipse multiply both offensive stats by 2; New World, Starlight Arena and Bewitched Woods use 1.5× instead. Its separate 1.5× offensive-stat bonus for Grass attacks stacks with this. On fainting, it attempts to establish Bewitched Woods for five turns; a blocked field change does not set that duration.",
+				"Fairy Tale and Cold Eclipse double both offenses. Holy Field, New World, Starlight Arena and Bewitched Woods multiply both by 1.5. Grass attacks gain a further 1.5×. The holder resists Grass and Poison. Once per battle, fainting heals its replacement by 25% after hazards.",
 			],
 			"ancientbloom": [
 				"On Fairy Tale, New World, Cold Eclipse or Starlight Arena entry, gains +1 Defense and Special Defense. New World, Cold Eclipse and Starlight Arena also multiply its move power by 1.5. Its Verdant Monarch, Self-Sufficient and Friend Guard components continue independently.",
@@ -2095,6 +2095,9 @@ export const ReviewedReferenceDetails = {
 	},
 	"holyterrain": {
 		"abilities": {
+			"eternalflower": [
+				"Attack and Sp. Atk are multiplied by 1.5 here. Grass attacks stack both boosts for 2.25x. The holder always resists Grass and Poison.",
+			],
 			"auroracurrent": [
 				"Entry on Holy, Crystal Cavern, Dark Crystal Cavern, New World, Starlight Arena, Cave, Volcanic or Desert grants +1 Defense and Sp. Def. Its weather-setting call uses Hail, despite older prose calling it Snow. Effective Hail or Snow enables its ordinary never-miss Electric attacks and weather-based defenses; the field bonus itself does not require weather.",
 			],
@@ -2102,7 +2105,7 @@ export const ReviewedReferenceDetails = {
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
 			],
 			"ascendance": [
-				"On Holy entry, gains +1 Attack and Special Attack and prints “Holy light empowered [Pokémon]’s Ascendance, raising its offenses!”. This is separate from its form transformation and ordinary damage/STAB effects.",
+				"On Holy entry, gains +2 Attack and Special Attack and prints “Holy light empowered [Pokémon]’s Ascendance, raising its offenses!”. This is separate from its form transformation and ordinary damage/STAB effects.",
 			],
 			"cursedbody": [
 				"Holy disables its damage-triggered Disable effect. Haunted guarantees the ordinary 30% trigger, excluding Max moves, delayed attacks, Struggle and an already Disabled attacker. Holy does not prevent its separate fainting curse against living foes.",

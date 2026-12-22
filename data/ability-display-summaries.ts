@@ -210,7 +210,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'Normal moves become Dark type and have 1.3x power; 1.3x Dark/Ghost power; Fairy Tale entry gives +1 Sp. Def.',
 	enviousshadow: November16BalanceDescriptions.enviousshadow.shortDesc,
 	caverndrake: November16BalanceDescriptions.caverndrake.shortDesc,
-	eternalflower: '2x damage to Pulse; Grass offenses 1.5x; weakens opposing gimmicks.',
+	eternalflower: 'Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.',
 	ange: 'Ignores abilities/indirect damage; double damage to Pulse; boosts Grass/Fairy; weakens special opposing forms.',
 	fluffyevo: '1.5x off-type move power; attacks bypass type immunities; no powder/weather damage.',
 	riotamp: 'Turns Normal moves Electric. Team sound moves gain 50% power and spare allies. Absorbs Electric.',

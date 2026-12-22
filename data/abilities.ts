@@ -2680,7 +2680,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				pokemon.formeChange('Divineon', this.effect, false, '0', undefined, visualSpecies);
 			}
 			if (this.field.isTerrain('holyterrain')) {
-				this.boost({ atk: 1, spa: 1 }, pokemon, pokemon, this.effect);
+				this.boost({ atk: 2, spa: 2 }, pokemon, pokemon, this.effect);
 				this.add(
 					'-message',
 					`Holy light empowered ${pokemon.name}'s Ascendance, raising its offenses!`,
@@ -9591,7 +9591,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.debug('Eternal Flower strong field boost');
 				modifier = 2;
 			} else if (
-				this.field.isTerrain(['starlightarenaterrain', 'newworldterrain', 'bewitchedwoodsterrain'])
+				this.field.isTerrain(['starlightarenaterrain', 'newworldterrain', 'bewitchedwoodsterrain', 'holyterrain'])
 			) {
 				this.debug('Eternal Flower field boost');
 				modifier = 1.5;
@@ -9609,7 +9609,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.debug('Eternal Flower strong field boost');
 				modifier = 2;
 			} else if (
-				this.field.isTerrain(['starlightarenaterrain', 'newworldterrain', 'bewitchedwoodsterrain'])
+				this.field.isTerrain(['starlightarenaterrain', 'newworldterrain', 'bewitchedwoodsterrain', 'holyterrain'])
 			) {
 				this.debug('Eternal Flower field boost');
 				modifier = 1.5;

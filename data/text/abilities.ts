@@ -849,9 +849,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	ascendance: {
 		name: 'Ascendance',
-		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, this Pokemon's Attack and Special Attack are raised by 1 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
+		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, this Pokemon's Attack and Special Attack are raised by 2 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
 		shortDesc:
-			'All attacks gain STAB and bypass type immunities. Transforms Starter Eevee or Umbreon into Divineon.',
+			'All attacks get STAB and bypass type immunities. Holy entry gives +2 Attack and Sp. Atk.',
 	},
 	hisuianresolve: {
 		name: 'Hisuian Resolve',
@@ -1430,8 +1430,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	eternalflower: {
 		name: 'Eternal Flower',
-		desc: "Includes Mold Breaker. Its attacks deal 2x damage to all Pulse forms. This Pokemon's Grass-type moves use 1.5x Attack and Special Attack. Opposing Mega, G-Max, Terastallized, Stellar, and Ultra Beast Pokemon have Attack, Defense, Special Attack, Special Defense, and Speed reduced to 0.7x while this Pokemon is active. This debuff does not affect allies. When this Pokemon faints, it creates Bewitched Woods for 5 turns.",
-		shortDesc: 'Mold Breaker; 2x damage to Pulse; Grass offenses 1.5x; weakens opposing gimmicks.',
+		desc: "Mold Breaker. Resists Grass and Poison. No weaknesses in Flower Garden. Holy Field and Grass moves each multiply Attack and Sp. Atk by 1.5. Deals double damage to Pulse forms and weakens gimmick foes. Fainting heals the replacement once per battle.",
+		shortDesc: 'Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.',
 	},
 	ange: {
 		name: 'Ange',

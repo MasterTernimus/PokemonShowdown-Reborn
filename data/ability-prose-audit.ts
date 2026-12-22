@@ -234,8 +234,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "It switches out when it reaches 1/2 or less of its max HP.",
 	},
 	"eternalflower": {
-		"desc": "Includes Mold Breaker. Its attacks deal 2x damage to all Pulse forms. Its Grass-type moves use 1.5x Attack and Special Attack. Opposing Mega, G-Max, Terastallized, Stellar, and Ultra Beast Pokemon have Attack, Defense, Special Attack, Special Defense, and Speed reduced to 0.7x while it is active. This debuff does not affect allies. When it faints, it creates Bewitched Woods for 5 turns.",
-		"shortDesc": "2x damage to Pulse; Grass offenses 1.5x; weakens opposing gimmicks.",
+		"desc": "Mold Breaker. Resists Grass and Poison. No weaknesses in Flower Garden. Holy Field and Grass moves each multiply Attack and Sp. Atk by 1.5. Deals double damage to Pulse forms and weakens gimmick foes. Fainting heals the replacement once per battle.",
+		"shortDesc": "Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.",
 	},
 	"fairyaura": {
 		"desc": "While it is active, the power of Fairy-type moves used by active Pokemon is multiplied by 1.33.",

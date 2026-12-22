@@ -3218,7 +3218,7 @@ export class BattleActions {
 				target.hasAbilityOrPassive('abyssalrebirth')
 			)
 				previewType = 0;
-			moveHit.typeMod = previewType;
+			moveHit.typeMod = target.applyEternalFlower(move, previewType);
 			dualContext.typeMod = dualTypeMod;
 			this.battle.runEvent('DualWieldDamageBoost', source, target, move, 4096);
 		}
@@ -3594,6 +3594,7 @@ export class BattleActions {
 			typeMod = 0;
 		typeMod = techniqueResistance(pokemon, target, move, typeMod);
 		if (!typeMod && foretold(pokemon, target)) typeMod = 1;
+		typeMod = target.applyEternalFlower(move, typeMod);
 		target.getMoveHitData(move).typeMod = typeMod;
 		if (typeMod > 0) {
 			if (!suppressMessages) this.battle.add('-supereffective', target);

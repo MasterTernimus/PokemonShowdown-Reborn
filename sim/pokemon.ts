@@ -3424,6 +3424,13 @@ export class Pokemon {
 		return weather;
 	}
 
+	/** Cap the final matchup once, including dual-typed moves and late weakness overrides. */
+	applyEternalFlower(move: ActiveMove, typeMod: number) {
+		if (move.category === 'Status' || !this.hasAbilityOrPassive('eternalflower')) return typeMod;
+		if (this.battle.movehasType(move, ['Grass', 'Poison'])) return Math.min(typeMod, -1);
+		return this.battle.field.flowerGardenStage() ? Math.min(typeMod, 0) : typeMod;
+	}
+
 	runEffectiveness(move: ActiveMove) {
 		let totalTypeMod = 0;
 		// Bone moves that pierce an immunity use one neutral matchup for the whole target.
@@ -3481,7 +3488,7 @@ export class Pokemon {
 		if (this.hasAbility('armoredshell') && !this.hasType('Water') && !this.battle.suppressingAbility(this)) {
 			totalTypeMod += Math.min(0, this.battle.dex.getEffectiveness(move, 'Water'));
 		}
-		return totalTypeMod;
+		return this.applyEternalFlower(move, totalTypeMod);
 	}
 
 	/** false = immune, true = not immune */

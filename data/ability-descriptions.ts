@@ -364,9 +364,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Transforms Druddigon; stronger Sp. Atk with HP cost in rain; contact paralysis; absorbs Electric.',
 	},
 	ascendance: {
-		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 1 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
+		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 2 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
 		shortDesc:
-			'All attacks gain STAB and bypass type immunities. Transforms Starter Eevee or Umbreon into Divineon.',
+			'All attacks get STAB and bypass type immunities. Holy entry gives +2 Attack and Sp. Atk.',
 	},
 	hisuianresolve: {
 		desc: "Recoil and crash moves, Explosion, Self-Destruct and Misty Explosion have 1.2x power; Struggle is excluded. On Chessboard, all moves gain a further 1.2x power. Prevents move recoil except Struggle. Crash and Life Orb damage still apply. Prevents freezing outside Cold Eclipse and cures freeze. Incoming Water and Ice attacks use half the attacker's offensive stat. Dragon's Den and Infernal Eclipse block Fire moves. On Dragon's Den, Volcanic or Infernal Eclipse entry, gains +1 Defense and Sp. Def.",

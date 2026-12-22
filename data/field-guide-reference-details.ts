@@ -137,7 +137,7 @@ CheckedFieldReferences.coldeclipseterrain = {
 			'Cold Eclipse no longer grants Defragment extra defensive stages; its ordinary defensive comparison still applies.',
 		],
 		eternalflower: [
-			'Fairy Tale and Cold Eclipse multiply both offensive stats by 2; New World, Starlight Arena and Bewitched Woods use 1.5× instead. Its separate 1.5× offensive-stat bonus for Grass attacks stacks with this. On fainting, it attempts to establish Bewitched Woods for five turns; a blocked field change does not set that duration.',
+			'Fairy Tale and Cold Eclipse double both offenses. Holy Field, New World, Starlight Arena and Bewitched Woods multiply both by 1.5. Grass attacks gain a further 1.5×. The holder resists Grass and Poison. Once per battle, fainting heals its replacement by 25% after hazards.',
 		],
 		windysurge: [
 			'On Mountain, Snowy Mountain or Cold Eclipse entry, also attempts to summon strong winds, unless Desolate Land or Primordial Sea is active. Its two-turn Tailwind still applies. Refreshing an existing Tailwind attempts +1 Special Attack for Wind Power/Hisuian Vanguard allies and +1 Attack for Wind Rider/Unova Vanguard/Scarecrow allies.',

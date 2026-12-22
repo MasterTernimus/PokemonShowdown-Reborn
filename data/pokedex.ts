@@ -1,6 +1,6 @@
 import { CosmeticBattleCounterparts } from './cosmetic-counterparts';
 import { ENABLE_MEGA_HYDREIGON_X } from './disabled-custom-content';
-import { ApprovedStatRebalances } from './stat-balance-approved';
+import { ApprovedStatRebalances, SpeedAdjustments } from './stat-balance-approved';
 import { MiddleStageReworks } from './middle-stage-reworks';
 
 export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
@@ -26265,3 +26265,13 @@ for (const [id, species] of Object.entries(Pokedex)) {
 	species.abilities = abilities;
 }
 Pokedex.ceruledge.abilities!.S = 'Heavenly Restriction';
+
+for (const [id, changes] of Object.entries(SpeedAdjustments)) {
+	const species = Pokedex[id as ID];
+	species.baseStats = { ...species.baseStats!, ...changes };
+}
+for (const [skin, base] of Object.entries({
+	...CosmeticBattleCounterparts, mightyenagrim: 'mightyena', sandslashalt: 'sandslash',
+})) {
+	if (SpeedAdjustments[base]) Pokedex[skin as ID].baseStats = { ...Pokedex[base as ID].baseStats! };
+}

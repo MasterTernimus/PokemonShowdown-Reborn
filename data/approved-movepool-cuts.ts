@@ -49,7 +49,10 @@ export const ApprovedMovepoolCuts: Record<string, readonly string[]> = {
 	cyclizar: ['bulkup', 'collisioncourse', 'electrodrift', 'voltswitch', 'solarblade'],
 	decidueye: ['pinmissile', 'rockblast', 'scaleshot'],
 	decidueyehisui: ['pinmissile', 'rockblast', 'scaleshot'],
-	delibird: ['bleakwindstorm'],
+	delibird: [
+		'bleakwindstorm', 'partingshot', 'destinybond', 'memento', 'milkdrink', 'flipturn', 'deluge',
+		'futuresight', 'gunkshot', 'drillrun', 'dynamicpunch', 'tripleaxel', 'wideguard',
+	],
 	delphox: ['fakeout'],
 	dhelmise: ['stealthrock'],
 	donphan: ['electricterrain', 'electroball', 'voltswitch'],

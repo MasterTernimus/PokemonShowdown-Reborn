@@ -8,7 +8,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	slipstream: 'Airborne; first landed Flying attack each entry sets 3-turn Tailwind.',
 	silkward: 'First super-effective hit each entry: half damage; surviving clears negative Speed.',
 	bruteforce: 'Reckless + Rock Head.',
-	ascendance: 'All attacks gain STAB and bypass type immunities. Starter Eevee and Umbreon become Divineon.',
+	ascendance: 'All attacks gain STAB and bypass type immunities. Holy entry gives +2 Attack and Sp. Atk.',
 	crueltag: 'Traps foes; Infiltrator + Bad Dreams. Cannot be suppressed.',
 	alchemistsurge: FlygonMeowsticText.alchemistsurge.shortDesc,
 	alchemistsight: FlygonMeowsticText.alchemistsight.shortDesc,

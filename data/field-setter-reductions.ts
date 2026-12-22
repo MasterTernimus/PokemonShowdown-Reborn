@@ -93,12 +93,13 @@ export function installFieldSetterReductions(abilities: AbilityDataTable) {
 	};
 	abilities.eternalflower.desc =
 		'Mold Breaker. Deals 2x damage to Pulse forms. Grass moves use 1.5x Attack and Sp. Atk. ' +
+		'Resists Grass and Poison. Holy Field multiplies Attack and Sp. Atk by 1.5. Flower Garden neutralizes its weaknesses. ' +
 		'Each Flower Garden stage reduces attack damage by 4% for the holder and 2% for allies. Multiple holders do not stack. ' +
 		'Opposing Mega, G-Max, Terastallized, Stellar and Ultra Beast Pokemon have their five non-HP stats reduced to 0.7x while it is active. ' +
 		'Once per battle, fainting heals its immediate replacement by 25% of its max HP after entry hazards. ' +
 		'A fainted, full-HP or heal-blocked replacement consumes the gift.';
 	abilities.eternalflower.shortDesc =
-		'Boosts Grass and damage to Pulse. Weakens gimmicks. Protects the team in Flower Garden.';
+		'Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.';
 	delete abilities.duneterror.onFaint;
 	abilities.duneterror.desc =
 		'Sand Stream + Sand Spit + full local Shed Skin. During effective sand, active foes take Ground-type damage equal to 1/16 max HP each turn; Ground immunities prevent this damage.';

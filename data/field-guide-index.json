@@ -811,6 +811,7 @@
     "holyterrain": {
       "abilities": [
         "ascendance",
+        "eternalflower",
         "battlefervor",
         "cursedbody",
         "auroracurrent",
