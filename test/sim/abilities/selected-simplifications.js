@@ -189,9 +189,9 @@ describe('Individually selected Mega simplifications', () => {
 		q.removeVolatile('protect'); q.addVolatile('substitute'); q.volatiles.substitute.hp = 1600;
 		battle.actions.useMove('watershuriken', p, { target: q }); assert.equal(q.hp, 1600);
 	});
-	it('Mega Pyroar has passive Flame Body without reactivating Unnerve', () => {
+	it('Mega Pyroar has passive Fire Mane alongside Unnerve', () => {
 		const [p] = setup('Pyroar-Mega', 'Royal Sun');
-		assert.deepEqual(p.getPassives(), ['flamebody']); assert(!p.hasAbility('unnerve')); assert(!p.hasAbility('flamebody'));
+		assert.deepEqual(p.getPassives(), ['firemane']); assert(p.hasAbility('unnerve')); assert(!p.hasAbility('flamebody'));
 	});
 	it('Toxic Renewal grants Regenerator once, full Adaptability and no Liquid Ooze', () => {
 		const [p, q] = setup('Dragalge-Mega', 'Toxic Renewal'); p.hp = 400; battle.runEvent('SwitchOut', p); assert.equal(p.hp, 933);

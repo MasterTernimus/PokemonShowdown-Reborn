@@ -751,7 +751,7 @@ SharedPassiveAbilityDescriptions.predator = {
 };
 // Approved Kalos/Alola recipients; unrelated holders retain their original packages.
 Object.assign(SharedPassiveComponents, {
-	royalsun: ['unnerve'],
+	royalsun: ['firemane'],
 	ange: ['fairyaura'],
 	inversion: ['contrary'],
 	divinemockery: ['moldbreaker'],
@@ -761,11 +761,6 @@ Object.assign(SharedPassiveComponents, {
 	rainsovereign: ['drizzle'],
 });
 Object.assign(SharedPassiveAbilityDescriptions, {
-	royalsun: {
-		passive: 'unnerve',
-		shortDesc: 'Drought, Supreme Overlord and Flame Body.',
-		desc: 'Full local Drought, Supreme Overlord and Flame Body. Unnerve is supplied by the species passive, including opposing Berry and field-seed prevention and its Cold Eclipse entry Speed reduction.',
-	},
 	ange: {
 		passive: 'fairyaura',
 		shortDesc:
@@ -864,7 +859,6 @@ for (const [id, species] of Object.entries({
 SharedPassiveComponents.neurotoxin = ['shedskin'];
 SharedPassiveComponents.enlightenment = ['purepower'];
 SharedPassiveComponents.stormfright = ['intimidate'];
-SharedPassiveComponents.royalsun = ['flamebody'];
 SharedPassiveComponents.toxicrenewal = ['regenerator'];
 SharedPassiveAbilityDescriptions.cursedmarionette.desc +=
 	' Ordinary Ghost Curse costs 1/3 max HP; ability-applied curses retain their existing behavior.';

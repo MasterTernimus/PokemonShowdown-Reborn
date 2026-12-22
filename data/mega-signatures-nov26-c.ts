@@ -77,15 +77,8 @@ export const MegaSignaturesNov26C: Record<string, Signature> = {
 	},
 	pyroarmega: {
 		base: 'hypervoice', name: 'Pride Roar', num: 33277,
-		desc: '95 power. In sun, charges High Noon. Releasing High Noon lowers each damaged foe’s higher Attack or Sp. Atk by 1. Ties favor Sp. Atk.',
-		changes: { basePower: 95, onAfterHit(target, user, move: ActiveMove & { prideRoarRelease?: boolean }) {
-			if (!move.prideRoarRelease || !target.hp || !damagedFoe(target, user, move)) return;
-			const hit = target.getMoveHitData(move);
-			if (hit.prideRoarApplied) return;
-			hit.prideRoarApplied = true;
-			const foeStat = target.getStat('atk', false, true) > target.getStat('spa', false, true) ? 'atk' : 'spa';
-			this.boost({ [foeStat]: -1 }, target, user, move);
-		} },
+		desc: '95 power. A sound attack that hits all adjacent foes and bypasses Substitute.',
+		changes: { basePower: 95 },
 	},
 	rayquazamega: {
 		base: 'dragonascent', name: 'Skyfall Dive', num: 33278,

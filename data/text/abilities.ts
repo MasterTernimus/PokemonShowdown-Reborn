@@ -2723,13 +2723,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	stormbell: {
 		name: 'Storm Bell',
-		desc: 'Mirror Armor + Drizzle + Elevate. Starts rain, reflects opposing stat drops, reduces attack damage by 20%, is airborne, and boosts its best stat after a move KO. Has Mirror Armor field effects, including +1 Defense and Sp. Def on Fairy Tale entry.',
-		shortDesc: 'Mirror Armor + Drizzle + Elevate.',
+		...AbilityDescriptionOverrides.stormbell,
 	},
 	mirrorarmor: {
 		name: 'Mirror Armor',
-		desc: "When another Pokemon would lower this Pokemon's stat stages, those stat drops are reflected onto that Pokemon instead. This Pokemon also takes 20% less damage from attacks.",
-		shortDesc: 'Reflects opposing stat drops; takes 0.8x damage from attacks.',
+		...AbilityDescriptionOverrides.mirrorarmor,
 	},
 	mistysurge: {
 		name: 'Misty Surge',
@@ -3757,9 +3755,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	royalsun: {
 		name: 'Royal Sun',
-		desc: 'On entry, summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. While it is active, it prevents opposing Pokemon from using their Berries. This Ability activates before hazards and other Abilities take effect. Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact. Summons sun for the usual Drought duration. Move power gains 10% per fainted ally; at 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Special Attack. Opponents cannot eat Berries or use field seeds. Contact has a 30% burn chance, or 60% on Volcanic Field. On Cold Eclipse, lowers opposing Speed by 1 on entry (blocked by Substitute), raises its Defense and Special Defense by 1, and cannot burn through contact. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
-		shortDesc:
-			'Summons sun on entry; Fallen allies add 10% damage each; 2+ Infiltrator, 4+ Inner Focus; While it is active, it prevents opposing Pokemon from using their Berries; 30% contact burn (60% Volcanic). Supreme Overlord caps at 5 effective faints (1.5x power).',
+		...AbilityDescriptionOverrides.royalsun,
 	},
 	parasitism: {
 		name: 'Parasitism',

@@ -231,7 +231,8 @@ describe('Pride IF', () => {
 			assert(battle.actions.runMegaEvo(user));
 			assert.equal(user.species.id, form + 'mega');
 			assert.equal(user.ability, 'hellfireeclipse');
-			for (const id of ['agonyflame', 'darkaura', 'worldinashes', 'infiltrator']) assert(user.hasAbility(id), id);
+			assert(!user.hasAbility('darkaura'));
+			for (const id of ['agonyflame', 'worldinashes', 'infiltrator']) assert(user.hasAbility(id), id);
 			assert(user.volatiles.obsessioncharge);
 			assert.equal(user.getMoves()[0].move, 'Capital Ablaze');
 			battle.actions.runMove('willowisp', user, 1);

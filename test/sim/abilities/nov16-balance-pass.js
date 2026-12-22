@@ -27,7 +27,7 @@ describe('November 16 approved balance changes', () => {
 				assert(!meter);
 				assert.match(a.desc, /Fire and Dark hits block healing for 2 turns/);
 				assert.match(a.desc, /Sun gives 1 extra Obsession on your first hit each turn/);
-				assert(a.shortDesc.startsWith('Dark Aura + Agony Flame + World in Ashes.'), id);
+				assert(a.shortDesc.startsWith('Agony Flame + World in Ashes.'), id);
 				continue;
 			}
 			if (meter) {
@@ -149,10 +149,10 @@ describe('November 16 approved balance changes', () => {
 		}
 		assert(p.getAbility().onAnyAfterAttackResolved);
 	});
-	it('Hellfire Eclipse retains Dark Aura and Agony Flame without Intimidate', () => {
+	it('Hellfire Eclipse keeps Agony Flame without Dark Aura or Intimidate', () => {
 		const [p, q] = setup('Hellfire Eclipse');
 		assert.equal(q.boosts.atk, 0);
-		assert(p.hasAbility('darkaura'));
+		assert(!p.hasAbility('darkaura'));
 		assert(p.hasAbility('agonyflame'));
 		assert(!p.hasAbility('intimidate'));
 	});

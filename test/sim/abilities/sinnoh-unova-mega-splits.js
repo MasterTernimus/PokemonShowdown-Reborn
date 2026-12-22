@@ -116,7 +116,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		assert.equal(queued.moveData.type, 'Ghost');
 		assert.equal(queued.moveData.basePower, 100);
 	});
-	it('Mirror Armor supplies reflection, field entry boosts and damage reduction exactly once', () => {
+	it('Mirror Armor supplies reflection and field entry boosts without a damage cut', () => {
 		const [p, q] = setup('Bronzong-Mega');
 		assert.equal(battle.field.weather, 'raindance');
 		assert(!p.hasAbility('elevate'));
@@ -124,7 +124,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		battle.boost({ atk: -2 }, p, q, Dex.moves.get('growl'));
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(q.boosts.atk, -2);
-		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 80);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
 		const { passiveEffect, passiveState } = require('../../../dist/sim/species-passives');
 		battle.field.terrain = 'fairytaleterrain';
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
@@ -132,7 +132,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		assert.equal(p.boosts.def, 1);
 		assert.equal(p.boosts.spd, 1);
 		p.setAbility('Mirror Armor');
-		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 80);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
 	});
 	it('Weavile retains Sharpness and Refrigerate while Stakeout doubles only the switched-target attack', () => {
 		const [p, q] = setup('Weavile-Mega');

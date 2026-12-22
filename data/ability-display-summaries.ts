@@ -313,7 +313,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	glacialmass: 'Halves physical and Fire/Ice damage; hail immunity.',
 	riftdancer:
 		'Sun Speed boost; copies dances; stronger Grass moves; once-battle half-HP guard and growing Flower Garden.',
-	royalsun: 'Summons sun and gains fallen-ally effects up to the five-faint cap.',
+	royalsun: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
 	tremor: FlygonMeowsticText.tremor.shortDesc,
 	verdantdrake: 'Combines the listed abilities.',
 	wrathshield:

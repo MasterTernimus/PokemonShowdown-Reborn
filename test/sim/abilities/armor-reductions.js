@@ -32,7 +32,7 @@ describe('Armor damage reductions', () => {
 			const [holder, foe] = setup('Shell Armor', 'No Ability');
 			battle.field.terrain = terrain;
 			const move = battle.dex.getActiveMove('tackle');
-			for (const ability of ['Shell Armor', 'Battle Armor', 'Armor Tail', 'Filter', 'Solid Rock']) {
+			for (const ability of ['Shell Armor', 'Battle Armor', 'Filter', 'Solid Rock']) {
 				holder.setAbility(ability);
 				assert(holder.hasAbilityOrPassive(ability), ability);
 				const filter = ability === 'Filter' || ability === 'Solid Rock';
@@ -41,6 +41,13 @@ describe('Armor damage reductions', () => {
 				holder.getMoveHitData(move).typeMod = 1;
 				assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 1000), filter ? 675 : 800, ability);
 				assert.equal(battle.runEvent('CriticalHit', holder, foe, move), !['Shell Armor', 'Battle Armor'].includes(ability));
+			}
+			for (const ability of ['Mirror Armor', 'Armor Tail']) {
+				holder.setAbility(ability);
+				for (const typeMod of [0, 1]) {
+					holder.getMoveHitData(move).typeMod = typeMod;
+					assert.equal(battle.runEvent('ModifyDamage', foe, holder, move, 1000), 1000, ability);
+				}
 			}
 			holder.setAbility('Rock Head');
 			battle.setActiveMove(battle.dex.getActiveMove('doubleedge'), holder, foe);

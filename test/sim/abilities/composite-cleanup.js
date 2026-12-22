@@ -108,10 +108,10 @@ describe('Composite ability cleanup', () => {
 		assert.equal(ability.onDamagingHit, undefined);
 	});
 
-	it('should give Bulletproof and Mirror Armor their armor damage hooks', () => {
+	it('keeps the damage hook only on Bulletproof', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
 		assert(battle.dex.abilities.get('bulletproof').onSourceModifyDamage);
-		assert(battle.dex.abilities.get('mirrorarmor').onSourceModifyDamage);
+		assert(!battle.dex.abilities.get('mirrorarmor').onSourceModifyDamage);
 	});
 
 	it('should keep Haxorus Rivalry as a passive alongside Raging Storm', () => {

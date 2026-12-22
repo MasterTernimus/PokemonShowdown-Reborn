@@ -3656,10 +3656,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 71,
 	},
 	armortail: {
-		onSourceModifyDamage() {
-			if (skipPassiveComponent(this, this.effectState.target, 'armortail')) return;
-			return this.chainModify(0.8);
-		},
 		onStart(pokemon) {
 			if (this.field.isTerrain('fairytaleterrain')) {
 				this.boost({ def: 1, spd: 1 });
@@ -7116,39 +7112,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10066,
 	},
 	hellfireeclipse: {
-		onStart(pokemon) {
-			this.dex.abilities.get('darkaura').onStart?.call(this, pokemon);
-		},
-		onAnyBasePowerPriority: 20,
-		onAnyBasePower(basePower, source, target, move) {
-			return this.dex.abilities
-				.get('darkaura')
-				.onAnyBasePower?.call(this, basePower, source, target, move);
-		},
-		onImmunity(type, pokemon) {
-			return this.dex.abilities.get('darkaura').onImmunity?.call(this, type, pokemon);
-		},
-		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('flashfire', 'onTryHit')
-				?.call(this, target, source, move);
-		},
-		onModifyAtkPriority: 5,
-		onModifyAtk(atk, pokemon) {
-			if (['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()))
-				return this.chainModify(1.5);
-		},
-		onModifySpAPriority: 5,
-		onModifySpA(spa, pokemon) {
-			if (['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather()))
-				return this.chainModify(1.5);
-		},
-		onAfterMove(source, target, move) {
-			if (!this.movehasType(move, 'Fire')) return;
-			if (this.field.setWeather('sunnyday', source, this.dex.abilities.get('hellfireeclipse'))) {
-				this.field.weatherState.duration = 2;
-			}
-		},
 		flags: { breakable: 1 },
 		name: 'Hellfire Eclipse',
 		rating: 4.5,
@@ -14635,11 +14598,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onImmunity(type, pokemon) {
 			return this.dex.abilities.get('mirrorarmor').onImmunity?.call(this, type, pokemon);
 		},
-		onSourceModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('mirrorarmor')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
-		},
 		onSourceAfterFaint(length, target, source, effect) {
 			return this.dex.abilities
 				.get('elevate')
@@ -14709,9 +14667,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onImmunity(type, pokemon) {
 			return this.dex.abilities.get('selfsufficient').onImmunity?.call(this, type, pokemon);
-		},
-		onSourceModifyDamage(damage, source, target, move) {
-			if (move.category !== 'Status') return this.chainModify(0.8);
 		},
 		flags: { breakable: 1 },
 		name: 'Mirror Armor',
@@ -19476,51 +19431,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10201,
 	},
 	royalsun: {
-		fallen(pokemon) {
-			return (this.dex.abilities.get('supremeoverlord') as any).fallen.call(this, pokemon);
-		},
-		onBasePowerPriority: 21,
-		onBasePower(basePower, attacker, defender, move) {
-			this.dex.abilities
-				.get('supremeoverlord')
-				.onBasePower?.call(this, basePower, attacker, defender, move);
-		},
-		onSwitchInPriority: 1,
-		onStart(pokemon) {
-			this.dex.abilities.get('supremeoverlord').onStart?.call(this, pokemon);
-			this.dex.abilities.get('drought').onStart?.call(this, pokemon);
-			this.dex.abilities.get('unnerve').onStart?.call(this, pokemon);
-			this.dex.abilities.get('flamebody').onStart?.call(this, pokemon);
-		},
-		onEnd(pokemon) {
-			this.dex.abilities.get('supremeoverlord').onEnd?.call(this, pokemon);
-			this.dex.abilities.get('unnerve').onEnd?.call(this, pokemon);
-		},
-		onFoeUseItem(item, pokemon) {
-			return this.dex.abilities.get('unnerve').onFoeUseItem?.call(this, item, pokemon);
-		},
-		onFoeTryEatItem(item, pokemon) {
-			return this.dex.abilities.getHandler('unnerve', 'onFoeTryEatItem')?.call(this, item, pokemon);
-		},
-		onDamagingHit(damage, target, source, move) {
-			this.dex.abilities.get('flamebody').onDamagingHit?.call(this, damage, target, source, move);
-		},
-		onAnyFaint(fainted, source, effect) {
-			this.dex.abilities.get('supremeoverlord').onAnyFaint?.call(this, fainted, source, effect);
-		},
-		onTryAddVolatile(status, pokemon, source, effect) {
-			return this.dex.abilities
-				.get('supremeoverlord')
-				.onTryAddVolatile?.call(this, status, pokemon, source, effect);
-		},
-		onDamage(damage, target, source, effect) {
-			return this.dex.abilities
-				.get('supremeoverlord')
-				.onDamage?.call(this, damage, target, source, effect);
-		},
-		onModifyMove(move, pokemon, target) {
-			this.dex.abilities.get('supremeoverlord').onModifyMove?.call(this, move, pokemon, target);
-		},
 		flags: {},
 		name: 'Royal Sun',
 		rating: 4.5,

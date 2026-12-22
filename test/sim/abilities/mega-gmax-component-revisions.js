@@ -21,7 +21,7 @@ describe('Mega and G-Max component revisions', () => {
 			['Emboar-Mega', 'Heart of the Furnace', ['ultraego', 'flamebody']],
 			['Machamp-Gmax', "Titan's Knuckles", ['ironfist']],
 			['Snorlax-Gmax', 'Mountain Hunger', ['sapsipper', 'thickfat']],
-			['Pyroar-Mega', 'Royal Sun', ['drought', 'supremeoverlord']],
+			['Pyroar-Mega', 'Royal Sun', ['unnerve', 'supremeoverlord']],
 			['Ampharos-Aevian-Mega', 'Absolute Zero', ['snowwarning', 'moldbreaker', 'filter']],
 			['Chandelure-Mega', 'Soul Cremation', ['soulsiphon', 'flamebody', 'worldinashes']],
 			['Dragalge-Mega', 'Toxic Renewal', ['adaptability', 'regenerator']],
@@ -70,9 +70,9 @@ describe('Mega and G-Max component revisions', () => {
 		assert.equal(holder.getAbility().onEffectiveness, undefined);
 	});
 
-	it('Royal Sun starts sun and gains Supreme Overlord power from fallen allies', () => {
+	it('Royal Sun leaves weather alone and gains Supreme Overlord power from fallen allies', () => {
 		const [holder, foe] = start('Pyroar-Mega', 'Royal Sun');
-		assert.equal(battle.field.weather, 'sunnyday');
+		assert.equal(battle.field.weather, '');
 		holder.side.totalFainted = 2;
 		assert.equal(battle.runEvent('BasePower', holder, foe, battle.dex.getActiveMove('tackle'), 100), 120);
 	});

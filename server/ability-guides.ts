@@ -51,7 +51,7 @@ const summaries: Record<string, string> = {
 	truehydra: 'Eligible moves hit three times. Heals on switching and at turn end.',
 	shadowdouble: 'Once per entry, a Ghost hit cuts the next incoming attack’s damage by 25%.',
 	wraithprocession: 'Fire and Ghost hits charge Lantern Wake. Burns fill it faster. Release to burn and heal ¼ HP.',
-	royalsun: 'Starts sun. Fire hits and Pride Roar in sun charge a team cleanse and heal.',
+	royalsun: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
 	froststalker: 'Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.',
 	hellfireeclipse: 'Sun speeds up Obsession. Great Fire starts at 3 solo charges or 6 shared charges.',
 	soulcremation: 'Fire and Ghost hits drain HP and block healing. Burns build Obsession.',
@@ -95,7 +95,6 @@ export const abilityIndicators: Record<string, string> = {
 	perfectidol: '☆ White Star. One attack deals 35% less. The target heals ⅛ HP. Delcatty cures status too.',
 	finalcut: '★ Black Star. The next hit gains 35% and ignores defensive boosts. Heal ⅛ HP.',
 	wraithprocession: '✦ Lantern 1/2 means one charge. ✦ Lantern ready gives Lantern Wake 90 BP, a 100% burn chance and ¼ HP healing.',
-	royalsun: '☀ Pride 1/2 means one charge. ☀ High Noon is ready to heal the team. Release with Pride Roar to lower each damaged foe’s higher offense by 1.',
 	coldlogic: 'Mega Metagross shows a light ∞ while charging and a filled ∞ when ready. Hover to check the shield.',
 	insight: '∞ appears when Limitless is ready. Hover to check whether the shield is still active.',
 	cursedcollection: 'Curses 0/4 → Uzumaki. With both partners ready, choose one joint finisher.',
@@ -177,9 +176,6 @@ const points: Record<string, string[]> = {
 	wraithprocession: [
 		'Each foe damaged adds one charge. The first heals 1/16 HP. Hitting a burned foe or burning one fills both.',
 		'Status doubles Lantern Wake’s power. Switching keeps your charges.',
-	],
-	royalsun: [
-		'After two charges, the next sunny Fire hit or Pride Roar cures status and heals ⅛ HP for your active side.',
 	],
 	heavyartillery: [
 		'In FFA, the chosen foe takes full damage and the others take half.',

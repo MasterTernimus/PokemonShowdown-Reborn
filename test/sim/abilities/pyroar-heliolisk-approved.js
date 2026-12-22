@@ -75,7 +75,7 @@ describe('Approved Pyroar and Heliolisk signatures', () => {
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(p.boosts.spa, 0);
 	});
-	it('Royal Sun advances per foe hit in sunlight and pays the active pride on the third hit', () => {
+	it('Royal Sun gives no healing or meter on sunny spread attacks', () => {
 		const [p, foe] = start('Royal Sun', 'doubles');
 		const ally = battle.p1.active[1];
 		p.hp = ally.hp = 1000;
@@ -84,17 +84,17 @@ describe('Approved Pyroar and Heliolisk signatures', () => {
 		assert(!p.volatiles.pridecharge);
 		battle.field.setWeather('sunnyday', p);
 		hit(p, foe, 'heatwave');
-		assert.equal(p.hp, 1250);
-		assert(p.volatiles.highnoonready);
+		assert.equal(p.hp, 1000);
+		assert(!p.volatiles.highnoonready);
 		battle.turn++;
 		foe.addVolatile('protect', foe);
 		hit(p, foe, 'ember');
-		assert(p.volatiles.highnoonready);
+		assert(!p.volatiles.highnoonready);
 		foe.removeVolatile('protect');
 		hit(p, foe, 'heatwave');
 		assert(!p.volatiles.highnoonready && !p.volatiles.pridecharge);
-		assert.equal(p.hp, 1750);
-		assert.equal(ally.hp, 1500);
+		assert.equal(p.hp, 1000);
+		assert.equal(ally.hp, 1000);
 	});
 	it('Hydroelectric full Dry Skin absorbs Water and retains Fire vulnerability', () => {
 		const [p, t] = start('Hydroelectric');

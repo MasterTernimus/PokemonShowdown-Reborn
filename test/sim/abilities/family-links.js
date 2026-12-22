@@ -396,7 +396,7 @@ describe('Family interaction battles', () => {
 		}
 	}
 	it('two different paths coordinate once, not twice on a spread attack', () => {
-		const [p, q, a] = start([hero, armor], undefined, true);
+		const [p, q, a] = start([ice, armor], undefined, true);
 		hit(p, q, 'swift');
 		assert.equal(p.side.revisions.count, 0);
 		hit(a, q, 'swift');
@@ -634,7 +634,7 @@ describe('Family interaction battles', () => {
 		assert.equal(battle.heal(100, p, p), 100);
 	});
 	it('coordinates both families in the same doubles battle, resetting each turn', () => {
-		const [p, q] = start([hero, library], [oil, mercy], true);
+		const [p, q] = start([ice, library], [oil, mercy], true);
 		for (const n of [1, 2]) {
 			battle.makeChoices('move tackle 1, move tackle 1', 'move tackle 1, move tackle 1');
 			assert.equal(p.side.revisions.count, n);

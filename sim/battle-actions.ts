@@ -916,6 +916,7 @@ export class BattleActions {
 
 		if (this.battle.activeMove) {
 			move.priority = this.battle.activeMove.priority;
+			if (this.battle.activeMove.heroPriority && !sourceEffect) move.heroPriority = true;
 			if (!move.hasBounced) move.pranksterBoosted = this.battle.activeMove.pranksterBoosted;
 		}
 		if (move.id === 'decorate' && pokemon.hasAbility('masterpatissier')) move.target = 'normalOrSelf';

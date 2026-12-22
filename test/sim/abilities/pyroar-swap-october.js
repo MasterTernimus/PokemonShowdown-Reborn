@@ -36,7 +36,7 @@ describe('Approved Pyroar ability swap', () => {
 	for (const gender of ['M', 'F'])
 		it(
 			gender +
-			' Pyroar has Royal Decree before Mega Evolution and only Drought/Supreme Overlord afterward',
+			' Pyroar has Royal Decree before Mega Evolution and only Unnerve/Supreme Overlord afterward',
 			() => {
 				const [p, t] = setup(gender);
 				t.boosts.atk = 2;
@@ -46,10 +46,11 @@ describe('Approved Pyroar ability swap', () => {
 				assert(!t.side.getSideCondition('reflect'));
 				battle.makeChoices('move splash mega', 'move splash');
 				assert.equal(p.ability, 'royalsun');
-				assert(p.hasAbility('drought'));
+				assert(p.hasAbility('unnerve'));
+				assert(!p.hasAbility('drought'));
 				assert(p.hasAbility('supremeoverlord'));
 				assert(!p.hasAbility('royaldecree'));
-				assert.equal(battle.field.weather, 'sunnyday');
+				assert.equal(battle.field.weather, '');
 			}
 		);
 	for (const ffa of [false, true])

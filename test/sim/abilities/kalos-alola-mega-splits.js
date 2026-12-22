@@ -3,7 +3,7 @@ const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 const approved = require('./kalos-alola-mega-approved.json');
-approved.pyroarmega = 'flamebody';
+approved.pyroarmega = 'firemane';
 let battle;
 function setup(id, doubles = false) {
 	const set = (species = 'Mew', ability = 'No Ability', item = '') => ({ species, ability, item, moves: ['splash', 'tackle', 'protect', 'moonblast'] });
@@ -55,13 +55,14 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 			assert.equal(q.getAbilityComponentExclusions().includes(passive), !!(removals[p.ability] || require('./selected-simplifications-approved.json').removed[p.ability])?.includes(passive));
 		});
 	}
-	it('Pyroar starts Unnerve on Mega evolution and keeps it through ability replacement', () => {
+	it('Pyroar loses Unnerve on ability replacement while keeping Fire Mane', () => {
 		const [p, q] = setup('pyroarmega');
-		assert.equal(battle.field.weather, 'sunnyday');
+		assert.equal(battle.field.weather, '');
 		q.setItem('sitrusberry');
 		q.hp = 300;
-		assert(q.eatItem()); q.setItem('sitrusberry');
+		assert(!q.eatItem());
 		p.setAbility('No Ability');
+		assert(p.hasAbilityOrPassive('firemane'));
 		assert(q.eatItem());
 		assert.equal(battle.runEvent('UseItem', q, null, null, Dex.items.get('elementalseed')), Dex.items.get('elementalseed'));
 	});

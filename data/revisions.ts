@@ -13,9 +13,9 @@ export const RevisionText = {
 			'Counter becomes Return to Zero for 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. Perfect Outcome grants one extra survival per battle.' + rules,
 	},
 	hollowhero: {
-		name: 'Hollow Hero', shortDesc: 'Inner Focus. Each fallen ally grants +1 priority for one attack.',
-		desc: 'Inner Focus. Each fallen ally grants +1 priority for one attack. ' +
-			'An avenging hit clears offensive drops and earns a Revision. Perfect Outcome clears all drops and raises your higher offense.' + rules,
+		name: 'Hollow Hero', shortDesc: 'Inner Focus. Strike back to clear offensive drops. Fallen Hollow Paradise allies grant priority.',
+		desc: 'Inner Focus. Once per entry after taking a direct hit, hit a foe to clear Attack and Sp. Atk drops and earn 1 Revision. ' +
+			'Each fallen Hollow Paradise ally grants +1 priority for one attack with the same effect. Perfect Outcome clears all drops and raises your higher offense.' + rules,
 	},
 	frozendevotion: {
 		name: 'Frozen Devotion', shortDesc: 'Ice Body. Your first Ice hit weakens the foe and shields you.',
@@ -174,10 +174,11 @@ export function failedAttempt(user: Pokemon, move: ActiveMove, target: Pokemon) 
 }
 
 export function revisionFaint(fallen: Pokemon) {
+	if (!path(fallen)) return;
 	for (const p of fallen.side.pokemon) {
 		if (p !== fallen && p.hp && p.ability === 'hollowhero') p.m.heroTurns = (p.m.heroTurns || 0) + 1;
 	}
-	if (path(fallen)) setCount(fallen.side, history(fallen.side).count + 1);
+	setCount(fallen.side, history(fallen.side).count + 1);
 }
 
 function family(user: Pokemon) {
@@ -301,7 +302,7 @@ function addPath(ability: AbilityDataTable[ID]) {
 			(move.revisions === 4 && user.species.id === 'sableyemega' && move.name === 'Greed Gospel')) {
 			move.perfect = move.ignoreScreens = move.ignoreAbility = true;
 		}
-		if (user.ability === 'hollowhero' && user.m.heroTurns && !move.avenging) {
+		if (move.heroPriority && user.m.heroTurns && !move.avenging) {
 			move.avenging = true;
 			user.m.heroTurns--;
 		}
@@ -345,6 +346,9 @@ function addPath(ability: AbilityDataTable[ID]) {
 		if (!damage || !user.hp || !source || user.isAlly(source) || effect.effectType !== 'Move' ||
 			effect.category === 'Status') return;
 		user.m.revisionCombat = true;
+		if (user.ability === 'hollowhero' && user.m.heroSpent !== user.m.ultraRivalryEntryToken) {
+			user.m.heroHit = user.m.ultraRivalryEntryToken;
+		}
 		const move = effect as RevisionMove;
 		const sanctuary = user.ability === 'brokensanctuary';
 		const weakness = user.getMoveHitData(move).typeMod > 0;
@@ -390,10 +394,13 @@ function addPath(ability: AbilityDataTable[ID]) {
 				if (ally) restore(ally, user, 8);
 			}
 		}
-		if (move.avenging) revise(user);
+		const answer = kind === 'hollowhero' && user.m.heroHit === user.m.ultraRivalryEntryToken &&
+			user.m.heroSpent !== user.m.ultraRivalryEntryToken;
+		if (answer) user.m.heroSpent = user.m.ultraRivalryEntryToken;
+		if (answer || move.avenging) revise(user);
 		outcome(user, foe, move);
 		partnerPlan(user, foe);
-		if (move.avenging && !move.avenged) {
+		if ((answer || move.avenging) && !move.avenged) {
 			move.avenged = true;
 			for (const stat of ['atk', 'spa'] as const) {
 				if (user.boosts[stat] >= 0) continue;
@@ -432,7 +439,10 @@ export function installRevisions(a: AbilityDataTable) {
 	a.hollowhero = {
 		...a.innerfocus, ...RevisionText.hollowhero, num: 34209, rating: 4,
 		onModifyPriority(priority, user, target, move) {
-			if (user.m.heroTurns && move.category !== 'Status') return priority + 1;
+			if (!user.m.heroTurns || move.category === 'Status' || move.ohko || move.flags.futuremove) return;
+			// Only spend a charge if this attack received priority. Called moves do not qualify.
+			move.heroPriority = true;
+			return priority + 1;
 		},
 	};
 	a.frozendevotion = {

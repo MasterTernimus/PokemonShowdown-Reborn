@@ -374,7 +374,6 @@ interface MoveHitData {
 		/** Highest HP before a direct hit, including healing between this move's hits. */
 		hpBeforeDamage?: number,
 		pikeChargeScreen?: 'Reflect' | 'Aurora Veil',
-		prideRoarApplied?: boolean,
 		layeredShell?: boolean,
 		faultArrowsAirborne?: boolean,
 		ultraEgoTriggered?: boolean,
@@ -390,6 +389,7 @@ export interface ActiveMove extends MutableMove {
 	corneredTargets?: Pokemon[];
 	crossfireRecovery?: Pokemon[];
 	corneredPriority?: boolean;
+	heroPriority?: boolean;
 	retaliateResponse?: boolean;
 	ultraEgoParticipants?: { holder: Pokemon, entry: number, tookHit: boolean, dealtHit: boolean }[];
 	frozenAuraAnnounced?: boolean;

@@ -725,7 +725,7 @@ Object.assign(MegaMigrationPassives, {
 	golurkmega: ['noguard'],
 	lucariomegaz: ['auraguard'],
 	haxorusmega: ['entrenched'],
-	pyroarmega: ['unnerve'],
+	pyroarmega: ['firemane'],
 	floettemega: ['fairyaura'],
 	malamarmega: ['contrary'],
 	barbaraclemega: ['moldbreaker'],

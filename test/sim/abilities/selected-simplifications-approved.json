@@ -20,7 +20,7 @@
     ],
     "royalsun": [
       "flamebody",
-      "unnerve"
+      "drought"
     ],
     "toxicrenewal": [
       "regenerator",
@@ -227,7 +227,7 @@
     ],
     "royalsun": [
       "supremeoverlord",
-      "drought"
+      "unnerve"
     ]
   },
   "passives": {
@@ -235,7 +235,7 @@
     "arbokmegax": "shedskin",
     "medichammega": "purepower",
     "manectricmega": "intimidate",
-    "pyroarmega": "flamebody",
+    "pyroarmega": "firemane",
     "dragalgemega": "regenerator"
   },
   "held": []

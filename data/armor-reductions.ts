@@ -4,6 +4,7 @@ import { SignaturePassiveComponents } from './signature-passive-data';
 export const armorFields: ReadonlySet<string> = new Set();
 
 export function hasReductionArmor(pokemon: Pokemon) {
+	// Armor Tail still limits stacking between external protections, but grants no damage cut itself.
 	const ids = ['solidrock', 'filter', 'prismarmor', 'armortail'];
 	const ability = pokemon.getAbility();
 	// The selected ability and each passive have independent suppression/bypass rules.

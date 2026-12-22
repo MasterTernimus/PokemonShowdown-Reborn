@@ -163,6 +163,49 @@ describe('Greed IF and the copy roster', () => {
 		battle.singleEvent('Start', next.getAbility(), next.abilityState, next);
 		assert(next.volatiles.perfectoutcome);
 	});
+	it('Hollow Hero answers direct hits once per entry without a family partner', () => {
+		const [p, q] = start([hero]);
+		p.boosts.atk = -2;
+		p.boosts.spa = -1;
+		hit(p, q, 'tackle');
+		assert.equal(p.boosts.atk, -2);
+		hit(q, p, 'tackle');
+		hit(p, q, 'swift');
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.spa, 0);
+		assert.equal(p.side.revisions.count, 1);
+		p.boosts.atk = -1;
+		battle.turn++;
+		hit(q, p, 'tackle');
+		hit(p, q, 'tackle');
+		assert.equal(p.boosts.atk, -1);
+		assert.equal(p.side.revisions.count, 1);
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), 0);
+	});
+	it('only Hollow Paradise losses grant priority, including from the bench', () => {
+		const [ally, q, p] = start([mew, hero, pig]);
+		ally.faint(q, Dex.moves.get('tackle'));
+		battle.faintMessages();
+		assert(!p.m.heroTurns);
+		battle.actions.switchIn(battle.p1.pokemon[2], 0);
+		battle.queue.clear();
+		battle.p1.active[0].faint(q, Dex.moves.get('tackle'));
+		battle.faintMessages();
+		assert.equal(p.m.heroTurns, 1);
+	});
+	it('banks a family loss through status moves and spends it on the next attack', () => {
+		const [p, q, ally] = start([mon('Empoleon', 'Hollow Hero', ['tackle', 'splash']), pig, mew],
+			[mon('Mew', 'No Ability', ['quickattack']), mew], true);
+		ally.hp = 1;
+		battle.makeChoices('move splash, move splash', 'move quickattack 2, move splash');
+		assert.equal(p.m.heroTurns, 1);
+		battle.makeChoices('pass, switch 3', '');
+		battle.makeChoices('move splash, move splash', 'move quickattack 1, move splash');
+		assert.equal(p.m.heroTurns, 1);
+		battle.makeChoices('move tackle 1, move splash', 'move quickattack 1, move splash');
+		assert.equal(p.m.heroTurns, 0);
+		assert.equal(p.lastMoveUsed.priority, 1);
+	});
 	it('banks one for a fallen path and grants priority without revenge healing', () => {
 		const [p, q, ally] = start([hero, pig, bear], undefined, true);
 		ally.faint(q, Dex.moves.get('tackle'));
@@ -170,8 +213,9 @@ describe('Greed IF and the copy roster', () => {
 		assert.equal(battle.p1.revisions.count, 1);
 		assert.equal(p.m.heroTurns, 1);
 		p.boosts.atk = -2;
-		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), 1);
-		hit(p, q, 'tackle');
+		const move = Dex.getActiveMove('tackle');
+		assert.equal(battle.runEvent('ModifyPriority', p, q, move, 0), 1);
+		hit(p, q, 'tackle', move);
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(p.m.heroTurns, 0);
 		assert.equal(p.hp, 1000);

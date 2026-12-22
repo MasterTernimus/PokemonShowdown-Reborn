@@ -6,7 +6,7 @@ export const SelectedComponentRemovals: { [id: string]: string[] } = {
 	siegelauncher: ['selfsufficient'],
 	stormfright: ['intimidate', 'static'],
 	enlightenment: ['anticipation', 'purepower'],
-	royalsun: ['flamebody', 'unnerve'],
+	royalsun: ['flamebody', 'drought'],
 	toxicrenewal: ['regenerator', 'liquidooze'],
 	adaptivepower: ['regenerator'],
 	apexcleave: ['sharpness'],
@@ -64,14 +64,14 @@ export const SelectedExactComponents: { [id: string]: string[] } = {
 	phantomfist: ['unseenfist', 'aftermath', 'selfsufficient'],
 	toxicrenewal: ['adaptability'],
 	freezerburn: ['slushrush', 'levitate'],
-	royalsun: ['supremeoverlord', 'drought'],
+	royalsun: ['supremeoverlord', 'unnerve'],
 };
 export const SelectedPassiveSwaps: { [id: string]: string } = {
 	sunfloramega: 'solarbud',
 	arbokmegax: 'shedskin',
 	medichammega: 'purepower',
 	manectricmega: 'intimidate',
-	pyroarmega: 'flamebody',
+	pyroarmega: 'firemane',
 	dragalgemega: 'regenerator',
 };
 export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, desc: string }> = {
@@ -256,8 +256,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Before an eligible damaging move, changes to its type. Technician boosts eligible weak moves. Anticipation reveals a dangerous opposing move and grants 25% damage reduction against that move until switching out; OHKO moves are not reduced. Removes opposing Illusions; if no threat is found, Psychic Terrain grants +2 Sp. Atk.',
 	},
 	royalsun: {
-		shortDesc: 'Drought + Supreme Overlord. Sunny Fire hits and Pride Roar charge team healing.',
-		desc: 'Summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move power, capped at 5 after Free-for-All doubles the effective count, for at most 1.5x power. At 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Sp. Atk. In sunlight, Fire attacks and Pride Roar advance the cycle once per foe damaged. The first heals the user by 1/16 max HP. The second readies High Noon. The next qualifying attack cures the user and its active allies of major status and restores 1/8 of their own max HP. Releasing High Noon with Pride Roar also lowers each damaged foe’s higher Attack or Sp. Atk by 1. Switching banks progress.',
+		shortDesc: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
+		desc: 'Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. At 5, gains Magic Guard and raises Attack and Sp. Atk once.',
 	},
 	toxicrenewal: {
 		shortDesc: 'Adaptability. Each entry, the first eligible single-target Poison hit poisons its foe.',

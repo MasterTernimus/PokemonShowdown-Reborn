@@ -94,16 +94,11 @@ export function installRagingCrowns(a: AbilityDataTable) {
 	};
 	delete a.cursedmarionette.onAnyDamage;
 	a.hellfireeclipse = {
-		...a.darkaura,
 		...a.agonyflame,
 		name: 'Hellfire Eclipse',
 		num: 10100,
 		rating: 4.5,
 		flags: {},
-		onStart(pokemon) {
-			a.darkaura.onStart?.call(this, pokemon);
-			a.agonyflame.onStart?.call(this, pokemon);
-		},
 	};
 	a.vendetta = {
 		...a.innerfocus,
@@ -255,7 +250,7 @@ export const RagingCrownComponents = {
 	mountainbreaker: [],
 	dreadpresence: ['darkaura', 'unnerve'],
 	snowpack: ['icebody'],
-	hellfireeclipse: ['darkaura', 'agonyflame'],
+	hellfireeclipse: ['agonyflame'],
 	vendetta: ['innerfocus'],
 	frightfulwings: ['intimidate', 'owntempo'],
 	venomarmor: ['dualwield'],
@@ -279,7 +274,7 @@ export const RagingCrownRemovals = {
 	aquashell: ['waterveil', 'toughclaws', 'innerfocus', 'hypercutter'],
 	shieldsdown: ['shellarmor', 'selfrepair', 'naturalcure', 'selfsufficient'],
 	snowpack: ['toughclaws', 'thickfat'],
-	hellfireeclipse: ['solarpower', 'flashfire'],
+	hellfireeclipse: ['solarpower', 'flashfire', 'darkaura'],
 	venomarmor: ['battlearmor'],
 	spiralevolution: ['moldbreaker', 'dualwield'],
 	astralwitchcraft: ['magicbounce'],

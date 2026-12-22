@@ -11,12 +11,12 @@ describe('Corviknight and Mega Dragonite passive swaps', () => {
 		battle.field.terrain = '';
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('Corviknight reflects opposing drops and applies Mirror Armor damage reduction', () => {
+	it('Corviknight reflects opposing drops without Mirror Armor damage reduction', () => {
 		const [p, q] = setup('Corviknight');
 		assert.deepEqual(p.getPassives(), ['mirrorarmor']);
 		battle.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
 		assert.equal(p.boosts.atk, 0); assert.equal(q.boosts.atk, -1);
-		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 80);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
 	});
 	it('Mega Dragonite halves damage at full HP only', () => {
 		const [p, q] = setup('Dragonite-Mega');

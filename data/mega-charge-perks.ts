@@ -39,7 +39,6 @@ for (const [id, name] of Object.entries({
 	sheltercharge: 'Shelter Charge', shelterready: 'Shelter Ready',
 	solarbrandcharge: 'Solar Brand Charge', solarbrandready: 'Solar Brand Ready',
 	iaicharge: 'Iai Charge', iaiready: 'Iai Ready',
-	pridecharge: 'Pride Charge', highnoonready: 'High Noon Ready',
 	illomencharge: 'Ill Omen Charge', illomenready: 'Ill Omen Ready',
 	forgecharge: 'Forge Charge', forgeready: 'Forge Ready',
 	jetstreamcharge: 'Jetstream Charge', jetstreamdragoncharge: 'Jetstream Dragon Charge', jetstreamready: 'Jetstream Ready',

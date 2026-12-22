@@ -116,8 +116,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		"shortDesc": "Special Ghost/Poison HP hits curse once per turn; own KOs heal; Shadow Shield.",
 	},
 	"hellfireeclipse": {
-		"desc": "Dark Aura boosts all damaging Dark moves by 4/3, or multiplies them by 0.75 with Aura Break; multiple users do not stack. Immune to hail damage on Cold Eclipse. Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move.",
-		"shortDesc": "Dark Aura + Agony Flame.",
+		"desc": "Unnerve blocks opposing Berries and field Seeds. On Cold Eclipse, lowers opposing Speed on entry. Direct Fire and Dark hits block healing for 2 turns and have a 30% burn chance once per foe per move.",
+		"shortDesc": "Agony Flame + World in Ashes.",
 	},
 	"ultraego": {
 		"desc": "Moves ignore bypassable abilities. Survive a direct hit from a foe to gain +1 Attack and Sp. Atk (up to +2 each). Skip the next turn, then the next hit you survive can give the second boost. Switching out resets the two-boost limit. Once per turn, heal 1/16 max HP after dealing direct damage to a foe and surviving. On Ashen Beach and Fairy Tale, the first hit survived per entry also gives +1 Defense if physical or +1 Sp. Def if special. These effects stop on Bewitched Woods, Haunted and Holy Field." + UltraEgoRivalryDescription,

@@ -908,7 +908,7 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 			'Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2.'],
 		['soulcremation', 'Soul Siphon + Flame Body + World in Ashes.',
 			'Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn.'],
-		['hellfireeclipse', 'Dark Aura + Agony Flame + World in Ashes. Sun speeds up Obsession.',
+		['hellfireeclipse', 'Agony Flame + World in Ashes. Sun speeds up Obsession.',
 			'Fire and Dark hits block healing for 2 turns and can burn. Sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World.'],
 		['sirius', 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.',
 			'Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block.'],

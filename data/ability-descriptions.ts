@@ -1554,13 +1554,12 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Critical hits against poisoned foes or on corrosive fields.',
 	},
 	mirrorarmor: {
-		desc: 'When another Pokemon would lower its stat stages, those stat drops are reflected onto that Pokemon instead. It also takes 20% less damage from attacks.',
-		shortDesc: 'Reflects opposing stat drops; takes 0.8x damage from attacks.',
+		desc: 'Reflects stat drops back to their source. On entry, gains +1 Defense and Sp. Def on Fairy Tale or +1 evasion on Mirror Arena. Blocks opposing priority on Starlight Arena.',
+		shortDesc: 'Reflects stat drops back to their source.',
 	},
 	stormbell: {
-		desc: 'When another Pokemon would lower its stat stages, those stat drops are reflected onto that Pokemon instead. It also takes 20% less damage from attacks. On entry, summons rain for 5 turns, or 8 with Damp Rock. Airborne: immune to Ground attacks and grounded hazards unless grounded. Move KOs raise its highest stat by 1, ignoring stat stages when choosing the stat. Starts rain, reflects opposing stat drops, reduces attack damage by 20%, is airborne, and boosts its best stat after a move KO. Has Mirror Armor field effects, including +1 Defense and Sp. Def on Fairy Tale entry.',
-		shortDesc:
-			'Reflects opposing stat drops; takes 0.8x damage from attacks; Summons rain on entry; Airborne; move KOs raise its highest stat.',
+		desc: 'Starts rain, grants Levitate and primes the bell after surviving a super-effective hit once per entry.',
+		shortDesc: 'Drizzle and Levitate. Surviving a super-effective hit primes the bell.',
 	},
 	mistysurge: {
 		desc: 'On entry, creates Misty Terrain for 5 turns, or 8 with Amplifield Rock, subject to field and Aura rules. Galarian Weezing’s first Strange Steam in Misty Terrain each entry clears the target’s positive evasion stages before accuracy is checked.',
@@ -2013,9 +2012,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'While it is active, it prevents opposing Pokemon from using their Berries.',
 	},
 	royalsun: {
-		desc: 'On entry, summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. While it is active, it prevents opposing Pokemon from using their Berries. This Ability activates before hazards and other Abilities take effect. Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact. Summons sun for the usual Drought duration. Move power gains 10% per fainted ally; at 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Special Attack. Opponents cannot eat Berries or use field seeds. Contact has a 30% burn chance, or 60% on Volcanic Field. On Cold Eclipse, lowers opposing Speed by 1 on entry (blocked by Substitute), raises its Defense and Special Defense by 1, and cannot burn through contact.',
-		shortDesc:
-			'Summons sun on entry; Fallen allies add 10% damage each; 2+ Infiltrator, 4+ Inner Focus; While it is active, it prevents opposing Pokemon from using their Berries; 30% contact burn (60% Volcanic).',
+		desc: 'Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. At 5, gains Magic Guard and raises Attack and Sp. Atk once.',
+		shortDesc: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
 	},
 	tremor: FlygonMeowsticText.tremor,
 	resonanceforce: {
@@ -3396,12 +3394,6 @@ AbilityDescriptionOverrides.supremeoverlord = {
 	desc: 'Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
 	shortDesc:
 		'Fallen allies add 10% damage each; 2+ Infiltrator, 4+ Inner Focus. Supreme Overlord caps at 5 effective faints (1.5x power).',
-};
-
-AbilityDescriptionOverrides.royalsun = {
-	desc: 'On entry, summons sun for 5 turns, or 8 with Heat Rock. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. While it is active, it prevents opposing Pokemon from using their Berries. This Ability activates before hazards and other Abilities take effect. Contact attackers have a 30% burn chance, or 60% on Volcanic. On Cold Eclipse, gains +1 Defense and Sp. Def on entry instead and cannot burn through contact. Summons sun for the usual Drought duration. Move power gains 10% per fainted ally; at 2 fallen allies, gains Infiltrator; at 4, flinch immunity; at 5, Magic Guard and a one-time +1 Attack and Special Attack. Opponents cannot eat Berries or use field seeds. Contact has a 30% burn chance, or 60% on Volcanic Field. On Cold Eclipse, lowers opposing Speed by 1 on entry (blocked by Substitute), raises its Defense and Special Defense by 1, and cannot burn through contact. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
-	shortDesc:
-		'Summons sun on entry; Fallen allies add 10% damage each; 2+ Infiltrator, 4+ Inner Focus; While it is active, it prevents opposing Pokemon from using their Berries; 30% contact burn (60% Volcanic). Supreme Overlord caps at 5 effective faints (1.5x power).',
 };
 
 AbilityDescriptionOverrides.conquerorswill = {
@@ -4977,8 +4969,8 @@ AbilityDescriptionOverrides.voidcommand = {
 };
 
 AbilityDescriptionOverrides.armortail = {
-	shortDesc: 'Blocks opposing priority moves for allies; takes 20% less attack damage.',
-	desc: 'Protects its side from opposing priority moves. Takes 20% less attack damage; only the strongest ability/passive or Mist, Safeguard and Lucky Chant reduction applies. Fairy Tale entry still raises Defense and Sp. Def by 1.',
+	shortDesc: 'Protects the team from opposing priority moves.',
+	desc: 'Protects the team from opposing priority moves. On Fairy Tale entry, raises Defense and Sp. Def by 1.',
 };
 AbilityDescriptionOverrides.twinfocus = {
 	shortDesc: 'Psychic attacks gain 15% power and ignore Defense and Sp. Def boosts.',

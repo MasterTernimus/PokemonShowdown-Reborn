@@ -96,7 +96,7 @@ describe('Mega signature battle effects from Parasect through Zygarde', () => {
 		hit(user, target, 'flamethrower');
 		assert.equal(user.hp, 350);
 	});
-	it('Pride Roar debuffs each damaged foe only on release and never changes allied stages', () => {
+	it('Pride Roar retains its spread damage without High Noon, healing or stat drops', () => {
 		const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 		battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [
 			[{ species: 'Pyroar', moves: ['hypervoice'] }, filler], [filler, filler],
@@ -119,58 +119,18 @@ describe('Mega signature battle effects from Parasect through Zygarde', () => {
 		assert.deepEqual(offenses(b), [0, 0]);
 		assert.deepEqual(offenses(ally), [-1, -2]);
 		assert.deepEqual(offenses(user), [-1, -1]);
-		assert(user.volatiles.highnoonready);
 		ally.setStatus('par');
 		ally.hp = 10;
 		hit(user, a, 'hypervoice');
-		assert.deepEqual(offenses(a), [-1, 0]);
-		assert.deepEqual(offenses(b), [0, -1]);
+		hit(user, a, 'hypervoice');
+		assert(a.hp < 2000 && b.hp < 2000);
+		assert.deepEqual(offenses(a), [0, 0]);
+		assert.deepEqual(offenses(b), [0, 0]);
 		assert.deepEqual(offenses(ally), [-1, -2]);
 		assert.deepEqual(offenses(user), [-1, -1]);
-		assert(!ally.status);
-		assert.equal(ally.hp, 10 + Math.floor(ally.baseMaxhp / 8));
+		assert.equal(ally.status, 'par');
+		assert.equal(ally.hp, 10);
 		assert(!user.volatiles.highnoonready && !user.volatiles.pridecharge);
-		hit(user, a, 'hypervoice');
-		assert(user.volatiles.highnoonready);
-		a.addVolatile('protect');
-		hit(user, b, 'hypervoice');
-		assert.deepEqual(offenses(a), [-1, 0]);
-		assert.deepEqual(offenses(b), [0, -2]);
-		assert(!user.volatiles.highnoonready);
-	});
-	it('keeps High Noon through rain and Protect and lowers only Sp. Atk on a tie', () => {
-		const { user, target } = start('pyroarmega');
-		user.setAbility('royalsun', null, null, true);
-		battle.field.setWeather('sunnyday', user);
-		hit(user, target, 'hypervoice');
-		assert(user.volatiles.pridecharge);
-		hit(user, target, 'hypervoice');
-		assert(user.volatiles.highnoonready);
-		battle.field.setWeather('raindance', user);
-		hit(user, target, 'hypervoice');
-		assert(user.volatiles.highnoonready);
-		battle.field.setWeather('sunnyday', user);
-		target.addVolatile('protect');
-		hit(user, target, 'hypervoice');
-		assert(user.volatiles.highnoonready);
-		assert.deepEqual([target.boosts.atk, target.boosts.spa], [0, 0]);
-		target.removeVolatile('protect');
-		hit(user, target, 'hypervoice');
-		assert.deepEqual([user.boosts.atk, user.boosts.spa], [0, 0]);
-		assert.deepEqual([target.boosts.atk, target.boosts.spa], [0, -1]);
-		assert(!user.volatiles.highnoonready);
-	});
-	it('a normal sunny Fire release heals without applying Pride Roar’s drop', () => {
-		const { user, target } = start('pyroarmega');
-		user.setAbility('royalsun', null, null, true);
-		battle.field.setWeather('sunnyday', user);
-		hit(user, target, 'hypervoice');
-		hit(user, target, 'hypervoice');
-		user.hp = 500;
-		hit(user, target, 'flamethrower');
-		assert.equal(user.hp, 750);
-		assert.deepEqual([target.boosts.atk, target.boosts.spa], [0, 0]);
-		assert(!user.volatiles.highnoonready);
 	});
 	it('Sunwheel skips charging on every grassy shot and charges off grass', () => {
 		const { user, target } = start('sunfloramega');

@@ -285,25 +285,6 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 			}
 		};
 	}
-	const sun = abilities.royalsun;
-	installPressureBank(sun, 'pridecharge', 'highnoonready');
-	sun.onSourceDamagingHit = function (damage, target, holder, move) {
-		if (damage <= 0 || !holder.hp || holder.isAlly(target) || move.category === 'Status' ||
-			!(this.movehasType(move, 'Fire') || move.name === 'Pride Roar') ||
-			!['sunnyday', 'desolateland'].includes(holder.effectiveWeather()) ||
-			!countTarget(move, holder, target, 'highnoonready')) return;
-		if (holder.removeVolatile('highnoonready')) {
-			// Mark this use once. Each damaged foe is processed separately in Pride Roar's AfterHit.
-			if (move.name === 'Pride Roar') (move as ActiveMove & { prideRoarRelease?: boolean }).prideRoarRelease = true;
-			this.add('-activate', holder, 'High Noon');
-			for (const ally of holder.alliesAndSelf()) {
-				if (ally.hp && ally.status) ally.cureStatus();
-				if (ally.hp) this.heal(ally.baseMaxhp / 8, ally, holder, this.effect);
-			}
-		} else {
-			buildPressure(this, holder, 'pridecharge', 'highnoonready');
-		}
-	};
 	const stance = abilities.shogunstance;
 	installPressureBank(stance, 'iaicharge', 'iaiready');
 	stance.onModifyPriority = function (priority, holder, target, move) {

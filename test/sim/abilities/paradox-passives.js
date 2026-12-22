@@ -188,12 +188,12 @@ describe('Paradox passives and Farigiraf', () => {
 		assert(battle.log.some(line => line.startsWith('|-hitcount|') && line.endsWith('|3')));
 		assert.deepEqual(p.getPassives(), ['protosynthesis']);
 	});
-	it('Armor Tail reduces damage, keeps protection on Dragon’s Den, and blocks priority', () => {
+	it('Armor Tail blocks priority without a damage cut even on Dragon’s Den', () => {
 		const [p, q] = setup('Farigiraf', 'Twin Focus');
 		const move = Dex.getActiveMove('tackle');
-		assert.equal(battle.runEvent('ModifyDamage', q, p, move, 1000), 800);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, move, 1000), 1000);
 		battle.field.terrain = 'dragonsdenterrain';
-		assert.equal(battle.runEvent('ModifyDamage', q, p, move, 1000), 800);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, move, 1000), 1000);
 		const hp = p.hp;
 		battle.actions.useMove('quickattack', q, { target: p });
 		assert.equal(p.hp, hp);

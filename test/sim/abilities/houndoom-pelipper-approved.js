@@ -30,7 +30,8 @@ describe('Mega Houndoom composite and Pelipper with Drizzle', () => {
 		const [p, q] = setup();
 		assert.deepEqual(p.getPassives(), ['solarpower']);
 		assert.deepEqual(Dex.species.get('houndoom').passives, ['flashfire']);
-		for (const id of ['darkaura', 'agonyflame']) assert(p.hasAbility(id));
+		assert(!p.hasAbility('darkaura'));
+		assert(p.hasAbility('agonyflame'));
 		assert(!p.hasAbility('flashfire'));
 		assert.equal(q.boosts.atk, 0);
 		assert(!p.hasAbility('intimidate'));
@@ -44,13 +45,13 @@ describe('Mega Houndoom composite and Pelipper with Drizzle', () => {
 		hit(p, q);
 		assert.equal(b.field.weather, '');
 	});
-	it('inherits Dark Aura and Cold Eclipse hail immunity', () => {
+	it('drops Dark Aura power and its Cold Eclipse hail immunity', () => {
 		const [p, q] = setup();
-		assert.equal(b.runEvent('BasePower', q, p, Dex.getActiveMove('darkpulse'), 120), 160);
+		assert.equal(b.runEvent('BasePower', q, p, Dex.getActiveMove('darkpulse'), 120), 120);
 		const move = Object.assign(Dex.getActiveMove('darkpulse'), { hasAuraBreak: true });
-		assert.equal(b.runEvent('BasePower', q, p, move, 120), 90);
+		assert.equal(b.runEvent('BasePower', q, p, move, 120), 120);
 		b.field.terrain = 'coldeclipseterrain';
-		assert(!p.runStatusImmunity('hail'));
+		assert(p.runStatusImmunity('hail'));
 	});
 	it('Agony Flame burns and Heal Blocks once after HP damage', () => {
 		const [p, q] = setup();

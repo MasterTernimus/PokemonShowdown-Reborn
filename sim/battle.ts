@@ -4014,8 +4014,12 @@ export class Battle {
 				priority,
 			);
 			delete move.corneredPriority;
+			delete move.heroPriority;
 			priority = this.runEvent('ModifyPriority', action.pokemon, target, move, priority);
-			if (move !== action.move) action.move.corneredPriority = move.corneredPriority;
+			if (move !== action.move) {
+				action.move.corneredPriority = move.corneredPriority;
+				action.move.heroPriority = move.heroPriority;
+			}
 			action.priority = priority + action.fractionalPriority;
 			// In Gen 6, Quick Guard blocks moves with artificially enhanced priority.
 			if (this.gen > 5) action.move.priority = priority;

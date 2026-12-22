@@ -105,7 +105,8 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 			this.damage(Math.max(1, Math.floor(damage / 5)), target, source, this.effect);
 		}
 	};
-	compose('royalsun', ['supremeoverlord', 'drought']);
+	compose('royalsun', ['supremeoverlord', 'unnerve']);
+	abilities.royalsun.fallen = abilities.supremeoverlord.fallen;
 	compose('toxicbloom', ['pollenbloom', 'selfsufficient']);
 	compose('draconicforce', ['strongjaw', 'roughskin']);
 	compose('astralwitchcraft', ['magicguard', 'magician']);
