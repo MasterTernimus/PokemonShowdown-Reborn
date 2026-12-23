@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "c1d7bf076b747333eeb860fa5e12190b952909db148930712dfce9b2407f19d2",
-  "packageManifestSHA256": "1ca1d6479b668a2ef66cc793b1949eaa4b7d6a98e384fea55178942c8a990a2f",
-  "mechanicsSHA256": "83850b5cec83d330a1efd62f0e19342f9f9c0c4866b874e26d827f2ccf49a0d7",
+  "packageEngineRevision": "c5945186a6d879610e54604421de25aeb92c5ba394f708a168bb20fa786ecfbc",
+  "packageManifestSHA256": "2c5c767d5fa7f356f5c94d4e9de488bbd6aa822eaf52312c16ae4a5b4358c99c",
+  "mechanicsSHA256": "12a8aa4ccdcdc85a5cdf3b0d7f50bb6e72c355988db37f6a7e7a63b86f8e3a7d",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,15 +11,15 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "86ca08326c76b6a93620c4f41df475075aff1593a26cebdba8a73d96dcb10068"
+      "sha256": "3451cf6c2421e9c7ef88861f38b45db3ddc6c0d64d07a36c0827b946f68370be"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "c2b8579dee217d0f20dd0351b725f2b350cc0ba8f0c6b785ea61d11f080edb56"
+      "sha256": "bea350c72dd012fcb427210ab8da0ce3eb68e41483b65d89182837eb9ba754ac"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "f24da529b2b9ba9321442d664b5c802373628cc9921380649664892da70b2a7b"
+      "sha256": "83be22ea9ead5d46352c2a74f18fc1a28b7d9dbad6713a7460d95833955480c7"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -559,7 +559,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "1a6b961b1cdc09f9b32b847bed57cbddc3674d0cc31596e362a8db7673554595"
+      "sha256": "1e7bc043b622ee541d922ad73308b5cc44cd3a868efc1967f6aa2ae36225f8c9"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "38a1fd5634ae1551e9636e0b75f2b9eb94ee8192aa4e2d9e07b30482cf8c7490"
+      "sha256": "831eaedbe667e280cecfc93dcd32f99a39165819d63ff04d020f1c46d711ee14"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -859,7 +859,7 @@
     },
     {
       "file": "dist/data/pressure-signatures.js",
-      "sha256": "617015d5400544e837f1f1931d4dd388744af88f2ef6cc381ebd208aeb340e25"
+      "sha256": "4e5ca6a638f7a65b9ae68f16ef7d3f592b0df23cf4c49ffc8125ba9fa59c43fe"
     },
     {
       "file": "dist/data/pride-if.js",
@@ -867,7 +867,7 @@
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "0d84172a15f7e9318e38ec581deb4c4722f437152887875a3fe4463cf84c0e73"
+      "sha256": "49d03ed6438bf4cf568f37598c970b09a3143dbc4de99a6825c93dd488c0f309"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -1067,7 +1067,7 @@
     },
     {
       "file": "dist/data/signature-passive-data.js",
-      "sha256": "8e088a2e8a9018296bc92ecc899c104f26bcda95e9356605be7350d71dfc8fb8"
+      "sha256": "067da0b489ad044fce3e9ef8a529249e82e998c80d7c9e6a8a8e66c23334426f"
     },
     {
       "file": "dist/data/signature-pressure.js",
@@ -1095,7 +1095,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "c3320ccb3c09f262a58c86275f53c6fed4418ba7943a6b71a4abb7a71ec924d5"
+      "sha256": "992ee637f16c613ba926ac26304bcf4d44edae814a871bff4e1f385fa69ca50a"
     },
     {
       "file": "dist/data/spirit-contracts.js",
@@ -1167,7 +1167,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "943d8ae896a71c35493623af2da39fc1a9798e75ad4112367c75b9fd5615df37"
+      "sha256": "22f29c3f883aef332ee364ebdebd0799f79386bbf17b33fb085c0f12b0802e91"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1546,7 +1546,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "387a0229d7c7f3c625f69e9cb33c008f60bb7d3cf4e7425e219c68c2d208eaa5",
+      "sha256": "c3efd6358503dbaf84563ee98cf1f893dae15431a813847955abd1852293d14a",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
@@ -1556,7 +1556,7 @@
     },
     {
       "file": "dist/data/short-description-audit.js",
-      "sha256": "e1ec450637b87cad6899fbc15683ef905958880375063dbe72a242a50e9fc724",
+      "sha256": "f82033ddb803c9cd26bc1633f7654193894f2b6279bcb975783c53b06d243785",
       "reason": "Reviewed description-only table or license/readme."
     },
     {
