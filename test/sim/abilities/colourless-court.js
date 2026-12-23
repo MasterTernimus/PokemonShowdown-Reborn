@@ -72,6 +72,25 @@ describe('Colourless Court', () => {
 			assert.equal(ordinary.getMoves()[0].move, 'U-turn');
 		});
 	}
+	it('selects Azure Sever per target without changing X-Scissor or the other Azure users', () => {
+		const [p, a, q, other] = start([sword, mon('Scyther', 'Azure Flash', 'nightslash')], true);
+		other.setType('Grass');
+		const dark = hit(p, q, 'nightslash');
+		assert.equal(dark.type, 'Dark');
+		assert.equal(dark.critRatio, 2);
+		assert(dark.flags.slicing && dark.flags.adaptivecategory);
+		assert.equal(hit(p, other, 'nightslash').type, 'Flying');
+		other.setType('Normal');
+		assert.equal(hit(p, other, 'nightslash').type, 'Flying');
+		p.setBoost({ atk: -6, spa: 6 });
+		const special = hit(p, other, 'nightslash');
+		assert.equal(special.category, 'Special');
+		assert.equal(special.type, 'Flying');
+		const bug = hit(p, other, 'xscissor');
+		assert.equal(bug.type, 'Bug');
+		assert(bug.flags.slicing);
+		assert.equal(hit(a, other, 'nightslash').type, 'Bug');
+	});
 	it('Gliscor keeps Poison Heal and resists opposing Attack drops without Sand Rush', () => {
 		const [p, q] = start([mon('Gliscor', 'Hyper Cutter')]);
 		for (const id of ['gliscor', 'gliscoralt']) {
@@ -119,6 +138,24 @@ describe('Colourless Court', () => {
 		assert.equal(orderPower(p), 55);
 		assert(!p.volatiles.colourlessend);
 	});
+	it('lets the King follow up in singles without counting the initial mark twice', () => {
+		start([king, sword]);
+		for (const points of [1, 2, 3, 4, 4]) {
+			battle.makeChoices('move snarl', 'move splash');
+			assert.equal(battle.p1.court.points, points);
+		}
+	});
+	it('shares one non-guard follow-up across marked targets and keeps the guard reward separate', () => {
+		const [p, a, q, other] = start(complete, true);
+		hit(p, q, 'snarl');
+		hit(p, other, 'snarl');
+		battle.p1.court.points = 0;
+		hit(p, q, 'snarl');
+		hit(p, other, 'snarl');
+		assert.equal(battle.p1.court.points, 1);
+		hit(a, q, 'xscissor');
+		assert.equal(battle.p1.court.points, 3); // one guard point plus their joint attack
+	});
 	it('marks only the intended foe, stacks Loyalty in doubles and spends a single blade Purge', () => {
 		const [p, a, q, other] = start(complete, true);
 		assert.equal(battle.p1.court.points, 1);
@@ -135,7 +172,7 @@ describe('Colourless Court', () => {
 		hit(p, q, 'snarl');
 		const first = hit(a, q, 'nightslash');
 		assert(first.infiltrates && first.ignoreScreens);
-		assert.equal(first.type, 'Bug');
+		assert.equal(first.type, 'Dark');
 		assert.equal(battle.p1.court.points, 4);
 		assert(courtPierces(p, q));
 		q.addVolatile('protect');

@@ -9300,7 +9300,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			extremespeed: [],
 			psychicfangs: [],
 			highhorsepower: [],
-			dazzlinggleam: [],
+			dazzlinggleam: ["9M"],
 			moonblast: [],
 			partingshot: [],
 			mistyexplosion: [],
@@ -9446,7 +9446,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 		learnset: {
 			dazzlinggleam: ["9M"],
 			psychic: [],
-			psyshock: [],
+			psyshock: ["9M"],
 			psychicfangs: [],
 			aurasphere: [],
 			partingshot: [],
@@ -113506,6 +113506,16 @@ for (const [id, move] of Object.entries({
 	typhlosionhisui: 'snarl', slowking: 'lifedew', ferrothorn: 'helpinghand',
 })) {
 	Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
+}
+
+// Direct attacks for added typings. Keep form-specific removals in force below.
+for (const [id, moves] of Object.entries({
+	accelgor: ['shadowball', 'hex'], mightyena: ['phantomforce'], persian: ['drainingkiss'],
+	musharna: ['earthpower'], parasect: ['shadowclaw'], noctowl: ['snarl'], heatmor: ['flashcannon'],
+	zebstrika: ['blazekick'], gorebyss: ['dazzlinggleam'], samurott: ['aurasphere'], meganium: ['drainingkiss'],
+	luvdisc: ['alluringvoice'], delcatty: ['hex'],
+})) {
+	for (const move of moves) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
 }
 
 // Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.

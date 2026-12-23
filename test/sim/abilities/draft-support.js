@@ -8,6 +8,25 @@ describe('Lower usage draft support', () => {
 	let battle;
 	afterEach(() => battle?.destroy());
 
+	it('makes the added attacks available under strict singles and doubles rules', () => {
+		const additions = {
+			accelgor: ['shadowball', 'hex'], mightyena: ['phantomforce'], persian: ['dazzlinggleam', 'drainingkiss'],
+			persianalola: ['psyshock'], musharna: ['earthpower'], parasect: ['shadowclaw'], noctowl: ['snarl'],
+			heatmor: ['flashcannon'], zebstrika: ['blazekick'], gorebyss: ['dazzlinggleam'], samurott: ['aurasphere'],
+			meganium: ['drainingkiss'], luvdisc: ['alluringvoice'], delcatty: ['hex'],
+		};
+		for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
+			const validator = TeamValidator.get(format + '@@@Obtainable Abilities,Obtainable Moves');
+			for (const [id, moves] of Object.entries(additions)) {
+				const p = Dex.species.get(id);
+				assert.equal(validator.validateTeam([
+					{ species: p.name, ability: p.abilities[0], moves: [...moves] },
+					{ species: 'Magikarp', ability: 'Swift Swim', moves: ['splash'] },
+				]), null, id);
+			}
+		}
+	});
+
 	it('keeps the revised spreads, including the cosmetic Lumineon', () => {
 		for (const [id, stats] of Object.entries({
 			lumineon: [86, 69, 78, 84, 86, 91],

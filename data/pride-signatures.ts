@@ -96,7 +96,10 @@ export function prideRoute(user: Pokemon, base: string) {
 export const PrideMoveText = {
 	purgeorder: { name: 'Purge Order', shortDesc: 'Adaptive. +15 BP per role. Lowers the higher offense.' },
 	colourlessend: { name: 'Colourless End', shortDesc: 'Adaptive. Bypasses screens and defensive boosts.' },
-	azuresever: { name: 'Azure Sever', shortDesc: 'Adaptive slice. Uses the primary type. High critical-hit ratio.' },
+	azuresever: {
+		name: 'Azure Sever',
+		shortDesc: 'Adaptive slice. High crit rate. Primary type, or Flying/Dark by matchup for Ninjask.',
+	},
 	shadowpassage: { name: 'Shadow Passage', shortDesc: 'Adaptive pivot. Clears own hazards on hitting a marked foe.' },
 	fiercedevotion: { name: 'Fierce Devotion', shortDesc: 'Adaptive Fake Out. Heal the most injured member by 1/8.' },
 	stolenidentity: {
@@ -162,6 +165,11 @@ export function installPrideMoves(moves: MoveDataTable) {
 	moves.azuresever = {
 		...moves.nightslash, ...PrideMoveText.azuresever, num: 34403, isNonstandard: 'Custom', basePower: 85,
 		flags: { ...moves.nightslash.flags, slicing: 1, adaptivecategory: 1 },
+		onModifyType(move, user, foe) {
+			if (user.species.id !== 'ninjask') return;
+			move.type = foe && this.dex.getEffectiveness('Dark', foe) > this.dex.getEffectiveness('Flying', foe) ?
+				'Dark' : 'Flying';
+		},
 	};
 	moves.shadowpassage = {
 		...moves.uturn, ...PrideMoveText.shadowpassage, num: 34404, isNonstandard: 'Custom', basePower: 80,
@@ -350,7 +358,7 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 		move.secondary = null;
 		move.secondaries = null;
 	}
-	if (route.name === 'Azure Sever') move.type = user.getTypes()[0];
+	if (route.name === 'Azure Sever') move.type = user.species.id === 'ninjask' ? 'Flying' : user.getTypes()[0];
 	if (route.name === light.name) {
 		move.type = user.getTypes()[0];
 		if (user.m.intentHits === 2) move.basePower = 105;
