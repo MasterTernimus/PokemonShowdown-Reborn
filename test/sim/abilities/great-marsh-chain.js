@@ -54,7 +54,7 @@ describe('Great Marsh full Toxic Chain', () => {
 		const [p, foe] = setup();
 		for (const id of ['toxicroak', 'toxicroakdeso']) {
 			const species = battle.dex.species.get(id);
-			assert.deepEqual(species.abilities, { 0: 'Adaptability', 1: 'Corrosion', H: 'Great Marsh' });
+			assert.deepEqual(species.abilities, { 0: 'Adaptability', 1: 'Shadow Retainer', H: 'Great Marsh' });
 			assert.deepEqual(species.passives, ['misalignedstars']);
 		}
 		assert(!p.hasAbility('adaptability'));
