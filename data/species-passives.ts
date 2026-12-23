@@ -187,7 +187,8 @@ export const KantoJohtoPassiveGroups = {
 	healer: ['kangaskhan', 'kangaskhanmega', 'blissey', 'celebi'],
 	sapsipper: ['miltank'],
 	synchronize: ['mew'],
-	innerfocus: ['crobat', 'granbull', 'raikou', 'entei', 'suicune'],
+	wingedwraith: ['crobat'],
+	innerfocus: ['granbull', 'raikou', 'entei', 'suicune'],
 	sturdy: ['sudowoodo'],
 	oblivious: ['quagsire'],
 	levitate: ['unown'],
@@ -535,7 +536,7 @@ export const RegionalPassiveGroups = {
 	compoundeyes: ['ninjask', 'galvantula'],
 	strongjaw: ['mawile', 'bruxish', 'barraskewda', 'drednaw', 'mabosstiff'],
 	levitate: ['glalie', 'glaliemega'],
-	swarm: ['kricketune', 'durant'],
+	swarm: ['kricketune', 'durant', 'scyther'],
 	serenegrace: ['togekiss'],
 	sapsipper: ['carnivine', 'wyrdeer'],
 	stakeout: ['thievul'],
@@ -1121,7 +1122,6 @@ for (const id of [
 ])
 	SpeciesPassives[id] = Object.freeze(['shieldsdown']);
 ThematicPassiveIds.add('shieldsdown');
-SpeciesPassives.scyther = Object.freeze(['steadfast']);
 ThematicPassiveIds.add('steadfast');
 SpeciesPassives.hariyama = Object.freeze(['thickfat']);
 ThematicPassiveIds.add('suctioncups');

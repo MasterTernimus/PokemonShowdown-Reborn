@@ -3163,7 +3163,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Scyther',
 		types: ['Bug', 'Flying'],
 		baseStats: { hp: 70, atk: 110, def: 80, spa: 55, spd: 80, spe: 105 },
-		abilities: { 0: 'Technician', 1: 'Sharpness', H: 'Swarm' },
+		abilities: { 0: 'Technician', 1: 'Hyper Cutter', H: 'Azure Flash' },
 		heightm: 1.5,
 		weightkg: 56,
 		color: 'Green',
@@ -4319,7 +4319,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Crobat',
 		types: ['Poison', 'Flying'],
 		baseStats: { hp: 80, atk: 100, def: 80, spa: 100, spd: 80, spe: 130 },
-		abilities: { '0': 'Poison Touch', '1': 'Wind Rider', H: 'Winged Wraith' },
+		abilities: { '0': 'Poison Touch', '1': 'Wind Rider', H: 'Shadow Retainer' },
 		heightm: 1.8,
 		weightkg: 75,
 		color: 'Purple',
@@ -4337,7 +4337,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Alt',
 		types: ['Poison', 'Flying'],
 		baseStats: { hp: 80, atk: 100, def: 80, spa: 100, spd: 80, spe: 130 },
-		abilities: { 0: 'Inner Focus', 1: 'Wind Rider', H: 'Winged Wraith' },
+		abilities: { 0: 'Inner Focus', 1: 'Wind Rider', H: 'Shadow Retainer' },
 		heightm: 1.8,
 		weightkg: 75,
 		color: 'Purple',
@@ -25053,7 +25053,7 @@ Pokedex.aurorus.abilities!['1'] = 'Serene Grace';
 Pokedex.armaldo.abilities!['0'] = 'Grappling Claws';
 
 // Preserve unapproved custom forms after the legacy base-slot synchronization.
-Pokedex.crobatalt.abilities = { '0': 'Inner Focus', '1': 'Wind Rider', H: 'Winged Wraith' };
+Pokedex.crobatalt.abilities = { '0': 'Inner Focus', '1': 'Wind Rider', H: 'Shadow Retainer' };
 Pokedex.gastrodonazzy.abilities = { '0': 'Sticky Hold', '1': 'Storm Drain', H: 'Poison Heal' };
 Pokedex.gastrodonazzy2.abilities = { '0': 'Sticky Hold', '1': 'Storm Drain', H: 'Poison Heal' };
 
@@ -26014,8 +26014,9 @@ for (const [slot, ids] of Object.entries(promotedEvents)) {
 
 const courtSlots = {
 	'Colourless King': { 1: ['thievul'], H: ['mightyena', 'kingambit', 'honchkrow'] },
-	'Azure Flash': { 0: ['zangoose'], 1: ['scyther'], H: ['ninjask'], S: ['samurotthisui', 'doublade'] },
-	'Shadow Retainer': { 0: ['sneasler'], 1: ['lokix'], H: ['greninja', 'zoroark', 'accelgor'] },
+	'Azure Flash': { 0: ['zangoose'], H: ['ninjask'], S: ['samurott', 'samurottalt', 'samurotthisui', 'doublade'] },
+	'Shadow Retainer': { 0: ['sneasler'], 1: ['lokix'], H: ['greninja', 'zoroark', 'accelgor'], S: ['decidueye', 'decidueyealt'] },
+	'Frozen Promise': { S: ['beartic', 'avalugg'] },
 };
 for (const [ability, slots] of Object.entries(courtSlots)) {
 	for (const [slot, ids] of Object.entries(slots)) {
@@ -26210,7 +26211,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	raticate: { event: 'Witchbeast Tamer' },
 	scolipede: { 1: 'Swarm' },
 	scolipedeazzy: { 1: 'Swarm' },
-	scyther: { 1: 'Hyper Cutter' },
 	seviper: { 0: 'Infiltrator' },
 	shiftry: { 1: 'Pickpocket' },
 	shiinotic: { event: "Witch's Counsel" },

@@ -31,7 +31,8 @@ describe('Beartic approved Thick Fat and Floe Hunter', () => {
 		const s = Dex.species.get('beartic'),
 			old = require('../../../artifacts/beartic/before.json');
 		assert.deepEqual(s.passives, ['thickfat']);
-		for (const k of ['abilities', 'types']) assert.deepEqual(s[k], old[k]);
+		assert.deepEqual(s.abilities, { ...old.abilities, S: 'Frozen Promise' });
+		assert.deepEqual(s.types, old.types);
 		assert.deepEqual(s.baseStats, require('./passive-approval-overlays').stats('beartic', old.baseStats));
 		assert.equal(s.bst, 525);
 	});

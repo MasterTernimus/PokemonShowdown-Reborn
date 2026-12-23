@@ -36,8 +36,6 @@ export const megaMeters = [
 		'Break Reflect, Light Screen and Aurora Veil after damage and lower one foe’s Defense and Sp. Def by 1.'],
 	['matriarchsvigil', 'nidoqueen', 'Regency', 'Poison or Ground',
 		'Set Mist for 3 turns and heal the user and active allies by 1/6 HP.'],
-	['wingedwraith', 'crobat', 'Bloodwing', 'Flying, Poison or draining',
-		'Poison one surviving foe and heal 1/8 HP, or heal 1/4 HP if the foe is already poisoned.'],
 	['gentleembrace', 'goodra', 'Dewdrop', 'Dragon or Water',
 		'Heal the user and active allies by 1/8 HP and set Safeguard for 3 turns.'],
 	['shellboundfury', 'goodrahisui', 'Shellguard', 'Dragon or Steel',
@@ -94,7 +92,6 @@ function qualifies(battle: Battle, id: Meter, move: ActiveMove, types: string) {
 	switch (id) {
 	case 'goldentalons': return move.flags.slicing || battle.movehasType(move, ['Steel', 'Flying']);
 	case 'crushingvenom': return !!move.flags.bite || battle.movehasType(move, ['Dark', 'Poison', 'Bug']);
-	case 'wingedwraith': return !!move.drain || battle.movehasType(move, ['Flying', 'Poison']);
 	case 'perfectform': return !!move.flags.punch || battle.movehasType(move, 'Fighting');
 	case 'windchime': return !!move.flags.sound || battle.movehasType(move, 'Steel');
 	case 'hauntedchime': return !!move.flags.sound || battle.movehasType(move, 'Ghost');
@@ -170,14 +167,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 	case 'gentleembrace':
 		screen(battle, holder, id === 'matriarchsvigil' ? 'mist' : 'safeguard');
 		for (const ally of holder.alliesAndSelf()) if (ally.hp) heal(id === 'matriarchsvigil' ? 6 : 8, ally);
-		break;
-	case 'wingedwraith':
-		if (foe.status === 'psn' || foe.status === 'tox') {
-			heal(4);
-		} else {
-			if (foe.hp && !foe.status) foe.trySetStatus('psn', holder, battle.effect);
-			heal(8);
-		}
 		break;
 	case 'deepbore':
 		screen(battle, holder, 'reflect');
@@ -362,7 +351,6 @@ export function installMegaMeters(
 				!(id === 'abysssniper' && source.species.id === 'vaporeon') &&
 				!(id === 'furnaceheart' && source.species.id === 'flareon') &&
 				!(id === 'dawnherald' && source.species.id === 'ironmoth') &&
-				!(id === 'wingedwraith' && source.species.id === 'crobatalt') &&
 				!(id === 'perfectform' && source.species.id === 'machampalt') &&
 				!(id === 'voidvoice' && source.species.id === 'gardevoirmegaalt')) return;
 			if (move.packStrike || !source.hp || damage <= 0 || source.isAlly(target) || move.effectType !== 'Move' ||
@@ -425,7 +413,6 @@ const meterSummaries: Record<Meter, string> = {
 	crushingvenom: 'Strong Jaw, Bug STAB, first-bite Heal Block. Pincer guards, then drops Def and Speed.',
 	patriarchswrath: 'Power Drill + Whiplash. Siege breaks screens and lowers both defenses.',
 	matriarchsvigil: 'Thick Fat + Power Drill + Sweet Veil. Regency heals active allies and sets Mist.',
-	wingedwraith: 'Infiltrator + Merciless. Bloodwing poisons foes and restores HP.',
 	gentleembrace: 'Hydration and 20% less contact damage. Dewdrop heals the active team and sets Safeguard.',
 	shellboundfury: 'Physical hits raise Sp. Atk once a turn. Shellguard clears stat drops and sets Reflect.',
 	perfectform: 'Punches gain 40% power and bypass Defense boosts. Kiai heals 1/8 HP and grants Laser Focus.',

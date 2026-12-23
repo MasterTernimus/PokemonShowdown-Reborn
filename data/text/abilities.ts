@@ -3199,8 +3199,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	wingedwraith: {
 		name: 'Winged Wraith',
-		desc: "This Pokemon has the effects of Infiltrator and Merciless.",
-		shortDesc: 'Infiltrator + Merciless.',
+		desc: "This Pokemon has the effects of Inner Focus and Infiltrator.",
+		shortDesc: 'Inner Focus + Infiltrator.',
 	},
 	zprotean: {
 		name: 'Z Protean',

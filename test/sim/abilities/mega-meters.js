@@ -35,7 +35,7 @@ describe('Mega Pressure cycles', () => {
 		sunsovereign: 'airslash', siegelauncher: 'waterpulse', toxicbloom: 'vinewhip',
 		monarchofice: 'icebeam', emperorsresolve: 'flashcannon',
 		abysssniper: 'snipeshot', patriarchswrath: 'poisonjab', matriarchsvigil: 'earthpower',
-		wingedwraith: 'airslash', gentleembrace: 'dragonpulse', shellboundfury: 'flashcannon',
+		gentleembrace: 'dragonpulse', shellboundfury: 'flashcannon',
 		deepbore: 'drillrun', corrosiveburn: 'venoshock', crushingvenom: 'crunch',
 		perfectform: 'chistrike', dynamoheart: 'thunderpunch', furnaceheart: 'flamethrower',
 		windchime: 'flashcannon', hauntedchime: 'shadowball',
@@ -156,8 +156,6 @@ describe('Mega Pressure cycles', () => {
 			case 'matriarchsvigil':
 				assert.equal(sides.mist.duration, 3);
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 6)); break;
-			case 'wingedwraith':
-				assert.equal(foe.status, 'psn'); assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;
 			case 'gentleembrace':
 				assert.equal(sides.safeguard.duration, 3);
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8)); break;

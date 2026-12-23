@@ -6,8 +6,7 @@ describe('Scyther requested chain moves', () => {
 		assert.deepEqual(Dex.species.get('scyther').abilities, {
 			0: 'Technician',
 			1: 'Hyper Cutter',
-			H: 'Swarm',
-			S: 'Azure Flash',
-		}); assert.deepEqual(Dex.species.get('scyther').passives, ['steadfast']);
+			H: 'Azure Flash',
+		}); assert.deepEqual(Dex.species.get('scyther').passives, ['swarm']);
 	});
 });

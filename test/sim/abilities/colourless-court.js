@@ -42,7 +42,7 @@ describe('Colourless Court', () => {
 				assert.match(TeamValidator.get('gen9nofieldsinglesgame').validateTeam([set]).join(' '), /disabled/);
 				return;
 			}
-			if (['mightyenadeso', 'samurotthisuialt'].includes(species)) {
+			if (['mightyenadeso', 'samurotthisuialt', 'samurottalt', 'decidueyealt', 'crobatalt'].includes(species)) {
 				assert(Object.values(Dex.species.get(species).abilities).includes(set.ability));
 			} else if (species !== 'lopunnymega') {
 				assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
@@ -57,7 +57,7 @@ describe('Colourless Court', () => {
 			assert(p.lastMoveUsed.flags.adaptivecategory);
 		});
 	}
-	for (const species of ['Toxicroak', 'Toxicroak-Deso']) {
+	for (const species of ['Toxicroak', 'Toxicroak-Deso', 'Crobat', 'Crobat-Alt', 'Decidueye', 'Decidueye-Alt']) {
 		it(species + ' passes one shield with Shadow Retainer and keeps ordinary U-turn on other sets', () => {
 			const [p, , foe] = start([king, mon(species, 'Shadow Retainer', 'uturn'), mew], true);
 			assert.equal(p.side.active[1].getMoves()[0].move, 'Shadow Passage');
@@ -68,7 +68,7 @@ describe('Colourless Court', () => {
 			hit(foe, ally, 'watergun');
 			assert(!ally.volatiles.shadowclone);
 			battle.destroy();
-			const [ordinary] = start([mon(species, 'Great Marsh', 'uturn'), mew]);
+			const [ordinary] = start([mon(species, Dex.species.get(species).abilities[0], 'uturn'), mew]);
 			assert.equal(ordinary.getMoves()[0].move, 'U-turn');
 		});
 	}
@@ -95,6 +95,8 @@ describe('Colourless Court', () => {
 		['farfetchd', 'Flying', 'Fighting', 'Grass', 'Rock'],
 		['scyther', 'Flying', 'Dark', 'Grass', 'Psychic'],
 		['doublade', 'Ghost', 'Steel', 'Psychic', 'Normal'],
+		['samurott', 'Fighting', 'Dark', 'Normal', 'Ghost'],
+		['samurottalt', 'Fighting', 'Dark', 'Normal', 'Ghost'],
 		['samurotthisui', 'Water', 'Fighting', 'Fire', 'Dark'],
 		['samurotthisuialt', 'Water', 'Fighting', 'Fire', 'Dark'],
 		['zangoose', 'Normal', 'Fighting', 'Psychic', 'Rock'],
@@ -327,6 +329,18 @@ describe('Colourless Court', () => {
 		assert(a.volatiles.beastoftheend);
 		assert.equal(battle.field.weather, 'hail');
 	});
+	for (const species of ['Beartic', 'Avalugg']) {
+		it(species + ' fills the Frozen Promise role and summons hail on the third hit', () => {
+			const [p, q] = start([mon(species, 'Frozen Promise', 'icebeam'), king, sword, maid]);
+			battle.random = (min, max) => (max || min) - 1;
+			hit(p, q, 'icebeam');
+			assert.equal(p.m.glaciation, 1);
+			hit(p, q, 'icebeam');
+			assert.equal(p.m.glaciation, 2);
+			hit(p, q, 'icebeam');
+			assert.equal(battle.field.weather, 'hail');
+		});
+	}
 	it('carries Glaciation through Mega Evolution with no extra role or duplicate charge', () => {
 		const [p, q] = start([{ ...ice, item: 'Froslassite' }, king, ninja, maid]);
 		battle.random = (min, max) => (max || min) - 1;

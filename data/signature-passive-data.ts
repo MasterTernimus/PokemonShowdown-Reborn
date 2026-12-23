@@ -15,8 +15,9 @@ export const SignaturePassiveSelections: { [id: string]: string } = {
 	drednaw: 'lockjaw',
 	seismitoad: 'mirechorus',
 };
-/** Only full primitive components actually retained by these seven signatures. */
+/** Full ability components retained by signature passives. */
 export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
+	wingedwraith: ['innerfocus', 'infiltrator'],
 	leekguard: ['sharpness'],
 	maximumoutput: ['innerfocus'],
 	thundergod: ['static'],

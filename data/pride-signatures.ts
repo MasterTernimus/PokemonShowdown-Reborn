@@ -64,6 +64,7 @@ export const StarSignatures = {
 // The first type wins equal matchups and supplies the preview before a target is known.
 export const AzureSeverTypes: Record<string, [string, string]> = {
 	farfetchd: ['Flying', 'Fighting'], scyther: ['Flying', 'Dark'], ninjask: ['Flying', 'Dark'],
+	samurott: ['Fighting', 'Dark'], samurottalt: ['Fighting', 'Dark'],
 	doublade: ['Ghost', 'Steel'], samurotthisui: ['Water', 'Fighting'], samurotthisuialt: ['Water', 'Fighting'],
 	zangoose: ['Normal', 'Fighting'],
 };
@@ -72,9 +73,9 @@ for (const [ability, base, name, species] of [
 	['colourlessking', 'snarl', 'Purge Order',
 		'tyrantrum thievul mightyena mightyenadeso mightyenagrim kingambit honchkrow pyroar krookodile tyranitar'],
 	['azureflash', 'nightslash', 'Azure Sever',
-		'farfetchd scyther ninjask samurotthisui samurotthisuialt doublade zangoose'],
+		'farfetchd scyther ninjask samurott samurottalt samurotthisui samurotthisuialt doublade zangoose'],
 	['shadowretainer', 'uturn', 'Shadow Passage',
-		'greninja accelgor zoroark lokix sneasler spidops toxicroak toxicroakdeso'],
+		'greninja accelgor zoroark lokix sneasler spidops toxicroak toxicroakdeso crobat crobatalt decidueye decidueyealt'],
 	['loyalattendant', 'fakeout', 'Fierce Devotion',
 		'lopunny purugly skuntank watchog furret indeedee cinccino cinccinodeso maushold mausholdfour'],
 	['uncheckedassault', 'fakeout', 'Fierce Devotion', 'lopunnymega'],

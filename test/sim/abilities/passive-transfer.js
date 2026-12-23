@@ -120,12 +120,12 @@ describe('Trace and Skill Swap passive transfers', () => {
 		assert.equal(q.ability, 'analytic');
 		assert.deepEqual(q.getPassives(), ['multitype']);
 	});
-	it('Winged Wraith bypasses Substitute and gives critical hits on poisoned foes at normal priority', () => {
-		const [p, q] = setup(mon('Crobat', 'Winged Wraith'), mon('Mew', 'Own Tempo'));
+	it('Winged Wraith bypasses Substitute without forcing critical hits on poisoned foes at normal priority', () => {
+		const [p, q] = setup(mon('Crobat', 'Shadow Retainer'), mon('Mew', 'Own Tempo'));
 		q.setStatus('psn'); const move = Dex.getActiveMove('airslash');
 		battle.runEvent('ModifyMove', p, q, move, move);
 		assert(move.infiltrates);
-		assert(battle.runEvent('ModifyCritRatio', p, q, move, 0) >= 3);
+		assert.equal(battle.runEvent('ModifyCritRatio', p, q, move, 0), 0);
 		assert.equal(battle.runEvent('ModifyPriority', p, q, move, 0), 0);
 	});
 	it('every first and middle stage in the ten pseudo-legendary lines has a distinct passive', () => {

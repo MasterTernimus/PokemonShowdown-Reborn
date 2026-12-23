@@ -57,7 +57,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	auroradomain: ['auroracurrent', 'refrigerate'],
 	royalscales: ['prismscale', 'dragonize'],
 	aeviandream: ['baddreams', 'shedskin', 'toughclaws'],
-	wingedwraith: ['infiltrator', 'merciless'],
+	wingedwraith: ['innerfocus', 'infiltrator'],
 	toxicsink: ['effectspore', 'invigorate'],
 	ragingbeast: ['guts', 'moldbreaker'],
 	lunardread: ['dishearten', 'insomnia', 'pressure'],

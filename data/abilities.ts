@@ -27287,7 +27287,7 @@ Abilities.tremor.onAllyBasePower = function (power, source, target, move) {
 composeSelectedAbility(Abilities, 'stormcircuit', ['electricsurge', 'swiftswim', 'vitalcircuit']);
 composeSelectedAbility(Abilities, 'zen', ['waterabsorb', 'soundproof'], true);
 composeSelectedAbility(Abilities, 'stormsong', ['drizzle', 'liquidvoice'], true);
-composeSelectedAbility(Abilities, 'wingedwraith', ['infiltrator', 'merciless']);
+composeSelectedAbility(Abilities, 'wingedwraith', ['innerfocus', 'infiltrator'], true);
 composeSelectedAbility(Abilities, 'hauntedchime', ['cursedbody', 'restorativechime'], true);
 const omenOnFaint = Abilities.omenedge.onFaint;
 composeSelectedAbility(Abilities, 'omenedge', ['disastercall'], true);

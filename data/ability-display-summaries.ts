@@ -236,7 +236,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	verdantsanctuary: 'Grassy Terrain on entry; Hospitality and Friend Guard.',
 	echosense: 'Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.',
 	wingedwraith:
-		"Infiltrator + Merciless. Bypasses screens and Substitute; critical hits against poisoned foes.",
+		"Inner Focus + Infiltrator. Prevents flinching and Intimidate. Bypasses screens and Substitute.",
 	gooey: "Contact hits lower the attacker's Speed by 1.",
 	hydraheart: 'FFA singles hit all foes at 1.3x; +1 Defense once per turn.',
 	sweetresonance:

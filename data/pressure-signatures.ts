@@ -2,11 +2,9 @@ import type { MoveDataTable } from '../sim/dex-moves';
 
 const jet = { base: 'flamethrower', name: 'Furnace Jet', ability: 'furnaceheart' };
 const chi = { base: 'chistrike', name: 'Fourfold Chi', ability: 'perfectform' };
-const wing = { base: 'leechlife', name: 'Crimson Drain', ability: 'wingedwraith' };
 export const PressureSignatures = {
 	nidoking: { base: 'poisonjab', name: 'Crown Jab', ability: 'patriarchswrath' },
 	nidoqueen: { base: 'earthpower', name: 'Crown Quake', ability: 'matriarchsvigil' },
-	crobat: wing, crobatalt: wing,
 	goodra: { base: 'dragonpulse', name: 'Shelter Pulse', ability: 'gentleembrace' },
 	goodrahisui: { base: 'flashcannon', name: 'Shell Cannon', ability: 'shellboundfury' },
 	kingdra: { base: 'snipeshot', name: 'Abyss Shot', ability: 'abysssniper' },
@@ -27,11 +25,6 @@ export const PressureMoveText = {
 		name: PressureSignatures.nidoqueen.name,
 		shortDesc: '10% to lower Sp. Def.',
 		desc: 'Has a 10% chance to lower the target’s Sp. Def by 1.',
-	},
-	crimsondrain: {
-		name: wing.name,
-		shortDesc: 'Recovers 75% of damage dealt.',
-		desc: 'Restores HP equal to 75% of the damage dealt.',
 	},
 	shelterpulse: {
 		name: PressureSignatures.goodra.name,
@@ -84,7 +77,6 @@ export function installPressureMoves(moves: MoveDataTable) {
 		[PressureSignatures.magmortar, 'furnacejet', 33374, 80],
 		[PressureSignatures.nidoking, 'crownjab', 33375, 95],
 		[PressureSignatures.nidoqueen, 'crownquake', 33376, 100],
-		[wing, 'crimsondrain', 33377, 90],
 		[PressureSignatures.goodra, 'shelterpulse', 33378, 100],
 		[PressureSignatures.goodrahisui, 'shellcannon', 33379, 100],
 		[PressureSignatures.kingdra, 'abyssshot', 33380, 95],
@@ -95,7 +87,6 @@ export function installPressureMoves(moves: MoveDataTable) {
 		const upgrade = {
 			name: route.name, basePower,
 			...(id === 'visecrunch' ? { critRatio: 2 } : {}),
-			...(id === 'crimsondrain' ? { drain: [3, 4] as [number, number] } : {}),
 		};
 		moves[id] = {
 			...original, ...PressureMoveText[id], ...upgrade, num, isNonstandard: 'Custom',
