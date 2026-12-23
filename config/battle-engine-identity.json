@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d4ebb3cd72df34a72a6c79b6300a175a0e59c6b8d2e07282285091bfd78b8975",
-  "packageManifestSHA256": "30033e571ca2ebf30ea1938d27c40192ecb77b95d8deef237ff797f0a826c7ae",
-  "mechanicsSHA256": "59f4e538d030a74192a7b2cca6289044e1cc9f03dcb68c0d4646b7f6daecae71",
+  "packageEngineRevision": "c1d7bf076b747333eeb860fa5e12190b952909db148930712dfce9b2407f19d2",
+  "packageManifestSHA256": "1ca1d6479b668a2ef66cc793b1949eaa4b7d6a98e384fea55178942c8a990a2f",
+  "mechanicsSHA256": "83850b5cec83d330a1efd62f0e19342f9f9c0c4866b874e26d827f2ccf49a0d7",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -199,7 +199,7 @@
     },
     {
       "file": "dist/data/colourless-court.js",
-      "sha256": "d2dce0620fe2d86eb0bfe7722173e8f5e1e82c73641884712aec3a125cca06e7"
+      "sha256": "12ba2f083cb76ee54eeebc4cdb1c9bbd3b52c1b14bd7442b294e87df4ee65803"
     },
     {
       "file": "dist/data/combat-sequences.js",
@@ -223,7 +223,7 @@
     },
     {
       "file": "dist/data/court-text.js",
-      "sha256": "58f9ed77a44cc54fe5e8bdb48ad036025c7ddd82f1ad0d28a039cfde45b25625"
+      "sha256": "36d44fa1f0081b8b2796705c18e30777d1b27a47ca32a890718f2143a26b7010"
     },
     {
       "file": "dist/data/cramorant-goodra-kommo-approved.js",
@@ -483,7 +483,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "76dc20e7eecbaf63c2309cbb0a69e68fe64c04678de78b57d6cfadd617463be0"
+      "sha256": "ae062988567e99eda19ff85c9d4ca69e0ec2bc58f2b8dd7195dc80bcc8b6c87c"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -867,7 +867,7 @@
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "9d516c59fdd87156089dd4a69532f78e77d6508ddd51acb87544aceac2b3e85f"
+      "sha256": "0d84172a15f7e9318e38ec581deb4c4722f437152887875a3fe4463cf84c0e73"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -1487,7 +1487,7 @@
     },
     {
       "file": "dist/sim/team-validator.js",
-      "sha256": "0af009beef3d31675cb1b4ab8c335cec3b41e1fa6b788c2152298312f616c861"
+      "sha256": "93baebb0592557cb537b95d630ea27c2069d3f5d1cc87e3624c5f9238c066cb2"
     },
     {
       "file": "dist/sim/teams.js",

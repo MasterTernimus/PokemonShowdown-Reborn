@@ -71,10 +71,11 @@ describe('Current Typhlosionite forms', () => {
 		}
 	});
 
-	it('keeps withdrawn Electric moves excluded while granting the three approved attacks', () => {
+	it('gives only regular Typhlosion Thunderbolt while retaining the other Electric move restrictions', () => {
 		for (const name of ['Typhlosion', 'Typhlosion-Hisui']) {
 			const learnset = Dex.species.getLearnsetData(name.toLowerCase().replace(/[^a-z0-9]/g, '')).learnset;
-			for (const move of ['thunderbolt', 'doubleshock', 'risingvoltage',
+			assert.equal(!!learnset.thunderbolt?.length, name === 'Typhlosion');
+			for (const move of ['doubleshock', 'risingvoltage',
 				'chargebeam', 'electroball', 'thunderfang']) {
 				assert(!learnset[move], `${name} still has ${move}`);
 			}
