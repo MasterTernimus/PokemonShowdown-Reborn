@@ -29,7 +29,6 @@ interface Court {
 	last?: boolean;
 	combo?: number;
 	guardCombo?: number;
-	followUpTurn?: number;
 }
 function court(side: Side) {
 	const team = side as Side & { court?: Court };
@@ -248,8 +247,7 @@ type CourtMove = ActiveMove & { courtHits?: Pokemon[], courtSpent?: boolean, swo
 function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 	const c = court(p.side);
 	const turn = p.battle.turn;
-	const alreadyMarked = marked(p, foe);
-	if (r === 'king' && !alreadyMarked && foe.hp &&
+	if (r === 'king' && !marked(p, foe) && foe.hp &&
 		c.marks.length < ((c.complete || p.battle.field.isTerrain('chessboardterrain')) &&
 			p.battle.gameType === 'doubles' ? 2 : 1)) {
 		c.marks.push(foe);
@@ -280,15 +278,11 @@ function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 		purge(p, foe, r);
 		return;
 	}
-	if (guard(r) && alreadyMarked) {
+	if (guard(r) && marked(p, foe)) {
 		const extra = r === 'azure' && move.flags.slicing && !p.abilityState.chessBlade &&
 			p.battle.field.isTerrain('chessboardterrain');
 		if (extra) p.abilityState.chessBlade = true;
 		earn(p, extra ? 2 : 1);
-	} else if (alreadyMarked && !move.courtSpent && c.followUpTurn !== turn) {
-		// Guards already earn per target. The rest of the Court share one follow-up per turn.
-		c.followUpTurn = turn;
-		earn(p);
 	}
 	if (foe.m.courtTurn !== turn) {
 		foe.m.courtTurn = turn;

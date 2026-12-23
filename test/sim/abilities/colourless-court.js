@@ -138,24 +138,6 @@ describe('Colourless Court', () => {
 		assert.equal(orderPower(p), 55);
 		assert(!p.volatiles.colourlessend);
 	});
-	it('lets the King follow up in singles without counting the initial mark twice', () => {
-		start([king, sword]);
-		for (const points of [1, 2, 3, 4, 4]) {
-			battle.makeChoices('move snarl', 'move splash');
-			assert.equal(battle.p1.court.points, points);
-		}
-	});
-	it('shares one non-guard follow-up across marked targets and keeps the guard reward separate', () => {
-		const [p, a, q, other] = start(complete, true);
-		hit(p, q, 'snarl');
-		hit(p, other, 'snarl');
-		battle.p1.court.points = 0;
-		hit(p, q, 'snarl');
-		hit(p, other, 'snarl');
-		assert.equal(battle.p1.court.points, 1);
-		hit(a, q, 'xscissor');
-		assert.equal(battle.p1.court.points, 3); // one guard point plus their joint attack
-	});
 	it('marks only the intended foe, stacks Loyalty in doubles and spends a single blade Purge', () => {
 		const [p, a, q, other] = start(complete, true);
 		assert.equal(battle.p1.court.points, 1);
