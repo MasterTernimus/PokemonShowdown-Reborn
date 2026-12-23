@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "b70180077bcdfe0b1aa616aa905ed839f4f9e0b9f2611bf9599656b376288595",
-  "packageManifestSHA256": "d7c72f14a49bbacfec0c1c3aa19815fde3bafebf97c4cf134fc58faa87d00c03",
-  "mechanicsSHA256": "373c7a6373e988cfde5630694601225f493ac212d016c44446ee5f89c9e95da2",
+  "packageEngineRevision": "d4ebb3cd72df34a72a6c79b6300a175a0e59c6b8d2e07282285091bfd78b8975",
+  "packageManifestSHA256": "30033e571ca2ebf30ea1938d27c40192ecb77b95d8deef237ff797f0a826c7ae",
+  "mechanicsSHA256": "59f4e538d030a74192a7b2cca6289044e1cc9f03dcb68c0d4646b7f6daecae71",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -483,7 +483,7 @@
     },
     {
       "file": "dist/data/learnsets.js",
-      "sha256": "a2a14dcddf0133897167cd2e34fbaa9ce5e9c7c8799b9aa3abcc9b08a9ca058e"
+      "sha256": "76dc20e7eecbaf63c2309cbb0a69e68fe64c04678de78b57d6cfadd617463be0"
     },
     {
       "file": "dist/data/legacy-gen8/bss-factory-sets.json",
@@ -867,7 +867,7 @@
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "97b8af5d5a2664cffc77ccdf83de6959e2e6ccc5ae612a048222d4e1e23563fc"
+      "sha256": "9d516c59fdd87156089dd4a69532f78e77d6508ddd51acb87544aceac2b3e85f"
     },
     {
       "file": "dist/data/primarina-approved.js",
