@@ -70,6 +70,9 @@ export const AzureSeverTypes: Record<string, [string, string]> = {
 };
 export const CourtSignatures: Record<string, typeof identity> = {};
 for (const [ability, base, name, species] of [
+	['lastcolour', 'fairywind', 'Severing Gale', 'gardevoir gardevoirvoid whimsicott florges florgesreborn sylveon'],
+	['voidvoice', 'fairywind', 'Severing Gale', 'gardevoirmega gardevoirmegaalt'],
+	['argentdevotion', 'fairywind', 'Severing Gale', 'gardevoirmegaz'],
 	['colourlessking', 'snarl', 'Purge Order',
 		'tyrantrum thievul mightyena mightyenadeso mightyenagrim kingambit honchkrow pyroar krookodile tyranitar'],
 	['azureflash', 'nightslash', 'Azure Sever',
@@ -101,6 +104,7 @@ export function prideRoute(user: Pokemon, base: string) {
 }
 
 export const PrideMoveText = {
+	severinggale: { name: 'Severing Gale', shortDesc: 'Wind move. 100 power against a foe marked by the King.' },
 	purgeorder: { name: 'Purge Order', shortDesc: 'Adaptive. +15 BP per role. Lowers the higher offense.' },
 	colourlessend: { name: 'Colourless End', shortDesc: 'Adaptive. Bypasses screens and defensive boosts.' },
 	azuresever: {
@@ -156,6 +160,11 @@ export const PrideMoveText = {
 };
 
 export function installPrideMoves(moves: MoveDataTable) {
+	moves.severinggale = {
+		...moves.fairywind, ...PrideMoveText.severinggale, num: 34406, isNonstandard: 'Custom',
+		type: 'Fairy', category: 'Special', basePower: 80, accuracy: 100, secondary: null,
+		flags: { ...moves.fairywind.flags, wind: 1 },
+	};
 	moves.purgeorder = {
 		...PrideMoveText.purgeorder, num: 34401, isNonstandard: 'Custom', category: 'Special', type: 'Dark',
 		basePower: 55, accuracy: 100, pp: 15, target: 'normal', priority: 0,
@@ -359,7 +368,8 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 	const signature = user.battle.dex.getActiveMove(route.name);
 	const category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
 	Object.assign(move, signature, {
-		id: move.id, category: signature.category === 'Status' ? 'Status' : category,
+		id: move.id,
+		category: signature.category === 'Status' || route.name === 'Severing Gale' ? signature.category : category,
 		status: undefined, onModifyMove: signature.onModifyMove, secondaries: signature.secondaries,
 	});
 	if (route.name === 'Purge Order' || route.name === 'Colourless End') {

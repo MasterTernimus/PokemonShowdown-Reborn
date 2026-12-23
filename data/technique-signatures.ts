@@ -6,15 +6,11 @@ const lightning = { base: 'thunderpunch', name: 'Lightning Rend', ability: 'thun
 export const TechniqueSignatures = {
 	clawitzer: granite, clawitzermega: { ...granite, ability: 'heavyartillery' }, octillery: granite,
 	armarouge: granite, exploud: granite,
-	noctowl: breaker, starmie: breaker, gardevoir: breaker, gardevoirvoid: breaker, drifblim: breaker, sigilyph: breaker,
+	noctowl: breaker, starmie: breaker, drifblim: breaker, sigilyph: breaker,
 	xatu: breaker, mrmime: breaker, orbeetle: breaker, swoobat: breaker,
 	electivire: lightning, pawmot: lightning, raichu: lightning, toxtricity: lightning, toxtricitylowkey: lightning,
 };
-export function techniqueSignature(form: string, base: string) {
-	if (base === breaker.base &&
-		['gardevoirmega', 'gardevoirmegaalt', 'gardevoirmegaz', 'gardevoirvoidmega'].includes(form)) {
-		return breaker;
-	}
+export function techniqueSignature(form: string, _base: string) {
 	return TechniqueSignatures[form as keyof typeof TechniqueSignatures];
 }
 export const TechniqueMoveText = {

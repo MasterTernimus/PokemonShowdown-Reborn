@@ -1,6 +1,10 @@
 {
   "_comment": "Explicit local approvals through December 6. Edit this reviewed fixture rather than adding another override layer. No values are generated from runtime Dex.",
   "slots": {
+    "sylveon": {"H":"Last Colour"},
+    "whimsicott": {"H":"Last Colour"},
+    "florges": {"1":"Last Colour"},
+    "florgesreborn": {"1":"Last Colour"},
     "beartic": {"S":"Frozen Promise"},
     "avalugg": {"S":"Frozen Promise"},
     "decidueye": {"S":"Shadow Retainer"},
@@ -385,7 +389,7 @@
     "delibird": {"0":"Prankster","1":"Evil Santa","H":"Hustle","S":"Merchant of Death","E":"Frozen Promise"},
     "hitmontop": {"0":"Limber","1":"Intimidate","H":"Cyclone Rhythm","S":"Hollow Hero"},
     "miltank": {"0":"Holy Cow","1":"Scrappy","H":"Stamina"},
-    "gardevoir": {"0":"Trace","1":"Sky Fold","H":"Void Veil"},
+    "gardevoir": {"0":"Trace","1":"Last Colour","H":"Void Veil"},
     "altaria": {"0":"Echo Fiend","1":"Fluffy","H":"Cloud Nine","S":"Perfect Idol"},
     "absol": {"0":"Intimidate","1":"Disaster Call","H":"Magic Bounce","S":"Bloodstained Smile"},
     "empoleon": {"0":"Competitive","1":"Defiant","H":"Royal Decree","S":"Hollow Hero"},
@@ -393,7 +397,7 @@
     "vespiquen": {"0":"Royal Decree","1":"Queenly Majesty","H":"Hive Sanctuary","S":"Witchbeast Tamer"},
     "cherrim": {"0":"Chlorophyll","1":"Everlasting Bloom","H":"Last Spring"},
     "cherrimsunshine": {"0":"Chlorophyll","1":"Everlasting Bloom","H":"Last Spring"},
-    "honchkrow": {"0":"Final Cut","1":"Void Command","H":"Insomnia","S":"Witchbeast Tamer","E":"Colourless King"},
+    "honchkrow": {"0":"Final Cut","1":"Void Command","H":"Colourless King","S":"Witchbeast Tamer"},
     "spiritomb": {"0":"Keystone Seal","1":"Unnerve","H":"Infiltrator","S":"Cursed Collection","E":"Endless Pursuit"},
     "electivire": {"0":"Motor Drive","1":"Thunder God","H":"Dynamo Heart"},
     "gallade": {"0":"Dual Wield","1":"Ruptured Heaven","H":"Divine Favor"},

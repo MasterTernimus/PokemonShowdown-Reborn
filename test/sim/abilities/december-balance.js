@@ -63,7 +63,10 @@ describe('December balance pass', () => {
 		assert.deepEqual(Dex.species.get('hatterenegmax').passives, ['magicbounce']);
 		assert.deepEqual(AbilityComponents.dreaddominion, ['hydrabond', 'intimidate']);
 		for (const id of ['voidvoice', 'enviousshadow']) assert(!AbilityComponents[id].includes('skyfold'));
-		assert(AbilityComponents.argentdevotion.includes('skyfold'));
+		for (const id of ['voidvoice', 'argentdevotion']) {
+			assert(!AbilityComponents[id].includes('skyfold'));
+			assert(AbilityComponents[id].includes('lastcolour'));
+		}
 	});
 	it('restricts Dark Void even via evolution, forms and Sketch', () => {
 		const valid = ['darkrai', 'darkraimega', 'dusknoir', 'dusknoirmega', 'mismagius', 'mismagiusmega'];

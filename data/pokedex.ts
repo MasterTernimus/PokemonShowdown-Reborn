@@ -25845,7 +25845,7 @@ Pokedex.houndoomvoidmega = {
 for (const id of ['clawitzer', 'armarouge', 'exploud'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Maximum Output' };
 }
-for (const id of ['xatu', 'mrmime', 'orbeetle', 'swoobat', 'noctowl', 'starmie', 'gardevoir', 'drifblim'] as const) {
+for (const id of ['xatu', 'mrmime', 'orbeetle', 'swoobat', 'noctowl', 'starmie', 'drifblim'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Sky Fold' };
 }
 for (const id of ['electivire', 'pawmot', 'raichu', 'luxray', 'toxtricity', 'toxtricitylowkey'] as const) {
@@ -25981,7 +25981,7 @@ const promotedEvents = {
 		'tauros', 'taurospaldeacombat', 'taurospaldeablaze', 'taurospaldeaaqua', 'slowkinggalar',
 		'kecleon', 'banette', 'throh', 'zoroarkhisui', 'doublade', 'heliolisk', 'zygarde', 'zygarde10',
 		'zeraora', 'toxtricity', 'sirfetchd', 'zamazenta', 'sneasler', 'persianalola', 'marowakalola',
-		'mrmime', 'noctowl', 'granbull', 'ursaring', 'gardevoir', 'empoleon',
+		'mrmime', 'noctowl', 'granbull', 'ursaring', 'empoleon',
 		'electivire', 'gallade', 'galladeazzy', 'stoutland', 'swoobat', 'crustle', 'scrafty',
 		'zoroark', 'chandelure', 'accelgor', 'pangoro', 'aurorus', 'toxtricitylowkey', 'grapploct',
 		'falinks', 'pawmot',
@@ -26017,6 +26017,7 @@ const courtSlots = {
 	'Azure Flash': { 0: ['zangoose'], H: ['ninjask'], S: ['samurott', 'samurottalt', 'samurotthisui', 'doublade'] },
 	'Shadow Retainer': { 0: ['sneasler'], 1: ['lokix'], H: ['greninja', 'zoroark', 'accelgor'], S: ['decidueye', 'decidueyealt'] },
 	'Frozen Promise': { S: ['beartic', 'avalugg'] },
+	'Last Colour': { 1: ['gardevoir', 'florges', 'florgesreborn'], H: ['whimsicott', 'sylveon'] },
 };
 for (const [ability, slots] of Object.entries(courtSlots)) {
 	for (const [slot, ids] of Object.entries(slots)) {
@@ -26116,7 +26117,7 @@ Pokedex.chandelure.abilities = {
 	0: 'Soul Siphon', 1: 'Flame Body', H: 'Cursed Collection', S: 'Soul Fire', E: 'World in Ashes',
 };
 Pokedex.honchkrow.abilities = {
-	0: 'Final Cut', 1: 'Void Command', H: 'Insomnia', S: 'Witchbeast Tamer', E: 'Colourless King',
+	0: 'Final Cut', 1: 'Void Command', H: 'Colourless King', S: 'Witchbeast Tamer',
 };
 Pokedex.froslass.abilities = {
 	0: 'Haunting Veil', 1: 'Frozen Promise', H: 'Cursed Collection', S: 'Bad Seeds',

@@ -1154,7 +1154,7 @@ AbilityComponents.skyfold = ['windpower'];
 AbilityComponents.thundergod = ['static'];
 (AbilityComponents.heavyartillery ??= []).push('maximumoutput');
 
-for (const id of ['argentdevotion']) AbilityComponents[id].push('skyfold');
+for (const id of ['argentdevotion', 'voidvoice']) AbilityComponents[id].push('lastcolour');
 
 AbilityComponents.merchantofdeath = ['frisk'];
 AbilityComponents.worldinashes = ['infiltrator'];

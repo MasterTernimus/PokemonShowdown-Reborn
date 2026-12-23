@@ -58,7 +58,7 @@ describe('Approved Eeveelution and Cloyster passives', () => {
 	it('leaves excluded forms and selected slots intact', () => {
 		for (const id of ['auroreon', 'divineon', 'umbreonperfect'])
 			assert(!Object.values(mapping).includes(Dex.species.get(id).passives[0]));
-		assert.equal(Dex.species.get('Sylveon').abilities.H, 'Natural Cure');
+		assert.equal(Dex.species.get('Sylveon').abilities.H, 'Last Colour');
 		assert.equal(Dex.species.get('Umbreon').abilities[1], 'Lunar Ward');
 		assert.equal(Dex.abilities.get('Moonlight Vigil').id, 'moonlightvigil');
 		assert.equal(Dex.species.get('Umbreon-Perfect').abilities[1], 'Moonlight Vigil');

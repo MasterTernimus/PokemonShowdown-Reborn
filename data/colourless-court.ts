@@ -4,6 +4,7 @@ import { CourtText, courtDescriptions } from './court-text';
 import { addIce } from './spirit-contracts';
 
 const roles: Record<string, string> = {
+	lastcolour: 'captive', voidvoice: 'captive', argentdevotion: 'captive',
 	colourlessking: 'king', azureflash: 'azure', shadowretainer: 'shadow',
 	frozenpromise: 'ice', mourningsnow: 'ice', auroradomain: 'ice',
 	loyalattendant: 'attendant', uncheckedassault: 'attendant',
@@ -66,13 +67,15 @@ function display(side: Side) {
 	for (const p of side.active) {
 		if (!p?.hp) continue;
 		const r = role(p);
-		const shown = r && active.includes('king') && (count(active) || c.last);
+		const shown = r && active.includes('king') && (count(active) || c.last || r === 'captive');
+		const colour = r === 'captive' && p.m.lastColour;
 		const args = [
 			'[points] ' + String(c.points), '[role] ' + r, '[live] ' + [...new Set(active)].join(','),
 			'[last] ' + (c.last ? '1' : '0'), '[shield] ' + (c.shield ? '1' : '0'),
+			...(colour ? ['[mercy] ' + colour.bonus, '[final] ' + (colour.final ? '1' : '0')] : []),
 			'[sword] ' + (p.m.dreamSword ? 'Masayume' : 'Murasame'),
 		];
-		const stamp = shown || r === 'azure' || (r && c.shield) ? args.join('|') : '';
+		const stamp = shown || colour || r === 'azure' || (r && c.shield) ? args.join('|') : '';
 		if ((p.m.courtDisplay || '') === stamp) continue;
 		p.m.courtDisplay = stamp;
 		if (stamp) p.battle.add('-start', p, 'Colourless Court', '[silent]', ...args);
@@ -185,10 +188,19 @@ export function courtFaint(p: Pokemon) {
 		if (c.marks.includes(p)) c.marks = c.marks.filter(q => q !== p);
 	}
 	const r = roles[p.ability];
-	if (!r) return;
 	const c = court(p.side);
 	const survivors = living(p.side);
 	const live = kinds(p.side);
+	// Bank a single wind even on the bench. Snapshot Loyalty before the King clears it.
+	const final = r === 'king' && !live.includes('king');
+	for (const ally of survivors) {
+		if (roles[ally.ability] !== 'captive' || ally.m.lastColour?.final) continue;
+		ally.m.lastColour = { bonus: 30 + (final ? c.points * 10 : 0), final };
+	}
+	if (!r) {
+		if (live.includes('captive')) display(p.side);
+		return;
+	}
 	if (r === 'king' && !live.includes('king')) {
 		c.points = 0;
 		for (const foe of c.marks) if (foe.isActive) foe.removeVolatile('courtmark');
@@ -200,7 +212,7 @@ export function courtFaint(p: Pokemon) {
 		}
 	} else if (r !== 'king' && !(guard(r) ? live.some(guard) : live.includes(r))) {
 		if (r === 'ice' && p.battle.field.isTerrain('coldeclipseterrain')) c.coldUntil = p.battle.turn + 1;
-		c.points = Math.max(0, c.points - 1);
+		if (r !== 'captive') c.points = Math.max(0, c.points - 1);
 		if (c.complete && !c.last && live.length === 1 && live[0] === 'king') {
 			c.last = true;
 			c.points = 0;
@@ -256,7 +268,10 @@ function purge(p: Pokemon, foe: Pokemon, r: string) {
 	display(p.side);
 }
 
-type CourtMove = ActiveMove & { courtHits?: Pokemon[], courtSpent?: boolean, swordUsed?: boolean };
+type CourtMove = ActiveMove & {
+	courtHits?: Pokemon[], courtSpent?: boolean, swordUsed?: boolean,
+	colourWind?: { bonus: number, final: boolean },
+};
 function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 	const c = court(p.side);
 	const turn = p.battle.turn;
@@ -286,7 +301,17 @@ function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 			if (disable(p, foe)) p.m.retainerSpent = true;
 		}
 	}
-	if (r !== 'king' && (r !== 'azure' || move.flags.slicing) &&
+	if (r === 'captive' && move.flags.wind && !move.flags.futuremove) {
+		if (move.colourWind && move.colourWind === p.m.lastColour) {
+			delete p.m.lastColour;
+			display(p.side);
+		}
+		if (alreadyMarked && foe.hp && p.m.colourTurn !== turn) {
+			p.m.colourTurn = turn;
+			p.battle.boost(foe.getStat('atk') >= foe.getStat('spa') ? { atk: -1 } : { spa: -1 }, foe, p, p.getAbility());
+		}
+	}
+	if (r !== 'king' && r !== 'captive' && (r !== 'azure' || move.flags.slicing) &&
 		marked(p, foe) && c.points === 4 && !move.courtSpent) {
 		move.courtSpent = true;
 		purge(p, foe, r);
@@ -368,6 +393,31 @@ export function passage(p: Pokemon, foe: Pokemon) {
 }
 
 export function installCourt(a: AbilityDataTable) {
+	a.lastcolour = { ...CourtText.lastcolour, num: 34405, rating: 4, flags: {} };
+	for (const id of ['lastcolour', 'argentdevotion', 'voidvoice'] as const) {
+		const ability = a[id];
+		const modify = ability.onModifyMove;
+		const power = ability.onBasePower;
+		const residual = ability.onResidual;
+		ability.onModifyMove = function (move: CourtMove, p, foe) {
+			modify?.call(this, move, p, foe);
+			if (!move.flags.wind || move.category === 'Status' || move.flags.futuremove) return;
+			move.ignoreScreens = move.infiltrates = true;
+			if (move.name === 'Severing Gale' && foe && marked(p, foe)) move.basePower = 100;
+			// Snapshot once so both targets of a spread move receive the same boost.
+			move.colourWind = p.m.lastColour;
+			if (move.colourWind?.final) move.ignorePositiveDefensive = true;
+		};
+		ability.onBasePower = function (bp, p, foe, move: CourtMove) {
+			if (move.colourWind && !p.isAlly(foe)) this.chainModify((100 + move.colourWind.bonus) / 100);
+			return power?.call(this, bp, p, foe, move);
+		};
+		ability.onResidualOrder ??= 5;
+		ability.onResidual = function (p) {
+			residual?.call(this, p);
+			if (has(p, 'king')) heal(p, p, 16);
+		};
+	}
 	a.colourlessking = {
 		...a.frisk, ...CourtText.colourlessking, num: 34401, rating: 4,
 		onModifyPriority(priority, p, foe, move) {

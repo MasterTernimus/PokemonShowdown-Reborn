@@ -1,4 +1,13 @@
 export const CourtText = {
+	lastcolour: {
+		name: 'Last Colour',
+		shortDesc: 'Wind attacks pierce screens and Substitute. After an ally falls, the next gains 30% power.',
+		desc: 'Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally ' +
+			'faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP ' +
+			'each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last ' +
+			'King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. ' +
+			'Optional Court member. Does not spend Purge or fill a required role.',
+	},
 	colourlessking: {
 		name: 'Colourless King',
 		shortDesc: 'Frisk. Mark foes and inherit perks from living Court allies. Snarl becomes Purge Order.',
@@ -33,6 +42,13 @@ export const CourtText = {
 };
 
 export function courtDescriptions(table: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
+	for (const id of ['argentdevotion', 'voidvoice'] as const) {
+		const entry = table[id];
+		entry.desc = (entry.desc || '') + ' Last Colour: ' + CourtText.lastcolour.desc;
+		if (id === 'voidvoice') {
+			entry.shortDesc = 'Void Veil + priority protection + Last Colour. Fairy and Psychic hits build Devotion.';
+		}
+	}
 	const ice = table.frozenpromise.desc || '';
 	for (const id of ['frozenpromise', 'auroradomain', 'mourningsnow'] as const) {
 		const entry = table[id];

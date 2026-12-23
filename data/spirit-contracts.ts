@@ -29,7 +29,7 @@ export function addContractText(entries: Record<Lowercase<string>, { shortDesc?:
 	for (const [id, key, summary] of [
 		['auroradomain', 'frozenpromise', 'Aurora Current + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.'],
 		['argentdevotion', 'spiritknight',
-			'Spirit Knight + Sky Fold. First slicing hit readies a 30% contact parry and Veil Slash riposte.'],
+			'Spirit Knight + Last Colour. First slicing hit readies a 30% contact parry and Veil Slash riposte.'],
 	] as const) {
 		const entry = entries[id];
 		if (!entry.shortDesc) continue;

@@ -37,9 +37,8 @@ describe('Gyarados and Honchkrow approved passive swaps', () => {
 		assert.deepEqual(Dex.species.get('honchkrow').abilities, {
 			0: 'Final Cut',
 			1: 'Void Command',
-			H: 'Insomnia',
+			H: 'Colourless King',
 			S: 'Witchbeast Tamer',
-			E: 'Colourless King',
 		});
 		assert.deepEqual(Dex.species.get('honchkrow').passives, ['moxie']);
 		assert.deepEqual(Dex.species.get('gyaradosmega').abilities, { 0: 'Unleashed Ego' });

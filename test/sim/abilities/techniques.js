@@ -27,7 +27,7 @@ describe('Technique abilities', () => {
 	}
 	for (const [ability, species, move] of [
 		['Maximum Output', 'Clawitzer Armarouge Exploud', 'focusblast'],
-		['Sky Fold', 'Xatu MrMime Orbeetle Swoobat Noctowl Starmie Gardevoir GardevoirVoid Drifblim', 'psychic'],
+		['Sky Fold', 'Xatu MrMime Orbeetle Swoobat Noctowl Starmie Drifblim', 'psychic'],
 		['Thunder God', 'Pawmot Raichu Electivire Toxtricity ToxtricityLowKey', 'thunderpunch'],
 		['Thunder God', 'Luxray', 'wildcharge'],
 	]) {
@@ -117,29 +117,14 @@ describe('Technique abilities', () => {
 		['Gardevoir-Mega-Z', 'Argent Devotion', 'Veil Slash', 'slash', 'innerfocus'],
 		['Gardevoir-Void-Mega', 'Envious Shadow', 'Void Volley', 'swift', 'misalignedstars'],
 	]) {
-		it(species + ' keeps its signature and correct access to Sky Fold', () => {
+		it(species + ' keeps its signature and correct access to Last Colour', () => {
 			setup(ability, ['psychic', move], species, { ...bench(), moves: ['watergun', 'gust'] });
-			if (ability !== 'Argent Devotion') {
-				assert(user.hasAbility(component));
-				assert(!user.hasAbility(['skyfold', 'windpower']));
-				assert(!user.volatiles.skyfoldguard);
-				const names = user.getMoves().map(m => m.move);
-				assert(names.includes(signature) && names.includes('Psychic'), names.join(', '));
-				return;
-			}
-			assert(user.hasAbility(component) && user.hasAbility('skyfold') && user.hasAbility('windpower'));
-			assert(user.volatiles.skyfoldguard);
-			const requests = user.getMoves().map(m => m.move);
-			assert(requests.includes(signature) && requests.includes('Thin Ice Breaker'), requests.join(', '));
-			use('gust', foe);
-			assert.equal(user.boosts.spa, 1);
-			assert(user.volatiles.skyfoldguard);
-			use('watergun', foe);
-			assert(user.volatiles.distortedspace);
-			use('psychic');
-			assert.equal(battle.activeMove.name, 'Thin Ice Breaker');
-			assert.equal(battle.activeMove.basePower, 110);
-			assert(!user.volatiles.distortedspace);
+			assert(user.hasAbility(component));
+			assert(!user.hasAbility(['skyfold', 'windpower']));
+			assert(!user.volatiles.skyfoldguard);
+			assert.equal(user.hasAbility('lastcolour'), ability !== 'Envious Shadow');
+			const names = user.getMoves().map(m => m.move);
+			assert(names.includes(signature) && names.includes('Psychic'), names.join(', '));
 		});
 	}
 	it('clears stored Sky Fold effects when evolving into Void Voice', () => {

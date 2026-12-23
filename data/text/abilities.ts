@@ -6073,12 +6073,6 @@ AbilitiesText.heavyartillery.desc = (AbilitiesText.heavyartillery.desc || '') +
 	'and readies Full Output, even during cooldown. Neither effect stacks.' +
 	' Includes Maximum Output and Inner Focus. Artillery uses its stronger 2x multiplier without stacking. Focus Blast becomes Granite Blast.';
 
-for (const id of ['argentdevotion'] as const) {
-	const entry = AbilitiesText[id];
-	if (!entry.desc?.includes('Sky Fold')) entry.desc = (entry.desc || '') + ' Sky Fold: ' + TechniqueText.skyfold.desc;
-	entry.shortDesc = ReadableAbilitySummaries[id];
-}
-
 import { PrideText, addPrideText } from '../pride-if';
 Object.assign(AbilitiesText, PrideText);
 addPrideText(AbilitiesText);

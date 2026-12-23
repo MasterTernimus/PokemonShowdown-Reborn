@@ -185,9 +185,10 @@ describe('Spirit contracts', () => {
 		assert(!p.volatiles.rainbowsword);
 		assert.deepEqual(p.m.spiritTypes, []);
 	});
-	it('keeps Sky Fold and the contact parry on Argent Devotion', () => {
+	it('combines Last Colour and the contact parry on Argent Devotion', () => {
 		setup('Gardevoir-Mega-Z', 'Argent Devotion');
-		assert(p.hasAbility('spiritknight') && p.hasAbility('innerfocus') && p.volatiles.skyfoldguard);
+		assert(p.hasAbility('spiritknight') && p.hasAbility('innerfocus') && p.hasAbility('lastcolour'));
+		assert(!p.volatiles.skyfoldguard);
 		hit('slash');
 		assert(p.volatiles.engarde && p.volatiles.harmonytwo);
 	});

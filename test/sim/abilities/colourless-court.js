@@ -44,7 +44,7 @@ describe('Colourless Court', () => {
 			}
 			if (['mightyenadeso', 'samurotthisuialt', 'samurottalt', 'decidueyealt', 'crobatalt'].includes(species)) {
 				assert(Object.values(Dex.species.get(species).abilities).includes(set.ability));
-			} else if (species !== 'lopunnymega') {
+			} else if (!Dex.species.get(species).isMega && !['florgesreborn', 'gardevoirvoid'].includes(species)) {
 				assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
 				assert(Dex.species.getMovePool(species, true).has(route.base));
 			}
@@ -54,7 +54,13 @@ describe('Colourless Court', () => {
 			battle.actions.runMove(route.base, p, 1);
 			assert.equal(p.moveSlots[0].pp, pp - 1);
 			assert.equal(p.lastMoveUsed.name, route.name);
-			assert(p.lastMoveUsed.flags.adaptivecategory);
+			if (route.name === 'Severing Gale') {
+				assert.equal(p.lastMoveUsed.category, 'Special');
+				assert.equal(p.lastMoveUsed.basePower, 80);
+				assert(p.lastMoveUsed.flags.wind && p.lastMoveUsed.infiltrates && p.lastMoveUsed.ignoreScreens);
+			} else {
+				assert(p.lastMoveUsed.flags.adaptivecategory);
+			}
 		});
 	}
 	for (const species of ['Toxicroak', 'Toxicroak-Deso', 'Crobat', 'Crobat-Alt', 'Decidueye', 'Decidueye-Alt']) {
@@ -112,6 +118,67 @@ describe('Colourless Court', () => {
 			}
 		});
 	}
+	const captive = mon('Gardevoir', 'Last Colour', 'fairywind', 'icywind');
+	for (const [item, form] of [['Gardevoirite', 'gardevoirmega'], ['Shiny Stone', 'gardevoirmegaz']]) {
+		it('keeps Severing Gale and a banked wind through ' + form, () => {
+			const [p, q] = start([{ ...captive, item }, mew]);
+			faint(p.side.pokemon[1]);
+			assert(battle.actions.runMegaEvo(p));
+			assert.equal(p.species.id, form);
+			assert.equal(p.getMoves()[0].move, 'Severing Gale');
+			assert.equal(hit(p, q, 'fairywind').colourWind.bonus, 30);
+			assert(!p.m.lastColour);
+		});
+	}
+	it('keeps the captive optional, heals with the King, and debuffs a marked foe once per turn', () => {
+		const [p, a, q, other] = start([king, captive, ice, sword], true);
+		assert(!p.side.court.complete);
+		hit(p, q, 'snarl');
+		q.setBoost({ atk: 3, spa: 0 });
+		a.hp -= 200;
+		assert.equal(hit(a, q, 'fairywind').basePower, 100);
+		assert.equal(hit(a, q, 'fairywind').basePower, 100);
+		assert.equal(q.boosts.atk, 2);
+		assert.equal(hit(a, other, 'fairywind').basePower, 80);
+		a.side.court.points = 4;
+		hit(a, q, 'fairywind');
+		assert.equal(a.side.court.points, 4);
+		battle.fieldEvent('Residual');
+		assert.equal(a.hp, 1500);
+	});
+	it('buffers one revenge hit from a benched ally, keeps it through Protect and spends on damage', () => {
+		const [p, q] = start([captive, mew, mew]);
+		const damage = () => {
+			const hp = q.hp;
+			hit(p, q, 'fairywind');
+			return hp - q.hp;
+		};
+		const normal = damage();
+		faint(p.side.pokemon[1]);
+		faint(p.side.pokemon[2]);
+		assert.equal(p.m.lastColour.bonus, 30);
+		q.addVolatile('protect');
+		assert.equal(damage(), 0);
+		assert(p.m.lastColour);
+		q.removeVolatile('protect');
+		assert(Math.abs(damage() - 1.3 * normal) < 4);
+		assert(!p.m.lastColour);
+		assert.equal(damage(), normal);
+	});
+	it('inherits remaining Loyalty before clearing marks and powers both targets of one wind attack', () => {
+		const [p, a, q, other] = start([king, captive, sword, ice, maid], true);
+		assert(p.side.court.complete);
+		p.side.court.points = 4;
+		faint(p);
+		assert.equal(a.side.court.points, 0);
+		assert.equal(a.m.lastColour.bonus, 70);
+		q.setBoost({ spd: 4 });
+		const move = hit(a, q, 'icywind', { accuracy: true });
+		assert(move.ignorePositiveDefensive);
+		assert(q.hp < 1600 && q.hp === other.hp);
+		assert(!a.m.lastColour);
+		assert(!hit(a, q, 'fairywind').ignorePositiveDefensive);
+	});
 	it('earns one for a fresh mark and one per turn on repeat King hits', () => {
 		start([king, sword]);
 		for (const n of [1, 2, 3, 4, 4]) {

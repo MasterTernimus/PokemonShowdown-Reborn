@@ -1,4 +1,3 @@
-import { ReadableAbilitySummaries } from './ability-readability';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 import { RelicBeamMoves } from './relic-beam';
@@ -263,43 +262,12 @@ export function installTechniques(abilities: AbilityDataTable) {
 		},
 		onSideConditionStart: wind.onSideConditionStart, onTryHit: wind.onTryHit, onResidual: wind.onResidual,
 	};
-	// Only Mega Z retains the base form's stored guard and counterattack.
-	for (const id of ['voidvoice', 'enviousshadow'] as const) {
+	// No Gardevoir evolution retains a borrowed Sky Fold guard.
+	for (const id of ['voidvoice', 'enviousshadow', 'argentdevotion'] as const) {
 		const start = abilities[id].onStart;
 		abilities[id].onStart = function (holder) {
 			for (const state of ['distortedspace', 'skyfoldguard', 'skyfoldspent']) holder.removeVolatile(state);
 			start?.call(this, holder);
-		};
-	}
-	const fold = abilities.skyfold;
-	for (const id of ['argentdevotion'] as const) {
-		const original = abilities[id];
-		abilities[id] = {
-			...original,
-			...(original.shortDesc && !original.desc?.includes('Sky Fold') && {
-				shortDesc: ReadableAbilitySummaries[id],
-				desc: (original.desc || original.shortDesc) + ' Sky Fold: ' + TechniqueText.skyfold.desc,
-			}),
-			onStart(holder) {
-				original.onStart?.call(this, holder);
-				fold.onStart!.call(this, holder);
-			},
-			onTryHit(holder, source, move) {
-				const result = typeof original.onTryHit === 'function' ?
-					original.onTryHit.call(this, holder, source, move) : original.onTryHit;
-				if (result !== undefined) return result;
-				if (typeof fold.onTryHit === 'function') return fold.onTryHit.call(this, holder, source, move);
-			},
-			onSourceModifyDamage(damage, attacker, holder, move) {
-				original.onSourceModifyDamage?.call(this, damage, attacker, holder, move);
-				return fold.onSourceModifyDamage!.call(this, damage, attacker, holder, move);
-			},
-			onSourceAfterDamageApplied(damage, target, holder, move) {
-				original.onSourceAfterDamageApplied?.call(this, damage, target, holder, move);
-				fold.onSourceAfterDamageApplied!.call(this, damage, target, holder, move);
-			},
-			onAfterDamageApplied: fold.onAfterDamageApplied, onModifyMove: fold.onModifyMove,
-			onTryMove: fold.onTryMove, onSideConditionStart: fold.onSideConditionStart, onResidual: fold.onResidual,
 		};
 	}
 	abilities.thundergod = { ...thunderGod, onDamagingHit: abilities.static.onDamagingHit };
