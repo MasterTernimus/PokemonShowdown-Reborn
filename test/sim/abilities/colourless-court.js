@@ -57,6 +57,21 @@ describe('Colourless Court', () => {
 			assert(p.lastMoveUsed.flags.adaptivecategory);
 		});
 	}
+	for (const species of ['Toxicroak', 'Toxicroak-Deso']) {
+		it(species + ' passes one shield with Shadow Retainer and keeps ordinary U-turn on other sets', () => {
+			const [p, , foe] = start([king, mon(species, 'Shadow Retainer', 'uturn'), mew], true);
+			assert.equal(p.side.active[1].getMoves()[0].move, 'Shadow Passage');
+			battle.makeChoices('move splash, move uturn 1', 'move splash, move splash');
+			battle.makeChoices('pass, switch 3', '');
+			const ally = battle.p1.active[1];
+			assert(ally.volatiles.shadowclone);
+			hit(foe, ally, 'watergun');
+			assert(!ally.volatiles.shadowclone);
+			battle.destroy();
+			const [ordinary] = start([mon(species, 'Great Marsh', 'uturn'), mew]);
+			assert.equal(ordinary.getMoves()[0].move, 'U-turn');
+		});
+	}
 	it('Gliscor keeps Poison Heal and resists opposing Attack drops without Sand Rush', () => {
 		const [p, q] = start([mon('Gliscor', 'Hyper Cutter')]);
 		for (const id of ['gliscor', 'gliscoralt']) {
@@ -88,7 +103,7 @@ describe('Colourless Court', () => {
 		for (const id of ['sneasel', 'sneaselhisui']) assert.deepEqual(Dex.species.get(id).passives, ['sharpness']);
 		for (const [id, bst, passive, moves] of [
 			['purugly', 500, 'thickfat', ['wish', 'helpinghand', 'followme']],
-			['ninjask', 500, 'mountaineer', ['nightslash']],
+			['ninjask', 520, 'mountaineer', ['nightslash']],
 			['skuntank', 520, 'liquidooze', ['slackoff', 'uturn']],
 		]) {
 			assert.deepEqual(Dex.species.get(id).passives, [passive]);

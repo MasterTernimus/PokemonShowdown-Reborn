@@ -15,9 +15,11 @@ describe('Lower usage draft support', () => {
 			perrserker: [70, 110, 100, 50, 70, 50],
 			wugtrio: [45, 100, 50, 50, 70, 120],
 			luvdisc: [78, 30, 55, 60, 65, 97],
-			spidops: [75, 79, 92, 52, 86, 35],
+			accelgor: [90, 70, 60, 105, 65, 145],
+			ninjask: [70, 105, 70, 50, 65, 160],
+			spidops: [90, 89, 92, 52, 86, 35],
 			gumshoos: [88, 110, 70, 55, 70, 45],
-			pachirisu: [70, 45, 70, 45, 90, 95],
+			pachirisu: [80, 45, 80, 45, 90, 95],
 			lumineonalt: [86, 69, 78, 84, 86, 91],
 		})) assert.deepEqual(Object.values(Dex.species.get(id).baseStats), stats, id);
 	});

@@ -9915,7 +9915,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Toxicroak',
 		types: ['Poison', 'Fighting'],
 		baseStats: { hp: 83, atk: 131, def: 70, spa: 121, spd: 70, spe: 95 },
-		abilities: { 0: 'Adaptability', 1: 'Corrosion', H: 'Great Marsh' },
+		abilities: { 0: 'Adaptability', 1: 'Shadow Retainer', H: 'Great Marsh' },
 		heightm: 1.3,
 		weightkg: 44.4,
 		color: 'Blue',
@@ -9932,7 +9932,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Deso',
 		types: ['Poison', 'Fighting'],
 		baseStats: { hp: 83, atk: 126, def: 70, spa: 116, spd: 70, spe: 95 },
-		abilities: { 0: 'Adaptability', 1: 'Corrosion', H: 'Great Marsh' },
+		abilities: { 0: 'Adaptability', 1: 'Shadow Retainer', H: 'Great Marsh' },
 		heightm: 1.3,
 		weightkg: 44.4,
 		color: 'Blue',
@@ -13523,7 +13523,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		num: 617,
 		name: 'Accelgor',
 		types: ['Bug', 'Ghost'],
-		baseStats: { hp: 90, atk: 70, def: 50, spa: 100, spd: 65, spe: 145 },
+		baseStats: { hp: 90, atk: 70, def: 60, spa: 105, spd: 65, spe: 145 },
 		abilities: { 0: 'Scrappy', 1: 'Sticky Hold', H: 'Unburden' },
 		heightm: 0.8,
 		weightkg: 25.3,
@@ -26025,7 +26025,7 @@ for (const [ability, slots] of Object.entries(courtSlots)) {
 		}
 	}
 }
-Pokedex.ninjask.baseStats = { hp: 70, atk: 105, def: 60, spa: 50, spd: 55, spe: 160 };
+Pokedex.ninjask.baseStats = { hp: 70, atk: 105, def: 70, spa: 50, spd: 65, spe: 160 };
 Pokedex.purugly.baseStats = { hp: 81, atk: 105, def: 73, spa: 64, spd: 65, spe: 112 };
 Pokedex.skuntank.baseStats = { hp: 105, atk: 103, def: 80, spa: 71, spd: 77, spe: 84 };
 Pokedex.purugly.abilities = { 0: 'Own Tempo', 1: 'Defiant', H: 'Loyal Attendant' };
