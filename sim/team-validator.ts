@@ -3118,6 +3118,10 @@ export class TeamValidator {
 			(baseSpecies.id === 'ninetales' && move.type === 'Ice'))) {
 			return `${baseSpecies.name} can't learn ${move.name}.`;
 		}
+		// Mind Freeze transforms Espeon into Auroreon on entry.
+		if (dex.gen >= 9 && baseSpecies.id === 'espeon' && toID(set.ability) === 'mindfreeze' && moveid === 'icywind') {
+			return null;
+		}
 		if (
 			dex.gen >= 9 &&
 			toID(baseSpecies.baseSpecies) === 'alakazam' &&

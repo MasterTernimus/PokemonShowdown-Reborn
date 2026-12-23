@@ -61,6 +61,12 @@ export const StarSignatures = {
 	mightyenadeso: director, mightyenagrim: director,
 };
 
+// The first type wins equal matchups and supplies the preview before a target is known.
+export const AzureSeverTypes: Record<string, [string, string]> = {
+	farfetchd: ['Flying', 'Fighting'], scyther: ['Flying', 'Dark'], ninjask: ['Flying', 'Dark'],
+	doublade: ['Ghost', 'Steel'], samurotthisui: ['Water', 'Fighting'], samurotthisuialt: ['Water', 'Fighting'],
+	zangoose: ['Normal', 'Fighting'],
+};
 export const CourtSignatures: Record<string, typeof identity> = {};
 for (const [ability, base, name, species] of [
 	['colourlessking', 'snarl', 'Purge Order',
@@ -98,7 +104,7 @@ export const PrideMoveText = {
 	colourlessend: { name: 'Colourless End', shortDesc: 'Adaptive. Bypasses screens and defensive boosts.' },
 	azuresever: {
 		name: 'Azure Sever',
-		shortDesc: 'Adaptive slice. High crit rate. Primary type, or Flying/Dark by matchup for Ninjask.',
+		shortDesc: 'Adaptive slice. High crit rate. Uses the more effective of the user\'s two Azure types.',
 	},
 	shadowpassage: { name: 'Shadow Passage', shortDesc: 'Adaptive pivot. Clears own hazards on hitting a marked foe.' },
 	fiercedevotion: { name: 'Fierce Devotion', shortDesc: 'Adaptive Fake Out. Heal the most injured member by 1/8.' },
@@ -166,9 +172,11 @@ export function installPrideMoves(moves: MoveDataTable) {
 		...moves.nightslash, ...PrideMoveText.azuresever, num: 34403, isNonstandard: 'Custom', basePower: 85,
 		flags: { ...moves.nightslash.flags, slicing: 1, adaptivecategory: 1 },
 		onModifyType(move, user, foe) {
-			if (user.species.id !== 'ninjask') return;
-			move.type = foe && this.dex.getEffectiveness('Dark', foe) > this.dex.getEffectiveness('Flying', foe) ?
-				'Dark' : 'Flying';
+			const pair = AzureSeverTypes[user.species.id];
+			if (!pair) return;
+			const score = (type: string) => foe && this.dex.getImmunity(type, foe) ?
+				this.dex.getEffectiveness(type, foe) : -Infinity;
+			move.type = score(pair[1]) > score(pair[0]) ? pair[1] : pair[0];
 		},
 	};
 	moves.shadowpassage = {
@@ -358,7 +366,7 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 		move.secondary = null;
 		move.secondaries = null;
 	}
-	if (route.name === 'Azure Sever') move.type = user.species.id === 'ninjask' ? 'Flying' : user.getTypes()[0];
+	if (route.name === 'Azure Sever') move.type = AzureSeverTypes[user.species.id]?.[0] || user.getTypes()[0];
 	if (route.name === light.name) {
 		move.type = user.getTypes()[0];
 		if (user.m.intentHits === 2) move.basePower = 105;

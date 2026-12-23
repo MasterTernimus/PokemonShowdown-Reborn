@@ -29,6 +29,8 @@ interface Court {
 	last?: boolean;
 	combo?: number;
 	guardCombo?: number;
+	followUpTurn?: number;
+	escortTurn?: number;
 }
 function court(side: Side) {
 	const team = side as Side & { court?: Court };
@@ -146,8 +148,19 @@ export function courtSwitch(p: Pokemon) {
 		for (const trap of ['trapped', 'partiallytrapped', 'meanlook']) p.removeVolatile(trap);
 		p.trapped = false;
 	}
-	if (!role(p)) return;
-	if (guard(role(p)) && from?.kind === 'king') p.m.coverTurn = p.battle.turn;
+	const incoming = role(p);
+	if (!incoming) return;
+	// Royal Escort only rewards direct, voluntary hand-offs between different roles.
+	if (from?.kind && from.kind !== incoming) {
+		const c = court(p.side);
+		const turn = p.battle.turn;
+		if (c.escortTurn === undefined || turn >= c.escortTurn + 2) {
+			const before = c.points;
+			earn(p);
+			if (c.points > before) c.escortTurn = turn;
+		}
+	}
+	if (guard(incoming) && from?.kind === 'king') p.m.coverTurn = p.battle.turn;
 	if (role(p) === 'shadow' && from?.kind === 'azure' && from.blade) heal(p, p, 8);
 	if (role(p) === 'king' && p.m.loneKing) finishKing(p);
 	if (role(p) === 'ice' && p.m.courtIce) {
@@ -247,7 +260,8 @@ type CourtMove = ActiveMove & { courtHits?: Pokemon[], courtSpent?: boolean, swo
 function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 	const c = court(p.side);
 	const turn = p.battle.turn;
-	if (r === 'king' && !marked(p, foe) && foe.hp &&
+	const alreadyMarked = marked(p, foe);
+	if (r === 'king' && !alreadyMarked && foe.hp &&
 		c.marks.length < ((c.complete || p.battle.field.isTerrain('chessboardterrain')) &&
 			p.battle.gameType === 'doubles' ? 2 : 1)) {
 		c.marks.push(foe);
@@ -278,11 +292,15 @@ function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 		purge(p, foe, r);
 		return;
 	}
-	if (guard(r) && marked(p, foe)) {
+	if (guard(r) && alreadyMarked) {
 		const extra = r === 'azure' && move.flags.slicing && !p.abilityState.chessBlade &&
 			p.battle.field.isTerrain('chessboardterrain');
 		if (extra) p.abilityState.chessBlade = true;
 		earn(p, extra ? 2 : 1);
+	} else if (alreadyMarked && !move.courtSpent && c.followUpTurn !== turn) {
+		// Royal Command. Guards already earn per target, other roles share one follow-up.
+		c.followUpTurn = turn;
+		earn(p);
 	}
 	if (foe.m.courtTurn !== turn) {
 		foe.m.courtTurn = turn;

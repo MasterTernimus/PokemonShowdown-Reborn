@@ -72,7 +72,7 @@ describe('Colourless Court', () => {
 			assert.equal(ordinary.getMoves()[0].move, 'U-turn');
 		});
 	}
-	it('selects Azure Sever per target without changing X-Scissor or the other Azure users', () => {
+	it('selects Azure Sever per target without changing X-Scissor', () => {
 		const [p, a, q, other] = start([sword, mon('Scyther', 'Azure Flash', 'nightslash')], true);
 		other.setType('Grass');
 		const dark = hit(p, q, 'nightslash');
@@ -89,7 +89,56 @@ describe('Colourless Court', () => {
 		const bug = hit(p, other, 'xscissor');
 		assert.equal(bug.type, 'Bug');
 		assert(bug.flags.slicing);
-		assert.equal(hit(a, other, 'nightslash').type, 'Bug');
+		assert.equal(hit(a, other, 'nightslash').type, 'Flying');
+	});
+	for (const [id, first, second, t1, t2] of [
+		['farfetchd', 'Flying', 'Fighting', 'Grass', 'Rock'],
+		['scyther', 'Flying', 'Dark', 'Grass', 'Psychic'],
+		['doublade', 'Ghost', 'Steel', 'Psychic', 'Normal'],
+		['samurotthisui', 'Water', 'Fighting', 'Fire', 'Dark'],
+		['samurotthisuialt', 'Water', 'Fighting', 'Fire', 'Dark'],
+		['zangoose', 'Normal', 'Fighting', 'Psychic', 'Rock'],
+	]) {
+		it(id + ' uses both Azure Sever types without losing the slicing flag', () => {
+			const [p, q] = start([mon(id, 'Azure Flash', 'nightslash')]);
+			for (const [type, expected] of [[t1, first], [t2, second]]) {
+				q.setType(type);
+				const slash = hit(p, q, 'nightslash');
+				assert.equal(slash.type, expected);
+				assert(slash.flags.slicing && slash.flags.adaptivecategory);
+				assert.equal(slash.critRatio, 2);
+			}
+		});
+	}
+	it('earns one for a fresh mark and one per turn on repeat King hits', () => {
+		start([king, sword]);
+		for (const n of [1, 2, 3, 4, 4]) {
+			battle.makeChoices('move snarl', 'move splash');
+			assert.equal(battle.p1.court.points, n);
+		}
+	});
+	it('shares follow-up gains between non-guards across marked foes in doubles', () => {
+		const [p, a, q, other] = start([king, maid, sword, ice], true);
+		hit(p, q, 'snarl');
+		hit(p, other, 'snarl');
+		battle.p1.court.points = 0;
+		battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		hit(a, q, 'tackle');
+		assert.equal(battle.p1.court.points, 1);
+		hit(p, other, 'snarl');
+		assert.equal(battle.p1.court.points, 1);
+	});
+	it('gives Royal Escort a side-wide cooldown and skips same-role switches', () => {
+		start([king, sword, mon('Scyther', 'Azure Flash', 'nightslash')]);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(battle.p1.court.points, 1);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(battle.p1.court.points, 1);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(battle.p1.court.points, 2);
+		battle.makeChoices('move splash', 'move splash');
+		battle.makeChoices('switch 3', 'move splash');
+		assert.equal(battle.p1.court.points, 2);
 	});
 	it('Gliscor keeps Poison Heal and resists opposing Attack drops without Sand Rush', () => {
 		const [p, q] = start([mon('Gliscor', 'Hyper Cutter')]);
@@ -175,8 +224,9 @@ describe('Colourless Court', () => {
 		hit(p, q, 'snarl');
 		battle.makeChoices('switch 2', 'move watergun');
 		const a = battle.p1.active[0];
-		assert.equal(battle.p1.court.points, 3);
+		assert.equal(battle.p1.court.points, 4); // mark, voluntary escort and two for intercepting
 		hit(a, q, 'nightslash');
+		assert.equal(battle.p1.court.points, 0);
 		battle.makeChoices('switch 3', 'switch 2');
 		battle.makeChoices('switch 3', 'switch 2');
 		assert.equal(battle.p1.active[0], a);

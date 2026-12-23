@@ -10,6 +10,10 @@ describe('Lower usage draft support', () => {
 
 	it('makes the added attacks available under strict singles and doubles rules', () => {
 		const additions = {
+			bellossom: ['mysticalfire'], sudowoodo: ['spiritbreak'], mabosstiff: ['zenheadbutt'], rapidash: ['spiritbreak'],
+			garbodor: ['heavyslam'], meowsticf: ['snarl'], typhlosion: ['thunderbolt'], hitmonchan: ['stompingtantrum'],
+			seaking: ['irontail'], claydol: ['drainingkiss'], auroreon: ['icywind'], swalot: ['muddywater'],
+			braviary: ['brickbreak'], furfroupharaoh: ['shadowclaw'], sawsbucksummer: ['temperflare'], zoroark: ['alluringvoice'],
 			accelgor: ['shadowball', 'hex'], mightyena: ['phantomforce'], persian: ['dazzlinggleam', 'drainingkiss'],
 			persianalola: ['psyshock'], musharna: ['earthpower'], parasect: ['shadowclaw'], noctowl: ['snarl'],
 			heatmor: ['flashcannon'], zebstrika: ['blazekick'], gorebyss: ['dazzlinggleam'], samurott: ['aurasphere'],
@@ -27,6 +31,15 @@ describe('Lower usage draft support', () => {
 		}
 	});
 
+	it('keeps form coverage scoped to the intended sets', () => {
+		const v = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities,Obtainable Moves');
+		const check = (id, move, ability = Dex.species.get(id).abilities[0]) =>
+			v.validateTeam([{ species: Dex.species.get(id).name, ability, moves: [move] }]);
+		assert.equal(check('espeon', 'icywind', 'Mind Freeze'), null);
+		for (const id of ['eevee', 'espeon']) assert(check(id, 'icywind'));
+		for (const id of ['furfrou', 'furfrouheart']) assert(check(id, 'shadowclaw'));
+		for (const id of ['sawsbuck', 'sawsbuckwinter', 'sawsbuckautumn']) assert(check(id, 'temperflare'));
+	});
 	it('keeps the revised spreads, including the cosmetic Lumineon', () => {
 		for (const [id, stats] of Object.entries({
 			lumineon: [86, 69, 78, 84, 86, 91],

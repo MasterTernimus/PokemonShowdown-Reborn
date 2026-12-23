@@ -113518,6 +113518,18 @@ for (const [id, moves] of Object.entries({
 	for (const move of moves) Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
 }
 
+// Pharaoh gets its own copy so the other trims keep their original coverage.
+Learnsets.furfroupharaoh = { learnset: { ...Learnsets.furfrou.learnset, shadowclaw: ['9M'] } };
+Learnsets.auroreon = { learnset: { icywind: ['9M'] } };
+for (const [id, move] of Object.entries({
+	bellossom: 'mysticalfire', sudowoodo: 'spiritbreak', mabosstiff: 'zenheadbutt', rapidash: 'spiritbreak',
+	garbodor: 'heavyslam', meowsticf: 'snarl', typhlosion: 'thunderbolt', hitmonchan: 'stompingtantrum',
+	seaking: 'irontail', claydol: 'drainingkiss', swalot: 'muddywater', braviary: 'brickbreak',
+	sawsbucksummer: 'temperflare', zoroark: 'alluringvoice',
+})) {
+	Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
+}
+
 // Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.
 for (const [id, entry] of Object.entries(Learnsets)) {
 	if (!entry.learnset) continue;

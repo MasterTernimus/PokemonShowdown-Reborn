@@ -4,8 +4,9 @@ export const CourtText = {
 		shortDesc: 'Frisk. Mark foes and inherit perks from living Court allies. Snarl becomes Purge Order.',
 		desc: 'Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant ' +
 			'20% power (Azure), 20% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing ' +
-			'each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, guard hits, ' +
-			'frostbite, healing and joint attacks. At four, an ally can spend Purge on a mark. ' +
+			'each turn (Attendant). All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, ' +
+			'guard hits on marks, frostbite, healing and joint attacks. Other roles share +1 per turn for hitting a mark. ' +
+			'Switch between Court roles for +1 every two turns. At four, an ally can spend Purge on a mark. ' +
 			'If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns. On Chess Board always King. Complete Courts start at 2 Loyalty and first Purge traps for a turn.',
 	},
 	azureflash: {
