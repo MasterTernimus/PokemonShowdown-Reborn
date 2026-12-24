@@ -104,7 +104,7 @@ export function prideRoute(user: Pokemon, base: string) {
 }
 
 export const PrideMoveText = {
-	severinggale: { name: 'Severing Gale', shortDesc: 'Wind move. 100 power against a foe marked by the King.' },
+	severinggale: { name: 'Severing Gale', shortDesc: 'Adaptive wind attack. 100 power against a foe marked by the King.' },
 	purgeorder: { name: 'Purge Order', shortDesc: 'Adaptive. +15 BP per role. Lowers the higher offense.' },
 	colourlessend: { name: 'Colourless End', shortDesc: 'Adaptive. Bypasses screens and defensive boosts.' },
 	azuresever: {
@@ -163,7 +163,7 @@ export function installPrideMoves(moves: MoveDataTable) {
 	moves.severinggale = {
 		...moves.fairywind, ...PrideMoveText.severinggale, num: 34406, isNonstandard: 'Custom',
 		type: 'Fairy', category: 'Special', basePower: 80, accuracy: 100, secondary: null,
-		flags: { ...moves.fairywind.flags, wind: 1 },
+		flags: { ...moves.fairywind.flags, wind: 1, adaptivecategory: 1 },
 	};
 	moves.purgeorder = {
 		...PrideMoveText.purgeorder, num: 34401, isNonstandard: 'Custom', category: 'Special', type: 'Dark',
@@ -369,7 +369,7 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 	const category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
 	Object.assign(move, signature, {
 		id: move.id,
-		category: signature.category === 'Status' || route.name === 'Severing Gale' ? signature.category : category,
+		category: signature.category === 'Status' ? 'Status' : category,
 		status: undefined, onModifyMove: signature.onModifyMove, secondaries: signature.secondaries,
 	});
 	if (route.name === 'Purge Order' || route.name === 'Colourless End') {

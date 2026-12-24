@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "c36e4cd7c0cc7937ad26d01dd2bd553aaab36fe1b93dcd52bf4af35b77b5b63a",
-  "packageManifestSHA256": "46cebf22e8a59a024fdc10be12523396e60c66506adeb5dd1f0cee9873593514",
-  "mechanicsSHA256": "3459de50eac7b56e20d92433f65e5b081f9bbea7f576f9c0f3beff05078136f5",
+  "packageEngineRevision": "c2f005329b52c744f8286fa3d200f2965c10297084f3ecd8f87e67bd8064fd5f",
+  "packageManifestSHA256": "7785c93a0325ff0c37d43fa67c575f6b13bc4efb377dffc32c6f6734436e5cc0",
+  "mechanicsSHA256": "b1fd5c437c9fdacb6fc57a81c0f6dd9b08252b8accf80d89c11eb031277261c5",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -223,7 +223,7 @@
     },
     {
       "file": "dist/data/court-text.js",
-      "sha256": "0a27d98faf52f145d63715a77e4422be5b67e71e85efaeeb181972751a93027d"
+      "sha256": "a93b31ddaaa3e7f60d00b710d64705b7b21fcb2cc6b1c6a360f577e17e127b5a"
     },
     {
       "file": "dist/data/cramorant-goodra-kommo-approved.js",

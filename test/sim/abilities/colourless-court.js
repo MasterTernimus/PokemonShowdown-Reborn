@@ -55,7 +55,8 @@ describe('Colourless Court', () => {
 			assert.equal(p.moveSlots[0].pp, pp - 1);
 			assert.equal(p.lastMoveUsed.name, route.name);
 			if (route.name === 'Severing Gale') {
-				assert.equal(p.lastMoveUsed.category, 'Special');
+				assert(p.lastMoveUsed.flags.adaptivecategory);
+				assert.equal(p.lastMoveUsed.category, species === 'gardevoirmegaz' ? 'Physical' : 'Special');
 				assert.equal(p.lastMoveUsed.basePower, 80);
 				assert(p.lastMoveUsed.flags.wind && p.lastMoveUsed.infiltrates && p.lastMoveUsed.ignoreScreens);
 			} else {
@@ -130,6 +131,19 @@ describe('Colourless Court', () => {
 			assert(!p.m.lastColour);
 		});
 	}
+	it('rechecks Severing Gale on both sides of an offensive stat change, including marks', () => {
+		const [p, a, q, other] = start([king, captive], true);
+		assert.equal(hit(a, q, 'fairywind').category, 'Special');
+		hit(p, q, 'snarl');
+		a.setBoost({ atk: 4 });
+		const physical = hit(a, q, 'fairywind');
+		assert.equal(physical.category, 'Physical');
+		assert.equal(physical.basePower, 100);
+		assert(physical.flags.wind && physical.ignoreScreens && physical.infiltrates);
+		assert.equal(hit(a, other, 'fairywind').basePower, 80);
+		a.clearBoosts();
+		assert.equal(hit(a, q, 'fairywind').category, 'Special');
+	});
 	it('keeps the captive optional, heals with the King, and debuffs a marked foe once per turn', () => {
 		const [p, a, q, other] = start([king, captive, ice, sword], true);
 		assert(!p.side.court.complete);
