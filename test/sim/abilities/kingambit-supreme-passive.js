@@ -31,14 +31,22 @@ describe('Kingambit Supreme Overlord extraction', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	it('replaces only Kingambit Entrenched and preserves slots/components', () => {
+	it('Colourless King gets flinch protection only at four fallen allies', () => {
+		const [p, foe] = setup('Colourless King');
+		assert(!p.hasAbilityOrPassive('innerfocus'));
+		for (const count of [0, 3, 4]) {
+			p.side.totalFainted = count;
+			assert.equal(!!p.addVolatile('flinch', foe), count < 4);
+			p.removeVolatile('flinch');
+		}
+	});
+	it('keeps Supreme Overlord passive alongside hidden Colourless King', () => {
 		const [p] = setup();
 		assert.deepEqual(p.getPassives(), ['supremeoverlord']);
 		assert.deepEqual(Dex.species.get('kingambit').abilities, {
 			0: 'Defiant',
 			1: "Conqueror's Will",
-			H: 'Inner Focus',
-			S: 'Colourless King',
+			H: 'Colourless King',
 		});
 		assert.deepEqual(
 			require('../../../dist/data/ability-components').AbilityComponents.conquerorswill,

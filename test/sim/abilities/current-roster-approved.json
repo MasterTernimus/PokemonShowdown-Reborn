@@ -144,7 +144,7 @@
     },
     "serperior": {"1":"Shed Skin"},
     "serperiorazzy": {"1":"Shed Skin"},
-    "kingambit": {"H":"Inner Focus"},
+    "kingambit": {"H":"Colourless King"},
     "typhlosionhisui": {
       "0": "Plasma Awakening"
     },
@@ -326,7 +326,9 @@
     "heatmor": {"0":"Tough Claws","1":"World in Ashes","H":"Mold Breaker"},
     "indeedee": {"0":"Neutralization","1":"Friend Guard","H":"Psychic Surge","S":"Loyal Attendant"},
     "kabutops": {"0":"Swift Swim","1":"Sharpness","H":"Blood Sickle","S":"Bloodstained Smile"},
-    "kingambit": {"0":"Defiant","1":"Conqueror's Will","H":"Inner Focus","S":"Colourless King"},
+    "kingambit": {"0":"Defiant","1":"Conqueror's Will","H":"Colourless King"},
+    "weezing": {"0":"Sticky Hold","1":"Neutralizing Gas","H":"Flare Boost"},
+    "weezinggalar": {"0":"Sticky Hold","1":"Neutralizing Gas","H":"Misty Surge"},
     "krookodile": {"0":"Intimidate","1":"Dread Jaw","H":"Dune Hunter","S":"Colourless King"},
     "maushold": {"0":"Technician","1":"Cheek Pouch","H":"Hospitality","S":"Loyal Attendant"},
     "mausholdfour": {"0":"Technician","1":"Cheek Pouch","H":"Hospitality","S":"Loyal Attendant"},

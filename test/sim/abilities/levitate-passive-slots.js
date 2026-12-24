@@ -1,6 +1,7 @@
 'use strict';
 const assert = require('assert').strict;
 const { Dex, TeamValidator } = require('../../../dist/sim');
+const common = require('../../common');
 const before = require('./thematic-selected-slots.json');
 describe('Approved Levitate selected-slot replacements', () => {
 	for (const [id, old] of Object.entries(before))it(id + ' validates the reviewed selected slots separately from Levitate', () => {
@@ -18,10 +19,31 @@ describe('Approved Levitate selected-slot replacements', () => {
 		const invalid = validator.validateSet({ ...set, ability: 'Levitate' }); assert(invalid?.some(x => /can't have Levitate/.test(x)), JSON.stringify(invalid));
 		const metadata = require('../../../dist/sim/custom-calculator').calculatorMetadata().species.find(s => s.name === species.name); assert.deepEqual(metadata.abilities, species.abilities); assert.deepEqual(metadata.passives, ['levitate']);
 	});
+	for (const species of ['Weezing', 'Weezing-Galar']) {
+		it(species + ' keeps its item against Knock Off and floats with Sticky Hold', () => {
+			const battle = common.createBattle([[
+				{ species, ability: 'Sticky Hold', item: 'Leftovers', moves: ['splash'] },
+			], [{ species: 'Mew', ability: 'No Ability', moves: ['earthquake', 'knockoff'] }]]);
+			try {
+				const p = battle.p1.active[0];
+				battle.makeChoices('move splash', 'move earthquake');
+				assert.equal(p.hp, p.maxhp);
+				battle.makeChoices('move splash', 'move knockoff');
+				assert(p.hp < p.maxhp);
+				assert.equal(p.item, 'leftovers');
+				assert(battle.log.some(line => line.includes('ability: Sticky Hold')));
+			} finally {
+				battle.destroy();
+			}
+		});
+	}
 	it('preserves useful existing selected slots and excluded earlier stages', () => {
 		assert.deepEqual(Dex.species.get('eelektross').passives, ['elevate']);
 		assert.equal(Dex.species.get('eelektross').abilities[0], 'Motor Drive');
-		for (const id of ['weezing', 'weezinggalar'])assert(Object.values(Dex.species.get(id).abilities).includes('Elevate'), id);
+		for (const id of ['weezing', 'weezinggalar']) {
+			assert.equal(Dex.species.get(id).abilities[0], 'Sticky Hold', id);
+			assert.deepEqual(Dex.species.get(id).passives, ['levitate']);
+		}
 		for (const [id, ability] of [['chimecho', 'Temple Chime'], ['mismagius', 'Void Crossing'], ['solrock', 'Solar Idol'], ['lunatone', 'Lunar Idol']])assert(Object.values(Dex.species.get(id).abilities).includes(ability), id);
 		assert.deepEqual(Dex.species.get('hydreigon').abilities, { 0: 'Intimidate', 1: 'Puppet Strings', H: 'Dark Aura' }); assert.deepEqual(Dex.species.get('hydreigon').passives, ['levitate']);
 		assert.deepEqual(Dex.species.get('dusclops').passives, ['pressure']);

@@ -40,8 +40,7 @@ describe("Conqueror's Will", () => {
 		assert.deepEqual(battle.dex.species.get('Kingambit').abilities, {
 			0: 'Defiant',
 			1: "Conqueror's Will",
-			H: 'Inner Focus',
-			S: 'Colourless King',
+			H: 'Colourless King',
 		});
 		assert(!p.hasAbility('supremeoverlord'));
 		assert(p.hasAbility('unnerve'));
@@ -233,8 +232,7 @@ describe("Conqueror's Will", () => {
 		assert.deepEqual(m.species.find(p => p.name === 'Kingambit').abilities, {
 			0: 'Defiant',
 			1: "Conqueror's Will",
-			H: 'Inner Focus',
-			S: 'Colourless King',
+			H: 'Colourless King',
 		});
 	});
 	it('does not add armor, forced-switch protection or Attack-drop cleansing', () => {

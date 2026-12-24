@@ -1009,3 +1009,30 @@ for (const id of ['lunarorbit', 'stormbell'] as const) {
 
 SharedPassiveComponents.worldinashes = ['infiltrator'];
 SharedPassiveComponents.frozendevotion = ['icebody'];
+
+// Inner Focus already provides the four-faint flinch protection on both Basculegion forms.
+SharedPassiveAbilityDescriptions.supremeoverlord = {
+	passive: 'innerfocus',
+	shortDesc: '+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5, gain both offenses and block indirect damage.',
+	desc: 'Gain 10% move power per fallen ally, up to 50%. In Free-for-All, each faint counts twice. ' +
+		'At 2, gain Infiltrator. At 4, flinch protection already applies from the passive. ' +
+		'At 5, block indirect damage and raise Attack and Sp. Atk by 1 once.',
+};
+
+SharedPassiveAbilityDescriptions.warship.shortDesc = 'Swift Swim + Solid Rock.';
+SharedPassiveAbilityDescriptions.warship.desc =
+	'Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone. ' +
+	'Takes 10% less attack damage, or 32.5% less from super-effective attacks.';
+SharedPassiveAbilityDescriptions.smolderingshroud.desc =
+	'Once per entry, the first opposing stat drop prevented raises Sp. Atk by 1. Field entry boosts apply once.';
+SharedPassiveAbilityDescriptions.sacrededge.desc =
+	'Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale.';
+SharedPassiveAbilityDescriptions.windchime.desc = SharedPassiveAbilityDescriptions.windchime.desc.replace(
+	' Levitate grants Ground immunity unless grounded.', ''
+);
+SharedPassiveAbilityDescriptions.aevianking = {
+	passive: 'zen',
+	shortDesc: 'Turns Politoed into Politoed-Rejuv. Guardian Presence protects and powers up allies.',
+	desc: 'Transforms into Politoed-Rejuv on entry, keeping sound and Water protection. Allies take 25% less attack ' +
+		'damage and their moves gain 30% power, or 50% on Haunted, Bewitched Woods, Holy and Psychic fields.',
+};

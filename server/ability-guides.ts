@@ -220,7 +220,7 @@ const points: Record<string, string[]> = {
 	],
 	frozenpromise: [
 		'Ice and Fairy attacks have at least a 20% frostbite chance. Each foe hit gives a charge. Frostbite adds one extra per turn.',
-		'At three charges, summon snow once per battle. For 3 turns, Ice attacks gain 25% power and special hits deal 20% less to you.',
+		'At three charges, summon hail once per battle. For 3 turns, Ice attacks gain 25% power and special hits deal 20% less to you.',
 	],
 	spiritknight: [
 		'The first hit and each type change add two spirits. At two, heal 1/16 HP. At four, clear Attack and Sp. Atk drops.',
@@ -250,7 +250,7 @@ const points: Record<string, string[]> = {
 	],
 	corrosiveburn: [
 		'Survive a super-effective attack to heal ¼ HP and halve later damage of that type until switching.',
-		'After two charges, Fever badly poisons a healthy foe. Against a poisoned foe it blocks healing and restores ⅙ HP.',
+		'After two charges, Fever badly poisons a healthy foe. Against a poisoned foe it blocks healing and restores ⅛ HP.',
 	],
 };
 
