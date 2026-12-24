@@ -190,16 +190,33 @@ describe('Final approved passive migrations', () => {
 	});
 });
 
-describe('Approved Electrode extra option', () => {
-	for (const id of ['electrode', 'electrodehisui'])
-		it(id + ' has Brute Force as the hidden ability', () => {
-			const before = require('../../../artifacts/nido-dragonite-before.json').find(s => s.id === id);
+describe('Electrode balance', () => {
+	const { TeamValidator } = require('../../../dist/sim');
+	it('leaves Brute Force available on other species', () => {
+		const validator = new TeamValidator('gen9dragonsden');
+		assert.deepEqual(validator.validateSet({
+			species: 'Emboar', ability: 'Brute Force', moves: ['flareblitz'], evs: { hp: 252, atk: 252, spd: 4 },
+		}) || [], []);
+	});
+	for (const [id, alternate, hidden] of [
+		['electrode', 'Galvanize', 'Flame Body'],
+		['electrodehisui', 'Chlorophyll', 'Overcoat'],
+	]) {
+		it(id + ' keeps Soundproof and its utility slot, with 100 Special Attack', () => {
 			const s = Dex.species.get(id);
-			assert.equal(s.abilities.H, 'Brute Force');
+			assert.deepEqual(s.abilities, { 0: 'Noble Conduit', 1: alternate, H: hidden });
 			assert.deepEqual(s.passives, ['soundproof']);
-			if (before) {
-				assert.deepEqual(s.abilities, { ...before.abilities, H: 'Brute Force' });
-				assert.deepEqual(s.baseStats, before.stats);
-			}
+			assert.deepEqual(s.baseStats, { hp: 60, atk: 50, def: 75, spa: 100, spd: 75, spe: 150 });
 		});
+		for (const format of ['gen9nofieldsinglesgame', 'gen9doublesflowergarden']) {
+			it(id + ' accepts ' + hidden + ' and rejects Brute Force in ' + format, () => {
+				const validator = new TeamValidator(format);
+				const check = ability => validator.validateSet({
+					species: id, ability, moves: ['thunderbolt'], evs: { spa: 252, spe: 252, spd: 4 },
+				}) || [];
+				assert.deepEqual(check(hidden), []);
+				assert(check('Brute Force').some(problem => /Brute Force/i.test(problem)));
+			});
+		}
+	}
 });

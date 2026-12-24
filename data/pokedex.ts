@@ -2707,7 +2707,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Electrode',
 		types: ['Electric', 'Fire'],
 		gender: 'N',
-		baseStats: { hp: 60, atk: 50, def: 75, spa: 110, spd: 75, spe: 150 },
+		baseStats: { hp: 60, atk: 50, def: 75, spa: 100, spd: 75, spe: 150 },
 		abilities: { 0: 'Noble Conduit', 1: 'Galvanize', H: 'Flame Body' },
 		heightm: 1.2,
 		weightkg: 66.6,
@@ -2725,7 +2725,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Hisui',
 		types: ['Electric', 'Grass'],
 		gender: 'N',
-		baseStats: { hp: 60, atk: 50, def: 75, spa: 110, spd: 75, spe: 150 },
+		baseStats: { hp: 60, atk: 50, def: 75, spa: 100, spd: 75, spe: 150 },
 		abilities: { 0: 'Noble Conduit', 1: 'Chlorophyll', H: 'Overcoat' },
 		heightm: 1.2,
 		weightkg: 71,
@@ -25132,10 +25132,6 @@ import { FamilyReplacementSlots } from './family-replacements';
 for (const [id, slots] of Object.entries({ ...FinalPassiveSlotChanges, ...FamilyReplacementSlots }))
 	Object.assign(Pokedex[id as ID].abilities!, slots);
 
-// Approved additional options; preserve existing Electrode slots and Soundproof passives.
-Pokedex.electrode.abilities!['S'] = 'Brute Force';
-Pokedex.electrodehisui.abilities!['S'] = 'Brute Force';
-
 // Optional signature slot; ordinary species only.
 Pokedex.escavalier.abilities!['S'] = 'Ruined Sky';
 Pokedex.sirfetchd.abilities!['S'] = 'Ruined Sky';
@@ -25989,7 +25985,7 @@ const promotedEvents = {
 	H: [
 		'starmie', 'scizor', 'houndoom', 'houndoomvoid', 'mightyena',
 		'mightyenagrim', 'mightyenadeso', 'delcatty', 'grumpig', 'drifblim', 'escavalier',
-		'stunfiskgalar', 'delphox', 'clawitzer', 'orbeetle', 'electrode', 'electrodehisui', 'lapras',
+		'stunfiskgalar', 'delphox', 'clawitzer', 'orbeetle', 'lapras',
 		'laprasazzy', 'ledian', 'xatu', 'wobbuffet', 'forretress', 'delibird', 'cherrim',
 		'cherrimsunshine', 'spiritomb', 'samurott', 'samurottalt', 'samurotthisui', 'samurotthisuialt',
 		'gothitelle', 'talonflame', 'silvally', 'silvallybug', 'silvallydark', 'silvallydragon',

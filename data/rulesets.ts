@@ -5404,7 +5404,13 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 	rebornmovepool: {
 		effectType: 'ValidatorRule',
 		name: 'Reborn Movepool',
-		desc: 'Enforces species-specific move removals.',
+		desc: 'Enforces species-specific move and ability removals.',
+		onValidateSet(set) {
+			const species = this.dex.species.get(set.species);
+			if (species.baseSpecies === 'Electrode' && this.dex.abilities.get(set.ability).id === 'bruteforce') {
+				return [`${species.name} can no longer use Brute Force. Choose ${species.abilities.H} or another listed ability.`];
+			}
+		},
 	},
 	fightingclause: {
 		effectType: 'ValidatorRule',
