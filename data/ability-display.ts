@@ -130,7 +130,7 @@ export function getAbilityDisplayComponents(
 	if (id === 'unstableevo') {
 		return ['filter', 'selfsufficient', ...(UnstableEvoForms[canonicalAbilityDisplayID(species)]?.components || [])];
 	}
-	if (id === 'voidvoice') return ['queenlymajesty', 'voidveil'];
+	if (id === 'voidvoice') return ['queenlymajesty', 'voidveil', 'lastcolour'];
 	if (id === 'perfectforecast')
 		return PerfectForecastForms[canonicalAbilityDisplayID(species)]?.components || [];
 	if ((!species || species === 'gardevoir') && id === 'dreamsickness')

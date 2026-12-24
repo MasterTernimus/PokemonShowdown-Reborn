@@ -1,4 +1,13 @@
+const splitSecond = ' Split Second: Azure Flash Ninjask and Shadow Retainer Shedinja each prime the other on a hit. ' +
+	'From the following turn, the partner’s next signature has +1 priority once per battle.';
+
 export const CourtText = {
+	huskecho: {
+		name: 'Husk Echo',
+		shortDesc: 'After Wonder Guard blocks a foe, switch out to heal the replacement by 1/8, or 1/4 for Ninjask.',
+		desc: 'After Wonder Guard blocks a foe, voluntarily switching out heals the incoming ally by 1/8 of its ' +
+			'max HP, or 1/4 for Ninjask. Multiple blocks do not stack.',
+	},
 	lastcolour: {
 		name: 'Last Colour',
 		shortDesc: 'Wind attacks pierce screens and Substitute. After an ally falls, the next gains 30% power.',
@@ -23,14 +32,14 @@ export const CourtText = {
 		shortDesc: 'Sharpness. Alternate slicing perks. Night Slash becomes Azure Sever.',
 		desc: 'Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. ' +
 			'Switch swords after a successful slice. The next slice against the King’s attacker gains priority. ' +
-			'Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit. Chess Board grants extra Loyalty for the first slice on a mark.',
+			'Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit. Chess Board grants extra Loyalty for the first slice on a mark.' + splitSecond,
 	},
 	shadowretainer: {
 		name: 'Shadow Retainer',
 		shortDesc: 'Infiltrator. First hit deals 25% less. U-turn becomes Shadow Passage.',
 		desc: 'Once per entry, disable the last attack of a foe that hurt an ally for two turns on hit. ' +
 			'A damaging pivot shields the replacement from 25% of its next hit. Enter after Azure Flash hit to heal 1/8. ' +
-			'Purge clears a marked foe’s positive stages and disables its last attack. Chess Board pivots block hazards. Bewitched Woods extends Disable one turn.',
+			'Purge clears a marked foe’s positive stages and disables its last attack. Chess Board pivots block hazards. Bewitched Woods extends Disable one turn.' + splitSecond,
 	},
 	loyalattendant: {
 		name: 'Loyal Attendant',

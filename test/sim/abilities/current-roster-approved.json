@@ -278,6 +278,7 @@
     "greninja": {"H":"Swift Swim"}
   },
   "exactSlots": {
+    "shedinja": {"0": "Shadow Retainer", "1": "Frisk", "H": "Husk Echo"},
     "magearna": {"0":"Clear Body","1":"Analytic","H":"Filter"},
     "magearnaoriginal": {"0":"Clear Body","1":"Analytic","H":"Filter"},
     "magearnamega": {"0":"Clockwork Core"},
@@ -863,6 +864,7 @@
     }
   },
   "passives": {
+    "shedinja": ["wonderguard"],
     "crobat": ["wingedwraith"],
     "crobatalt": ["wingedwraith"],
     "scyther": ["swarm"],

@@ -2827,7 +2827,9 @@ export class Pokemon {
 		}
 		const trace = source && source !== this && sourceEffect?.id === 'trace';
 		const previousPassives = trace ? this.getPassives() : undefined;
-		const gained = trace ? source.getPassives().filter(id => !this.battle.dex.abilities.get(id).flags.notrace) : [];
+		const gained = trace ? source.getPassives().filter(id =>
+			id !== 'wonderguard' && !this.battle.dex.abilities.get(id).flags.notrace
+		) : [];
 		this.battle.singleEvent('End', oldAbility, this.abilityState, this, source);
 		if (trace) this.tracedPassives = [...new Set([...(this.tracedPassives || []), ...gained])];
 		this.ability = ability.id;
@@ -2916,8 +2918,13 @@ export class Pokemon {
 		const memory = this.getRKSMemoryPassive();
 		const base = this.swappedPassives ?? (memory && !native.includes(memory) ? [...native, memory] : native);
 		const borrowed = this.borrowedTraits?.passives;
-		if (!this.tracedPassives?.length && !borrowed?.length) return base;
-		return [...new Set([...base, ...(this.tracedPassives || []), ...(borrowed || [])])];
+		const current = !this.tracedPassives?.length && !borrowed?.length ? base :
+			[...new Set([...base, ...(this.tracedPassives || []), ...(borrowed || [])])];
+		// A copied form or temporary traits must not grant Wonder Guard to a full HP pool.
+		if (current.includes('wonderguard') && this.baseSpecies?.id !== 'shedinja') {
+			return current.filter(id => id !== 'wonderguard');
+		}
+		return current;
 	}
 
 	transferredAbilityHandledByPassive(callback: string) {

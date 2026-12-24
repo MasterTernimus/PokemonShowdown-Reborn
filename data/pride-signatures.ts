@@ -78,7 +78,7 @@ for (const [ability, base, name, species] of [
 	['azureflash', 'nightslash', 'Azure Sever',
 		'farfetchd scyther ninjask samurott samurottalt samurotthisui samurotthisuialt doublade zangoose'],
 	['shadowretainer', 'uturn', 'Shadow Passage',
-		'greninja accelgor zoroark lokix sneasler spidops toxicroak toxicroakdeso crobat crobatalt decidueye decidueyealt'],
+		'greninja accelgor zoroark lokix sneasler spidops toxicroak toxicroakdeso crobat crobatalt decidueye decidueyealt shedinja'],
 	['loyalattendant', 'fakeout', 'Fierce Devotion',
 		'lopunny purugly skuntank watchog furret indeedee cinccino cinccinodeso maushold mausholdfour'],
 	['uncheckedassault', 'fakeout', 'Fierce Devotion', 'lopunnymega'],

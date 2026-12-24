@@ -112836,7 +112836,7 @@ const documentLearnsetAdditions: {[id: string]: {[move: string]: string[]}} = {
 	serperior: {aromatherapy: ["9L1"], dracometeor: ["9M"], solarblade: ["9M"]},
 	seviper: {crosspoison: ["9M"], fakeout: ["9M"], scaleshot: ["9M"]},
 	sharpedo: {bulletpunch: ["9M"], flashcannon: ["9M"], heavyslam: ["9M"], irondefense: ["9L1"], ironhead: ["9M"], mirrorshot: ["9L1"], steelbeam: ["9M"]},
-	shedinja: {lastrespects: ["9L1"]},
+	shedinja: {lastrespects: ["9L1"], uturn: ["9M"]},
 	shuckle: {guardswap: ["9L1"], powerswap: ["9L1"]},
 	simipour: {bite: ["9M"], bodyslam: ["9M"], brine: ["9L1"], crunch: ["9L1"], fakeout: ["9M"], flipturn: ["9M"], liquidation: ["9L1"], megapunch: ["9M"], playnice: ["9L1"], scratch: ["9L1"], stuffcheeks: ["9L1"], watergun: ["9L1"], watersport: ["9L1"], whirlpool: ["9M"]},
 	simisage: {bite: ["9M"], bulletseed: ["9M"], crunch: ["9L1"], drainpunch: ["9M"], fakeout: ["9M"], grassyglide: ["9M"], leechseed: ["9L1"], naturalgift: ["9L1"], playnice: ["9L1"], scratch: ["9L1"], solarblade: ["9M"], stuffcheeks: ["9L1"], trailblaze: ["9M"], vinewhip: ["9L1"]},

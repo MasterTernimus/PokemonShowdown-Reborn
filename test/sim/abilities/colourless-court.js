@@ -10,6 +10,7 @@ describe('Colourless Court', () => {
 	const mon = (species, ability, ...moves) => ({ species, ability, moves: [...moves, 'splash'] });
 	const king = mon('Thievul', 'Colourless King', 'snarl', 'protect');
 	const sword = mon('Ninjask', 'Azure Flash', 'nightslash', 'xscissor');
+	const shell = mon('Shedinja', 'Shadow Retainer', 'uturn', 'shadowsneak');
 	const ninja = mon('Greninja', 'Shadow Retainer', 'uturn', 'watergun');
 	const ice = mon('Froslass', 'Frozen Promise', 'icywind', 'icebeam');
 	const maid = mon('Purugly', 'Loyal Attendant', 'fakeout');
@@ -35,6 +36,81 @@ describe('Colourless Court', () => {
 		battle.faintMessages();
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
+	const priority = (p, q, move) => battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove(move), 0);
+	it('banks Split Second on the bench, spends it on Shadow Passage and returns it to Ninjask', () => {
+		const [a, q] = start([sword, shell]);
+		const b = battle.p1.pokemon[1];
+		battle.makeChoices('move nightslash', 'move splash');
+		assert.equal(b.m.splitSecondTurn, battle.turn);
+		battle.makeChoices('switch 2', 'move splash');
+		assert.equal(priority(b, q, 'uturn'), 1);
+		assert(battle.log.some(line => line.includes('Shedinja|Colourless Court') && line.includes('[relay] 1')));
+		assert.equal(priority(b, q, 'shadowsneak'), 0);
+		battle.makeChoices('move uturn', 'move splash');
+		assert.equal(b.m.splitSecondTurn, 0);
+		battle.makeChoices('switch 2', '');
+		assert.equal(priority(a, q, 'nightslash'), 1);
+		assert.equal(priority(a, q, 'xscissor'), 0);
+		a.m.avenge = q;
+		assert.equal(priority(a, q, 'nightslash'), 1);
+		battle.makeChoices('move nightslash', 'move splash');
+		assert.equal(a.m.splitSecondTurn, 0);
+		assert.equal(b.m.splitSecondTurn, 0);
+	});
+	it('in doubles only primes the matching pair after hitting foes and waits until next turn', () => {
+		const [a, b, q] = start([sword, shell, ninja], true);
+		hit(a, b, 'nightslash');
+		assert.equal(b.m.splitSecondTurn, undefined);
+		hit(a, q, 'nightslash');
+		assert.equal(priority(b, q, 'uturn'), 0);
+		assert.equal(battle.p1.pokemon[2].m.splitSecondTurn, undefined);
+		hit(b, q, 'uturn');
+		battle.turn++;
+		assert.equal(priority(a, q, 'nightslash'), 1);
+		assert.equal(priority(b, q, 'uturn'), 1);
+	});
+	for (const ability of ['Shadow Retainer', 'Frisk', 'Husk Echo']) {
+		it('keeps Wonder Guard and its counters with ' + ability, () => {
+			const [p, q] = start([mon('Shedinja', ability, 'uturn')]);
+			assert.deepEqual(p.getPassives(), ['wonderguard']);
+			assert.equal(p.getStat('spe'), 2 * p.storedStats.spe);
+			hit(q, p, 'watergun');
+			assert.equal(p.hp, p.maxhp);
+			hit(q, p, 'darkpulse');
+			assert(p.hp < p.maxhp);
+			const hp = p.hp;
+			hit(q, p, 'watergun', { ignoreAbility: true });
+			assert(p.hp < hp);
+			hit(q, p, 'willowisp', { accuracy: true });
+			assert.equal(p.status, 'brn');
+		});
+	}
+	for (const [partner, restored] of [[sword, 400], [mew, 200]]) {
+		it('uses one Husk Echo to heal ' + partner.species + ' on a voluntary switch', () => {
+			const [p, q] = start([mon('Shedinja', 'Husk Echo'), partner]);
+			const receiver = battle.p1.pokemon[1];
+			receiver.hp = 800;
+			hit(q, p, 'watergun');
+			hit(q, p, 'watergun');
+			assert.equal(battle.log.filter(line => line.includes('ability: Husk Echo')).length, 1);
+			battle.makeChoices('switch 2', 'move splash');
+			assert.equal(receiver.hp, 800 + restored);
+		});
+	}
+	it('does not spread Wonder Guard through Trace, Skill Swap or Transform', () => {
+		battle = common.createBattle([[shell], [mon('Mew', 'Trace', 'skillswap', 'transform')]]);
+		const p = battle.p1.active[0];
+		const q = battle.p2.active[0];
+		assert.equal(p.maxhp, 1);
+		assert.equal(q.ability, 'shadowretainer');
+		assert(!q.getPassives().includes('wonderguard'));
+		battle.makeChoices('move splash', 'move skillswap');
+		assert(p.getPassives().includes('wonderguard'));
+		assert(!q.getPassives().includes('wonderguard'));
+		battle.makeChoices('move splash', 'move transform');
+		assert(q.transformed);
+		assert(!q.getPassives().includes('wonderguard'));
+	});
 	for (const [species, route] of Object.entries(CourtSignatures)) {
 		it(species + ' converts the learned move and spends only its PP', () => {
 			const set = mon(species, Dex.abilities.get(route.ability).name, route.base);

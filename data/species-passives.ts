@@ -265,9 +265,9 @@ export const RegionalPassiveGroups = {
 		'zoroarkhisui',
 	],
 	pickup: ['smeargle', 'pachirisu', 'ambipom', 'raticatealola'],
+	wonderguard: ['shedinja'],
 	shielddust: [
 		'beautifly',
-		'shedinja',
 		'whimsicott',
 		'gourgeist',
 		'gourgeistsmall',

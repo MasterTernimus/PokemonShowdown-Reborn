@@ -22763,6 +22763,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				} else {
 					this.add('-immune', target, '[from] ability: Wonder Guard');
 				}
+				if (!target.isAlly(source) && target.hasAbility('huskecho') && !target.abilityState.huskEcho) {
+					target.abilityState.huskEcho = true;
+					this.add('-activate', target, 'ability: Husk Echo');
+				}
 				return null;
 			}
 		},

@@ -68,14 +68,16 @@ function display(side: Side) {
 		if (!p?.hp) continue;
 		const r = role(p);
 		const shown = r && active.includes('king') && (count(active) || c.last || r === 'captive');
+		const relay = guard(r) && p.m.splitSecondTurn;
 		const colour = r === 'captive' && p.m.lastColour;
 		const args = [
 			'[points] ' + String(c.points), '[role] ' + r, '[live] ' + [...new Set(active)].join(','),
 			'[last] ' + (c.last ? '1' : '0'), '[shield] ' + (c.shield ? '1' : '0'),
+			...(relay ? ['[relay] 1'] : []),
 			...(colour ? ['[mercy] ' + colour.bonus, '[final] ' + (colour.final ? '1' : '0')] : []),
 			'[sword] ' + (p.m.dreamSword ? 'Masayume' : 'Murasame'),
 		];
-		const stamp = shown || colour || r === 'azure' || (r && c.shield) ? args.join('|') : '';
+		const stamp = shown || relay || colour || r === 'azure' || (r && c.shield) ? args.join('|') : '';
 		if ((p.m.courtDisplay || '') === stamp) continue;
 		p.m.courtDisplay = stamp;
 		if (stamp) p.battle.add('-start', p, 'Colourless Court', '[silent]', ...args);
@@ -132,13 +134,15 @@ export const CourtConditions: ConditionDataTable = {
 
 export function outgoingCourt(old: Pokemon | null, forced: boolean) {
 	if (!old?.hp || forced) return;
-	return { old, kind: role(old), clone: old.m.courtPivot, blade: old.m.azureHit };
+	const echo = old.abilityState.huskEcho && old.hasAbility('huskecho');
+	return { old, echo, kind: role(old), clone: old.m.courtPivot, blade: old.m.azureHit };
 }
 export function courtSwitch(p: Pokemon) {
 	const from: ReturnType<typeof outgoingCourt> = p.m.courtFrom;
 	delete p.m.courtFrom;
 	if (!p.hp) return;
 	if (p.foes().some(foe => marked(foe, p))) p.addVolatile('courtmark');
+	if (from?.echo) heal(p, from.old, p.species.id === 'ninjask' ? 4 : 8);
 	if (from?.kind === 'shadow' && from.clone) p.addVolatile('shadowclone');
 	if (from?.kind === 'attendant' && heal(p, from.old, 8)) {
 		if (role(p)) earn(p);
@@ -272,6 +276,28 @@ type CourtMove = ActiveMove & {
 	courtHits?: Pokemon[], courtSpent?: boolean, swordUsed?: boolean,
 	colourWind?: { bonus: number, final: boolean },
 };
+// Undefined until granted, then a turn number until spent (0). Switches preserve both states.
+function splitSecond(p: Pokemon, r: string) {
+	const ally = r === 'azure' && p.species.id === 'ninjask' ? 'shedinja' :
+		r === 'shadow' && p.species.id === 'shedinja' ? 'ninjask' : '';
+	if (!ally) return;
+	for (const partner of living(p.side)) {
+		if (partner.species.id !== ally || partner.m.splitSecondTurn !== undefined ||
+			partner.ability !== (ally === 'ninjask' ? 'azureflash' : 'shadowretainer')) continue;
+		partner.m.splitSecondTurn = p.battle.turn + 1;
+		if (partner.isActive) display(p.side);
+	}
+}
+function relayReady(p: Pokemon, move: ActiveMove) {
+	if (!p.m.splitSecondTurn || p.battle.turn < p.m.splitSecondTurn || move.isZ || move.isMax) return false;
+	return (p.species.id === 'ninjask' && p.ability === 'azureflash' && move.id === 'nightslash') ||
+		(p.species.id === 'shedinja' && p.ability === 'shadowretainer' && move.id === 'uturn');
+}
+function spendRelay(p: Pokemon, target: Pokemon, move: ActiveMove) {
+	if (!relayReady(p, move)) return;
+	p.m.splitSecondTurn = 0;
+	display(p.side);
+}
 function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 	const c = court(p.side);
 	const turn = p.battle.turn;
@@ -283,6 +309,7 @@ function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 		foe.addVolatile('courtmark', p);
 		earn(p);
 	}
+	splitSecond(p, r);
 	if (r === 'azure') p.m.azureHit = true;
 	if (p.battle.field.isTerrain('chessboardterrain') && marked(p, foe) && foe.hp &&
 		r === 'ice' && move.type === 'Ice' && !p.abilityState.chessIce) {
@@ -393,6 +420,7 @@ export function passage(p: Pokemon, foe: Pokemon) {
 }
 
 export function installCourt(a: AbilityDataTable) {
+	a.huskecho = { ...CourtText.huskecho, num: 34406, rating: 2, flags: {} };
 	a.lastcolour = { ...CourtText.lastcolour, num: 34405, rating: 4, flags: {} };
 	for (const id of ['lastcolour', 'argentdevotion', 'voidvoice'] as const) {
 		const ability = a[id];
@@ -450,8 +478,9 @@ export function installCourt(a: AbilityDataTable) {
 	};
 	a.azureflash = {
 		...a.sharpness, ...CourtText.azureflash, num: 34402, rating: 4,
+		onTryMove: spendRelay,
 		onModifyPriority(pri, p, target, move) {
-			if (move.flags.slicing && target && p.m.avenge === target) return pri + 1;
+			if (relayReady(p, move) || (move.flags.slicing && target && p.m.avenge === target)) return pri + 1;
 		},
 		onModifyMove(move, p, foe) {
 			if (!move.flags.slicing) return;
@@ -468,7 +497,13 @@ export function installCourt(a: AbilityDataTable) {
 			if (foe?.volatiles.disable?.sourceEffect?.id === 'shadowretainer') move.critRatio = (move.critRatio || 1) + 1;
 		},
 	};
-	a.shadowretainer = { ...a.infiltrator, ...CourtText.shadowretainer, num: 34403, rating: 4 };
+	a.shadowretainer = {
+		...a.infiltrator, ...CourtText.shadowretainer, num: 34403, rating: 4,
+		onTryMove: spendRelay,
+		onModifyPriority(pri, p, target, move) {
+			if (relayReady(p, move)) return pri + 1;
+		},
+	};
 	a.loyalattendant = { ...a.naturalcure, ...CourtText.loyalattendant, num: 34404, rating: 4 };
 	a.uncheckedassault.onSwitchOut = a.naturalcure.onSwitchOut;
 	for (const id of ['uncheckedassault', 'loyalattendant'] as const) {

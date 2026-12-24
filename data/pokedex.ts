@@ -6595,7 +6595,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		gender: 'N',
 		baseStats: { hp: 1, atk: 90, def: 45, spa: 30, spd: 30, spe: 40 },
 		maxHP: 1,
-		abilities: { 0: 'Wonder Guard' },
+		abilities: { 0: 'Shadow Retainer', 1: 'Frisk', H: 'Husk Echo' },
 		heightm: 0.8,
 		weightkg: 1.2,
 		color: 'Brown',
