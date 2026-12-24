@@ -11,7 +11,7 @@ export const ShortDescriptionAudit: Record<string, string> = {
 	"relentlesshunt": "Levitate; moves up to 60 BP gain +1 priority (80 on Cold Eclipse); listed fields give 1.3x power.",
 	"soulcremation": "Fire/Ghost HP hits drain 1/3 damage (1/6 HP cap/turn) and block healing through next turn; burn, recovery and entry bonuses.",
 	"royaldecree": "Entry resets stats/screens; Safeguard protects stats. Locks opposing stats/screens; instant charges. Neutralization disables.",
-	"supremeoverlord": "10% damage per fallen ally (max 50%); 2+ grants Infiltrator, 4+ Inner Focus.",
+	"crimsonresolve": "+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% and clear stat drops once.",
 	"duskdrive": "Battle Fervor + Precision + Opportunist.",
 	"windpower": "Wind, Tailwind and Strong Winds grant +1 SpA; its Tailwind clears confusion and accuracy drops.",
 	"toxicspines": "Toxic Debris + Corrosion + Merciless + Iron Barbs: physical hits set Toxic Spikes; contact attackers lose 1/6 + 1/8 HP.",

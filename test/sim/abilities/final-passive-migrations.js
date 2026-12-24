@@ -29,11 +29,11 @@ describe('Final approved passive migrations', () => {
 		['ursaluna', 'unnerve', { 0: 'Raging Beast', 1: 'Bulletproof', H: 'Territorial' }],
 		['ursalunabloodmoon', 'mindseye', { 0: 'Bloodmoon Gaze', 1: 'Lunar Dread', H: 'Shadow Shield' }],
 		['archaludon', 'stalwart', { 0: 'Stamina', 1: 'Anchor Bridge', H: 'Rail Sight' }],
-		['tsareena', 'queenlymajesty', { 0: 'Empress', 1: 'Supreme Overlord', H: 'Imperial Princess' }],
+		['tsareena', 'queenlymajesty', { 0: 'Empress', 1: 'Crimson Resolve', H: 'Imperial Princess' }],
 		[
 			'tsareenaalt',
 			'queenlymajesty',
-			{ 0: 'Empress', 1: 'Supreme Overlord', H: 'Imperial Princess' },
+			{ 0: 'Empress', 1: 'Crimson Resolve', H: 'Imperial Princess' },
 		],
 		['porygon2', 'download', { 0: 'Trace', 1: 'Defragment', H: 'Memory Leak' }],
 		['porygonz', 'download', { 0: 'Defragment', 1: 'Adaptability', H: 'Analytic', S: 'Patchwork Heart' }],

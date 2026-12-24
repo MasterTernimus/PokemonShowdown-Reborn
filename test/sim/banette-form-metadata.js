@@ -19,12 +19,16 @@ describe('Banette form metadata', () => {
 	for (const [choice, name] of [['mega', 'Banette-Mega'], ['megax', 'Banette-Mega-Z']]) {
 		it(`preserves the ${name} battle choice`, () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-				[{ species: 'Banette', ability: 'Cursed Keepsake', item: 'Banettite', moves: ['protect'] }],
+				[{ species: 'Banette', ability: choice === 'mega' ? 'Bloodstained Smile' : 'Patchwork Heart', item: 'Banettite', moves: ['protect'] }],
 				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
 			]);
 			if (battle.requestState === 'teampreview') battle.makeChoices('team 1', 'team 1');
 			battle.makeChoices('move 1 ' + choice, 'move splash');
-			assert.equal(battle.p1.active[0].species.name, name);
+			const p = battle.p1.active[0];
+			assert.equal(p.species.name, name);
+			assert.equal(p.hasAbility('patchworkheart'), choice === 'mega');
+			assert.equal(p.hasAbility('bloodstainedsmile'), choice === 'megax');
+			assert.equal(p.hasAbility('superluck'), choice === 'megax');
 		});
 	}
 });

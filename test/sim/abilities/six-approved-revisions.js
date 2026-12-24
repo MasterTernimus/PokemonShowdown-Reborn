@@ -73,7 +73,7 @@ describe('Six approved starter, shield and Nuzzle revisions', () => {
 	it('changes only approved slots and preserves the approved Greninja event relocation and pending Garchomp', () => {
 		for (const [id, abilities] of [
 			['greninja', { 0: 'Guardian Tide', 1: 'Protean', H: 'Shadow Screen', S: 'Battle Bond' }],
-			['garchomp', { 0: 'Rough Skin', 1: 'Supreme Overlord', H: 'Void Wrath', S: 'Battle Bond' }],
+			['garchomp', { 0: 'Rough Skin', 1: 'Crimson Resolve', H: 'Void Wrath', S: 'Battle Bond' }],
 			['chesnaught', { 0: 'Friend Guard', 1: 'Iron Barbs', H: 'Guardian Shield' }],
 			['ninetalesalola', { 0: 'Magic Bounce', 1: 'Serene Grace', H: 'Void Sanctum' }],
 			['raichu', { 0: 'Charged Tail', 1: 'Grounding Tail', H: 'Lightning Rod' }],

@@ -62,6 +62,10 @@ describe('Aurorus-Mega', () => {
 		battle.makeChoices('move auroraveil', 'move splash');
 		assert(holder.side.getSideCondition('auroraveil'), 'manual Veil remains available');
 		assert(holder.hasAbility('icebody'));
-		assert.equal(holder.hp, 100 + Math.floor(holder.baseMaxhp / 16), 'Only Frozen Promise’s Ice Body heals during hail');
+		assert.equal(holder.hp, 100 + 2 * Math.floor(holder.baseMaxhp / 16), 'Mist and Ice Body each heal once');
+		assert(holder.side.removeSideCondition('mist'));
+		holder.hp = 100;
+		battle.makeChoices('move splash', 'move splash');
+		assert.equal(holder.hp, 100 + Math.floor(holder.baseMaxhp / 16), 'Only Ice Body remains');
 	});
 });

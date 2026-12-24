@@ -2105,7 +2105,7 @@ export const ReviewedReferenceDetails = {
 				"Eligible Normal moves become Steel. The conversion bonus is 1.5× on Factory, Short-Circuit, Fairy Tale, Dragon’s Den, Starlight Arena, New World and Holy, instead of 1.2×. Cold Eclipse grants hail immunity but does not increase that conversion bonus. Variable-type moves retain their normal conversion exclusions.",
 			],
 			"ascendance": [
-				"On Holy entry, gains +2 Attack and Special Attack and prints “Holy light empowered [Pokémon]’s Ascendance, raising its offenses!”. This is separate from its form transformation and ordinary damage/STAB effects.",
+				"On Holy entry, gains +1 Attack and Special Attack and prints “Holy light empowered [Pokémon]’s Ascendance, raising its offenses!”. This is separate from its form transformation and ordinary damage/STAB effects.",
 			],
 			"cursedbody": [
 				"Holy disables its damage-triggered Disable effect. Haunted guarantees the ordinary 30% trigger, excluding Max moves, delayed attacks, Struggle and an already Disabled attacker. Holy does not prevent its separate fainting curse against living foes.",

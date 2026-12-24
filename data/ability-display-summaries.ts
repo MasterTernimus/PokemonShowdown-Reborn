@@ -129,7 +129,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	mourningvessel: 'Fainted allies increase power up to 2x; fainted foes restore HP.',
 	fallenstar: 'Arrows gain priority at 1/4 HP. Takes 25% less after an arrow or 20% less at half HP.',
 	ragingstorm: 'Bypasses screens and defensive stages; halves priority damage; KOs damage other foes.',
-	ragingoverlord: 'Combines the listed abilities.',
+	hegemonswill: 'Raging Storm + Unnerve + Crimson Resolve.',
 	vanguard: 'Enhanced Extreme Speed; single-foe protection.',
 	apexcleave: '1.5x slicing power; eligible moves hit twice; move KOs give +1 Attack.',
 	aurainstinct:
@@ -313,7 +313,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	glacialmass: 'Halves physical and Fire/Ice damage; hail immunity.',
 	riftdancer:
 		'Sun Speed boost; copies dances; stronger Grass moves; once-battle half-HP guard and growing Flower Garden.',
-	royalsun: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
+	royalsun: 'Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
 	tremor: FlygonMeowsticText.tremor.shortDesc,
 	verdantdrake: 'Combines the listed abilities.',
 	wrathshield:
@@ -474,7 +474,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	frozenfeast: 'Ice HP hits lower Speed once; bites drain 25% against already-slowed foes.',
 	cinderscales: 'Combines the listed abilities.',
 	sporeshroud: 'Takes 25% less damage from contact attacks.',
-	primevalhunt: 'Final scheduled hit of 3+ hit moves critically hits.',
+	primevalhunt: 'Skill Link + Steadfast. The last hit of a multihit move lowers Defense by 1.',
 	rimebreaker: 'Ice HP hits clear own Stealth Rock and one Spikes layer once per turn.',
 	evaporate:
 		'Ends ordinary rain on entry and takes 25% less damage from the next special hit.',
@@ -660,8 +660,8 @@ Object.assign(AbilityDisplaySummaries, {
 
 Object.assign(AbilityDisplaySummaries, {
 	apexpredator: 'Dragon conversion and wind boosts.',
-	tyrantdomain: 'Tyrant Stream + Supreme Overlord. Fainting grants its replacement +1 Attack once per battle.',
-	auroradomain: 'Aurora Current + Refrigerate. Fainting grants five turns of Aurora Veil.',
+	tyrantdomain: 'Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.',
+	auroradomain: 'Relic Veil + Refrigerate. Fainting grants five turns of Aurora Veil.',
 });
 
 AbilityDisplaySummaries.grapplingclaws =
@@ -1010,11 +1010,11 @@ AbilityDisplaySummaries.cudchew =
 AbilityDisplaySummaries.rousingfeast =
 	'Gluttony + Cud Chew guard; eating a Berry clears negative Attack and Speed.';
 
-// Explicit approved Gale Bloom Shield Dust and Twin Fang Rivalry additions.
+// Explicit approved Gale Bloom Shield Dust and Twin Crests revisions.
 AbilityDisplaySummaries.galebloom =
 	"Shield Dust; first Flying HP hit per entry boosts an adjacent ally's Sp. Atk.";
-AbilityDisplaySummaries.twinfang =
-	'Rivalry; Sp. Atk copies unboosted Attack; eligible contact attacks gain a 30% second hit.';
+AbilityDisplaySummaries.twincrests =
+	'Sp. Atk copies Attack. Single-target contact moves hit again for 20%, or 30% at half HP or less.';
 
 import { DustoxAbilityDescriptions } from './dustox-approved';
 for (const [id, text] of Object.entries(DustoxAbilityDescriptions))
@@ -1166,3 +1166,6 @@ AbilityDisplaySummaries.corrosiveburn = 'Corrosion + Venom Ignition + Mutable Fl
 
 import { formSummaries } from './form-balance-text';
 Object.assign(AbilityDisplaySummaries, formSummaries);
+
+import { fossilText } from './fossil-text';
+for (const [id, info] of Object.entries(fossilText)) AbilityDisplaySummaries[id] = info.shortDesc;

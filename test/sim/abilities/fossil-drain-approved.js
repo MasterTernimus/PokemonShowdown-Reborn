@@ -35,8 +35,8 @@ describe('Blood Sickle and Grasping Current', () => {
 	});
 	it('keeps fossil selected alternatives and Relic Armor', () => {
 		for (const [id, H] of [
-			['kabutops', 'Blood Sickle'],
-			['omastar', 'Grasping Current'],
+			['kabutops', 'Relic Edge'],
+			['omastar', 'Relic Spiral'],
 		]) {
 			const s = Dex.species.get(id);
 			assert.equal(s.abilities.H, H);

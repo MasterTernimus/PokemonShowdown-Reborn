@@ -33,7 +33,7 @@ describe('Ange flower strike and Eternal Floette', () => {
 		}
 	});
 	for (const species of ['Eevee-Starter', 'Umbreon', 'Divineon']) {
-		it(species + ' gains exactly two offensive stages upon Holy entry through Ascendance', () => {
+		it(species + ' gains one stage in each offense upon Holy entry through Ascendance', () => {
 			battle = common.createBattle({ formatid: 'gen9holyfield' }, [
 				[{ species, ability: 'Ascendance', moves: ['tackle'] }],
 				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
@@ -41,8 +41,8 @@ describe('Ange flower strike and Eternal Floette', () => {
 			battle.makeChoices('team 1', 'team 1');
 			const p = battle.p1.active[0];
 			assert.equal(p.species.id, 'divineon');
-			assert.equal(p.boosts.atk, 2);
-			assert.equal(p.boosts.spa, 2);
+			assert.equal(p.boosts.atk, 1);
+			assert.equal(p.boosts.spa, 1);
 			assert.equal(p.boosts.spe, 0);
 		});
 	}

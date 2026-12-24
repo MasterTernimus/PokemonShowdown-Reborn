@@ -136,19 +136,16 @@ export function installRivalSupport(a: AbilityDataTable) {
 	};
 
 	SignaturePassiveComponents.mycelialbond = ['dryskin'];
-	SignaturePassiveComponents.twinfang = ['rivalry'];
-	a.twinfang = {
-		name: 'Twin Fang',
+	SignaturePassiveComponents.twincrests = [];
+	a.twincrests = {
+		name: 'Twin Crests',
 		num: 11486,
 		rating: 5,
 		flags: {},
-		onBasePowerPriority: a.rivalry.onBasePowerPriority,
-		onBasePower: a.rivalry.onBasePower,
-		onAnyModifyDamage: a.rivalry.onAnyModifyDamage,
 		onPrepareHit(source, target, move) {
 			if (bondEligible(move) && move.flags.contact) {
 				move.multihit = 2;
-				(move as any).twinFang = true;
+				(move as any).twinCrests = true;
 				move.multiaccuracy = false;
 			}
 		},
@@ -160,7 +157,7 @@ export function installRivalSupport(a: AbilityDataTable) {
 		rating: 5,
 		onAnyPrepareHit(source, target, move) {
 			const holder = this.effectState.target as Pokemon;
-			if (source.hasAbilityOrPassive('twinfang') && move.flags.contact) return;
+			if (source.hasAbilityOrPassive('twincrests') && move.flags.contact) return;
 			if (
 				!holder.hp ||
 				!holder.isActive ||

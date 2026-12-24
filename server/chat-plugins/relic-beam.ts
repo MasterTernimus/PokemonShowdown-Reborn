@@ -7,7 +7,7 @@ export function renderRelicBeamReference() {
 	const other = Dex.moves.all().filter(move =>
 		move.category !== 'Status' && qualifiesForRelicBeam(move) && !RelicBeamMoves.has(move.id))
 		.map(move => move.name).sort();
-	return '<strong>Relic Beam / Star Lens</strong><p>Relic Beam gives these moves 50% more power. Star Lens uses the lower defense when they are special.</p>' +
+	return '<strong>Relic Beam / Star Lens</strong><p>Relic Beam gives these moves 30% more power. Star Lens uses the lower defense when they are special.</p>' +
 		`<p><strong>Named beam moves:</strong> ${Utils.escapeHTML(named.join(', '))}.</p>` +
 		`<p><strong>Other pulse/bullet moves:</strong> ${Utils.escapeHTML(other.join(', '))}.</p>` +
 		'<p>Star Lens also covers special Photon Geyser and Lumina Crash. Relic Beam uses Defense and its stages for Sp. Atk. Check one move with /relicbeam MOVE.</p>';
@@ -25,7 +25,7 @@ export const commands: Chat.ChatCommands = {
 			return this.sendReplyBox(`${Utils.escapeHTML(move.name)} is a status move and gains no damage bonus.`);
 		}
 		this.sendReplyBox(`${Utils.escapeHTML(move.name)} ${qualifiesForRelicBeam(move) ?
-			'gains 50% power from Relic Beam. Star Lens uses the lower defense when this move is special' :
+			'gains 30% power from Relic Beam. Star Lens uses the lower defense when this move is special' :
 			qualifiesForStarLens(move) ?
 				'uses the lower defense with Star Lens when special' : 'does not receive the Relic Beam power bonus'}.`);
 	},

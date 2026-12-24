@@ -42,7 +42,7 @@ describe("Conqueror's Will", () => {
 			1: "Conqueror's Will",
 			H: 'Colourless King',
 		});
-		assert(!p.hasAbility('supremeoverlord'));
+		assert(!p.hasAbility('crimsonresolve'));
 		assert(p.hasAbility('unnerve'));
 		assert(!p.hasAbility('battlearmor'));
 		const { AbilityComponents } = require('../../../dist/data/ability-components');
@@ -50,7 +50,7 @@ describe("Conqueror's Will", () => {
 	});
 	for (const fallen of [0, 1, 2, 4, 5, 7])
 		it(`scales once with a five-faint cap at ${fallen} fallen`, () => {
-			const [p, t] = start('Supreme Overlord');
+			const [p, t] = start('Crimson Resolve');
 			p.side.totalFainted = fallen;
 			assert.equal(
 				battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('tackle'), 1000),
@@ -58,7 +58,7 @@ describe("Conqueror's Will", () => {
 			);
 		});
 	it('inherits the current allied-side and FFA fallen calculation', () => {
-		const [p] = start('Supreme Overlord');
+		const [p] = start('Crimson Resolve');
 		p.side.totalFainted = 2;
 		const fn = p.getAbility().fallen;
 		const fake = { side: { totalFainted: 2, allySide: { totalFainted: 1 } } };
@@ -71,7 +71,7 @@ describe("Conqueror's Will", () => {
 	for (const mode of ['multi', 'freeforall'])
 		it(`retains actual ${mode} power accounting`, () => {
 			const teams = Array.from({ length: 4 }, (_, i) => [
-				{ species: 'Mew', ability: i === 0 ? 'Supreme Overlord' : 'No Ability', moves: ['splash'] },
+				{ species: 'Mew', ability: i === 0 ? 'Crimson Resolve' : 'No Ability', moves: ['splash'] },
 			]);
 			battle = common.createBattle({ gameType: mode }, teams);
 			const p = battle.p1.active[0],
@@ -83,31 +83,35 @@ describe("Conqueror's Will", () => {
 				mode === 'multi' ? 1300 : 1400
 			);
 		});
-	it('inherits 2/4/5 thresholds and only one entry boost', () => {
-		const [p, t] = start('Supreme Overlord');
+	it('inherits 2/4/5 thresholds and only one recovery', () => {
+		const [p, t] = start('Crimson Resolve');
 		p.side.totalFainted = 2;
 		const m = battle.dex.getActiveMove('tackle');
 		battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, m, p, t);
 		assert(m.infiltrates);
 		p.side.totalFainted = 4;
 		assert(!p.addVolatile('flinch', t));
+		p.hp = 1;
 		p.side.totalFainted = 5;
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
-		assert.equal(p.boosts.atk, 1);
-		assert.equal(p.boosts.spa, 1);
-		assert.equal(battle.runEvent('Damage', p, t, battle.dex.conditions.get('brn'), 100), false);
+		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.spa, 0);
+		assert.equal(battle.runEvent('Damage', p, t, battle.dex.conditions.get('brn'), 100), 100);
 		assert.equal(battle.runEvent('Damage', p, t, battle.dex.getActiveMove('tackle'), 100), 100);
 	});
-	it('updates fallen state on ally faint without double threshold boosts', () => {
-		const [p] = start('Supreme Overlord', true);
+	it('updates fallen state on ally faint without repeated recovery', () => {
+		const [p] = start('Crimson Resolve', true);
 		const ally = battle.p1.active[1];
+		p.hp = 1;
 		p.side.totalFainted = 5;
 		battle.singleEvent('AnyFaint', p.getAbility(), p.abilityState, ally);
 		battle.singleEvent('AnyFaint', p.getAbility(), p.abilityState, ally);
 		assert.equal(p.abilityState.fallen, 5);
-		assert.equal(p.boosts.atk, 1);
-		assert.equal(p.boosts.spa, 1);
+		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.spa, 0);
 	});
 	it('blocks both foes Berries in doubles, not its ally, and releases them on suppression', () => {
 		const [p] = start("Conqueror's Will", true);
@@ -199,7 +203,7 @@ describe("Conqueror's Will", () => {
 		assert.equal(t.hp, t.maxhp);
 	});
 	it('leaves ordinary Kowtow Cleave and other moves unchanged', () => {
-		const [p, t] = start('Supreme Overlord');
+		const [p, t] = start('Crimson Resolve');
 		screens(t);
 		use(p, t);
 		checkScreens(t, true);

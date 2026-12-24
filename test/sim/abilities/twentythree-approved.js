@@ -65,7 +65,7 @@ describe('Twenty-three selected families', () => {
 			excadrill: { 0: 'Sand Rush', 1: 'Tunnel Clearance', H: 'Mold Breaker' },
 			gigalith: { 0: 'Crystal Bastion', 1: 'Sand Stream', H: 'Dune Chorus' },
 			sandaconda: { 0: 'Buried Coil', 1: 'Stamina', H: 'Shed Skin' },
-			arctozolt: { 0: 'Relic Mishap', 1: 'Static Reserve', H: 'Slush Rush' },
+			arctozolt: { 0: 'Relic Mishap', 1: 'Relic Chill', H: 'Slush Rush' },
 			pinsir: { 0: 'Siege Grip', 1: 'Iron Maiden', H: 'Violent Rush' },
 			comfey: { 0: 'Garland Gift', 1: 'Triage', H: 'Natural Cure' },
 			obstagoon: { 0: 'Violent Rush', 1: 'Guts', H: 'Riot Stance' },

@@ -180,8 +180,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	ancientpower: {
 		name: 'Ancient Power',
-		desc: "Has a 10% chance to raise the user's Attack, Defense, Special Attack, Special Defense, and Speed by 1 stage.",
-		shortDesc: '10% chance to raise all stats by 1 (not acc/eva).',
+		desc: "With Relic Armor as a passive, uses the higher staged offense (Special on ties). Has a 10% chance to raise the user's Attack, Defense, Special Attack, Special Defense, and Speed by 1 stage.",
+		shortDesc: 'Adaptive with passive Relic Armor. 10% chance to raise all five stats.',
 	},
 	appleacid: {
 		name: 'Apple Acid',

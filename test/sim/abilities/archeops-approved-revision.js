@@ -35,7 +35,7 @@ describe('Approved Archeops full revision', () => {
 		assert.deepEqual(Dex.species.get('archeops').abilities, {
 			0: 'Defeatist',
 			1: 'Relic Instinct',
-			H: 'Fossil Frenzy',
+			H: 'Relic Fury',
 		}));
 	it('Relic Instinct no longer restores emergency HP or clears negative stages after a hit', () => {
 		const [p, t] = start();

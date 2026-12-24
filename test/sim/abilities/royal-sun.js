@@ -32,12 +32,12 @@ describe('Royal Sun full components', () => {
 		assert.equal(holder.hp, 10);
 		assert(!holder.volatiles.highnoonready);
 	});
-	it('keeps Unnerve and Supreme Overlord without summoning sunlight', () => {
+	it('keeps Unnerve and Crimson Resolve without summoning sunlight', () => {
 		const [p] = start('Heat Rock');
 		assert.equal(battle.field.weather, '');
-		for (const id of ['supremeoverlord', 'unnerve']) assert(p.hasAbility(id));
+		for (const id of ['crimsonresolve', 'unnerve']) assert(p.hasAbility(id));
 		const components = require('../../../dist/data/ability-components').AbilityComponents.royalsun;
-		assert.deepEqual(components, ['supremeoverlord', 'unnerve']);
+		assert.deepEqual(components, ['crimsonresolve', 'unnerve']);
 		assert.deepEqual(p.getPassives(), ['firemane']);
 		assert(!p.hasAbility('drought')); assert(!p.hasAbility('flamebody'));
 	});
@@ -54,13 +54,15 @@ describe('Royal Sun full components', () => {
 		p.side.totalFainted = 4;
 		assert(!p.addVolatile('flinch', foe));
 		p.side.totalFainted = 5;
+		p.hp = 100;
 		const hp = p.hp;
 		battle.damage(10, p, p, battle.dex.conditions.get('brn'));
-		assert.equal(p.hp, hp);
+		assert.equal(p.hp, hp - 10);
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
-		assert.equal(p.boosts.atk, 1);
-		assert.equal(p.boosts.spa, 1);
+		assert.equal(p.hp, hp - 10 + Math.floor(p.baseMaxhp / 4));
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.spa, 0);
 	});
 	it('prevents opposing Berries and field seeds while Royal Sun is active', () => {
 		const [p, foe] = start();
@@ -72,7 +74,7 @@ describe('Royal Sun full components', () => {
 		p.setAbility('No Ability');
 		assert(foe.eatItem());
 	});
-	it('applies Fire Mane once alongside Supreme Overlord and leaves non-Fire power alone', () => {
+	it('applies Fire Mane once alongside Crimson Resolve and leaves non-Fire power alone', () => {
 		const [p, foe] = start();
 		for (const [count, fire, normal] of [[0, 150, 100], [5, 225, 150]]) {
 			p.side.totalFainted = count;

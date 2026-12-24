@@ -1011,12 +1011,12 @@ SharedPassiveComponents.worldinashes = ['infiltrator'];
 SharedPassiveComponents.frozendevotion = ['icebody'];
 
 // Inner Focus already provides the four-faint flinch protection on both Basculegion forms.
-SharedPassiveAbilityDescriptions.supremeoverlord = {
+SharedPassiveAbilityDescriptions.crimsonresolve = {
 	passive: 'innerfocus',
-	shortDesc: '+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5, gain both offenses and block indirect damage.',
+	shortDesc: '+10% power per fallen ally (max 50%). At 2, gain Infiltrator. At 5 allied KOs, heal 25% and clear stat drops once.',
 	desc: 'Gain 10% move power per fallen ally, up to 50%. In Free-for-All, each faint counts twice. ' +
 		'At 2, gain Infiltrator. At 4, flinch protection already applies from the passive. ' +
-		'At 5, block indirect damage and raise Attack and Sp. Atk by 1 once.',
+		'Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.',
 };
 
 SharedPassiveAbilityDescriptions.warship.shortDesc = 'Swift Swim + Solid Rock.';

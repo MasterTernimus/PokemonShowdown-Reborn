@@ -98,7 +98,7 @@ describe('Rejuvenation move migration and retained abilities', () => {
 		hit(p, t, 'mudslap', { damage: 20 });
 		assert(!p.side.sideConditions.toxicspikes);
 	});
-	it('old Grappling Claws spelling resolves Abyssal Claws without Speed drops, trapping or healing blocks', () => {
+	it('old Grappling Claws spelling resolves Relic Claw without Speed drops, trapping or healing blocks', () => {
 		const [p, t] = setup('Grappling Claws'); t.hp = 5000;
 		const move = hit(p, t, 'tackle', { damage: 20, multihit: 3 });
 		assert.equal(t.boosts.spe, 0); battle.runEvent('AfterMove', p, t, move); assert.equal(t.boosts.spe, 0);
@@ -161,10 +161,10 @@ describe('Rejuvenation move migration and retained abilities', () => {
 			}
 			const current = Dex.species.get(old.id);
 			assert.deepEqual(current.abilities, require('./passive-approval-overlays').abilities(old.id, require('./rejuv-migration-later-overrides.json')[old.id]?.abilities || abilities), old.id);
-			// Later explicit Kingambit approval replaces Entrenched with Supreme Overlord.
+			// Later explicit Kingambit approval replaces Entrenched with Crimson Resolve.
 			if (old.id === 'kingambit') assert.deepEqual(old.passives, ['entrenched']);
 			const later = require('./rejuv-migration-later-overrides.json')[old.id];
-			const expectedPassives = later?.passives || (old.id === 'kingambit' ? ['supremeoverlord'] : old.passives);
+			const expectedPassives = later?.passives || (old.id === 'kingambit' ? ['crimsonresolve'] : old.passives);
 			assert.deepEqual(current.passives, require('./passive-approval-overlays').current(old.id, expectedPassives), old.id);
 		}
 		assert.equal(removed, 21);

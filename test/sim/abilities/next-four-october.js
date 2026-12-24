@@ -35,7 +35,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 	function residual(p) {
 		battle.singleEvent('Residual', p.getAbility(), p.abilityState, p);
 	}
-	for (const ability of ['Raging Storm', 'Raging Overlord'])
+	for (const ability of ['Raging Storm', "Hegemon's Will"])
 		it(ability + ' preserves target boosts and retains defensive bypass', () => {
 			const [p, t] = setup(ability, 'Haxorus');
 			t.boosts = { atk: 2, def: 3, spa: 1, spd: 2, spe: 2, accuracy: 1, evasion: 0 };
@@ -45,7 +45,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 			assert(m.ignoreAbility && !m.infiltrates && m.ignoreScreens && m.ignoreDefensive);
 			assert(!p.hasAbility('battlearmor'));
 			assert.equal(battle.runEvent('CriticalHit', p, t, battle.dex.getActiveMove('tackle')), true);
-			if (ability === 'Raging Overlord') assert(p.hasAbility('supremeoverlord'));
+			if (ability === "Hegemon's Will") assert(p.hasAbility('unnerve') && p.hasAbility('crimsonresolve'));
 		});
 	for (const ability of ['Dragonize', 'Unbound Blaze']) {
 		it(ability + ' converts Normal moves without adding Dragon STAB', () => {

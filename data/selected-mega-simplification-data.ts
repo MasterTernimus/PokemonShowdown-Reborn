@@ -64,7 +64,7 @@ export const SelectedExactComponents: { [id: string]: string[] } = {
 	phantomfist: ['unseenfist', 'aftermath', 'selfsufficient'],
 	toxicrenewal: ['adaptability'],
 	freezerburn: ['slushrush', 'levitate'],
-	royalsun: ['supremeoverlord', 'unnerve'],
+	royalsun: ['crimsonresolve', 'unnerve'],
 };
 export const SelectedPassiveSwaps: { [id: string]: string } = {
 	sunfloramega: 'solarbud',
@@ -256,8 +256,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Before an eligible damaging move, changes to its type. Technician boosts eligible weak moves. Anticipation reveals a dangerous opposing move and grants 25% damage reduction against that move until switching out; OHKO moves are not reduced. Removes opposing Illusions; if no threat is found, Psychic Terrain grants +2 Sp. Atk.',
 	},
 	royalsun: {
-		shortDesc: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
-		desc: 'Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. At 5, gains Magic Guard and raises Attack and Sp. Atk once.',
+		shortDesc: 'Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
+		desc: 'Unnerve blocks opposing Berries and field seeds. Each fainted ally adds 10% move power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, prevents flinching. Five actual allied faints restore 1/4 HP and clear negative stat stages once per battle.',
 	},
 	toxicrenewal: {
 		shortDesc: 'Adaptability. Each entry, the first eligible single-target Poison hit poisons its foe.',

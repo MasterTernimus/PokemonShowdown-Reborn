@@ -27,7 +27,7 @@ export const contractText = {
 
 export function addContractText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
 	for (const [id, key, summary] of [
-		['auroradomain', 'frozenpromise', 'Aurora Current + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.'],
+		['auroradomain', 'frozenpromise', 'Relic Veil + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.'],
 		['argentdevotion', 'spiritknight',
 			'Spirit Knight + Last Colour. First slicing hit readies a 30% contact parry and Veil Slash riposte.'],
 	] as const) {

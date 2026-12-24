@@ -2,7 +2,7 @@
 const assert = require('assert').strict,
 	common = require('../../common');
 let battle;
-function start(ability = 'Supreme Overlord', species = 'Mew', mode = 'singles') {
+function start(ability = 'Crimson Resolve', species = 'Mew', mode = 'singles') {
 	const p = { species, ability, moves: ['splash'] },
 		f = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 	battle = common.createBattle(
@@ -21,10 +21,10 @@ describe('Three explicitly approved nerfs', () => {
 		battle = null;
 	});
 	for (const ability of [
-		'Supreme Overlord',
+		'Crimson Resolve',
 		'Royal Sun',
 		'Apex Bond',
-		'Raging Overlord',
+		"Hegemon's Will",
 		'Tyrant Domain',
 	])
 		for (const mode of ['singles', 'freeforall'])
@@ -43,10 +43,11 @@ describe('Three explicitly approved nerfs', () => {
 					);
 				}
 			});
-	it('retains the cap when a revived reserve faints repeatedly, without repeating the five-faint boost', () => {
+	it('retains the cap when a revived reserve faints repeatedly, without repeating the five-faint recovery', () => {
 		const [p, t] = start(),
 			ally = p.side.pokemon[1];
 		p.side.totalFainted = 4;
+		p.hp = 1;
 		for (let i = 0; i < 4; i++) {
 			ally.fainted = false;
 			ally.faintQueued = false;
@@ -55,8 +56,9 @@ describe('Three explicitly approved nerfs', () => {
 			battle.faintMessages();
 			battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 			assert.equal(p.abilityState.fallen, 5);
-			assert.equal(p.boosts.atk, 1);
-			assert.equal(p.boosts.spa, 1);
+			assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
+			assert.equal(p.boosts.atk, 0);
+			assert.equal(p.boosts.spa, 0);
 		}
 		assert(p.side.totalFainted > 5);
 		assert.equal(battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('tackle'), 1000), 1500);

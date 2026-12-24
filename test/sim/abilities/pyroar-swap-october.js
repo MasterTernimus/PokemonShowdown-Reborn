@@ -24,7 +24,7 @@ describe('Approved Pyroar ability swap', () => {
 		battle.makeChoices(...Array(ffa ? 4 : 2).fill('team 1'));
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('base Pyroar replaces only its Supreme Overlord slot', () => {
+	it('base Pyroar replaces only its Crimson Resolve slot', () => {
 		assert.deepEqual(Dex.species.get('pyroar').abilities, {
 			0: 'Fire Mane',
 			1: 'Royal Decree',
@@ -36,7 +36,7 @@ describe('Approved Pyroar ability swap', () => {
 	for (const gender of ['M', 'F'])
 		it(
 			gender +
-			' Pyroar has Royal Decree before Mega Evolution and only Unnerve/Supreme Overlord afterward',
+			' Pyroar has Royal Decree before Mega Evolution and only Unnerve/Crimson Resolve afterward',
 			() => {
 				const [p, t] = setup(gender);
 				t.boosts.atk = 2;
@@ -48,23 +48,25 @@ describe('Approved Pyroar ability swap', () => {
 				assert.equal(p.ability, 'royalsun');
 				assert(p.hasAbility('unnerve'));
 				assert(!p.hasAbility('drought'));
-				assert(p.hasAbility('supremeoverlord'));
+				assert(p.hasAbility('crimsonresolve'));
 				assert(!p.hasAbility('royaldecree'));
 				assert.equal(battle.field.weather, '');
 			}
 		);
 	for (const ffa of [false, true])
 		it(
-			'Royal Sun retains earned boosts without clearing foes or screens in ' +
+			'Royal Sun recovers after five actual faints without clearing foes or screens in ' +
 			(ffa ? 'FFA' : 'Singles'),
 			() => {
 				const [p, t] = setup('M', ffa);
 				p.side.totalFainted = ffa ? 3 : 5;
 				t.boosts.atk = 2;
 				t.side.addSideCondition('reflect', t);
+				p.hp = 1;
 				p.setAbility('Royal Sun');
-				assert.equal(p.boosts.atk, 1);
-				assert.equal(p.boosts.spa, 1);
+				assert.equal(p.hp, ffa ? 1 : 1 + Math.floor(p.baseMaxhp / 4));
+				assert.equal(p.boosts.atk, 0);
+				assert.equal(p.boosts.spa, 0);
 				assert.equal(t.boosts.atk, 2);
 				assert(t.side.getSideCondition('reflect'));
 				assert(t.side.addSideCondition('lightscreen', t));

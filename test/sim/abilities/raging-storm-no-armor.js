@@ -49,7 +49,7 @@ describe('Raging Storm without inherited Battle Armor', () => {
 			}
 		);
 	}
-	for (const ability of ['Raging Storm', 'Raging Overlord']) {
+	for (const ability of ['Raging Storm', "Hegemon's Will"]) {
 		it(
 			ability + ' loses armor identity, crit immunity, reduction, field and stat-drop rewards',
 			() => {
@@ -101,7 +101,7 @@ describe('Raging Storm without inherited Battle Armor', () => {
 	});
 	it('retains the existing roster and independent passives', () => {
 		assert.deepEqual(Dex.species.get('Haxorus').passives, ['rivalry']);
-		assert.deepEqual(Dex.species.get('Haxorus-Mega').passives, ['twinfang']);
+		assert.deepEqual(Dex.species.get('Haxorus-Mega').passives, ['twincrests']);
 		assert.deepEqual(Dex.species.get('Gyarados-Mega').passives, ['shipwreck']);
 	});
 });

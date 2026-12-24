@@ -3436,7 +3436,7 @@
     "typhlosionhisui": {
       "0": "Blazing Mane",
       "1": "Soul Fire",
-      "H": "Supreme Overlord"
+      "H": "Crimson Resolve"
     },
     "typhlosionmega": {
       "0": "Plasma Eruption"
@@ -5111,7 +5111,7 @@
     "honchkrow": {
       "0": "Pressure",
       "1": "Void Command",
-      "H": "Supreme Overlord"
+      "H": "Crimson Resolve"
     },
     "glameow": {
       "0": "Limber",
@@ -5189,7 +5189,7 @@
     },
     "garchomp": {
       "0": "Rough Skin",
-      "1": "Supreme Overlord",
+      "1": "Crimson Resolve",
       "H": "Void Wrath",
       "S": "Battle Bond"
     },
@@ -6327,10 +6327,10 @@
     "haxorus": {
       "0": "Sharpness",
       "1": "Raging Storm",
-      "H": "Supreme Overlord"
+      "H": "Crimson Resolve"
     },
     "haxorusmega": {
-      "0": "Raging Overlord"
+      "0": "Hegemon's Will"
     },
     "cubchoo": {
       "0": "Snow Cloak",
@@ -6975,7 +6975,7 @@
     "tyrantrum": {
       "0": "Tyrant Stream",
       "1": "Unnerve",
-      "H": "Supreme Overlord"
+      "H": "Crimson Resolve"
     },
     "tyrantrummega": {
       "0": "Tyrant Domain"
@@ -7451,12 +7451,12 @@
     },
     "tsareena": {
       "0": "Empress",
-      "1": "Supreme Overlord",
+      "1": "Crimson Resolve",
       "H": "Imperial Princess"
     },
     "tsareenaalt": {
       "0": "Empress",
-      "1": "Supreme Overlord",
+      "1": "Crimson Resolve",
       "H": "Imperial Princess"
     },
     "comfey": {
@@ -8402,12 +8402,12 @@
     },
     "basculegion": {
       "0": "Noble Rider",
-      "1": "Supreme Overlord",
+      "1": "Crimson Resolve",
       "H": "Adaptability"
     },
     "basculegionf": {
       "0": "Noble Rider",
-      "1": "Supreme Overlord",
+      "1": "Crimson Resolve",
       "H": "Rapid Response"
     },
     "sneasler": {

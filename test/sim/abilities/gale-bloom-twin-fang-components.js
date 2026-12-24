@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('assert').strict;
 const { Battle, Dex } = require('../../../dist/sim');
-describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
+describe('Gale Bloom Shield Dust and Twin Crests revisions', () => {
 	let battle;
 	afterEach(() => battle?.destroy());
 	function setup(ability = 'Gale Bloom', species = 'Mew', mode = 'doubles') {
@@ -97,26 +97,26 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 	});
 	for (const attacker of ['M', 'F', 'N', ''])
 		for (const defender of ['M', 'F', 'N', ''])
-			it('Twin Fang uses full local Rivalry gender rule ' + attacker + '/' + defender, () => {
-				const [p, q] = setup('Twin Fang');
+			it('Twin Crests does not use Rivalry ' + attacker + '/' + defender, () => {
+				const [p, q] = setup('Twin Crests');
 				p.gender = attacker;
 				q.gender = defender;
 				assert.equal(
 					battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000),
-					!defender || defender === 'N' || attacker === defender ? 1200 : 1000
+					1000
 				);
 			});
-	it('Twin Fang retains unboosted Attack copying and its independent Special Attack stages', () => {
-		const [p] = setup('Twin Fang');
+	it('Twin Crests retains unboosted Attack copying and its independent Special Attack stages', () => {
+		const [p] = setup('Twin Crests');
 		p.storedStats.atk = 250;
 		p.storedStats.spa = 100;
 		p.boosts.atk = 2;
 		p.boosts.spa = -1;
 		assert.equal(p.getStat('spa'), 166);
 	});
-	it('selected and native Twin Fang/Rivalry overlap gives one power multiplier and one ally guard', () => {
+	it('only a separately selected Rivalry supplies its power and ally guard', () => {
 		const [p, q] = setup('Rivalry', 'Haxorus-Mega');
-		assert(p.getPassives().includes('twinfang'));
+		assert(p.getPassives().includes('twincrests'));
 		assert(p.hasAbilityOrPassive('rivalry'));
 		q.gender = 'N';
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
@@ -125,14 +125,14 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 			3072
 		);
 		p.addVolatile('gastroacid');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1000);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
-			3072
+			4096
 		);
 	});
-	it('a native Rivalry passive and selected Twin Fang overlap once', () => {
-		const [p, q] = setup('Twin Fang', 'Nidoqueen');
+	it('a native Rivalry passive and selected Twin Crests overlap once', () => {
+		const [p, q] = setup('Twin Crests', 'Nidoqueen');
 		assert(p.getPassives().includes('rivalry'));
 		q.gender = 'N';
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
@@ -141,16 +141,16 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 			3072
 		);
 	});
-	it('protects other allies including friendly fire, but not its own holder or FFA opponents', () => {
-		const [p, q] = setup('Twin Fang');
+	it('does not guard allies from opposing attacks or friendly fire', () => {
+		const [p, q] = setup('Twin Crests');
 		const ally = p.side.active[1],
 			move = Dex.getActiveMove('tackle');
 		for (const source of [p, q])
-			assert.equal(battle.runEvent('ModifyDamage', source, ally, move, 4096), 3072);
+			assert.equal(battle.runEvent('ModifyDamage', source, ally, move, 4096), 4096);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, move, 4096), 4096);
 	});
-	it('selected Rivalry effects stop with Twin Fang suppression', () => {
-		const [p, q] = setup('Twin Fang');
+	it('no Rivalry effects appear under suppression', () => {
+		const [p, q] = setup('Twin Crests');
 		q.gender = 'N';
 		p.addVolatile('gastroacid');
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1000);
@@ -159,27 +159,27 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 			4096
 		);
 	});
-	it('Rivalry ally support retains the primitive Mold Breaker behavior and separate-holder stacking', () => {
-		const [p, q] = setup('Twin Fang');
+	it('a separate Rivalry ally can still guard the Twin Crests user', () => {
+		const [p, q] = setup('Twin Crests');
 		q.setAbility('Mold Breaker');
 		const move = Dex.getActiveMove('tackle');
 		move.ignoreAbility = true;
 		battle.setActiveMove(move, q, p.side.active[1]);
-		assert.equal(battle.runEvent('ModifyDamage', q, p.side.active[1], move, 4096), 3072);
+		assert.equal(battle.runEvent('ModifyDamage', q, p.side.active[1], move, 4096), 4096);
 		p.side.active[1].setAbility('Rivalry');
 		assert.equal(battle.runEvent('ModifyDamage', q, p, move, 4096), 3072);
 	});
 	it('FFA opponents receive no Rivalry guard', () => {
-		const [p, q] = setup('Twin Fang', 'Mew', 'freeforall');
+		const [p, q] = setup('Twin Crests', 'Mew', 'freeforall');
 		const move = Dex.getActiveMove('tackle');
 		for (const side of battle.sides)
 			assert.equal(battle.runEvent('ModifyDamage', q, side.active[0], move, 4096), 4096);
 	});
-	it('regular Haxorus Rivalry stays single-provider through selected suppression without Twin Fang mechanics', () => {
+	it('regular Haxorus Rivalry stays single-provider through selected suppression without Twin Crests mechanics', () => {
 		const [p, q] = setup('Sharpness', 'Haxorus');
 		q.gender = 'N';
 		assert.deepEqual(p.getPassives(), ['rivalry']);
-		assert(!p.hasAbilityOrPassive('twinfang'));
+		assert(!p.hasAbilityOrPassive('twincrests'));
 		assert.equal(p.getStat('spa', true), p.storedStats.spa);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
 		p.addVolatile('gastroacid');
@@ -189,7 +189,7 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 			3072
 		);
 	});
-	it('actual Mega evolution and reversal swap Rivalry/Twin Fang without losing or doubling Rivalry', () => {
+	it('actual Mega evolution and reversal swap Rivalry/Twin Crests with Rivalry only on the base form', () => {
 		const [p, q] = setup('Sharpness', 'Haxorus');
 		q.gender = 'N';
 		p.setItem('Haxorite');
@@ -217,13 +217,15 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 		assert.equal(strikes(), 1);
 		assert(battle.actions.runMegaEvo(p));
 		assert.equal(p.species.id, 'haxorusmega');
-		assert.equal(p.ability, 'ragingoverlord');
-		assert.deepEqual(p.getPassives(), ['twinfang']);
+		assert.equal(p.ability, 'hegemonswill');
+		assert(p.hasAbilityOrPassive('crimsonresolve'));
+		assert(!p.hasAbilityOrPassive('rivalry'));
+		assert.deepEqual(p.getPassives(), ['twincrests']);
 		assert.equal(p.getStat('spa', true), p.storedStats.atk);
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1200);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1000);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),
-			3072
+			4096
 		);
 		assert.equal(strikes(), 2);
 		assert(p.formeChange('Haxorus', Dex.items.get('haxorite'), true));
@@ -234,7 +236,7 @@ describe('Gale Bloom Shield Dust and Twin Fang Rivalry additions', () => {
 		assert.equal(strikes(), 1);
 	});
 	it('keeps exactly one contact follow-up and does not retarget it after a KO', () => {
-		const [p, q] = setup('Twin Fang');
+		const [p, q] = setup('Twin Crests');
 		hit(p, q, 'tackle', { basePower: 40 });
 		assert(battle.log.some(l => l.includes('|-hitcount|') && l.endsWith('|2')));
 		const partner = q.side.active[1],

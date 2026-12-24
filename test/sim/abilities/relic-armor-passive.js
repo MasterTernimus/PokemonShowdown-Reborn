@@ -56,14 +56,14 @@ describe('Exact Relic Armor species passive migration', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	const replacements = { laprasaevian: ['H', 'Telepathy'], omastar: ['H', 'Grasping Current'], kabutops: ['H', 'Blood Sickle'], aerodactyl: ['H', 'Opportunist'], cradily: ['1', 'Harvest'], armaldo: ['0', 'Abyssal Claws'], relicanth: ['1', 'Unaware'], rampardos: ['1', 'Mold Breaker'], bastiodon: ['1', 'Rampart Watch'], carracosta: ['0', 'Dredger'], tyrantrum: ['S', 'Colourless King'], aurorus: ['S', 'Frozen Promise'] };
+	const replacements = { laprasaevian: ['H', 'Telepathy'], omastar: ['H', 'Relic Spiral'], kabutops: ['H', 'Relic Edge'], aerodactyl: ['H', 'Relic Wing'], cradily: ['1', 'Relic Root'], armaldo: ['0', 'Relic Claw'], relicanth: ['1', 'Unaware'], rampardos: ['1', 'Mold Breaker'], bastiodon: ['1', 'Rampart Watch'], carracosta: ['0', 'Dredger'], tyrantrum: ['S', 'Colourless King'], aurorus: ['S', 'Frozen Promise'] };
 	for (const [id, [slot, ability]] of Object.entries(replacements))
 		it(id + ' gets exactly its settled replacement and passive', () => {
 			assert.equal(Dex.species.get(id).abilities[slot], ability);
 			assert.deepEqual(Dex.species.get(id).passives, ['relicarmor']);
 		});
-	it('adds exactly fifteen recipients without broadening form inheritance or previous passives', () => {
-		assert.equal(RelicArmorPassiveForms.length, 15);
+	it('adds exactly nineteen recipients without broadening form inheritance or previous passives', () => {
+		assert.equal(RelicArmorPassiveForms.length, 19);
 		assert.deepEqual(Dex.species.all().filter(p => p.passives.includes('relicarmor')).map(p => p.id).sort(), [...RelicArmorPassiveForms].sort());
 		for (const id of ['omanyte', 'kabuto', 'tirtouga', 'amaura', 'tyrunt', 'lileep', 'anorith', 'lapras', 'aerodactylzombie'])
 			assert(!Dex.species.get(id).passives.includes('relicarmor'));
@@ -163,7 +163,7 @@ describe('Exact Relic Armor species passive migration', () => {
 		assert.equal(mod(p, t), 90);
 		assert.equal(mod(p, t, true), true);
 	});
-	it('calculator publishes all fifteen passive rows and settled slots', () => {
+	it('calculator publishes all nineteen passive rows and settled slots', () => {
 		const metadata = calculatorMetadata();
 		for (const id of RelicArmorPassiveForms) {
 			const row = metadata.species.find(p => Dex.species.get(p.name).id === id);
@@ -184,6 +184,7 @@ describe('Exact Relic Armor species passive migration', () => {
 			p.formeChange(species);
 			p.setAbility(ability);
 			if (ability === 'Aurora Domain') {
+				assert(p.side.removeSideCondition('mist'));
 				assert.equal(mod(p, t), 68);
 				battle.actions.useMove('tackle', t, { target: p });
 				assert(!p.volatiles.iceaegis);

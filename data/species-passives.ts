@@ -148,6 +148,7 @@ ThematicPassiveIds.add('owntempo');
 for (const id of DancerPassiveForms)
 	SpeciesPassives[id] = Object.freeze([...(SpeciesPassives[id] || []), 'owntempo']);
 export const RelicArmorPassiveForms = [
+	'dracozolt', 'arctozolt', 'dracovish', 'arctovish',
 	'laprasaevian',
 	'omastar',
 	'kabutops',
@@ -234,7 +235,6 @@ export const RegionalPassiveGroups = {
 		'azumarill',
 		'lumineon',
 		'floatzel',
-		'dracovish',
 	],
 	analytic: ['slowbro', 'starmie', 'slowking', 'magnezone', 'porygonz', 'metagross'],
 	solidrock: ['golem'],
@@ -423,8 +423,6 @@ export const RegionalPassiveGroups = {
 		'obstagoon',
 		'mrrime',
 		'morpeko',
-		'arctozolt',
-		'arctovish',
 		'darmanitangalar',
 		'aegislashblade',
 		'darmanitanzen',
@@ -439,7 +437,6 @@ export const RegionalPassiveGroups = {
 		'manectricmega',
 		'togedemaru',
 		'boltund',
-		'dracozolt',
 		'pawmot',
 	],
 	sweetveil: [
@@ -916,8 +913,8 @@ for (const id of ['rivalresolve', 'counterclaw', 'rivalmalice', 'mycelialbond', 
 	ThematicPassiveIds.add(id);
 SpeciesPassives.klinklang = Object.freeze(['aimassist']);
 ThematicPassiveIds.add('aimassist');
-for (const id of ['haxorus', 'haxorusmega']) SpeciesPassives[id] = Object.freeze(['twinfang']);
-ThematicPassiveIds.add('twinfang');
+for (const id of ['haxorus', 'haxorusmega']) SpeciesPassives[id] = Object.freeze(['twincrests']);
+ThematicPassiveIds.add('twincrests');
 SpeciesPassives.gorebyss = Object.freeze(['pixilate']);
 SpeciesPassives.huntail = Object.freeze(['duskilate']);
 ThematicPassiveIds.add('pixilate');
@@ -1136,7 +1133,7 @@ ThematicPassiveIds.add('prankster');
 SpeciesPassives.krookodile = Object.freeze(['controlledfury']);
 SpeciesPassives.annihilape = Object.freeze(['controlledfury']);
 
-// Approved Rivalry passives; Mega Haxorus retains its separate Twin Fang passive.
+// Approved Rivalry passives; Mega Haxorus retains its separate Twin Crests passive.
 for (const id of [
 	'beautifly',
 	'dustox',
@@ -1341,7 +1338,7 @@ for (const [id, passive] of Object.entries(revisedPassives)) {
 	ThematicPassiveIds.add(passive);
 }
 for (const [id, passive] of Object.entries({
-	abysseon: 'misalignedstars', divineon: 'misalignedstars',
+	abysseon: 'unnerve', divineon: 'shielddust', gothorita: 'emptylibrary',
 	vigoroth: 'vitalspirit', farfetchd: 'leekguard', bayleef: 'aromaveil', wartortle: 'hydration',
 	grovyle: 'limber', dewott: 'hypercutter',
 	drampa: 'kindredfury', gigalith: 'mineralheart', grapploct: 'abyssalgrip', toucannon: 'siegebeak',

@@ -181,10 +181,10 @@ describe('Final approved Predator Aura Precision and Entrenched designs', () => 
 		assert.deepEqual(p.getPassives(), ['synchronize']);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
 	});
-	it('Haxorus retains Raging Overlord and Twin Fang without the old Entrenched phazing immunity', () => {
-		const [p, q] = setup('Haxorus-Mega', 'Raging Overlord', 'No Ability');
-		assert.deepEqual(p.getPassives(), ['twinfang']);
-		assert(p.hasAbility('moldbreaker') && p.hasAbility('ragingstorm') && p.hasAbility('supremeoverlord'));
+	it('Haxorus retains Hegemon\'s Will and Twin Crests without the old Entrenched phazing immunity', () => {
+		const [p, q] = setup('Haxorus-Mega', "Hegemon's Will", 'No Ability');
+		assert.deepEqual(p.getPassives(), ['twincrests']);
+		assert(p.hasAbility('moldbreaker') && p.hasAbility('ragingstorm') && p.hasAbility('unnerve') && p.hasAbility('crimsonresolve'));
 		assert(!p.hasAbility('battlearmor'));
 		assert.equal(battle.runEvent('DragOut', p, q, Dex.moves.get('roar')), true);
 		assert.equal(battle.runEvent('DragOut', p, q, Dex.items.get('redcard')), true);
@@ -202,7 +202,7 @@ describe('Final design calculator and voluntary pivot checks', () => {
 		battle = null;
 	});
 	it('Haxorus can pivot voluntarily with U-turn', () => {
-		const [p] = setup('Haxorus-Mega', 'Raging Overlord', 'No Ability');
+		const [p] = setup('Haxorus-Mega', "Hegemon's Will", 'No Ability');
 		battle.makeChoices('move uturn', 'move splash');
 		assert.equal(battle.requestState, 'switch');
 		battle.makeChoices('switch 2');

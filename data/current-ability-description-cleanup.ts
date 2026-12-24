@@ -40,7 +40,7 @@ export const CurrentAbilityDescriptionCleanup = {
 		"desc": "Minior changes to Meteor above half HP and its original core at half HP or below, on entry and at turn end. Meteor form blocks major status and Yawn. Has Crumbling Shell: physical hits place Stealth Rock on the attacker’s side (opposing side for allied hits), except on Water Surface, Underwater, Murkwater Surface or Swamp.",
 	},
 	"primevalhunt": {
-		"shortDesc": "Skill Link + Steadfast.",
-		"desc": "Multi-hit moves use their maximum hit count, gain 1.5x power and check accuracy once. Flinching raises Speed by one stage but still prevents acting. Electric Terrain entry raises Speed by one stage. Ashen Beach accuracy checks succeed unless the target has Unnerve..",
+		"shortDesc": "Skill Link + Steadfast. The last hit of a multihit move lowers Defense by 1.",
+		"desc": "Multi-hit moves use their maximum hit count, gain 1.5x power and check accuracy once. The last hit lowers the foe’s Defense by one stage. Flinching raises Speed by one stage but still prevents acting. Electric Terrain entry raises Speed by one stage. Ashen Beach accuracy checks succeed unless the target has Unnerve.",
 	},
 };

@@ -65,7 +65,7 @@ describe('Banette Frisk follows its species passive', () => {
 	}
 	it('does not put Frisk back into selected composites', () => {
 		const p = setup('cursedkeepsake');
-		for (const id of ['patchworkheart', 'curseddoll', 'cursedmarionette', 'cursedarmament']) {
+		for (const id of ['patchworkheart', 'bloodstainedsmile', 'cursedmarionette', 'cursedarmament']) {
 			const users = battle.dex.species.all().filter(s => Object.values(s.abilities).some(a => battle.dex.toID(a) === id));
 			assert(users.length, id);
 			assert(!(AbilityComponents[id] || []).includes('frisk'), id);

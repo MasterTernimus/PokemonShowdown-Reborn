@@ -154,23 +154,35 @@ describe('Eeveelution event abilities', () => {
 		assert(q.hp < q.maxhp, 'Normal attack should hit Ghost');
 	});
 
-	for (const [ability, form] of [['Sinister Blaze', 'abysseon'], ['Ascendance', 'divineon']]) {
-		it(ability + ' grants Misaligned Stars on evolution and heals on successive repeat attacks', () => {
+	for (const [ability, form, passive] of [
+		['Sinister Blaze', 'abysseon', 'unnerve'], ['Ascendance', 'divineon', 'shielddust'],
+	]) {
+		it(ability + ' grants ' + passive + ' on evolution without healing on repeat attacks', () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 				[{ species: 'Eevee-Starter', ability, moves: ['splash'] }],
-				[{ species: 'Mew', ability: 'No Ability', moves: ['watergun'] }],
+				[{ species: 'Mew', ability: 'No Ability', item: 'Sitrus Berry', moves: ['watergun', 'acidspray'] }],
 			]);
 			battle.makeChoices();
 			const p = battle.p1.active[0], q = battle.p2.active[0];
 			assert.equal(p.species.id, form);
-			assert.deepEqual(p.getPassives(), ['misalignedstars']);
+			assert.deepEqual(p.getPassives(), [passive]);
+			assert.equal(p.boosts.atk, 0);
+			assert.equal(p.boosts.spa, 0);
+			if (form === 'abysseon') {
+				q.hp = 1;
+				assert.equal(q.eatItem(), false);
+				assert.equal(q.item, 'sitrusberry');
+			} else {
+				battle.actions.useMove('acidspray', q, { target: p });
+				assert.equal(p.boosts.spd, 0);
+			}
 			p.hp = p.maxhp = p.baseMaxhp = 4000;
 			p.hp = 500;
-			for (let i = 0; i < 4; i++) {
+			for (let i = 0; i < 3; i++) {
 				const before = p.hp;
 				battle.turn++;
 				battle.actions.useMove('watergun', q, { target: p });
-				assert(i > 0 ? p.hp > before : p.hp < before);
+				assert(p.hp < before);
 			}
 		});
 	}

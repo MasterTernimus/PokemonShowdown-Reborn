@@ -76,7 +76,7 @@ export const ApprovedMovepoolCuts: Record<string, readonly string[]> = {
 	gliscor: ['direclaw', 'toxicthread', 'desertsmark'],
 	goodra: ['dragondance'],
 	goodrahisui: ['dragondance'],
-	gothitelle: ['freezingglare', 'magicpowder'],
+	gothitelle: ['freezingglare', 'magicpowder', 'dazzlinggleam', 'lifedew', 'teleport'],
 	grapploct: ['matblock', 'surgingstrikes'],
 	haxorus: ['mightycleave', 'psyblade'],
 	heliolisk: ['hurricane', 'mysticalfire', 'seedbomb', 'snipeshot'],
@@ -212,6 +212,7 @@ const restoredBronzongMoves = [
 ];
 
 export const ApprovedMoveGrants: Record<string, readonly string[]> = {
+	gothorita: ['dazzlinggleam', 'lifedew', 'teleport'],
 	typhlosion: ['voltswitch'],
 	haxorus: ['sacredsword'], bronzong: restoredBronzongMoves, bronzongrejuv: restoredBronzongMoves,
 	beedrill: ['quicksilverspear'], empoleon: ['quicksilverspear'], excadrill: ['quicksilverspear'],

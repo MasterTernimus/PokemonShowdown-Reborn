@@ -870,6 +870,7 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 	extend(abilities.sirius, smile); // Whiplash already supplies Super Luck.
 	abilities.bloodstainedsmile = { ...smile, onModifyCritRatio: abilities.superluck.onModifyCritRatio };
 	extend(abilities.omenedge, abilities.bloodstainedsmile);
+	extend(abilities.cursedarmament, abilities.bloodstainedsmile);
 	abilities.witchbeasttamer = { ...tamer };
 	extend(abilities.witchbeasttamer, abilities.unnerve);
 	extend(abilities.froststalker, abilities.witchbeasttamer);
@@ -901,6 +902,11 @@ export function installPrideAbilities(abilities: AbilityDataTable) {
 }
 
 export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
+	const armament = entries.cursedarmament;
+	if (armament?.shortDesc && !armament.shortDesc.includes('Bloodstained Smile')) {
+		armament.shortDesc = 'Bloodstained Smile + Misaligned Stars. Ghost/Steel hits steal PP to charge the next hit.';
+		armament.desc = [armament.desc, PrideText.bloodstainedsmile.desc].filter(Boolean).join(' ');
+	}
 	for (const [id, short, detail] of [
 		['divineintervention', 'Vital Signs + False Salvation + Regenerator + False Memories.',
 			'Boosts healing by 30%. Once per teammate, surviving a foe’s hit at half HP or less cures status and restores ¼ HP.'],

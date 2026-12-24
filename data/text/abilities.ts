@@ -849,9 +849,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	ascendance: {
 		name: 'Ascendance',
-		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, this Pokemon's Attack and Special Attack are raised by 2 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
+		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, this Pokemon's Attack and Special Attack are raised by 1 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
 		shortDesc:
-			'All attacks get STAB and bypass type immunities. Holy entry gives +2 Attack and Sp. Atk.',
+			'All attacks get STAB and bypass type immunities. Holy entry gives +1 Attack and Sp. Atk.',
 	},
 	hisuianresolve: {
 		name: 'Hisuian Resolve',
@@ -1134,9 +1134,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	apexbond: {
 		name: 'Apex Bond',
-		desc: "Battle Bond's shared effects plus Supreme Overlord and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
+		desc: "Battle Bond's shared effects plus Crimson Resolve and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier.",
 		shortDesc:
-			'Dual Chop never misses and always critical. Supreme Overlord caps at 5 effective faints (1.5x power).',
+			'Dual Chop never misses and always critical. Crimson Resolve caps at 5 effective faints (1.5x power).',
 	},
 	sacredbond: {
 		name: 'Sacred Bond',
@@ -1455,7 +1455,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	relicarmor: {
 		name: 'Relic Armor',
-		desc: "On entry on Desert, Fairy Tale, Cave, Crystal Cavern, New World or Volcanic, gains +1 Defense and Sp. Def. Only on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater Surface, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon's Den, Crystal Cavern and Dark Crystal Cavern, Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness. Other type weaknesses, resistances and immunities remain. Auras do not enable this protection. Takes 10% less attack damage; does not prevent critical hits. Immune to sandstorm and hail damage. After a foe lowers its stats, gains +1 Defense and Sp. Def. Lapras-Aevian gains Ice typing in hail or snow and on Icy, Snowy Mountain and Cold Eclipse.",
+		desc: "On entry on Desert, Fairy Tale, Cave, Crystal Cavern, New World or Volcanic, gains +1 Defense and Sp. Def. Only on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater Surface, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon's Den, Crystal Cavern and Dark Crystal Cavern, Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness. Other type weaknesses, resistances and immunities remain. Auras do not enable this protection. Takes 10% less attack damage; does not prevent critical hits. Immune to sandstorm and hail damage. After a foe lowers its stats, gains +1 Defense and Sp. Def. As a passive, makes Ancient Power adaptive. Lapras-Aevian gains Ice typing in hail or snow and on Icy, Snowy Mountain and Cold Eclipse.",
 		shortDesc:
 			'10% less damage; Rock-typing weakness protection on specified fields; defensive boosts.',
 	},
@@ -1534,11 +1534,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: 'Neutralizing Gas suppresses this ability. This Pokemon has Mold Breaker. Its attacks ignore Reflect, Light Screen, Aurora Veil, and defensive stat boosts. If this Pokemon gets a KO, it damages remaining foes for 60% of the last damage in multi battles. Magic Guard users do not take this damage.',
 		shortDesc: 'Mold Breaker; attacks ignore screens/defensive boosts; KO splash.',
 	},
-	ragingoverlord: {
-		name: 'Raging Overlord',
-		desc: 'Moves ignore bypassable opposing abilities. Attacks bypass screens and defensive stat stages and gain +1 critical-hit stage. Takes half damage from priority attacks. Immune to hail damage. Move KOs damage remaining foes by 60% of the last damage dealt. Magic Guard prevents this splash damage. Cannot be suppressed. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
+	hegemonswill: {
+		name: "Hegemon's Will",
+		desc: 'Raging Storm + Unnerve + Crimson Resolve. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP and clear stat drops once.',
 		shortDesc:
-			'Ignores abilities/screens/defensive stages; KO splash damage; fallen allies grant bonuses. Supreme Overlord caps at 5 effective faints (1.5x power).',
+			'Raging Storm + Unnerve + Crimson Resolve.',
 	},
 	vanguard: {
 		name: 'Vanguard',
@@ -1583,14 +1583,14 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	tyrantdomain: {
 		name: 'Tyrant Domain',
-		desc: "On entry, summons sandstorm for 5 turns, or 8 with Smooth Rock. Prevents critical hits and takes 20% less attack damage. Its Rock typing adds no Fighting, Ground, Steel, Water or Grass weakness. Immune to sandstorm and hail damage. Gains +1 Defense and Sp. Def when a foe lowers its stats, and on entry on Desert, Fairy Tale, Cave, Crystal Cavern, New World or Volcanic. Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Heals 1/16 max HP each turn. On fainting, creates Dragon's Den for 5 turns. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
+		desc: "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
 		shortDesc:
-			'Summons sand; Rock/critical-hit protection; 20% less damage; fallen allies boost power; heals each turn. Supreme Overlord caps at 5 effective faints (1.5x power).',
+			'Relic Crown + Crimson Resolve + Strong Jaw. On fainting, grants its replacement +1 Attack once.',
 	},
 	auroradomain: {
 		name: 'Aurora Domain',
-		desc: 'Snow Warning + Relic Armor + Refrigerate + Self Sufficient. Does not set Aurora Veil on entry; Aurora Veil can still be used manually. On faint, sets Fairy Tale and refreshes Aurora Veil for 5 turns. Shows "The Aurora will persist".',
-		shortDesc: 'Snow Warning + Relic Armor + Refrigerate + Self Sufficient; Veil on faint.',
+		desc: 'Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil.',
+		shortDesc: 'Relic Veil + Refrigerate + Frozen Promise. Fainting grants five turns of Aurora Veil.',
 	},
 	royalscales: {
 		name: 'Royal Scales',
@@ -3000,8 +3000,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	relicbeam: {
 		name: 'Relic Beam',
-		desc: "This Pokemon's Sp. Atk becomes equal to its Defense, and Special Attack stat stages use Defense stages instead. Beam moves and moves boosted by Mega Launcher have 1.5x power.",
-		shortDesc: 'SpA equals Defense using Def stages; beam/Mega Launcher moves have 1.5x power.',
+		desc: "This Pokemon's Sp. Atk becomes equal to its Defense, and Special Attack stat stages use Defense stages instead. Beam moves and moves boosted by Mega Launcher have 1.3x power.",
+		shortDesc: 'SpA equals Defense using Def stages; beam/Mega Launcher moves have 1.3x power.',
 	},
 	overgrow: {
 		name: 'Overgrow',
@@ -4068,11 +4068,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 
 		start: '  A supersweet aroma is wafting from the syrup covering [POKEMON]!',
 	},
-	supremeoverlord: {
-		name: 'Supreme Overlord',
-		desc: 'Each fainted ally adds 10% move damage; in Free-for-All, allies count twice. At 2+ fallen allies it gains Infiltrator; 4+, flinch immunity from Inner Focus; 5+, indirect-damage immunity and a one-time +1 Attack and Sp. Atk. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.',
+	crimsonresolve: {
+		name: 'Crimson Resolve',
+		desc: 'Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle and clear negative stat stages.',
 		shortDesc:
-			'Fallen allies add 10% damage each; 2+ Infiltrator, 4+ Inner Focus. Supreme Overlord caps at 5 effective faints (1.5x power).',
+			'+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% and clear stat drops once.',
 	},
 	blackfang: {
 		name: 'Black Fang',
@@ -5136,8 +5136,8 @@ Object.assign(AbilitiesText, {
 	},
 	primevalhunt: {
 		name: 'Primeval Hunt',
-		desc: 'Full Skill Link and Battle Armor. The final scheduled hit of a move with at least three hits is a guaranteed critical hit unless critical-hit immunity prevents it. Earlier hits retain normal critical chances; interruption does not promote an earlier hit.',
-		shortDesc: 'Skill Link + Battle Armor; final scheduled hit of 3+ hit moves critically hits.',
+		desc: 'Multi-hit moves use their maximum hit count, gain 1.5x power and check accuracy once. The last hit lowers the foe’s Defense by one stage. Flinching raises Speed by one stage but still prevents acting. Electric Terrain entry raises Speed by one stage. Ashen Beach accuracy checks succeed unless the target has Unnerve.',
+		shortDesc: 'Skill Link + Steadfast. The last hit of a multihit move lowers Defense by 1.',
 	},
 	rimebreaker: {
 		name: 'Rimebreaker',
@@ -6172,7 +6172,7 @@ for (const [id, shortDesc, extra] of [
 		'With Sticky Web known, the first enemy attack before setting it deals 25% less. Setting a fresh web heals 1/8 HP once per entry.'],
 	['miragedrift', 'Overcoat. Sand heals 1/8, boosts Ground by 30% and lets U-turn or Flip Turn clear hazards.',
 		'Once per entry in sand, damaging a foe with U-turn or Flip Turn clears hazards on the user’s side.'],
-	['relicbeam', 'Defense replaces Sp. Atk. Beams, pulses and bullets gain 50%. Longer screens and defensive Rapid Spin.',
+	['relicbeam', 'Defense replaces Sp. Atk. Beams, pulses and bullets gain 30%. Longer screens and defensive Rapid Spin.',
 		'Screens last six turns, or eight with Light Clay. Successful Rapid Spin clears Defense and Sp. Def drops.'],
 	['toxicsignature', 'Poison hits set Toxic Spikes. First placement cuts the next attack by 20%. Unnerve.',
 		'The first layer placed this way each entry reduces the next enemy attack by 20%.'],
@@ -6202,3 +6202,6 @@ AbilitiesText.pollenengine.desc =
 AbilitiesText.staticreserve.shortDesc = 'Static. First paralysis caused by Static or a move each entry grants Charge.';
 AbilitiesText.staticreserve.desc =
 	AbilitiesText.staticreserve.desc?.replace('with Static grants', 'with Static or a move grants');
+
+import { fossilText } from '../fossil-text';
+Object.assign(AbilitiesText, fossilText);

@@ -68,7 +68,7 @@ describe('Primeval Hunt Steadfast component', () => {
 		const [p, q] = setup('Armaldo');
 		assert.deepEqual(p.getPassives(), ['relicarmor']);
 		assert.deepEqual(Dex.species.get('armaldo').abilities, {
-			0: 'Abyssal Claws',
+			0: 'Relic Claw',
 			1: 'Swift Swim',
 			H: 'Primeval Hunt',
 		});

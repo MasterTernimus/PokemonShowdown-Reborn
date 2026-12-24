@@ -183,6 +183,7 @@ describe('Mega signatures for Heatran through Breloom', () => {
 	it('Polar Prism needs a hit on Water, uses a fixed three-turn Mist even in hail, and rearms on entry', () => {
 		const { user, foe } = start('aurorusmega');
 		battle.field.setWeather('hail', user);
+		assert(user.side.removeSideCondition('mist'));
 		use('freezedry', user, foe);
 		assert(!user.side.sideConditions.mist);
 		foe.setType('Water');
@@ -200,6 +201,7 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		battle.actions.runSwitch(bench);
 		battle.actions.switchIn(user, 0);
 		battle.actions.runSwitch(user);
+		assert(user.side.removeSideCondition('mist'));
 		use('freezedry', user, foe);
 		assert.equal(user.side.sideConditions.mist.duration, 3);
 	});
@@ -227,7 +229,7 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		const move = use('dragonclaw', user, foe);
 		user.setAbility('Tyrant Domain');
 		assert.equal(battle.field.weather, 'sandstorm');
-		assert(user.hasAbility('tyrantstream') && user.hasAbility('sandstream') && user.hasAbility('supremeoverlord'));
+		assert(user.hasAbility('reliccrown') && user.hasAbility('strongjaw') && user.hasAbility('sandstream') && user.hasAbility('crimsonresolve'));
 		assert.equal(battle.runEvent('BasePower', user, foe, move, 100), 150);
 		assert.equal(battle.runEvent('BasePower', user, foe, Dex.getActiveMove('dragonclaw'), 100), 100);
 		user.side.totalFainted = 2;
@@ -241,11 +243,11 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		assert.equal(domainPower, battle.modify(fieldPower, 1.5));
 	});
 
-	it('Aurora Domain supplies Aurora Current’s Electric and weather bonuses alongside Refrigerate', () => {
+	it('Aurora Domain supplies Relic Veil’s Electric and Mist bonuses alongside Refrigerate', () => {
 		const { user, foe } = start('aurorusmega');
 		user.setAbility('Aurora Domain');
 		assert.equal(battle.field.weather, 'hail');
-		assert(user.hasAbility('auroracurrent') && user.hasAbility('snowwarning') && user.hasAbility('refrigerate'));
+		assert(user.hasAbility('relicveil') && user.side.sideConditions.mist && user.hasAbility('snowwarning') && user.hasAbility('refrigerate'));
 		const electric = Dex.getActiveMove('thunder');
 		battle.runEvent('ModifyMove', user, foe, electric, electric);
 		assert.equal(electric.accuracy, true);
@@ -256,7 +258,7 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		const defenses = () => ['ModifyDef', 'ModifySpD'].map(event => battle.runEvent(event, user, foe, electric, 100));
 		const protectedInHail = defenses();
 		user.setAbility('No Ability');
-		assert.deepEqual(protectedInHail, defenses().map(value => battle.modify(value, 1.5)));
+		assert.deepEqual(protectedInHail, defenses());
 		user.setAbility('Aurora Domain');
 		battle.field.clearWeather();
 		const clear = defenses();

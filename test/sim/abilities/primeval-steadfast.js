@@ -80,7 +80,7 @@ describe('Primeval Hunt approved Steadfast replacement', () => {
 	});
 	it('publishes the new composite without Own Tempo claims', () => {
 		const a = Dex.abilities.get('primevalhunt');
-		assert.equal(a.shortDesc, 'Skill Link + Steadfast.');
+		assert.equal(a.shortDesc, 'Skill Link + Steadfast. The last hit of a multihit move lowers Defense by 1.');
 		assert(!a.onTryBoost);
 		assert(!a.onTryAddVolatile);
 	});

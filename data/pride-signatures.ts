@@ -33,6 +33,7 @@ export const PrideSignatures = {
 	houndoommega: { ...fire, ability: 'hellfireeclipse' }, houndoomvoidmega: { ...fire, ability: 'hellfireeclipse' },
 	chandelure: fire, chandeluremega: { ...fire, ability: 'soulcremation' },
 	kricketune: slice, lurantis: slice, kabutops: slice, banette: slice, seviper: slice, absol: slice,
+	banettemegaz: { ...slice, ability: 'cursedarmament' },
 	sevipermega: { ...slice, ability: 'sirius' }, absolmegaz: { ...slice, ability: 'omenedge' },
 	weavile: pack, weavilemega: { ...pack, ability: 'froststalker' },
 	raticate: pack, thievul: pack, honchkrow: pack, persianalola: pack, vespiquen: pack,

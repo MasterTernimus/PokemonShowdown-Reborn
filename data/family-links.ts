@@ -2,7 +2,7 @@
 const roles: Record<string, string> = {
 	falsememories: 'healer', divineintervention: 'healer', predestinedend: 'oracle', astralwitchcraft: 'oracle',
 	merchantofdeath: 'merchant', worldinashes: 'pride', soulcremation: 'pride', hellfireeclipse: 'pride',
-	bloodstainedsmile: 'smile', sirius: 'smile', omenedge: 'smile', witchbeasttamer: 'tamer', froststalker: 'tamer',
+	bloodstainedsmile: 'smile', cursedarmament: 'smile', sirius: 'smile', omenedge: 'smile', witchbeasttamer: 'tamer', froststalker: 'tamer',
 };
 export function role(p: Pokemon | string) {
 	return roles[typeof p === 'string' ? p : p.ability];

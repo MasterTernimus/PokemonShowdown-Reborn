@@ -34,7 +34,7 @@ describe('Tyrantrum-Mega', () => {
 		assert.species(tyrantrum, 'Tyrantrum-Mega');
 		assert.deepEqual(tyrantrum.getPassives(), ['relicarmor']);
 		assert(tyrantrum.hasAbilityOrPassive('relicarmor'));
-		assert(tyrantrum.hasAbility('supremeoverlord'));
+		assert(tyrantrum.hasAbility('crimsonresolve'));
 		assert(tyrantrum.hasAbility('sandstream'));
 		assert.equal(battle.field.weather, 'sandstorm');
 		assert.equal(battle.field.terrain, '', 'entry must not create Fairy Tale');

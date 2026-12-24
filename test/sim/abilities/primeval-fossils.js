@@ -21,8 +21,8 @@ describe('Primeval fossil pair', () => {
 	it('updates only the intended evolved species slots, stats and typing', () => {
 		const rampardos = Dex.species.get('Rampardos'), bastiodon = Dex.species.get('Bastiodon');
 		assert.deepEqual(rampardos.types, ['Rock', 'Steel']);
-		assert.deepEqual(rampardos.abilities, { 0: 'Intrepid Sword', 1: 'Mold Breaker', H: 'Primeval Skull' });
-		assert.deepEqual(bastiodon.abilities, { 0: 'Dauntless Shield', 1: 'Rampart Watch', H: 'Primeval Shield', S: 'Hold the Line' });
+		assert.deepEqual(rampardos.abilities, { 0: 'Relic Impact', 1: 'Mold Breaker', H: 'Primeval Skull' });
+		assert.deepEqual(bastiodon.abilities, { 0: 'Relic Wall', 1: 'Rampart Watch', H: 'Primeval Shield', S: 'Hold the Line' });
 		assert.deepEqual(bastiodon.baseStats, { hp: 80, atk: 65, def: 168, spa: 49, spd: 138, spe: 30 });
 		assert.equal(rampardos.bst, 520); assert.equal(bastiodon.bst, 530);
 		assert.deepEqual(rampardos.passives, ['relicarmor']); assert.deepEqual(bastiodon.passives, ['relicarmor']);

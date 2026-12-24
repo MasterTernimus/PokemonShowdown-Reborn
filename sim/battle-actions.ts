@@ -2112,7 +2112,7 @@ export class BattleActions {
 		if (
 			move.angeFlower ||
 			(move as any).mycelialBond ||
-			(move as any).twinFang
+			(move as any).twinCrests
 		)
 			return null;
 		if (hit > targetHits || move.multihitType === 'starboxer') return null;
@@ -2610,7 +2610,7 @@ export class BattleActions {
 		// Split-hit abilities split damage, not Armor Cannon's self-drop or other self effects.
 		if (
 			((move as any).mycelialBond ||
-				(move as any).twinFang) &&
+				(move as any).twinCrests) &&
 				move.hit > 1
 		)
 			return;
@@ -2645,7 +2645,7 @@ export class BattleActions {
 		if (move.angeFlower && move.hit > 1) return;
 		if (!moveData.secondaries) return;
 		if (
-			((move as any).mycelialBond || (move as any).twinFang) &&
+			((move as any).mycelialBond || (move as any).twinCrests) &&
 			move.hit > 1
 		)
 			return;
@@ -3453,7 +3453,9 @@ export class BattleActions {
 		let ffaFollowUpAttack = false;
 		if (move.angeFlower && move.hit > 1) baseDamage = this.battle.modify(baseDamage, 0.25);
 		if ((move as any).mycelialBond && move.hit > 1) baseDamage = this.battle.modify(baseDamage, 0.25);
-		if ((move as any).twinFang && move.hit > 1) baseDamage = this.battle.modify(baseDamage, 0.3);
+		if ((move as any).twinCrests && move.hit > 1) {
+			baseDamage = this.battle.modify(baseDamage, pokemon.hp * 2 <= pokemon.maxhp ? 0.3 : 0.2);
+		}
 		if (move.spreadHit) {
 			// multi-target modifier (doubles only)
 			let spreadModifier = this.battle.gameType === 'freeforall' ? 0.5 : 0.75;

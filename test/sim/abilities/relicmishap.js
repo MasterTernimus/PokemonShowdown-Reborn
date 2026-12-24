@@ -55,7 +55,7 @@ describe('Relic Mishap', () => {
 		}
 	}
 
-	it('should boost Sp. Def in Sand and Defense in Hail', () => {
+	it('adds no extra weather defense multipliers', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Dracovish', ability: 'relicmishap', moves: ['splash'] },
 		], [
@@ -68,14 +68,14 @@ describe('Relic Mishap', () => {
 
 		battle.field.setWeather('sandstorm');
 		assert.equal(dracovish.getStat('def'), baseDef);
-		assert.equal(dracovish.getStat('spd'), battle.modify(baseSpD, 1.5));
+		assert.equal(dracovish.getStat('spd'), baseSpD);
 
 		battle.field.setWeather('hail');
-		assert.equal(dracovish.getStat('def'), battle.modify(baseDef, 1.5));
+		assert.equal(dracovish.getStat('def'), baseDef);
 		assert.equal(dracovish.getStat('spd'), baseSpD);
 	});
 
-	it('should heal 1/16 and ignore both Sandstorm and Hail damage', () => {
+	it('ignores both Sandstorm and Hail damage without passive recovery', () => {
 		for (const weather of ['sandstorm', 'hail']) {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 				{ species: 'Dracovish', ability: 'relicmishap', moves: ['splash'] },
@@ -88,29 +88,22 @@ describe('Relic Mishap', () => {
 			const hp = dracovish.hp;
 			battle.field.setWeather(weather);
 			battle.makeChoices('move splash', 'move splash');
-			assert.equal(dracovish.hp - hp, Math.floor(dracovish.baseMaxhp / 16));
+			assert.equal(dracovish.hp - hp, 0);
 			battle.destroy();
 			battle = null;
 		}
 	});
 
-	it('should reduce damage from attacks by 10%', () => {
-		const damageTaken = ability => {
-			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
-				{ species: 'Dracovish', ability, moves: ['splash'] },
-			], [
-				{ species: 'Mew', ability: 'noguard', moves: ['pound'] },
-			]]);
-			battle.makeChoices('team 1', 'team 1');
-			const dracovish = battle.p1.active[0];
-			battle.makeChoices('move splash', 'move pound');
-			const healing = ability === 'relicmishap' ? Math.floor(dracovish.baseMaxhp / 16) : 0;
-			return dracovish.maxhp - dracovish.hp + healing;
-		};
-
-		const relicDamage = damageTaken('relicmishap');
-		battle.destroy();
-		const controlDamage = damageTaken('pressure');
-		assert(relicDamage < controlDamage);
+	it('gets exactly one 10% reduction from its Relic Armor passive', () => {
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
+			[{ species: 'Dracovish', ability: 'relicmishap', moves: ['splash'] }],
+			[{ species: 'Mew', ability: 'noguard', moves: ['pound'] }],
+		]);
+		battle.makeChoices('team 1', 'team 1');
+		const p = battle.p1.active[0], q = battle.p2.active[0];
+		const damage = () => battle.runEvent('ModifyDamage', q, p, battle.dex.getActiveMove('pound'), 100);
+		assert.equal(damage(), 90);
+		p.addVolatile('gastroacid', q);
+		assert.equal(damage(), 90);
 	});
 });

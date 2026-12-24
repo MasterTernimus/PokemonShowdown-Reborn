@@ -839,7 +839,10 @@ export const Aliases: import('../sim/dex').AliasesTable = {
 	regen: 'Regenerator',
 	stag: 'Shadow Tag',
 	sf: 'Sheer Force',
-	so: 'Supreme Overlord',
+	so: 'Crimson Resolve',
+	supremeoverlord: 'Crimson Resolve',
+	ragingoverlord: "Hegemon's Will",
+	twinfang: 'Twin Crests',
 	sor: 'Sword of Ruin',
 	tor: 'Tablets of Ruin',
 	tinted: 'Tinted Lens',
@@ -3036,7 +3039,7 @@ Aliases.arcanepilfer = 'Void Guile';
 Aliases.exaltedaether = 'skytyrant';
 Aliases.royalaegis = 'matriarchsvigil';
 
-Aliases.grapplingclaws = 'Abyssal Claws';
+Aliases.grapplingclaws = 'Relic Claw';
 
 Aliases.mudslap = 'Mud Barrage';
 

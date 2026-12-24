@@ -684,7 +684,7 @@ export class Pokemon {
 
 		// base stat
 		let stat = baseOverride ?? this.storedStats[statName];
-		if (statName === 'spa' && this.hasAbilityOrPassive('twinfang')) stat = this.storedStats.atk;
+		if (statName === 'spa' && this.hasAbilityOrPassive('twincrests')) stat = this.storedStats.atk;
 
 		// Wonder Room swaps defenses before calculating anything else
 		if ('wonderroom' in this.battle.field.pseudoWeather) {
@@ -721,7 +721,7 @@ export class Pokemon {
 
 		// base stat
 		let stat = this.storedStats[statName];
-		if (statName === 'spa' && this.hasAbilityOrPassive('twinfang')) stat = this.storedStats.atk;
+		if (statName === 'spa' && this.hasAbilityOrPassive('twincrests')) stat = this.storedStats.atk;
 
 		// Download ignores Wonder Room's effect, but this results in
 		// stat stages being calculated on the opposite defensive stat

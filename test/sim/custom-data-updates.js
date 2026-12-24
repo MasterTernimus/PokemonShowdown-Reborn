@@ -279,7 +279,7 @@ describe('Custom battle data updates', () => {
 		}
 	});
 
-	it('should split Haxorus-Mega from Haxorus and expose Raging Overlord', () => {
+	it('should split Haxorus-Mega from Haxorus and expose Hegemon\'s Will', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
 		const dex = battle.dex;
 		const haxorus = dex.species.get('Haxorus');
@@ -287,14 +287,14 @@ describe('Custom battle data updates', () => {
 		assert.deepEqual(haxorus.baseStats, { hp: 95, atk: 147, def: 90, spa: 50, spd: 91, spe: 97 });
 		assert.equal(haxorus.bst, 570);
 		assert.deepEqual(haxorus.otherFormes, ['Haxorus-Mega']);
-		assert.deepEqual(megaHaxorus.baseStats, { hp: 95, atk: 177, def: 131, spa: 60, spd: 110, spe: 97 });
-		assert.equal(megaHaxorus.bst, 670);
-		assert.deepEqual(megaHaxorus.abilities, { 0: 'Raging Overlord' });
+		assert.deepEqual(megaHaxorus.baseStats, { hp: 95, atk: 165, def: 120, spa: 60, spd: 103, spe: 97 });
+		assert.equal(megaHaxorus.bst, 640);
+		assert.deepEqual(megaHaxorus.abilities, { 0: "Hegemon's Will" });
 		assert.equal(megaHaxorus.forme, 'Mega');
 		assert.equal(megaHaxorus.battleOnly, 'Haxorus');
 		assert.equal(megaHaxorus.requiredItem, 'Haxorite');
 		assert.deepEqual(dex.items.get('Haxorite').megaStone, { Haxorus: 'Haxorus-Mega' });
-		assert.equal(dex.abilities.get('Raging Overlord').name, 'Raging Overlord');
+		assert.equal(dex.abilities.get("Hegemon's Will").name, "Hegemon's Will");
 	});
 
 	it('should let Perfect Foresight retain arbitrary copied ability effects', () => {

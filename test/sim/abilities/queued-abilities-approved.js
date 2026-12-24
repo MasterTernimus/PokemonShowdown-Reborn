@@ -27,20 +27,20 @@ function use(p, q, id = 'tackle', extra = {}) {
 	);
 	return battle.activeMove;
 }
-describe('Approved Abyssal Claws and Antlion Instinct', () => {
+describe('Approved Relic Claw and Antlion Instinct', () => {
 	afterEach(() => {
 		battle?.destroy();
 		battle = null;
 	});
 	it('keeps old Armaldo imports and untouched slots/passive', () => {
-		assert.equal(Dex.abilities.get('Grappling Claws').id, 'abyssalclaws');
-		assert.equal(Dex.species.get('Armaldo').abilities[0], 'Abyssal Claws');
+		assert.equal(Dex.abilities.get('Grappling Claws').id, 'relicclaw');
+		assert.equal(Dex.species.get('Armaldo').abilities[0], 'Relic Claw');
 		assert.equal(Dex.species.get('Armaldo').abilities[1], 'Swift Swim');
 		assert.equal(Dex.species.get('Armaldo').abilities.H, 'Primeval Hunt');
 		assert.deepEqual(Dex.species.get('Armaldo').passives, ['relicarmor']);
 	});
 	for (const [ability, type] of [
-		['Abyssal Claws', 'Water'],
+		['Relic Claw', 'Water'],
 		['Antlion Instinct', 'Bug'],
 	])
 		it(ability + ' ordinary non-stacking STAB', () => {
@@ -51,7 +51,7 @@ describe('Approved Abyssal Claws and Antlion Instinct', () => {
 			assert.equal(battle.runEvent('ModifySTAB', p, q, m, 1.5), 1.5);
 		});
 	for (const [ability, types] of [
-		['Abyssal Claws', ['Fire', 'Water', 'Ice', 'Steel']],
+		['Relic Claw', ['Fire', 'Water', 'Ice', 'Steel']],
 		['Antlion Instinct', ['Grass', 'Ground', 'Fighting']],
 	])
 		for (const type of types)
@@ -80,7 +80,7 @@ describe('Approved Abyssal Claws and Antlion Instinct', () => {
 		assert.equal(Dex.species.get('Flygon').abilities[0], 'Mirage Drift');
 	});
 	it('Tough Claws is once and old Grip is gone', () => {
-		const [p, q] = setup('Mew', 'Abyssal Claws');
+		const [p, q] = setup('Mew', 'Relic Claw');
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 130);
 		use(p, q);
 		assert.equal(q.boosts.spe, 0);

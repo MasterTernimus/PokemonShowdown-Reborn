@@ -438,7 +438,7 @@ describe('Composite ability cleanup', () => {
 			shadowcurrent: ['anticipation', 'infiltrator'],
 			calderacore: ['magmaarmor', 'solidrock'],
 			doublestrike: ['technician', 'skilllink'],
-			ragingoverlord: ['ragingstorm', 'supremeoverlord', 'moldbreaker'],
+			hegemonswill: ['ragingstorm', 'unnerve', 'crimsonresolve', 'moldbreaker'],
 			riotamp: ['galvanize', 'resonanceforce', 'voltabsorb'],
 			perfectstriker: ['striker', 'libero'],
 			mossarmor: ['stamina', 'naturalcure'],

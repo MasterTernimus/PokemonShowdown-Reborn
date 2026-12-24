@@ -221,8 +221,8 @@ export const AuditCleanupDescriptions: { [id: string]: { shortDesc: string, desc
 		desc: 'Above half HP, attacks ignore target abilities. At half HP or less, takes 25% less attack damage, cannot be critically hit, heals 1/16 maximum HP each turn, and halves Attack and Sp. Atk.',
 	},
 	primevalhunt: {
-		shortDesc: 'Skill Link + Steadfast.',
-		desc: 'Multi-hit moves use their maximum hit count, gain 1.5x power and check accuracy once. Flinching raises Speed by one stage but still prevents acting. Electric Terrain entry raises Speed by one stage. Ashen Beach accuracy checks succeed unless the target has Unnerve; Rocky Terrain adds no flinch damage.',
+		shortDesc: 'Skill Link + Steadfast. The last hit of a multihit move lowers Defense by 1.',
+		desc: 'Multi-hit moves use their maximum hit count, gain 1.5x power and check accuracy once. The last hit lowers the foe’s Defense by one stage. Flinching raises Speed by one stage but still prevents acting. Electric Terrain entry raises Speed by one stage. Ashen Beach accuracy checks succeed unless the target has Unnerve.',
 	},
 	doublestrike: {
 		shortDesc: 'Skill Link; moves at 60 effective BP or less gain 1.5x power.',

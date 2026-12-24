@@ -56,7 +56,12 @@ function history(side: Side) {
 	return team.revisions;
 }
 function path(p: Pokemon) {
-	return p.isActive && p.ignoringAbility() ? undefined : paths[p.ability];
+	if (paths[p.ability] && !(p.isActive && p.ignoringAbility())) return paths[p.ability];
+	// A passive path remains active even when the selected ability is suppressed.
+	return p.getPassives().includes('emptylibrary') ? 'emptylibrary' : undefined;
+}
+function pathAbility(p: Pokemon) {
+	return path(p) === 'emptylibrary' && !paths[p.ability] ? p.battle.dex.abilities.get('emptylibrary') : p.getAbility();
 }
 
 export const RevisionConditions: ConditionDataTable = {};
@@ -124,8 +129,8 @@ function setCount(side: Side, n: number) {
 
 function restore(p: Pokemon, user: Pokemon, fraction: number) {
 	const amount = Math.floor(p.baseMaxhp / fraction);
-	if (p.isActive) user.battle.heal(amount, p, user, user.getAbility());
-	else p.heal(amount, user, user.getAbility());
+	if (p.isActive) user.battle.heal(amount, p, user, pathAbility(user));
+	else p.heal(amount, user, pathAbility(user));
 }
 function earn(p: Pokemon, amount: number) {
 	const bank = history(p.side);
@@ -140,7 +145,7 @@ function earn(p: Pokemon, amount: number) {
 	}
 }
 export function revise(p: Pokemon, amount = 1) {
-	if (!p.hp || !paths[p.ability] || !path(p)) return;
+	if (!p.hp || !path(p)) return;
 	if (history(p.side).count >= 5 || p.m.revisionTurn === p.battle.turn) return;
 	p.m.revisionTurn = p.battle.turn;
 	earn(p, amount);
@@ -163,14 +168,14 @@ export function revisionSwitch(p: Pokemon) {
 		const stat = (Object.keys(p.boosts) as BoostID[]).find(k => p.boosts[k] < 0);
 		if (stat) {
 			p.boosts[stat]++;
-			p.battle.add('-setboost', p, stat, p.boosts[stat], '[from] ability: ' + p.getAbility().name);
+			p.battle.add('-setboost', p, stat, p.boosts[stat], '[from] ability: ' + pathAbility(p).name);
 		}
 	}
 	earn(p, 1);
 }
 
 export function failedAttempt(user: Pokemon, move: ActiveMove, target: Pokemon) {
-	if (paths[user.ability] && move.category !== 'Status' && !user.isAlly(target)) revise(user);
+	if (move.category !== 'Status' && !user.isAlly(target)) revise(user);
 }
 
 export function revisionFaint(fallen: Pokemon) {
@@ -260,7 +265,7 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 		if (user.side.addSideCondition('auroraveil', user)) user.side.sideConditions.auroraveil.duration = 4;
 		break;
 	case 'emptylibrary':
-		user.side.addSideCondition('luckychant', user, user.getAbility());
+		user.side.addSideCondition('luckychant', user, pathAbility(user));
 		for (const p of family(user)) if (p !== user) restore(p, user, 8);
 		break;
 	case 'witchscounsel':

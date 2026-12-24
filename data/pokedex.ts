@@ -3708,7 +3708,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Rock', 'Flying'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 80, atk: 135, def: 105, spa: 80, spd: 100, spe: 150 },
-		abilities: { 0: 'Apex Predator' },
+		abilities: { 0: 'Relic Apex' },
 		heightm: 2.1,
 		weightkg: 79,
 		color: 'Purple',
@@ -8117,7 +8117,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Water', 'Rock'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 100, atk: 105, def: 140, spa: 45, spd: 75, spe: 65 },
-		abilities: { 0: 'Brute Force', 1: 'Relic Armor', H: 'Water Veil' },
+		abilities: { 0: 'Brute Force', 1: 'Relic Armor', H: 'Relic Scale' },
 		heightm: 1,
 		weightkg: 23.4,
 		color: 'Gray',
@@ -9001,7 +9001,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Rock', 'Steel'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 87, atk: 165, def: 80, spa: 30, spd: 75, spe: 93 },
-		abilities: { 0: 'Intrepid Sword', 1: 'Relic Armor', H: 'Primeval Skull' },
+		abilities: { 0: 'Relic Impact', 1: 'Relic Armor', H: 'Primeval Skull' },
 		heightm: 1.6,
 		weightkg: 102.5,
 		color: 'Blue',
@@ -9028,7 +9028,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Rock', 'Steel'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 80, atk: 65, def: 168, spa: 49, spd: 138, spe: 30 },
-		abilities: { 0: 'Dauntless Shield', 1: 'Relic Armor', H: 'Primeval Shield' },
+		abilities: { 0: 'Relic Wall', 1: 'Relic Armor', H: 'Primeval Shield' },
 		heightm: 1.3,
 		weightkg: 149.5,
 		color: 'Gray',
@@ -9454,7 +9454,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Honchkrow',
 		types: ['Dark', 'Flying'],
 		baseStats: { hp: 100, atk: 125, def: 72, spa: 81, spd: 72, spe: 90 },
-		abilities: { 0: 'Pressure', 1: 'Void Command', H: 'Supreme Overlord' },
+		abilities: { 0: 'Pressure', 1: 'Void Command', H: 'Crimson Resolve' },
 		heightm: 0.9,
 		weightkg: 27.3,
 		color: 'Black',
@@ -9680,7 +9680,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Garchomp',
 		types: ['Dragon', 'Ground'],
 		baseStats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 },
-		abilities: { 0: 'Rough Skin', 1: 'Supreme Overlord', H: 'Battle Bond' },
+		abilities: { 0: 'Rough Skin', 1: 'Crimson Resolve', H: 'Battle Bond' },
 		heightm: 1.9,
 		weightkg: 95,
 		color: 'Blue',
@@ -12586,7 +12586,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Water', 'Rock'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 84, atk: 125, def: 145, spa: 70, spd: 80, spe: 26 },
-		abilities: { '0': 'Relic Armor', '1': 'Fossil Ram', H: 'Swift Swim' },
+		abilities: { '0': 'Relic Armor', '1': 'Relic Shell', H: 'Swift Swim' },
 		heightm: 1.2,
 		weightkg: 81,
 		color: 'Blue',
@@ -12613,7 +12613,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Rock', 'Flying'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 90, atk: 155, def: 85, spa: 115, spd: 85, spe: 110 },
-		abilities: { 0: 'Defeatist', 1: 'Relic Instinct', H: 'Fossil Frenzy' },
+		abilities: { 0: 'Defeatist', 1: 'Relic Instinct', H: 'Relic Fury' },
 		heightm: 1.4,
 		weightkg: 32,
 		color: 'Yellow',
@@ -12787,8 +12787,8 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Gothorita',
 		types: ['Psychic'],
 		genderRatio: { M: 0.25, F: 0.75 },
-		baseStats: { hp: 60, atk: 45, def: 70, spa: 75, spd: 85, spe: 55 },
-		abilities: { 0: 'Frisk', 1: 'Competitive', H: 'Shadow Tag' },
+		baseStats: { hp: 70, atk: 45, def: 75, spa: 95, spd: 90, spe: 55 },
+		abilities: { 0: 'Competitive', 1: 'Shadow Tag', H: 'Magic Guard' },
 		heightm: 0.7,
 		weightkg: 18,
 		color: 'Purple',
@@ -13443,7 +13443,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Haxorus',
 		types: ['Dragon', 'Steel'],
 		baseStats: { hp: 95, atk: 147, def: 90, spa: 50, spd: 91, spe: 97 },
-		abilities: { 0: 'Sharpness', 1: 'Raging Storm', H: 'Supreme Overlord' },
+		abilities: { 0: 'Sharpness', 1: 'Raging Storm', H: 'Crimson Resolve' },
 		heightm: 1.8,
 		weightkg: 105.5,
 		color: 'Yellow',
@@ -13459,8 +13459,8 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		baseSpecies: 'Haxorus',
 		forme: 'Mega',
 		types: ['Dragon', 'Steel'],
-		baseStats: { hp: 95, atk: 177, def: 131, spa: 60, spd: 110, spe: 97 },
-		abilities: { 0: 'Raging Overlord' },
+		baseStats: { hp: 95, atk: 165, def: 120, spa: 60, spd: 103, spe: 97 },
+		abilities: { 0: "Hegemon's Will" },
 		heightm: 1.8,
 		weightkg: 105.5,
 		color: 'Yellow',
@@ -15539,7 +15539,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Rock', 'Dragon'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 82, atk: 140, def: 120, spa: 45, spd: 73, spe: 80 },
-		abilities: { 0: 'Tyrant Stream', 1: 'Relic Armor', H: 'Supreme Overlord' },
+		abilities: { 0: 'Relic Crown', 1: 'Relic Armor', H: 'Crimson Resolve' },
 		heightm: 2.5,
 		weightkg: 270,
 		color: 'Red',
@@ -15586,7 +15586,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Rock', 'Ice'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 123, atk: 47, def: 85, spa: 120, spd: 105, spe: 60 },
-		abilities: { 0: 'Refrigerate', 1: 'Relic Armor', H: 'Aurora Current' },
+		abilities: { 0: 'Refrigerate', 1: 'Relic Armor', H: 'Relic Veil' },
 		heightm: 2.7,
 		weightkg: 225,
 		color: 'Blue',
@@ -17091,7 +17091,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Grass', 'Fairy'],
 		gender: 'F',
 		baseStats: { hp: 72, atk: 128, def: 108, spa: 72, spd: 108, spe: 98 },
-		abilities: { 0: 'Empress', 1: 'Supreme Overlord', H: 'Imperial Princess' },
+		abilities: { 0: 'Empress', 1: 'Crimson Resolve', H: 'Imperial Princess' },
 		heightm: 1.2,
 		weightkg: 21.4,
 		color: 'Purple',
@@ -19945,7 +19945,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Electric', 'Dragon'],
 		gender: 'N',
 		baseStats: { hp: 90, atk: 100, def: 90, spa: 80, spd: 70, spe: 75 },
-		abilities: { 0: 'Relic Mishap', 1: 'Hustle', H: 'Sand Rush' },
+		abilities: { 0: 'Relic Mishap', 1: 'Relic Surge', H: 'Sand Rush' },
 		heightm: 1.8,
 		weightkg: 190,
 		color: 'Green',
@@ -19957,7 +19957,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Electric', 'Ice'],
 		gender: 'N',
 		baseStats: { hp: 90, atk: 100, def: 90, spa: 90, spd: 80, spe: 55 },
-		abilities: { 0: 'Relic Mishap', 1: 'Static', H: 'Slush Rush' },
+		abilities: { 0: 'Relic Mishap', 1: 'Relic Chill', H: 'Slush Rush' },
 		heightm: 2.3,
 		weightkg: 150,
 		color: 'Blue',
@@ -19969,7 +19969,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Water', 'Dragon'],
 		gender: 'N',
 		baseStats: { hp: 90, atk: 90, def: 100, spa: 70, spd: 80, spe: 75 },
-		abilities: { 0: 'Relic Mishap', 1: 'Strong Jaw', H: 'Sand Rush' },
+		abilities: { 0: 'Relic Mishap', 1: 'Relic Fang', H: 'Sand Rush' },
 		heightm: 2.3,
 		weightkg: 215,
 		color: 'Green',
@@ -19981,7 +19981,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Water', 'Ice'],
 		gender: 'N',
 		baseStats: { hp: 90, atk: 90, def: 100, spa: 80, spd: 90, spe: 55 },
-		abilities: { 0: 'Relic Mishap', 1: 'Ice Body', H: 'Slush Rush' },
+		abilities: { 0: 'Relic Mishap', 1: 'Relic Floe', H: 'Slush Rush' },
 		heightm: 2,
 		weightkg: 175,
 		color: 'Blue',
@@ -20444,7 +20444,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Water', 'Ghost'],
 		gender: 'M',
 		baseStats: { hp: 120, atk: 112, def: 75, spa: 80, spd: 85, spe: 78 },
-		abilities: { 0: 'Noble Rider', 1: 'Supreme Overlord', H: 'Adaptability' },
+		abilities: { 0: 'Noble Rider', 1: 'Crimson Resolve', H: 'Adaptability' },
 		heightm: 3,
 		weightkg: 110,
 		color: 'Green',
@@ -20463,7 +20463,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Water', 'Ghost'],
 		gender: 'F',
 		baseStats: { hp: 120, atk: 80, def: 75, spa: 112, spd: 85, spe: 78 },
-		abilities: { 0: 'Noble Rider', 1: 'Supreme Overlord', H: 'Rapid Response' },
+		abilities: { 0: 'Noble Rider', 1: 'Crimson Resolve', H: 'Rapid Response' },
 		heightm: 3,
 		weightkg: 110,
 		color: 'Green',
@@ -24904,7 +24904,6 @@ Pokedex.castformwindy.abilities!['H'] = 'Climate Reserve';
 Pokedex.excadrill.abilities!['1'] = 'Tunnel Clearance';
 Pokedex.gigalith.abilities!['0'] = 'Crystal Bastion';
 Pokedex.sandaconda.abilities!['0'] = 'Buried Coil';
-Pokedex.arctozolt.abilities!['1'] = 'Static Reserve';
 Pokedex.pinsir.abilities!['0'] = 'Locking Grip';
 Pokedex.comfey.abilities!['0'] = 'Garland Gift';
 Pokedex.delibird.baseStats!.spe = 126;
@@ -25041,8 +25040,8 @@ Pokedex.ludicolo.abilities!['H'] = 'Rain Dish';
 Pokedex.laprasaevian.abilities!['H'] = 'Telepathy';
 Pokedex.omastar.abilities!['H'] = 'Compound Eyes';
 Pokedex.kabutops.abilities!['H'] = 'Moxie';
-Pokedex.aerodactyl.abilities!['H'] = 'Opportunist';
-Pokedex.cradily.abilities!['1'] = 'Harvest';
+Pokedex.aerodactyl.abilities!['H'] = 'Relic Wing';
+Pokedex.cradily.abilities!['1'] = 'Relic Root';
 Pokedex.relicanth.abilities!['1'] = 'Unaware';
 Pokedex.rampardos.abilities!['1'] = 'Mold Breaker';
 Pokedex.bastiodon.abilities!['1'] = 'Stalwart';
@@ -25235,7 +25234,7 @@ Pokedex.froslassaevian.abilities!['1'] = 'Dissonant Echo';
 Pokedex.trapinch.abilities = { 0: 'Burrow Ambush', 1: 'Hyper Cutter', H: 'Antlion Instinct' };
 for (const species of Object.values(Pokedex)) {
 	for (const slot of Object.keys(species.abilities || {})) {
-		if (species.abilities[slot] === 'Grappling Claws') species.abilities[slot] = 'Abyssal Claws';
+		if (species.abilities[slot] === 'Grappling Claws') species.abilities[slot] = 'Relic Claw';
 	}
 }
 
@@ -25325,8 +25324,8 @@ for (const id of [
 ])
 	if (Pokedex[id as ID]) Pokedex[id as ID].abilities = { ...Pokedex.alcremie.abilities };
 
-Pokedex.kabutops.abilities!.H = 'Blood Sickle';
-Pokedex.omastar.abilities!.H = 'Grasping Current';
+Pokedex.kabutops.abilities!.H = 'Relic Edge';
+Pokedex.omastar.abilities!.H = 'Relic Spiral';
 
 Pokedex.houndoom.abilities!['1'] = 'Infiltrator';
 
@@ -25903,7 +25902,7 @@ for (const [ability, ids] of Object.entries({
 	'Endless Pursuit': ['runerigus', 'spiritomb', 'clefable'],
 	'Hollow Hero': ['empoleon', 'talonflame', 'hitmontop'],
 	'Frozen Devotion': ['lapras', 'vanilluxe', 'miloticaevian'],
-	'Empty Library': ['gothorita', 'grumpig', 'meowsticf'],
+	'Empty Library': ['grumpig', 'meowsticf'],
 	'Broken Sanctuary': ['pangoro', 'ursaring'],
 	"Witch's Counsel": ['slowkinggalar'],
 	'Unconditional Love': ['marowak', 'marowakalola'],
@@ -25968,7 +25967,7 @@ for (const [id, species] of Object.entries(Pokedex)) {
 // Apply after event assignments and form copies so each form keeps its own other slots.
 const promotedEvents = {
 	0: [
-		'raichu', 'exploud', 'gothorita', 'meowsticf', 'crabominable', 'mimikyu',
+		'raichu', 'exploud', 'meowsticf', 'crabominable', 'mimikyu',
 		'mimikyubusted', 'guzzlord', 'drednaw', 'clefable', 'persian', 'marowak', 'hitmontop',
 		'miltank', 'altaria', 'absol', 'luxray', 'vespiquen', 'honchkrow', 'audino', 'leavanny',
 		'vanilluxe', 'stunfisk', 'chesnaught', 'corviknight', 'thievul', 'frosmoth', 'annihilape',
@@ -26131,7 +26130,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	aromatisse: { 1: 'Healer' },
 	audino: { 0: 'Healer' },
 	aurorus: { 1: 'Solid Rock' },
-	banette: { 0: 'Insomnia', 1: 'Infiltrator' },
 	beheeyem: { 0: 'Synchronize' },
 	bronzong: { 1: 'Heavy Metal' },
 	cinccino: { event: 'Loyal Attendant' },
@@ -26155,7 +26153,6 @@ const familyChoices: Record<string, FamilyChoices> = {
 	gliscoralt: { 1: 'Infiltrator' },
 	golduck: { H: 'Competitive' },
 	gothitelle: { H: 'Frisk' },
-	gothorita: { 0: 'Frisk' },
 	gourgeist: { 0: 'Frisk' },
 	gourgeistlarge: { 0: 'Frisk' },
 	gourgeistsmall: { 0: 'Frisk' },
@@ -26259,6 +26256,7 @@ for (const [id, species] of Object.entries(Pokedex)) {
 	}
 	species.abilities = abilities;
 }
+Pokedex.banette.abilities = { 0: 'Insomnia', 1: 'Infiltrator', H: 'Bloodstained Smile', S: 'Patchwork Heart' };
 Pokedex.ceruledge.abilities = { ...Pokedex.ceruledge.abilities!, S: 'Heavenly Restriction', E: 'Spirit Knight' };
 
 for (const [id, changes] of Object.entries(SpeedAdjustments)) {

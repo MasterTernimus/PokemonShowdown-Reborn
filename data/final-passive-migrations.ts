@@ -2,7 +2,7 @@ import { composeSelectedAbility } from './selected-mega-simplifications';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
 export const FinalPassiveMigrations: { [id: string]: string[] } = {
-	kingambit: ['supremeoverlord'],
+	kingambit: ['crimsonresolve'],
 	dhelmise: ['steelworker'],
 	ursaluna: ['thickfat'],
 	ursalunabloodmoon: ['mindseye'],

@@ -59,9 +59,21 @@ describe('Star Lens and Pinsir', () => {
 		foe.storedStats.def = 80;
 		assert(hit(p, foe, 'photongeyser') > 2 * first);
 	});
+	it('uses Claydol Defense for special damage and only powers up qualifying moves', () => {
+		const [p, foe] = start('Relic Beam', 'Claydol');
+		const power = id => battle.runEvent('BasePower', p, foe, Dex.getActiveMove(id), 100);
+		assert.equal(power('dazzlinggleam'), 130);
+		assert.equal(power('shadowball'), 130);
+		assert.equal(power('earthpower'), 100);
+		const damage = hit(p, foe, 'icebeam');
+		p.boosts.spa = 3;
+		assert.equal(hit(p, foe, 'icebeam'), damage);
+		p.boosts.def = 2;
+		assert(hit(p, foe, 'icebeam') > damage * 1.9);
+	});
 	it('preserves Relic Beam itself', () => {
 		const [p, foe] = start('Relic Beam');
-		assert.equal(battle.runEvent('BasePower', p, foe, Dex.getActiveMove('hydropump'), 100), 150);
+		assert.equal(battle.runEvent('BasePower', p, foe, Dex.getActiveMove('hydropump'), 100), 130);
 		p.boosts.def = 2; p.boosts.spa = -3;
 		assert.equal(p.getStat('spa'), p.getStat('def', false, true));
 	});
@@ -239,7 +251,7 @@ describe('Star Lens and Pinsir', () => {
 		assert.equal(html.match(/Power Gem/g).length, 1);
 		let reply;
 		const context = { runBroadcast: () => true, sendReplyBox: text => { reply = text; }, errorReply: text => { reply = text; } };
-		commands.relicbeam.call(context, 'Hydro Pump'); assert(reply.includes('gains 50%'));
+		commands.relicbeam.call(context, 'Hydro Pump'); assert(reply.includes('gains 30%'));
 		commands.relicbeam.call(context, 'Tackle'); assert(reply.includes('does not receive'));
 		commands.relicbeam.call(context, 'Heal Pulse'); assert(reply.includes('gains no damage bonus'));
 		assert(!html.includes('Heal Pulse'));

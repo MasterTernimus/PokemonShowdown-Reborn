@@ -13,12 +13,27 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	eternalflower: ['moldbreaker'],
 	ange: ['moldbreaker'],
 	reservoir: ['waterabsorb', 'gluttony', 'damp'],
-	relicmishap: ['waterabsorb', 'voltabsorb'],
+	relicmishap: ['waterabsorb', 'voltabsorb', 'overcoat'],
+	relicsurge: ['voltabsorb'], relicchill: ['voltabsorb', 'icebody'],
+	relicfang: ['waterabsorb', 'strongjaw'], relicfloe: ['waterabsorb', 'icebody'],
+	relicspiral: ['suctioncups'],
+	relicedge: ['hypercutter'],
+	relicwing: ['windrider'],
+	relicroot: ['harvest'],
+	relicclaw: ['toughclaws'],
+	relicapex: ['toughclaws', 'relicwing'],
+	relicscale: ['waterveil'],
+	relicimpact: ['sturdy'],
+	relicwall: ['filter'],
+	relicshell: ['rockhead'],
+	relicfury: [],
+	reliccrown: ['sandstream', 'rockhead'],
+	relicveil: ['snowwarning'],
 	savageresolve: ['guts'],
 	lancepoint: ['keeneye'],
 	anchoredbattery: ['megalauncher', 'suctioncups'],
 	shadowbond: ['battlebond', 'selfsufficient', 'proficient', 'infiltrator'],
-	apexbond: ['battlebond', 'selfsufficient', 'supremeoverlord', 'roughskin'],
+	apexbond: ['battlebond', 'selfsufficient', 'crimsonresolve', 'roughskin'],
 	sacredbond: ['battlebond', 'selfsufficient', 'magmaarmor', 'intimidate', 'flashfire'],
 	battlebond: ['selfsufficient'],
 	highnoon: ['dualwield', 'megalauncher', 'proficient'],
@@ -52,9 +67,9 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	pollenbloom: ['proficient', 'thickfat'],
 	ironclad: ['armorize'],
 	apexpredator: ['relicarmor', 'dragonize', 'windrider'],
-	tyrantdomain: ['tyrantstream', 'supremeoverlord'],
+	tyrantdomain: ['reliccrown', 'crimsonresolve', 'strongjaw'],
 	tyrantstream: ['sandstream'],
-	auroradomain: ['auroracurrent', 'refrigerate'],
+	auroradomain: ['relicveil', 'refrigerate'],
 	royalscales: ['prismscale', 'dragonize'],
 	aeviandream: ['baddreams', 'shedskin', 'toughclaws'],
 	wingedwraith: ['innerfocus', 'infiltrator'],
@@ -107,7 +122,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	lunarorbit: ['magicbounce', 'serenegrace', 'triage', 'magicguard'],
 	territorial: ['unnerve', 'stamina', 'guarddog'],
 	treasuretitan: ['eartheater', 'heavymetal'],
-	royalsun: ['supremeoverlord', 'unnerve'],
+	royalsun: ['crimsonresolve', 'unnerve'],
 	ragingfists: ['hydrabond', 'scrappy'],
 	aquashell: ['heatproof', 'frisk'],
 	armoredshell: ['heatproof'],
@@ -280,7 +295,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	helios: ['drought', 'moldbreaker', 'berserk', 'swiftswim'],
 	rimeknuckle: ['ironfist', 'icebody'],
 	ragingstorm: ['moldbreaker'],
-	ragingoverlord: ['ragingstorm', 'supremeoverlord'],
+	hegemonswill: ['ragingstorm', 'unnerve', 'crimsonresolve'],
 	abysssniper: ['sniper', 'stalwart'],
 	atrocity: ['moldbreaker', 'unboundblaze', 'selfsufficient', 'proficient'],
 	streettyrant: ['intimidate', 'shedskin', 'moldbreaker'],
@@ -959,9 +974,9 @@ AbilityComponents.livinglegend = ['flashfire', 'download'];
 
 AbilityComponents.venamsstrike = ['corrosion'];
 
-// Explicit approved Gale Bloom Shield Dust and Twin Fang Rivalry additions.
+// Explicit approved Gale Bloom Shield Dust and Twin Crests revisions.
 AbilityComponents.galebloom = ['shielddust'];
-AbilityComponents.twinfang = ['rivalry'];
+AbilityComponents.twincrests = [];
 
 AbilityComponents.nightforager = [];
 AbilityComponents.blazemastery = ['striker', 'flyingstab', 'flamebody'];
@@ -1162,6 +1177,7 @@ AbilityComponents.bloodstainedsmile = ['superluck'];
 AbilityComponents.witchbeasttamer = ['unnerve'];
 AbilityComponents.soulcremation.push('worldinashes');
 AbilityComponents.hellfireeclipse.push('worldinashes');
+AbilityComponents.cursedarmament.push('bloodstainedsmile');
 AbilityComponents.sirius.push('bloodstainedsmile');
 AbilityComponents.omenedge.push('bloodstainedsmile');
 AbilityComponents.froststalker.push('witchbeasttamer');

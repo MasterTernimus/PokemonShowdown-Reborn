@@ -45,7 +45,7 @@ describe('Garchomp Void Wrath and scoped Gardevoir Void Veil', () => {
 	it('keeps current Garchomp and Gardevoir slots with Battle Bond in event S', () => {
 		assert.deepEqual(Dex.species.get('garchomp').abilities, {
 			0: 'Grounded Instinct',
-			1: 'Supreme Overlord',
+			1: 'Crimson Resolve',
 			H: 'Void Wrath',
 			S: 'Battle Bond',
 		});

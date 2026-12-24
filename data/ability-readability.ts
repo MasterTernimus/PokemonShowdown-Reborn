@@ -8,7 +8,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	slipstream: 'Airborne; first landed Flying attack each entry sets 3-turn Tailwind.',
 	silkward: 'First super-effective hit each entry: half damage; surviving clears negative Speed.',
 	bruteforce: 'Reckless + Rock Head.',
-	ascendance: 'All attacks gain STAB and bypass type immunities. Holy entry gives +2 Attack and Sp. Atk.',
+	ascendance: 'All attacks gain STAB and bypass type immunities. Holy entry gives +1 Attack and Sp. Atk.',
 	crueltag: 'Traps foes; Infiltrator + Bad Dreams. Cannot be suppressed.',
 	alchemistsurge: FlygonMeowsticText.alchemistsurge.shortDesc,
 	alchemistsight: FlygonMeowsticText.alchemistsight.shortDesc,
@@ -171,3 +171,6 @@ for (const [id, text] of Object.entries(PlainLanguageAbilityDescriptions)) {
 
 import { addPrideText } from './pride-if';
 addPrideText(PlainLanguageAbilityDescriptions);
+
+import { fossilText } from './fossil-text';
+for (const [id, info] of Object.entries(fossilText)) ReadableAbilitySummaries[id] = info.shortDesc;

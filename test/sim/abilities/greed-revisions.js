@@ -39,6 +39,63 @@ describe('Greed IF and the copy roster', () => {
 		}
 	});
 
+	it('keeps the new Library support moves on Gothorita alone', () => {
+		const p = Dex.species.get('gothorita');
+		assert.equal(p.bst, 430);
+		assert.deepEqual(p.passives, ['emptylibrary']);
+		assert.deepEqual(p.abilities, { 0: 'Competitive', 1: 'Shadow Tag', H: 'Magic Guard' });
+		const moves = ['dazzlinggleam', 'lifedew', 'teleport'];
+		for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
+			const validator = TeamValidator.get(format + '@@@Obtainable Abilities, Obtainable Moves');
+			const team = [
+				{ ...mon(p.name, 'Magic Guard', [...moves, 'psychic']), item: 'Eviolite' },
+				mon('Empoleon', 'Hollow Hero', ['surf']),
+			];
+			assert.equal(validator.validateTeam(team), null);
+			for (const id of moves) {
+				const dex = Dex.forGen(9);
+				assert(dex.species.getMovePool('gothorita').has(id));
+				assert(!dex.species.getMovePool('gothitelle').has(id));
+				assert(validator.validateTeam([mon('Gothitelle', 'Frisk', [id]), team[1]]));
+			}
+		}
+	});
+
+	for (const ability of ['Competitive', 'Shadow Tag', 'Magic Guard']) {
+		it('Gothorita with ' + ability + ' shares passive Revisions and spends Perfect Outcome', () => {
+			const [p, foe, ally] = start([mon('Gothorita', ability), hero], undefined, true);
+			hit(ally, p, 'surf');
+			assert.equal(p.hp, 1000);
+			hit(foe, p, 'shadowball');
+			assert.equal(p.hp, 1400);
+			assert.equal(p.side.revisions.count, 2);
+			assert(p.volatiles.revisiontwo && ally.volatiles.revisiontwo);
+			assert(ally.volatiles.paradiseguard);
+			hit(foe, p, 'shadowball');
+			assert(p.hp < 1400);
+			battle.turn++;
+			hit(p, foe, 'psychic');
+			assert.equal(ally.hp, 1200);
+			assert.equal(p.side.revisions.count, 3);
+			battle.turn++;
+			revise(p, 2);
+			assert(p.volatiles.perfectoutcome);
+			hit(p, foe, 'psychic');
+			assert.equal(ally.hp, 1400);
+			assert(p.side.sideConditions.luckychant);
+			assert.equal(p.side.revisions.count, 2);
+		});
+	}
+	it('Gothorita can earn Revisions in singles and heal a benched family member', () => {
+		const [p, foe, ally] = start([mon('Gothorita', 'Competitive'), hero]);
+		hit(foe, p, 'psychic');
+		assert.equal(p.hp, 1400);
+		battle.turn++;
+		hit(p, foe, 'shadowball');
+		assert.equal(p.side.revisions.count, 3);
+		assert.equal(ally.hp, 1200);
+	});
+
 	it('identifies all Hollow Paradise paths, including the Empty Library composite', () => {
 		for (const id of [
 			'tomeofavarice', 'witchscounsel', 'endlesspursuit', 'hollowhero',

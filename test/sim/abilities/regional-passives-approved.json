@@ -2095,7 +2095,7 @@
       "abilities": {
         "0": "Pressure",
         "1": "Void Command",
-        "H": "Supreme Overlord"
+        "H": "Crimson Resolve"
       },
       "baseStats": {
         "hp": 100,
@@ -5261,7 +5261,7 @@
     "basculegion": {
       "abilities": {
         "0": "Noble Rider",
-        "1": "Supreme Overlord",
+        "1": "Crimson Resolve",
         "H": "Adaptability"
       },
       "baseStats": {
@@ -5280,7 +5280,7 @@
     "basculegionf": {
       "abilities": {
         "0": "Noble Rider",
-        "1": "Supreme Overlord",
+        "1": "Crimson Resolve",
         "H": "Rapid Response"
       },
       "baseStats": {
@@ -5375,7 +5375,7 @@
     "tsareena": {
       "abilities": {
         "0": "Empress",
-        "1": "Supreme Overlord",
+        "1": "Crimson Resolve",
         "H": "Imperial Princess"
       },
       "baseStats": {
@@ -7964,7 +7964,7 @@
       "abilities": {
         "0": "Sharpness",
         "1": "Raging Storm",
-        "H": "Supreme Overlord"
+        "H": "Crimson Resolve"
       },
       "baseStats": {
         "hp": 95,

@@ -9,7 +9,7 @@ function setup(ability = 'No Ability', foeAbility = 'No Ability') {
 		assert.deepEqual(Dex.species.get('garchomp').passives, ['roughskin']);
 		assert.deepEqual(Dex.species.get('garchompmega').passives, ['sharpness']);
 		assert.deepEqual(Dex.species.get('garchompbattlebond').passives, ['serratedscales']);
-		assert.deepEqual(Dex.species.get('garchomp').abilities, { 0: 'Grounded Instinct', 1: 'Supreme Overlord', H: 'Void Wrath', S: 'Battle Bond' });
+		assert.deepEqual(Dex.species.get('garchomp').abilities, { 0: 'Grounded Instinct', 1: 'Crimson Resolve', H: 'Void Wrath', S: 'Battle Bond' });
 	});
 	for (const ability of ['No Ability', 'Rough Skin', 'Serrated Scales'])it('retaliates exactly once per contact hit with selected ' + ability, () => {
 		const b = setup(ability);
