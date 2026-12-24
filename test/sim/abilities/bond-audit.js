@@ -64,7 +64,7 @@ describe('Bond ability component audit', () => {
 		assert.equal(before - foe.hp, Math.floor(foe.baseMaxhp / 8), battle.log.join('\n'));
 	});
 
-	it('Apex Bond retains Crimson Resolve\'s staged protections', () => {
+	it('Apex Bond retains Supreme Overlord\'s staged protections', () => {
 		const [garchomp, foe] = transform('Garchomp', 'earthquake', ['splash']);
 		const ability = garchomp.getAbility();
 		garchomp.side.totalFainted = 1;
@@ -87,7 +87,7 @@ describe('Bond ability component audit', () => {
 		assert.equal(garchomp.boosts.spa, 0);
 		assert.equal(battle.singleEvent('Damage', ability, garchomp.abilityState,
 			garchomp, foe, battle.dex.conditions.get('brn'), 20), 20,
-		'Crimson Resolve still takes indirect damage at five fallen allies');
+		'Supreme Overlord still takes indirect damage at five fallen allies');
 	});
 
 	it('Sacred Bond applies Magma Armor and enhances Extreme Speed without extra STAB', () => {

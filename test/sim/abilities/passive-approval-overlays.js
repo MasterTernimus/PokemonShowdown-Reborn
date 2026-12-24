@@ -100,8 +100,8 @@ exports.abilities = (id, expected) => {
 // Explicit Kingambit migration: replace Entrenched, do not append another passive.
 const beforeKingambitPassives = exports.passives;
 exports.passives = expected =>
-	Object.assign(beforeKingambitPassives(expected), { kingambit: ['crimsonresolve'] });
-megaExpected.kingambit = ['crimsonresolve'];
+	Object.assign(beforeKingambitPassives(expected), { kingambit: ['supremeoverlord'] });
+megaExpected.kingambit = ['supremeoverlord'];
 
 const beforeWrathPassives = exports.passives;
 exports.passives = expected =>

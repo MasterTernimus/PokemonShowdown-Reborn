@@ -129,7 +129,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	mourningvessel: 'Fainted allies increase power up to 2x; fainted foes restore HP.',
 	fallenstar: 'Arrows gain priority at 1/4 HP. Takes 25% less after an arrow or 20% less at half HP.',
 	ragingstorm: 'Bypasses screens and defensive stages; halves priority damage; KOs damage other foes.',
-	hegemonswill: 'Raging Storm + Unnerve + Crimson Resolve.',
+	hegemonswill: 'Raging Storm + Unnerve + Supreme Overlord.',
 	vanguard: 'Enhanced Extreme Speed; single-foe protection.',
 	apexcleave: '1.5x slicing power; eligible moves hit twice; move KOs give +1 Attack.',
 	aurainstinct:
@@ -313,7 +313,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	glacialmass: 'Halves physical and Fire/Ice damage; hail immunity.',
 	riftdancer:
 		'Sun Speed boost; copies dances; stronger Grass moves; once-battle half-HP guard and growing Flower Garden.',
-	royalsun: 'Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
+	royalsun: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
 	tremor: FlygonMeowsticText.tremor.shortDesc,
 	verdantdrake: 'Combines the listed abilities.',
 	wrathshield:
@@ -660,7 +660,7 @@ Object.assign(AbilityDisplaySummaries, {
 
 Object.assign(AbilityDisplaySummaries, {
 	apexpredator: 'Dragon conversion and wind boosts.',
-	tyrantdomain: 'Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.',
+	tyrantdomain: 'Relic Crown + Supreme Overlord + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.',
 	auroradomain: 'Relic Veil + Refrigerate. Fainting grants five turns of Aurora Veil.',
 });
 

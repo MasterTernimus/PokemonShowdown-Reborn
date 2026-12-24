@@ -51,7 +51,7 @@ const summaries: Record<string, string> = {
 	truehydra: 'Eligible moves hit three times. Heals on switching and at turn end.',
 	shadowdouble: 'Once per entry, a Ghost hit cuts the next incoming attack’s damage by 25%.',
 	wraithprocession: 'Fire and Ghost hits charge Lantern Wake. Burns fill it faster. Release to burn and heal ¼ HP.',
-	royalsun: 'Crimson Resolve + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
+	royalsun: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
 	froststalker: 'Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.',
 	hellfireeclipse: 'Sun speeds up Obsession. Great Fire starts at 3 solo charges or 6 shared charges.',
 	soulcremation: 'Fire and Ghost hits drain HP and block healing. Burns build Obsession.',

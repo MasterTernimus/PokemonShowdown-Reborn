@@ -45,7 +45,7 @@ describe('Approved Haxorus, furnace, scales and Gooey changes', () => {
 			assert(m.ignoreAbility && !m.infiltrates && m.ignoreScreens && m.ignoreDefensive);
 			assert(!p.hasAbility('battlearmor'));
 			assert.equal(battle.runEvent('CriticalHit', p, t, battle.dex.getActiveMove('tackle')), true);
-			if (ability === "Hegemon's Will") assert(p.hasAbility('unnerve') && p.hasAbility('crimsonresolve'));
+			if (ability === "Hegemon's Will") assert(p.hasAbility('unnerve') && p.hasAbility('supremeoverlord'));
 		});
 	for (const ability of ['Dragonize', 'Unbound Blaze']) {
 		it(ability + ' converts Normal moves without adding Dragon STAB', () => {

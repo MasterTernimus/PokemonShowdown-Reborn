@@ -184,7 +184,7 @@ describe('Final approved Predator Aura Precision and Entrenched designs', () => 
 	it('Haxorus retains Hegemon\'s Will and Twin Crests without the old Entrenched phazing immunity', () => {
 		const [p, q] = setup('Haxorus-Mega', "Hegemon's Will", 'No Ability');
 		assert.deepEqual(p.getPassives(), ['twincrests']);
-		assert(p.hasAbility('moldbreaker') && p.hasAbility('ragingstorm') && p.hasAbility('unnerve') && p.hasAbility('crimsonresolve'));
+		assert(p.hasAbility('moldbreaker') && p.hasAbility('ragingstorm') && p.hasAbility('unnerve') && p.hasAbility('supremeoverlord'));
 		assert(!p.hasAbility('battlearmor'));
 		assert.equal(battle.runEvent('DragOut', p, q, Dex.moves.get('roar')), true);
 		assert.equal(battle.runEvent('DragOut', p, q, Dex.items.get('redcard')), true);

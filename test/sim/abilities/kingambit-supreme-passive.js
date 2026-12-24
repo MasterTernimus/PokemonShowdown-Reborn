@@ -21,12 +21,12 @@ function power(p, q) {
 function entry(p) {
 	battle.singleEvent(
 		'SwitchIn',
-		passiveEffect(battle, 'crimsonresolve'),
-		passiveState(p, 'crimsonresolve'),
+		passiveEffect(battle, 'supremeoverlord'),
+		passiveState(p, 'supremeoverlord'),
 		p
 	);
 }
-describe('Kingambit Crimson Resolve extraction', () => {
+describe('Kingambit Supreme Overlord extraction', () => {
 	afterEach(() => {
 		battle?.destroy();
 		battle = null;
@@ -40,9 +40,9 @@ describe('Kingambit Crimson Resolve extraction', () => {
 			p.removeVolatile('flinch');
 		}
 	});
-	it('keeps Crimson Resolve passive alongside hidden Colourless King', () => {
+	it('keeps Supreme Overlord passive alongside hidden Colourless King', () => {
 		const [p] = setup();
-		assert.deepEqual(p.getPassives(), ['crimsonresolve']);
+		assert.deepEqual(p.getPassives(), ['supremeoverlord']);
 		assert.deepEqual(Dex.species.get('kingambit').abilities, {
 			0: 'Defiant',
 			1: "Conqueror's Will",
@@ -52,8 +52,8 @@ describe('Kingambit Crimson Resolve extraction', () => {
 			require('../../../dist/data/ability-components').AbilityComponents.conquerorswill,
 			['unnerve']
 		);
-		assert(!p.hasAbility('crimsonresolve'));
-		assert(p.hasAbilityOrPassive('crimsonresolve'));
+		assert(!p.hasAbility('supremeoverlord'));
+		assert(p.hasAbilityOrPassive('supremeoverlord'));
 		for (const key of ['fallen', 'onAnyFaint', 'onBasePower', 'onTryAddVolatile', 'onDamage'])
 			assert.equal(Dex.abilities.get('conquerorswill')[key], undefined, key);
 		assert(Dex.abilities.get('conquerorswill').onModifyMove);
@@ -62,7 +62,7 @@ describe('Kingambit Crimson Resolve extraction', () => {
 		'Defiant',
 		'Royal Decree',
 		"Conqueror's Will",
-		'Crimson Resolve',
+		'Supreme Overlord',
 		'Apex Bond',
 		'Tyrant Domain',
 		'Royal Sun',
@@ -103,16 +103,16 @@ describe('Kingambit Crimson Resolve extraction', () => {
 		ally.faint(q, Dex.getActiveMove('tackle'));
 		battle.faintMessages();
 		assert.equal(p.side.totalFainted, 5);
-		assert.equal(p.passiveStates.crimsonresolve.fallen, 5);
+		assert.equal(p.passiveStates.supremeoverlord.fallen, 5);
 		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
-		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(p.boosts.accuracy, -1);
 		assert.equal(p.boosts.spd, 2);
 		p.boosts.accuracy = -2;
-		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.atk, -3);
 		entry(p);
 		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
 		assert.equal(p.boosts.accuracy, -2);
-		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.atk, -3);
 	});
 	it('ability swaps, copied packages and restarts cannot reset the passive entry budget', () => {
 		const [p, q] = setup();
@@ -121,14 +121,14 @@ describe('Kingambit Crimson Resolve extraction', () => {
 		entry(p);
 		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
 		p.hp = 1;
-		const state = p.passiveStates.crimsonresolve;
-		for (const ability of ['Crimson Resolve', 'Tyrant Domain', "Conqueror's Will", 'Defiant']) {
+		const state = p.passiveStates.supremeoverlord;
+		for (const ability of ['Supreme Overlord', 'Tyrant Domain', "Conqueror's Will", 'Defiant']) {
 			p.setAbility(ability);
 			battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 			entry(p);
 			assert.equal(p.boosts.atk, 0);
 			assert.equal(power(p, q), 1500);
-			assert.equal(p.passiveStates.crimsonresolve, state);
+			assert.equal(p.passiveStates.supremeoverlord, state);
 			assert.equal(p.hp, 1);
 		}
 	});
@@ -139,11 +139,11 @@ describe('Kingambit Crimson Resolve extraction', () => {
 		entry(p);
 		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
 		p.hp = 1;
-		const old = p.passiveStates.crimsonresolve;
+		const old = p.passiveStates.supremeoverlord;
 		battle.actions.switchIn(p.side.pokemon[1], 0);
 		battle.actions.switchIn(p, 0);
 		entry(p);
-		assert.notEqual(p.passiveStates.crimsonresolve, old);
+		assert.notEqual(p.passiveStates.supremeoverlord, old);
 		assert.equal(p.hp, 1);
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(p.boosts.spa, 0);
@@ -155,20 +155,20 @@ describe('Kingambit Crimson Resolve extraction', () => {
 		p.side.totalFainted = 5;
 		assert(p.transformInto(q));
 		assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
-		assert(p.getPassives().includes('crimsonresolve'));
+		assert(p.getPassives().includes('supremeoverlord'));
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(power(p, q), 1500);
 	});
-	it('copying Conqueror onto Mew grants no Crimson Resolve', () => {
+	it('copying Conqueror onto Mew grants no Supreme Overlord', () => {
 		const [p, q] = setup();
 		q.setAbility("Conqueror's Will", p);
 		q.side.totalFainted = 5;
-		assert(!q.getPassives().includes('crimsonresolve'));
+		assert(!q.getPassives().includes('supremeoverlord'));
 		assert.equal(power(q, p), 1000);
 		assert.equal(q.boosts.atk, 0);
 	});
 	for (const ability of [
-		'Crimson Resolve',
+		'Supreme Overlord',
 		'Apex Bond',
 		'Tyrant Domain',
 		'Royal Sun',
@@ -182,16 +182,16 @@ describe('Kingambit Crimson Resolve extraction', () => {
 			battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 			assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
 		});
-	const users = Dex.species.all().filter(s => s.exists && Object.values(s.abilities).includes('Crimson Resolve'));
-	it('checks direct Crimson Resolve users including base Haxorus', () => {
+	const users = Dex.species.all().filter(s => s.exists && Object.values(s.abilities).includes('Supreme Overlord'));
+	it('checks direct Supreme Overlord users including base Haxorus', () => {
 		assert(users.some(s => s.id === 'haxorus'));
 	});
 	for (const [species, ability] of [
-		...users.map(s => [s.name, 'Crimson Resolve']),
+		...users.map(s => [s.name, 'Supreme Overlord']),
 		['Kingambit', "Conqueror's Will"], ['Haxorus-Mega', "Hegemon's Will"],
 		['Garchomp-Battle-Bond', 'Apex Bond'], ['Tyrantrum-Mega', 'Tyrant Domain'], ['Pyroar-Mega', 'Royal Sun'],
 	]) {
-		it(species + ' clears drops without raising offenses when last standing', () => {
+		it(species + ' only heals without changing stat stages when last standing', () => {
 			const [p, q] = setup(ability, species, true);
 			const ally = p.side.active[1];
 			p.side.totalFainted = 4;
@@ -206,13 +206,13 @@ describe('Kingambit Crimson Resolve extraction', () => {
 			assert.equal(p.hp, 1 + Math.floor(p.baseMaxhp / 4));
 			assert.equal(p.boosts.atk, 0);
 			assert.equal(p.boosts.spa, 0);
-			assert.equal(p.boosts.spe, 0);
+			assert.equal(p.boosts.spe, -2);
 			assert.equal(p.boosts.def, 2);
-			assert(!battle.log.some(line => /^\|-boost\|p1a: .*\|(atk|spa)\|.*Crimson Resolve/.test(line)));
+			assert(!battle.log.some(line => /^\|-boost\|p1a: .*\|(atk|spa)\|.*Supreme Overlord/.test(line)));
 		});
 	}
 	it('does not repeat the last-ally recovery or restore drops on Mega Evolution', () => {
-		const [p, q] = setup('Crimson Resolve', 'Haxorus', true);
+		const [p, q] = setup('Supreme Overlord', 'Haxorus', true);
 		p.setItem('Haxorite');
 		p.canMegaEvo = battle.actions.canMegaEvo(p);
 		p.side.totalFainted = 4;

@@ -8,7 +8,7 @@ const selected = {
 	pyroar: { 0: 'Fire Mane', 1: 'Royal Decree', H: 'Pridecall', S: 'Colourless King' },
 	unfezant: { 0: 'Unova Wing', 1: 'Aevian Wing' },
 	unfezantrejuv: { 0: 'Unova Wing', 1: 'Aevian Wing' },
-	haxorus: { 0: 'Sharpness', 1: 'Raging Storm', H: 'Crimson Resolve' },
+	haxorus: { 0: 'Sharpness', 1: 'Raging Storm', H: 'Supreme Overlord' },
 };
 
 describe('Approved Rivalry passive replacements', () => {

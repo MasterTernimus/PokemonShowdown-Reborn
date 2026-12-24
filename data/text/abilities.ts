@@ -1134,9 +1134,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	apexbond: {
 		name: 'Apex Bond',
-		desc: "Battle Bond's shared effects plus Crimson Resolve and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Crimson Resolve power multiplier.",
+		desc: "Battle Bond's shared effects plus Supreme Overlord and Rough Skin. Garchomp-Battle-Bond's Dual Chop never misses and always critically hits. Effective fallen count is capped at 5 after Free-for-All doubling, for a maximum 1.5x Supreme Overlord power multiplier.",
 		shortDesc:
-			'Dual Chop never misses and always critical. Crimson Resolve caps at 5 effective faints (1.5x power).',
+			'Dual Chop never misses and always critical. Supreme Overlord caps at 5 effective faints (1.5x power).',
 	},
 	sacredbond: {
 		name: 'Sacred Bond',
@@ -1536,9 +1536,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	hegemonswill: {
 		name: "Hegemon's Will",
-		desc: 'Raging Storm + Unnerve + Crimson Resolve. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP and clear stat drops once.',
+		desc: 'Raging Storm + Unnerve + Supreme Overlord. Ignores bypassable abilities, screens and defensive stages. Gains one critical-hit stage, halves priority damage and ignores hail damage. KOs deal 60% of the final hit to other foes. Prevents opposing Berry use. Fallen allies grant up to 50% power, Infiltrator at 2 and flinch immunity at 4. Five allied KOs heal 25% HP once.',
 		shortDesc:
-			'Raging Storm + Unnerve + Crimson Resolve.',
+			'Raging Storm + Unnerve + Supreme Overlord.',
 	},
 	vanguard: {
 		name: 'Vanguard',
@@ -1583,9 +1583,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	tyrantdomain: {
 		name: 'Tyrant Domain',
-		desc: "Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
+		desc: "Relic Crown + Supreme Overlord + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.",
 		shortDesc:
-			'Relic Crown + Crimson Resolve + Strong Jaw. On fainting, grants its replacement +1 Attack once.',
+			'Relic Crown + Supreme Overlord + Strong Jaw. On fainting, grants its replacement +1 Attack once.',
 	},
 	auroradomain: {
 		name: 'Aurora Domain',
@@ -4068,11 +4068,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 
 		start: '  A supersweet aroma is wafting from the syrup covering [POKEMON]!',
 	},
-	crimsonresolve: {
-		name: 'Crimson Resolve',
-		desc: 'Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle and clear negative stat stages.',
+	supremeoverlord: {
+		name: 'Supreme Overlord',
+		desc: 'Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle.',
 		shortDesc:
-			'+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% and clear stat drops once.',
+			'+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% once.',
 	},
 	blackfang: {
 		name: 'Black Fang',

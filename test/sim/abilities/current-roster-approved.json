@@ -357,7 +357,7 @@
     "swanna": {"0":"Jetstream Ballet","1":"Swift Swim","H":"Competitive","S":"Perfect Idol"},
     "trevenant": {"0":"Harvest","1":"Frisk","H":"Grassy Surge","S":"Cursed Collection"},
     "tyranitar": {"0":"Earth Eater","1":"Battle Armor","H":"Dread Presence","S":"Colourless King"},
-    "tyrantrum": {"0":"Relic Crown","1":"Strong Jaw","H":"Crimson Resolve","S":"Colourless King"},
+    "tyrantrum": {"0":"Relic Crown","1":"Strong Jaw","H":"Supreme Overlord","S":"Colourless King"},
     "wigglytuff": {"0":"Fluffy","1":"Competitive","H":"Perfect Apple","S":"Perfect Idol"},
     "zangoose": {"0":"Quick Feet","1":"Toxic Boost","H":"Scrappy","S":"Cornered Instinct","E":"Azure Flash"},
     "dugtrioalola": {"0":"Sturdy","1":"Tangling Hair","H":"Sand Force"},
@@ -2670,7 +2670,7 @@
     "silvallywater": { "hp": 95, "atk": 95, "def": 95, "spa": 95, "spd": 95, "spe": 95 }
   },
   "slotRenamesByPrefix": {
-    "": {"Supreme Overlord":"Crimson Resolve","Raging Overlord":"Hegemon's Will"},
+    "": {"Raging Overlord":"Hegemon's Will"},
     "emboarmega": {"Burning Ego": "Heart of the Furnace"},
     "tauros": {
       "Bull Rush": "Intimidate"

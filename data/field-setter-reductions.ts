@@ -118,7 +118,7 @@ export function installFieldSetterReductions(abilities: AbilityDataTable) {
 	abilities.auroradomain.desc =
 		'Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil.';
 	abilities.auroradomain.shortDesc = 'Relic Veil + Refrigerate. Fainting grants five turns of Aurora Veil.';
-	composeSelectedAbility(abilities, 'tyrantdomain', ['reliccrown', 'crimsonresolve', 'strongjaw']);
+	composeSelectedAbility(abilities, 'tyrantdomain', ['reliccrown', 'supremeoverlord', 'strongjaw']);
 	const startTyrantDomain = abilities.tyrantdomain.onStart!;
 	abilities.tyrantdomain.onStart = function (pokemon) {
 		startTyrantDomain.call(this, pokemon);
@@ -132,9 +132,9 @@ export function installFieldSetterReductions(abilities: AbilityDataTable) {
 		leaveGift.call(this, pokemon, 'tyrantlegacy');
 	};
 	abilities.tyrantdomain.desc =
-		'Relic Crown + Crimson Resolve + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.';
+		'Relic Crown + Supreme Overlord + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.';
 	abilities.tyrantdomain.shortDesc =
-		'Relic Crown + Crimson Resolve + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.';
+		'Relic Crown + Supreme Overlord + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.';
 	abilities.inversion.onStart = function (pokemon) {
 		if (pokemon.m.inversionFieldUsed) return;
 		pokemon.m.inversionFieldUsed = true;

@@ -31,7 +31,7 @@ describe('Grounded Instinct and base Garchomp Rough Skin', () => {
 		const s = Dex.species.get('garchomp');
 		assert.deepEqual(s.abilities, {
 			0: 'Grounded Instinct',
-			1: 'Crimson Resolve',
+			1: 'Supreme Overlord',
 			H: 'Void Wrath',
 			S: 'Battle Bond',
 		});

@@ -163,7 +163,7 @@ describe('Fossil specialties', () => {
 	});
 	it('keeps all three old ability names importable', () => {
 		assert.equal(Dex.abilities.get('Twin Fang').id, 'twincrests');
-		assert.equal(Dex.abilities.get('Supreme Overlord').id, 'crimsonresolve');
+		assert.equal(Dex.abilities.get('Crimson Resolve').id, 'supremeoverlord');
 		assert.equal(Dex.abilities.get('Raging Overlord').id, 'hegemonswill');
 	});
 	it('Relic Apex combines a single contact boost with the Rock KO reward', () => {
@@ -189,7 +189,7 @@ describe('Fossil specialties', () => {
 	it('Tyrant Domain inherits sand, a single Strong Jaw boost and the Crown drop', () => {
 		const [p, q] = setup('Tyrantrum-Mega', 'Tyrant Domain');
 		assert.equal(p.effectiveWeather(), 'sandstorm');
-		assert(p.hasAbility('rockhead') && p.hasAbility('crimsonresolve'));
+		assert(p.hasAbility('rockhead') && p.hasAbility('supremeoverlord'));
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('bite'), 100), 150);
 		hit(p, q, 'bite');
 		hit(p, q, 'bite');

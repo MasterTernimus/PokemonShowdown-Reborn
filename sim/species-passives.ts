@@ -60,7 +60,7 @@ export function thematicPassives(pokemon: Pokemon) {
 }
 
 const migratedEntryPassives = new Set([
-	'crimsonresolve',
+	'supremeoverlord',
 	'unnerve',
 	'fairyaura',
 	'darkaura',
@@ -110,7 +110,7 @@ export function startGainedPassives(
 	for (const id of thematicPassives(pokemon)) {
 		if (only && !only.includes(id)) continue;
 		if (previous.includes(id) || (!isEvolution && !migratedEntryPassives.has(id))) continue;
-		if (id !== 'crimsonresolve') delete pokemon.passiveStates[id];
+		if (id !== 'supremeoverlord') delete pokemon.passiveStates[id];
 		pokemon.battle.singleEvent(
 			'SwitchIn',
 			passiveEffect(pokemon.battle, id),

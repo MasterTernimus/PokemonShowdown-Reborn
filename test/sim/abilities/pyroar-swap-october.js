@@ -24,7 +24,7 @@ describe('Approved Pyroar ability swap', () => {
 		battle.makeChoices(...Array(ffa ? 4 : 2).fill('team 1'));
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('base Pyroar replaces only its Crimson Resolve slot', () => {
+	it('base Pyroar replaces only its Supreme Overlord slot', () => {
 		assert.deepEqual(Dex.species.get('pyroar').abilities, {
 			0: 'Fire Mane',
 			1: 'Royal Decree',
@@ -36,7 +36,7 @@ describe('Approved Pyroar ability swap', () => {
 	for (const gender of ['M', 'F'])
 		it(
 			gender +
-			' Pyroar has Royal Decree before Mega Evolution and only Unnerve/Crimson Resolve afterward',
+			' Pyroar has Royal Decree before Mega Evolution and only Unnerve/Supreme Overlord afterward',
 			() => {
 				const [p, t] = setup(gender);
 				t.boosts.atk = 2;
@@ -48,7 +48,7 @@ describe('Approved Pyroar ability swap', () => {
 				assert.equal(p.ability, 'royalsun');
 				assert(p.hasAbility('unnerve'));
 				assert(!p.hasAbility('drought'));
-				assert(p.hasAbility('crimsonresolve'));
+				assert(p.hasAbility('supremeoverlord'));
 				assert(!p.hasAbility('royaldecree'));
 				assert.equal(battle.field.weather, '');
 			}

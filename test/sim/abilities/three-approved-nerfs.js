@@ -2,7 +2,7 @@
 const assert = require('assert').strict,
 	common = require('../../common');
 let battle;
-function start(ability = 'Crimson Resolve', species = 'Mew', mode = 'singles') {
+function start(ability = 'Supreme Overlord', species = 'Mew', mode = 'singles') {
 	const p = { species, ability, moves: ['splash'] },
 		f = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 	battle = common.createBattle(
@@ -21,7 +21,7 @@ describe('Three explicitly approved nerfs', () => {
 		battle = null;
 	});
 	for (const ability of [
-		'Crimson Resolve',
+		'Supreme Overlord',
 		'Royal Sun',
 		'Apex Bond',
 		"Hegemon's Will",

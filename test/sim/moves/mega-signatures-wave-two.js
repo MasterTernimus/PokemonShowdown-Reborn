@@ -229,7 +229,7 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		const move = use('dragonclaw', user, foe);
 		user.setAbility('Tyrant Domain');
 		assert.equal(battle.field.weather, 'sandstorm');
-		assert(user.hasAbility('reliccrown') && user.hasAbility('strongjaw') && user.hasAbility('sandstream') && user.hasAbility('crimsonresolve'));
+		assert(user.hasAbility('reliccrown') && user.hasAbility('strongjaw') && user.hasAbility('sandstream') && user.hasAbility('supremeoverlord'));
 		assert.equal(battle.runEvent('BasePower', user, foe, move, 100), 150);
 		assert.equal(battle.runEvent('BasePower', user, foe, Dex.getActiveMove('dragonclaw'), 100), 100);
 		user.side.totalFainted = 2;

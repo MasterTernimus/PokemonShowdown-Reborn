@@ -161,10 +161,10 @@ describe('Rejuvenation move migration and retained abilities', () => {
 			}
 			const current = Dex.species.get(old.id);
 			assert.deepEqual(current.abilities, require('./passive-approval-overlays').abilities(old.id, require('./rejuv-migration-later-overrides.json')[old.id]?.abilities || abilities), old.id);
-			// Later explicit Kingambit approval replaces Entrenched with Crimson Resolve.
+			// Later explicit Kingambit approval replaces Entrenched with Supreme Overlord.
 			if (old.id === 'kingambit') assert.deepEqual(old.passives, ['entrenched']);
 			const later = require('./rejuv-migration-later-overrides.json')[old.id];
-			const expectedPassives = later?.passives || (old.id === 'kingambit' ? ['crimsonresolve'] : old.passives);
+			const expectedPassives = later?.passives || (old.id === 'kingambit' ? ['supremeoverlord'] : old.passives);
 			assert.deepEqual(current.passives, require('./passive-approval-overlays').current(old.id, expectedPassives), old.id);
 		}
 		assert.equal(removed, 21);

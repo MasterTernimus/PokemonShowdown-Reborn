@@ -218,7 +218,7 @@ describe('Gale Bloom Shield Dust and Twin Crests revisions', () => {
 		assert(battle.actions.runMegaEvo(p));
 		assert.equal(p.species.id, 'haxorusmega');
 		assert.equal(p.ability, 'hegemonswill');
-		assert(p.hasAbilityOrPassive('crimsonresolve'));
+		assert(p.hasAbilityOrPassive('supremeoverlord'));
 		assert(!p.hasAbilityOrPassive('rivalry'));
 		assert.deepEqual(p.getPassives(), ['twincrests']);
 		assert.equal(p.getStat('spa', true), p.storedStats.atk);

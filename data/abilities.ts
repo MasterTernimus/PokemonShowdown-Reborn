@@ -70,17 +70,10 @@ Ratings and how they work:
 
 */
 
-function triggerCrimsonResolve(battle: Battle, pokemon: Pokemon) {
+function triggerSupremeOverlord(battle: Battle, pokemon: Pokemon) {
 	// FFA doubles the power counter, but recovery requires five actual allied faints.
-	if (pokemon.m.crimsonResolveUsed || pokemon.side.totalFainted + (pokemon.side.allySide?.totalFainted || 0) < 5) return;
-	pokemon.m.crimsonResolveUsed = true;
-	let cleared = false;
-	for (const stat of Object.keys(pokemon.boosts) as BoostID[]) {
-		if (pokemon.boosts[stat] >= 0) continue;
-		pokemon.boosts[stat] = 0;
-		cleared = true;
-	}
-	if (cleared) battle.add('-clearnegativeboost', pokemon, '[from] ability: Crimson Resolve');
+	if (pokemon.m.supremeOverlordUsed || pokemon.side.totalFainted + (pokemon.side.allySide?.totalFainted || 0) < 5) return;
+	pokemon.m.supremeOverlordUsed = true;
 	battle.heal(pokemon.baseMaxhp / 4, pokemon, pokemon, battle.effect);
 }
 
@@ -4196,17 +4189,17 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	apexbond: {
 		fallen(pokemon) {
-			return this.dex.abilities.get('crimsonresolve').fallen?.call(this, pokemon) || 0;
+			return this.dex.abilities.get('supremeoverlord').fallen?.call(this, pokemon) || 0;
 		},
 		onStart(pokemon) {
-			return this.dex.abilities.get('crimsonresolve').onStart?.call(this, pokemon);
+			return this.dex.abilities.get('supremeoverlord').onStart?.call(this, pokemon);
 		},
 		onEnd(pokemon) {
-			return this.dex.abilities.get('crimsonresolve').onEnd?.call(this, pokemon);
+			return this.dex.abilities.get('supremeoverlord').onEnd?.call(this, pokemon);
 		},
 		onAnyFaint(fainted, source, effect) {
 			return this.dex.abilities
-				.get('crimsonresolve')
+				.get('supremeoverlord')
 				.onAnyFaint?.call(this, fainted, source, effect);
 		},
 		onSourceAfterFaint(length, target, source, effect) {
@@ -4218,20 +4211,20 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onBasePower(basePower, source, target, move) {
 			this.dex.abilities.get('battlebond').onBasePower?.call(this, basePower, source, target, move);
 			return this.dex.abilities
-				.get('crimsonresolve')
+				.get('supremeoverlord')
 				.onBasePower?.call(this, basePower, source, target, move);
 		},
 		onModifyMove(move, pokemon, target) {
-			this.dex.abilities.get('crimsonresolve').onModifyMove?.call(this, move, pokemon, target);
+			this.dex.abilities.get('supremeoverlord').onModifyMove?.call(this, move, pokemon, target);
 		},
 		onTryBoost(boost, target, source, effect) {
 			return this.dex.abilities
-				.get('crimsonresolve')
+				.get('supremeoverlord')
 				.onTryBoost?.call(this, boost, target, source, effect);
 		},
 		onTryAddVolatile(status, pokemon, source, effect) {
 			return this.dex.abilities
-				.get('crimsonresolve')
+				.get('supremeoverlord')
 				.onTryAddVolatile?.call(this, status, pokemon, source, effect);
 		},
 		onDamagingHitOrder: 1,
@@ -10023,12 +10016,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	tyrantdomain: {
 		fallen(pokemon) {
-			return this.dex.abilities.get('crimsonresolve').fallen?.call(this, pokemon) || 0;
+			return this.dex.abilities.get('supremeoverlord').fallen?.call(this, pokemon) || 0;
 		},
 		onStart(pokemon) {
 			(this.dex.abilities.get('sandstream') as any).onStart?.call(this, pokemon);
 			(this.dex.abilities.get('relicarmor') as any).onStart?.call(this, pokemon);
-			(this.dex.abilities.get('crimsonresolve') as any).onStart?.call(this, pokemon);
+			(this.dex.abilities.get('supremeoverlord') as any).onStart?.call(this, pokemon);
 		},
 		onFaint(pokemon) {
 			this.add('-message', 'The Tyrant will persist');
@@ -10039,10 +10032,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		onEnd(pokemon) {
-			return (this.dex.abilities.get('crimsonresolve') as any).onEnd?.call(this, pokemon);
+			return (this.dex.abilities.get('supremeoverlord') as any).onEnd?.call(this, pokemon);
 		},
 		onAnyFaint(fainted, source, effect) {
-			return (this.dex.abilities.get('crimsonresolve') as any).onAnyFaint?.call(
+			return (this.dex.abilities.get('supremeoverlord') as any).onAnyFaint?.call(
 				this,
 				fainted,
 				source,
@@ -10075,7 +10068,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onBasePowerPriority: 21,
 		onBasePower(basePower, attacker, defender, move) {
-			return (this.dex.abilities.get('crimsonresolve') as any).onBasePower?.call(
+			return (this.dex.abilities.get('supremeoverlord') as any).onBasePower?.call(
 				this,
 				basePower,
 				attacker,
@@ -10084,7 +10077,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			);
 		},
 		onModifyMove(move, pokemon, target) {
-			return (this.dex.abilities.get('crimsonresolve') as any).onModifyMove?.call(
+			return (this.dex.abilities.get('supremeoverlord') as any).onModifyMove?.call(
 				this,
 				move,
 				pokemon,
@@ -10092,7 +10085,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			);
 		},
 		onTryBoost(boost, target, source, effect) {
-			return (this.dex.abilities.get('crimsonresolve') as any).onTryBoost?.call(
+			return (this.dex.abilities.get('supremeoverlord') as any).onTryBoost?.call(
 				this,
 				boost,
 				target,
@@ -10101,7 +10094,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			);
 		},
 		onTryAddVolatile(status, pokemon, source, effect) {
-			return (this.dex.abilities.get('crimsonresolve') as any).onTryAddVolatile?.call(
+			return (this.dex.abilities.get('supremeoverlord') as any).onTryAddVolatile?.call(
 				this,
 				status,
 				pokemon,
@@ -10117,7 +10110,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				target,
 				move,
 			);
-			return (this.dex.abilities.get('crimsonresolve') as any).onSourceModifyDamage?.call(
+			return (this.dex.abilities.get('supremeoverlord') as any).onSourceModifyDamage?.call(
 				this,
 				damage,
 				source,
@@ -20353,28 +20346,28 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 1.5,
 		num: 306,
 	},
-	crimsonresolve: {
+	supremeoverlord: {
 		fallen(pokemon) {
 			const totalFainted = pokemon.side.totalFainted + (pokemon.side.allySide?.totalFainted || 0);
 			return Math.min(5, this.gameType === 'freeforall' ? totalFainted * 2 : totalFainted);
 		},
 		onStart(pokemon) {
-			if (skipPassiveComponent(this, pokemon, 'crimsonresolve')) return;
+			if (skipPassiveComponent(this, pokemon, 'supremeoverlord')) return;
 			const totalFainted = (this.effect as Ability).fallen?.call(this, pokemon) ?? 0;
 			this.effectState.fallen = totalFainted;
 			if (totalFainted) {
-				this.add('-activate', pokemon, 'ability: Crimson Resolve');
+				this.add('-activate', pokemon, 'ability: Supreme Overlord');
 				this.add('-start', pokemon, `fallen${totalFainted}`, '[silent]');
 			}
-			triggerCrimsonResolve(this, pokemon);
+			triggerSupremeOverlord(this, pokemon);
 		},
 		onEnd(pokemon) {
-			if (skipPassiveComponent(this, pokemon, 'crimsonresolve')) return;
+			if (skipPassiveComponent(this, pokemon, 'supremeoverlord')) return;
 			if (this.effectState.fallen)
 				this.add('-end', pokemon, `fallen${this.effectState.fallen}`, '[silent]');
 		},
 		onAnyFaint(fainted) {
-			if (skipPassiveComponent(this, this.effectState.target, 'crimsonresolve')) return;
+			if (skipPassiveComponent(this, this.effectState.target, 'supremeoverlord')) return;
 			const pokemon = this.effectState.target;
 			if (!pokemon?.hp || !fainted?.isAlly(pokemon) || fainted === pokemon) return;
 			const totalFainted = (this.effect as Ability).fallen?.call(this, pokemon) ?? 0;
@@ -20382,37 +20375,37 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				if (this.effectState.fallen)
 					this.add('-end', pokemon, `fallen${this.effectState.fallen}`, '[silent]');
 				this.effectState.fallen = totalFainted;
-				this.add('-activate', pokemon, 'ability: Crimson Resolve');
+				this.add('-activate', pokemon, 'ability: Supreme Overlord');
 				this.add('-start', pokemon, `fallen${totalFainted}`, '[silent]');
 			}
-			triggerCrimsonResolve(this, pokemon);
+			triggerSupremeOverlord(this, pokemon);
 		},
 		onBasePowerPriority: 21,
 		onBasePower(basePower, attacker, defender, move) {
-			if (skipPassiveComponent(this, attacker, 'crimsonresolve')) return;
+			if (skipPassiveComponent(this, attacker, 'supremeoverlord')) return;
 			const fallen = (this.effect as Ability).fallen?.call(this, attacker) ?? 0;
 			let modifier = 1;
 			if (fallen) {
 				modifier *= 1 + 0.1 * fallen;
-				this.debug(`Crimson Resolve boost: ${modifier}x`);
+				this.debug(`Supreme Overlord boost: ${modifier}x`);
 			}
 			if (modifier !== 1) return this.chainModify(modifier);
 		},
 		onModifyMove(move, pokemon, target) {
-			if (skipPassiveComponent(this, pokemon, 'crimsonresolve')) return;
+			if (skipPassiveComponent(this, pokemon, 'supremeoverlord')) return;
 			const fallen = (this.effect as Ability).fallen?.call(this, pokemon) ?? 0;
 			if (fallen >= 2)
 				this.dex.abilities.get('infiltrator').onModifyMove?.call(this, move, pokemon, target);
 		},
 		onTryAddVolatile(status, pokemon, source, effect) {
-			if (skipPassiveComponent(this, pokemon, 'crimsonresolve')) return;
+			if (skipPassiveComponent(this, pokemon, 'supremeoverlord')) return;
 			if (((this.effect as Ability).fallen?.call(this, pokemon) ?? 0) >= 4)
 				return this.dex.abilities
 					.get('innerfocus')
 					.onTryAddVolatile?.call(this, status, pokemon, source, effect);
 		},
 		flags: {},
-		name: 'Crimson Resolve',
+		name: 'Supreme Overlord',
 		rating: 4,
 		num: 293,
 	},
@@ -23873,7 +23866,7 @@ Abilities.moonlithide = {
 	num: 11235,
 };
 
-// Crimson Resolve is Kingambit’s separate species passive.
+// Supreme Overlord is Kingambit’s separate species passive.
 Abilities.conquerorswill = {
 	...Abilities.unnerve,
 	onModifyMove(move, pokemon, target) {
@@ -26509,8 +26502,8 @@ Abilities.dunecarver = DuneCarver;
 
 import { installRelicAbilities } from './relic-abilities';
 installRelicAbilities(Abilities);
-composeSelectedAbility(Abilities, 'hegemonswill', ['ragingstorm', 'unnerve', 'crimsonresolve']);
-Abilities.hegemonswill.fallen = Abilities.crimsonresolve.fallen;
+composeSelectedAbility(Abilities, 'hegemonswill', ['ragingstorm', 'unnerve', 'supremeoverlord']);
+Abilities.hegemonswill.fallen = Abilities.supremeoverlord.fallen;
 import { installFieldSetterReductions } from './field-setter-reductions';
 installFieldSetterReductions(Abilities);
 
