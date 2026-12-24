@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "3a89cf5f933d582e116f390f0939c882d20b05307ead8b205386e4844be6241d",
-  "packageManifestSHA256": "ea6803c42105619e7159c1a8958525932af21e148ef76e8ddf0b1a02c7240db9",
-  "mechanicsSHA256": "2757d56a90acb4f5adc876b17ec6d8e9cea2e5438e3dce5b7fa40d0698642583",
+  "packageEngineRevision": "74f13562d48ed40517769bcc56534ce1cdb8526f709a4f7446e6af9f12807b97",
+  "packageManifestSHA256": "ec7f0500b11f9c71f77d15bb04aa42ea94fa314cd2e97c049f69adbd0db6c683",
+  "mechanicsSHA256": "290fc3d0a2a0ad7ccc1378be276a1ca8abbf569e639386128b46687e867ea430",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -827,7 +827,7 @@
     },
     {
       "file": "dist/data/passive-ability-cleanup.js",
-      "sha256": "9cd5b5f97121bbaf466df756830194d7d92ae87679a28a5c9593a8daa6021311"
+      "sha256": "addb296a6c420f9da940e156956b9419c7c9df4ce86b38bb49e6603069953613"
     },
     {
       "file": "dist/data/passive-cleanup-approved.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "3af9e9b2a6fcd467f4eef4455546ded3942809daeadb4dba24a8d1e934be4555"
+      "sha256": "01374ef992e7481b36aaecc6159b0088247e9d281a213ff03893442b8e76cde6"
     },
     {
       "file": "dist/data/pokemongo.js",
