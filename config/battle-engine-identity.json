@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "8f61140588bb8d223cdb9fdcdca9c96fa0de16172766aef35a2c273f97adb753",
-  "packageManifestSHA256": "5fa63737e20271393a6f597a077b98cf0a96605b6c7a140b77515cf3a95073ff",
-  "mechanicsSHA256": "6493608efc470acfa631f468cf8fe5ee9d3ddeccbe9dd8a418d809ce00273e32",
+  "packageEngineRevision": "528a9c8e0c06f706dd41ccaca04d11c2cb7e17fc38d980a0dbb02e0b2d508cf6",
+  "packageManifestSHA256": "d571bc9eef951fc05d2c991b4fd5a834f0177d0da76e950e3df183ea43068add",
+  "mechanicsSHA256": "9ed05acd0b4d3584b3b04710b1bad9bc7f7925c94a3aa39019ccae23d754db85",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "978a942e44c3eb4a6697c7d5e17badc015d9c8cc1c29cc0d482eb9133595c5aa"
+      "sha256": "cd9dc41e66545b7cd0fc16714778bde9fa4b80d8fa5c4f543572e7e6083f5a83"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1015,7 +1015,7 @@
     },
     {
       "file": "dist/data/rulesets.js",
-      "sha256": "7fae7258aee2afd2a03154f19ed3ec18be16e72691ee25b2b19dd9a355266d37"
+      "sha256": "286b21710556964f8d0e216f508b5eacd3eac9490a69edf4f6f63beeddd4f025"
     },
     {
       "file": "dist/data/samurott-shogun.js",
