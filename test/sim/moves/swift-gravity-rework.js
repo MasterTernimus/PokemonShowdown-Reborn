@@ -157,9 +157,10 @@ describe('Swift and Gravity rework', () => {
 		const [p, q] = setup();
 		const m = Dex.getActiveMove('avalanche');
 		p.attackedBy.push({ source: q, damage: 10, thisTurn: true, move: 'tackle', slot: q.getSlot() });
-		assert.equal(m.basePowerCallback.call(battle, p, q, m), 160);
+		const retaliation = m.basePowerCallback.call(battle, p, q, m);
+		assert.equal(retaliation, 120);
 		battle.field.addPseudoWeather('gravity', p);
-		assert.equal(battle.runEvent('BasePower', p, q, m, 160), 208);
+		assert.equal(battle.runEvent('BasePower', p, q, m, retaliation), 156);
 	});
 	it('expires cleanly without permanent weight changes', () => {
 		const [p, q] = setup();

@@ -18,6 +18,11 @@ import { crescentRendApplies, prepareCrescentRend } from '../sim/crescent-rend';
 /* eslint-disable @stylistic/max-len */
 // List of flags and their descriptions can be found in sim/dex-moves.ts
 
+function retaliationPower(pokemon: Pokemon, target: Pokemon, move: ActiveMove) {
+	const hit = pokemon.attackedBy.some(p => p.source === target && p.damage > 0 && p.thisTurn);
+	return hit ? move.basePower * 1.5 : move.basePower;
+}
+
 function useHigherOffensiveStat(source: Pokemon, move: ActiveMove, physicalTie = false) {
 	// Compare stage-adjusted stats, before ability/item/status multipliers.
 	const atk = source.getStat('atk', false, true), spa = source.getStat('spa', false, true);
@@ -1174,12 +1179,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	deluge: {
 		num: 10416, accuracy: 100, basePower: 80,
 		critRatio: 2, category: "Physical", name: "Deluge", pp: 10,
-		basePowerCallback(pokemon, target, move) {
-			const damagedByTarget = pokemon.attackedBy.some(
-				p => p.source === target && p.damage > 0 && p.thisTurn
-			);
-			return damagedByTarget ? move.basePower * 2 : move.basePower;
-		},
+		basePowerCallback: retaliationPower,
 		priority: -4, flags: { contact: 1, protect: 1, mirror: 1 },
 		target: "normal", type: "Water", isNonstandard: "Custom",
 	},
@@ -1225,16 +1225,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 80,
 		critRatio: 2,
-		basePowerCallback(pokemon, target, move) {
-			const damagedByTarget = pokemon.attackedBy.some(
-				p => p.source === target && p.damage > 0 && p.thisTurn
-			);
-			if (damagedByTarget) {
-				this.debug(`BP doubled for getting hit by ${target}`);
-				return move.basePower * 2;
-			}
-			return move.basePower;
-		},
+		basePowerCallback: retaliationPower,
 		category: "Physical",
 		name: "Avalanche",
 		pp: 10,
@@ -15349,10 +15340,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 80,
 		critRatio: 2,
-		basePowerCallback(pokemon, target, move) {
-			const damagedByTarget = pokemon.attackedBy.some(p => p.source === target && p.damage > 0 && p.thisTurn);
-			return damagedByTarget ? move.basePower * 2 : move.basePower;
-		},
+		basePowerCallback: retaliationPower,
 		category: "Physical",
 		name: "Payback",
 		pp: 10,
@@ -17574,16 +17562,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 80,
 		critRatio: 2,
-		basePowerCallback(pokemon, target, move) {
-			const damagedByTarget = pokemon.attackedBy.some(
-				p => p.source === target && p.damage > 0 && p.thisTurn
-			);
-			if (damagedByTarget) {
-				this.debug(`BP doubled for getting hit by ${target}`);
-				return move.basePower * 2;
-			}
-			return move.basePower;
-		},
+		basePowerCallback: retaliationPower,
 		category: "Physical",
 		isNonstandard: "Past",
 		name: "Revenge",

@@ -327,8 +327,8 @@
     "indeedee": {"0":"Neutralization","1":"Friend Guard","H":"Psychic Surge","S":"Loyal Attendant"},
     "kabutops": {"0":"Swift Swim","1":"Sharpness","H":"Blood Sickle","S":"Bloodstained Smile"},
     "kingambit": {"0":"Defiant","1":"Conqueror's Will","H":"Colourless King"},
-    "weezing": {"0":"Sticky Hold","1":"Neutralizing Gas","H":"Flare Boost"},
-    "weezinggalar": {"0":"Sticky Hold","1":"Neutralizing Gas","H":"Misty Surge"},
+    "weezing": {"0":"Aftermath","1":"Neutralizing Gas","H":"Flare Boost"},
+    "weezinggalar": {"0":"Aftermath","1":"Neutralizing Gas","H":"Misty Surge"},
     "krookodile": {"0":"Intimidate","1":"Dread Jaw","H":"Dune Hunter","S":"Colourless King"},
     "maushold": {"0":"Technician","1":"Cheek Pouch","H":"Hospitality","S":"Loyal Attendant"},
     "mausholdfour": {"0":"Technician","1":"Cheek Pouch","H":"Hospitality","S":"Loyal Attendant"},
@@ -866,6 +866,8 @@
     }
   },
   "passives": {
+    "weezing": ["elevate"],
+    "weezinggalar": ["elevate"],
     "shedinja": ["wonderguard"],
     "crobat": ["wingedwraith"],
     "crobatalt": ["wingedwraith"],

@@ -252,7 +252,7 @@ describe('Composite ability cleanup', () => {
 		assert.equal(ability.onResidual, undefined);
 		assert.equal(ability.onAnyModifyDamage, undefined);
 		assert.equal(ability.onImmunity, undefined);
-		assert.deepEqual(battle.dex.species.get('Weezing').passives, ['levitate']);
+		assert.deepEqual(battle.dex.species.get('Weezing').passives, ['elevate']);
 	});
 
 	it('should give base Empoleon and its Mega their distinct abilities', () => {

@@ -40,8 +40,9 @@ describe('Milotic-Terajuma moves and Whiplash', () => {
 		assert(boostedDamage > normalDamage * 1.25);
 	});
 
-	it('doubles Deluge power only after damage from that target this turn', () => {
+	it('raises Deluge power by 50% only after damage from that target this turn', () => {
 		const [milotic, foe] = setup(['deluge'], ['tackle']);
+		battle.randomizer = damage => damage;
 		battle.onEvent('CriticalHit', battle.format, false);
 		const move = battle.dex.moves.get('deluge');
 		assert.equal(move.priority, -4);
@@ -54,13 +55,14 @@ describe('Milotic-Terajuma moves and Whiplash', () => {
 		const hit = milotic.attackedBy.find(entry => entry.source === foe && entry.damage > 0);
 		assert(hit);
 		hit.thisTurn = true;
-		assert.equal(move.basePowerCallback.call(battle, milotic, foe, move), 160);
+		assert.equal(move.basePowerCallback.call(battle, milotic, foe, move), 120);
 		battle.destroy();
 		const [, freshFoe] = setup(['deluge']);
+		battle.randomizer = damage => damage;
 		battle.onEvent('CriticalHit', battle.format, false);
 		battle.makeChoices('move deluge', 'move splash');
 		const normalDamage = freshFoe.maxhp - freshFoe.hp;
-		assert(boostedDamage > normalDamage * 1.5);
+		assert(Math.abs(boostedDamage - normalDamage * 1.5) <= 2);
 	});
 
 	it('sets Atlantis Wall only in rain or eligible fields, on the user side', () => {

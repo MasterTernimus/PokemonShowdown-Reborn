@@ -26,8 +26,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	deluge: {
 		name: 'Deluge',
-		desc: 'Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.',
-		shortDesc: '80 BP; 160 if target hurt user this turn. High crit.',
+		desc: 'Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.',
+		shortDesc: '80 BP, or 120 if the target hurt the user this turn. High crit.',
 	},
 	'10000000voltthunderbolt': {
 		name: '10,000,000 Volt Thunderbolt',
@@ -355,8 +355,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	avalanche: {
 		name: 'Avalanche',
-		desc: 'Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit. During Gravity, its power is boosted by 30%.',
-		shortDesc: '80 BP; 160 if target hurt user this turn. High crit.',
+		desc: 'Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit. During Gravity, its power is boosted by 30%.',
+		shortDesc: '80 BP, or 120 if the target hurt the user this turn. High crit.',
 		gen4: {
 			desc: "Power doubles if the user was hit by a Pokemon in the target's position this turn.",
 		},
@@ -4716,8 +4716,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	payback: {
 		name: 'Payback',
-		desc: 'Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.',
-		shortDesc: '80 BP; 160 if target hurt user this turn. High crit.',
+		desc: 'Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.',
+		shortDesc: '80 BP, or 120 if the target hurt the user this turn. High crit.',
 		gen6: {
 			desc: 'Power doubles if the user moves after the target this turn. Switching in does not count as an action.',
 		},
@@ -5397,8 +5397,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	revenge: {
 		name: 'Revenge',
-		desc: 'Usually moves after other attacks (-4 priority). Power doubles from 80 to 160 if the target already damaged the user this turn. Has a higher chance for a critical hit.',
-		shortDesc: '80 BP; 160 if target hurt user this turn. High crit.',
+		desc: 'Usually moves after other attacks (-4 priority). Power rises from 80 to 120 if the target already damaged the user this turn. Has a higher chance for a critical hit.',
+		shortDesc: '80 BP, or 120 if the target hurt the user this turn. High crit.',
 		gen4: {
 			desc: "Power doubles if the user was hit by a Pokemon in the target's current position this turn.",
 		},

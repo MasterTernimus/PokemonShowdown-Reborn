@@ -38,7 +38,7 @@ describe('Approved target-specific retaliation balance', () => {
 	}
 	for (const id of ['avalanche', 'deluge', 'revenge', 'payback']) {
 		it(
-			id + ' retains targeting, priority, PP and contact while gaining80BP and one crit stage',
+			id + ' retains targeting, priority, PP and contact while keeping 80 BP and one crit stage',
 			() => {
 				const [p, q] = setup(id),
 					m = Dex.moves.get(id);
@@ -51,18 +51,20 @@ describe('Approved target-specific retaliation balance', () => {
 				assert.equal(m.pp, 10);
 				for (const flag of ['contact', 'protect', 'mirror']) assert.equal(m.flags[flag], 1);
 				assert.equal(power(p, q, id), 80);
-				assert(m.desc.includes('80 to 160'));
+				assert(m.desc.includes('80 to 120'));
 				assert(m.shortDesc.includes('High crit'));
 			}
 		);
-		it(id + ' doubles only against its actual damaging target in doubles', () => {
+		it(id + ' gets 1.5x power only against its actual damaging target in doubles', () => {
 			const [p, q, r] = setup(id);
 			hit(q, p);
-			assert.equal(power(p, q, id), 160);
+			assert.equal(power(p, q, id), 120);
 			assert.equal(power(p, r, id), 80);
+			hit(q, p);
+			assert.equal(power(p, q, id), 120, 'multiple hits do not stack');
 			hit(r, p);
-			assert.equal(power(p, q, id), 160);
-			assert.equal(power(p, r, id), 160);
+			assert.equal(power(p, q, id), 120);
+			assert.equal(power(p, r, id), 120);
 		});
 		it(id + ' ignores damage from a previous turn and indirect damage', () => {
 			const [p, q] = setup(id);
@@ -82,7 +84,7 @@ describe('Approved target-specific retaliation balance', () => {
 			hit(q, p);
 			assert.equal(power(p, q, id), 80);
 			hit(q, p);
-			assert.equal(power(p, q, id), 160);
+			assert.equal(power(p, q, id), 120);
 		});
 		it(id + ' misses and Protect do not prime retaliation', () => {
 			const [p, q] = setup(id);
@@ -93,14 +95,14 @@ describe('Approved target-specific retaliation balance', () => {
 			hit(q, p, { accuracy: 0 });
 			assert.equal(power(p, q, id), 80);
 		});
-		it(id + ' resolves after the target attack at160 and resets next turn', () => {
+		it(id + ' resolves after the target attack at 120 BP and resets next turn', () => {
 			const [p, q] = setup(id);
 			const seen = [];
 			battle.onEvent('BasePower', battle.format, (bp, s, t, m) => {
 				if (m.id === id) seen.push(bp);
 			});
 			battle.makeChoices('move 1 1, move 1', 'move 1 1, move 1');
-			assert.deepEqual(seen, [160]);
+			assert.deepEqual(seen, [120]);
 			assert.equal(power(p, q, id), 80);
 		});
 		it(id + ' rolls standard high-crit odds and stacks Scope Lens normally', () => {
@@ -117,7 +119,7 @@ describe('Approved target-specific retaliation balance', () => {
 			battle.actions.getDamage(p, q, Dex.getActiveMove(id));
 			assert(rolls.some(x => x[0] === 1 && x[1] === 2));
 		});
-		it(id + ' calculator uses the same80/160 callback and critical stage', () => {
+		it(id + ' calculator uses the same 80/120 callback and critical stage', () => {
 			const input = {
 				format: 'gen9nofieldsinglesgame',
 				move: id,
@@ -133,7 +135,7 @@ describe('Approved target-specific retaliation balance', () => {
 			assert.equal(m.critRatio, 2);
 			assert.equal(m.basePowerCallback.call(battle, p, q, m), 80);
 			hit(q, p);
-			assert.equal(m.basePowerCallback.call(battle, p, q, m), 160);
+			assert.equal(m.basePowerCallback.call(battle, p, q, m), 120);
 		});
 	}
 	it('does not broaden adjacent but different conditional moves', () => {

@@ -20,18 +20,28 @@ describe('Approved Levitate selected-slot replacements', () => {
 		const metadata = require('../../../dist/sim/custom-calculator').calculatorMetadata().species.find(s => s.name === species.name); assert.deepEqual(metadata.abilities, species.abilities); assert.deepEqual(metadata.passives, ['levitate']);
 	});
 	for (const species of ['Weezing', 'Weezing-Galar']) {
-		it(species + ' keeps its item against Knock Off and floats with Sticky Hold', () => {
+		it(species + ' avoids Ground attacks, gains Defense on a KO and punishes contact on fainting', () => {
 			const battle = common.createBattle([[
-				{ species, ability: 'Sticky Hold', item: 'Leftovers', moves: ['splash'] },
-			], [{ species: 'Mew', ability: 'No Ability', moves: ['earthquake', 'knockoff'] }]]);
+				{ species, ability: 'Aftermath', moves: ['splash', 'sludgebomb'] },
+			], [
+				{ species: 'Mew', ability: 'No Ability', moves: ['earthquake', 'splash'] },
+				{ species: 'Mew', ability: 'No Ability', moves: ['tackle'] },
+			]]);
 			try {
 				const p = battle.p1.active[0];
+				const foe = battle.p2.active[0];
+				assert.deepEqual(p.getPassives(), ['elevate']);
 				battle.makeChoices('move splash', 'move earthquake');
 				assert.equal(p.hp, p.maxhp);
-				battle.makeChoices('move splash', 'move knockoff');
-				assert(p.hp < p.maxhp);
-				assert.equal(p.item, 'leftovers');
-				assert(battle.log.some(line => line.includes('ability: Sticky Hold')));
+				foe.hp = 1;
+				battle.makeChoices('move sludgebomb', 'move splash');
+				assert.equal(p.boosts.def, 1);
+				battle.makeChoices('', 'switch 2');
+				const attacker = battle.p2.active[0];
+				p.hp = 1;
+				battle.makeChoices('move splash', 'move tackle');
+				assert(p.fainted);
+				assert.equal(attacker.hp, attacker.maxhp - Math.floor(attacker.maxhp / 4));
 			} finally {
 				battle.destroy();
 			}
@@ -41,8 +51,8 @@ describe('Approved Levitate selected-slot replacements', () => {
 		assert.deepEqual(Dex.species.get('eelektross').passives, ['elevate']);
 		assert.equal(Dex.species.get('eelektross').abilities[0], 'Motor Drive');
 		for (const id of ['weezing', 'weezinggalar']) {
-			assert.equal(Dex.species.get(id).abilities[0], 'Sticky Hold', id);
-			assert.deepEqual(Dex.species.get(id).passives, ['levitate']);
+			assert.equal(Dex.species.get(id).abilities[0], 'Aftermath', id);
+			assert.deepEqual(Dex.species.get(id).passives, ['elevate']);
 		}
 		for (const [id, ability] of [['chimecho', 'Temple Chime'], ['mismagius', 'Void Crossing'], ['solrock', 'Solar Idol'], ['lunatone', 'Lunar Idol']])assert(Object.values(Dex.species.get(id).abilities).includes(ability), id);
 		assert.deepEqual(Dex.species.get('hydreigon').abilities, { 0: 'Intimidate', 1: 'Puppet Strings', H: 'Dark Aura' }); assert.deepEqual(Dex.species.get('hydreigon').passives, ['levitate']);

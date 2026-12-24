@@ -41,6 +41,7 @@ export const ThematicPassiveGroups = {
 		'glaceon',
 		'sylveon',
 	],
+	elevate: ['weezing', 'weezinggalar'],
 	levitate: [
 		'baltoy',
 		'claydol',
@@ -62,8 +63,6 @@ export const ThematicPassiveGroups = {
 		'tynamo',
 		'eelektrik',
 		'koffing',
-		'weezing',
-		'weezinggalar',
 		'hydreigon',
 	],
 } as const;
