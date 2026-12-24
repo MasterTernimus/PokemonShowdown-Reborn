@@ -44,7 +44,12 @@ export const CourtText = {
 export function courtDescriptions(table: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
 	for (const id of ['argentdevotion', 'voidvoice'] as const) {
 		const entry = table[id];
-		entry.desc = (entry.desc || '') + ' Last Colour: ' + CourtText.lastcolour.desc;
+		const core = id === 'voidvoice' ?
+			'Queenly Majesty + Void Veil. Deals 1.5x damage on Fairy Tale and on Chess Board unless the Queen. ' +
+			'Devotion charges per foe hit by Fairy or Psychic attacks. First hit heals 1/16 HP. After two charges, ' +
+			'the next hit heals active allies and the user by 1/8 and sets Safeguard for three turns. Switching saves charges.' :
+			(entry.desc || 'Spirit Knight. First slicing hit readies a parry and Veil Slash riposte.');
+		entry.desc = core + ' Last Colour: ' + CourtText.lastcolour.desc;
 		if (id === 'voidvoice') {
 			entry.shortDesc = 'Void Veil + priority protection + Last Colour. Fairy and Psychic hits build Devotion.';
 		}
