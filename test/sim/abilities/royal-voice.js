@@ -9,7 +9,7 @@ describe('Gardevoir-Void and Void Voice', () => {
 		const mon = battle.p1.active[0], foe = battle.p2.active[0];
 		assert.equal(mon.species.name, 'Gardevoir-Void');
 		assert.deepEqual(mon.species.baseStats, battle.dex.species.get('Gardevoir').baseStats);
-		assert.deepEqual(mon.species.abilities, { 0: 'Trace', 1: 'Sky Fold', H: 'Void Veil' });
+		assert.deepEqual(mon.species.abilities, { 0: 'Trace', 1: 'Last Colour', H: 'Void Veil' });
 		assert.equal(mon.canMegaEvo, 'Gardevoir-Mega-Alt');
 		battle.makeChoices('move splash mega', 'move splash');
 		assert.equal(mon.ability, 'voidvoice'); assert(mon.hasAbility('voidveil'));

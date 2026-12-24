@@ -72,7 +72,7 @@ describe('Final Void family mechanics and compatibility', () => {
 				assert.deepEqual(
 					AbilityComponents[row.id] || [],
 					row.id === 'voidvoice' ?
-						['queenlymajesty', 'voidveil', 'telepathy'] :
+						['queenlymajesty', 'voidveil', 'telepathy', 'lastcolour'] :
 						row.id === 'voidpromise' ?
 							['pastelveil', 'mistysurge'] :
 							row.id === 'voidguile' ?

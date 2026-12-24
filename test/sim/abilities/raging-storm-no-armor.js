@@ -35,7 +35,7 @@ describe('Raging Storm without inherited Battle Armor', () => {
 				battle.makeChoices('team 1', 'team 12');
 				const user = battle.p1.active[0],
 					gas = battle.p2.active[0];
-				assert(gas.getPassives().includes('levitate'));
+				assert(gas.getPassives().includes('elevate'));
 				assert(user.ignoringAbility());
 				const hp = gas.hp;
 				battle.makeChoices('move earthquake', 'move splash');
@@ -43,7 +43,7 @@ describe('Raging Storm without inherited Battle Armor', () => {
 				assert.equal(user.item, 'chopleberry');
 				battle.makeChoices('move earthquake', 'switch 2');
 				const next = battle.p2.pokemon.find(p => p !== gas);
-				assert(next.getPassives().includes('levitate'));
+				assert(next.getPassives().includes('elevate'));
 				assert(next.hp < next.maxhp);
 				assert(!user.ignoringAbility());
 			}

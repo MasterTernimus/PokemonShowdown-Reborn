@@ -200,7 +200,7 @@ describe('Controlled Fury approved scope and rampages', () => {
 		assert.deepEqual(p.species.abilities, {
 			0: 'Competitive',
 			1: 'Soothing Presence',
-			H: 'Natural Cure',
+			H: 'Last Colour',
 		});
 		assert.deepEqual(p.getPassives(), ['pixilate']);
 		assert.equal(b.runEvent('BasePower', q, p, Dex.getActiveMove('moonblast'), 120), 120);

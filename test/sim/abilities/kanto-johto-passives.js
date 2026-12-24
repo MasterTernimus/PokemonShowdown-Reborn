@@ -30,6 +30,8 @@ describe('Approved Kanto and Johto passive migration', () => {
 				expected[id] = [...(expected[id] || []), passive];
 		assert.deepEqual(KantoJohtoPassiveGroups, {
 			...before.groups,
+			innerfocus: before.groups.innerfocus.filter(id => id !== 'crobat'),
+			wingedwraith: ['crobat'],
 			owntempo: before.groups.owntempo.filter(id => id !== 'hypno'),
 			memoryfeast: ['hypno'],
 			healer: before.groups.healer.filter(id => id !== 'miltank'),

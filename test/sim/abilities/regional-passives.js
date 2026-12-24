@@ -30,7 +30,9 @@ describe('Exact approved regional passive whitelist', () => {
 		const groups = JSON.parse(JSON.stringify(before.groups));
 		groups.aromaveil = groups.aromaveil.filter(id => id !== 'ribombee');
 		groups.sweetveil.unshift('ribombee');
-		groups.shielddust = groups.shielddust.filter(id => id !== 'volcarona');
+		groups.shielddust = groups.shielddust.filter(id => !['volcarona', 'shedinja'].includes(id));
+		groups.wonderguard = ['shedinja'];
+		groups.swarm.push('scyther');
 		groups.overcoat.unshift('volcarona');
 		groups.static = groups.static.filter(id => id !== 'zebstrika');
 		groups.thundergod = ['zebstrika'];

@@ -113196,8 +113196,6 @@ Learnsets.arbolivaaevian = {learnset: ArbolivaAevianLearnset};
 Learnsets.emboarego = {...Learnsets.emboar, learnset: {...Learnsets.emboar.learnset}};
 Learnsets.emboarmegaego = {...Learnsets.emboar, learnset: {...Learnsets.emboar.learnset}};
 
-Learnsets.mightyenagrim = {...Learnsets.mightyena, learnset: {...Learnsets.mightyena.learnset}};
-Learnsets.mightyenamegagrim = {...Learnsets.mightyena, learnset: {...Learnsets.mightyena.learnset}};
 
 import {ApprovedMoveAdditions, SafeguardSupportSpecies} from './move-distribution-approved';
 for (const [move, species] of Object.entries(ApprovedMoveAdditions)) {
@@ -113529,6 +113527,9 @@ for (const [id, move] of Object.entries({
 })) {
 	Learnsets[id as ID].learnset![move as ID] ??= ['9M'];
 }
+
+Learnsets.mightyenagrim = {...Learnsets.mightyena, learnset: {...Learnsets.mightyena.learnset}};
+Learnsets.mightyenamegagrim = {...Learnsets.mightyena, learnset: {...Learnsets.mightyena.learnset}};
 
 // Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.
 for (const [id, entry] of Object.entries(Learnsets)) {

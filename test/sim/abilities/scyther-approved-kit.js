@@ -3,15 +3,15 @@ const assert = require('assert').strict, common = require('../../common'), { Dex
 describe('Scyther approved kit', () => {
 	let b;
 	afterEach(() => b?.destroy());
-	function setup(ability = 'Technician') {
-		b = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[{ species: 'Scyther', ability, moves: ['furycutter', 'stackingshot', 'tackle'] }], [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
+	function setup(ability = 'Technician', species = 'Scyther') {
+		b = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[{ species, ability, moves: ['furycutter', 'stackingshot', 'tackle'] }], [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
 		b.makeChoices('team 1', 'team 1');
 		return [b.p1.active[0], b.p2.active[0]];
 	}
-	for (const ability of ['Technician', 'Sharpness', 'Swarm'])it(ability + ' is selectable with Steadfast passive', () => {
+	for (const ability of ['Technician', 'Hyper Cutter', 'Azure Flash'])it(ability + ' is selectable with Swarm passive', () => {
 		const [p] = setup(ability);
 		assert.equal(p.ability, Dex.toID(ability));
-		assert.deepEqual(p.getPassives(), ['steadfast']);
+		assert.deepEqual(p.getPassives(), ['swarm']);
 		const errors = new TeamValidator('gen9nofieldsinglesgame').validateSet({ species: 'Scyther', ability, moves: ['furycutter', 'stackingshot'] }) || [];
 		assert(!errors.some(e => /ability/i.test(e)), errors.join('\n'));
 	});
@@ -23,15 +23,15 @@ describe('Scyther approved kit', () => {
 		p.addVolatile('gastroacid');
 		assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('stackingshot'), 40), 40);
 	});
-	it('Sharpness boosts slicing only and switches off on Cold Eclipse', () => {
-		const [p, q] = setup('Sharpness');
+	it('Azure Flash Sharpness boosts slicing only and switches off on Cold Eclipse', () => {
+		const [p, q] = setup('Azure Flash');
 		assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('furycutter'), 40), 60);
 		assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('stackingshot'), 40), 40);
 		b.field.setTerrain('coldeclipseterrain', p);
 		assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('furycutter'), 40), 40);
 	});
 	it('Swarm retains low-HP Bug and broad Grassy/Forest field boosts', () => {
-		const [p, q] = setup('Swarm');
+		const [p, q] = setup('Hyper Cutter');
 		assert.equal(b.runEvent('ModifyAtk', p, q, Dex.getActiveMove('furycutter'), 100), 100);
 		p.hp = 1;
 		assert.equal(b.runEvent('ModifyAtk', p, q, Dex.getActiveMove('furycutter'), 100), 150);
@@ -42,8 +42,8 @@ describe('Scyther approved kit', () => {
 		}b.field.setTerrain('flowergarden1', p);
 		assert.equal(b.runEvent('ModifyAtk', p, q, Dex.getActiveMove('furycutter'), 100), 150);
 	});
-	it('suppressed active ability still loses its flinched action and gains one Speed', () => {
-		const [p, q] = setup();
+	it('Steadfast on Sirfetchd with a suppressed active ability still loses its flinched action and gains one Speed', () => {
+		const [p, q] = setup('Scrappy', 'Sirfetchd');
 		p.addVolatile('gastroacid');
 		const hp = q.hp;
 		p.addVolatile('flinch', q);
@@ -52,13 +52,13 @@ describe('Scyther approved kit', () => {
 		assert.equal(p.boosts.spe, 1);
 	});
 	it('copied active Steadfast does not duplicate the passive', () => {
-		const [p] = setup();
+		const [p] = setup('Scrappy', 'Sirfetchd');
 		p.setAbility('Steadfast');
 		b.runEvent('Flinch', p);
 		assert.equal(p.boosts.spe, 1);
 	});
 	it('retains Electric entry, Ashen Beach accuracy and Rocky protection under suppression', () => {
-		const [p, q] = setup();
+		const [p, q] = setup('Scrappy', 'Sirfetchd');
 		p.addVolatile('gastroacid');
 		b.field.setTerrain('electricterrain', p);
 		p.boosts.spe = 0;

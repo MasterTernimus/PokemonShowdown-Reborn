@@ -27,11 +27,11 @@ describe('Soothing Presence', () => {
 		battle.makeChoices(...teams.map(t => (t.length === 2 ? 'team 12' : 'team 1')));
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('keeps Aroma Veil in Soothing Presence and offers Natural Cure separately', () => {
+	it('keeps Aroma Veil in Soothing Presence and offers Last Colour separately', () => {
 		assert.deepEqual(Dex.species.get('Sylveon').abilities, {
 			0: 'Competitive',
 			1: 'Soothing Presence',
-			H: 'Natural Cure',
+			H: 'Last Colour',
 		});
 		assert(abilityIncludesComponent('Soothing Presence', 'Friend Guard'));
 		assert(abilityIncludesComponent('Soothing Presence', 'Aroma Veil'));

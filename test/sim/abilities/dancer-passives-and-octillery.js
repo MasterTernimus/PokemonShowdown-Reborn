@@ -63,6 +63,7 @@ describe('Approved eleven dancer passives and Anchored Battery extension', () =>
 			if (expectedLearnset) {
 				for (const move of require('../../../dist/data/approved-movepool-cuts').ApprovedFormMoveExclusions[old.id] || []) delete expectedLearnset[move];
 			}
+			if (old.id === 'bellossom') expectedLearnset.mysticalfire = ['9M'];
 			assert.deepEqual(Dex.species.getLearnsetData(old.id).learnset, expectedLearnset, old.id + '/learnset');
 		}
 		assert.deepEqual(Dex.species.get('quaquaval').passives, ['torrent']);

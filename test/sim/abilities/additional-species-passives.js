@@ -90,6 +90,7 @@ describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', (
 			if (expectedLearnset) {
 				for (const move of require('../../../dist/data/approved-movepool-cuts').ApprovedFormMoveExclusions[old.id] || []) delete expectedLearnset[move];
 			}
+			if (old.id === 'garbodor') expectedLearnset.heavyslam = ['9M'];
 			assert.deepEqual(Dex.species.getLearnsetData(old.id).learnset, expectedLearnset, old.id + '/learnset');
 		}
 		for (const id of ['mukpulse', 'garbodorgmax', 'clobbopus', 'remoraid', 'lileep']) assert.deepEqual(Dex.species.get(id).passives, require('./passive-approval-overlays').current(id, before.previousPassives[id] || []));

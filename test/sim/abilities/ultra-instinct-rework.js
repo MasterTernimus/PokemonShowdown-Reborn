@@ -214,7 +214,7 @@ describe('Approved Ultra Instinct and Inferno Ascendant rework', () => {
 		assert.equal(p.boosts.accuracy, -1);
 	});
 	it('preserves passive Levitate against Ultra Ego only while the holder has active Ultra Instinct', () => {
-		const [p, q] = setup('Twilight Instinct', '', false, 'Weezing');
+		const [p, q] = setup('Twilight Instinct', '', false, 'Koffing');
 		assert(p.getPassives().includes('levitate'));
 		q.setAbility('Ultra Ego');
 		battle.actions.useMove('earthquake', q, { target: p });

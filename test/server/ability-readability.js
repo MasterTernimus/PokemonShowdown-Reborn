@@ -17,6 +17,8 @@ describe('Readable ability summaries', () => {
 	it('publishes every reviewed summary without losing the detailed rules', () => {
 		// Packages revised after the original readability pass.
 		const revised = { territorial: 'Stamina + Guard Dog.',
+			voidvoice: 'Void Veil + priority protection + Last Colour. Fairy and Psychic hits build Devotion.',
+			argentdevotion: 'Spirit Knight + Last Colour. First slicing hit readies a 30% contact parry and Veil Slash riposte.',
 			reapersgrip: 'Misaligned Stars + Cursed Collection. Haunted Aura. Ghost hits drain 25%.',
 			bloodchallenge: 'First foe attack each turn deals 35% less damage. Counter answers either category and heals 25% HP.',
 		};
