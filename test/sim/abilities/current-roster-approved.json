@@ -425,7 +425,7 @@
     "stoutland": {"0":"Loyal Guard","1":"Rear Guard","H":"Scrappy"},
     "swoobat": {"0":"Unaware","1":"Sky Fold","H":"Simple","S":"Predestined End"},
     "audino": {"0":"Healer","1":"Regenerator","H":"Triage","S":"False Memories"},
-    "leavanny": {"0":"Flower Veil","1":"Triage","H":"Sharpness","S":"Spirit Knight"},
+    "leavanny": {"0":"Spirit Knight","1":"Triage","H":"Sharpness"},
     "crustle": {"0":"Stonewall","1":"Emergency Shell","H":"Weak Armor"},
     "scrafty": {"0":"Shed Skin","1":"Hot Streak","H":"Intimidate"},
     "zoroark": {"0":"Perfect Illusion","1":"Mutable Flesh","H":"Unnerve","S":"Shadow Retainer"},
@@ -880,7 +880,7 @@
   },
   "passives": {
     "haxorusmega": ["twincrests"],
-    "leavanny": ["chlorophyll"],
+    "leavanny": ["swarm", "chlorophyll"],
     "weezing": ["elevate"],
     "weezinggalar": ["elevate"],
     "shedinja": ["wonderguard"],

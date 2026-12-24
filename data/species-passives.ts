@@ -224,7 +224,6 @@ export const RegionalPassiveGroups = {
 	],
 	guarddog: ['arcanine', 'arcaninehisui', 'mightyena', 'stoutland'],
 	flowerveil: ['vileplume', 'sunflora'],
-	chlorophyll: ['leavanny'],
 	dryskin: ['parasect', 'amoonguss', 'heliolisk'],
 	hypercutter: ['farfetchd', 'kleavor', 'sandslashalola', 'donphan'],
 	hydration: [
@@ -533,7 +532,8 @@ export const RegionalPassiveGroups = {
 	compoundeyes: ['ninjask', 'galvantula'],
 	strongjaw: ['mawile', 'bruxish', 'barraskewda', 'drednaw', 'mabosstiff'],
 	levitate: ['glalie', 'glaliemega'],
-	swarm: ['kricketune', 'durant', 'scyther'],
+	swarm: ['kricketune', 'durant', 'scyther', 'leavanny'],
+	chlorophyll: ['leavanny'],
 	serenegrace: ['togekiss'],
 	sapsipper: ['carnivine', 'wyrdeer'],
 	stakeout: ['thievul'],

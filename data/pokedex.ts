@@ -12047,7 +12047,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Leavanny',
 		types: ['Bug', 'Grass'],
 		baseStats: { hp: 80, atk: 110, def: 85, spa: 70, spd: 80, spe: 100 },
-		abilities: { 0: 'Flower Veil', 1: 'Triage', H: 'Sharpness' },
+		abilities: { 0: 'Spirit Knight', 1: 'Triage', H: 'Sharpness' },
 		heightm: 1.2,
 		weightkg: 20.5,
 		color: 'Yellow',
@@ -25137,9 +25137,7 @@ Pokedex.sirfetchd.abilities!['S'] = 'Ruined Sky';
 // Approved Fire Emblem choices; distinct forms retain their own kits.
 Pokedex.tinkaton.abilities!['1'] = 'Apocalyptic Flame';
 Pokedex.gallade.abilities!['S'] = 'Ruptured Heaven';
-for (const id of ['leavanny', 'doublade'] as const) {
-	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Spirit Knight' };
-}
+Pokedex.doublade.abilities!.S = 'Spirit Knight';
 for (const id of ['ninetalesalola', 'aurorus', 'frosmoth'] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, S: 'Frozen Promise' };
 }

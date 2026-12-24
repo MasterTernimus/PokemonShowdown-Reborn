@@ -52,10 +52,17 @@ describe('Wing, Leavanny and Kricketune roles', () => {
 		assert(q.hp < q.maxhp);
 		assert.equal(p.hp, hp);
 	});
-	it('Leavanny gets Chlorophyll with Triage and keeps Spirit Knight as an event', () => {
+	it('Leavanny keeps both passives with Triage and has Spirit Knight as a regular choice', () => {
 		const [p, q] = start('Leavanny', 'Triage', ['leechlife', 'gigadrain', 'leafblade']);
-		assert.deepEqual(p.species.abilities, { 0: 'Flower Veil', 1: 'Triage', H: 'Sharpness', S: 'Spirit Knight' });
-		assert.deepEqual(p.getPassives(), ['chlorophyll']);
+		assert.deepEqual(p.species.abilities, { 0: 'Spirit Knight', 1: 'Triage', H: 'Sharpness' });
+		assert.deepEqual(p.getPassives(), ['swarm', 'chlorophyll']);
+		const bugPower = () => battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('leechlife'), 1000);
+		assert.equal(bugPower(), 1000);
+		p.hp = Math.floor(p.maxhp / 3);
+		assert.equal(bugPower(), 1500);
+		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('bugbuzz'), 1000), 1500);
+		assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('leafblade'), 1000), 1000);
+		p.hp = p.maxhp;
 		const speed = p.getStat('spe');
 		battle.field.setWeather('sunnyday', p);
 		assert.equal(p.getStat('spe'), 2 * speed);
@@ -63,6 +70,7 @@ describe('Wing, Leavanny and Kricketune roles', () => {
 		battle.field.setTerrain('flowergarden3', p);
 		assert.equal(p.getStat('spe'), speed);
 		battle.field.setTerrain('flowergarden4', p);
+		assert.equal(bugPower(), 1800);
 		assert.equal(p.getStat('spe'), 2 * speed);
 		battle.field.setWeather('sunnyday', p);
 		assert.equal(p.getStat('spe'), 2 * speed);
