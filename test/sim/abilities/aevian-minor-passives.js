@@ -35,7 +35,7 @@ describe('Aevian passive additions and approved stats', () => {
 			['druddigonrejuv', [96, 54, 86, 130, 90, 74]],
 			['glalieaevianmega', [110, 135, 105, 85, 85, 80]],
 			['sneasleraevian', [80, 120, 70, 55, 60, 125]],
-			['unfezantrejuv', [83, 120, 100, 40, 80, 102]],
+			['unfezantrejuv', [83, 125, 100, 40, 80, 107]],
 		]) {
 			const form = Dex.species.get(id);
 			const regular = Dex.species.get(id.replace(/aevian|rejuv/, ''));

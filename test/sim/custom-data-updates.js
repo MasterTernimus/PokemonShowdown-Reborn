@@ -287,8 +287,8 @@ describe('Custom battle data updates', () => {
 		assert.deepEqual(haxorus.baseStats, { hp: 95, atk: 147, def: 90, spa: 50, spd: 91, spe: 97 });
 		assert.equal(haxorus.bst, 570);
 		assert.deepEqual(haxorus.otherFormes, ['Haxorus-Mega']);
-		assert.deepEqual(megaHaxorus.baseStats, { hp: 95, atk: 165, def: 120, spa: 60, spd: 103, spe: 97 });
-		assert.equal(megaHaxorus.bst, 640);
+		assert.deepEqual(megaHaxorus.baseStats, { hp: 95, atk: 160, def: 120, spa: 95, spd: 103, spe: 97 });
+		assert.equal(megaHaxorus.bst, 670);
 		assert.deepEqual(megaHaxorus.abilities, { 0: "Hegemon's Will" });
 		assert.equal(megaHaxorus.forme, 'Mega');
 		assert.equal(megaHaxorus.battleOnly, 'Haxorus');

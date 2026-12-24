@@ -62,9 +62,10 @@ describe('Unfezant Wing abilities', () => {
 		assert.equal(unovaWing.condition?.onModifySpe, undefined); // Unburden was removed.
 
 		const unfezant = dex.species.get('Unfezant');
-		assert.deepEqual(unfezant.baseStats, { hp: 83, atk: 115, def: 85, spa: 84, spd: 63, spe: 95 });
+		assert.deepEqual(unfezant.baseStats, { hp: 83, atk: 40, def: 85, spa: 125, spd: 95, spe: 107 });
 		const learnset = dex.species.getLearnsetData('unfezant').learnset;
 		for (const move of [
+			'razorwind', 'weatherball', 'triattack', 'accelerock', 'headsmash',
 			'focusblast', 'calmmind', 'hypervoice', 'extrasensory', 'rockthrow', 'harden',
 			'rockslide', 'brickbreak', 'stealthrock', 'closecombat', 'rockblast', 'blazekick', 'stoneedge',
 			'bulkup', 'rocktomb', 'knockoff', 'sandstorm', 'smackdown', 'dig', 'payback',

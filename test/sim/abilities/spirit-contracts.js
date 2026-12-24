@@ -34,7 +34,7 @@ describe('Spirit contracts', () => {
 	for (const [species, slot, ability] of [
 		['ninetalesalola', 'S', 'Frozen Promise'], ['aurorus', 'S', 'Frozen Promise'],
 		['frosmoth', 'S', 'Frozen Promise'], ['froslass', '1', 'Frozen Promise'],
-		['leavanny', '0', 'Spirit Knight'], ['ceruledge', 'E', 'Spirit Knight'], ['doublade', '1', 'Spirit Knight'],
+		['leavanny', 'S', 'Spirit Knight'], ['ceruledge', 'E', 'Spirit Knight'], ['doublade', '1', 'Spirit Knight'],
 	]) it(species + ' can select ' + ability, () => {
 		assert.equal(Dex.species.get(species).abilities[slot], ability);
 		const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');

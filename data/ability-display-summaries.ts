@@ -1014,7 +1014,7 @@ AbilityDisplaySummaries.rousingfeast =
 AbilityDisplaySummaries.galebloom =
 	"Shield Dust; first Flying HP hit per entry boosts an adjacent ally's Sp. Atk.";
 AbilityDisplaySummaries.twincrests =
-	'Sp. Atk copies Attack. Single-target contact moves hit again for 20%, or 30% at half HP or less.';
+	'Eligible single-target contact moves hit again for 20% damage, or 30% at half HP or less.';
 
 import { DustoxAbilityDescriptions } from './dustox-approved';
 for (const [id, text] of Object.entries(DustoxAbilityDescriptions))

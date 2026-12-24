@@ -223,7 +223,8 @@ export const RegionalPassiveGroups = {
 		'houndstone',
 	],
 	guarddog: ['arcanine', 'arcaninehisui', 'mightyena', 'stoutland'],
-	flowerveil: ['vileplume', 'sunflora', 'leavanny'],
+	flowerveil: ['vileplume', 'sunflora'],
+	chlorophyll: ['leavanny'],
 	dryskin: ['parasect', 'amoonguss', 'heliolisk'],
 	hypercutter: ['farfetchd', 'kleavor', 'sandslashalola', 'donphan'],
 	hydration: [

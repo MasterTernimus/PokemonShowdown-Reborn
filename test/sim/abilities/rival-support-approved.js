@@ -248,16 +248,17 @@ describe('Rival/support boundary checks', () => {
 		battle = null;
 	});
 	for (const species of ['Haxorus-Mega'])
-		it(species + ' copies unboosted Attack into SpA with independent stages', () => {
-			const [p, q] = setup(species, 'No Ability');
+		it(species + ' keeps its own SpA with independent stages', () => {
+			const [p] = setup(species, 'No Ability');
 			assert.deepEqual(p.getPassives(), ['twincrests']);
+			assert.notEqual(p.storedStats.atk, p.storedStats.spa);
 			p.boosts.atk = 2;
 			p.boosts.spa = -1;
-			assert.equal(p.getStat('spa', true), p.storedStats.atk);
-			assert.equal(p.getStat('spa'), Math.floor(p.storedStats.atk / 1.5));
-			assert.equal(p.calculateStat('spa', 2), p.storedStats.atk * 2);
+			assert.equal(p.getStat('spa', true), p.storedStats.spa);
+			assert.equal(p.getStat('spa'), Math.floor(p.storedStats.spa / 1.5));
+			assert.equal(p.calculateStat('spa', 2), p.storedStats.spa * 2);
 			p.addVolatile('gastroacid');
-			assert.equal(p.getStat('spa', true), p.storedStats.atk);
+			assert.equal(p.getStat('spa', true), p.storedStats.spa);
 		});
 	it('regular Haxorus has Rivalry without Twin Crests stat copying or contact follow-up', () => {
 		const [p, q] = setup('Haxorus', 'No Ability');

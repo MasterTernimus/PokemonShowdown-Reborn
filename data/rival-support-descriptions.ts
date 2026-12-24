@@ -8,8 +8,8 @@ export const RivalSupportDescriptions = {
 	twincrests: {
 		name: 'Twin Crests',
 		shortDesc:
-			'Sp. Atk copies Attack. Single-target contact moves hit again for 20%, or 30% at half HP or less.',
-		desc: 'Sp. Atk uses unboosted Attack, including EVs, IVs and nature, then applies its own stages and modifiers. Eligible single-target contact attacks hit twice. The second hit deals 20% damage, or 30% at half HP or less. No extra secondary effects or retargeting. Does not stack with other extra hits.',
+			'Eligible single-target contact moves hit again for 20% damage, or 30% at half HP or less.',
+		desc: 'Eligible single-target contact attacks hit twice. The second hit deals 20% damage, or 30% at half HP or less. No extra secondary effects or retargeting. Does not stack with other extra hits.',
 	},
 	rivalresolve: {
 		name: 'Rival Resolve',

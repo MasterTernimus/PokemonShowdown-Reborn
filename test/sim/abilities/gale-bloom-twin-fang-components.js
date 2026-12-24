@@ -106,13 +106,13 @@ describe('Gale Bloom Shield Dust and Twin Crests revisions', () => {
 					1000
 				);
 			});
-	it('Twin Crests retains unboosted Attack copying and its independent Special Attack stages', () => {
+	it('Twin Crests leaves Special Attack and its stages independent of Attack', () => {
 		const [p] = setup('Twin Crests');
 		p.storedStats.atk = 250;
 		p.storedStats.spa = 100;
 		p.boosts.atk = 2;
 		p.boosts.spa = -1;
-		assert.equal(p.getStat('spa'), 166);
+		assert.equal(p.getStat('spa'), 66);
 	});
 	it('only a separately selected Rivalry supplies its power and ally guard', () => {
 		const [p, q] = setup('Rivalry', 'Haxorus-Mega');
@@ -221,7 +221,7 @@ describe('Gale Bloom Shield Dust and Twin Crests revisions', () => {
 		assert(p.hasAbilityOrPassive('supremeoverlord'));
 		assert(!p.hasAbilityOrPassive('rivalry'));
 		assert.deepEqual(p.getPassives(), ['twincrests']);
-		assert.equal(p.getStat('spa', true), p.storedStats.atk);
+		assert.equal(p.getStat('spa', true), p.storedStats.spa);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 1000), 1000);
 		assert.equal(
 			battle.runEvent('ModifyDamage', q, p.side.active[1], Dex.getActiveMove('tackle'), 4096),

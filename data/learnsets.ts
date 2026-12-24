@@ -112543,6 +112543,7 @@ Object.assign((Learnsets as any).turtonator.learnset, turtonatorRejuvLearnset);
 // Unfezant-Rejuv is a battle-only form, so both Wing abilities use the base
 // Unfezant learnset and retain the selected moves when the form changes.
 const unfezantLearnsetAdditions = [
+	'razorwind', 'weatherball', 'triattack', 'accelerock', 'headsmash',
 	'focusblast', 'calmmind', 'hypervoice', 'extrasensory', 'rockthrow', 'harden',
 	'rockslide', 'brickbreak', 'stealthrock', 'closecombat', 'rockblast', 'blazekick', 'stoneedge',
 	'bulkup', 'rocktomb', 'knockoff', 'sandstorm', 'smackdown', 'dig', 'payback',
