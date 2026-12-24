@@ -121,11 +121,14 @@ describe('Dragon Darts', () => {
 			{ species: "Ninjask", moves: ['dragondarts'] },
 			{ species: "Mew", moves: ['splash'] },
 		], [
-			{ species: "Shedinja", moves: ['splash'] },
-			{ species: "Shedinja", moves: ['splash'] },
+			{ species: "Mew", moves: ['splash'] },
+			{ species: "Mew", moves: ['splash'] },
 		]]);
+		// Both targets must be vulnerable to Dragon Darts. Shedinja has passive Wonder Guard.
+		for (const target of battle.p2.active) target.hp = 1;
 		battle.makeChoices();
-		battle.getDebugLog();
+		assertHits(battle.p2.active[0], 1);
+		assertHits(battle.p2.active[1], 1);
 		assert.equal(battle.p2.active[0].hp, 0);
 		assert.equal(battle.p2.active[1].hp, 0);
 	});
