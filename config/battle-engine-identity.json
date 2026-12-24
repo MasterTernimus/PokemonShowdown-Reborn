@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "74f13562d48ed40517769bcc56534ce1cdb8526f709a4f7446e6af9f12807b97",
-  "packageManifestSHA256": "ec7f0500b11f9c71f77d15bb04aa42ea94fa314cd2e97c049f69adbd0db6c683",
-  "mechanicsSHA256": "290fc3d0a2a0ad7ccc1378be276a1ca8abbf569e639386128b46687e867ea430",
+  "packageEngineRevision": "a64cf4d0fdfeeb78009b319b36e6dcc0a977cae556292981a4e3228381bbe86f",
+  "packageManifestSHA256": "3b487770a22ed69e1aa6437862fdf36c8ffb5f3fcecf848d698d8a31dff7b8be",
+  "mechanicsSHA256": "2c1015123e677f732b2252f23d87d965d82533a1d69e78790136cb6c596f3eed",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -771,7 +771,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "7b9afa018b3b275570a8a954223547d4ac70761dca872cc57bf5c1bb870f762f"
+      "sha256": "fb92ef5087cc4c50065d0bc7502310322d79d8f8e7f365fe3f6175abc8e817b4"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",
@@ -843,7 +843,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "01374ef992e7481b36aaecc6159b0088247e9d281a213ff03893442b8e76cde6"
+      "sha256": "978a942e44c3eb4a6697c7d5e17badc015d9c8cc1c29cc0d482eb9133595c5aa"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1095,7 +1095,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "895ca5824dc5437514c5f4149f521966417a8f634992bff1b70b9ca83db60c14"
+      "sha256": "54b936ed40a5bb0c6711797dd0ab895f03db4ca01d19f9dab4ba245a673c3f9d"
     },
     {
       "file": "dist/data/spirit-contracts.js",
@@ -1179,7 +1179,7 @@
     },
     {
       "file": "dist/data/text/moves.js",
-      "sha256": "fa4c3df74642bbc9e2fba68e0cd9672d582a71c7488b2162eb911f0ad3c75605"
+      "sha256": "3bddd912d2a9403adf8dd373da21168909b150ca3681756ec8bdfcb8c0f9337a"
     },
     {
       "file": "dist/data/text/pokedex.js",
