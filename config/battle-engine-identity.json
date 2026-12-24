@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "e847abb4a1bb2f5e95b08bb2f87b91c12b62b5d1767cd1d202a0f92d2fcacf4b",
-  "packageManifestSHA256": "bc44f24365abf6280d284d88e5094f47f3b7e8f786b85443de6ffccfff7c4175",
-  "mechanicsSHA256": "aad9e6479e5e3ac80fbca24caa7cebf9e06056c5277bc152ebcb3d1f785f8545",
+  "packageEngineRevision": "60db529ae31aae82ef7a6b9c6ded673f83c6838643544946cd210c128e6cd93c",
+  "packageManifestSHA256": "61e42fd9af9380511cd08614298638face692682f7117202fab81a590a919b17",
+  "mechanicsSHA256": "fac0f1976815ab7b26c89a28a802bf74fab48031219868be83b482b9776bc287",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -847,7 +847,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "f18f50bea6229c56de5e01072d6cf1645fe2b1ac9683010f60b8b12ac9a79ff0"
+      "sha256": "45dc75d813d169d88398decc5513e8b474a12a8d512e805c6532d68922eb636f"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -1103,7 +1103,7 @@
     },
     {
       "file": "dist/data/species-passives.js",
-      "sha256": "9a136ea647d283470d24bc9c27d16a8b71b4e1ea4f5ed4a08ea96bf7a4984cff"
+      "sha256": "672820bf8a9c19d13212ab88e81e325746853b39f4a8d69f01145e020980eb23"
     },
     {
       "file": "dist/data/spirit-contracts.js",
