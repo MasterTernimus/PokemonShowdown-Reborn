@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "c2f005329b52c744f8286fa3d200f2965c10297084f3ecd8f87e67bd8064fd5f",
-  "packageManifestSHA256": "7785c93a0325ff0c37d43fa67c575f6b13bc4efb377dffc32c6f6734436e5cc0",
-  "mechanicsSHA256": "b1fd5c437c9fdacb6fc57a81c0f6dd9b08252b8accf80d89c11eb031277261c5",
+  "packageEngineRevision": "52e3139b9d73c81f63c88b7def0ebc60751403e4d47593e6bf38a1889ef1533f",
+  "packageManifestSHA256": "802aaaf1faf4c6a976ef84e916d954673866b05907ad18b6bdb59386839fac20",
+  "mechanicsSHA256": "c8347e056502fe0576809f1825227c768ccbbccb1cab72bc64e8cf8174aff7dc",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -867,7 +867,7 @@
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "3fca84f5bc721a1b0ed0772a01c2939c80b5da6c4c87e1a9bb19201533472dd1"
+      "sha256": "c47beccf9f2050137728a643adb4eb81cea9bd490c2821175a29ec1567271878"
     },
     {
       "file": "dist/data/primarina-approved.js",
