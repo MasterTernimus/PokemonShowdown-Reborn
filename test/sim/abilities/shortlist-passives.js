@@ -133,9 +133,9 @@ describe('Approved ordinary-species shortlist', () => {
 		battle.singleEvent('Faint', p.getAbility(), p.abilityState, p); assert(q.volatiles.curse);
 		assert.deepEqual(p.getPassives(), ['overcoat']);
 	});
-	it('all five Veluza choices validate as ordinary sets and Unburden works after consuming an item', () => {
+	it('all four Veluza choices validate as ordinary sets and Unburden works after consuming an item', () => {
 		const slots = Dex.species.get('veluza').abilities;
-		assert.deepEqual(slots, { 0: 'Mold Breaker', 1: 'Swift Swim', H: 'Sharpness', S: 'Aevian Rocket', E: 'Unburden' });
+		assert.deepEqual(slots, { 0: 'Mold Breaker', 1: 'Unburden', H: 'Sharpness', S: 'Aevian Rocket' });
 		const validator = new TeamValidator('gen9nofieldsinglesgame');
 		for (const ability of Object.values(slots)) assert.equal(validator.validateSet({ species: 'Veluza', ability, moves: ['aquajet'], level: 100, nature: 'Hardy', evs: {}, ivs: {} }), null, ability);
 		const [p] = setup('Veluza', 'Unburden'); p.setItem('Sitrus Berry'); p.hp = 1000; p.eatItem();
@@ -146,11 +146,10 @@ describe('Approved ordinary-species shortlist', () => {
 		assert.deepEqual(Dex.species.get('klinklang').abilities, { 0: 'Closed Circuit', 1: 'Galvanize', H: 'Light Metal' });
 		assert.deepEqual(Dex.species.get('klinklang').passives, ['aimassist']);
 		assert.deepEqual(Dex.species.get('slowkinggalar').abilities, {
-			0: 'Oblivious',
+			0: 'Cursed Collection',
 			1: 'Cloud Nine',
 			H: 'Regenerator',
-			S: 'Cursed Collection',
-			E: "Witch's Counsel",
+			S: "Witch's Counsel",
 		});
 		assert.deepEqual(Dex.species.get('slowkinggalar').passives, ['eldritchremedy']);
 	});

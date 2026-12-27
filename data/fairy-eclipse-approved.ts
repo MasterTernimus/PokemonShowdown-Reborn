@@ -78,6 +78,10 @@ export function installFairyEclipse(abilities: AbilityDataTable) {
 	abilities.taptempo = {
 		...abilities.owntempo,
 		name: 'Tap Tempo',
+		onTryAddVolatile(status, target, source, effect) {
+			if (status.id === 'flinch') return null;
+			return this.dex.abilities.get('owntempo').onTryAddVolatile?.call(this, status, target, source, effect);
+		},
 		num: 11476,
 		rating: 4,
 		onSourceDamagingHit(damage, target, source, move) {

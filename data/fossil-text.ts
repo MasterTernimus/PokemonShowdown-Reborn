@@ -26,12 +26,12 @@ export const fossilText = {
 	},
 	relicscale: {
 		name: 'Relic Scale',
-		shortDesc: 'Water Veil. Takes 40% less super-effective damage at full HP. The first such hit each entry heals 1/8 HP.',
+		shortDesc: 'Water Veil. At full HP, super-effective hits deal 40% less. First such hit per entry heals 1/8 HP.',
 		desc: 'Water Veil. Takes 40% less super-effective damage at full HP. The first such hit each entry heals 1/8 HP.',
 	},
 	relicimpact: {
 		name: 'Relic Impact',
-		shortDesc: 'Sturdy. Once per entry, surviving a foe’s hit at half HP or less clears Attack drops and raises Speed by 1.',
+		shortDesc: 'Sturdy. Once per entry, surviving a hit at ≤50% HP clears Attack drops and gives +1 Speed.',
 		desc: 'Sturdy. Once per entry, surviving a foe’s hit at half HP or less clears Attack drops and raises Speed by 1.',
 	},
 	relicwall: {
@@ -46,7 +46,7 @@ export const fossilText = {
 	},
 	relicfury: {
 		name: 'Relic Fury',
-		shortDesc: 'Once per entry, surviving an opposing attack at half HP or less raises Speed and the higher offense by 1.',
+		shortDesc: 'Once per entry, survive a foe’s hit at half HP or less for +1 Speed and +1 to the higher offense.',
 		desc: 'Once per entry, surviving an opposing attack at half HP or less raises Speed and the higher offense by 1.',
 	},
 	reliccrown: {
@@ -71,7 +71,7 @@ export const fossilText = {
 	},
 	relicchill: {
 		name: 'Relic Chill',
-		shortDesc: 'Volt Absorb + Ice Body. During hail, damaging Electric attacks lower each foe’s Speed by 1 once per move.',
+		shortDesc: 'Volt Absorb + Ice Body. In hail, Electric hits lower each foe’s Speed by 1 once per move.',
 		desc: 'Volt Absorb + Ice Body. During hail, damaging Electric attacks lower each foe’s Speed by 1 once per move.',
 	},
 	relicfang: {

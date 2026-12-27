@@ -28,8 +28,10 @@ describe('Approved Kanto and Johto passive migration', () => {
 		for (const [passive, ids] of Object.entries(before.groups))
 			for (const id of ids)
 				expected[id] = [...(expected[id] || []), passive];
+		const { heatproof, ...groups } = before.groups;
 		assert.deepEqual(KantoJohtoPassiveGroups, {
-			...before.groups,
+			...groups,
+			evaporate: heatproof,
 			innerfocus: before.groups.innerfocus.filter(id => id !== 'crobat'),
 			wingedwraith: ['crobat'],
 			owntempo: before.groups.owntempo.filter(id => id !== 'hypno'),
@@ -136,7 +138,7 @@ describe('Approved Kanto and Johto passive migration', () => {
 				const row = metadata.species.find(row => Dex.species.get(row.name).id === id);
 				assert.deepEqual(row.passives, require('./passive-approval-overlays').current(id, [id === 'granbull' ? 'rattled' : passive]), id);
 			}
-		for (const [species, passive] of [['Golduck', 'Damp'], ['Magcargo', 'Heatproof']]) {
+		for (const [species, passive] of [['Golduck', 'Damp'], ['Magcargo', 'Evaporate']]) {
 			const input = { format: 'gen9nofieldsinglesgame', move: 'Flamethrower', samples: 16, seed: 42,
 				actors: [{ species: 'Clefable', ability: 'No Ability' }, { species, ability: 'No Ability' }, { species: 'Chansey', ability: 'No Ability' }, { species: 'Chansey', ability: 'No Ability' }] };
 			const passiveOnly = calculateScenario(input).results[1];

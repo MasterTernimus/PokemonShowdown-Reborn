@@ -81,9 +81,11 @@ describe('Approved mixed Cursed Armament', () => {
 	});
 	it('a real switch-in triggers charged random-primary drain only after the attack', () => {
 		const [p] = setup(); p.abilityState.charged = true; const reserve = battle.p2.pokemon[1];
+		reserve.hp = reserve.maxhp = reserve.baseMaxhp = 3000; // PP drain requires a surviving foe.
 		const before = reserve.moveSlots.map(s => s.pp); battle.sample = values => values[0];
+		const entryTurn = battle.turn;
 		battle.makeChoices('move shadowball', 'switch 2');
-		assert.equal(reserve.m.cursedArmamentEntryTurn, battle.turn - 1);
+		assert.equal(reserve.m.cursedArmamentEntryTurn, entryTurn);
 		assert.deepEqual(reserve.moveSlots.map((s, i) => before[i] - s.pp), [3, 1, 1, 1]); assert(!p.abilityState.charged);
 	});
 	it('a multihit weapon drains once after all hits and cannot repeatedly charge', () => {

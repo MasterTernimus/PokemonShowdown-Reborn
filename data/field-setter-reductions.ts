@@ -106,18 +106,9 @@ export function installFieldSetterReductions(abilities: AbilityDataTable) {
 	abilities.duneterror.shortDesc =
 		'Summons sand on entry and when hit; Shed Skin; sand chips foes with Ground damage.';
 	composeSelectedAbility(abilities, 'auroradomain', ['relicveil', 'refrigerate']);
-	abilities.auroradomain.onFaint = function (pokemon) {
-		const ability = this.dex.abilities.get('auroradomain');
-		if (
-			pokemon.side.addSideCondition('auroraveil', pokemon, ability) ||
-			pokemon.side.getSideCondition('auroraveil')
-		) {
-			pokemon.side.sideConditions.auroraveil.duration = 5;
-		}
-	};
 	abilities.auroradomain.desc =
-		'Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil.';
-	abilities.auroradomain.shortDesc = 'Relic Veil + Refrigerate. Fainting grants five turns of Aurora Veil.';
+		'Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail.';
+	abilities.auroradomain.shortDesc = 'Relic Veil + Refrigerate + Frozen Promise.';
 	composeSelectedAbility(abilities, 'tyrantdomain', ['reliccrown', 'supremeoverlord', 'strongjaw']);
 	const startTyrantDomain = abilities.tyrantdomain.onStart!;
 	abilities.tyrantdomain.onStart = function (pokemon) {
@@ -134,7 +125,7 @@ export function installFieldSetterReductions(abilities: AbilityDataTable) {
 	abilities.tyrantdomain.desc =
 		'Relic Crown + Supreme Overlord + Strong Jaw. Summons sand, prevents recoil and boosts bites by 50%. In sand, bites or Ancient Power lower Defense once per turn. Holds an existing Dragon’s Den and lowers both defenses of foes on entry there. Once per battle, fainting grants the immediate replacement +1 Attack after hazards.';
 	abilities.tyrantdomain.shortDesc =
-		'Relic Crown + Supreme Overlord + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.';
+		'Relic Crown + Supreme Overlord + Strong Jaw. Once per battle, fainting gives the next ally +1 Atk.';
 	abilities.inversion.onStart = function (pokemon) {
 		if (pokemon.m.inversionFieldUsed) return;
 		pokemon.m.inversionFieldUsed = true;

@@ -83,20 +83,18 @@ describe('Approved Conkeldurr, Seismitoad, and Frosmoth abilities', () => {
 	it('Swarm Drive rewards a non-pivot Bug KO while Lokix stays below 98 Speed', () => {
 		const [holder, foe] = singles('Lokix', 'Swarm Drive');
 		assert.deepEqual(holder.species.baseStats, { hp: 71, atk: 115, def: 78, spa: 52, spd: 67, spe: 97 });
-		assert.deepEqual(holder.species.abilities, {
-			0: 'Swarm Drive',
-			1: 'Unnerve',
-			H: 'Tinted Lens',
-			S: 'Shadow Retainer',
-		});
+		assert.deepEqual(holder.species.abilities, { 0: 'Swarm Drive', 1: 'Shadow Retainer', H: 'Tinted Lens' });
 		assert(holder.hasAbility('swarm'));
-		battle.singleEvent('SourceAfterFaint', holder.getAbility(), holder.abilityState,
+		foe.hp = 0;
+		battle.singleEvent('SourceDamagingHit', holder.getAbility(), holder.abilityState,
 			foe, holder, battle.dex.getActiveMove('uturn'), 1);
 		assert.equal(holder.boosts.spe, 0);
-		battle.singleEvent('SourceAfterFaint', holder.getAbility(), holder.abilityState,
+		foe.hp = 0;
+		battle.singleEvent('SourceDamagingHit', holder.getAbility(), holder.abilityState,
 			foe, holder, battle.dex.getActiveMove('xscissor'), 1);
 		assert.equal(holder.boosts.spe, 1);
-		battle.singleEvent('SourceAfterFaint', holder.getAbility(), holder.abilityState,
+		foe.hp = 0;
+		battle.singleEvent('SourceDamagingHit', holder.getAbility(), holder.abilityState,
 			foe, holder, battle.dex.getActiveMove('xscissor'), 1);
 		assert.equal(holder.boosts.spe, 1);
 	});

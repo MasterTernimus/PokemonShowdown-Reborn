@@ -40,8 +40,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Doubles Speed in rain or on Water Surface, Murkwater Surface, Underwater and Midnight Zone.",
 	},
 	"stormsong": {
-		"desc": "Sound moves become Water-type, or Ice-type on Icy Field, and have 1.2x power. On entry, summons rain for 5 turns, or 8 with Damp Rock.",
-		"shortDesc": "Sound moves become Water-type, or Ice-type on Icy Field, and have 1.2x power.",
+		"desc": "Damp blocks explosions and halves incoming Fire attacking stats. Liquid Voice boosts sound moves by 20% and makes them Water (Ice on Icy Field). Icy Wind becomes Frost Squall, a 70 BP Ice wind that lowers both foes’ Speed.",
+		"shortDesc": "Damp + Liquid Voice. Icy Wind becomes Frost Squall.",
 	},
 	"hisuianoath": {
 		"desc": "On entry, heals each adjacent ally by 1/4 max HP, or 1/3 on Fairy Tale. Contact moves have 1.3x power. Can poison Poison and Steel types; Poison moves bypass Steel immunity. Newly poisoned foes lose 1 Defense and Sp. Def. On Wasteland, move secondary effects become separate 2.5% frostbite, burn, paralysis and poison chances. On Corrosive and Corrosive Mist, incoming damage is multiplied by 1.5.",

@@ -94,12 +94,6 @@ describe('Alolan Ninetales Crystal Ward', () => {
 	it('both Ninetales use Cursed Body; Crystal Ward is not a selectable Alolan slot', () => {
 		assert.deepEqual(Dex.species.get('ninetalesalola').passives, ['cursedbody']);
 		assert.deepEqual(Dex.species.get('ninetales').passives, ['flashfire']);
-		assert.deepEqual(Dex.species.get('ninetalesalola').abilities, {
-			0: 'Competitive',
-			1: 'Clear Body',
-			H: 'Snow Warning',
-			S: 'Frozen Promise',
-			E: 'Frozen Devotion',
-		});
+		assert.deepEqual(Dex.species.get('ninetalesalola').abilities, { 0: 'Competitive', 1: 'Frozen Devotion', H: 'Snow Warning', S: 'Frozen Promise' });
 	});
 });

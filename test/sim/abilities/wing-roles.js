@@ -52,10 +52,12 @@ describe('Wing, Leavanny and Kricketune roles', () => {
 		assert(q.hp < q.maxhp);
 		assert.equal(p.hp, hp);
 	});
-	it('Leavanny keeps both passives with Triage and has Spirit Knight as a regular choice', () => {
+	it('Leavanny keeps Sunweaver with Triage and has Spirit Knight as a regular choice', () => {
 		const [p, q] = start('Leavanny', 'Triage', ['leechlife', 'gigadrain', 'leafblade']);
 		assert.deepEqual(p.species.abilities, { 0: 'Spirit Knight', 1: 'Triage', H: 'Sharpness' });
-		assert.deepEqual(p.getPassives(), ['swarm', 'chlorophyll']);
+		assert.deepEqual(p.getPassives(), ['sunweaver']);
+		assert(p.hasAbilityOrPassive('swarm'));
+		assert(p.hasAbilityOrPassive('chlorophyll'));
 		const bugPower = () => battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('leechlife'), 1000);
 		assert.equal(bugPower(), 1000);
 		p.hp = Math.floor(p.maxhp / 3);

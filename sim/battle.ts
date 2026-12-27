@@ -2096,6 +2096,11 @@ export class Battle {
 		return !!move.flags['contact'];
 	}
 
+	/** Stopped Time keeps its actual queue priority but bypasses anti-priority effects. */
+	isBlockablePriority(move: ActiveMove, threshold = 0.1) {
+		return !move.clockAttack && move.priority > threshold;
+	}
+
 	checkMoveBypassesProtect(
 		move: ActiveMove,
 		attacker: Pokemon,
@@ -2103,6 +2108,10 @@ export class Battle {
 		blockStatus = true,
 	) {
 		// One target-local final reduction, even when another package also removes protection.
+		if (move.clockAttack && move.flags.protect && !move.breaksProtect) {
+			defender.getMoveHitData(move).bypassProtect = true;
+			return true;
+		}
 		if (
 			move.quarterContactProtect ||
 			(move.flags.contact && attacker.hasAbilityOrPassive('piercingdrill'))
@@ -3104,7 +3113,7 @@ export class Battle {
 			const rearGuard = target.volatiles.rearguard;
 			if (directAttack && rearGuard && target.hasAbility('rearguard') &&
 				(!rearGuard.spent || target.getMoveHitData(attack).rearGuardFirst)) {
-				targetDamage = this.modify(targetDamage, 0.85);
+				targetDamage = this.modify(targetDamage, 0.7);
 			}
 			if (directAttack && this.crossfireActive) {
 				const tier = crossfireTier(target, source);
@@ -3709,8 +3718,8 @@ export class Battle {
 		let tracksTarget = move.tracksTarget;
 		// Stalwart sets trackTarget in ModifyMove, but ModifyMove happens after getTarget, so
 		// we need to manually check for Stalwart here
-		if (pokemon.hasAbilityOrPassive('stalwart') || pokemon.hasAbility('propellertail'))
-			tracksTarget = true;
+		if ((move as ActiveMove).clockPriority || pokemon.hasAbilityOrPassive('stalwart') ||
+			pokemon.hasAbility('propellertail')) tracksTarget = true;
 		if (tracksTarget && originalTarget?.isActive) {
 			// smart-tracking move's original target is on the field: target it
 			return originalTarget;
@@ -3965,7 +3974,6 @@ export class Battle {
 	}
 
 	getActionSpeed(action: AnyObject) {
-		let intentTarget: Pokemon | undefined;
 		if (action.choice === 'move') {
 			let move = action.move;
 			if (action.zmove) {
@@ -4002,8 +4010,6 @@ export class Battle {
 			if (move.id === 'skyattack' && hasRealChargeTurn) priority += 4;
 			// Grassy Glide priority
 			const target = this.getTarget(action.pokemon, action.move, action.targetLoc);
-			if (target && action.pokemon.m.intentFoe === target && target.boosts.spe > 0 &&
-				move.category !== 'Status' && action.pokemon.hasAbility('radiantmalice')) intentTarget = target;
 			priority = this.singleEvent(
 				'ModifyPriority',
 				move,
@@ -4014,6 +4020,7 @@ export class Battle {
 				priority,
 			);
 			delete move.corneredPriority;
+			delete move.clockPriority;
 			delete move.heroPriority;
 			priority = this.runEvent('ModifyPriority', action.pokemon, target, move, priority);
 			if (move !== action.move) {
@@ -4034,15 +4041,6 @@ export class Battle {
 				action.speed = -action.pokemon.getStat('spe', false, false);
 			} else {
 				action.speed = action.pokemon.getActionSpeed();
-				// Only overtake the marked foe when its boosts would reverse the natural order.
-				if (intentTarget) {
-					const raw = intentTarget.getStat('spe', true);
-					const boosted = intentTarget.getStat('spe');
-					const speed = action.pokemon.getStat('spe');
-					if (speed > raw && speed <= boosted && intentTarget.getActionSpeed() === boosted) {
-						action.speed = boosted + 0.5;
-					}
-				}
 			}
 		}
 	}

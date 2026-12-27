@@ -1,4 +1,4 @@
-import { glaciationStep, courtFrost } from './colourless-court';
+import { glaciationStep } from './colourless-court';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
@@ -27,7 +27,7 @@ export const contractText = {
 
 export function addContractText(entries: Record<Lowercase<string>, { shortDesc?: string, desc?: string }>) {
 	for (const [id, key, summary] of [
-		['auroradomain', 'frozenpromise', 'Relic Veil + Refrigerate + Frozen Promise. Fainting grants Aurora Veil.'],
+		['auroradomain', 'frozenpromise', 'Relic Veil + Refrigerate + Frozen Promise.'],
 		['argentdevotion', 'spiritknight',
 			'Spirit Knight + Last Colour. First slicing hit readies a 30% contact parry and Veil Slash riposte.'],
 	] as const) {
@@ -161,7 +161,6 @@ function installPromise(abilities: AbilityDataTable, id: 'frozenpromise' | 'auro
 		onSourceAfterSetStatus(status, foe, p) {
 			if (status.id !== 'frz' || p.isAlly(foe) || p.m.frostTurn === this.turn) return;
 			p.m.frostTurn = this.turn;
-			courtFrost(p, foe);
 			addIce(this, p, 1);
 		},
 		onAnyAfterAttackResolved(p, target, move: ContractMove) {

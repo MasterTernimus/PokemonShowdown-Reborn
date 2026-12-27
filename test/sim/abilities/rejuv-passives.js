@@ -55,12 +55,12 @@ describe('Approved Rejuv passives', () => {
 	}
 	it('keeps Reflector as the event route to Bronzong-Rejuv', () => {
 		const slots = { 0: 'Elevate', 1: 'Heavy Metal', H: 'Misaligned Stars', S: 'Reflector' };
-		assert.deepEqual(Dex.species.get('bronzong').abilities, { ...slots, E: 'Limitless' });
+		assert.deepEqual(Dex.species.get('bronzong').abilities, { ...slots, 1: 'Limitless' });
 		assert.deepEqual(Dex.species.get('bronzongrejuv').abilities, slots);
 		const [holder] = setup('bronzongrejuv', 'singles', slots.S);
 		assert.equal(holder.species.id, 'bronzongrejuv');
 		assert.deepEqual(holder.species.types, ['Steel']);
-		assert.deepEqual(holder.getTypes(), ['Steel', 'Psychic']); // Reflector copies the opposing Mew.
+		assert.deepEqual(holder.getTypes(), ['Steel']); // Reflector guards against Psychic without changing type.
 	});
 	it('Heavy Metal doubles weight when granted to ordinary Bronzong', () => {
 		const [holder] = setup('bronzong', 'singles', 'Heavy Metal');
@@ -80,7 +80,7 @@ describe('Approved Rejuv passives', () => {
 			assert.deepEqual(Dex.species.get(id).passives, [passive], id);
 		for (const [id, passive] of Object.entries({
 			parasect: 'mycelialbond',
-			poliwrath: 'tirelessmuscle',
+			poliwrath: 'reservoir',
 			politoed: 'zen',
 			donphan: 'battlearmor',
 			breloom: 'effectspore',

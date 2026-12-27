@@ -28,17 +28,16 @@ interface Court {
 	shield?: boolean;
 	cleansed?: boolean;
 	last?: boolean;
-	combo?: number;
-	guardCombo?: number;
-	followUpTurn?: number;
-	escortTurn?: number;
+	supportTurn?: number;
+	comeback?: boolean;
+	spending?: boolean;
 }
 function court(side: Side) {
 	const team = side as Side & { court?: Court };
 	if (!team.court) {
 		const chosen = side.pokemon.map(p => roles[p.battle.toID(p.set.ability)]);
 		const complete = chosen.includes('king') && count(chosen) === 3;
-		team.court = { points: complete ? (side.battle.field.isTerrain('chessboardterrain') ? 2 : 1) : 0, complete, marks: [] };
+		team.court = { points: complete ? 2 : 0, complete, marks: [] };
 	}
 	return team.court;
 }
@@ -67,7 +66,7 @@ function display(side: Side) {
 	for (const p of side.active) {
 		if (!p?.hp) continue;
 		const r = role(p);
-		const shown = r && active.includes('king') && (count(active) || c.last || r === 'captive');
+		const shown = r && active.includes('king') && (active.some(k => k !== 'king') || c.last);
 		const relay = guard(r) && p.m.splitSecondTurn;
 		const colour = r === 'captive' && p.m.lastColour;
 		const args = [
@@ -93,13 +92,28 @@ function heal(p: Pokemon, source: Pokemon, divisor: number) {
 }
 function earn(p: Pokemon, n = 1) {
 	const c = court(p.side);
-	if (c.last || c.points >= 4 || !has(p, 'king') || !count(kinds(p.side))) return;
+	if (c.spending || c.last || c.points >= 4 || !has(p, 'king') || !kinds(p.side).some(k => k !== 'king')) return;
 	if (!c.points) {
 		const king = living(p.side).find(q => roles[q.ability] === 'king');
 		if (king) heal(king, king, 8);
 	}
 	c.points = Math.min(4, c.points + n);
 	display(p.side);
+}
+
+function support(p: Pokemon) {
+	const c = court(p.side);
+	if (c.spending || c.supportTurn === p.battle.turn) return;
+	c.supportTurn = p.battle.turn;
+	earn(p);
+}
+
+function succession(p: Pokemon) {
+	if (!p.m.succession || role(p) !== 'captive' || !p.isActive || !p.hp) return;
+	delete p.m.succession;
+	heal(p, p, 4);
+	p.battle.boost(p.getStat('atk') >= p.getStat('spa') ? { atk: 1 } : { spa: 1 }, p, p, p.getAbility());
+	p.battle.add('-message', p.name + ' carries on the fallen King’s will!');
 }
 
 export const CourtConditions: ConditionDataTable = {
@@ -120,7 +134,10 @@ export const CourtConditions: ConditionDataTable = {
 			if (move.effectType === 'Move' && !foe.isAlly(p)) this.chainModify(0.75);
 		},
 		onAfterDamageApplied(d, p, foe, move) {
-			if (d && move.effectType === 'Move' && !foe.isAlly(p)) p.removeVolatile('shadowclone');
+			if (d && move.effectType === 'Move' && !foe.isAlly(p)) {
+				if (role(p)) support(p);
+				p.removeVolatile('shadowclone');
+			}
 		},
 		onEnd(p) { this.add('-end', p, 'Shadow Clone', '[silent]'); },
 	},
@@ -145,7 +162,7 @@ export function courtSwitch(p: Pokemon) {
 	if (from?.echo) heal(p, from.old, p.species.id === 'ninjask' ? 4 : 8);
 	if (from?.kind === 'shadow' && from.clone) p.addVolatile('shadowclone');
 	if (from?.kind === 'attendant' && heal(p, from.old, 8)) {
-		if (role(p)) earn(p);
+		if (role(p)) support(p);
 		if (p.battle.field.isTerrain('bewitchedwoodsterrain') && Object.values(p.boosts).some(n => n < 0)) {
 			for (const stat of Object.keys(p.boosts) as BoostID[]) if (p.boosts[stat] < 0) p.boosts[stat] = 0;
 			p.battle.add('-clearnegativeboost', p, '[from] ability: Loyal Attendant');
@@ -157,16 +174,7 @@ export function courtSwitch(p: Pokemon) {
 	}
 	const incoming = role(p);
 	if (!incoming) return;
-	// Royal Escort only rewards direct, voluntary hand-offs between different roles.
-	if (from?.kind && from.kind !== incoming) {
-		const c = court(p.side);
-		const turn = p.battle.turn;
-		if (c.escortTurn === undefined || turn >= c.escortTurn + 2) {
-			const before = c.points;
-			earn(p);
-			if (c.points > before) c.escortTurn = turn;
-		}
-	}
+	succession(p);
 	if (guard(incoming) && from?.kind === 'king') p.m.coverTurn = p.battle.turn;
 	if (role(p) === 'shadow' && from?.kind === 'azure' && from.blade) heal(p, p, 8);
 	if (role(p) === 'king' && p.m.loneKing) finishKing(p);
@@ -200,7 +208,13 @@ export function courtFaint(p: Pokemon) {
 	for (const ally of survivors) {
 		if (roles[ally.ability] !== 'captive' || ally.m.lastColour?.final) continue;
 		ally.m.lastColour = { bonus: 30 + (final ? c.points * 10 : 0), final };
+		if (final && !c.comeback) {
+			c.comeback = true;
+			ally.m.succession = true;
+			succession(ally);
+		}
 	}
+	if (p.m.courtSacrifice) earn(p, 2);
 	if (!r) {
 		if (live.includes('captive')) display(p.side);
 		return;
@@ -216,7 +230,7 @@ export function courtFaint(p: Pokemon) {
 		}
 	} else if (r !== 'king' && !(guard(r) ? live.some(guard) : live.includes(r))) {
 		if (r === 'ice' && p.battle.field.isTerrain('coldeclipseterrain')) c.coldUntil = p.battle.turn + 1;
-		if (r !== 'captive') c.points = Math.max(0, c.points - 1);
+		if (r !== 'captive' && !p.m.courtSacrifice) c.points = Math.max(0, c.points - 1);
 		if (c.complete && !c.last && live.length === 1 && live[0] === 'king') {
 			c.last = true;
 			c.points = 0;
@@ -225,6 +239,7 @@ export function courtFaint(p: Pokemon) {
 			else king.m.loneKing = true;
 		}
 	}
+	delete p.m.courtSacrifice;
 	display(p.side);
 }
 
@@ -234,9 +249,6 @@ export function glaciationStep(p: Pokemon, old: number, next: number) {
 		court(p.side).shield = true;
 		display(p.side);
 	}
-}
-export function courtFrost(p: Pokemon, foe: Pokemon) {
-	earn(p, p.battle.field.isTerrain('coldeclipseterrain') && marked(p, foe) ? 2 : 1);
 }
 function disable(p: Pokemon, foe: Pokemon) {
 	if (!foe.hp || !foe.m.courtAttack || foe.volatiles.disable) return false;
@@ -249,14 +261,17 @@ function purge(p: Pokemon, foe: Pokemon, r: string) {
 	const c = court(p.side);
 	c.points = c.complete ? 1 : 0;
 	p.battle.add('-activate', p, 'ability: ' + p.getAbility().name, 'Purge');
-	if (r === 'shadow') {
+	c.spending = true;
+	if (r === 'king') {
 		const cleared: SparseBoostsTable = {};
 		for (const stat of Object.keys(foe.boosts) as BoostID[]) if (foe.boosts[stat] > 0) cleared[stat] = 0;
 		foe.setBoost(cleared);
-		p.battle.add('-clearpositiveboost', foe, p, 'ability: Shadow Retainer');
+		p.battle.add('-clearpositiveboost', foe, p, 'ability: Colourless King');
+	} else if (r === 'captive' && foe.hp) {
+		p.battle.boost({ atk: -1, spa: -1 }, foe, p, p.getAbility());
+	} else if (r === 'shadow') {
 		disable(p, foe);
 	} else if (r === 'ice') {
-		addIce(p.battle, p, 3);
 		if (foe.hp) foe.trySetStatus('frz', p, p.getAbility());
 	} else if (r === 'attendant') {
 		for (const member of living(p.side)) heal(member, p, 4);
@@ -269,11 +284,12 @@ function purge(p: Pokemon, foe: Pokemon, r: string) {
 		c.cleansed = true;
 		for (const ally of p.side.pokemon) if (ally.hp && ally.status) ally.cureStatus();
 	}
+	c.spending = false;
 	display(p.side);
 }
 
 type CourtMove = ActiveMove & {
-	courtHits?: Pokemon[], courtSpent?: boolean, swordUsed?: boolean,
+	courtHits?: Pokemon[], courtSpent?: boolean, courtReady?: boolean, swordUsed?: boolean,
 	colourWind?: { bonus: number, final: boolean },
 };
 // Undefined until granted, then a turn number until spent (0). Switches preserve both states.
@@ -302,6 +318,8 @@ function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 	const c = court(p.side);
 	const turn = p.battle.turn;
 	const alreadyMarked = marked(p, foe);
+	// Never build and spend on the same spread or multi-hit attack.
+	move.courtReady ??= c.points === 4;
 	if (r === 'king' && !alreadyMarked && foe.hp &&
 		c.marks.length < ((c.complete || p.battle.field.isTerrain('chessboardterrain')) &&
 			p.battle.gameType === 'doubles' ? 2 : 1)) {
@@ -333,42 +351,18 @@ function landed(p: Pokemon, foe: Pokemon, move: CourtMove, r: string) {
 			delete p.m.lastColour;
 			display(p.side);
 		}
-		if (alreadyMarked && foe.hp && p.m.colourTurn !== turn) {
+		if (!move.courtReady && alreadyMarked && foe.hp && p.m.colourTurn !== turn) {
 			p.m.colourTurn = turn;
 			p.battle.boost(foe.getStat('atk') >= foe.getStat('spa') ? { atk: -1 } : { spa: -1 }, foe, p, p.getAbility());
 		}
 	}
-	if (r !== 'king' && r !== 'captive' && (r !== 'azure' || move.flags.slicing) &&
-		marked(p, foe) && c.points === 4 && !move.courtSpent) {
+	if (alreadyMarked && move.courtReady && !move.courtSpent && (r !== 'azure' || move.flags.slicing)) {
 		move.courtSpent = true;
 		purge(p, foe, r);
-		return;
-	}
-	if (guard(r) && alreadyMarked) {
-		const extra = r === 'azure' && move.flags.slicing && !p.abilityState.chessBlade &&
-			p.battle.field.isTerrain('chessboardterrain');
-		if (extra) p.abilityState.chessBlade = true;
-		earn(p, extra ? 2 : 1);
-	} else if (alreadyMarked && !move.courtSpent && c.followUpTurn !== turn) {
-		// Royal Command. Guards already earn per target, other roles share one follow-up.
-		c.followUpTurn = turn;
+	} else if (alreadyMarked && !move.courtSpent && p.m.loyaltyTurn !== turn) {
+		p.m.loyaltyTurn = turn;
 		earn(p);
 	}
-	if (foe.m.courtTurn !== turn) {
-		foe.m.courtTurn = turn;
-		foe.m.courtTeam = [];
-	}
-	const team: Pokemon[] = foe.m.courtTeam;
-	const partner = team.find(q => q.side === p.side && q !== p && roles[q.ability] !== r);
-	if (partner && c.combo !== turn) {
-		c.combo = turn;
-		earn(p);
-	}
-	if (partner && guard(roles[partner.ability]) && guard(r) && c.guardCombo !== turn) {
-		c.guardCombo = turn;
-		earn(p);
-	}
-	if (!team.includes(p)) team.push(p);
 }
 
 export function courtHit(p: Pokemon, foe: Pokemon, move: CourtMove, damage: number) {
@@ -382,6 +376,7 @@ export function courtHit(p: Pokemon, foe: Pokemon, move: CourtMove, damage: numb
 	if (defender) {
 		const c = court(foe.side);
 		if (c.shield) {
+			support(foe);
 			c.shield = false;
 			display(foe.side);
 		}
@@ -391,7 +386,8 @@ export function courtHit(p: Pokemon, foe: Pokemon, move: CourtMove, damage: numb
 		}
 		if (foe.m.coverTurn === p.battle.turn) {
 			delete foe.m.coverTurn;
-			earn(foe, 2);
+			if (foe.hp) support(foe);
+			else foe.m.courtSacrifice = true;
 		}
 		if (foe.hp && foe.hp * 2 <= foe.maxhp && (foe.hp + damage) * 2 > foe.maxhp && !foe.m.courtHalf) {
 			foe.m.courtHalf = true;
@@ -410,7 +406,7 @@ export function courtHit(p: Pokemon, foe: Pokemon, move: CourtMove, damage: numb
 
 export function devotion(p: Pokemon) {
 	const hurt = living(p.side).filter(q => q.hp < q.maxhp).sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp);
-	if (hurt.length && heal(hurt[0], p, 8)) earn(p);
+	if (hurt.length && heal(hurt[0], p, 8) && hurt[0] !== p) support(p);
 }
 export function passage(p: Pokemon, foe: Pokemon) {
 	if (!marked(p, foe)) return;
@@ -456,8 +452,13 @@ export function installCourt(a: AbilityDataTable) {
 				return false;
 			}
 		},
+		onTryBoost(boost, p, source) {
+			if (!source || p.isAlly(source) || !has(p, 'captive')) return;
+			if ((boost.atk || 0) < 0) delete boost.atk;
+			if ((boost.spa || 0) < 0) delete boost.spa;
+		},
 		onBasePower(bp, p) {
-			if (has(p, 'azure')) this.chainModify(1.2);
+			if (has(p, 'azure')) this.chainModify(1.15);
 		},
 		onResidualOrder: 5,
 		onResidual(p) {
@@ -473,7 +474,8 @@ export function installCourt(a: AbilityDataTable) {
 			ally.damage(Math.max(1, Math.floor(ally.baseMaxhp / cost)), ally, ally.getAbility());
 			this.add('-activate', p, 'ability: Loyal Attendant');
 			if (ally.isActive) this.add('-damage', ally, ally.getHealth, '[from] ability: Loyal Attendant');
-			return p.hp - 1;
+			support(p);
+			return Math.max(1, this.modify(damage, 0.75));
 		},
 	};
 	a.azureflash = {
@@ -524,6 +526,11 @@ export function installCourt(a: AbilityDataTable) {
 		const initial = ability.onStart;
 		const prior = ability.onSourceModifyDamage;
 		const immunity = ability.onImmunity;
+		const priorHeal = ability.onSourceHeal;
+		ability.onSourceHeal = function (amount, target, source, effect) {
+			priorHeal?.call(this, amount, target, source, effect);
+			if (amount && source && source !== target && target.isAlly(source) && role(target)) support(source);
+		};
 		ability.onStart = function (p) {
 			initial?.call(this, p);
 			display(p.side);
@@ -541,7 +548,7 @@ export function installCourt(a: AbilityDataTable) {
 				if (c.shield) this.chainModify(0.75);
 				if (key === 'shadowretainer' && !p.m.shadowHit) this.chainModify(0.75);
 				if (key === 'colourlessking') {
-					if (has(p, 'shadow')) this.chainModify(0.8);
+					if (has(p, 'shadow')) this.chainModify(0.85);
 					if (marked(p, foe)) this.chainModify(0.9);
 				}
 				if (c.points >= 2 && marked(p, foe)) this.chainModify(0.9);

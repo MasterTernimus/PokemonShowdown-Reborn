@@ -19,9 +19,9 @@ describe('Requested ability changes', () => {
 			['Tauros-Paldea-Combat', 'H', 'Ultra Ego'],
 			['Tauros-Paldea-Blaze', 'H', 'Fire Mane'],
 			['Typhlosion-Hisui', 'H', 'Wraith Procession'],
-			['Politoed', '0', 'Damp'],
-			['Politoed', 'H', 'Storm Song'],
-			['Espeon', 'F', 'Empty Library'],
+			['Politoed', '0', 'Storm Song'],
+			['Politoed', 'H', 'Drizzle'],
+			['Espeon', '1', 'Empty Library'],
 			['Espeon', 'H', 'Psychic Surge'],
 			['Umbreon', '1', 'Lunar Ward'],
 			['Umbreon', '0', 'Dark Aura'],
@@ -212,6 +212,6 @@ describe('Requested ability changes', () => {
 		aurorus.faint();
 		battle.faintMessages();
 		assert.equal(battle.field.terrain, '');
-		assert.equal(aurorus.side.sideConditions.auroraveil.duration, 5);
+		assert(!aurorus.side.sideConditions.auroraveil);
 	});
 });

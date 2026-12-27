@@ -34,7 +34,7 @@ describe('Oracle’s Refrain and requested coverage', () => {
 		assert.deepEqual(Dex.species.get('politoed').types, ['Water']);
 		assert.deepEqual(Dex.species.get('politoedrejuv').passives, ['royalremedy']);
 	});
-	for (const ability of ['Damp', 'Royal Decree', 'Storm Song']) {
+	for (const ability of ['Drizzle', 'Royal Decree', 'Storm Song']) {
 		it('runs ' + ability + ' with the Zen passive', () => {
 			const [p, q] = setup(ability);
 			assert.equal(p.species.id, 'politoed');
@@ -43,7 +43,11 @@ describe('Oracle’s Refrain and requested coverage', () => {
 			battle.actions.useMove(move('sparklingaria'), q, { target: p });
 			assert.equal(p.hp, 8500);
 			p.hp = p.maxhp;
-			if (ability === 'Damp') {
+			if (ability === 'Storm Song') {
+				assert.equal(battle.field.weather, '');
+				battle.actions.useMove(move('boomburst'), p, { target: q });
+				assert.equal(p.lastMoveUsed.type, 'Water');
+				q.hp = q.maxhp;
 				battle.actions.useMove(move('explosion'), q, { target: p });
 				assert.equal(p.hp, p.maxhp);
 				assert.equal(q.hp, q.maxhp);
@@ -53,7 +57,7 @@ describe('Oracle’s Refrain and requested coverage', () => {
 			} else {
 				assert.equal(battle.field.weather, 'raindance');
 				battle.actions.useMove(move('boomburst'), p, { target: q });
-				assert.equal(p.lastMoveUsed.type, 'Water');
+				assert.equal(p.lastMoveUsed.type, 'Normal');
 				assert(q.hp < q.maxhp);
 			}
 		});
@@ -61,7 +65,7 @@ describe('Oracle’s Refrain and requested coverage', () => {
 	it('keeps Zen independent of the regular ability and Storm Song free of sound immunity', () => {
 		const [p, q] = setup('Storm Song');
 		assert(!p.hasAbilityOrPassive('unaware'));
-		assert(!p.hasAbilityOrPassive('damp'));
+		assert(p.hasAbilityOrPassive('damp'));
 		p.addVolatile('gastroacid', q);
 		p.hp = 5000;
 		battle.actions.useMove(move('watergun'), q, { target: p });

@@ -8,7 +8,9 @@ function soothe(this: Battle, pokemon: Pokemon) {
 	pokemon.m.oceanLullabyTurn = this.turn;
 	for (const ally of [pokemon, ...pokemon.allies()]) {
 		if (!ally.hp) continue;
-		this.heal(ally.baseMaxhp / 16, ally, pokemon, this.effect);
+		if (ally !== pokemon || pokemon.effectiveWeather() === 'hail') {
+			this.heal(ally.baseMaxhp / 16, ally, pokemon, this.effect);
+		}
 		ally.removeVolatile('confusion');
 	}
 }
@@ -27,8 +29,8 @@ export function installLaprasRework(abilities: AbilityDataTable) {
 	Object.assign(abilities.oceanlullaby, {
 		flags: {},
 		shortDesc:
-			'Shell Armor + Ice Body. Successful sound moves heal and soothe its side once per turn.',
-		desc: 'Full local Shell Armor + Ice Body. Once per turn, damaging a foe with a sound move or successfully using a status sound move heals itself and active allies by 1/16 maximum HP and clears their confusion. Failed songs give no healing.',
+			'Shell Armor + Ice Body. Successful sound moves heal allies (self only in hail) once per turn.',
+		desc: 'Full local Shell Armor + Ice Body. Once per turn, damaging a foe with a sound move or successfully using a status sound move heals active allies (itself only in hail) by 1/16 maximum HP and clears their confusion. Failed songs give no healing.',
 	});
 	// The primitive uses a boolean callback; preserve its own bypass rules in this composite.
 	abilities.oceanlullaby.onCriticalHit = function (target) {

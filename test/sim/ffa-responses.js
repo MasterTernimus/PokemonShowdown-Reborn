@@ -145,7 +145,7 @@ describe('FFA response moves and abilities', () => {
 			p.hp = 500;
 			battle.actions.switchIn(old, 0);
 			assert(old.hasAbility('stalwart') && old.hasAbility('rearguard'));
-			assert.equal(attack(a, old, 100, { multihit: 2 }), 170);
+			assert.equal(attack(a, old, 100, { multihit: 2 }), 140);
 			const fx = { secondaries: [{ chance: 100, boosts: { def: -1 } }] };
 			assert.equal(attack(b, old, 100, fx), 75);
 			assert.equal(old.boosts.def, 0);

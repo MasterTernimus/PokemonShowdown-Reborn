@@ -30,7 +30,11 @@ describe('Event lineup interactions', () => {
 	]) {
 		it(id + ' can select ' + ability + ' in singles and doubles', () => {
 			const species = Dex.species.get(id);
-			if (id === 'farfetchd') {
+			if (id === 'linoone') {
+				assert.equal(species.abilities[0], ability);
+			} else if (id === 'spidops' && ability === 'Shadow Retainer') {
+				assert.equal(species.abilities[1], ability);
+			} else if (id === 'farfetchd') {
 				assert.equal(species.abilities[ability === 'Hollow Hero' ? 0 : 1], ability);
 			} else {
 				assert([species.abilities.S, species.abilities.E].includes(ability));

@@ -2,7 +2,7 @@
 const assert = require('assert').strict;
 const { Battle, Dex, TeamValidator } = require('../../../dist/sim');
 const additions = ['encore', 'disable', 'willowisp', 'partingshot', 'astonish'];
-const abilities = { 0: 'Prankster', 1: 'Fluffy', H: 'Normalize', S: 'False Memories', E: 'Perfect Idol' };
+const abilities = { 0: 'Prankster', 1: 'Fluffy', H: 'False Memories', S: 'Perfect Idol' };
 describe('Explicit Delcatty redesign', () => {
 	it('has Normal/Ghost, the approved 540 BST and Moonlit Prowl passive', () => {
 		const s = Dex.species.get('delcatty');
@@ -49,13 +49,7 @@ describe('Explicit Delcatty redesign', () => {
 		assert.deepEqual(s.abilities, { 0: 'Cute Charm', 1: 'Normalize', H: 'Wonder Skin' }); assert.deepEqual(s.passives, []);
 		for (const move of additions) assert.equal(Dex.species.getLearnsetData('skitty').learnset[move], undefined);
 		for (const id of ['mightyena', 'mightyenagrim', 'mightyenadeso']) {
-			assert.deepEqual(Dex.species.get(id).passives, ['rivalry']); assert.deepEqual(Dex.species.get(id).abilities, {
-				0: 'Intimidate',
-				1: 'Black Fang',
-				H: 'Quick Feet',
-				S: 'Final Cut',
-				E: 'Colourless King',
-			});
+			assert.deepEqual(Dex.species.get(id).passives, ['rivalry']); assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Colourless King', S: 'Final Cut' });
 		}
 		for (const id of ['mightyenamega', 'mightyenamegagrim']) { assert.deepEqual(Dex.species.get(id).passives, ['darkaura']); assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Dread Dominion' }); }
 	});

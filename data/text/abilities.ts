@@ -9,8 +9,8 @@ import {
 import { OpenCageText } from '../open-cage';
 export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	rearguard: {
-		name: 'Rear Guard', shortDesc: 'Switch in for a teammate at half HP or less to weaken the first attack by 15%.',
-		desc: 'When manually switched in for a teammate at half HP or less, takes 15% less damage from the first opposing attack that turn, across all its hits. In an FFA, also blocks status, flinch and stat-drop secondary effects from the second player to damage it that turn.',
+		name: 'Rear Guard', shortDesc: 'Switch in for a teammate at half HP or less to weaken the first attack by 30%.',
+		desc: 'When manually switched in for a teammate at half HP or less, takes 30% less damage from the first opposing attack that turn, across all its hits. In an FFA, also blocks status, flinch and stat-drop secondary effects from the second player to damage it that turn.',
 	},
 	turnabout: {
 		name: 'Turnabout', shortDesc: 'Once per entry, a single-target reply bypasses screens. Under crossfire it also weakens the foe.',
@@ -18,7 +18,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	rampartwatch: {
 		name: 'Rampart Watch', shortDesc: 'Stalwart + Rear Guard.',
-		desc: 'Includes Stalwart and Rear Guard. Ignores redirection and Substitute. A manual switch for a teammate at half HP or less weakens the first attack by 15%. The second FFA attacker also loses status, flinch and stat-drop secondary effects that turn.',
+		desc: 'Includes Stalwart and Rear Guard. Ignores redirection and Substitute. A manual switch for a teammate at half HP or less weakens the first attack by 30%. The second FFA attacker also loses status, flinch and stat-drop secondary effects that turn.',
 	},
 	gangleader: {
 		name: 'Gang Leader', shortDesc: 'Moxie + Turnabout.',
@@ -56,6 +56,10 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "Cures freeze and prevents it outside Cold Eclipse. Incoming Water and Ice attacks use half the attacker’s offensive stat. On entry in Dragon's Den, Volcanic, or Infernal Eclipse, raises Defense and Sp. Def by 1. Dragon's Den and Infernal Eclipse give Fire immunity. Steel attacks have 1.2× power while Defense is raised.",
 	},
 	deepbore: { name: 'Deep Bore', ...AbilityDescriptionOverrides.deepbore },
+	stickyfingers: { name: 'Sticky Fingers', ...AbilityDescriptionOverrides.stickyfingers },
+	twintails: { name: 'Twin Tails', ...AbilityDescriptionOverrides.twintails },
+	clinch: { name: 'Clinch', ...AbilityDescriptionOverrides.clinch },
+	obsidianshell: { name: 'Obsidian Shell', ...AbilityDescriptionOverrides.obsidianshell },
 	dreaddominion: {
 		name: 'Dread Dominion',
 		desc: "Full Hydra Bond. Full Intimidate lowers adjacent foes' Attack by 1 on entry, respecting Substitute and normal Intimidate protections.",
@@ -672,8 +676,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	stormsong: {
 		name: 'Storm Song',
-		desc: 'Summons rain for 5 turns, or 8 with Damp Rock. Sound moves become Water-type, or Ice-type on Icy Field, and gain 1.2x power.',
-		shortDesc: 'Drizzle + Liquid Voice.',
+		desc: "Damp blocks explosions and halves incoming Fire attacking stats. Liquid Voice boosts sound moves by 20% and makes them Water (Ice on Icy Field). Icy Wind becomes Frost Squall, a 70 BP Ice wind that lowers both foes’ Speed.",
+		shortDesc: "Damp + Liquid Voice. Icy Wind becomes Frost Squall.",
 	},
 	astralward: {
 		name: 'Astral Ward',
@@ -1589,8 +1593,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	auroradomain: {
 		name: 'Aurora Domain',
-		desc: 'Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil.',
-		shortDesc: 'Relic Veil + Refrigerate + Frozen Promise. Fainting grants five turns of Aurora Veil.',
+		desc: 'Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail.',
+		shortDesc: 'Relic Veil + Refrigerate + Frozen Promise.',
 	},
 	royalscales: {
 		name: 'Royal Scales',
@@ -3197,6 +3201,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 			shortDesc: "This Pokemon's type changes to match the type of the move it is about to use.",
 		},
 	},
+	sunweaver: {
+		name: 'Sunweaver',
+		shortDesc: 'Swarm + Chlorophyll. Boosts Bug attacks at low HP. Doubles Speed in sun or Flower Garden stages 4-5.',
+		desc: 'Swarm boosts Bug attacks by 50% at 1/3 HP or less and retains its field bonuses. Chlorophyll doubles Speed in sunlight or Flower Garden stages 4-5. These Speed bonuses do not stack.',
+	},
 	wingedwraith: {
 		name: 'Winged Wraith',
 		desc: "This Pokemon has the effects of Inner Focus and Infiltrator.",
@@ -4072,7 +4081,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		name: 'Supreme Overlord',
 		desc: 'Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle.',
 		shortDesc:
-			'+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% once.',
+			'+10% power per fallen ally (max 50%). At 2 ignore screens, 4 block flinches, 5 heal 25% once.',
 	},
 	blackfang: {
 		name: 'Black Fang',
@@ -6205,3 +6214,6 @@ AbilitiesText.staticreserve.desc =
 
 import { fossilText } from '../fossil-text';
 Object.assign(AbilitiesText, fossilText);
+
+import { reviewText } from '../battle-review-text';
+Object.assign(AbilitiesText, reviewText);

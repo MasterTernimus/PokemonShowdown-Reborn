@@ -1,6 +1,6 @@
 /** Shared by the battle dex, exported client and ability selectors. */
 export const formSummaries: Record<string, string> = {
-	mimecraft: 'Technician. Priority screens heal the weakest ally once per entry.',
+	mimecraft: 'Technician. Priority screens heal a hurt ally or the user once per entry.',
 	holycow: 'Thick Fat. Two charges let the next hit set Holy. Milk Drink can cure status.',
 	steelwingescort: 'Pressure + Sworn Duty. U-turn shields the replacement from hazards.',
 	witchbeasttamer: 'Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.',

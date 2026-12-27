@@ -125,7 +125,7 @@ describe('Borrowed Voices', () => {
 		assert.equal(p.getMoves()[0].move, 'Pure Love');
 		assert.equal(q.getMoves()[0].move, 'Mimic');
 	});
-	it('the first three unique memories persist after spending, then the oldest rolls off', () => {
+	it('fallen stats never change Speed, damage or defenses', () => {
 		const [p] = start(undefined, ['Blissey', 'Electrode', 'Machamp', 'Alakazam', 'Mantine', 'Steelix', 'Mew']
 			.map(s => mon('No Ability', s)));
 		const side = battle.p2;
@@ -138,9 +138,9 @@ describe('Borrowed Voices', () => {
 		battle.fieldEvent('Residual');
 		assert.equal(p.hp, 1200);
 		next();
-		assert.equal(p.getStat('spe'), Math.round(speed * 1.2));
+		assert.equal(p.getStat('spe'), speed);
 		next();
-		assert.deepEqual(p.side.voices.memories, ['hp', 'spe', 'atk']);
+		assert.equal(p.side.voices.pages, 3);
 		hit(p, side.active[0]);
 		assert.equal(p.side.voices.pages, 0);
 		const physical = Dex.getActiveMove('tackle');
@@ -149,17 +149,17 @@ describe('Borrowed Voices', () => {
 			const q = side.active[0];
 			return battle.runEvent('ModifyDamage', reverse ? q : p, reverse ? p : q, m, 100);
 		};
-		assert.equal(damage(physical), 115);
+		assert.equal(damage(physical), 100);
 		assert.equal(damage(special), 100);
 		next();
-		assert.equal(damage(special), 115);
+		assert.equal(damage(special), 100);
 		next();
 		next();
-		assert.deepEqual(p.side.voices.memories, ['spa', 'spd', 'def']);
+		assert.equal(p.side.voices.pages, 3);
 		assert.equal(p.getStat('spe'), speed);
 		p.side.voices.pages = 0;
-		assert.equal(damage(physical, true), 85);
-		assert.equal(damage(special, true), 85);
+		assert.equal(damage(physical, true), 100);
+		assert.equal(damage(special, true), 100);
 	});
 	it('does not spend priority on an attack already queued before the rescue', () => {
 		const [p, q, a] = start(undefined, undefined, true);
@@ -205,7 +205,7 @@ describe('Borrowed Voices', () => {
 		fall(p.side.active[0]);
 		swap(p);
 		assert.equal(p.side.voices.pages, 2);
-		assert.deepEqual(p.side.voices.memories, ['hp']);
+		assert(!('memories' in p.side.voices));
 		assert.equal(hit(p, battle.p2.active[0], 'mimic').type, 'Water');
 	});
 	it('copies attacks with adaptive STAB, temporary ability and a power cap', () => {
@@ -272,7 +272,7 @@ describe('Borrowed Voices', () => {
 		q.hp = b.hp = 1;
 		battle.makeChoices('move swift, move splash', 'move splash, move splash');
 		assert.equal(p.side.voices.pages, 2);
-		assert.equal(p.side.voices.memories.length, 1);
+		assert(!('memories' in p.side.voices));
 	});
 	it('spends one shared Reconstruction across both partners on the same turn', () => {
 		const [p] = start([heart, claw], undefined, true);
@@ -335,21 +335,18 @@ describe('Borrowed Voices', () => {
 		battle.turn++;
 		assert.equal(ratio(), 1);
 	});
-	it('drains 1/16 of damage without stacking defensive bonuses or healing from HP memories', () => {
+	it('records at one page and guards at two without stacking with repeat protection', () => {
 		const [p, q] = start();
 		const book = p.side.voices;
 		book.pages = 1;
 		hit(p, q, 'seismictoss', { damage: 160 });
-		assert.equal(p.hp, 1210);
+		assert.equal(p.hp, 1200);
 		const taken = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
-		book.memories = ['hp'];
 		assert.equal(taken(), 100);
 		p.hp = 1200;
-		assert.equal(taken(), 90);
+		assert.equal(taken(), 100);
 		book.pages = 2;
 		assert.equal(taken(), 90);
-		book.memories.push('def');
-		assert.equal(taken(), 85);
 		hit(q, p);
 		assert.equal(taken(), 80);
 	});

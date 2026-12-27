@@ -28,7 +28,7 @@ describe('Unclaimed roster utility', () => {
 				set('Flapple', 'Wind Rider', ['U-turn']),
 				set('Appletun', 'Thick Fat', ['Life Dew']),
 				set('Bruxish', 'Dazzling', ['Thunder Fang']),
-				set('Magcargo', 'Evaporate', ['Wide Guard']),
+				set('Magcargo', 'Obsidian Shell', ['Wide Guard']),
 				set('Dachsbun', 'Sweet Veil', ['Heal Bell']),
 				set('Gogoat', 'Unaware', ['Rock Slide']),
 				set('Eiscue', 'Ice Face', ['Helping Hand', 'Encore']),
@@ -48,7 +48,7 @@ describe('Unclaimed roster utility', () => {
 			return incoming.maxhp - incoming.hp;
 		};
 		assert.equal(damage(false), 100);
-		assert.equal(damage(true), 85);
+		assert.equal(damage(true), 70);
 	});
 	it('lets Flapple absorb a wind attack and keeps its regular options', () => {
 		const [p] = start([set('Flapple', 'Wind Rider')], [set('Mew', 'No Ability', ['Gust'])]);

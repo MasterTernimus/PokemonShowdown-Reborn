@@ -22,7 +22,6 @@ export const AbilityComponentExclusions: { [id: string]: readonly string[] } = {
 	chargedtail: ['static'],
 	reservoir: ['damp'],
 	baitedbloom: ['stickyhold'],
-	invisiblewall: ['soundproof'],
 	nobledance: ['owntempo'],
 	conductivity: ['soundproof'],
 	anchoredbattery: ['suctioncups'],

@@ -15,12 +15,7 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		battle.makeChoices('team 12', 'team 1');
 		const mon = battle.p1.active[0];
 		assert.deepEqual(mon.species.baseStats, { hp: 58, atk: 113, def: 135, spa: 69, spd: 135, spe: 45 });
-		assert.deepEqual(mon.species.abilities, {
-			0: 'Requiem',
-			1: 'Misaligned Stars',
-			H: 'Frisk',
-			S: 'Cursed Collection',
-		});
+		assert.deepEqual(mon.species.abilities, { 0: 'Cursed Collection', 1: 'Misaligned Stars', H: 'The World' });
 		assert.equal(mon.canMegaEvo, 'Dusknoir-Mega');
 		battle.makeChoices('move splash mega', 'move splash');
 		return mon;
@@ -73,14 +68,14 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		use('watergun');
 		assert.equal(mon.hp, hp - 10 + Math.floor(mon.baseMaxhp / 8));
 	});
-	it('adds one curse and heals 1/16 when Cursed Body disables the incoming move', () => {
+	it('adds one curse without healing when Cursed Body disables the incoming move', () => {
 		const mon = setup(), foe = battle.p2.active[0];
 		mon.hp = 170;
 		battle.randomChance = (n, d) => (n === 3 && d === 10) || n >= d;
 		battle.makeChoices('move splash', 'move moonblast');
 		assert(foe.volatiles.disable);
 		assert.equal(mon.m.curses, 1);
-		assert.equal(mon.hp, 170 - mon.getLastAttackedBy().damage + Math.floor(mon.baseMaxhp / 16));
+		assert.equal(mon.hp, 170 - mon.getLastAttackedBy().damage);
 	});
 	it('converts Haunted Aura after an opposing Ghost KO and does not extend an existing field', () => {
 		const mon = setup(), foe = battle.p2.active[0], move = battle.dex.getActiveMove('shadowball');

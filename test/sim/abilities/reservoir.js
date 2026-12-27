@@ -7,7 +7,7 @@ const { TeamValidator } = require('../../../dist/sim/team-validator');
 describe('Poliwrath Reservoir', () => {
 	let battle;
 	afterEach(() => { battle?.destroy(); battle = null; });
-	function setup(item = '', ability = 'Reservoir') {
+	function setup(item = '', ability = 'Clinch') {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame@@@!teampreview' }, [[
 			{ species: 'Poliwrath', ability, item, moves: ['splash'] },
 		], [{ species: 'Mew', ability: 'No Ability', moves: ['splash', 'surf', 'explosion', 'flamethrower'] }]]);
@@ -15,15 +15,15 @@ describe('Poliwrath Reservoir', () => {
 	}
 	it('is unique, exposes all components and is legal with the mixed spread', () => {
 		const [p] = setup();
-		assert.deepEqual(p.species.abilities, { 0: 'Reservoir', 1: 'Knuckle Tide', H: 'Crosscurrent', S: 'Aevian Ascendance' });
+		assert.deepEqual(p.species.abilities, { 0: 'Clinch', 1: 'Iron Fist', H: 'Swift Swim', S: 'Aevian Ascendance' });
 		assert.equal(p.species.bst, 540);
 		assert.equal(p.species.baseStats.atk, 95);
 		assert.equal(p.species.baseStats.spa, 87);
-		for (const a of ['waterabsorb', 'gluttony']) assert(p.hasAbility(a), a);
+		for (const a of ['waterabsorb', 'gluttony']) assert(p.hasAbilityOrPassive(a), a);
 		assert(!p.hasAbilityOrPassive('damp'));
 		assert.deepEqual(Dex.abilities.all().filter(a => a.num === 11233).map(a => a.id), ['reservoir']);
 		assert.equal(TeamValidator.get('gen9nofieldsinglesgame').validateTeam([
-			{ species: 'Poliwrath', ability: 'Reservoir', moves: ['surf', 'drainpunch'] },
+			{ species: 'Poliwrath', ability: 'Clinch', moves: ['surf', 'drainpunch'] },
 		]), null);
 	});
 	it('absorbs Water attacks for 1/4 HP, with Heal Block preventing only recovery', () => {
@@ -63,10 +63,10 @@ describe('Poliwrath Reservoir', () => {
 		battle.actions.runMove('heatwave', battle.p2.active[0], 1);
 		assert.equal(p.hp, hp); assert.equal(battle.field.terrain, 'corrosivemistterrain');
 	});
-	it('loses absorption and early berries when suppressed; explosions remain usable', () => {
+	it('keeps passive absorption and early berries under Gastro Acid', () => {
 		const [p] = setup('Liechi Berry'); p.addVolatile('gastroacid');
-		p.hp = Math.floor(p.maxhp / 2); battle.eachEvent('Update'); assert.equal(p.item, 'liechiberry');
-		p.hp = p.maxhp; battle.makeChoices('move splash', 'move surf'); assert(p.hp < p.maxhp);
+		p.hp = Math.floor(p.maxhp / 2); battle.eachEvent('Update'); assert.equal(p.item, '');
+		p.hp = p.maxhp; battle.makeChoices('move splash', 'move surf'); assert.equal(p.hp, p.maxhp);
 		battle.makeChoices('move splash', 'move explosion'); assert.equal(battle.p2.active[0].hp, 0);
 	});
 });

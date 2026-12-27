@@ -51,10 +51,9 @@ describe('Requiem full local Filter addition', () => {
 		const before = require('../../../artifacts/requiem-filter/before.json');
 		assert.deepEqual(Dex.abilities.get('requiem').flags, before.flags);
 		assert.deepEqual(Dex.species.get('dusknoir').abilities, {
-			...before.dusknoir,
+			0: 'Cursed Collection',
 			1: 'Misaligned Stars',
-			H: 'Frisk',
-			S: 'Cursed Collection',
+			H: 'The World',
 		});
 		assert.deepEqual(Dex.species.get('dusknoirmega').abilities, before.mega);
 		assert.deepEqual(Dex.species.get('dusknoir').passives, ['pressure']);

@@ -12,7 +12,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	dreaddominion: ['hydrabond', 'intimidate'],
 	eternalflower: ['moldbreaker'],
 	ange: ['moldbreaker'],
-	reservoir: ['waterabsorb', 'gluttony', 'damp'],
+	reservoir: ['waterabsorb', 'gluttony'],
 	relicmishap: ['waterabsorb', 'voltabsorb', 'overcoat'],
 	relicsurge: ['voltabsorb'], relicchill: ['voltabsorb', 'icebody'],
 	relicfang: ['waterabsorb', 'strongjaw'], relicfloe: ['waterabsorb', 'icebody'],
@@ -72,6 +72,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	auroradomain: ['relicveil', 'refrigerate'],
 	royalscales: ['prismscale', 'dragonize'],
 	aeviandream: ['baddreams', 'shedskin', 'toughclaws'],
+	sunweaver: ['swarm', 'chlorophyll'],
 	wingedwraith: ['innerfocus', 'infiltrator'],
 	toxicsink: ['effectspore', 'invigorate'],
 	ragingbeast: ['guts', 'moldbreaker'],
@@ -150,7 +151,8 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	greatmarsh: ['dryskin', 'toxicchain'],
 	lifeguard: ['friendguard', 'swornduty', 'propellertail'],
 	zen: ['waterabsorb', 'soundproof'],
-	stormsong: ['drizzle', 'liquidvoice'],
+	stormsong: ['damp', 'liquidvoice'],
+	clinch: ['innerfocus'],
 	astralward: ['magicbounce', 'telepathy', 'anticipation'],
 	moonlightvigil: ['innerfocus', 'pressure', 'illuminate'],
 	adaptivecore: ['download', 'defragment'],
@@ -200,6 +202,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	ragingcurrent: ['swiftswim', 'dryskin', 'stamina', 'proficient'],
 	calderacore: ['solidrock', 'magmaarmor'],
 	doublestrike: ['ironfist', 'technician', 'skilllink'],
+	stickyfingers: ['pickpocket'],
 	siegelauncher: ['stalwart', 'proficient'],
 	soulcremation: ['soulsiphon', 'flamebody'],
 	malicewell: ['flamebody'],
@@ -455,7 +458,7 @@ Object.assign(AbilityComponents, {
 	mountainbreaker: [],
 	dreadpresence: [],
 	palmmastery: ['thickfat'],
-	dynamoheart: ['vitalspirit'],
+	dynamoheart: ['vitalspirit', 'voltabsorb'],
 	furnaceheart: ['vitalspirit'],
 	galvanicspirit: ['vitalspirit'],
 	blastchamber: ['vitalspirit'],
@@ -567,7 +570,7 @@ AbilityComponents.dawnherald = ['drought'];
 
 AbilityComponents.transfixinggaze = ['frisk'];
 
-AbilityComponents.freshplumage = ['naturalcure'];
+AbilityComponents.freshplumage = ['naturalcure', 'windrider'];
 
 AbilityComponents.pulsefiltration = ['waterabsorb', 'liquidooze'];
 
@@ -642,7 +645,7 @@ Object.assign(AbilityComponents, {
 	stokebelly: ['gluttony'],
 	rousingfeast: ['gluttony', 'cudchew'],
 	invisiblewall: ['soundproof'],
-	sentinelfist: ['ironfist'],
+	sentinelfist: ['ironfist', 'sturdy'],
 	pursuitwake: ['infiltrator'],
 	gentlegiant: ['cloudnine'],
 	ringcraft: ['limber'],
@@ -1150,7 +1153,6 @@ AbilityComponents.falsememories = ['naturalcure'];
 AbilityComponents.divineintervention.push('falsememories');
 AbilityComponents.perfectconstruction = ['battlearmor'];
 AbilityComponents.ironvise.push('perfectconstruction');
-AbilityComponents.radiantmalice = ['illuminate'];
 AbilityComponents.cloakweave = ['overcoat'];
 AbilityComponents.gildedgrace = ['technician'];
 AbilityComponents.perfectidol = ['dazzling', 'wonderskin'];
@@ -1205,3 +1207,6 @@ AbilityComponents.leekguard = ['sharpness'];
 AbilityComponents.cleansweep = ['innerfocus'];
 AbilityComponents.clockworkcore = ['filter'];
 AbilityComponents.heavenlyrestriction = ['defiant'];
+
+AbilityComponents.stampede = ['intimidate', 'scrappy'];
+AbilityComponents.oceanicwings = ['waterabsorb', 'hydration', 'friendguard'];

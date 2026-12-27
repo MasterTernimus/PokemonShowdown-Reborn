@@ -196,6 +196,64 @@ describe('Colourless Court', () => {
 		});
 	}
 	const captive = mon('Gardevoir', 'Last Colour', 'fairywind', 'icywind');
+	for (const doubles of [false, true]) {
+		const mode = doubles ? 'doubles' : 'singles';
+		it('passes the King’s final wind and one recovery to a benched Last Colour in ' + mode, () => {
+			start(doubles ? [king, sword, captive, mew] : [king, captive, mew], doubles);
+			const p = battle.p1.active[0], next = battle.p1.pokemon[doubles ? 2 : 1];
+			next.hp = 500;
+			battle.p1.court.points = 2;
+			faint(p);
+			assert.equal(next.hp, 500);
+			const sendOut = member => {
+				battle.actions.switchIn(member, 0);
+				battle.queue.clear();
+				battle.actions.runSwitch(member);
+			};
+			sendOut(next);
+			assert.equal(next.hp, 900);
+			assert.equal(next.boosts.atk + next.boosts.spa, 1);
+			assert.equal(next.m.lastColour.bonus, 50);
+			sendOut(battle.p1.pokemon.at(-1));
+			sendOut(next);
+			assert.equal(next.hp, 900);
+			assert.equal(next.boosts.atk + next.boosts.spa, 0);
+			assert.equal(next.m.lastColour.bonus, 50);
+		});
+		it('protects the King’s offenses and spends Purge only on an existing mark in ' + mode, () => {
+			start([king, captive, sword], doubles);
+			const p = battle.p1.active[0], foe = battle.p2.active[0];
+			battle.boost({ atk: -1, spa: -1, spe: -1 }, p, foe, Dex.moves.get('partingshot'));
+			assert.equal(p.boosts.atk + p.boosts.spa, 0);
+			assert.equal(p.boosts.spe, -1);
+			foe.setBoost({ def: 2, spe: -1 });
+			p.side.court.points = 4;
+			hit(p, foe, 'tackle');
+			assert.equal(foe.boosts.def, 2);
+			hit(p, foe, 'tackle');
+			assert.equal(foe.boosts.def, 0);
+			assert.equal(foe.boosts.spe, -1);
+			assert.equal(p.side.court.points, 0);
+		});
+		it('credits both Loyalty points when a guard falls covering the King in ' + mode, () => {
+			start(doubles ? [king, maid, sword, mew] : [king, sword, maid], doubles);
+			const guard = battle.p1.pokemon[doubles ? 2 : 1], foe = battle.p2.active[0];
+			battle.actions.switchIn(guard, 0);
+			battle.queue.clear();
+			battle.actions.runSwitch(guard);
+			hit(foe, guard, 'tackle', { damage: 3000 });
+			battle.faintMessages();
+			assert.equal(guard.hp, 0);
+			assert.equal(battle.p1.court.points, 2);
+		});
+		it('a huge hit still KOs through the Attendant in ' + mode, () => {
+			start([king, maid, mew], doubles);
+			const p = battle.p1.active[0], foe = battle.p2.active[0];
+			hit(foe, p, 'tackle', { damage: 2300 });
+			assert.equal(p.hp, 0);
+			assert.equal(p.side.pokemon[1].hp, 1200);
+		});
+	}
 	for (const [item, form] of [['Gardevoirite', 'gardevoirmega'], ['Shiny Stone', 'gardevoirmegaz']]) {
 		it('keeps Severing Gale and a banked wind through ' + form, () => {
 			const [p, q] = start([{ ...captive, item }, mew]);
@@ -232,7 +290,9 @@ describe('Colourless Court', () => {
 		assert.equal(hit(a, other, 'fairywind').basePower, 80);
 		a.side.court.points = 4;
 		hit(a, q, 'fairywind');
-		assert.equal(a.side.court.points, 4);
+		assert.equal(a.side.court.points, 0);
+		assert.equal(q.boosts.atk, 1);
+		assert.equal(q.boosts.spa, -1);
 		battle.fieldEvent('Residual');
 		assert.equal(a.hp, 1500);
 	});
@@ -259,7 +319,10 @@ describe('Colourless Court', () => {
 		const [p, a, q, other] = start([king, captive, sword, ice, maid], true);
 		assert(p.side.court.complete);
 		p.side.court.points = 4;
+		a.hp = 800;
 		faint(p);
+		assert.equal(a.hp, 1200);
+		assert.equal(a.boosts.atk + a.boosts.spa, 1);
 		assert.equal(a.side.court.points, 0);
 		assert.equal(a.m.lastColour.bonus, 70);
 		q.setBoost({ spd: 4 });
@@ -271,12 +334,12 @@ describe('Colourless Court', () => {
 	});
 	it('earns one for a fresh mark and one per turn on repeat King hits', () => {
 		start([king, sword]);
-		for (const n of [1, 2, 3, 4, 4]) {
+		for (const n of [1, 2, 3, 4, 0]) {
 			battle.makeChoices('move snarl', 'move splash');
 			assert.equal(battle.p1.court.points, n);
 		}
 	});
-	it('shares follow-up gains between non-guards across marked foes in doubles', () => {
+	it('awards a hit per member across marked foes in doubles', () => {
 		const [p, a, q, other] = start([king, maid, sword, ice], true);
 		hit(p, q, 'snarl');
 		hit(p, other, 'snarl');
@@ -285,19 +348,19 @@ describe('Colourless Court', () => {
 		hit(a, q, 'tackle');
 		assert.equal(battle.p1.court.points, 1);
 		hit(p, other, 'snarl');
-		assert.equal(battle.p1.court.points, 1);
+		assert.equal(battle.p1.court.points, 2);
 	});
-	it('gives Royal Escort a side-wide cooldown and skips same-role switches', () => {
+	it('does not farm Loyalty by swapping roles', () => {
 		start([king, sword, mon('Scyther', 'Azure Flash', 'nightslash')]);
 		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(battle.p1.court.points, 1);
+		assert.equal(battle.p1.court.points, 0);
 		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(battle.p1.court.points, 1);
+		assert.equal(battle.p1.court.points, 0);
 		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(battle.p1.court.points, 2);
+		assert.equal(battle.p1.court.points, 0);
 		battle.makeChoices('move splash', 'move splash');
 		battle.makeChoices('switch 3', 'move splash');
-		assert.equal(battle.p1.court.points, 2);
+		assert.equal(battle.p1.court.points, 0);
 	});
 	it('Gliscor keeps Poison Heal and resists opposing Attack drops without Sand Rush', () => {
 		const [p, q] = start([mon('Gliscor', 'Hyper Cutter')]);
@@ -348,7 +411,7 @@ describe('Colourless Court', () => {
 	});
 	it('marks only the intended foe, stacks Loyalty in doubles and spends a single blade Purge', () => {
 		const [p, a, q, other] = start(complete, true);
-		assert.equal(battle.p1.court.points, 1);
+		assert.equal(battle.p1.court.points, 2);
 		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('splash'), 0), 1);
 		assert.equal(p.getMoves()[0].target, 'normal');
 		assert.equal(p.trySetStatus('brn', q), false);
@@ -358,8 +421,7 @@ describe('Colourless Court', () => {
 		assert.equal(p.lastMoveUsed.basePower, 100);
 		assert.equal(q.boosts.atk + q.boosts.spa, -1);
 		assert(q.volatiles.courtmark);
-		assert.equal(battle.p1.court.points, 2);
-		hit(p, q, 'snarl');
+		assert.equal(battle.p1.court.points, 3);
 		const first = hit(a, q, 'nightslash');
 		assert(first.infiltrates && first.ignoreScreens);
 		assert.equal(first.type, 'Dark');
@@ -383,26 +445,26 @@ describe('Colourless Court', () => {
 		hit(p, q, 'snarl');
 		battle.makeChoices('switch 2', 'move watergun');
 		const a = battle.p1.active[0];
-		assert.equal(battle.p1.court.points, 4); // mark, voluntary escort and two for intercepting
+		assert.equal(battle.p1.court.points, 2); // Mark and one successful interception.
 		hit(a, q, 'nightslash');
-		assert.equal(battle.p1.court.points, 0);
+		assert.equal(battle.p1.court.points, 3);
 		battle.makeChoices('switch 3', 'switch 2');
 		battle.makeChoices('switch 3', 'switch 2');
 		assert.equal(battle.p1.active[0], a);
 		assert(q.volatiles.courtmark);
 		assert(a.m.dreamSword);
 	});
-	it('prevents one lethal hit, can lose roles, then grants the complete King a one-time finale', () => {
+	it('reduces a lethal hit by a quarter, can lose roles, then grants the complete King a one-time finale', () => {
 		const [p, q] = start(complete);
 		const [, a, b, d] = battle.p1.pokemon;
 		hit(q, p, 'tackle', { damage: 2000 });
-		assert.equal(p.hp, 1);
+		assert.equal(p.hp, 100);
 		assert.equal(d.hp, 1200);
 		faint(a);
 		assert.equal(orderPower(p), 85);
 		faint(b);
 		faint(d);
-		assert.equal(p.hp, 534);
+		assert.equal(p.hp, 633);
 		assert.equal(p.volatiles.colourlessend.duration, 3);
 		assert.equal(p.getMoves()[0].move, 'Colourless End');
 		const m = hit(p, q, 'snarl');
@@ -424,14 +486,14 @@ describe('Colourless Court', () => {
 		assert.equal(q.volatiles.disable.move, 'watergun');
 		assert.equal(q.volatiles.disable.duration, 3);
 	});
-	it('spends Shadow Purge, removes only positive stages and passes one shield while pivoting', () => {
+	it('spends Shadow Purge, leaves boosts for the King and passes one shield while pivoting', () => {
 		const [p, n, q] = start([king, ninja, mew], true);
 		hit(p, q, 'snarl');
 		q.setBoost({ def: 2, spe: -1 });
 		battle.p1.court.points = 4;
 		battle.p1.addSideCondition('spikes', q);
 		battle.makeChoices('move splash, move uturn 1', 'move splash, move splash');
-		assert.equal(q.boosts.def, 0);
+		assert.equal(q.boosts.def, 2);
 		assert.equal(q.boosts.spe, -1);
 		assert(!battle.p1.sideConditions.spikes);
 		battle.makeChoices('pass, switch 3', '');
@@ -441,16 +503,16 @@ describe('Colourless Court', () => {
 		hit(q, ally, 'watergun');
 		assert(!ally.volatiles.shadowclone);
 	});
-	it('retains the guard category and grants a doubles combo when both guards hit the same foe', () => {
+	it('retains the guard category and awards no extra combo when both guards hit the same foe', () => {
 		const [a, b, q] = start([sword, ninja, king, ice, maid], true);
-		assert.equal(battle.p1.court.points, 1);
+		assert.equal(battle.p1.court.points, 2);
 		hit(a, q, 'xscissor');
 		hit(b, q, 'watergun');
-		assert.equal(battle.p1.court.points, 3);
-		faint(a);
-		assert.equal(battle.p1.court.points, 3);
-		faint(b);
 		assert.equal(battle.p1.court.points, 2);
+		faint(a);
+		assert.equal(battle.p1.court.points, 2);
+		faint(b);
+		assert.equal(battle.p1.court.points, 1);
 	});
 	it('heals the most injured Court member, cleanses on exit and heals the replacement', () => {
 		const [a, q] = start([maid, king]);
@@ -508,7 +570,7 @@ describe('Colourless Court', () => {
 		assert(p.volatiles.glaciationone);
 		hit(p, q, 'icebeam');
 		assert.equal(p.m.glaciation, 2);
-		assert.equal(battle.p1.court.points, 1);
+		assert.equal(battle.p1.court.points, 2);
 	});
 	it('Mega Lopunny keeps care and Speed, without Opportunist or the contact bonus', () => {
 		const [p, q] = start([{ ...mon('Lopunny', 'Loyal Attendant', 'fakeout'), item: 'Lopunnite' }, king]);

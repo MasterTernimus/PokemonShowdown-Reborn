@@ -9,9 +9,9 @@ describe('Approved Levitate selected-slot replacements', () => {
 		const rotom = ['rotomheat', 'rotomwash', 'rotomfrost', 'rotomfan', 'rotommow'].includes(id);
 		const expectedAbilities = rotom ? (id === 'rotomfan' ? { 0: 'Eject', 1: 'Windy Surge', H: 'Air Lock' } : { ...old.abilities, 0: 'Eject' }) : { ...old.abilities, [old.slot]: old.replacement };
 		if (id === 'cryogonal') Object.assign(expectedAbilities, { 0: 'Slush Rush', H: 'Immutable', S: 'Frozen Devotion' });
-		if (id === 'claydol') Object.assign(expectedAbilities, { 0: 'Misaligned Stars', H: 'Clear Body', S: 'Limitless' });
+		if (id === 'claydol') Object.assign(expectedAbilities, { 0: 'Misaligned Stars', H: 'Limitless' });
 		assert.deepEqual(species.abilities, expectedAbilities);
-		assert.deepEqual(species.baseStats, old.baseStats); assert.deepEqual(species.types, old.types); assert.deepEqual(species.passives, ['levitate']);
+		assert.deepEqual(species.baseStats, id === 'claydol' ? { ...old.baseStats, hp: 75 } : old.baseStats); assert.deepEqual(species.types, old.types); assert.deepEqual(species.passives, ['levitate']);
 		const validator = new TeamValidator('gen9nofieldsinglesgame@@@Obtainable Abilities');
 		const set = { species: species.name, ability: id === 'claydol' ? 'Misaligned Stars' : rotom ? 'Eject' : old.replacement, moves: ['tackle'], nature: 'Serious', evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } };
 		if (id === 'cryogonal') set.ability = 'Frozen Devotion';

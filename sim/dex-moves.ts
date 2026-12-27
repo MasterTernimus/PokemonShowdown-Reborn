@@ -404,6 +404,10 @@ export interface ActiveMove extends MutableMove {
 	attackerGuaranteedHit?: boolean;
 	/** Chosen moveset slot for PP accounting when multiple slots share an ID. */
 	ppSlot?: number;
+	/** Queued Stopped Time action, before target selection and ModifyMove. */
+	clockPriority?: boolean;
+	/** Stopped Time confirmed on the executing attack. */
+	clockAttack?: boolean;
 	/** Retains the Ground field bonus after Midnight Zone converts the move to Water. */
 	midnightGround?: boolean;
 	readonly name: string;

@@ -17,6 +17,8 @@ export const SignaturePassiveSelections: { [id: string]: string } = {
 };
 /** Full ability components retained by signature passives. */
 export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
+	reservoir: ['waterabsorb', 'gluttony'],
+	sunweaver: ['swarm', 'chlorophyll'],
 	wingedwraith: ['innerfocus', 'infiltrator'],
 	leekguard: ['sharpness'],
 	maximumoutput: ['innerfocus'],
@@ -49,6 +51,7 @@ export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 
 /** Custom-only passive versions; copied selected packages elsewhere retain their original components. */
 export const SignaturePassiveCallbacks: { [id: string]: readonly string[] } = {
+	reservoir: ['onSwitchIn', 'onDamage', 'onTryHit', 'onResidual'],
 	rechargerelay: ['onBeforeSwitchOut', 'onSwitchOut'],
 	undertow: ['onSourceDamagingHit'],
 	lockinggrip: ['onSourceDamagingHit', 'onSourceAfterSubDamage'],

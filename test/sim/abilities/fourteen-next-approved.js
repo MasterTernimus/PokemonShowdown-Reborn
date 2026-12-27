@@ -59,7 +59,7 @@ describe('Fourteen approved roster refinements', () => {
 			['taurospaldeablaze', 'Fire Mane'],
 			['taurospaldeaaqua', 'Thick Fat'],
 		])
-			assert.deepEqual(Dex.species.get(id).abilities, { 0: 'Intimidate', 1: 'Hot Streak', H: h });
+			assert.deepEqual(Dex.species.get(id).abilities, { 0: id === 'tauros' ? 'Stampede' : 'Intimidate', 1: 'Hot Streak', H: h });
 		const m = require('../../../dist/sim/custom-calculator').calculatorMetadata();
 		for (const [id, a] of Object.entries(slots))
 			assert.deepEqual(m.species.find(p => p.name === Dex.species.get(id).name).abilities, a);
@@ -106,12 +106,12 @@ describe('Fourteen approved roster refinements', () => {
 		assert.equal(battle.runEvent('ModifyDamage', p, t, m, 100), 100);
 		assert(p.hasAbility('naturalcure'));
 	});
-	it('Fresh Plumage blocks opposing but not self accuracy drops', () => {
+	it('Fresh Plumage allows accuracy drops with Wind Rider', () => {
 		const [p, t] = start('Fresh Plumage');
 		battle.boost({ accuracy: -1 }, p, t);
-		assert.equal(p.boosts.accuracy, 0);
-		battle.boost({ accuracy: -1 }, p, p);
 		assert.equal(p.boosts.accuracy, -1);
+		battle.boost({ accuracy: -1 }, p, p);
+		assert.equal(p.boosts.accuracy, -2);
 	});
 	it('Fresh Plumage has no attack charge to spend through Substitute', () => {
 		const [p, t] = start('Fresh Plumage');
@@ -139,32 +139,19 @@ describe('Fourteen approved roster refinements', () => {
 			assert(p.abilityState.used);
 			assert(t.volatiles.meridianseal);
 		});
-	for (const ability of ['Invisible Wall', 'Sentinel Fist'])
-		it(ability + ' rewards only its own successful opposing Wide Guard block once per entry', () => {
-			const [p, t] = start(ability, 'doubles');
-			p.hp = 2000;
-			battle.makeChoices('move wideguard, move splash', 'move splash, move splash');
-			assert(!p.volatiles.wideguardrewardspent);
-			battle.makeChoices('move wideguard, move splash', 'move surf, move splash');
-			assert(p.volatiles.wideguardrewardspent);
-			if (ability === 'Invisible Wall') assert.equal(p.side.sideConditions.safeguard.duration, 4);
-			else assert.equal(p.hp, 2500);
-			battle.makeChoices('move wideguard, move splash', 'move surf, move splash');
-			if (ability === 'Sentinel Fist') assert.equal(p.hp, 2500);
-		});
-	it('Wide Guard ignores allied attacks; Mimecraft is passive and Silent Act supplies Soundproof', () => {
+	it('Invisible Wall blocks sound and no longer depends on Wide Guard', () => {
 		const [p, t] = start('Invisible Wall', 'doubles');
 		p.side.addSideCondition('wideguard', p);
 		hit(p.allies()[0], p, 'surf');
-		assert(!p.volatiles.wideguardrewardspent);
-		assert(!p.hasAbility('soundproof'));
+		assert(!p.side.sideConditions.safeguard);
+		assert(p.hasAbility('soundproof'));
 		p.side.removeSideCondition('wideguard');
 		const hp = p.hp;
 		hit(t, p, 'boomburst', { target: 'normal' });
-		assert(p.hp < hp);
+		assert.equal(p.hp, hp);
 		p.setSpecies(battle.dex.species.get('Mr. Mime'));
 		assert.deepEqual(p.getPassives(), ['mimecraft']);
-		assert(!p.hasAbilityOrPassive('soundproof'));
+		assert(p.hasAbilityOrPassive('soundproof'));
 		p.setAbility('Silent Act');
 		assert(p.hasAbilityOrPassive('soundproof'));
 		assert.equal(battle.runEvent('TryHit', p, t, battle.dex.getActiveMove('boomburst')), null);
@@ -172,14 +159,15 @@ describe('Fourteen approved roster refinements', () => {
 		assert(p.hasAbility('ironfist'));
 		assert.equal(battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('machpunch'), 100), 140);
 	});
-	it('Sentinel Fist healing respects Heal Block but still spends the entry reward', () => {
+	it('Sentinel Fist provides Sturdy instead of a Wide Guard heal', () => {
 		const [p, t] = start('Sentinel Fist', 'doubles');
 		p.hp = 2000;
 		p.addVolatile('healblock', t);
 		p.side.addSideCondition('wideguard', p);
 		hit(t, p, 'surf');
 		assert.equal(p.hp, 2000);
-		assert(p.volatiles.wideguardrewardspent);
+		assert(!p.side.sideConditions.safeguard);
+		assert(p.hasAbility('sturdy'));
 	});
 	it('Pursuit Wake retains Infiltrator and clears only negative Speed on Aqua Jet HP damage', () => {
 		const [p, t] = start('Pursuit Wake');

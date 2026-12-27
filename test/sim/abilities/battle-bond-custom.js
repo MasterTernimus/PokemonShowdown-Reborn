@@ -43,13 +43,7 @@ describe('Battle Bond custom Greninja behavior', () => {
 	}
 
 	it('gives regular Greninja only the requested normal ability slots', () => {
-		assert.deepEqual(Dex.species.get('Greninja').abilities, {
-			0: 'Guardian Tide',
-			1: 'Protean',
-			H: 'Swift Swim',
-			S: 'Battle Bond',
-			E: 'Shadow Retainer',
-		});
+		assert.deepEqual(Dex.species.get('Greninja').abilities, { 0: 'Guardian Tide', 1: 'Protean', H: 'Shadow Retainer', S: 'Battle Bond' });
 	});
 
 	it('transforms regular Greninja into Ash-Greninja after its own KO without stat boosts', () => {

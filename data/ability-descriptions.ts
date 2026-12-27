@@ -4,6 +4,22 @@ import {
 } from './ultra-instinct-description';
 /** Plain-language display text only. Battle callbacks and component identities live elsewhere. */
 export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDesc: string }> = {
+	stickyfingers: {
+		shortDesc: 'Pickpocket. Knock Off heals on removal. Covet becomes Snatch and Dash.',
+		desc: 'Pickpocket. Removing an item with Knock Off heals 1/8 HP. Covet becomes Snatch and Dash, a 65 BP pivot that steals if empty-handed.',
+	},
+	twintails: {
+		shortDesc: '2–5 hit moves hit at least 3 times. Double Hit becomes Sleight of Hand.',
+		desc: '2–5 hit moves roll at least 3 hits. Sleight of Hand hits twice at 40 BP. The first hit breaks Reflect and Light Screen. The second knocks off the held item.',
+	},
+	clinch: {
+		shortDesc: 'Inner Focus. Submission becomes Breaker Throw.',
+		desc: 'Inner Focus. Submission becomes Breaker Throw, a 95 BP Fighting move that clears positive Defense stages before hitting. No recoil.',
+	},
+	obsidianshell: {
+		shortDesc: 'Halves the first Ground hit from a foe each entry.',
+		desc: 'Each time this Pokémon enters battle, the first damaging Ground hit from a foe deals half damage.',
+	},
 	everlastingbloom: {
 		shortDesc: 'Personal sunlight keeps Cherrim in Sunshine form and activates its Flower Gift.',
 		desc: 'While active, the user has sunlight for its own weather-dependent effects, keeping Cherrim in Sunshine form and activating its Flower Gift boosts. Actual weather is unchanged; allies need their own qualifying weather or field for Flower Gift. Utility Umbrella blocks personal sunlight, and suppressing this ability ends it.',
@@ -60,7 +76,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Airborne; immune to Ground attacks unless grounded — first landed Flying attack each switch-in sets 3-turn Tailwind.',
 	},
 	mimecraft: {
-		desc: "Reflect and Light Screen gain +1 priority. Once per switch-in, the first one it successfully sets heals its lowest-HP active ally by 1/8 of that ally's max HP.",
+		desc: "Reflect and Light Screen gain +1 priority. Once per switch-in, the first successful screen heals the active ally with the lowest HP percentage by 1/8. If no ally is hurt, the user heals instead.",
 		shortDesc:
 			'+1 priority for Reflect and Light Screen; first successful screen heals an ally by 1/8.',
 	},
@@ -227,8 +243,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Soundproof + Water Absorb.',
 	},
 	stormsong: {
-		desc: 'Summons rain for 5 turns, or 8 with Damp Rock. Sound moves become Water-type, or Ice-type on Icy Field, and gain 1.2x power.',
-		shortDesc: 'Drizzle + Liquid Voice.',
+		desc: "Damp blocks explosions and halves incoming Fire attacking stats. Liquid Voice boosts sound moves by 20% and makes them Water (Ice on Icy Field). Icy Wind becomes Frost Squall, a 70 BP Ice wind that lowers both foes’ Speed.",
+		shortDesc: "Damp + Liquid Voice. Icy Wind becomes Frost Squall.",
 	},
 	astralward: {
 		desc: 'Reflects eligible status moves and hazards once. On Mirror Arena, reflecting a directly targeted move gives its original user +1 evasion. Avoids allied damaging moves. Speed doubles on Psychic Terrain or Psychic Aura. On entry, reveals opposing Illusions and alerts to an opposing super-effective or OHKO move. If no threat is found, Psychic Terrain grants +2 Sp. Atk.',
@@ -1172,9 +1188,9 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'On entry, it summons Hail.',
 	},
 	auroradomain: {
-		desc: "Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil.",
+		desc: "Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail.",
 		shortDesc:
-			'Relic Veil + Refrigerate + Frozen Promise. Fainting grants five turns of Aurora Veil.',
+			'Relic Veil + Refrigerate + Frozen Promise.',
 	},
 	prismscale: {
 		desc: November16BalanceDescriptions.prismscale.desc,
@@ -1295,6 +1311,10 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		desc: 'Flying moves gain +1 priority at 75% HP or more. Sky always grants Flying priority. Strong Winds grant it at any HP on Mountain, Snowy Mountain and Volcanic Top, and to all moves elsewhere.',
 		shortDesc:
 			'Flying moves gain +1 priority at 75% HP or more. Sky always grants Flying priority. Strong Winds grant it at any HP on Mountain, Snowy Mountain and Volcanic Top, and to all moves elsewhere.',
+	},
+	sunweaver: {
+		shortDesc: 'Swarm + Chlorophyll. Boosts Bug attacks at low HP. Doubles Speed in sun or Flower Garden stages 4-5.',
+		desc: 'Swarm boosts Bug attacks by 50% at 1/3 HP or less and retains its field bonuses. Chlorophyll doubles Speed in sunlight or Flower Garden stages 4-5. These Speed bonuses do not stack.',
 	},
 	wingedwraith: {
 		desc: 'Prevents flinching and Intimidate. Moves bypass Substitute, screens, Mist and Safeguard.',
@@ -2172,7 +2192,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Contact attackers lose 1 Speed.',
 	},
 	technician: {
-		desc: 'Moves up to 60 power (80 on Factory) gain 1.5x power. On Ambipom this does not stack with Skill Link.',
+		desc: 'Moves up to 60 power (80 on Factory) gain 1.5x power.',
 		shortDesc: '1.5x power for moves at 60 power or less (80 on Factory).',
 	},
 	telepathy: {
@@ -3393,7 +3413,7 @@ AbilityDescriptionOverrides.carrionwatch = {
 AbilityDescriptionOverrides.supremeoverlord = {
 	desc: 'Each fallen ally adds 10% power, up to 50%. Free-for-All counts each twice. At 2, gains Infiltrator. At 4, flinching fails. Five actual allied faints restore 1/4 max HP once per battle.',
 	shortDesc:
-		'+10% power per fallen ally (max 50%). At 2, bypass screens. At 4, block flinching. At 5 allied KOs, heal 25% once.',
+		'+10% power per fallen ally (max 50%). At 2 ignore screens, 4 block flinches, 5 heal 25% once.',
 };
 
 AbilityDescriptionOverrides.conquerorswill = {
@@ -3944,8 +3964,8 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: "Relic Crown + Supreme Overlord + Strong Jaw. On fainting, grants its replacement +1 Attack once.",
 	},
 	auroradomain: {
-		desc: "Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail. Fainting grants five turns of Aurora Veil.",
-		shortDesc: 'Relic Veil + Refrigerate + Frozen Promise. Fainting grants five turns of Aurora Veil.',
+		desc: "Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail.",
+		shortDesc: 'Relic Veil + Refrigerate + Frozen Promise.',
 	},
 });
 
@@ -4068,8 +4088,8 @@ Object.assign(AbilityDescriptionOverrides, {
 		shortDesc: 'Its first Wide Guard block each entry sets five-turn Safeguard.',
 	},
 	stormsong: {
-		desc: 'Summons rain for 5 turns, or 8 with Damp Rock. Sound moves become Water-type, or Ice-type on Icy Field, and gain 1.2x power.',
-		shortDesc: 'Drizzle + Liquid Voice.',
+		desc: "Damp blocks explosions and halves incoming Fire attacking stats. Liquid Voice boosts sound moves by 20% and makes them Water (Ice on Icy Field). Icy Wind becomes Frost Squall, a 70 BP Ice wind that lowers both foes’ Speed.",
+		shortDesc: "Damp + Liquid Voice. Icy Wind becomes Frost Squall.",
 	},
 });
 
@@ -5203,3 +5223,6 @@ export const circuitRosterTextIds = [
 
 import { fossilText } from './fossil-text';
 Object.assign(AbilityDescriptionOverrides, fossilText);
+
+import { reviewText } from './battle-review-text';
+Object.assign(AbilityDescriptionOverrides, reviewText);

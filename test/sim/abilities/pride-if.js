@@ -30,7 +30,7 @@ describe('Pride IF', () => {
 		it(species + ' learns and uses ' + route.name, () => {
 			const mon = Dex.species.get(species);
 			if (species === 'weavile') {
-				assert.deepEqual(mon.abilities, { 0: 'Cold Open', 1: 'Infiltrator', H: 'Pickpocket', S: 'Bad Seeds', E: 'Witchbeast Tamer' });
+				assert.deepEqual(mon.abilities, { 0: 'Cold Open', 1: 'Infiltrator', H: 'Witchbeast Tamer', S: 'Bad Seeds' });
 			}
 			const ability = Dex.abilities.get(route.ability).name;
 			assert(Object.values(mon.abilities).includes(ability), species);
@@ -288,8 +288,8 @@ describe('Pride IF', () => {
 		}
 	});
 	for (const species of ['persian', 'greedent', 'delibird']) {
-		it(species + ' can select Merchant of Death as an event ability', () => {
-			assert.equal(Dex.species.get(species).abilities.S, 'Merchant of Death');
+		it(species + ' can select Merchant of Death in its approved slot', () => {
+			assert.equal(Dex.species.get(species).abilities[species === 'persian' ? 0 : 'H'], 'Merchant of Death');
 			const errors = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities')
 				.validateTeam([{ species, ability: 'Merchant of Death', moves: ['protect'] }]);
 			assert(!errors, String(errors));
@@ -393,7 +393,7 @@ describe('Pride IF', () => {
 			if (i > 1) battle.actions.switchIn(user.side.pokemon[i], 1);
 			user.side.active[1].faint();
 			battle.faintMessages();
-			assert.equal(power(), i === 3 ? 110 : 120 + i * 5);
+			assert.equal(power(), i >= 2 ? 110 : 120 + i * 5);
 			assert.equal(user.hp, i === 3 ? 1600 : 1000);
 		}
 	});

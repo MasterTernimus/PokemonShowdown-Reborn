@@ -51,7 +51,7 @@ describe('Approved third roster pass', () => {
 			['Eelektross', 'Motor Drive', 'Motor Drive'],
 			['Goodra', 'Toxic Serenity', 'Poison Heal'],
 			['Drednaw', 'River Shell', 'Shell Armor'],
-			['Mudsdale', 'Broken Sanctuary', 'Broken Sanctuary'],
+			['Mudsdale', 'Mold Breaker', 'Mold Breaker'],
 			['Annihilape', 'Shared Anguish', 'Shared Anguish'],
 		]) {
 			assert(Object.values(Dex.species.get(species).abilities).includes(ability));
@@ -336,9 +336,16 @@ describe('Approved third roster pass', () => {
 		battle.damage(10, p, p, battle.dex.conditions.get('psn'));
 		assert(p.hp > hp);
 	});
-	it('Mud Temper is removed and Mudsdale selects Broken Sanctuary directly', () => {
+	it('Mudsdale retains Stamina and breaks through Levitate without Broken Sanctuary', () => {
 		assert(!Dex.abilities.get('mudtemper').exists);
-		assert.equal(Dex.species.get('mudsdale').abilities.S, 'Broken Sanctuary');
+		const slots = Dex.species.get('mudsdale').abilities;
+		assert.deepEqual(slots, { 0: 'Unyielding', 1: 'Mold Breaker', H: 'Surefoot' });
+		const [user, , foe] = make(slots[1], 'Mudsdale', 'Levitate');
+		assert(foe.hasAbility('levitate'));
+		hit('earthquake', user, foe);
+		assert(foe.hp < foe.maxhp);
+		hit('tackle', foe, user);
+		assert.equal(user.boosts.def, 1);
 	});
 	it('Skywarden creates five-turn Mist after Defog clears hazards', () => {
 		const [p, , foe] = make('Skywarden');

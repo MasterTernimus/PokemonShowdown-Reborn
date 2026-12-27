@@ -122,6 +122,7 @@ describe('Lapras songs, harbor and storm rework', () => {
 	for (const mode of ['singles', 'doubles', 'ffa'])
 		it('sound damage heals only the user’s active side once per turn in ' + mode, () => {
 			const [p, t] = start('Ocean Lullaby', mode);
+			b.field.setWeather('hail', p);
 			p.hp = 100;
 			const ally = p.allies()[0];
 			if (ally) {
@@ -155,6 +156,7 @@ describe('Lapras songs, harbor and storm rework', () => {
 	});
 	it('successful Sing heals, failed Sing and protected damaging sounds do not', () => {
 		const [p, t] = start('Ocean Lullaby');
+		b.field.setWeather('hail', p);
 		p.hp = 100;
 		hit(p, t, 'sing');
 		assert.equal(t.status, 'slp');
@@ -173,6 +175,7 @@ describe('Lapras songs, harbor and storm rework', () => {
 	});
 	it('Heal Bell and Perish Song qualify, while Life Dew is not a sound move', () => {
 		const [p, t] = start('Ocean Lullaby');
+		b.field.setWeather('hail', p);
 		p.hp = 100;
 		hit(p, p, 'healbell');
 		assert.equal(p.hp, 100 + Math.round(p.baseMaxhp / 8) + Math.floor(p.baseMaxhp / 16));

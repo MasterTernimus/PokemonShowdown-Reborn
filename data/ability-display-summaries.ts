@@ -9,7 +9,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	springfur: 'Surviving the first opposing physical move each entry gives +1 Attack.',
 	knuckletide: 'A damaging punch lets the next Water hit ignore positive defensive stages.',
 	reservoir:
-		'Water-field healing; Low-HP Berries activate at half HP; halves incoming Fire attacking stats.',
+		'Absorbs Water. Low-HP Berries activate at half HP.',
 	crosscurrent: 'Alternating damaging physical and special attacks gain 1.3x power.',
 	pearlcurrent: 'First Water absorption each entry also heals an ally by 1/8 HP.',
 	slipstream: 'First landed Flying attack each switch-in sets 3-turn Tailwind.',
@@ -43,7 +43,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	swiftdrill: 'Combines the listed abilities.',
 	lifeguard: 'Successful protection in Free-for-All earns one 25% damage guard.',
 	zen: 'Soundproof + Water Absorb.',
-	stormsong: 'Drizzle + Liquid Voice.',
+	stormsong: 'Damp + Liquid Voice. Icy Wind becomes Frost Squall.',
 	astralward: 'Reflects status moves; Psychic-field Speed boost; reveals threats and Illusions.',
 	moonlightvigil: 'Blocks Intimidate; opposing moves spend extra PP; reveals Illusions.',
 	neurotoxin: 'Combines the listed abilities.',
@@ -288,8 +288,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	blademastery: 'At 1/4 max HP or less, slicing moves gain +1 priority.',
 	goldentalons: 'Combines the listed abilities.',
 	silkendecoy: 'Cocoon blocks a move, status and secondaries.',
-	cursedarmament:
-		'Curse becomes a 100 BP spread Ghost attack using the higher Attack or Sp. Atk; curses foes; heals 1/4 damage; half HP/faint sets Haunted Field.',
+	cursedarmament: 'Bloodstained Smile + Misaligned Stars. Ghost/Steel hits steal PP to charge the next hit.',
 	slowclamp: 'Combines the listed abilities.',
 	shieldsdown: 'Form changes at 1/2 HP.',
 	soulsiphon:
@@ -660,8 +659,8 @@ Object.assign(AbilityDisplaySummaries, {
 
 Object.assign(AbilityDisplaySummaries, {
 	apexpredator: 'Dragon conversion and wind boosts.',
-	tyrantdomain: 'Relic Crown + Supreme Overlord + Strong Jaw. Fainting grants its replacement +1 Attack once per battle.',
-	auroradomain: 'Relic Veil + Refrigerate. Fainting grants five turns of Aurora Veil.',
+	tyrantdomain: 'Relic Crown + Supreme Overlord + Strong Jaw. Once per battle, fainting gives the next ally +1 Atk.',
+	auroradomain: 'Relic Veil + Refrigerate.',
 });
 
 AbilityDisplaySummaries.grapplingclaws =
@@ -1169,3 +1168,6 @@ Object.assign(AbilityDisplaySummaries, formSummaries);
 
 import { fossilText } from './fossil-text';
 for (const [id, info] of Object.entries(fossilText)) AbilityDisplaySummaries[id] = info.shortDesc;
+
+import { reviewText } from './battle-review-text';
+for (const [id, text] of Object.entries(reviewText)) AbilityDisplaySummaries[id] = text.shortDesc;

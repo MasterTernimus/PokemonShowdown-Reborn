@@ -9,10 +9,9 @@ export function role(p: Pokemon | string) {
 }
 export function smileHistory(side: Side) {
 	const team = side as Side & { smileHistory?: {
-		wishes: string[], last?: boolean, critical?: boolean, power?: boolean, comboTurn?: number, swapTurn?: number,
+		wishes: string[], last?: boolean, critical?: boolean, power?: boolean, comboTurn?: number,
 		hits?: { member: Pokemon, role: string, foe: Pokemon, turn: number }[],
-		count?: number, guardSpent?: boolean, ignited?: boolean, roles?: string[], oiled?: Pokemon[],
-		rekindle?: number, trioTurn?: number, critTurn?: number, critFoe?: Pokemon,
+		count?: number, ignited?: boolean, roles?: string[], oiled?: Pokemon[],
 	}, };
 	team.smileHistory ||= { wishes: [] };
 	return team.smileHistory;
@@ -26,11 +25,6 @@ export function smileRoles(side: Side) {
 		if (kind && !kinds.includes(kind)) kinds.push(kind);
 	}
 	return kinds;
-}
-
-export function originalTrio(side: Side) {
-	const kinds = smileRoles(side);
-	return ['pride', 'smile', 'tamer'].every(id => kinds.includes(id));
 }
 
 export function familyFire(side: Side) {
@@ -56,11 +50,10 @@ export function showSmile(side: Side) {
 		const count = smileStage(p);
 		const parts = [
 			'[count] ' + String(count), '[turns] ' + turns, '[role] ' + role(p),
-			'[guard] ' + String((bank.count || 0) >= 5 && !bank.guardSpent ? 1 : 0),
+			'[wishused] ' + (bank.wishes.length ? '1' : '0'),
 			'[last] ' + (bank.last ? '1' : '0'), '[spent] ' + (bank.ignited ? '1' : '0'),
 			'[critwish] ' + (bank.critical ? '1' : '0'), '[powerwish] ' + (bank.power ? '1' : '0'),
-			'[trio] ' + (originalTrio(side) ? '1' : '0'), '[full] ' + (stages.length === 6 ? '1' : '0'),
-			'[rekindle] ' + String(bank.rekindle ?? -1),
+			'[full] ' + (stages.length === 6 ? '1' : '0'),
 			'[roles] ' + (turns ? stages.join(',') : 'none'),
 		];
 		const stamp = parts.join('|');

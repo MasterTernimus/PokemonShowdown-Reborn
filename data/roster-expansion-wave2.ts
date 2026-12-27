@@ -104,7 +104,7 @@ export function applyRosterWave2(base: AbilityDataTable) {
 		...base.swiftswim,
 		onAllyTryHit(target, source, move) {
 			const holder = this.effectState.target;
-			if (holder.isAlly(source) || source.boosts.spe >= 0 || move.priority <= 0) return;
+			if (holder.isAlly(source) || source.boosts.spe >= 0 || !this.isBlockablePriority(move, 0)) return;
 			this.add('-activate', holder, 'ability: Tidal Dominion');
 			return null;
 		},

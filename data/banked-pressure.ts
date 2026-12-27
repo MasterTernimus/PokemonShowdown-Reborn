@@ -66,7 +66,8 @@ export function installBankedPressure(abilities: AbilityDataTable) {
 				if (status.id === 'flinch' && holder.volatiles[ready]) return null;
 			};
 			ability.onSourceModifyDamage = function (damage, source, holder, move) {
-				if ((holder.volatiles[charge] || holder.volatiles[ready]) && !source.isAlly(holder) && move.priority > 0) {
+				if ((holder.volatiles[charge] || holder.volatiles[ready]) && !source.isAlly(holder) &&
+					this.isBlockablePriority(move, 0)) {
 					return this.chainModify(0.75);
 				}
 			};

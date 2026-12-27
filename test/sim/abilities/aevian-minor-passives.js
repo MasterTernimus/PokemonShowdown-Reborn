@@ -40,7 +40,7 @@ describe('Aevian passive additions and approved stats', () => {
 			const form = Dex.species.get(id);
 			const regular = Dex.species.get(id.replace(/aevian|rejuv/, ''));
 			assert.deepEqual(Object.values(form.baseStats), stats, id);
-			assert.equal(form.bst, regular.bst, id);
+			assert.equal(form.bst, id === 'drapionrejuv' ? regular.bst - 15 : regular.bst, id);
 			assert.notDeepEqual(form.baseStats, regular.baseStats, id);
 		}
 		assert.equal(Dex.species.get('mismagiusaevian').bst, 540);

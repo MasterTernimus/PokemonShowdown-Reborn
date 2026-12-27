@@ -165,7 +165,7 @@ const signatureSlots = {
 	kingdra: { H: 'Storm Drain' },
 	gallade: { S: 'Ruptured Heaven' },
 	dusknoir: { H: 'Soul Reaver' },
-	escavalier: { S: 'Ruined Sky' },
+	escavalier: { 0: 'Tough Claws', 1: 'Divine Favor', H: 'Lanceguard', S: 'Hollow Hero' },
 
 	corviknight: { H: 'Steelwing Escort', S: 'Burning Quake' },
 	sirfetchd: { S: 'Ruined Sky' },

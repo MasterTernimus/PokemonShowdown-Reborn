@@ -150,7 +150,7 @@ describe('Spirit contracts', () => {
 		assert.equal(q.boosts.spe, -1);
 		assert.equal(battle.field.weather, 'hail');
 		assert.equal(battle.field.weatherState.duration, 5);
-		assert.equal(p.side.sideConditions.auroraveil.duration, 5);
+		assert(!p.side.sideConditions.auroraveil);
 	});
 	it('grants two spirits once per type change, restores drops, and banks Rainbow Sword through switches', () => {
 		setup();

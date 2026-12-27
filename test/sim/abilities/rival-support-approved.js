@@ -31,11 +31,10 @@ describe('Approved rival and support queue', () => {
 	});
 	it('exact rival slots, passives, Mega stats and approved Mega Parasect migration', () => {
 		assert.deepEqual(Dex.species.get('zangoose').abilities, {
-			0: 'Quick Feet',
+			0: 'Azure Flash',
 			1: 'Toxic Boost',
 			H: 'Scrappy',
 			S: 'Cornered Instinct',
-			E: 'Azure Flash',
 		});
 		assert.deepEqual(Dex.species.get('zangoose').passives, ['rivalresolve']);
 		assert.deepEqual(Dex.species.get('zangoosemega').passives, ['counterclaw']);
@@ -52,7 +51,7 @@ describe('Approved rival and support queue', () => {
 		assert.deepEqual(Dex.species.get('parasectmega').passives, ['mycelialbond']);
 	});
 	it('Rival Resolve heals external poison and only its own recovery bypasses Heal Block and healing prevention', () => {
-		const [p, q] = setup('Zangoose', 'Quick Feet');
+		const [p, q] = setup('Zangoose', 'Azure Flash');
 		assert.equal(p.status, '');
 		assert(p.trySetStatus('psn', q));
 		p.hp = 100;

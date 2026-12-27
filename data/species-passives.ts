@@ -194,7 +194,7 @@ export const KantoJohtoPassiveGroups = {
 	levitate: ['unown'],
 	poisonpoint: ['qwilfish'],
 	hypercutter: ['scizor', 'heracross'],
-	heatproof: ['magcargo'],
+	evaporate: ['magcargo'],
 	pickup: ['delibird'],
 	waterveil: ['mantine'],
 } as const;
@@ -532,8 +532,8 @@ export const RegionalPassiveGroups = {
 	compoundeyes: ['ninjask', 'galvantula'],
 	strongjaw: ['mawile', 'bruxish', 'barraskewda', 'drednaw', 'mabosstiff'],
 	levitate: ['glalie', 'glaliemega'],
-	swarm: ['kricketune', 'durant', 'scyther', 'leavanny'],
-	chlorophyll: ['leavanny'],
+	swarm: ['kricketune', 'durant', 'scyther'],
+	sunweaver: ['leavanny'],
 	serenegrace: ['togekiss'],
 	sapsipper: ['carnivine', 'wyrdeer'],
 	stakeout: ['thievul'],
@@ -968,8 +968,8 @@ SpeciesPassives.parasectmega = Object.freeze(['mycelialbond']);
 SpeciesPassives.victreebel = Object.freeze(['digestivesap']);
 SpeciesPassives.laprasazzy = Object.freeze([...SpeciesPassives.lapras]);
 SpeciesPassives.lanturnalt = Object.freeze([...SpeciesPassives.lanturn]);
-SpeciesPassives.poliwrath = Object.freeze(['tirelessmuscle']);
-ThematicPassiveIds.add('tirelessmuscle');
+SpeciesPassives.poliwrath = Object.freeze(['reservoir']);
+ThematicPassiveIds.add('reservoir');
 SpeciesPassives.ninetalesalola = Object.freeze(['crystalward']);
 ThematicPassiveIds.add('crystalward');
 for (const id of ['houndoom', 'houndoommega']) SpeciesPassives[id] = Object.freeze(['agonyflame']);
@@ -1239,7 +1239,7 @@ SpeciesPassives.sableye = Object.freeze(['prankster']);
 ThematicPassiveIds.add('prankster');
 SpeciesPassives.magneton = Object.freeze(['hydrabond']);
 SpeciesPassives.kingdra = Object.freeze(['swiftswim']);
-SpeciesPassives.honchkrow = Object.freeze(['moxie']);
+SpeciesPassives.honchkrow = Object.freeze(['superluck']);
 ThematicPassiveIds.add('swiftswim');
 ThematicPassiveIds.add('moxie');
 SpeciesPassives.drapion = Object.freeze(['poisontouch']);

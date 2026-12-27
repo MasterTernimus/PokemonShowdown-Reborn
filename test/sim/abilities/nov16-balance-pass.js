@@ -26,7 +26,7 @@ describe('November 16 approved balance changes', () => {
 			if (id === 'hellfireeclipse') {
 				assert(!meter);
 				assert.match(a.desc, /Fire and Dark hits block healing for 2 turns/);
-				assert.match(a.desc, /Sun gives 1 extra Obsession on your first hit each turn/);
+				assert.match(a.desc, /Solo, sun gives 1 extra Obsession on your first hit each turn/);
 				assert(a.shortDesc.startsWith('Agony Flame + World in Ashes.'), id);
 				continue;
 			}
@@ -295,10 +295,10 @@ describe('November 16 approved balance changes', () => {
 			battle.singleEvent('Start', p.getAbility(), p.abilityState, p);
 			assert.equal(p.boosts.def, 1);
 		});
-	it('all Tauros forms use Intimidate instead of Bull Rush', () => {
+	it('all Tauros forms keep Intimidate through their opening ability', () => {
 		for (const s of Dex.species.all().filter(s => s.id.startsWith('tauros'))) {
 			assert(!Object.values(s.abilities).includes('Bull Rush'));
-			assert.equal(s.abilities[0], 'Intimidate');
+			assert.equal(s.abilities[0], s.id === 'tauros' ? 'Stampede' : 'Intimidate');
 		}
 	});
 	for (const [id, moves] of Object.entries(November16MoveRemovals))

@@ -7,7 +7,7 @@ function setup() {
 }describe('Poliwrath Rejuv event', () => {
 	it('preserves ordinary kits and applies the approved two-form typing', () => {
 		const p = Dex.species.get('poliwrath');
-		assert.deepEqual(p.abilities, { 0: 'Reservoir', 1: 'Knuckle Tide', H: 'Crosscurrent', S: 'Aevian Ascendance' });
+		assert.deepEqual(p.abilities, { 0: 'Clinch', 1: 'Iron Fist', H: 'Swift Swim', S: 'Aevian Ascendance' });
 		assert.deepEqual(p.types, ['Water', 'Fighting']);
 		assert.deepEqual(Dex.species.get('politoed').types, ['Water']);
 		for (const id of ['politoedrejuv', 'poliwrathrejuv'])assert.deepEqual(Dex.species.get(id).types, ['Normal', 'Dragon']);

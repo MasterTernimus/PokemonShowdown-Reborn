@@ -447,7 +447,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 				!source ||
 				target.isAlly(source) ||
 				!move ||
-				move.priority <= 0.1 ||
+				!this.isBlockablePriority(move) ||
 				move.target === 'self' ||
 				['followme', 'ragepowder', 'spotlight'].includes(move.id)
 			)
@@ -1087,7 +1087,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 	demolitiontrunkspent: { name: 'demolitiontrunkspent', noCopy: true },
 	siegemagnetspent: { name: 'siegemagnetspent', noCopy: true },
 
-	wideguardrewardspent: { name: 'wideguardrewardspent', noCopy: true },
 	gentlegiantspent: { name: 'gentlegiantspent', noCopy: true },
 	ringcraftspent: { name: 'ringcraftspent', noCopy: true },
 	gritreprisalcharge: { name: 'gritreprisalcharge', noCopy: true },
@@ -1700,7 +1699,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			const hitResult = this.actions.trySpreadMoveHit([target], data.source, hitMove, true);
 			resolveUltraEgoCombat(this, hitMove);
 			if (data.move === 'writtenfate' && hitResult && !data.source.isAlly(target) &&
-				(target.getMoveHitData(hitMove).damage || 0) > 0) contribute(data.source);
+				(target.getMoveHitData(hitMove).damage || 0) > 0) chargeSmile(data.source);
 			if (data.starVerdictEntry !== undefined && data.source.isActive &&
 				data.source.previouslySwitchedIn === data.starVerdictEntry &&
 				!data.source.isAlly(target) && (target.getMoveHitData(hitMove).damage || 0) > 0) {
@@ -2910,7 +2909,7 @@ import { favorConditions } from './divine-favor';
 import { contractConditions } from './spirit-contracts';
 Object.assign(Conditions, TechniqueConditions, favorConditions, contractConditions);
 
-import { contribute, PrideConditions } from './pride-if';
+import { chargeSmile, PrideConditions } from './pride-if';
 Object.assign(Conditions, PrideConditions);
 import { StarConditions } from './twin-stars';
 Object.assign(Conditions, StarConditions);

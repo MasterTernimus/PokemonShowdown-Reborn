@@ -13,7 +13,7 @@ describe('November roster balance', () => {
 		battle.makeChoices('team 12', 'team 12'); return [battle.p1.active[0], battle.p2.active[0]];
 	}
 	it('keeps the approved slots and one passive per species', () => {
-		const expected = { magneton: [['Magnet Pull', 'Elevate', 'Analytic'], 'hydrabond'], kingdra: [['Damp', 'Abyss Sniper', 'Storm Drain'], 'swiftswim'], honchkrow: [['Final Cut', 'Void Command', 'Colourless King', 'Witchbeast Tamer'], 'moxie'], drapion: [['Battle Armor', 'Unnerve', 'Crushing Venom', 'Aevian Toxin', 'Crimson Scorpion'], 'poisontouch'], toxicroak: [['Adaptability', 'Shadow Retainer', 'Great Marsh'], 'misalignedstars'], conkeldurr: [['Guts', 'Stamina', 'Wrecking Crew'], 'rockypayload'], maushold: [['Technician', 'Cheek Pouch', 'Hospitality', 'Loyal Attendant'], 'friendguard'], mausholdfour: [['Technician', 'Cheek Pouch', 'Hospitality', 'Loyal Attendant'], 'friendguard'], dachsbun: [['Sweet Veil', 'Aroma Veil', 'Friend Guard'], 'wellbakedbody'], revavroom: [['Filter', 'Motor Drive', 'Reckless'], 'overcoat'] };
+		const expected = { magneton: [['Magnet Pull', 'Elevate', 'Analytic'], 'hydrabond'], kingdra: [['Damp', 'Abyss Sniper', 'Storm Drain'], 'swiftswim'], honchkrow: [['Final Cut', 'Moxie', 'Colourless King', 'Witchbeast Tamer'], 'superluck'], drapion: [['Battle Armor', 'Crimson Scorpion', 'Crushing Venom', 'Aevian Toxin'], 'poisontouch'], toxicroak: [['Adaptability', 'Shadow Retainer', 'Great Marsh'], 'misalignedstars'], conkeldurr: [['Guts', 'Stamina', 'Wrecking Crew'], 'rockypayload'], maushold: [['Technician', 'Cheek Pouch', 'Hospitality', 'Loyal Attendant'], 'friendguard'], mausholdfour: [['Technician', 'Cheek Pouch', 'Hospitality', 'Loyal Attendant'], 'friendguard'], dachsbun: [['Sweet Veil', 'Aroma Veil', 'Friend Guard'], 'wellbakedbody'], revavroom: [['Filter', 'Motor Drive', 'Reckless'], 'overcoat'] };
 		for (const [id, [abilities, passive]] of Object.entries(expected)) {
 			const p = Dex.species.get(id);
 			assert.deepEqual(Object.values(p.abilities), abilities, id);
@@ -43,16 +43,16 @@ describe('November roster balance', () => {
 		assert(p.runStatusImmunity('sandstorm'));
 		assert(!/Self.?Sufficient/i.test(p.getAbility().desc));
 	});
-	it('Fresh Plumage blocks only opposing accuracy drops and retains Natural Cure', () => {
-		const [p, q] = setup('Fresh Plumage'); battle.boost({ accuracy: -1 }, p, q); assert.equal(p.boosts.accuracy, 0);
-		battle.boost({ accuracy: -1 }, p, p); assert.equal(p.boosts.accuracy, -1);
+	it('Fresh Plumage allows accuracy drops with Wind Rider', () => {
+		const [p, q] = setup('Fresh Plumage'); battle.boost({ accuracy: -1 }, p, q); assert.equal(p.boosts.accuracy, -1);
+		battle.boost({ accuracy: -1 }, p, p); assert.equal(p.boosts.accuracy, -2);
 		assert.equal(battle.runEvent('ModifyDamage', p, q, Dex.getActiveMove('gust'), 100), 100);
 		p.setStatus('par');
 		p.hp = 1;
 		battle.singleEvent('SwitchOut', p.getAbility(), p.abilityState, p);
 		assert.equal(p.status, '');
 		assert(p.hp > 1);
-		p.addVolatile('gastroacid', q); battle.boost({ accuracy: -1 }, p, q); assert.equal(p.boosts.accuracy, -2);
+		p.addVolatile('gastroacid', q); battle.boost({ accuracy: -1 }, p, q); assert.equal(p.boosts.accuracy, -3);
 	});
 	it('Void Command has no damage reduction or ordinary KO boost', () => {
 		const [p, q] = setup('Void Command'); assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 100);
@@ -62,7 +62,7 @@ describe('November roster balance', () => {
 		assert.equal(p.boosts.spa, 0);
 	});
 	it('Honchkrow gets exactly one Moxie boost on an ordinary KO', () => {
-		const [p, q] = setup('Void Command', 'Honchkrow');
+		const [p, q] = setup('Moxie', 'Honchkrow');
 		q.hp = 1;
 		battle.makeChoices('move tackle', 'move splash');
 		assert.equal(p.boosts.atk, 1);

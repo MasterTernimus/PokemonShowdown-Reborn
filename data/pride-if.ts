@@ -2,7 +2,7 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
 import {
-	familyFire, huntedByAlly, markedHunt, markHunt, originalTrio, role, showSmile, smileHistory,
+	familyFire, huntedByAlly, markedHunt, markHunt, role, showSmile, smileHistory,
 	smileMarked, smileRoles, smileStage,
 } from './family-links';
 import { interruptRevisions } from './revisions';
@@ -12,7 +12,7 @@ type Attack = ActiveMove & {
 	obsessionHits?: Set<Pokemon>, packHits?: Set<Pokemon>, frenzyTarget?: Pokemon, frenzySpent?: boolean,
 	firstMark?: Pokemon, packStrike?: boolean, dulled?: boolean, dollCrit?: boolean,
 };
-const family = ' Fallen Smile shares 6 Obsession across different roles. Great Fire gives the group +20% damage for 4 turns.';
+const family = ' Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).';
 export const PrideText = {
 	falsememories: {
 		name: 'False Memories',
@@ -35,7 +35,7 @@ export const PrideText = {
 	worldinashes: {
 		name: 'World in Ashes',
 		shortDesc: 'Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze.',
-		desc: 'Infiltrator. Hits and burns build Obsession. Will-O-Wisp becomes Capital Ablaze. ' +
+		desc: 'Infiltrator. Will-O-Wisp becomes Capital Ablaze. Solo hits and burns build Obsession. ' +
 			'Solo, 3 charges start Great Fire for 3 turns. Fire attacks gain STAB and 30% power. Foes take chip damage. You lose 1/16 HP per turn.' + family,
 	},
 	bloodstainedsmile: {
@@ -91,14 +91,12 @@ export const PrideConditions: ConditionDataTable = {
 			if (!attacker) return;
 			if (this.effectState.fireOil && (!role(attacker) || attacker.side !== this.effectState.fireOil)) return;
 			if (!damage || !canCollect(this.effectState.source, attacker, foe, move)) return;
-			const merchant = this.effectState.source;
 			const gifted = this.effectState.fireOil;
 			foe.removeVolatile('oildelivery');
 			if (attacker.side.sideConditions.greatfire && foe.volatiles.healblock?.duration) {
 				foe.volatiles.healblock.duration++;
 			}
 			if (gifted) return;
-			if (role(merchant) === 'merchant' && role(attacker)) contribute(merchant);
 			this.heal(attacker.baseMaxhp / 8, attacker, attacker, this.effect);
 		},
 	},
@@ -115,7 +113,7 @@ export const PrideConditions: ConditionDataTable = {
 		onSideStart(side) {
 			const bank = smileHistory(side);
 			this.effectState.shared = !!bank.ignited;
-			this.effectState.remaining = !bank.ignited ? 3 : bank.rekindle === 3 ? 2 : 4;
+			this.effectState.remaining = !bank.ignited ? 3 : smileRoles(side).length === 6 ? 5 : 4;
 			for (const other of this.sides) if (side !== other && side.allySide !== other) interruptRevisions(other);
 			this.add('-sidestart', side, 'Great Fire', '[silent]');
 			if (this.effectState.shared) {
@@ -152,7 +150,9 @@ export const PrideConditions: ConditionDataTable = {
 			if (this.effectState.shared) {
 				this.effectState.shared = false;
 				const bank = smileHistory(side);
-				if (smileRoles(side).length === 6 && bank.rekindle === undefined) bank.rekindle = 0;
+				bank.ignited = false;
+				bank.count = smileRoles(side).length === 6 ? 1 : 0;
+				bank.hits = [];
 				for (const foe of this.effectState.source.foes()) {
 					if (foe.volatiles.oildelivery?.fireOil === side) foe.removeVolatile('oildelivery');
 					refreshHunt(foe);
@@ -264,57 +264,21 @@ export function finishIgnition(move: Attack | null) {
 	}
 }
 
-export function smileSupport(source: Pokemon | null, target: Pokemon) {
-	if (!source?.hp || role(source) !== 'healer' || source.ignoringAbility() ||
-		source.side !== target.side || !role(target)) return;
-	const move = source.battle.activeMove;
-	if (move && source.battle.activePokemon === source) {
-		const restored = (move as Attack & { restoredSmile?: Set<Pokemon> }).restoredSmile ||= new Set();
-		if (restored.has(target)) return;
-		restored.add(target);
-	}
-	contribute(source);
-}
-
-// Resolve both doubles orders. A Hunt can complete the link after the burn or critical hit.
-function trioBonus(p: Pokemon, target: Pokemon, critical = false) {
-	const bank = smileHistory(p.side);
-	const turn = p.battle.turn;
-	if (bank.trioTurn === turn || p.side.sideConditions.greatfire || !originalTrio(p.side)) return;
-	if (critical) {
-		bank.critTurn = turn;
-		bank.critFoe = target;
-	}
-	if (!huntedByAlly(p, target) || (target.status !== 'brn' &&
-		!(bank.critTurn === turn && bank.critFoe === target))) return;
-	if (bank.ignited && (bank.rekindle === undefined || bank.rekindle === 3)) return;
-	bank.trioTurn = turn;
-	p.battle.add('-message', 'Fallen Smile! The hunt fed the flames!');
-	contribute(p);
-}
-
 export function contribute(member: Pokemon, amount = 1) {
 	const side = member.side;
 	const bank = smileHistory(side);
 	if (side.sideConditions.greatfire || smileRoles(side).length < 2) return;
 	const members = side.pokemon.filter(p => p.hp && role(p));
 	if (!members.length) return;
-	if (bank.ignited) {
-		if (bank.rekindle === undefined || bank.rekindle >= 3) return;
-		bank.rekindle = Math.min(3, bank.rekindle + amount);
-		if (bank.rekindle === 3) ignite(members.find(p => p.isActive) || members[0]);
-		else showSmile(side);
-		return;
-	}
 	const first = !bank.count;
-	bank.count = Math.min(6, (bank.count || 0) + amount);
+	bank.count = Math.min(4, (bank.count || 0) + amount);
 	if (first) {
 		for (const p of members) {
 			if (p.isActive) member.battle.heal(p.baseMaxhp / 8, p, p, p.getAbility());
 			else p.heal(Math.floor(p.baseMaxhp / 8), p, p.getAbility());
 		}
 	}
-	if (bank.count === 6) {
+	if (bank.count === 4) {
 		bank.ignited = true;
 		ignite(members.find(p => p.isActive) || members[0]);
 	} else {
@@ -326,17 +290,10 @@ export function smileSwitch(p: Pokemon) {
 	for (const side of p.battle.sides) {
 		if (familyFire(side) && side !== p.side && side !== p.side.allySide) fireMark(side, p);
 	}
-	const from = p.m.smileFrom;
-	delete p.m.smileFrom;
-	if (!from || !p.hp || !role(p) || from === role(p) || p.ignoringAbility()) return;
-	const bank = smileHistory(p.side);
-	if (bank.swapTurn === p.battle.turn) return;
-	bank.swapTurn = p.battle.turn;
-	contribute(p);
 }
 
 function gain(battle: Battle, holder: Pokemon) {
-	if (smileRoles(holder.side).length >= 2) return contribute(holder);
+	if (smileRoles(holder.side).length >= 2) return;
 	if (!holder.hp || holder.m.greatFireUsed || holder.side.sideConditions.greatfire) return;
 	const n = holder.m.obsession = (holder.m.obsession || 0) + 1;
 	if (n === 1) {
@@ -376,7 +333,7 @@ function familyFaint(this: Battle, fallen: Pokemon, killer?: Pokemon, effect?: E
 	const shared = size >= 2;
 	const last = alive.length === 1 && !state.last && size >= 3;
 	const enemy = killer?.hp && !killer.isAlly(fallen) && effect?.effectType === 'Move' ? killer : null;
-	if (shared && kind && !state.wishes.includes(kind) && !alive.some(p => role(p) === kind)) {
+	if (shared && kind && !state.wishes.length && !alive.some(p => role(p) === kind)) {
 		state.wishes.push(kind);
 		switch (kind) {
 		case 'pride':
@@ -422,7 +379,7 @@ function familyFaint(this: Battle, fallen: Pokemon, killer?: Pokemon, effect?: E
 		if (mon.isActive && !mon.ignoringAbility()) receive(this, mon);
 	}
 	if (shared) {
-		contribute(fallen, last ? 6 : 2);
+		contribute(fallen, last ? 4 : 2);
 		showSmile(fallen.side);
 	}
 }
@@ -432,8 +389,7 @@ function followUp(user: Pokemon, foe: Pokemon) {
 	const side = user.side;
 	const turn = user.battle.turn;
 	const bank = smileHistory(side);
-	if (smileRoles(side).length < 2 || side.sideConditions.greatfire ||
-		(bank.ignited && (bank.rekindle === undefined || bank.rekindle >= 3))) return;
+	if (smileRoles(side).length < 2 || side.sideConditions.greatfire) return;
 	const kind = role(user);
 	const hits = bank.hits = (bank.hits || []).filter(hit => hit.turn >= turn - 1);
 	const partner = hits.find(hit => hit.member !== user && hit.role !== kind && hit.foe === foe);
@@ -445,6 +401,14 @@ function followUp(user: Pokemon, foe: Pokemon) {
 	user.battle.add('-message', 'Fallen Smile! ' + user.name + ' followed up on a teammate’s attack!');
 	contribute(user);
 }
+
+// Delayed hits can resolve after their user has left the field.
+export function chargeSmile(user: Pokemon) {
+	if (!user.hp || !role(user) || user.m.smileTurn === user.battle.turn) return;
+	user.m.smileTurn = user.battle.turn;
+	contribute(user);
+}
+
 type FamilyMove = Attack & {
 	lastWish?: boolean, wishCrit?: boolean, wishPower?: boolean, wishSpent?: boolean,
 };
@@ -460,16 +424,6 @@ const sharedPerks: AbilityDataTable[ID] = {
 		if (user.isAlly(target)) return;
 		if (move.wishPower) this.chainModify(1.3);
 		if (user.side.sideConditions.greatfire) this.chainModify(1.2);
-	},
-	onDamage(damage, holder, source, effect) {
-		const bank = smileHistory(holder.side);
-		if (!source || holder.isAlly(source) || effect?.effectType !== 'Move' ||
-			effect.category === 'Status' || damage < holder.hp ||
-			(bank.count || 0) < 5 || bank.guardSpent) return;
-		bank.guardSpent = true;
-		this.add('-message', holder.name + ' held on for Fallen Smile!');
-		showSmile(holder.side);
-		return holder.hp - 1;
 	},
 	onModifyCritRatio(ratio, user) {
 		if (familyFire(user.side) && smileRoles(user.side).includes('smile')) return ratio + 1;
@@ -501,15 +455,13 @@ const sharedPerks: AbilityDataTable[ID] = {
 			if (move.wishPower) delete bank.power;
 			showSmile(holder.side);
 		}
-		holder.m.smileHit = true;
+		chargeSmile(holder);
 		if (move.smileHits?.has(foe)) return;
 		(move.smileHits ||= new Set()).add(foe);
 		followUp(holder, foe);
 		if (role(holder) === 'smile') {
 			const crit = foe.getMoveHitData(move).crit;
-			if (crit || (foe.hp + damage) * 2 < foe.maxhp) contribute(holder);
 			if (crit && foe.hp && foe.status === 'brn') markHunt(holder, foe);
-			if (crit) trioBonus(holder, foe, true);
 		}
 		if (familyFire(holder.side) && smileRoles(holder.side).includes('pride') && foe.hp && !foe.status &&
 			this.randomChance(3, 10)) foe.trySetStatus('brn', holder, this.effect);
@@ -518,7 +470,6 @@ const sharedPerks: AbilityDataTable[ID] = {
 		const holder = this.effectState.target as Pokemon;
 		if (status.id === 'brn' && source === holder && !source.isAlly(target) && role(holder) === 'pride') {
 			gain(this, holder);
-			trioBonus(holder, target);
 		}
 	},
 	onEnd(p) {
@@ -531,9 +482,6 @@ const sharedPerks: AbilityDataTable[ID] = {
 
 const healer: AbilityDataTable[ID] = {
 	...PrideText.falsememories, num: 34204, rating: 4, flags: {},
-	onSourceHeal(amount, target, source, effect) {
-		if (amount && effect?.effectType === 'Move') smileSupport(source, target);
-	},
 	onFaint: familyFaint,
 	onStart(holder) { receive(this, holder); },
 	onModifyMove(move) {
@@ -576,7 +524,6 @@ const oracle: AbilityDataTable[ID] = {
 		if (!record) records.push({ foe, last: move.id });
 		else if (!record.spent && record.last === move.id) {
 			record.spent = record.ready = true;
-			contribute(holder);
 			this.add('-activate', holder, 'ability: Predestined End', `[of] ${foe}`);
 		} else record.last = move.id;
 	},
@@ -604,7 +551,6 @@ const merchant: AbilityDataTable[ID] = {
 			move.effectType !== 'Move' || move.category === 'Status' || foe.volatiles.oildelivery) return;
 		if (foe.addVolatile('oildelivery', holder, this.effect)) {
 			this.effectState.delivered = true;
-			contribute(holder);
 		}
 	},
 };
@@ -791,9 +737,7 @@ const tamer: AbilityDataTable[ID] = {
 			delete holder.m.packFear;
 			move.firstMark = holder.m.huntedFoe = foe;
 			refreshHunt(foe);
-			trioBonus(holder, foe);
 		}
-		if (huntedByAlly(holder, foe)) contribute(holder);
 		if (holder.m.frenzy === 2) {
 			if (!count || move.frenzyTarget) {
 				if (!move.frenzyTarget?.hp) move.frenzyTarget = foe;
@@ -905,7 +849,9 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 	const armament = entries.cursedarmament;
 	if (armament?.shortDesc && !armament.shortDesc.includes('Bloodstained Smile')) {
 		armament.shortDesc = 'Bloodstained Smile + Misaligned Stars. Ghost/Steel hits steal PP to charge the next hit.';
-		armament.desc = [armament.desc, PrideText.bloodstainedsmile.desc].filter(Boolean).join(' ');
+		armament.desc = 'Bloodstained Smile + Misaligned Stars. Ghost/Steel hits gain 20%. Once per turn, ' +
+			'steal 2 PP from a surviving foe’s queued, last or entry attack. The next gets 40% instead and drains ' +
+			'3 PP there and 1 elsewhere. Switching loses the charge.' + family;
 	}
 	for (const [id, short, detail] of [
 		['divineintervention', 'Vital Signs + False Salvation + Regenerator + False Memories.',
@@ -914,8 +860,8 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 			'Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2.'],
 		['soulcremation', 'Soul Siphon + Flame Body + World in Ashes.',
 			'Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn.'],
-		['hellfireeclipse', 'Agony Flame + World in Ashes. Sun speeds up Obsession.',
-			'Fire and Dark hits block healing for 2 turns and can burn. Sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World.'],
+		['hellfireeclipse', 'Agony Flame + World in Ashes. Sun speeds up solo Obsession.',
+			'Fire and Dark hits block healing for 2 turns and can burn. Solo, sun gives 1 extra Obsession on your first hit each turn. Void also gets this on New World.'],
 		['sirius', 'Whiplash, Venam’s Strike and Bloodstained Smile. Poison Fang becomes Drake Fang.',
 			'Drake Fang has 85 power, 30% bad poison and 10% flinch. It gets Venam’s Strike’s Steel matchup, drain and Heal Block.'],
 		['omenedge', 'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.',

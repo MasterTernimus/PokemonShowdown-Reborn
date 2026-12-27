@@ -5,16 +5,22 @@ export interface AbilityGuide {
 }
 
 const summaries: Record<string, string> = {
+	tyrantdomain: 'Relic Crown + Supreme Overlord + Strong Jaw. Once, fainting grants the replacement +1 Attack.',
+	supremeoverlord: '+10% power per loss (max 50%). Bypass screens at 2, block flinches at 4, heal 25% once at 5.',
+	relicscale: 'Water Veil. At full HP take 40% less super-effective damage. First such hit heals ⅛ per entry.',
+	relicimpact: 'Sturdy. Survive at half HP or less to clear Attack drops and gain +1 Speed once per entry.',
+	relicfury: 'Once per entry, survive at half HP or less for +1 Speed and +1 to your higher offense.',
+	relicchill: 'Volt Absorb + Ice Body. In hail, Electric hits lower Speed once per target per move.',
 	patchworkheart: 'Repeated attacks deal 20% less. Pair with Crimson Scorpion to copy attacks with Mimic.',
 	crimsonscorpion: 'Sniper + Long Reach. Bug and Poison STAB. Pair with Patchwork Heart to power up Pin Missile.',
 	worldinashes: 'Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.',
-	bloodstainedsmile: 'Super Luck. Slices heal. Crits and hits on foes below half HP build Obsession.',
+	bloodstainedsmile: 'Super Luck. Slices heal. Hits build shared Obsession.',
 	witchbeasttamer: 'Unnerve. Hunt one foe to deal 20% more and take 20% less against it.',
-	merchantofdeath: 'Frisk. Oil empowers an ally’s next hit. Delivering and spending Oil build Obsession.',
+	merchantofdeath: 'Frisk. Oil empowers an ally’s next hit. Hits build shared Obsession.',
 	perfectconstruction: 'Armor blocks crits and reduces damage by 20% until two foes are hit.',
 	ironvise: 'Tough Claws, Decoy Pincers and Perfect Construction. Two hits ready Perfect Sphere.',
 	cloakweave: 'Overcoat. Bug attacks gain 20% power. Weather changes the cloak at turn end.',
-	radiantmalice: 'Illuminate. Hit the same foe twice to give the next attack +1 priority and 30% power.',
+	radiantmalice: 'Your mark can’t lower your Speed. Hit it twice for +1 priority and 30% more power on your next hit.',
 	falsememories: 'Natural Cure, Water STAB and a one-time team heal when a Fallen Smile ally faints.',
 	predestinedend: 'Magician. Once per foe per entry, a repeated attack deals 30% less and primes a counter.',
 	perfectidol: 'Dazzling and sound STAB. A White Star weakens the next attack and heals the target.',
@@ -53,8 +59,8 @@ const summaries: Record<string, string> = {
 	wraithprocession: 'Fire and Ghost hits charge Lantern Wake. Burns fill it faster. Release to burn and heal ¼ HP.',
 	royalsun: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
 	froststalker: 'Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.',
-	hellfireeclipse: 'Sun speeds up Obsession. Great Fire starts at 3 solo charges or 6 shared charges.',
-	soulcremation: 'Fire and Ghost hits drain HP and block healing. Burns build Obsession.',
+	hellfireeclipse: 'Sun speeds up solo Obsession. Great Fire starts at 3 solo charges or 4 shared charges.',
+	soulcremation: 'Fire and Ghost hits drain HP and block healing. Solo burns build Obsession.',
 	voidcraft: 'Gains Fairy STAB. Ghost and Fairy hits charge Witch Moon to block healing.',
 	phalanxform: 'Eligible attacks hit three times. Fighting and Steel hits charge Reflect.',
 	omensight: 'Scouts threats, weakens repeated attacks and blocks repeated status moves.',
@@ -62,7 +68,7 @@ const summaries: Record<string, string> = {
 	heartofthefurnace: 'Flame Body. Fire and Fighting hits build Heat. Fighting hits burned foes 10% harder.',
 	ultrainstinct: 'Takes 30% less from the first attack each turn. Hitting first can add 20% power.',
 	convergence: 'Land one physical and one special hit to charge a 1.5× attack that pierces defenses.',
-	cursedcollection: 'Cursed Body. Collect four curses for Maximum Uzumaki. The first heals you by 1/16 HP.',
+	cursedcollection: 'Cursed Body. Collect four curses for Maximum Uzumaki. At two, take 15% less damage.',
 	limitless: 'Charge with physical and special hits to halve one incoming attack and strike at 1.5×.',
 	skyfold: 'Cuts a ranged hit by 40%. Your next attack bypasses screens and defensive boosts.',
 	relentlesshunt: 'Attacks up to 60 BP gain +1 priority. The limit is 70 BP on Cold Eclipse.',
@@ -105,13 +111,13 @@ for (const id of [
 	'worldinashes', 'bloodstainedsmile', 'witchbeasttamer', 'merchantofdeath', 'falsememories', 'predestinedend',
 	'hellfireeclipse', 'soulcremation', 'sirius', 'omenedge', 'froststalker', 'divineintervention', 'astralwitchcraft',
 ]) {
-	abilityIndicators[id] = '♦ Two roles share Obsession. At 5, survive one KO. At 6, gain 20% damage for 4 turns.';
+	abilityIndicators[id] = '♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.';
 }
 
-const teamwork = 'Switch roles after a hit (+1). Two roles hit the same foe this turn or next (+1). ' +
-	'Each once per turn. A loss gives +2.';
-const voicePages = 'Each faint adds 1 page. Drain 1/16 of damage at 1. Take 10% less at 2. At 3, spend all pages to heal 1/8 HP instead of draining.';
-const perfectOutcome = 'At 5 Revisions, hit 25% harder through abilities and screens, heal ⅛ HP and keep 2 Revisions.';
+const teamwork = 'Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. ' +
+	'Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.';
+const voicePages = 'Each faint adds 1 page. Take 10% less at 2. At 3, spend all pages on hit to heal 1/8 HP.';
+const perfectOutcome = 'At 3, take 10% less and block drops. At 5, hit 25% harder through screens and defense boosts. Active members heal ¼ and clear drops. Keep 2 Revisions.';
 const points: Record<string, string[]> = {
 	witchbeasttamer: [
 		teamwork,
@@ -122,20 +128,20 @@ const points: Record<string, string[]> = {
 	tomeofavarice: [perfectOutcome, 'Perfect Outcome steals boosts. Mega Sableye can use Greed Gospel at four.'],
 	brokensanctuary: [
 		'Contact or falling below half HP earns a Revision. Block a crit for 2. Enter on hazards for an extra 1.',
-		'At 5, hit 25% harder through abilities and screens, heal ¼ HP, clear hazards and set Mist.',
+		'Perfect Outcome clears hazards and sets Mist. Active members heal ¼ and clear drops.',
 		'Each active teammate, including you, takes 25% less from the next attack within 2 turns.',
 	],
 	witchscounsel: [perfectOutcome, 'Cure the family, clear active allies’ drops and set Safeguard.'],
-	emptylibrary: [perfectOutcome, 'Perfect Outcome sets Lucky Chant and heals every other family member by 1/8 HP.'],
+	emptylibrary: [perfectOutcome, 'Perfect Outcome sets Lucky Chant.'],
 	cursedcollection: [
 		'Faints and successful Disables add one curse. Direct KOs add two. Limitless charges and shields add one.',
-		'At two, take 15% less damage. At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted.',
+		'At two, take 15% less damage.',
 		'At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Unbound Uzumaki and Hollow Purple share one use.',
 	],
 	patchworkheart: [
 		voicePages,
 		'Mimic uses the last eligible attack of a fallen Pokémon. Reconstruction steals boosts and borrows the target’s ability for 3 turns.',
-		'Memories stay. Only the strongest damage reduction applies. Hit the same foe for +1 crit stage on the second attack in doubles.',
+		'Recorded moves stay. Only the strongest damage reduction applies. Hit the same foe for +1 crit stage on the second attack in doubles.',
 	],
 	crimsonscorpion: [
 		voicePages,
@@ -166,12 +172,12 @@ const points: Record<string, string[]> = {
 	],
 	worldinashes: [
 		teamwork,
-		'Each foe hit and each burn adds one. Ignite for 3 turns at 3 solo charges or 4 turns at 6 shared charges.',
-		'Six roles can rekindle the fire for 2 turns. Earn 3 more charges after it ends.',
+		'Solo, each hit or burn adds one. At 3, ignite for 3 turns. With other roles, 4 points ignite for 4 turns.',
+		'All six roles grant 5 turns and restart at 1. Last Smile remains separate from Last Wish.',
 	],
 	hellfireeclipse: [
-		'Three solo charges or six shared charges ignite The Great Fire.',
-		'Get one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World.',
+		'Three solo charges or four shared charges ignite The Great Fire.',
+		'Solo, earn one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World.',
 	],
 	wraithprocession: [
 		'Each foe damaged adds one charge. The first heals 1/16 HP. Hitting a burned foe or burning one fills both.',

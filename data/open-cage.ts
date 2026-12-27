@@ -2,8 +2,8 @@ import type { AbilityData } from '../sim/dex-abilities';
 
 export const OpenCageText = {
 	name: 'Open Cage',
-	shortDesc: 'Sound attacks free self and nearby allies from move restrictions and trapping.',
-	desc: 'After a damaging sound move hits an opponent, clears binding, Taunt, Encore, Disable and Torment from the user and adjacent allies. They can escape trapping effects through the end of the following turn. The escape effect ends on switching.',
+	shortDesc: 'Immune to Taunt and Encore. Sound hits free the user and nearby allies from traps and restrictions.',
+	desc: 'Immune to Taunt and Encore. After a damaging sound move hits an opponent, clears binding, Taunt, Encore, Disable and Torment from the user and adjacent allies. They can escape trapping effects through the end of the following turn. The escape effect ends on switching.',
 };
 
 type OpenCageMove = ActiveMove & { openCageSource?: Pokemon };
@@ -11,6 +11,9 @@ type OpenCageMove = ActiveMove & { openCageSource?: Pokemon };
 export const OpenCage: AbilityData = {
 	...OpenCageText,
 	num: 12010, rating: 3, flags: {},
+	onTryAddVolatile(status) {
+		if (status.id === 'taunt' || status.id === 'encore') return null;
+	},
 	onSourceDamagingHit(damage, target, source, move: OpenCageMove) {
 		if (damage > 0 && move.category !== 'Status' && move.flags.sound && !source.isAlly(target)) {
 			move.openCageSource = source;

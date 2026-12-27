@@ -31372,6 +31372,10 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	aipom: {
 		learnset: {
+			feint: ["9M"],
+			followme: ["9M"],
+			partingshot: ["9M"],
+			superfang: ["9M"],
 			acrobatics: ["9M", "7M", "6M", "5M"],
 			aerialace: ["9M", "7M", "6M", "5M", "4M", "3M"],
 			agility: ["9L45", "7L29", "7E", "7V", "6L29", "6E", "5L29", "5E", "4L29", "4E", "3L50", "3E"],
@@ -58387,6 +58391,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	bronzong: {
 		learnset: {
+			rapidspin: ["9M"],
 			allyswitch: ["9M", "8M", "7T"],
 			ancientpower: ["9M", "4T"],
 			block: ["9L1", "8L0", "7T", "7L1", "6T", "6L33", "5T", "5L33", "4T", "4L33"],

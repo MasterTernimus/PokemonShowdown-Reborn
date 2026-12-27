@@ -218,7 +218,7 @@ describe('Approved field setter reductions', () => {
 		battle.field.setTerrain('electricterrain', p);
 		faint(p);
 		assert.equal(battle.field.terrain, 'electricterrain');
-		assert.equal(p.side.sideConditions.auroraveil.duration, 5);
+		assert(!p.side.sideConditions.auroraveil);
 	});
 	it('Dune Terror retains sand but does not create Desert on fainting', () => {
 		const [p] = start(mon('Sandaconda-Gmax', 'Dune Terror'));

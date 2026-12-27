@@ -14,12 +14,12 @@ describe('Four approved composite removals', () => {
 		battle.randomChance = (n, d) => n >= d;
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
-	it('Ambipom uses Skill Link on multi-hit moves and Technician on weak single hits', () => {
+	it('Twin Tails leaves the base power unchanged and allows Technician', () => {
 		const [p, t] = setup('Scrappy', 'Ambipom'),
 			m = battle.dex.getActiveMove('tailslap');
 		battle.runEvent('ModifyMove', p, t, m, m);
-		assert.equal(m.multihit, 5);
-		assert.equal(battle.runEvent('BasePower', p, t, m, 40), 60);
+		assert.deepEqual(m.multihit, [2, 5]);
+		assert.equal(battle.runEvent('BasePower', p, t, m, 40), 40);
 		const punch = battle.dex.getActiveMove('machpunch');
 		assert.equal(battle.runEvent('BasePower', p, t, punch, 40), 40);
 		p.setAbility('Technician');

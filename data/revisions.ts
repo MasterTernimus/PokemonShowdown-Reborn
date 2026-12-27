@@ -5,17 +5,17 @@ import { clearEntryHazards, entryHazards } from './dune-carver';
 
 import { markHunt, role, showSmile } from './family-links';
 
-export const rules = ' Hollow Paradise shares Revisions. At 5, hit 25% harder through abilities and screens and heal ⅛ HP.';
+export const rules = ' Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.';
 export const RevisionText = {
 	endlesspursuit: {
 		name: 'Endless Pursuit', shortDesc: 'Sturdy saves and successful counters earn 2 Revisions.',
-		desc: 'Sturdy saves and successful counters earn 2 Revisions. ' +
-			'Counter becomes Return to Zero for 1.5× the last foe’s total damage this turn. Mirror Coat returns twice the last hit. Perfect Outcome grants one extra survival per battle.' + rules,
+		desc: 'Sturdy saves and counters give 2 Revisions. ' +
+			'Counter returns 1.5× the last foe’s damage this turn. Mirror Coat returns twice the last hit. Perfect Outcome saves you once.' + rules,
 	},
 	hollowhero: {
 		name: 'Hollow Hero', shortDesc: 'Inner Focus. Strike back to clear offensive drops. Fallen Hollow Paradise allies grant priority.',
-		desc: 'Inner Focus. Once per entry after taking a direct hit, hit a foe to clear Attack and Sp. Atk drops and earn 1 Revision. ' +
-			'Each fallen Hollow Paradise ally grants +1 priority for one attack with the same effect. Perfect Outcome clears all drops and raises your higher offense.' + rules,
+		desc: 'Inner Focus. Once per entry, strike back to clear offensive drops and earn 1 Revision. ' +
+			'Each lost member grants one such hit at +1 priority. Perfect Outcome clears all drops and raises your higher offense.' + rules,
 	},
 	frozendevotion: {
 		name: 'Frozen Devotion', shortDesc: 'Ice Body. Your first Ice hit weakens the foe and shields you.',
@@ -25,13 +25,13 @@ export const RevisionText = {
 	emptylibrary: {
 		name: 'Empty Library', shortDesc: 'Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions.',
 		desc: 'Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. ' +
-			'Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome heals all other members and sets Lucky Chant.' + rules,
+			'Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome sets Lucky Chant.' + rules,
 	},
 	brokensanctuary: {
 		name: 'Broken Sanctuary', shortDesc: 'Battle Armor. Below half HP, take 20% less physical damage.',
 		desc: 'Battle Armor. Below half HP, take 20% less physical damage. ' +
 			'+1 Revision on entering hazards. Contact or dropping below half earns 1 per turn, 2 for a blocked crit. ' +
-			'At 5 Hollow Paradise Revisions, hit 25% harder through abilities and screens, heal ¼, clear hazards and set Mist. ' +
+			'At 5 Hollow Paradise Revisions, hit 25% harder through screens and defensive boosts, clear hazards and set Mist. ' +
 			'Active allies and user take 25% less from the next attack within 2 turns.',
 	},
 	witchscounsel: {
@@ -236,7 +236,11 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 		battle.add('-message', 'The laws of this world have been rewritten! Three Revisions remain.');
 	}
 	battle.add('-activate', user, 'Perfect Outcome');
-	restore(user, user, path(user) === 'brokensanctuary' ? 4 : 8);
+	for (const member of family(user)) {
+		if (!member.isActive) continue;
+		clearDrops(member);
+		restore(member, user, 4);
+	}
 	const fire = target.side.sideConditions.greatfire;
 	if (fire && --fire.remaining <= 0) target.side.removeSideCondition('greatfire');
 	else if (fire?.shared) showSmile(target.side);
@@ -266,7 +270,6 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 		break;
 	case 'emptylibrary':
 		user.side.addSideCondition('luckychant', user, pathAbility(user));
-		for (const p of family(user)) if (p !== user) restore(p, user, 8);
 		break;
 	case 'witchscounsel':
 		user.side.addSideCondition('safeguard', user, user.getAbility());
@@ -301,11 +304,9 @@ function addPath(ability: AbilityDataTable[ID]) {
 		prior.onModifyMove?.call(this, move, user, target);
 		if (move.category === 'Status' || move.ohko || move.flags.futuremove) return;
 		move.revisions = history(user.side).count;
-		if (move.revisions) move.accuracy = true;
-		if (move.revisions >= 3) move.ignorePositiveDefensive = true;
 		if (move.revisions >= 5 ||
 			(move.revisions === 4 && user.species.id === 'sableyemega' && move.name === 'Greed Gospel')) {
-			move.perfect = move.ignoreScreens = move.ignoreAbility = true;
+			move.perfect = move.ignoreScreens = move.ignorePositiveDefensive = true;
 		}
 		if (move.heroPriority && user.m.heroTurns && !move.avenging) {
 			move.avenging = true;
@@ -325,7 +326,7 @@ function addPath(ability: AbilityDataTable[ID]) {
 						holder.hp * 2 < holder.maxhp;
 					this.chainModify(sanctuary ? 0.75 / 0.8 : 0.75);
 				}
-			} else if (history(holder.side).count >= 2) {
+			} else if (history(holder.side).count >= 3) {
 				this.chainModify(0.9);
 			}
 		}
@@ -333,7 +334,7 @@ function addPath(ability: AbilityDataTable[ID]) {
 	};
 	ability.onTryBoost = function (boost, holder, source, effect) {
 		prior.onTryBoost?.call(this, boost, holder, source, effect);
-		if (!source || holder.isAlly(source) || history(holder.side).count < 4) return;
+		if (!source || holder.isAlly(source) || history(holder.side).count < 3) return;
 		let blocked = false;
 		for (const stat of Object.keys(boost) as BoostID[]) {
 			if (boost[stat]! >= 0) continue;
@@ -392,7 +393,7 @@ function addPath(ability: AbilityDataTable[ID]) {
 			user.m.libraryRead !== user.m.ultraRivalryEntryToken) {
 			user.m.libraryRead = user.m.ultraRivalryEntryToken;
 			revise(user);
-			// A Perfect Outcome already heals every other member once, including this teammate.
+			// Perfect Outcome replaces the first-hit heal with active family recovery.
 			if (!move.perfect) {
 				const ally = family(user).filter(p => p !== user && p.hp < p.maxhp)
 					.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];

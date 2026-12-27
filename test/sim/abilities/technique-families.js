@@ -40,23 +40,22 @@ describe('Hidden Inventory', () => {
 
 	for (const [id, [slot, ability]] of Object.entries({
 		golduck: ['S', 'Limitless'],
-		dusknoir: ['S', 'Cursed Collection'],
-		spiritomb: ['S', 'Cursed Collection'],
-		palossand: ['S', 'Cursed Collection'],
+		dusknoir: ['0', 'Cursed Collection'],
+		spiritomb: ['1', 'Cursed Collection'],
+		palossand: ['1', 'Cursed Collection'],
 		cursola: ['S', 'Cursed Collection'],
 		polteageist: ['S', 'Cursed Collection'],
-		trevenant: ['S', 'Cursed Collection'],
+		trevenant: ['1', 'Cursed Collection'],
 		froslass: ['H', 'Cursed Collection'],
-		slowkinggalar: ['S', 'Cursed Collection'],
-		xatu: ['E', 'Limitless'],
-		bronzong: ['E', 'Limitless'],
-		alakazam: ['E', 'Limitless'],
-		claydol: ['S', 'Limitless'],
+		slowkinggalar: ['0', 'Cursed Collection'],
+		xatu: ['S', 'Limitless'],
+		bronzong: ['1', 'Limitless'],
+		alakazam: ['0', 'Limitless'],
+		claydol: ['H', 'Limitless'],
 	})) {
 		it(id + ' uses its reviewed slot and legal source moves', () => {
 			const slots = Dex.species.get(id).abilities;
 			assert.equal(slots[slot], ability);
-			assert(id === 'froslass' ? slot === 'H' : ['S', 'E', 'F'].includes(slot));
 			assert.equal(Object.values(slots).filter(a => a === ability).length, 1);
 			const collecting = ability === 'Cursed Collection';
 			const learnset = Dex.species.getFullLearnset(id);
@@ -84,10 +83,9 @@ describe('Hidden Inventory', () => {
 	it('keeps Cursed Collection hidden and Soul Fire available as an event', () => {
 		assert.deepEqual(Dex.species.get('chandelure').abilities, {
 			0: 'Soul Siphon',
-			1: 'Flame Body',
+			1: 'World in Ashes',
 			H: 'Cursed Collection',
 			S: 'Soul Fire',
-			E: 'World in Ashes',
 		});
 		const set = { species: 'Chandelure', ability: 'Cursed Collection', moves: ['darkpulse', 'shadowball'] };
 		assert.equal(TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]), null);
@@ -133,11 +131,11 @@ describe('Hidden Inventory', () => {
 		assert.equal(p.m.curses, 0);
 		assert(q.m.freeInfinity);
 	});
-	it('reduces spread damage for both and awards one curse per completed cycle', () => {
+	it('takes full spread damage and awards one curse per completed cycle', () => {
 		const [p, q, foe] = start([limit, collector], true);
 		hit(foe, p, 'swift', { damage: 100, type: 'Water' });
-		assert.equal(p.hp, 3110);
-		assert.equal(q.hp, 3110);
+		assert.equal(p.hp, 3100);
+		assert.equal(q.hp, 3100);
 		hit(p, foe, 'tackle');
 		hit(p, foe, 'swift');
 		assert.equal(q.m.curses, 1);
@@ -193,34 +191,34 @@ describe('Hidden Inventory', () => {
 		assert.equal(q.boosts.spe, -1);
 	});
 	for (const doubles of [false, true]) {
-		it('keeps the first curse heal personal, including on the bench in ' +
+		it('has no first curse heal, including on the bench in ' +
 			(doubles ? 'doubles' : 'singles'), () => {
 			start([collector, limit], doubles);
 			const [p, ally] = battle.p1.pokemon;
 			p.hp = ally.hp = 1000;
 			faint(battle.p2.pokemon[3]);
 			assert.equal(p.m.curses, 1);
-			assert.equal(p.hp, 1200);
+			assert.equal(p.hp, 1000);
 			assert.equal(ally.hp, 1000);
 			battle.turn++;
 			faint(battle.p2.pokemon[2]);
 			assert.equal(p.m.curses, 2);
-			assert.equal(p.hp, 1200);
+			assert.equal(p.hp, 1000);
 			assert.equal(ally.hp, 1000);
 		});
 	}
-	it('covers a lethal hit, then applies focus fire only to the other foe’s first move', () => {
+	it('covers a lethal hit, without reducing the second attacker’s damage', () => {
 		const [a, q, foe, other] = start([limit, collector], true);
 		a.hp = q.hp = 1000;
 		ready(a, foe);
 		assert.equal(a.hp, 1000);
-		assert.equal(q.hp, 1200);
+		assert.equal(q.hp, 1000);
 		q.hp = 100;
 		assert.equal(damage(foe, q), 40);
 		assert.equal(q.hp, 60);
 		assert.equal(q.m.curses, 2);
 		q.hp = 2000;
-		assert.equal(damage(other, q), 64);
+		assert.equal(damage(other, q), 85);
 		assert.equal(damage(other, q), 85);
 		assert.equal(damage(foe, a), 100);
 	});
@@ -270,7 +268,7 @@ describe('Hidden Inventory', () => {
 		q.m.curses = 3;
 		assert.equal(hit(q, foe, 'shadowball').basePower, 145);
 	});
-	it('triggers Cursed Body once and keeps the normal 20% power separate from the finisher', () => {
+	it('triggers Cursed Body once and grants no Ghost damage bonus at three curses', () => {
 		const [p, foe] = start([collector]);
 		battle.randomChance = (n, d) => (n === 3 && d === 10) || n >= d;
 		battle.makeChoices('move splash', 'move watergun');
@@ -283,7 +281,7 @@ describe('Hidden Inventory', () => {
 		};
 		const normal = power();
 		p.m.curses = 3;
-		assert(Math.abs(power() / normal - 1.2) < 0.05);
+		assert.equal(power(), normal);
 	});
 	it('a surviving Limitless user heals, cures and receives a single Purple', () => {
 		const [a, q, foe] = start([limit, collector], true);

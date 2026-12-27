@@ -1,3 +1,11 @@
+function ignoresEntryHazards(battle: Battle, pokemon: Pokemon) {
+	if (pokemon.hasAbilityOrPassive('runaway')) return true;
+	if (battle.suppressingAbility(pokemon)) return false;
+	return pokemon.hasAbility(['silentflight', 'scaleshelter']) ||
+		(pokemon.hasAbility('livenet') &&
+			pokemon.side.foeSidesWithConditions().some(side => !!side.getSideCondition('stickyweb')));
+}
+
 import { callTailwindWeather, isMountainWindField, restoreTailwindWeather } from './mountain-wind';
 import { removeSpikesLayer } from './dune-carver';
 import { rewardFirstDraft, rewardTeamCure, rewardWideGuard } from './legendary-abilities';
@@ -12,7 +20,7 @@ import { releaseBide, turnaboutScreen } from '../sim/ffa-responses';
 import { radiantTarget } from '../sim/radiant-target';
 import { accumulationState } from './swalot-vespiquen-approved';
 import { skywardenDefog } from './approved-support-reworks';
-import type { PokemonConditionData, FieldConditionData, SideConditionData } from '../sim/dex-conditions';
+import type { PokemonConditionData, FieldConditionData } from '../sim/dex-conditions';
 
 import { crescentRendApplies, prepareCrescentRend } from '../sim/crescent-rend';
 /* eslint-disable @stylistic/max-len */
@@ -3733,7 +3741,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				target.item = yourItem.id; // bypass setItem so we don't break choicelock or anything
 				return;
 			}
-			this.add('-item', source, yourItem, '[from] move: Covet', `[of] ${target}`);
+			this.add('-item', source, yourItem, `[from] move: ${move.name}`, `[of] ${target}`);
 		},
 		target: "normal",
 		type: "Normal",
@@ -8374,7 +8382,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onSwitchIn(pokemon) {
 				if (pokemon.hasAbility('parasitism') && pokemon.hp > pokemon.maxhp / 2) return;
-				if (pokemon.hasItem('heavydutyboots') || (pokemon.hasAbilityOrPassive('runaway') || (pokemon.hasAbility('silentflight') && !this.suppressingAbility(pokemon)))) return;
+				if (pokemon.hasItem('heavydutyboots') || ignoresEntryHazards(this, pokemon)) return;
 				// Ice Face and Disguise correctly get typed damage from Stealth Rock
 				// because Stealth Rock bypasses Substitute.
 				// They don't get typed damage from Steelsurge because Steelsurge doesn't,
@@ -11610,6 +11618,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				const item = target.takeItem();
 				if (item) {
 					this.add('-enditem', target, item.name, '[from] move: Knock Off', `[of] ${source}`);
+					if (source.hasAbility('stickyfingers') && !source.isAlly(target)) {
+						this.heal(source.baseMaxhp / 8, source, source, this.dex.abilities.get('stickyfingers'));
+					}
 				}
 			}
 		},
@@ -12980,6 +12991,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 					'acupressure', 'afteryou', 'allyswitch', 'aromatherapy', 'aromaticmist', 'coaching', 'confide', 'copycat', 'curse', 'decorate', 'doomdesire', 'feint', 'futuresight', 'gmaxoneblow', 'gmaxrapidflow', 'healbell', 'holdhands', 'howl', 'junglehealing', 'lifedew', 'meanlook', 'perishsong', 'playnice', 'powertrick', 'roar', 'roleplay', 'tearfullook',
 				];
 				if (bypassesMaxGuard.includes(move.id)) return;
+				if (move.clockAttack) {
+					target.getMoveHitData(move).bypassProtect = true;
+					return;
+				}
 				if (move.smartTarget) {
 					move.smartTarget = false;
 				} else {
@@ -16424,7 +16439,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onTryHitPriority: 4,
 			onTryHit(target, source, effect) {
 				if (effect && ['followme', 'ragepowder', 'spotlight'].includes(effect.id)) return;
-				if (effect && (effect.priority <= 0.1 || effect.target === 'self')) {
+				if (effect && (!this.isBlockablePriority(effect) || effect.target === 'self')) {
 					return;
 				}
 				if (target.isSemiInvulnerable() || target.isAlly(source)) return;
@@ -16878,7 +16893,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onTryHit(target, source, move) {
 				// Quick Guard blocks moves with positive priority, even those given increased priority by Prankster or Gale Wings.
 				// (e.g. it blocks 0 priority moves boosted by Prankster or Gale Wings; Quick Claw/Custap Berry do not count)
-				if (move.priority <= 0.1) return;
+				if (!this.isBlockablePriority(move)) return;
 				if (this.checkMoveBypassesProtect(move, source, target)) return;
 				this.add('-activate', target, 'move: Quick Guard');
 				const lockedmove = source.getVolatile('lockedmove');
@@ -18211,7 +18226,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onSideStart(side, source, effect) {
 				this.add('-sidestart', side, 'Safeguard',
-					...(effect?.id === 'witchscounsel' || this.field.getPseudoWeather('magicroom') ? [`[turns] ${this.effectState.duration}`] : []));
+					...(effect?.id === 'witchscounsel' || effect?.id === 'invisiblewall' || this.field.getPseudoWeather('magicroom') ? [`[turns] ${this.effectState.duration}`] : []));
 				if (this.field.getPseudoWeather('magicroom')) {
 					this.add('-message', 'Magic Room wove Safeguard into an 8-turn barrier!');
 				}
@@ -20652,7 +20667,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onSwitchIn(pokemon) {
 				if (pokemon.hasAbility('parasitism') && pokemon.hp > pokemon.maxhp / 2) return;
-				if ((!pokemon.isGrounded() && !this.field.isTerrain('electricterrain')) || pokemon.hasItem('heavydutyboots') || (pokemon.hasAbilityOrPassive('runaway') || (pokemon.hasAbility('silentflight') && !this.suppressingAbility(pokemon)))) return;
+				if ((!pokemon.isGrounded() && !this.field.isTerrain('electricterrain')) || pokemon.hasItem('heavydutyboots') || ignoresEntryHazards(this, pokemon)) return;
 				let typeMod = 1;
 				if (this.field.isTerrain('electricterrain')) {
 					if (!pokemon.runImmunity('Electric')) {
@@ -21062,7 +21077,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onSwitchIn(pokemon) {
 				const counter = ['Fire', 'Water', 'Grass', 'Psychic'];
 				if (pokemon.hasAbility('parasitism') && pokemon.hp > pokemon.maxhp / 2) return;
-				if (pokemon.hasItem('heavydutyboots') || (pokemon.hasAbilityOrPassive('runaway') || (pokemon.hasAbility('silentflight') && !this.suppressingAbility(pokemon)))) return;
+				if (pokemon.hasItem('heavydutyboots') || ignoresEntryHazards(this, pokemon)) return;
 				let typeMod = this.clampIntRange(pokemon.runEffectiveness(this.dex.getActiveMove('stealthrock')), -6, 6);
 				if (this.field.isTerrain('crystalcavernterrain')) {
 					if (!pokemon.runImmunity(counter[this.CrystalCavernCounter])) {
@@ -21240,7 +21255,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onSwitchIn(pokemon) {
 				if (pokemon.hasAbility('parasitism') && pokemon.hp > pokemon.maxhp / 2) return;
-				if (!pokemon.isGrounded() || pokemon.hasItem('heavydutyboots') || (pokemon.hasAbilityOrPassive('runaway') || (pokemon.hasAbility('silentflight') && !this.suppressingAbility(pokemon)))) return;
+				if (!pokemon.isGrounded() || pokemon.hasItem('heavydutyboots') || ignoresEntryHazards(this, pokemon)) return;
 				this.add('-activate', pokemon, 'move: Sticky Web');
 				const webSetter = this.effectState.source;
 				if (webSetter?.isActive && webSetter.hp && webSetter.hasAbility('livenet') &&
@@ -22347,7 +22362,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		condition: {
 			duration: 4,
 			durationCallback(target, source, effect) {
-				if (effect?.id === 'slipstream' || effect?.id === 'airstreamassault') return 3;
+				if (effect?.id === 'slipstream' || effect?.id === 'airstreamassault' || effect?.id === 'oceanicwings') return 3;
 				if (effect?.id === 'tailwind' && this.field.isTerrain('skyterrain')) return 8;
 				if (effect?.id === 'windysurge' || effect?.id === 'skytyrant') return 2;
 				const baseDuration = effect?.id === 'razorwind' ? 2 : 4;
@@ -23380,7 +23395,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (pokemon.hasType('Poison') && !this.field.isTerrain('corrosiveterrain')) {
 					this.add('-sideend', pokemon.side, 'move: Toxic Spikes', `[of] ${pokemon}`);
 					pokemon.side.removeSideCondition('toxicspikes');
-				} else if (pokemon.hasType('Steel') || pokemon.hasItem('heavydutyboots') || (pokemon.hasAbilityOrPassive('runaway') || (pokemon.hasAbility('silentflight') && !this.suppressingAbility(pokemon)))) {
+				} else if (pokemon.hasType('Steel') || pokemon.hasItem('heavydutyboots') || ignoresEntryHazards(this, pokemon)) {
 					return;
 				} else if (this.effectState.layers >= 2) {
 					pokemon.trySetStatus('tox', pokemon.side.foe.active[0]);
@@ -23873,7 +23888,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		onTry(source, target) {
 			const action = this.queue.willMove(target);
 			const move = action?.choice === 'move' ? action.move : null;
-			if (!move || move.priority <= 0.1 || move.category === 'Status') {
+			if (!move || (move as ActiveMove).clockPriority || move.priority <= 0.1 || move.category === 'Status') {
 				return false;
 			}
 		},
@@ -25396,24 +25411,6 @@ frillElectrify.onAfterMove = function (pokemon, target, move) {
 	}
 };
 
-const approvedWideGuard = Moves.wideguard.condition as SideConditionData;
-const priorWideGuardHit = approvedWideGuard.onTryHit;
-approvedWideGuard.onTryHit = function (target, source, move) {
-	const result = typeof priorWideGuardHit === 'function' ? priorWideGuardHit.call(this, target, source, move) : priorWideGuardHit;
-	const holder = this.effectState.source;
-	if (result === this.NOT_FAIL && move.category !== 'Status' && holder?.hp && holder.isActive && !holder.isAlly(source) &&
-		!holder.volatiles['wideguardrewardspent']) {
-		if (holder.hasAbility('invisiblewall')) {
-			holder.addVolatile('wideguardrewardspent', holder, this.dex.abilities.get('invisiblewall'));
-			if (holder.side.addSideCondition('safeguard', holder, this.dex.abilities.get('invisiblewall'))) holder.side.sideConditions['safeguard'].duration = 5;
-		} else if (holder.hasAbility('sentinelfist')) {
-			holder.addVolatile('wideguardrewardspent', holder, this.dex.abilities.get('sentinelfist'));
-			this.heal(holder.baseMaxhp / 8, holder, holder, this.dex.abilities.get('sentinelfist'));
-		}
-	}
-	return result;
-};
-
 const riotObstruct = Moves.obstruct.condition!;
 const priorRiotObstructHit = riotObstruct.onTryHit;
 riotObstruct.onTryHit = function (target, source, move) {
@@ -25422,6 +25419,7 @@ riotObstruct.onTryHit = function (target, source, move) {
 		target.hasAbility('riotstance') && !target.volatiles['riotstancespent']) {
 		target.addVolatile('riotstancespent', target, this.dex.abilities.get('riotstance'));
 		target.addVolatile('riotstancecharge', target, this.dex.abilities.get('riotstance'));
+		this.heal(target.baseMaxhp / 8, target, target, this.dex.abilities.get('riotstance'));
 	}
 	return result;
 };
@@ -25453,7 +25451,7 @@ Moves.drakefang = {
 Object.assign(Moves, {
 	quicksilverspear: {
 		num: 20061, name: 'Quicksilver Spear', type: 'Steel', category: 'Physical', basePower: 75,
-		accuracy: 100, pp: 16, priority: 0, target: 'normal', flags: { contact: 1, protect: 1, mirror: 1, drill: 1 },
+		accuracy: 100, pp: 10, priority: 0, target: 'normal', flags: { contact: 1, protect: 1, mirror: 1, drill: 1 },
 		secondary: { chance: 20, boosts: { spe: -1 } },
 	},
 	solarflare: {

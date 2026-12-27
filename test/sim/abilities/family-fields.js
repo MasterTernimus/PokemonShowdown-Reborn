@@ -101,11 +101,11 @@ describe('Family field rules', () => {
 		assert.equal(p.Role, 'King');
 		assert.equal(p.side.pokemon.filter(m => m.Role === 'King').length, 1);
 	});
-	it('halves the rescue cost on Chess Board', () => {
+	it('halves the guard cost on Chess Board without guaranteeing survival', () => {
 		const [p, q, maid] = setup(court, 'chessboardterrain', true);
 		p.hp = 1;
 		hit(q, p, 'tackle');
-		assert.equal(p.hp, 1);
+		assert.equal(p.hp, 0);
 		assert.equal(maid.hp, 1350);
 	});
 	it('charges a single additional PP on Haunted', () => {

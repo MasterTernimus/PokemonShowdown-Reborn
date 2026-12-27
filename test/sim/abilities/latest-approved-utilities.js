@@ -60,13 +60,13 @@ describe('Frightful Wings Own Tempo, Venom Armor removal and Crustle canon slot'
 		);
 		assert(b.log.some(l => l.startsWith('|-crit|')));
 	});
-	it('Grafaiai replaces only selectable Prankster with Sticky Hold', () => {
-		const [p, q] = setup('Grafaiai', 'Sticky Hold');
+	it('Grafaiai replaces only selectable Prankster with Corrosion', () => {
+		const [p, q] = setup('Grafaiai', 'Corrosion');
 		assert.deepEqual(p.getPassives(), ['prankster']);
-		assert.deepEqual(p.species.abilities, { 0: 'Unburden', 1: 'Toxic Signature', H: 'Sticky Hold' });
+		assert.deepEqual(p.species.abilities, { 0: 'Unburden', 1: 'Toxic Signature', H: 'Corrosion' });
 		p.setItem('Leftovers');
 		b.activeMove = Dex.getActiveMove('knockoff');
-		assert(!p.takeItem(q));
+		assert(p.takeItem(q));
 		assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('toxic'), 0), 1);
 	});
 	it('Crustle uses plain repeating Weak Armor without changing other slots/passive', () => {

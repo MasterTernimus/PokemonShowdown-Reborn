@@ -79,18 +79,24 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		assert.equal(p.species.id, 'wormadam');
 		assert.equal(p.ability, 'pressure');
 	});
-	it('counts spread foes only once and sheds armor, then rebuilds after a full turn', () => {
+	it('keeps armor when ready, heals on a Sphere hit and protects from crits during cooldown', () => {
 		start('Durant', 'Perfect Construction', ['heatwave', 'flashcannon'], true);
 		const damage = () => b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
 		assert.equal(damage(), 80);
 		use('heatwave');
 		assert.equal(p.m.construction, 2, b.log.join(' '));
-		assert.equal(damage(), 100);
+		assert.equal(damage(), 80);
+		use('tackle');
+		assert.equal(p.m.construction, 2);
+		p.hp = 800;
 		const shot = use('flashcannon');
 		assert.equal(shot.name, 'Perfect Sphere');
-		assert.equal(shot.basePower, 110);
+		assert.equal(shot.basePower, 120);
 		assert.equal(shot.category, 'Physical');
 		assert(shot.ignoreScreens && shot.ignorePositiveDefensive);
+		assert.equal(p.hp, 1000);
+		assert.equal(damage(), 100);
+		assert.equal(b.runEvent('CriticalHit', p, q, Dex.getActiveMove('tackle')), false);
 		assert.equal(p.m.construction, 0);
 		b.turn++;
 		use('tackle');
@@ -112,6 +118,86 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		assert.equal(p.getMoves()[1].move, 'Pincer Jab');
 		assert.equal(p.getMoves()[2].move, 'Perfect Sphere');
 		assert(!p.volatiles.reforgeready);
+	});
+	for (const terrain of ['starlightarenaterrain', 'mirrorarenaterrain']) {
+		it('keeps Radiant Malice independent of Illuminate on ' + terrain, () => {
+			start('Jolteon', 'Radiant Malice', ['swift', 'tackle'], true);
+			b.field.terrain = terrain;
+			const ally = b.p1.active[1];
+			b.singleEvent('Start', p.getAbility(), p.abilityState, p);
+			assert.equal(p.boosts.spa, 0);
+			assert(!ally.volatiles.spotlight);
+			assert.equal(q.boosts.accuracy, 0);
+			assert(!p.hasAbility('illuminate'));
+			use('tackle');
+			use('tackle');
+			assert(p.volatiles.sublight, b.log.slice(-12).join('\n'));
+			b.singleEvent('Start', Dex.abilities.get('illuminate'), p.abilityState, p);
+			if (terrain === 'starlightarenaterrain') {
+				assert.equal(p.boosts.spa, 2);
+				assert(ally.volatiles.spotlight);
+			} else {
+				assert.equal(q.boosts.accuracy, -1);
+			}
+		});
+	}
+	for (const doubles of [false, true]) {
+		const label = doubles ? 'doubles' : 'singles';
+		it('fires one light spear after two moves and allows Speed drops in ' + label, () => {
+			start('Jolteon', 'Radiant Malice', ['tackle'], doubles);
+			b.randomizer = n => n;
+			const hp = q.hp;
+			use('tackle');
+			const first = hp - q.hp;
+			assert.equal(p.m.intentFoe, q);
+			b.boost({ spe: -2 }, p, q, Dex.moves.get('scaryface'));
+			assert.equal(p.boosts.spe, -2);
+			use('tackle');
+			assert.equal(hp - q.hp, 2 * first + Math.floor(q.baseMaxhp / 12));
+			assert.equal(b.log.filter(line => line.includes('spear of light')).length, 1);
+			assert(p.volatiles.sublight);
+		});
+		it('gives Escavalier contact power and a separate defensive choice in ' + label, () => {
+			start('Escavalier', 'Tough Claws', ['quicksilverspear', 'megahorn', 'drillrun', 'protect'], doubles);
+			assert.deepEqual(p.getPassives(), ['overcoat']);
+			for (const id of ['quicksilverspear', 'megahorn', 'drillrun', 'ironhead']) {
+				assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove(id), 100, true), 130);
+			}
+			assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('flashcannon'), 100, true), 100);
+			p.setAbility('Lanceguard');
+			p.addVolatile('protect', p);
+			use('tackle', q, p);
+			assert.equal(p.hp, 1600);
+			assert.equal(q.boosts.def, -1);
+		});
+	}
+	it('only applies Mirror Arena crash damage on an actual miss', () => {
+		start('Jolteon', 'Radiant Malice', ['tackle']);
+		b.field.terrain = 'mirrorarenaterrain';
+		use('tackle');
+		assert.equal(p.hp, 1600);
+		q.addVolatile('protect', q);
+		use('tackle');
+		assert.equal(p.hp, 1600);
+		q.removeVolatile('protect');
+		use('tackle', p, q, { accuracy: 0 });
+		assert.equal(p.hp, 1200);
+	});
+	it('triggers Snowy Field accuracy loss on a miss but not a successful hit', () => {
+		start('Jolteon', 'Radiant Malice', ['tackle']);
+		b.field.terrain = 'snowyterrain';
+		use('tackle');
+		assert.equal(q.boosts.accuracy, 0);
+		use('tackle', p, q, { accuracy: 0 });
+		assert.equal(q.boosts.accuracy, -1);
+	});
+	it('uses whole Quicksilver Spear PP at every upgrade, spending one per attack', () => {
+		start('Escavalier', 'Divine Favor', ['quicksilverspear']);
+		const spear = Dex.moves.get('quicksilverspear');
+		assert.deepEqual([0, 1, 2, 3].map(n => b.calculatePP(spear, n)), [10, 12, 14, 16]);
+		assert.equal(p.moveSlots[0].maxpp, 16);
+		b.makeChoices('move quicksilverspear', 'move splash');
+		assert.equal(p.moveSlots[0].pp, 15);
 	});
 	it('requires two separate attacks on one foe and charges Sublight recoil once per spread move', () => {
 		start('Accelgor', 'Radiant Malice', ['swift', 'tackle'], true);
@@ -147,7 +233,7 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		assert.equal(q.volatiles.healblock.duration, 3);
 		assert(use('waterpulse').forceSTAB);
 	});
-	it('keeps Intent across switches and only uses it to race the marked target', () => {
+	it('keeps Intent across switches but respects opposing Speed boosts', () => {
 		start('Jolteon', 'Radiant Malice', ['tackle', 'swift', 'splash']);
 		b.makeChoices('move tackle', 'move splash');
 		b.makeChoices('switch 2', 'move splash');
@@ -157,7 +243,7 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		assert(q.getActionSpeed() > p.getActionSpeed());
 		b.makeChoices('move tackle', 'move tackle');
 		const attacks = b.log.slice(b.log.lastIndexOf('|turn|4')).filter(line => line.startsWith('|move|'));
-		assert.match(attacks[0], /Jolteon/);
+		assert.match(attacks[0], /Mew/);
 		assert(p.volatiles.sublight);
 		b.makeChoices('move splash', 'move splash');
 		assert(p.volatiles.sublight);

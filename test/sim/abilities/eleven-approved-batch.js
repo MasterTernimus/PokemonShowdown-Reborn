@@ -88,15 +88,16 @@ describe('Approved eleven-species batch', () => {
 		bench.hp = 100;
 		const benchHP = bench.hp;
 		hit(p, t, 'hypervoice', { basePower: 1, multihit: 2 });
-		assert.equal(p.hp, 900);
+		assert.equal(p.hp, 800);
 		assert.equal(ally.hp, 900);
 		assert.equal(bench.hp, benchHP);
 		hit(p, t, 'hypervoice', { basePower: 1 });
-		assert.equal(p.hp, 900);
+		assert.equal(p.hp, 800);
 		assert.equal(ally.hp, 900);
 		battle.turn++;
+		battle.field.setWeather('hail', p);
 		hit(p, t, 'hypervoice', { basePower: 1 });
-		assert.equal(p.hp, 1000);
+		assert.equal(p.hp, 900);
 		assert.equal(ally.hp, 1000);
 	});
 	it('Ocean Lullaby healing respects Heal Block, suppression and failed hits', () => {
@@ -121,19 +122,19 @@ describe('Approved eleven-species batch', () => {
 		const [p, t] = start('oceanlullaby', 'ffa');
 		for (const side of battle.sides) side.active[0].hp = 800;
 		hit(p, t, 'hypervoice', { basePower: 1 });
-		assert.equal(p.hp, 900);
+		assert.equal(p.hp, 800);
 		for (const side of battle.sides.slice(1)) assert(side.active[0].hp <= 800);
 	});
 
 	it('keeps current selectable slots separate from native passives', () => {
 		for (const [id, slot, name] of [
-			['slowkinggalar', 'E', "Witch's Counsel"],
+			['slowkinggalar', 'S', "Witch's Counsel"],
 			['charizard', '1', 'Rivalry'],
 			['blastoise', 'H', 'Hydration'],
 			['gengar', '1', 'Haunting Presence'],
 			['snorlax', '1', 'Slumbering Giant'],
 			['lapras', '1', 'Ocean Lullaby'],
-			['greninja', 'E', 'Shadow Retainer'],
+			['greninja', 'H', 'Shadow Retainer'],
 			['clefable', 'H', 'Unaware'],
 			['flygon', '0', 'Mirage Drift'],
 			['delphox', 'S', 'Predestined End'],
@@ -142,9 +143,8 @@ describe('Approved eleven-species batch', () => {
 		assert.deepEqual(Dex.species.get('greninja').abilities, {
 			0: 'Guardian Tide',
 			1: 'Protean',
-			H: 'Swift Swim',
+			H: 'Shadow Retainer',
 			S: 'Battle Bond',
-			E: 'Shadow Retainer',
 		});
 		assert.equal(Dex.species.get('garchomp').abilities.H, 'Void Wrath');
 		assert.equal(Dex.species.get('greninjaash').abilities[0], 'Shadow Bond');

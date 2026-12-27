@@ -67,7 +67,8 @@ export function absorbHit(
 					if (component === healID) {
 						if (type === 'Water')
 							this.add('-message', `${target.name} absorbed some of the water!`);
-						if (!this.heal(target.baseMaxhp / 4, target, target, this.effect)) {
+						const divisor = id === 'dynamoheart' ? 8 : 4;
+						if (!this.heal(target.baseMaxhp / divisor, target, target, this.effect)) {
 							this.add(
 								'-immune',
 								target,

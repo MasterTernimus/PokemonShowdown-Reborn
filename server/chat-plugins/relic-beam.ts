@@ -10,7 +10,7 @@ export function renderRelicBeamReference() {
 	return '<strong>Relic Beam / Star Lens</strong><p>Relic Beam gives these moves 30% more power. Star Lens uses the lower defense when they are special.</p>' +
 		`<p><strong>Named beam moves:</strong> ${Utils.escapeHTML(named.join(', '))}.</p>` +
 		`<p><strong>Other pulse/bullet moves:</strong> ${Utils.escapeHTML(other.join(', '))}.</p>` +
-		'<p>Star Lens also covers special Photon Geyser and Lumina Crash. Relic Beam uses Defense and its stages for Sp. Atk. Check one move with /relicbeam MOVE.</p>';
+		'<p>Star Lens also covers special Photon Geyser and Lumina Crash. Only listed special attacks use unboosted Defense for Sp. Atk. Check one move with /relicbeam MOVE.</p>';
 }
 
 export const commands: Chat.ChatCommands = {

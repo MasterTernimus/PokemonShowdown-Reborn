@@ -39,6 +39,14 @@ export const PrideSignatures = {
 	raticate: pack, thievul: pack, honchkrow: pack, persianalola: pack, vespiquen: pack,
 };
 
+// These upgrades retain the source move's category, even on mixed attacking sets.
+export const FixedSignatures: Record<string, typeof identity> = {
+	aipom: { base: 'covet', name: 'Snatch and Dash', ability: 'stickyfingers' },
+	ambipom: { base: 'doublehit', name: 'Sleight of Hand', ability: 'twintails' },
+	poliwrath: { base: 'submission', name: 'Breaker Throw', ability: 'clinch' },
+	politoed: { base: 'icywind', name: 'Frost Squall', ability: 'stormsong' },
+};
+
 export const SkillSignatures = {
 	...PrideSignatures,
 	forretress: sphere, durant: sphere,
@@ -54,6 +62,7 @@ export const EchoSignatures = {
 	pyukumuku: counter, spidops: counter, wobbuffet: counter, runerigus: counter, spiritomb: counter, clefable: counter,
 	kangaskhan: copy, mrmime: copy, marowak: copy, marowakalola: copy, mimikyu: copy,
 	ledian: { base: 'cometpunch', name: 'Star Barrage', ability: 'starplatinum' },
+	dusknoir: { base: 'megapunch', name: 'Road Roller', ability: 'theworld' },
 	spinda: { base: 'dizzypunch', name: 'Stumbling Fist', ability: 'drunkenmaster' },
 };
 export const StarSignatures = {
@@ -88,6 +97,8 @@ for (const [ability, base, name, species] of [
 }
 
 export function prideRoute(user: Pokemon, base: string) {
+	const fixed = FixedSignatures[user.species.id];
+	if (fixed?.base === base && user.hasAbilityOrPassive(fixed.ability)) return fixed;
 	const species = user.species.id === 'mimikyubusted' ? 'mimikyu' : user.species.id;
 	const court = CourtSignatures[species];
 	if (court?.base === base && user.hasAbility(court.ability)) {
@@ -105,6 +116,12 @@ export function prideRoute(user: Pokemon, base: string) {
 }
 
 export const PrideMoveText = {
+	snatchanddash: { name: 'Snatch and Dash', shortDesc: 'Steals if empty-handed, then switches out on hit.' },
+	sleightofhand: {
+		name: 'Sleight of Hand', shortDesc: 'Hits twice. First breaks Reflect and Light Screen. Second removes the item.',
+	},
+	breakerthrow: { name: 'Breaker Throw', shortDesc: 'Clears positive Defense stages before damage. No recoil.' },
+	frostsquall: { name: 'Frost Squall', shortDesc: 'Hits both foes and lowers their Speed by 1. Wind move.' },
 	severinggale: { name: 'Severing Gale', shortDesc: 'Adaptive wind attack. 100 power against a foe marked by the King.' },
 	purgeorder: { name: 'Purge Order', shortDesc: 'Adaptive. +15 BP per role. Lowers the higher offense.' },
 	colourlessend: { name: 'Colourless End', shortDesc: 'Adaptive. Bypasses screens and defensive boosts.' },
@@ -122,7 +139,8 @@ export const PrideMoveText = {
 	},
 	returntozero: { name: counter.name, shortDesc: 'Returns 1.5× damage from the last foe this turn, either category.' },
 	purelove: { name: copy.name, shortDesc: 'Adaptive. Copies the last eligible hit. Drains 25% during Full Bond.' },
-	starbarrage: { name: 'Star Barrage', shortDesc: 'Three punches. Uses Sp. Def if higher than Attack.' },
+	starbarrage: { name: 'Star Barrage', shortDesc: 'Three Bug punches. Uses Sp. Def if higher. Adds one shared charge.' },
+	roadroller: { name: 'Road Roller', shortDesc: 'Adaptive. In Stopped Time, 130 BP and lowers Defense by 1.' },
 	stumblingfist: { name: 'Stumbling Fist', shortDesc: 'Adaptive punch. 50% chance to confuse.' },
 	starlitlie: {
 		name: 'Starlit Lie', shortDesc: 'Adaptive sound. Confuses foes that gained stats this turn. White Star clears user’s stat drops.',
@@ -131,7 +149,7 @@ export const PrideMoveText = {
 		name: 'Curtain Fall', shortDesc: 'Adaptive pulse. Clears the highest boosted stat on a Black Star hit.',
 	},
 	perfectsphere: {
-		name: sphere.name, shortDesc: 'Two charges. Adaptive. Ignores screens and positive defenses.',
+		name: sphere.name, shortDesc: 'Adaptive. Ignores screens and defensive boosts. Heals 1/8 HP on hit.',
 	},
 	lightfall: {
 		name: light.name, shortDesc: 'Adaptive. Uses the primary type. 105 BP during Sublight. Hits adjacent foes.',
@@ -154,13 +172,43 @@ export const PrideMoveText = {
 			'Mega Absol Z breaks screens before damage only if its own Ill Omen is pending in that slot.',
 	},
 	witchbeastparade: {
-		name: pack.name, shortDesc: 'Adaptive. 3 hits, 35 power each vs Hunted. Last hit lowers higher offense.',
-		desc: 'Uses the higher offense. Hits three times at 30 power, or 35 against an already Hunted foe. ' +
+		name: pack.name, shortDesc: 'Adaptive. 3 hits at 30 power each. Last hit lowers higher offense.',
+		desc: 'Uses the higher offense. Hits three times at 30 power. ' +
 			'The third hit lowers the higher attack stat by 1.',
 	},
 };
 
 export function installPrideMoves(moves: MoveDataTable) {
+	moves.snatchanddash = {
+		...moves.covet, ...PrideMoveText.snatchanddash, num: 34407, isNonstandard: 'Custom',
+		basePower: 65, selfSwitch: true,
+	};
+	moves.sleightofhand = {
+		...moves.doublehit, ...PrideMoveText.sleightofhand, num: 34408, isNonstandard: 'Custom',
+		basePower: 40, flags: { tail: 1, contact: 1, protect: 1, mirror: 1 },
+		onTryHit(target) {
+			target.side.removeSideCondition('reflect');
+			target.side.removeSideCondition('lightscreen');
+		},
+		onAfterHit(target, source, move) {
+			if (move.hit !== 2 || !source.hp) return;
+			const item = target.takeItem(source);
+			if (item) this.add('-enditem', target, item.name, '[from] move: Sleight of Hand', `[of] ${source}`);
+		},
+	};
+	moves.breakerthrow = {
+		...moves.submission, ...PrideMoveText.breakerthrow, num: 34409, isNonstandard: 'Custom',
+		basePower: 95, accuracy: 100, recoil: undefined, flags: { contact: 1, protect: 1, mirror: 1 },
+		onTryHit(target, source, move) {
+			if (target.boosts.def <= 0 || (target.volatiles['substitute'] && !move.infiltrates)) return;
+			target.setBoost({ def: 0 });
+			this.add('-setboost', target, 'def', 0, '[from] move: Breaker Throw', `[of] ${source}`);
+		},
+	};
+	moves.frostsquall = {
+		...moves.icywind, ...PrideMoveText.frostsquall, num: 34410, isNonstandard: 'Custom',
+		basePower: 70, accuracy: 100, flags: { wind: 1, protect: 1, mirror: 1 },
+	};
 	moves.severinggale = {
 		...moves.fairywind, ...PrideMoveText.severinggale, num: 34406, isNonstandard: 'Custom',
 		type: 'Fairy', category: 'Special', basePower: 80, accuracy: 100, secondary: null,
@@ -229,9 +277,14 @@ export function installPrideMoves(moves: MoveDataTable) {
 		},
 	};
 	moves.starbarrage = {
-		...PrideMoveText.starbarrage, num: 34210, isNonstandard: 'Custom', category: 'Physical', type: 'Normal',
+		...PrideMoveText.starbarrage, num: 34210, isNonstandard: 'Custom', category: 'Physical', type: 'Bug',
 		basePower: 30, accuracy: 100, pp: 15, target: 'normal', priority: 0, multihit: 3,
 		flags: { contact: 1, protect: 1, mirror: 1, punch: 1 },
+	};
+	moves.roadroller = {
+		...PrideMoveText.roadroller, num: 34212, isNonstandard: 'Custom', category: 'Physical', type: 'Ghost',
+		basePower: 100, accuracy: 100, pp: 20, target: 'normal', priority: 0, critRatio: 1,
+		flags: { contact: 1, protect: 1, mirror: 1, punch: 1, adaptivecategory: 1 },
 	};
 	moves.stumblingfist = {
 		...PrideMoveText.stumblingfist, num: 34211, isNonstandard: 'Custom', category: 'Physical', type: 'Normal',
@@ -249,7 +302,7 @@ export function installPrideMoves(moves: MoveDataTable) {
 	};
 	moves.perfectsphere = {
 		...PrideMoveText.perfectsphere, num: 34201, isNonstandard: 'Custom', type: 'Steel', category: 'Special',
-		pp: 10, accuracy: true, basePower: 110, priority: 0, target: 'normal',
+		pp: 10, accuracy: true, basePower: 120, priority: 0, target: 'normal',
 		flags: { protect: 1, mirror: 1, adaptivecategory: 1, bullet: 1 },
 		ignorePositiveDefensive: true,
 		onModifyMove(move) { move.ignoreScreens = true; },
@@ -329,9 +382,6 @@ export function installPrideMoves(moves: MoveDataTable) {
 		...PrideMoveText.witchbeastparade, num: 33976, isNonstandard: 'Custom', type: 'Dark', category: 'Physical',
 		pp: 10, accuracy: 100, basePower: 30, priority: 0, target: 'normal', multihit: 3,
 		flags: { protect: 1, mirror: 1, adaptivecategory: 1 },
-		onModifyMove(move, user, target) {
-			if (user.m.huntedFoe === target) move.basePower = 35;
-		},
 		onAfterHit(target, user, move) {
 			if (move.hit !== 3 || !target.hp || target.isAlly(user)) return;
 			const physical = target.getStat('atk', false, true) >= target.getStat('spa', false, true);
@@ -348,6 +398,8 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 		const stolen = route.name === identity.name ? stolenAttack(user) : undefined;
 		const recorded = stolen?.id || (route === copy && user.m.loveCopy);
 		const replacement = user.battle.dex.getActiveMove(recorded || route.name);
+		// Keep the priority already decided by the queue for Quick Guard and Psychic Terrain.
+		if (route.ability === 'starplatinum') replacement.priority = move.priority;
 		if (recorded || replacement.flags.adaptivecategory) {
 			replacement.category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
 		}
@@ -367,6 +419,11 @@ export function preparePrideMove(move: ActiveMove, user: Pokemon) {
 		return;
 	}
 	const signature = user.battle.dex.getActiveMove(route.name);
+	if (route === FixedSignatures[user.species.id]) {
+		Object.assign(move, signature, { id: move.id });
+		return;
+	}
+	if (route.ability === 'theworld') signature.priority = move.priority;
 	const category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
 	Object.assign(move, signature, {
 		id: move.id,

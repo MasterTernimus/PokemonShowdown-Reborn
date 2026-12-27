@@ -213,13 +213,7 @@ export const November16MoveRemovals: { [id: string]: readonly string[] } = {
 	"cherrimsunshine": [
 		"moonblast",
 	],
-	"lumineon": [
-		"moonblast",
-	],
 	"chitwo": [
-		"moonblast",
-	],
-	"lumineonalt": [
 		"moonblast",
 	],
 	"froslassaevian": [

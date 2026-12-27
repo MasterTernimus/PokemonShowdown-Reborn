@@ -59,7 +59,7 @@ describe('Star Lens and Pinsir', () => {
 		foe.storedStats.def = 80;
 		assert(hit(p, foe, 'photongeyser') > 2 * first);
 	});
-	it('uses Claydol Defense for special damage and only powers up qualifying moves', () => {
+	it('uses unboosted Defense only for qualifying special attacks', () => {
 		const [p, foe] = start('Relic Beam', 'Claydol');
 		const power = id => battle.runEvent('BasePower', p, foe, Dex.getActiveMove(id), 100);
 		assert.equal(power('dazzlinggleam'), 130);
@@ -69,13 +69,20 @@ describe('Star Lens and Pinsir', () => {
 		p.boosts.spa = 3;
 		assert.equal(hit(p, foe, 'icebeam'), damage);
 		p.boosts.def = 2;
-		assert(hit(p, foe, 'icebeam') > damage * 1.9);
+		assert.equal(hit(p, foe, 'icebeam'), damage);
+		const boosted = hit(p, foe, 'earthpower');
+		p.boosts.spa = 0;
+		const normal = hit(p, foe, 'earthpower');
+		assert(boosted > 2 * normal);
+		p.boosts.def = 0;
+		assert.equal(hit(p, foe, 'earthpower'), normal);
 	});
 	it('preserves Relic Beam itself', () => {
 		const [p, foe] = start('Relic Beam');
 		assert.equal(battle.runEvent('BasePower', p, foe, Dex.getActiveMove('hydropump'), 100), 130);
 		p.boosts.def = 2; p.boosts.spa = -3;
-		assert.equal(p.getStat('spa'), p.getStat('def', false, true));
+		assert.equal(p.getStat('spa'), p.getStat('spa', false, true));
+		assert.equal(battle.runEvent('ModifySpA', p, foe, Dex.getActiveMove('hydropump'), 99), p.getStat('def', true, true));
 	});
 	for (const [ability, species] of [['Star Lens', 'Mew'], ['No Ability', 'Starmie'],
 		['Star Lens', 'Starmie'], ['Astral Core', 'Starmie-Mega'], ['Wooly Conductor', 'Ampharos-Mega']]) {

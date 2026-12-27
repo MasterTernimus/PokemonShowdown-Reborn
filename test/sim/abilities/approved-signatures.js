@@ -59,7 +59,7 @@ describe('Approved signature batch', () => {
 		assert.deepEqual(Dex.species.get('grafaiai').abilities, {
 			0: 'Unburden',
 			1: 'Toxic Signature',
-			H: 'Sticky Hold',
+			H: 'Corrosion',
 		});
 		assert.deepEqual(Dex.species.get('klefki').abilities, {
 			0: 'Adhesive Armor',

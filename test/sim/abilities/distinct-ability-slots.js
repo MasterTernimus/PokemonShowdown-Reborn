@@ -17,9 +17,9 @@ describe('Distinct ability slots and retained components', () => {
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
 
-	it('Galarian Slowking retains confusion protection when using its new second ability', () => {
+	it('Galarian Slowking retains confusion protection when using its event ability', () => {
 		const [p, q] = start('Slowking-Galar', "Witch's Counsel", undefined, 'Leftovers');
-		assert.equal(Dex.species.get(p.species.id).abilities.E, "Witch's Counsel");
+		assert.equal(Dex.species.get(p.species.id).abilities.S, "Witch's Counsel");
 		battle.makeChoices('move splash', 'move knockoff');
 		assert.equal(p.item, '');
 		assert(!p.addVolatile('confusion', q, Dex.getActiveMove('confuseray')));
@@ -43,7 +43,7 @@ describe('Distinct ability slots and retained components', () => {
 	}
 
 	it('Mega Chandelure bypasses Substitute with Soul Cremation and disables a hit on Haunted', () => {
-		const [p, q] = start('Chandelure', 'Flame Body', undefined, Dex.species.get('chandeluremega').requiredItem);
+		const [p, q] = start('Chandelure', 'Soul Siphon', undefined, Dex.species.get('chandeluremega').requiredItem);
 		battle.makeChoices('move splash mega', 'move substitute');
 		assert.deepEqual(p.getPassives(), ['cursedbody']);
 		assert(p.hasAbility('infiltrator'));

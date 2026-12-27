@@ -910,9 +910,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			source.m.mimecraftUsed = true;
 			const ally = source
 				.allies()
-				.filter(pokemon => pokemon.hp)
-				.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];
-			if (ally) this.heal(ally.baseMaxhp / 8, ally, source, this.effect);
+				.filter(pokemon => pokemon.hp && pokemon.hp < pokemon.maxhp)
+				.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0] || source;
+			this.heal(ally.baseMaxhp / 8, ally, source, this.effect);
 		},
 		flags: {},
 		name: 'Mimecraft',
@@ -1043,17 +1043,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifySpA(spa, attacker, defender, move) {
 			return this.dex.abilities.get('swarm').onModifySpA?.call(this, spa, attacker, defender, move);
 		},
-		onSourceAfterFaint(length, target, source, effect) {
-			if (
-				this.effectState.speedRaised ||
-				!source.hp ||
-				!source.isActive ||
-				!effect ||
-				effect.effectType !== 'Move' ||
-				effect.type !== 'Bug' ||
-				effect.selfSwitch
-			)
-				return;
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!damage || !source.hp || source.isAlly(target) || this.effectState.speedRaised ||
+				move.type !== 'Bug' || move.selfSwitch || target.hp > target.maxhp / 2) return;
 			this.effectState.speedRaised = true;
 			this.boost({ spe: 1 }, source, source, this.effect);
 		},
@@ -1941,6 +1933,25 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		name: 'Zen',
 		rating: 4,
 		num: 11143,
+	},
+	stickyfingers: {
+		name: 'Sticky Fingers', num: 36241, rating: 3, flags: {},
+	},
+	twintails: {
+		name: 'Twin Tails', num: 36242, rating: 3, flags: {},
+	},
+	clinch: {
+		name: 'Clinch', num: 36243, rating: 3, flags: {},
+	},
+	obsidianshell: {
+		name: 'Obsidian Shell', num: 36244, rating: 3, flags: { breakable: 1 },
+		onDamage(damage, target, source, effect) {
+			if (!damage || effect.effectType !== 'Move' || effect.type !== 'Ground' ||
+				!source || source.isAlly(target) || this.effectState.cracked) return;
+			this.effectState.cracked = true;
+			this.add('-activate', target, 'ability: Obsidian Shell');
+			return this.modifyAbilityGuard(damage, 0.5);
+		},
 	},
 	stormsong: {
 		flags: {},
@@ -3678,7 +3689,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 
 			const armorTailHolder = this.effectState.target;
-			if ((source.isAlly(armorTailHolder) || move.target === 'all') && move.priority > 0.1) {
+			if ((source.isAlly(armorTailHolder) || move.target === 'all') && this.isBlockablePriority(move)) {
 				this.attrLastMove('[still]');
 				this.add('cant', armorTailHolder, 'ability: Armor Tail', move, `[of] ${target}`);
 				return false;
@@ -5392,7 +5403,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 
 			const dazzlingHolder = this.effectState.target;
-			if ((source.isAlly(dazzlingHolder) || move.target === 'all') && move.priority > 0.1) {
+			if ((source.isAlly(dazzlingHolder) || move.target === 'all') && this.isBlockablePriority(move)) {
 				this.attrLastMove('[still]');
 				this.add('cant', dazzlingHolder, 'ability: Dazzling', move, `[of] ${target}`);
 				return false;
@@ -6432,7 +6443,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 		},
 		onSourceModifyDamage(damage, source, target, move) {
-			if (move.priority > 0) return this.chainModify(0.5);
+			if (this.isBlockablePriority(move, 0)) return this.chainModify(0.5);
 		},
 		onImmunity(type, pokemon) {
 			if (type === 'hail') return false;
@@ -6785,7 +6796,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				(move.target === 'all' && !targetAllExceptions.includes(move.id))
 			)
 				return;
-			if ((source.isAlly(holder) || move.target === 'all') && move.priority > 0.1) {
+			if ((source.isAlly(holder) || move.target === 'all') && this.isBlockablePriority(move)) {
 				this.attrLastMove('[still]');
 				this.add('cant', holder, 'ability: Bewitching Majesty', move, `[of] ${target}`);
 				return false;
@@ -8133,9 +8144,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10298,
 	},
 	relicbeam: {
-		onModifySpA(spa, pokemon) {
-			if (skipPassiveComponent(this, pokemon, 'relicbeam')) return;
-			return pokemon.getStat('def', false, true);
+		onModifySpA(spa, pokemon, target, move) {
+			if (!move || move.category !== 'Special' || !qualifiesForRelicBeam(move) ||
+				skipPassiveComponent(this, pokemon, 'relicbeam')) return;
+			return pokemon.getStat('def', true, true);
 		},
 		onBasePowerPriority: 21,
 		onBasePower(basePower, pokemon, target, move) {
@@ -8639,7 +8651,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 					return;
 				}
 				const prideHolder = this.effectState.target;
-				if ((source.isAlly(prideHolder) || move.target === 'all') && move.priority > 0.1) {
+				if ((source.isAlly(prideHolder) || move.target === 'all') && this.isBlockablePriority(move)) {
 					this.attrLastMove('[still]');
 					this.add('cant', prideHolder, 'ability: Iron Dominion', move, `[of] ${target}`);
 					return false;
@@ -10136,19 +10148,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			(this.dex.abilities.get('snowwarning') as any).onStart?.call(this, pokemon);
 			(this.dex.abilities.get('relicarmor') as any).onStart?.call(this, pokemon);
 		},
-		onFaint(pokemon) {
-			this.add('-message', 'The Aurora will persist');
-			const domain = this.dex.abilities.get('auroradomain');
-			if (this.field.setTerrain('fairytaleterrain', pokemon, domain)) {
-				this.field.setTerrainDuration(5);
-			}
-			if (
-				pokemon.side.addSideCondition('auroraveil', pokemon, domain) ||
-				pokemon.side.getSideCondition('auroraveil')
-			) {
-				pokemon.side.sideConditions['auroraveil'].duration = 5;
-			}
-		},
 		onCriticalHit() {
 			return false;
 		},
@@ -11572,6 +11571,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		name: 'Gale Wings',
 		rating: 1.5,
 		num: 177,
+	},
+	sunweaver: {
+		flags: {},
+		name: 'Sunweaver',
+		rating: 4,
+		num: 35631,
 	},
 	wingedwraith: {
 		flags: {},
@@ -14521,7 +14526,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 					return;
 				}
 				const dazzlingHolder = this.effectState.target;
-				if ((source.isAlly(dazzlingHolder) || move.target === 'all') && move.priority > 0.1) {
+				if ((source.isAlly(dazzlingHolder) || move.target === 'all') && this.isBlockablePriority(move)) {
 					this.attrLastMove('[still]');
 					this.add('cant', dazzlingHolder, 'ability: Mirror Armor', move, `[of] ${target}`);
 					return false;
@@ -16656,7 +16661,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 
 			const dazzlingHolder = this.effectState.target;
-			if ((source.isAlly(dazzlingHolder) || move.target === 'all') && move.priority > 0.1) {
+			if ((source.isAlly(dazzlingHolder) || move.target === 'all') && this.isBlockablePriority(move)) {
 				this.attrLastMove('[still]');
 				this.add('cant', dazzlingHolder, 'ability: Queenly Majesty', move, `[of] ${target}`);
 				return false;
@@ -18402,24 +18407,16 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10068,
 	},
 	soulfire: {
-		onStart(pokemon) {
-			if (this.field.isTerrain(['hauntedterrain'])) {
-				this.boost({ def: 1, spd: 1 }, pokemon, pokemon);
-			}
-		},
 		onImmunity(type, pokemon) {
 			if (type === 'sandstorm' || type === 'hail') return false;
 		},
-		onResidual(pokemon) {
-			if (
-				this.field.isTerrain([
-					'hauntedterrain',
-					'burningterrain',
-					'volcanicterrain',
-					'bewitchedwoodsterrain',
-				])
-			)
-				this.boost({ atk: 1, spa: 1 }, pokemon, pokemon);
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!damage || !source.hp || target.isAlly(source) || source.m.soulFireTurn === this.turn ||
+				!this.movehasType(move, ['Fire', 'Ghost']) ||
+				!this.field.isTerrain(['hauntedterrain', 'burningterrain', 'volcanicterrain', 'bewitchedwoodsterrain'])) return;
+			source.m.soulFireTurn = this.turn;
+			const stat = source.getStat('atk', false, true) >= source.getStat('spa', false, true) ? 'atk' : 'spa';
+			this.boost({ [stat]: 1 }, source, source, this.effect);
 		},
 		onModifyMove(move) {
 			if (this.movehasType(move, ['Fire', 'Ghost'])) {
@@ -20629,7 +20626,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	technician: {
 		onBasePowerPriority: 30,
 		onBasePower(basePower, attacker, defender, move) {
-			if (move.multihit && attacker.species.id === 'ambipom' && attacker.getPassives().includes('skilllink')) return;
 			let minimum = 60;
 			if (this.field.isTerrain('factoryterrain')) {
 				minimum = 80;
@@ -23297,9 +23293,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	oceanicwings: {
 		onTryHit(target, source, move) {
-			return this.dex.abilities
-				.getHandler('waterabsorb', 'onTryHit')
-				?.call(this, target, source, move);
+			const result = absorbHit(this, target, source, move, 'Water');
+			if (result === null && !this.effectState.windSpent) {
+				this.effectState.windSpent = true;
+				if (!target.side.getSideCondition('tailwind')) target.side.addSideCondition('tailwind', target, this.effect);
+			}
+			return result;
 		},
 		onResidual(pokemon) {
 			return this.dex.abilities.get('hydration').onResidual?.call(this, pokemon);
@@ -23443,21 +23442,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	reflector: {
 		onStart(pokemon) {
-			const foe = pokemon.foes().find(candidate => candidate && !candidate.fainted);
-			const reflectedTypes = foe ? foe.getTypes(true).filter(type => type !== '???') : [];
+			const reflectedTypes = pokemon.foes().filter(foe => foe.hp)
+				.flatMap(foe => foe.getTypes(true)).filter(type => type !== '???');
 			pokemon.abilityState.reflectedTypes = [...new Set(reflectedTypes)];
 			if (pokemon.species.baseSpecies === 'Bronzong' && pokemon.species.id !== 'bronzongrejuv') {
 				pokemon.formeChange('Bronzong-Rejuv', this.effect, false);
 			}
-		},
-		onType(types, pokemon) {
-			if (this.suppressingAbility(pokemon)) {
-				delete pokemon.abilityState.reflectedTypes;
-				return;
-			}
-			const reflectedTypes = pokemon.abilityState.reflectedTypes;
-			if (!reflectedTypes?.length) return;
-			return [...new Set([...types, ...reflectedTypes])];
 		},
 		onSourceModifyDamage(damage, source, target, move) {
 			const reflectedTypes = target.abilityState.reflectedTypes;
@@ -24570,7 +24560,16 @@ Abilities.meridianseal.onSourceDamagingHit = function (damage, target, source, m
 	if (target.hasItem('abilityshield')) return;
 	if (target.addVolatile('meridianseal', source, this.effect)) this.effectState.used = true;
 };
-Abilities.invisiblewall = { ...Abilities.soundproof, name: 'Invisible Wall', rating: 4, num: 11277 };
+Abilities.invisiblewall = {
+	...Abilities.soundproof, name: 'Invisible Wall', rating: 4, num: 11277,
+	onSideConditionStart(side, source, condition) {
+		const holder = this.effectState.target;
+		if (holder !== source || side !== holder.side || this.effectState.used ||
+			!['reflect', 'lightscreen'].includes(condition.id) || this.activeMove?.id !== condition.id) return;
+		this.effectState.used = true;
+		if (side.addSideCondition('safeguard', holder, this.effect)) side.sideConditions.safeguard.duration = 5;
+	},
+};
 Abilities.sentinelfist = { ...Abilities.ironfist, name: 'Sentinel Fist', rating: 4, num: 11278 };
 Abilities.pursuitwake = {
 	...Abilities.infiltrator,
@@ -24592,9 +24591,9 @@ Abilities.gentlegiant = {
 			target === holder ||
 			!holder.isAdjacent(target) ||
 			target.isAlly(source) ||
-			target.hp > target.maxhp / 2 ||
-			target.hp + damage <= target.maxhp / 2 ||
-			holder.volatiles['gentlegiantspent']
+			!(holder.hasAbilityOrPassive('friendguard') && !this.suppressingAbility(holder) ||
+				target.hp <= target.maxhp / 2 && target.hp + damage > target.maxhp / 2) ||
+				holder.volatiles['gentlegiantspent']
 		)
 			return;
 		holder.addVolatile('gentlegiantspent', holder, this.effect);
@@ -25148,6 +25147,7 @@ Abilities.buriedcoil = {
 	onAfterMoveSecondarySelf(source, target, move) {
 		if (move.id !== 'coil' || source.volatiles['buriedcoilspent']) return;
 		source.addVolatile('buriedcoilspent', source, this.effect);
+		this.heal(source.baseMaxhp / 8, source, source, this.effect);
 		source.removeVolatile('confusion');
 		clearApprovedNegativeStats(this, source, ['accuracy'], 'Buried Coil');
 	},
@@ -27008,7 +27008,7 @@ Abilities.heavenlyrestriction = {
 	name: 'Heavenly Restriction', num: 47632, rating: 3.5, flags: { breakable: 1 },
 	onTryHitPriority: 1,
 	onTryHit(target, source, move) {
-		if (target.item || target.isAlly(source) || move.category === 'Status' || move.priority <= 0.1) return;
+		if (target.item || target.isAlly(source) || move.category === 'Status' || !this.isBlockablePriority(move)) return;
 		this.add('-immune', target, '[from] ability: Heavenly Restriction');
 		return null;
 	},
@@ -27153,7 +27153,10 @@ Abilities.tremor.onAllyBasePower = function (power, source, target, move) {
 
 composeSelectedAbility(Abilities, 'stormcircuit', ['electricsurge', 'swiftswim', 'vitalcircuit']);
 composeSelectedAbility(Abilities, 'zen', ['waterabsorb', 'soundproof'], true);
-composeSelectedAbility(Abilities, 'stormsong', ['drizzle', 'liquidvoice'], true);
+composeSelectedAbility(Abilities, 'stormsong', AbilityComponents.stormsong, true);
+composeSelectedAbility(Abilities, 'clinch', AbilityComponents.clinch, true);
+composeSelectedAbility(Abilities, 'stickyfingers', AbilityComponents.stickyfingers, true);
+composeSelectedAbility(Abilities, 'sunweaver', AbilityComponents.sunweaver);
 composeSelectedAbility(Abilities, 'wingedwraith', ['innerfocus', 'infiltrator'], true);
 composeSelectedAbility(Abilities, 'hauntedchime', ['cursedbody', 'restorativechime'], true);
 const omenOnFaint = Abilities.omenedge.onFaint;
@@ -27248,3 +27251,14 @@ installFamilyTechniques(Abilities);
 
 import { installDraftSupport, soundPower, batteryPower } from './draft-support';
 installDraftSupport(Abilities);
+
+Abilities.stampede = { name: 'Stampede', num: 36245, rating: 4, flags: {} };
+composeSelectedAbility(Abilities, 'stampede', ['intimidate', 'scrappy']);
+composeSelectedAbility(Abilities, 'sentinelfist', ['ironfist', 'sturdy'], true);
+composeSelectedAbility(Abilities, 'freshplumage', ['naturalcure', 'windrider'], true);
+Abilities.dynamoheart.onTryHit = function (target, source, move) {
+	return absorbHit(this, target, source, move, 'Electric');
+};
+
+import { reviewText } from './battle-review-text';
+for (const [id, text] of Object.entries(reviewText)) Object.assign(Abilities[id as ID], text);

@@ -30,7 +30,7 @@ describe('Greed IF and the copy roster', () => {
 
 	it('keeps Escavalier’s three ordinary abilities and offers Hollow Hero as an event choice', () => {
 		assert.deepEqual(Dex.species.get('escavalier').abilities, {
-			0: 'Dual Wield', 1: 'Divine Favor', H: 'Ruined Sky', S: 'Hollow Hero',
+			0: 'Tough Claws', 1: 'Divine Favor', H: 'Lanceguard', S: 'Hollow Hero',
 		});
 		for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
 			const validator = TeamValidator.get(format + '@@@Obtainable Abilities, Obtainable Moves');
@@ -81,7 +81,7 @@ describe('Greed IF and the copy roster', () => {
 			revise(p, 2);
 			assert(p.volatiles.perfectoutcome);
 			hit(p, foe, 'psychic');
-			assert.equal(ally.hp, 1400);
+			assert.equal(ally.hp, 1600);
 			assert(p.side.sideConditions.luckychant);
 			assert.equal(p.side.revisions.count, 2);
 		});
@@ -117,7 +117,7 @@ describe('Greed IF and the copy roster', () => {
 			assert.equal(p.lastMoveUsed.name, route.name);
 		});
 	}
-	it('banks one per holder per turn, updates allies, spends once and heals the bench', () => {
+	it('banks one per holder per turn, updates allies, spends once and heals active members', () => {
 		const [p, q, ally] = start([pig, hero, bear, mew], undefined, true);
 		hit(q, p, 'shadowball');
 		assert.equal(p.hp, 1400);
@@ -128,33 +128,33 @@ describe('Greed IF and the copy roster', () => {
 		battle.boost({ atk: -1 }, ally, q, Dex.moves.get('growl'));
 		assert(p.volatiles.revisionthree);
 		const m = hit(ally, q, 'tackle', { accuracy: 0 });
-		assert.equal(m.accuracy, true);
-		assert(m.ignorePositiveDefensive);
+		assert.equal(m.accuracy, 0);
+		assert(!m.ignorePositiveDefensive);
 		battle.turn++;
 		revise(p, 2);
 		assert(ally.volatiles.perfectoutcome);
 		p.hp = 600;
 		const move = hit(p, q, 'swift');
 		assert(move.ignoreScreens);
-		assert.equal(p.hp, 800);
-		assert.equal(ally.hp, 1200);
-		assert.equal(battle.p1.pokemon[2].hp, 1200);
+		assert.equal(p.hp, 1000);
+		assert.equal(ally.hp, 1400);
+		assert.equal(battle.p1.pokemon[2].hp, 1000);
 		assert.equal(battle.p1.pokemon[3].hp, 1000);
 		assert.equal(battle.p1.revisions.count, 2);
 		assert(!ally.volatiles.perfectoutcome);
 	});
 	for (const doubles of [false, true]) {
 		const mode = doubles ? 'doubles' : 'singles';
-		it('blocks only foe drops at four and five, then releases protection in ' + mode, () => {
+		it('blocks only foe drops from three, then releases protection in ' + mode, () => {
 			const [p, q, ally] = start([pig, hero], undefined, doubles);
 			const drop = (source, target, stat) => battle.boost({ [stat]: -1 }, target, source, Dex.moves.get('growl'));
 			revise(p, 3);
 			drop(q, p, 'atk');
-			assert.equal(p.boosts.atk, -1);
+			assert.equal(p.boosts.atk, 0);
 			battle.turn++;
 			revise(p);
 			battle.boost({ atk: -1, spe: -1, def: 1 }, p, q, Dex.moves.get('growl'));
-			assert.equal(p.boosts.atk, -1);
+			assert.equal(p.boosts.atk, 0);
 			assert.equal(p.boosts.spe, 0);
 			assert.equal(p.boosts.def, 1);
 			drop(p, p, 'spa');
@@ -179,18 +179,18 @@ describe('Greed IF and the copy roster', () => {
 			assert.equal(p.boosts.accuracy, -1);
 		});
 		for (const user of [pig, mon('Meowstic-F-Mega', 'Alchemist Sight')]) {
-			it(user.ability + ' heals each family member once on the first Psychic payoff in ' + mode, () => {
+			it(user.ability + ' heals active members once plus the weakest ally on a Psychic payoff in ' + mode, () => {
 				const [p, q, ally] = start([user, hero, bear, mew], undefined, doubles);
 				ally.hp = 200;
 				revise(p, 5);
 				hit(p, q, 'psychic', { secondaries: null, multihit: 2 });
-				assert.equal(p.hp, 1200);
-				assert.equal(ally.hp, 400);
-				assert.equal(battle.p1.pokemon[2].hp, 1200);
+				assert.equal(p.hp, 1400);
+				assert.equal(ally.hp, doubles ? 600 : 200);
+				assert.equal(battle.p1.pokemon[2].hp, 1000);
 				assert.equal(battle.p1.pokemon[3].hp, 1000);
 				assert.equal(p.side.revisions.count, 2);
 				hit(p, q, 'shadowball', { secondaries: null });
-				assert.equal(ally.hp, 400);
+				assert.equal(ally.hp, doubles ? 600 : 200);
 			});
 		}
 	}
@@ -449,10 +449,158 @@ describe('Greed IF and the copy roster', () => {
 		assert.equal(m.overrideOffensiveStat, 'spd');
 		assert.equal(m.hit, 3);
 		assert.equal(m.basePower, 30);
-		assert.equal(p.m.starPunches, 1);
+		assert.equal(m.type, 'Bug');
+		assert.equal(battle.field.pseudoWeather.sharedclock.count, 1);
+		assert(p.volatiles.clockone);
 		hit(p, q, 'machpunch');
 		hit(p, q, 'machpunch');
-		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('icepunch'), 0), 1);
+		assert(p.volatiles.clockready);
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('icepunch'), 0), 0);
+		battle.makeChoices('move splash', 'move splash');
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('icepunch'), 0), 2);
+		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), 0);
+	});
+	it('shares time between opponents, applies the payoff to both and resets at turn end', () => {
+		const [p, q] = start([mon('Ledian', 'Star Platinum', ['cometpunch'])],
+			[mon('Dusknoir', 'The World', ['megapunch'])]);
+		p.hp = p.maxhp = p.baseMaxhp = 6000;
+		const openingDefense = p.boosts.def; // Pressure can lower Defense on entry.
+		battle.makeChoices('move cometpunch', 'move megapunch');
+		assert(p.volatiles.clocktwo && q.volatiles.clocktwo);
+		assert.equal(q.lastMoveUsed.basePower, 100);
+		assert.equal(q.lastMoveUsed.type, 'Ghost');
+		assert.equal(p.boosts.def, openingDefense);
+		battle.makeChoices('move cometpunch', 'move megapunch');
+		assert(p.volatiles.clockready && q.volatiles.clockready);
+		assert.equal(q.lastMoveUsed.basePower, 100);
+		battle.makeChoices('move cometpunch', 'move megapunch');
+		for (const user of [p, q]) {
+			assert.equal(user.lastMoveUsed.priority, 2);
+			assert(user.lastMoveUsed.ignorePositiveDefensive);
+			assert(!user.volatiles.clockready && !user.volatiles.clockstopped);
+		}
+		assert.equal(q.lastMoveUsed.basePower, 130);
+		assert.equal(p.boosts.def, openingDefense - 1);
+		assert(!battle.field.pseudoWeather.sharedclock);
+		assert.equal(battle.log.filter(line => line.includes('Time has stopped!')).length, 1);
+	});
+	it('shares time in doubles without charging from allies or counting each spread target', () => {
+		const [p, q, ally] = start([mon('Dusknoir', 'The World', ['megapunch', 'rockslide', 'splash']),
+			mon('Ledian', 'Star Platinum', ['cometpunch', 'splash'])], [mew, mew], true);
+		hit(p, ally, 'megapunch');
+		q.hp = q.maxhp = q.baseMaxhp = 6000;
+		assert.equal(p.hp, 1000);
+		assert(!battle.field.pseudoWeather.sharedclock);
+		hit(p, q, 'rockslide');
+		assert.equal(p.hp, 1000);
+		assert(p.volatiles.clockone && ally.volatiles.clockone);
+		const before = q.hp;
+		hit(p, q, 'megapunch');
+		assert.equal(p.hp, 1000 + Math.floor((before - q.hp) / 8));
+		hit(ally, q, 'cometpunch');
+		assert(p.volatiles.clockready && ally.volatiles.clockready);
+		battle.makeChoices('move splash, move splash', 'move splash, move splash');
+		battle.makeChoices('move megapunch 1, move cometpunch 2', 'move splash, move splash');
+		assert.equal(p.lastMoveUsed.basePower, 130);
+		assert.equal(ally.lastMoveUsed.priority, 2);
+		assert(!battle.field.pseudoWeather.sharedclock);
+	});
+	it('banks time on switching and keeps the payoff through a status turn', () => {
+		const [p, q, ally] = start([mon('Ledian', 'Star Platinum'), mon('Dusknoir', 'The World', ['splash', 'megapunch'])]);
+		hit(p, q, 'cometpunch');
+		hit(p, q, 'icepunch');
+		battle.makeChoices('switch 2', 'move splash');
+		assert(ally.volatiles.clocktwo);
+		ally.boosts.spa = 3;
+		q.hp = q.maxhp = q.baseMaxhp = 6000;
+		hit(ally, q, 'shadowball');
+		assert(ally.volatiles.clockready);
+		battle.makeChoices('move splash', 'move splash');
+		assert(ally.volatiles.clockready);
+		battle.makeChoices('move megapunch', 'move splash');
+		assert.equal(ally.lastMoveUsed.category, 'Special');
+		assert.equal(ally.lastMoveUsed.basePower, 130);
+		assert(!battle.field.pseudoWeather.sharedclock);
+	});
+	function readyClock(p) {
+		battle.field.addPseudoWeather('sharedclock', p);
+		Object.assign(battle.field.pseudoWeather.sharedclock, { count: 3, readyTurn: battle.turn });
+	}
+	for (const blocker of ['Armor Tail', 'Dazzling', 'Queenly Majesty', 'Heavenly Restriction',
+		'Psychic Terrain', 'Psychic Aura', 'Quick Guard']) {
+		it('ignores ' + blocker + ' only during Stopped Time', () => {
+			const [p, q] = start([mon('Ledian', 'Star Platinum')], [mon('Mew',
+				blocker.startsWith('Psychic') || blocker === 'Quick Guard' ? 'No Ability' : blocker)]);
+			if (blocker === 'Psychic Terrain') battle.field.setTerrain('psychicterrain', p);
+			if (blocker === 'Psychic Aura') {
+				battle.field.startTerrain('rockyterrain');
+				q.setAbility('voidvoice');
+				battle.field.setAura('psychicterrain', 5, p, Dex.moves.get('psychicterrain'));
+			}
+			if (blocker === 'Quick Guard') q.side.addSideCondition('quickguard', q);
+			hit(p, q, 'machpunch');
+			assert.equal(q.hp, 1000, battle.log.join('\n'));
+			readyClock(p);
+			hit(p, q, 'machpunch');
+			assert(q.hp < 1000, battle.log.join('\n'));
+		});
+	}
+	for (const shield of ['protect', 'kingsshield', 'maxguard']) {
+		it('halves each protected punch through ' + shield, () => {
+			const [p, q] = start([mon('Ledian', 'Star Platinum')]);
+			q.hp = q.maxhp = q.baseMaxhp = 9000;
+			battle.randomChance = () => false;
+			readyClock(p);
+			hit(p, q, 'cometpunch');
+			const power = 9000 - q.hp;
+			q.addVolatile(shield, q);
+			const before = q.hp;
+			hit(p, q, 'cometpunch');
+			assert.equal(before - q.hp, Math.floor(power / 6) * 3, battle.log.join('\n'));
+			assert.equal(p.boosts.atk, 0);
+		});
+	}
+	it('pierces protection per target for ranged attacks, even beside Armor Tail', () => {
+		const [p, q] = start([mon('Dusknoir', 'The World'), mew], [mew, mon('Mew', 'Armor Tail')], true);
+		const other = battle.p2.active[1];
+		readyClock(p);
+		q.addVolatile('protect', q);
+		hit(p, q, 'swift', { priority: 2 });
+		assert(other.hp < 1000);
+		assert.equal(1000 - q.hp, Math.floor((1000 - other.hp) / 2), battle.log.join('\n'));
+	});
+	for (const redirect of ['followme', 'ragepowder', 'lightningrod', 'stormdrain']) {
+		it('tracks the chosen foe through ' + redirect, () => {
+			const ability = ['lightningrod', 'stormdrain'].includes(redirect);
+			const [p, q] = start([mon('Dusknoir', 'The World'), mew],
+				[mew, mon('Mew', ability ? redirect : 'No Ability')], true);
+			const other = battle.p2.active[1];
+			if (!ability) other.addVolatile(redirect, other);
+			readyClock(p);
+			hit(p, q, redirect === 'stormdrain' ? 'watergun' : 'thunderbolt');
+			assert(q.hp < 1000, battle.log.join('\n'));
+			assert.equal(other.hp, 1000);
+		});
+	}
+	it('tracks the original target if opponents swap positions before execution', () => {
+		const [p, q] = start([mon('Dusknoir', 'The World', ['megapunch']), mew],
+			[mew, mew], true);
+		const other = battle.p2.active[1];
+		readyClock(p);
+		battle.onEvent('BeforeTurn', battle.format, () => { battle.swapPosition(q, 1); });
+		battle.makeChoices('move megapunch 1, move splash', 'move splash, move splash');
+		assert.equal(q.position, 1);
+		assert(q.hp < 1000, battle.log.join('\n'));
+		assert.equal(other.hp, 1000);
+	});
+	it('leaves Leavanny with one Sunweaver passive granting Swarm and Chlorophyll', () => {
+		const [p, q] = start([mon('Leavanny', 'Triage')]);
+		assert.deepEqual(p.species.passives, ['sunweaver']);
+		const speed = p.getStat('spe');
+		battle.field.setWeather('sunnyday', p);
+		assert.equal(p.getStat('spe'), speed * 2);
+		p.hp = 1;
+		assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('xscissor'), 100), 150);
 	});
 	it('arms Spinda on an opposing drop', () => {
 		const [p, q] = start([mon('Spinda', 'Drunken Master')]);

@@ -1660,12 +1660,13 @@ export const Terrains: { [k: string]: TerrainData } = {
 					this.add('-message', 'Legendary power accelerated the attack!');
 					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
 				}
-				if ((move.type === 'Fairy' || move.type === 'Normal') &&
+				const calledJudgment = move.id === 'judgment' && move.sourceEffect === 'naturepower';
+				if (!calledJudgment && (move.type === 'Fairy' || move.type === 'Normal') &&
 					(move.category === 'Special' || move.signatureLearnedCategory === 'Special')) {
 					this.add('-message', 'The holy energy resonated with the attack!');
 					modifier *= categoryPower(move, 'Special', adaptiveFieldMultiplier(this, source, target, 1.5));
 				}
-				if (move.type === 'Dragon' || move.type === 'Psychic') {
+				if (!calledJudgment && (move.type === 'Dragon' || move.type === 'Psychic')) {
 					this.add('-message', 'The legendary energy resonated with the attack!');
 					modifier *= adaptiveFieldMultiplier(this, source, target, 1.2);
 				}
@@ -2370,9 +2371,9 @@ export const Terrains: { [k: string]: TerrainData } = {
 					this.add('-message', 'The ethereal energy strengthened the attack!');
 					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
 				}
-				if (strongBoost.includes(move.id)) {
+				if (strongBoost.includes(move.id) || move.id === 'lightfall') {
 					this.add('-message', 'The light shone through the infinite darkness!');
-					modifier *= adaptiveFieldMultiplier(this, source, target, 2);
+					modifier *= adaptiveFieldMultiplier(this, source, target, move.name === 'Lightfall' ? 1.5 : 2);
 				}
 				if (move.id === 'doomdesire' || move.id === 'nostraswish') {
 					this.add('-message', 'A star came crashing down on ' + target.name);
@@ -2716,9 +2717,9 @@ export const Terrains: { [k: string]: TerrainData } = {
 						this.add('-message', 'Starlight surged through the attack!');
 						modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
 					}
-					if (strongBoost.includes(move.id)) {
+					if (strongBoost.includes(move.id) || move.id === 'lightfall') {
 						this.add('-message', 'The astral energy boosted the attack!');
-						modifier *= adaptiveFieldMultiplier(this, source, target, 2);
+						modifier *= adaptiveFieldMultiplier(this, source, target, move.name === 'Lightfall' ? 1.5 : 2);
 					}
 					return this.chainModify(modifier);
 				}

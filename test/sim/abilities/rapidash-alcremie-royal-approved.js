@@ -257,19 +257,15 @@ describe('October Rapidash, Alcremie, royal and Mega Parasect additions', () => 
 					move
 				);
 		});
-	it('Tireless Muscle retains Inner Focus under suppression and heals only once at end of turn', () => {
-		const [p, a, q] = setup('Poliwrath', 'Knuckle Tide');
+	it('Poliwrath retains Reservoir when its selected ability is suppressed', () => {
+		const [p, , q] = setup('Poliwrath', 'Iron Fist');
 		p.addVolatile('gastroacid');
-		assert(!p.addVolatile('flinch', q));
-		battle.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
-		assert.equal(p.boosts.atk, 0);
+		assert.deepEqual(p.getPassives(), ['reservoir']);
 		p.hp = 500;
-		hit(q, p, 'doublehit', { damage: 20, multihit: 3 });
-		assert.equal(p.hp, 440);
+		hit(q, p, 'watergun');
+		assert.equal(p.hp, 750);
 		battle.fieldEvent('Residual');
-		assert.equal(p.hp, 502);
-		battle.fieldEvent('Residual');
-		assert.equal(p.hp, 502);
+		assert.equal(p.hp, 750);
 	});
 	for (const kind of ['ally', 'residual', 'substitute', 'recoil', 'healblock'])
 		it('Tireless Muscle excludes or respects ' + kind, () => {

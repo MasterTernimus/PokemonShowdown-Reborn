@@ -6,8 +6,7 @@ export const techniqueText = {
 		name: 'Cursed Collection',
 		shortDesc: 'Cursed Body. Faints and disables build four curses for Maximum Uzumaki.',
 		desc: 'Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. ' +
-			'The first curse in each cycle heals the collector by 1/16 HP. At two, take 15% less damage. ' +
-			'At three, Ghost and Dark moves gain 20% power unless Mourning Vessel is boosted. ' +
+			'At two or more, take 15% less damage. ' +
 			'At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. ' +
 			'When both are ready, the pair can use one joint finisher per battle.',
 	},
@@ -35,7 +34,7 @@ export function installFamilyTechniqueMoves(moves: MoveDataTable) {
 
 type TechniqueMove = ActiveMove & {
 	convergenceAttack?: boolean, purple?: boolean, uzumaki?: boolean, unbound?: boolean,
-	spentTechnique?: boolean, clearedTarget?: Pokemon, covered?: Pokemon[], crossfire?: Pokemon[],
+	spentTechnique?: boolean, clearedTarget?: Pokemon, covered?: Pokemon[],
 };
 type Group = Side & { reunionSpent?: boolean };
 const infinity = ['insight', 'coldlogic', 'limitless'];
@@ -122,7 +121,6 @@ function collect(p: Pokemon, n = 1) {
 	const before = p.m.curses || 0;
 	p.m.curses = Math.min(cap(p), before + n);
 	if (before === p.m.curses) return;
-	if (!before) restore(p, 1 / 16);
 	display(p.side);
 }
 export function collectDisable(p: Pokemon | null | undefined, foe: Pokemon) {
@@ -159,7 +157,7 @@ export function paired(p: Pokemon) {
 	return live(p, collectors).length > 0;
 }
 
-// Apply before Focus Sash and Sturdy. Track distinct attackers rather than individual hits.
+// Apply before Focus Sash and Sturdy.
 export function techniqueDamage(p: Pokemon, source: Pokemon, move: TechniqueMove, amount: number) {
 	if (!roles.includes(p.ability) || p.ignoringAbility()) return amount;
 	const b = p.battle;
@@ -167,17 +165,6 @@ export function techniqueDamage(p: Pokemon, source: Pokemon, move: TechniqueMove
 	if (collector && p.m.curses >= 2) amount = b.modify(amount, 0.85);
 	const allies = live(p, collector ? infinity : collectors).filter(q => q.isActive);
 	if (!allies.length) return amount;
-	if (move.spreadHit) amount = b.modify(amount, 0.9);
-	if (p.m.frontTurn !== b.turn) {
-		p.m.frontTurn = b.turn;
-		p.m.firstFoe = source;
-		p.m.coverUsed = false;
-	}
-	if (!p.m.coverUsed && p.m.firstFoe !== source) {
-		p.m.coverUsed = true;
-		(move.crossfire ||= []).push(p);
-	}
-	if (move.crossfire?.includes(p)) amount = b.modify(amount, 0.75);
 	if (collector) {
 		const guard = allies.find(shieldReady);
 		if (guard && amount >= p.hp && !move.covered?.includes(p)) {
@@ -283,10 +270,6 @@ export function techniqueFaint(p: Pokemon, source?: Pokemon | null, effect?: Eff
 export function installFamilyTechniques(abilities: AbilityDataTable) {
 	abilities.cursedcollection = {
 		...abilities.cursedbody, ...techniqueText.cursedcollection, num: 34503, rating: 4,
-		onBasePower(power, p, target, move: TechniqueMove) {
-			if (p.m.curses >= 3 && !move.uzumaki && ['Ghost', 'Dark'].includes(move.type) &&
-				!(p.side.totalFainted && p.hasAbilityOrPassive('mourningvessel'))) return this.chainModify(1.2);
-		},
 	};
 	const grip = abilities.reapersgrip;
 	const { onDamagingHit, onSourceDamagingHit } = grip;
@@ -296,7 +279,6 @@ export function installFamilyTechniques(abilities: AbilityDataTable) {
 		collection.onDamagingHit!.call(this, damage, target, source, move);
 	};
 	grip.onFaint = collection.onFaint;
-	grip.onBasePower = collection.onBasePower;
 	grip.onSourceDamagingHit = function (damage, target, source, move: TechniqueMove) {
 		// Uzumaki already drains a quarter, even when it chooses Ghost.
 		if (!move.uzumaki) onSourceDamagingHit?.call(this, damage, target, source, move);

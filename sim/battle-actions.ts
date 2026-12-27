@@ -16,7 +16,7 @@ import { abilityIncludesComponent } from '../data/ability-components';
 import { finishIgnition, foretold, smileSwitch } from '../data/pride-if';
 import { hasBlackStar } from '../data/twin-stars';
 import { failedAttempt, outgoingPath, revisionSwitch } from '../data/revisions';
-import { role, showHunt, smileMarked, smileStage } from '../data/family-links';
+import { showHunt, smileMarked, smileStage } from '../data/family-links';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
 import { applyMegaSignatureCategory } from '../data/form-signatures';
@@ -159,7 +159,6 @@ export class BattleActions {
 		const oldActive = side.active[pos];
 		const fromCourt = outgoingCourt(oldActive, !!isDrag);
 		const fromPath = !isDrag && oldActive && outgoingPath(oldActive);
-		const fromSmile = !isDrag && oldActive?.hp && oldActive.m.smileHit && !oldActive.ignoringAbility() && role(oldActive);
 		const coveringSwitch = !isDrag && !sourceEffect && oldActive?.hp > 0 && oldActive.hp * 2 <= oldActive.maxhp;
 		let brokeTransferredSubstitute = false;
 		const unfaintedActive = oldActive?.hp ? oldActive : null;
@@ -316,13 +315,11 @@ export class BattleActions {
 		delete pokemon.m.venomBastionSealPending;
 		delete pokemon.m.familyGuardianUsed;
 		pokemon.m.outgoingPath = fromPath;
-		pokemon.m.smileFrom = fromSmile;
 		pokemon.m.courtFrom = fromCourt;
 		for (const key of ['courtDisplay', 'attendantBeast', 'shadowHit', 'retainerSpent',
 			'coverTurn', 'courtPivot', 'azureHit']) {
 			delete pokemon.m[key];
 		}
-		delete pokemon.m.smileHit;
 		delete pokemon.m.revisionCombat;
 		delete pokemon.m.familyGuardianPending;
 		delete pokemon.m.matriarchVigilUsed;
@@ -1348,8 +1345,8 @@ export class BattleActions {
 					if (!move.spreadHit) this.battle.attrLastMove('[miss]');
 					this.battle.add('-miss', pokemon, target);
 				}
+				this.battle.runEvent('Miss', pokemon, target, move);
 			}
-			this.battle.runEvent('Miss', pokemon, target, move);
 		}
 		return hitResults;
 	}
@@ -1377,7 +1374,6 @@ export class BattleActions {
 			this.battle.attrLastMove('[still]');
 		}
 		for (const i of targets.keys()) {
-			this.battle.runEvent('Miss', pokemon, targets[i], move);
 			if (hitResults[i] !== this.battle.NOT_FAIL) hitResults[i] = hitResults[i] || false;
 		}
 		return hitResults;
@@ -1670,6 +1666,7 @@ export class BattleActions {
 		pokemon.lastDamage = 0;
 		let targetHits = move.multihit || 1;
 		if (Array.isArray(targetHits)) {
+			const twinTails = targetHits[0] === 2 && targetHits[1] === 5 && pokemon.hasAbilityOrPassive('twintails');
 			if ((move as any).silkenSalvo) {
 				targetHits = pokemon.hasItem('loadeddice') ? 5 : this.battle.sample([2, 2, 3, 3, 4, 5]);
 			} else if (pokemon.hasItem('loadeddice')) {
@@ -1687,6 +1684,8 @@ export class BattleActions {
 			} else {
 				targetHits = this.battle.random(targetHits[0], targetHits[1] + 1);
 			}
+			// Preserve the usual hit distribution above the floor, including the five-hit ceiling with Loaded Dice.
+			if (twinTails) targetHits = Math.min(5, Math.max(3, targetHits));
 		}
 		if (targetHits === 10 && pokemon.hasItem('loadeddice')) targetHits = 5 + this.battle.random(2);
 		targetHits = Math.floor(targetHits);
@@ -3679,7 +3678,7 @@ export class BattleActions {
 		const bypassProtect = target.getMoveHitData(move).bypassProtect;
 		if (bypassProtect) {
 			const shadowFeint = bypassProtect !== true && bypassProtect.id === 'shadowfeint';
-			baseDamage = this.battle.modify(baseDamage, shadowFeint ? [1, 3] : 0.25);
+			baseDamage = this.battle.modify(baseDamage, move.clockAttack ? 0.5 : shadowFeint ? [1, 3] : 0.25);
 			if (bypassProtect !== true && bypassProtect.effectType === 'Ability') {
 				this.battle.add('-ability', pokemon, bypassProtect.name);
 			}

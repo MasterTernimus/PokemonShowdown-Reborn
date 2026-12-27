@@ -1,6 +1,9 @@
-import type { AbilityDataTable } from '../sim/dex-abilities';
+import type { AbilityData, AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 import { formSignature } from './form-signatures';
+
+const stoppedTimeText = 'At three charges, the next eligible attack after this turn opens Stopped Time for one turn. ' +
+	'On both sides, Star Platinum punches and The World attacks gain +2 priority, ignore priority blockers, redirection and defensive boosts, and deal half damage through Protect. Excludes Z and Max Moves.';
 
 export const EchoText = {
 	unconditionallove: {
@@ -8,8 +11,12 @@ export const EchoText = {
 		desc: 'Infiltrator. Mimic uses Pure Love until struck by a copyable attack, then uses the latest one with STAB and the higher offense. For that attack only, borrow the original user’s copyable ability and passives alongside your own. Entry effects do not trigger. Memory survives switching. No Z, Max, OHKO, transformed signature or uncopyable moves. Land three hits (once per foe per move) to heal 1/4 HP and activate Full Bond once per battle for three turns. Take 20% less damage and power up copies by 20%.',
 	},
 	starplatinum: {
-		name: 'Star Platinum', shortDesc: 'Punches use higher Sp. Def on base Ledian. Every fourth landed punch gets +1 priority.',
-		desc: 'Base Ledian uses Sp. Def instead of Attack for physical punches if higher. After three successful punching moves, the next punch gets +1 priority. Comet Punch becomes Star Barrage.',
+		name: 'Star Platinum', shortDesc: 'Punches use higher Sp. Def on Ledian. Three shared charges unlock Stopped Time.',
+		desc: 'Ledian’s physical punches use Sp. Def if higher. Comet Punch becomes Bug-type Star Barrage. Each successful punch move adds one shared charge. ' + stoppedTimeText,
+	},
+	theworld: {
+		name: 'The World', shortDesc: 'Punches drain 1/8. Damaging attacks build Stopped Time with Star Platinum.',
+		desc: 'Punches heal 1/8 of damage dealt. Mega Punch becomes Road Roller. Damage a foe to add one shared charge per move. ' + stoppedTimeText,
 	},
 	drunkenmaster: {
 		name: 'Drunken Master', shortDesc: 'Scrappy. Adaptive contact. Foe stat drops arm confusion. Confused foes deal 20% less.',
@@ -30,7 +37,7 @@ export const EchoText = {
 };
 
 type EchoMove = ActiveMove & {
-	loveCopy?: ID, boundFoes?: Pokemon[], springHit?: boolean, punchCounted?: boolean,
+	loveCopy?: ID, boundFoes?: Pokemon[], springHit?: boolean,
 };
 function adaptive(user: Pokemon, move: ActiveMove) {
 	move.category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
@@ -57,7 +64,92 @@ function restoreBerry(user: Pokemon) {
 	user.battle.add('-item', user, user.getItem(), '[from] ability: Emergency Battery');
 }
 
+const clockBadges = ['clockone', 'clocktwo', 'clockready', 'clockstopped'];
+function displayClock(p: Pokemon, active = true) {
+	const clock = p.battle.field.pseudoWeather.sharedclock;
+	const badge = active && clock && clockBadges[clock.spent ? 3 : clock.count - 1];
+	for (const id of clockBadges) {
+		if (p.volatiles[id] && id !== badge) p.removeVolatile(id);
+	}
+	if (badge && !p.volatiles[badge]) p.addVolatile(badge, p);
+}
+function refreshClock(battle: Battle) {
+	for (const p of battle.getAllActive()) {
+		if (p.hasAbility(['starplatinum', 'theworld'])) displayClock(p);
+	}
+}
+
+type ClockMove = ActiveMove & { clockCounted?: boolean, clockDrain?: number };
+function clockAbility(world: boolean): AbilityData {
+	// Never give a slower user a payoff after priority has already been sorted for the charging turn.
+	function eligible(move: ActiveMove) {
+		return move.category !== 'Status' && !move.isZ && !move.isMax && (world || !!move.flags.punch);
+	}
+	function ready(p: Pokemon, move: ActiveMove) {
+		const clock = p.battle.field.pseudoWeather.sharedclock;
+		return eligible(move) && clock?.count === 3 && clock.readyTurn <= p.battle.turn;
+	}
+	return {
+		...(world ? EchoText.theworld : EchoText.starplatinum), num: world ? 34220 : 34215, flags: {}, rating: 4,
+		onStart(p) { displayClock(p); },
+		onEnd(p) { displayClock(p, false); },
+		onModifyPriority(priority, user, target, move) {
+			if (!ready(user, move)) return;
+			move.clockPriority = true;
+			return priority + 2;
+		},
+		onModifyMove(move: ClockMove, user) {
+			if (!world && move.flags.punch && user.species.id === 'ledian' &&
+				move.category === 'Physical' && user.getStat('spd') > user.getStat('atk')) {
+				move.overrideOffensiveStat = 'spd';
+			}
+			if (!ready(user, move)) return;
+			move.clockAttack = true;
+			move.tracksTarget = true;
+			move.ignorePositiveDefensive = true;
+			if (world && move.name === 'Road Roller') {
+				move.basePower = 130;
+				move.secondaries = [{ chance: 100, boosts: { def: -1 } }];
+			}
+		},
+		onTryMove(user, target, move: ClockMove) {
+			const clock = this.field.pseudoWeather.sharedclock;
+			if (!move.clockAttack || !clock || clock.spent) return;
+			clock.spent = true;
+			this.add('-message', 'Time has stopped!');
+			refreshClock(this);
+		},
+		onSourceAfterDamageApplied(damage, foe, user, move: ClockMove) {
+			if (!damage || move.effectType !== 'Move' || user.isAlly(foe)) return;
+			if (world && move.flags.punch) move.clockDrain = (move.clockDrain || 0) + damage;
+			if (!eligible(move) || move.clockCounted || move.clockAttack) return;
+			move.clockCounted = true;
+			if (!this.field.pseudoWeather.sharedclock) this.field.addPseudoWeather('sharedclock', user);
+			const clock = this.field.pseudoWeather.sharedclock;
+			if (!clock || clock.count >= 3) return;
+			if (++clock.count === 3) clock.readyTurn = this.turn + 1;
+			refreshClock(this);
+		},
+		onAnyAfterAttackResolved(user, target, move: ClockMove) {
+			if (!world || user !== this.effectState.target || !move?.clockDrain || !user.hp) return;
+			const amount = move.clockDrain;
+			delete move.clockDrain;
+			this.heal(Math.max(1, Math.floor(amount / 8)), user, user, this.effect);
+		},
+	};
+}
+
 export const EchoConditions: ConditionDataTable = {
+	sharedclock: {
+		name: 'Shared Clock',
+		onFieldStart() { this.effectState.count = 0; },
+		onFieldResidualOrder: 29,
+		onFieldResidual() {
+			if (!this.effectState.spent) return;
+			this.field.removePseudoWeather('sharedclock');
+			refreshClock(this);
+		},
+	},
 	fullbond: {
 		name: 'Full Bond', duration: 3, noCopy: true,
 		onStart(p) { this.add('-start', p, 'Full Bond', '[silent]'); },
@@ -89,7 +181,10 @@ export const EchoConditions: ConditionDataTable = {
 		},
 	},
 };
-for (const [id, name] of Object.entries({ boundone: 'Bound One', boundtwo: 'Bound Two' })) {
+for (const [id, name] of Object.entries({
+	boundone: 'Bound One', boundtwo: 'Bound Two', clockone: 'Clock One', clocktwo: 'Clock Two',
+	clockready: 'Clock Ready', clockstopped: 'Clock Stopped',
+})) {
 	EchoConditions[id as ID] = {
 		name, noCopy: true,
 		onStart(p) { this.add('-start', p, name, '[silent]'); },
@@ -131,27 +226,8 @@ export function installEchoes(a: AbilityDataTable) {
 			if (user.volatiles.fullbond && move.loveCopy) return this.chainModify(1.2);
 		},
 	};
-	a.starplatinum = {
-		...EchoText.starplatinum, num: 34215, flags: {}, rating: 4,
-		onModifyPriority(priority, user, target, move) {
-			if (move.flags.punch && user.m.starPunches === 3) return priority + 1;
-		},
-		onModifyMove(move: EchoMove, user) {
-			if (!move.flags.punch) return;
-			if (user.m.starPunches === 3) {
-				user.m.starPunches = 0;
-				move.punchCounted = true;
-			}
-			if (user.species.id === 'ledian' && move.category === 'Physical' && user.getStat('spd') > user.getStat('atk')) {
-				move.overrideOffensiveStat = 'spd';
-			}
-		},
-		onSourceAfterDamageApplied(damage, foe, user, move: EchoMove) {
-			if (!damage || move.effectType !== 'Move' || !move.flags.punch || move.punchCounted || user.isAlly(foe)) return;
-			move.punchCounted = true;
-			user.m.starPunches = (user.m.starPunches || 0) + 1;
-		},
-	};
+	a.starplatinum = clockAbility(false);
+	a.theworld = clockAbility(true);
 	a.drunkenmaster = {
 		...a.scrappy, ...EchoText.drunkenmaster, num: 34216, rating: 3,
 		onModifyMove(move, user) {

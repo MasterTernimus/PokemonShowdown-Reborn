@@ -17,7 +17,7 @@ export const ApprovedMovepoolCuts: Record<string, readonly string[]> = {
 	alcremie: ['sparklyswirl'],
 	alomomola: ['bodypress', 'razorshell'],
 	altaria: ['bleakwindstorm', 'dragonascent', 'ficklebeam', 'drainingkiss', 'honeclaws', 'petaldance'],
-	ambipom: ['gigadrain', 'solarblade', 'victorydance'],
+	ambipom: ['beatup', 'cometpunch', 'gigadrain', 'solarblade', 'victorydance'],
 	amoonguss: ['bodypress', 'closecombat', 'dazzlinggleam', 'skullbash', 'toxicspikes'],
 	ampharos: ['flamethrower', 'fusionflare', 'fusionbolt', 'thundercage'],
 	appletun: ['dragonenergy'],

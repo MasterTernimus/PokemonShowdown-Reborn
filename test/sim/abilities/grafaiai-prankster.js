@@ -20,7 +20,7 @@ describe('Grafaiai Prankster passive', () => {
 	it('uses the revised Defense while preserving all slots', () => {
 		const [p] = setup();
 		assert.deepEqual(p.getPassives(), ['prankster']);
-		assert.deepEqual(p.species.abilities, { 0: 'Unburden', 1: 'Toxic Signature', H: 'Sticky Hold' });
+		assert.deepEqual(p.species.abilities, { 0: 'Unburden', 1: 'Toxic Signature', H: 'Corrosion' });
 		assert.deepEqual(p.species.baseStats, { hp: 63, atk: 95, def: 75, spa: 80, spd: 72, spe: 110 });
 	});
 	for (const ability of ['Unburden', 'Toxic Signature', 'Prankster'])

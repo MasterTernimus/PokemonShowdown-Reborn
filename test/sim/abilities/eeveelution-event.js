@@ -37,14 +37,7 @@ describe('Eeveelution event abilities', () => {
 		assert.deepEqual(Dex.species.get('Glaceon').abilities, {
 			0: 'Permafrost', 1: 'Slush Rush', H: 'Technician', S: 'Mind Freeze',
 		});
-		assert.deepEqual(Dex.species.get('Espeon').abilities, {
-			0: 'Trace',
-			1: 'Synchronize',
-			H: 'Psychic Surge',
-			S: 'Mind Freeze',
-			E: 'Eclipse',
-			F: 'Empty Library',
-		});
+		assert.deepEqual(Dex.species.get('Espeon').abilities, { 0: 'Trace', 1: 'Empty Library', H: 'Psychic Surge', S: 'Mind Freeze', E: 'Eclipse' });
 	});
 
 	it('uses Divineon mechanics with Umbreon-Perfect appearance for Umbreon Ascendance', () => {

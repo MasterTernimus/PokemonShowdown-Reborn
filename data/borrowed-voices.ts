@@ -3,19 +3,15 @@ import type { ConditionDataTable } from '../sim/dex-conditions';
 
 import { extend } from './pride-if';
 
-const rules = ' Bring both to share a book. Each faint adds a page, even while benched. ' +
-	'At 1, drain 1/16 of damage. At 2, also take 10% less attack damage. ' +
-	'At 3, the next hit spends all pages and heals the user by 1/8 instead of draining. It gains 25% power except for Hell’s Snipe. ' +
-	'Keep three different Memories based on fallen Pokémon’s highest base stats. HP cuts damage by 10% at half HP or less. ' +
-	'Speed gives +20%. Atk or SpA adds 15% damage and Def or SpD cuts 15% in that category. ' +
-	'Only the strongest book, Memory or repeat reduction applies. In doubles, hit the same foe for +1 crit stage on the second partner’s attack. ' +
-	'Losing the last partner grants inheritance and the usual pages. New World stores four Memories and two attacks. First faint gives two pages and first Reconstruction keeps one.';
+const rules = ' Bring both. Each faint adds a page and records its last eligible attack. ' +
+	'At 2, take 10% less damage. At 3, spend the book on hit and heal ⅛ HP. Recorded moves stay. ' +
+	'In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.';
 export const VoiceText = {
 	patchworkheart: {
 		name: 'Patchwork Heart', shortDesc: 'Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.',
 		desc: 'Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. ' +
 			'Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. ' +
-			'Reconstruction steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach.' + rules,
+			'Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach.' + rules,
 	},
 	crimsonscorpion: {
 		name: 'Crimson Scorpion', shortDesc: 'Sniper + Long Reach. Bug and Poison STAB. Pin Missile becomes Hell’s Snipe.',
@@ -26,12 +22,10 @@ export const VoiceText = {
 			'After the last Heart falls, inherit its protection against repeated attacks.' + rules,
 	},
 };
-type Memory = 'hp' | 'atk' | 'def' | 'spa' | 'spd' | 'spe';
-const stats: Memory[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 type RecordHit = { id: ID, species: ID, ability?: ID };
 type Book = {
-	pages: number, memories: Memory[], record?: RecordHit, previous?: RecordHit, alone?: string,
-	opened?: boolean, saved?: boolean, permanent?: Memory,
+	pages: number, record?: RecordHit, previous?: RecordHit, alone?: string,
+	opened?: boolean, saved?: boolean,
 };
 type VoiceMove = ActiveMove & {
 	voiceFinish?: boolean, voiceSpent?: boolean, voiceExtra?: boolean, voiceTarget?: Pokemon,
@@ -56,7 +50,7 @@ function book(side: Side) {
 	const state = side as Side & { voices?: Book | null };
 	if (!state.voices) {
 		const ids = side.pokemon.map(selected);
-		state.voices = ids.includes(heart as ID) && ids.includes(claw as ID) ? { pages: 0, memories: [] } : null;
+		state.voices = ids.includes(heart as ID) && ids.includes(claw as ID) ? { pages: 0 } : null;
 	}
 	return state.voices;
 }
@@ -77,7 +71,7 @@ export function showVoices(p: Pokemon) {
 	if (!b && !p.m.voiceQuick) return;
 	const ability = p.volatiles.borrowedtalent?.talent;
 	voiceLog(p, ['-start', p, 'Borrowed Voices', '[silent]', '[role] ' + voiceRole(p.ability),
-		'[pages] ' + String(b?.pages ?? -1), '[echoes] ' + (b?.memories.join(',') || 'none'),
+		'[pages] ' + String(b?.pages ?? -1),
 		'[alone] ' + (b?.alone || 'none'), '[stored] ' + (b?.record?.id || 'none'),
 		'[origin] ' + (b?.record?.species || 'none'), '[quick] ' + (p.m.voiceQuick ? '1' : '0'),
 		'[talent] ' + (ability || 'none'), '[until] ' + (p.volatiles.borrowedtalent?.until || 0)]);
@@ -132,14 +126,6 @@ export function voiceFaint(fallen: Pokemon) {
 		const world = fallen.battle.field.isTerrain('newworldterrain');
 		b.pages = Math.min(3, b.pages + (world && !b.opened ? 2 : 1));
 		b.opened = true;
-		const base = fallen.species.baseStats;
-		const stat = stats.reduce((best, key) => base[key] > base[best] ? key : best);
-		if (!b.memories.includes(stat)) {
-			b.memories.push(stat);
-			while (b.memories.length > (world ? 4 : 3)) {
-				b.memories.splice(b.memories[0] === b.permanent ? 1 : 0, 1);
-			}
-		}
 		if (fallen.m.voiceAttack) {
 			if (!world) delete b.previous;
 			else if (b.record?.id !== fallen.m.voiceAttack) b.previous = b.record;
@@ -153,7 +139,6 @@ export function voiceFaint(fallen: Pokemon) {
 			const remaining = living.filter(p => selected(p) === survivor);
 			if (remaining.length && !living.some(p => selected(p) === selected(fallen))) {
 				b.alone = survivor;
-				if (world) b.permanent = stat;
 				voiceLog(remaining[0], ['-message', 'The survivor inherited its partner’s perks!',
 					'[why] Borrowed Voices has ' + String(b.pages) + '/3 pages.']);
 				for (const p of remaining) {
@@ -185,8 +170,8 @@ function finish(user: Pokemon, foe: Pokemon, move: VoiceMove, b: Book) {
 	b.pages = battle.field.isTerrain('newworldterrain') && !b.saved ? 1 : 0;
 	if (b.pages) b.saved = true;
 	const details = [b.pages ? 'Kept one page. Recover up to 1/8 HP.' :
-		'Spent 3 pages. Memories stay. Recover up to 1/8 HP.'];
-	if (move.name !== 'Hell’s Snipe') details.push('+25% power.');
+		'Spent 3 pages. Records stay. Recover up to 1/8 HP.'];
+	if (voiceRole(user.ability) === heart) details.push('+25% power.');
 	battle.heal(user.baseMaxhp / 8, user, user, user.getAbility());
 	if (voiceRole(user.ability) === heart) {
 		const boosts: SparseBoostsTable = {};
@@ -245,9 +230,6 @@ const shared: AbilityDataTable[ID] = {
 		}
 		if (voiceRole(p.ability) === claw && ['Bug', 'Poison'].includes(move.type)) move.forceSTAB = true;
 	},
-	onModifySpe(spe, p) {
-		if (book(p.side)?.memories.includes('spe')) return this.chainModify(1.2);
-	},
 	onModifyCritRatio(ratio, user, foe) {
 		if (voiceRole(user.ability) === claw && user.hasItem(['razorclaw', 'scopelens'])) return;
 		const other = partner(user, voiceRole(user.ability) === heart ? claw : heart);
@@ -256,10 +238,7 @@ const shared: AbilityDataTable[ID] = {
 	onModifyDamage(damage, user, foe, move: VoiceMove) {
 		if (user.isAlly(foe)) return;
 		if ((voiceRole(user.ability) === claw || loneVoice(user)) && foe.getMoveHitData(move).crit) this.chainModify(1.5);
-		const b = book(user.side);
-		if (!b) return;
-		if (b.memories.includes(move.category === 'Physical' ? 'atk' : 'spa')) this.chainModify(1.15);
-		if (move.voiceFinish && move.name !== 'Hell’s Snipe') this.chainModify(1.25);
+		if (move.voiceFinish && voiceRole(user.ability) === heart) this.chainModify(1.25);
 	},
 	onSourceModifyDamage(damage, foe, p, move: VoiceMove) {
 		if (p.isAlly(foe)) return;
@@ -269,8 +248,7 @@ const shared: AbilityDataTable[ID] = {
 		if ((move.hit || 1) === 1 && reader?.m.voiceHits?.includes(move.id)) (move.voiceBlocked ||= []).push(p);
 		const repeat = move.voiceBlocked?.includes(p);
 		if (repeat && own) return this.chainModify(0.8);
-		if (b?.memories.includes(move.category === 'Physical' ? 'def' : 'spd')) return this.chainModify(0.85);
-		if (repeat || (b && b.pages >= 2) || (b?.memories.includes('hp') && p.hp * 2 <= p.maxhp)) {
+		if (repeat || (b && b.pages >= 2)) {
 			return this.chainModify(0.9);
 		}
 	},
@@ -287,7 +265,6 @@ const shared: AbilityDataTable[ID] = {
 		const b = book(user.side);
 		if (!b) return;
 		if (move.voiceExtra || move.voiceSpent) return;
-		if (b.pages && !move.voiceFinish) this.heal(damage / 16, user, user, this.effect);
 		if (this.gameType === 'doubles') {
 			if (user.m.voiceTurn !== this.turn) user.m.voiceTargets = [];
 			user.m.voiceTurn = this.turn;

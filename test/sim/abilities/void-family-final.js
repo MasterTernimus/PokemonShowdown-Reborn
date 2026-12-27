@@ -50,6 +50,7 @@ describe('Final Void family mechanics and compatibility', () => {
 				assert(!Dex.abilities.all().some(x => x.id === row.oldid));
 				const replacements = {
 					voidtyrant: ['hydreigon', 'H', 'Dark Aura'],
+					voidcommand: ['honchkrow', '1', 'Moxie'],
 					voidreprisal: ['conkeldurr', '0', 'Guts'],
 					voiddrift: ['flygon', '0', 'Mirage Drift'],
 				};

@@ -1793,7 +1793,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Poliwrath',
 		types: ['Water', 'Fighting'],
 		baseStats: { hp: 100, atk: 100, def: 100, spa: 95, spd: 90, spe: 75 },
-		abilities: { 0: 'Reservoir', 1: 'Knuckle Tide', H: 'Crosscurrent' },
+		abilities: { 0: 'Clinch', 1: 'Iron Fist', H: 'Swift Swim' },
 		heightm: 1.3,
 		weightkg: 54,
 		color: 'Blue',
@@ -4649,7 +4649,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Politoed',
 		types: ['Water'],
 		baseStats: { hp: 110, atk: 75, def: 80, spa: 100, spd: 100, spe: 70 },
-		abilities: { 0: 'Damp', 1: 'Royal Decree', H: 'Storm Song' },
+		abilities: { 0: 'Storm Song', 1: 'Royal Decree', H: 'Drizzle' },
 		heightm: 1.1,
 		weightkg: 33.9,
 		color: 'Green',
@@ -4701,8 +4701,8 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		num: 190,
 		name: 'Aipom',
 		types: ['Normal'],
-		baseStats: { hp: 55, atk: 70, def: 55, spa: 40, spd: 55, spe: 85 },
-		abilities: { 0: 'Run Away', 1: 'Pickup', H: 'Skill Link' },
+		baseStats: { hp: 65, atk: 80, def: 60, spa: 40, spd: 60, spe: 100 },
+		abilities: { 0: 'Pickup', 1: 'Prankster', H: 'Sticky Fingers' },
 		heightm: 0.8,
 		weightkg: 11.5,
 		color: 'Purple',
@@ -7516,7 +7516,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Claydol',
 		types: ['Ground', 'Fairy'],
 		gender: 'N',
-		baseStats: { hp: 60, atk: 70, def: 105, spa: 70, spd: 120, spe: 75 },
+		baseStats: { hp: 75, atk: 70, def: 105, spa: 70, spd: 120, spe: 75 },
 		abilities: { 0: 'Levitate', 1: 'Relic Beam', H: 'Defragment' },
 		heightm: 1.5,
 		weightkg: 108,
@@ -13079,7 +13079,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Escavalier',
 		types: ['Bug', 'Steel'],
 		baseStats: { hp: 80, atk: 135, def: 110, spa: 60, spd: 115, spe: 20 },
-		abilities: { '0': 'Dual Wield', '1': 'Royal Decree', H: 'Shell Armor' },
+		abilities: { '0': 'Tough Claws', '1': 'Divine Favor', H: 'Lanceguard', S: 'Hollow Hero' },
 		heightm: 1,
 		weightkg: 33,
 		color: 'Gray',
@@ -21675,7 +21675,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Veluza',
 		types: ['Water', 'Psychic'],
 		baseStats: { hp: 90, atk: 102, def: 73, spa: 78, spd: 65, spe: 70 },
-		abilities: { 0: 'Mold Breaker', 1: 'Swift Swim', H: 'Sharpness', S: 'Aevian Rocket' },
+		abilities: { 0: 'Mold Breaker', 1: 'Unburden', H: 'Sharpness', S: 'Aevian Rocket' },
 		heightm: 2.5,
 		weightkg: 90,
 		color: 'Gray',
@@ -24627,9 +24627,6 @@ for (const [id, abilities] of Object.entries({
 	beartic: {
 		'1': 'Floe Hunter',
 	},
-	escavalier: {
-		H: 'Lanceguard',
-	},
 	bouffalant: {
 		'0': 'Headlong Resolve',
 		H: 'Herd Shelter',
@@ -24794,9 +24791,9 @@ Object.assign(Pokedex.volcarona.abilities!, {
 	H: 'Dawn Herald',
 });
 Object.assign(Pokedex.magcargo.abilities!, {
-	'0': 'Flame Body',
+	'0': 'Dry Skin',
 	'1': 'Weak Armor',
-	H: 'Evaporate',
+	H: 'Obsidian Shell',
 });
 Object.assign(Pokedex.armaldo.abilities!, { H: 'Primeval Hunt' });
 Object.assign(Pokedex.walrein.abilities!, { '0': 'Rimebreaker' });
@@ -25084,7 +25081,6 @@ Pokedex.dedenne.abilities!['H'] = 'Symbiosis';
 Pokedex.swoobat.abilities!['1'] = 'Hospitality';
 Pokedex.avalugg.abilities!['0'] = 'Scrappy';
 Pokedex.cursola.abilities!['0'] = 'Cursed Body';
-Pokedex.veluza.abilities!['E'] = 'Unburden';
 
 Pokedex.mrmime.abilities!['1'] = 'Soundproof';
 Pokedex.fearow.abilities!['0'] = 'Keen Eye';
@@ -25097,7 +25093,7 @@ Pokedex.jellicentazzy.abilities!['0'] = 'Regenerator';
 Pokedex.pinsir.abilities!['0'] = 'Hyper Cutter';
 Pokedex.hariyama.abilities = { 0: 'Grit Grappler', 1: 'Sheer Force', H: 'Stamina' };
 Pokedex.drednaw.abilities!['0'] = 'Hyper Cutter';
-Pokedex.mudsdale.abilities = { 0: 'Unyielding', 1: 'Battle Armor', H: 'Surefoot' };
+Pokedex.mudsdale.abilities = { 0: 'Unyielding', 1: 'Mold Breaker', H: 'Surefoot' };
 Pokedex.rhydon.abilities!['H'] = 'Lightning Rod';
 Pokedex.seismitoad.abilities!['1'] = 'Sticky Hold';
 
@@ -25132,7 +25128,6 @@ for (const [id, slots] of Object.entries({ ...FinalPassiveSlotChanges, ...Family
 	Object.assign(Pokedex[id as ID].abilities!, slots);
 
 // Optional signature slot; ordinary species only.
-Pokedex.escavalier.abilities!['S'] = 'Ruined Sky';
 Pokedex.sirfetchd.abilities!['S'] = 'Ruined Sky';
 // Approved Fire Emblem choices; distinct forms retain their own kits.
 Pokedex.tinkaton.abilities!['1'] = 'Apocalyptic Flame';
@@ -25454,6 +25449,7 @@ Pokedex.klefki.abilities!['0'] = 'Prankster';
 
 // Approved October 19 passive migration.
 Pokedex.maractus.abilities!['1'] = 'Iron Barbs';
+Pokedex.maractus.abilities!.H = 'Solar Power';
 
 Pokedex.dodrio.abilities = { 0: 'Triple Threat', 1: 'Speed Boost', H: 'Reckless' };
 Pokedex.seismitoad.abilities!.H = 'Marsh Hide';
@@ -25473,7 +25469,7 @@ Pokedex.magmortar.abilities!.H = 'Volcanic Spirit';
 
 Pokedex.heracross.abilities!.H = 'Moxie';
 
-Pokedex.grafaiai.abilities!.H = 'Sticky Hold';
+Pokedex.grafaiai.abilities!.H = 'Corrosion';
 
 Pokedex.crustle.abilities!.H = 'Weak Armor';
 
@@ -25981,7 +25977,7 @@ const promotedEvents = {
 	],
 	H: [
 		'starmie', 'scizor', 'houndoom', 'houndoomvoid', 'mightyena',
-		'mightyenagrim', 'mightyenadeso', 'delcatty', 'grumpig', 'drifblim', 'escavalier',
+		'mightyenagrim', 'mightyenadeso', 'delcatty', 'grumpig', 'drifblim',
 		'stunfiskgalar', 'delphox', 'clawitzer', 'orbeetle', 'lapras',
 		'laprasazzy', 'ledian', 'xatu', 'wobbuffet', 'forretress', 'delibird', 'cherrim',
 		'cherrimsunshine', 'spiritomb', 'samurott', 'samurottalt', 'samurotthisui', 'samurotthisuialt',
@@ -26032,7 +26028,7 @@ for (const id of ['mightyenadeso', 'mightyenagrim'] as const) {
 Pokedex.samurotthisuialt.abilities = { ...Pokedex.samurotthisui.abilities! };
 
 Pokedex.golduck.abilities = { ...Pokedex.golduck.abilities!, H: 'Limitless' };
-Pokedex.dusknoir.abilities = { ...Pokedex.dusknoir.abilities!, H: 'Cursed Collection' };
+Pokedex.dusknoir.abilities = { 0: 'Cursed Collection', 1: 'Misaligned Stars', H: 'The World' };
 Pokedex.spiritomb.abilities = { ...Pokedex.spiritomb.abilities, 1: 'Cursed Collection' };
 Pokedex.palossand.abilities = { ...Pokedex.palossand.abilities!, 1: 'Cursed Collection' };
 Pokedex.chandelure.abilities = { ...Pokedex.chandelure.abilities, 1: 'Cursed Collection', S: 'Soul Fire' };
@@ -26067,16 +26063,16 @@ for (const [id, slot, ability] of [
 	['ariados', '1', 'Crimson Scorpion'], ['scolipede', '1', 'Crimson Scorpion'],
 	['scolipedeazzy', '1', 'Crimson Scorpion'],
 	['oranguru', 'H', "Witch's Counsel"], ['noctowl', 'H', "Witch's Counsel"], ['hypno', 'H', "Witch's Counsel"],
-	['sirfetchd', '0', 'Hollow Hero'], ['mudsdale', '1', 'Broken Sanctuary'],
+	['sirfetchd', '0', 'Hollow Hero'],
 	['lickilicky', '0', 'Memory Feast'], ['drifblim', '0', 'Shared Anguish'], ['muk', '1', 'Mutable Flesh'],
-	['escavalier', '1', 'Divine Favor'], ['escavalier', 'S', 'Hollow Hero'], ['falinks', '0', 'Divine Favor'],
+	['falinks', '0', 'Divine Favor'],
 	['kangaskhan', '1', 'Unconditional Love'], ['mrmime', '0', 'Unconditional Love'],
 	['forretress', 'H', 'Perfect Construction'],
 ] as const) {
 	Pokedex[id].abilities = { ...Pokedex[id].abilities!, [slot]: ability };
 }
 for (const id of ['gourgeist', 'gourgeistsmall', 'gourgeistlarge', 'gourgeistsuper'] as const) {
-	Pokedex[id].abilities = { ...Pokedex[id].abilities!, 0: 'World in Ashes', S: 'Soul Fire' };
+	Pokedex[id].abilities = { ...Pokedex[id].abilities!, 0: 'Frisk', H: 'World in Ashes', S: 'Soul Fire' };
 }
 Pokedex.watchog.abilities = { 0: 'Stakeout', 1: 'Infiltrator', H: 'Loyal Attendant' };
 Pokedex.watchog.baseStats = { hp: 75, atk: 100, def: 85, spa: 55, spd: 85, spe: 95 };
@@ -26105,12 +26101,16 @@ Pokedex.illumise.abilities = { 0: 'Guiding Beacon', 1: 'Tinted Lens', H: 'Pranks
 Pokedex.carbink.abilities = { 0: 'Arcane Chamber', 1: 'Sturdy', H: 'Filter' };
 
 // These species keep selected family roles in their normal or hidden slots.
+Pokedex.delcatty.abilities = { 0: 'Prankster', 1: 'Fluffy', H: 'False Memories', S: 'Perfect Idol' };
+Pokedex.spidops.abilities = { 0: 'Insomnia', 1: 'Shadow Retainer', H: 'Stakeout', S: 'Endless Pursuit' };
+Pokedex.linoone.abilities![0] = 'Merchant of Death';
 Pokedex.thievul.abilities!.H = 'Unburden';
 Pokedex.chandelure.abilities = {
-	0: 'Soul Siphon', 1: 'Flame Body', H: 'Cursed Collection', S: 'Soul Fire', E: 'World in Ashes',
+	0: 'Soul Siphon', 1: 'World in Ashes', H: 'Cursed Collection', S: 'Soul Fire',
 };
+Pokedex.tauros.abilities![0] = 'Stampede';
 Pokedex.honchkrow.abilities = {
-	0: 'Final Cut', 1: 'Void Command', H: 'Colourless King', S: 'Witchbeast Tamer',
+	0: 'Final Cut', 1: 'Moxie', H: 'Colourless King', S: 'Witchbeast Tamer',
 };
 Pokedex.froslass.abilities = {
 	0: 'Haunting Veil', 1: 'Frozen Promise', H: 'Cursed Collection', S: 'Bad Seeds',
@@ -26121,43 +26121,25 @@ type FamilyChoices = Partial<Record<'0' | '1' | 'H', string>> & { event?: string
 const familyChoices: Record<string, FamilyChoices> = {
 	absol: { 0: 'Intimidate' },
 	accelgor: { H: 'Unburden' },
-	alakazam: { 0: 'Synchronize' },
-	alakazamalt: { 0: 'Synchronize' },
 	altaria: { H: 'Cloud Nine' },
 	ariados: { 1: 'Compound Eyes' },
 	aromatisse: { 1: 'Healer' },
 	audino: { 0: 'Healer' },
 	aurorus: { 1: 'Solid Rock' },
-	beheeyem: { 0: 'Synchronize' },
-	bronzong: { 1: 'Heavy Metal' },
 	cinccino: { event: 'Loyal Attendant' },
 	cinccinodeso: { event: 'Loyal Attendant' },
-	claydol: { H: 'Clear Body' },
 	clefable: { 0: 'Competitive' },
 	corsola: { event: 'Broken Sanctuary' },
 	cryogonal: { 0: 'Slush Rush' },
 	cursola: { 0: 'Weak Armor' },
-	delcatty: { 1: 'Fluffy', H: 'Normalize' },
-	delibird: { H: 'Hustle', event: 'Frozen Promise' },
+	delibird: { event: 'Frozen Promise' },
 	delphox: { H: 'Flame Body' },
 	dewgong: { event: 'Frozen Promise' },
-	drapion: { 1: 'Unnerve' },
-	dusknoir: { H: 'Frisk' },
 	empoleon: { 1: 'Defiant' },
-	espeon: { 1: 'Synchronize' },
 	frosmoth: { 0: 'Shield Dust' },
-	furret: { H: 'Frisk' },
 	gliscor: { 1: 'Infiltrator' },
 	gliscoralt: { 1: 'Infiltrator' },
 	golduck: { H: 'Competitive' },
-	gothitelle: { H: 'Frisk' },
-	gourgeist: { 0: 'Frisk' },
-	gourgeistlarge: { 0: 'Frisk' },
-	gourgeistsmall: { 0: 'Frisk' },
-	gourgeistsuper: { 0: 'Frisk' },
-	greedent: { H: 'Pickup' },
-	greninja: { H: 'Swift Swim' },
-	grumpig: { H: 'Gluttony' },
 	hitmontop: { 0: 'Limber' },
 	houndoom: { H: 'Solar Power' },
 	houndoomvoid: { H: 'Solar Power' },
@@ -26170,28 +26152,19 @@ const familyChoices: Record<string, FamilyChoices> = {
 	lapras: { H: 'Thick Fat' },
 	laprasazzy: { H: 'Thick Fat' },
 	liepard: { 1: 'Pickpocket' },
-	linoone: { event: 'Merchant of Death' },
-	lokix: { 1: 'Unnerve' },
 	lopunny: { H: 'Scrappy' },
 	lunatone: { event: 'Predestined End' },
 	lurantis: { event: 'Bloodstained Smile' },
 	maushold: { event: 'Loyal Attendant' },
 	mausholdfour: { event: 'Loyal Attendant' },
 	meowsticf: { 0: 'Prankster' },
-	mightyena: { H: 'Quick Feet' },
-	mightyenadeso: { H: 'Quick Feet' },
-	mightyenagrim: { H: 'Quick Feet' },
-	mimikyu: { 0: 'Unnerve' },
-	mimikyubusted: { 0: 'Unnerve' },
-	mudsdale: { 1: 'Own Tempo' },
-	ninetalesalola: { 0: 'Competitive', 1: 'Clear Body' },
+	ninetalesalola: { 0: 'Competitive' },
 	ninjask: { H: 'Infiltrator' },
 	oranguru: { H: 'Symbiosis' },
 	orbeetle: { event: 'Empty Library' },
 	pachirisu: { event: 'Merchant of Death' },
-	palossand: { 1: 'Sand Force' },
 	pangoro: { 1: 'Iron Fist' },
-	persian: { 0: 'Unnerve', 1: 'Adaptability' },
+	persian: { 1: 'Adaptability' },
 	persianalola: { 1: 'Technician' },
 	polteageist: { 1: 'Weak Armor' },
 	porygonz: { H: 'Analytic' },
@@ -26203,31 +26176,24 @@ const familyChoices: Record<string, FamilyChoices> = {
 	scolipede: { 1: 'Swarm' },
 	scolipedeazzy: { 1: 'Swarm' },
 	seviper: { 0: 'Infiltrator' },
-	shiftry: { 1: 'Pickpocket' },
 	shiinotic: { event: "Witch's Counsel" },
 	silvally: { H: 'Clear Body' },
 	sirfetchd: { 0: 'Sharpness' },
-	skuntank: { H: 'Unnerve' },
-	slowkinggalar: { 0: 'Oblivious', 1: 'Cloud Nine' },
+	slowkinggalar: { 1: 'Cloud Nine' },
 	sneasler: { 0: 'Unburden', 1: 'Poison Touch' },
 	solrock: { event: "Witch's Counsel" },
-	spidops: { event: ['Endless Pursuit', 'Shadow Retainer'] },
-	spiritomb: { 1: 'Unnerve', H: 'Infiltrator' },
+	spiritomb: { H: 'Infiltrator' },
 	swanna: { H: 'Competitive' },
 	swoobat: { event: 'Predestined End' },
 	talonflame: { H: 'Infiltrator' },
-	trevenant: { 1: 'Frisk' },
 	tyranitar: { event: 'Colourless King' },
 	tyrantrum: { 1: 'Strong Jaw' },
-	ursaring: { 1: 'Unnerve' },
 	vanilluxe: { 0: 'Weak Armor' },
 	vespiquen: { 0: 'Royal Decree' },
 	watchog: { H: 'Analytic' },
-	weavile: { H: 'Pickpocket' },
 	wigglytuff: { 1: 'Competitive' },
 	wobbuffet: { 1: 'Oblivious' },
-	xatu: { 0: 'Synchronize', 1: 'Tinted Lens' },
-	zangoose: { 0: 'Quick Feet' },
+	xatu: { 1: 'Tinted Lens' },
 	zoroark: { H: 'Unnerve' },
 	zoroarkhisui: { 1: 'Infiltrator' },
 };
