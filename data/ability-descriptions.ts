@@ -3482,7 +3482,6 @@ AbilityDescriptionOverrides.icebreaker = {
 	shortDesc: 'Hyper Cutter; Ice Hammer breaks Reflect before damage and keeps its Speed drop.',
 };
 
-
 AbilityDescriptionOverrides.crushingvenom = {
 	desc: 'Full Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it.',
 	shortDesc: 'Strong Jaw; first damaging bite each entry applies two-turn Heal Block after damage.',

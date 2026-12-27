@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d231699f41d53734b77beb1779d12691d7ab46042d880287cb42db3aef3881b4",
-  "packageManifestSHA256": "5894a18a232b577ffb22462cd8633f35529b3c416e14d27d3de208a03b9b734b",
-  "mechanicsSHA256": "41da61186f101df14899a602137051ba61ef0ff1323f9225d605995e6f19b875",
+  "packageEngineRevision": "b063cb4740a6ee470a25d49a93eed6af1082ee6ef6c6043f7d100af07682d5c3",
+  "packageManifestSHA256": "dc5d36a132bcb28353da3c5250a233ca9309ac29d1f84e213f8af80906ea5637",
+  "mechanicsSHA256": "5f11f11c3c1e4741fad076eb93f50cc91e38f3735155bf9dcef5430e9328e13f",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -347,7 +347,7 @@
     },
     {
       "file": "dist/data/field-specialists.js",
-      "sha256": "42a469c65b91114a180801b463d573527cb5811fc7e89af323929d8a64108c73"
+      "sha256": "cfdc51da77ffffd969556cd1f9c9ce50f3adfff7746ec2d8a91141713a3beb6c"
     },
     {
       "file": "dist/data/final-passive-migrations.js",
@@ -859,7 +859,7 @@
     },
     {
       "file": "dist/data/pokedex.js",
-      "sha256": "9951f6b359a5a36be017b81b7dbff51f1e8f27c30aacd96e292550e4d04de099"
+      "sha256": "4c1357234918c9a747864c1043f955a0f3c387135564ae520048d7ea8e7b397e"
     },
     {
       "file": "dist/data/pokemongo.js",
@@ -979,7 +979,7 @@
     },
     {
       "file": "dist/data/revisions.js",
-      "sha256": "8691c58fcdd299b7d98e235b52cb431734e9c1bfa1a06f23ef8f93e1a768aadb"
+      "sha256": "92ae9be67a15151b946e18a6e295360c2cd0e2274d33b72a2bf8ccba21c06df3"
     },
     {
       "file": "dist/data/ripen-seeds.js",

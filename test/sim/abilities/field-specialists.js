@@ -112,7 +112,7 @@ describe('Field specialists', () => {
 		for (const expected of [false, true]) {
 			p.side.addSideCondition('spikes', q);
 			b.actions.runMove('earthquake', p, 1, { externalMove: true });
-			assert.equal(!!p.side.sideConditions.spikes, expected,b.log.slice(-8).join(' '));
+			assert.equal(!!p.side.sideConditions.spikes, expected, b.log.slice(-8).join(' '));
 		}
 	});
 	it('places Web only on a successful hit', () => {
@@ -132,13 +132,13 @@ describe('Field specialists', () => {
 		assert.equal(q.hp, 3500);
 		b.actions.runMove('hypervoice', p, 1, { externalMove: true });
 		const move = Dex.getActiveMove('hypervoice');
-		b.runEvent('ModifyType',p,q,move,move);
+		b.runEvent('ModifyType', p, q, move, move);
 		assert.equal(move.type, 'Grass');
 	});
 	it('does not auto-poison full Speed targets', () => {
 		const [p, q] = start('Dragalge-Mega', 'Toxic Renewal');
 		b.actions.runMove('acidspray', p, 1, { externalMove: true });
-		assert(!q.status,b.log.slice(-10).join(' '));
+		assert(!q.status, b.log.slice(-10).join(' '));
 		q.boosts.spe = -1;
 		b.actions.runMove('acidspray', p, 1, { externalMove: true });
 		assert.equal(q.status, 'psn');

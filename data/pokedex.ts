@@ -26228,15 +26228,17 @@ for (const [skin, base] of Object.entries({
 }
 
 // Shattered Stardom uses ordinary slots, including the matching costumes and dance styles.
-for (const id of ['primarina', 'primarinaalt', 'meowsticf', 'oricorio', 'oricoriopompom', 'oricoriopau', 'oricoriosensu']) {
+for (const id of [
+	'primarina', 'primarinaalt', 'meowsticf', 'oricorio', 'oricoriopompom', 'oricoriopau', 'oricoriosensu',
+]) {
 	Pokedex[id as ID].abilities!.H = "Idol's Legacy";
 }
 Pokedex.bellossom.abilities![1] = "Idol's Legacy";
-Pokedex.indeedeef.abilities![1] = "Idol's Legacy";
+Pokedex.indeedeef.abilities[1] = "Idol's Legacy";
 for (const id of ['slowking', 'meowstic', 'indeedee', 'zoroark']) {
 	Pokedex[id as ID].abilities![1] = 'Blackened Resolve';
 }
-Pokedex.inteleon.abilities![0] = 'Blackened Resolve';
+Pokedex.inteleon.abilities[0] = 'Blackened Resolve';
 Pokedex.zoroark.abilities!.H = 'Shadow Retainer';
 delete Pokedex.zoroark.abilities!.S;
 
@@ -26247,7 +26249,7 @@ for (const id of ['scolipede', 'scolipedeazzy'] as const) {
 Pokedex.hippowdon.abilities![1] = 'Dune Keeper';
 Pokedex.maractus.abilities = { 0: 'Solar Rush', 1: 'Oasis Thorns', H: 'Infiltrator' };
 Pokedex.cacturne.abilities = { 0: 'Oasis Thorns', 1: 'Solar Rush', H: 'Infiltrator' };
-Pokedex.cacturnealt.abilities = { ...Pokedex.cacturne.abilities! };
+Pokedex.cacturnealt.abilities = { ...Pokedex.cacturne.abilities };
 Pokedex.masquerain.abilities = { 0: 'Frightful Wings', 1: 'Magic Guard', H: 'Silk Spinner' };
 Pokedex.dragalge.abilities![0] = 'Swift Swim';
 Pokedex.swellow.abilities = { 0: 'Guts', 1: 'Scrappy', H: 'Competitive' };

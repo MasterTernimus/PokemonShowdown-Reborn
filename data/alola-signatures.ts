@@ -34,7 +34,8 @@ export const PerformerText = {
 // Preserve the learned ID for PP, field hooks, performer bonuses and the signature Z-Move checks.
 export function installPerformerMoves(moves: MoveDataTable) {
 	for (const [route, id, num] of [
-		[cannon, 'resonancecannon', 34504], [aria, 'tidearia', 32963], [ring, 'ringbreaker', 32964], [quill, 'phantomquill', 32965],
+		[cannon, 'resonancecannon', 34504], [aria, 'tidearia', 32963],
+		[ring, 'ringbreaker', 32964], [quill, 'phantomquill', 32965],
 	] as const) {
 		const original = moves[route.base as ID];
 		const prior = original.onModifyMove;

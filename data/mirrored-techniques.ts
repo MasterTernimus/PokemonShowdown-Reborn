@@ -1,4 +1,6 @@
-import { chargeInventory, paired, prepareInfinity, shieldReady, showInfinity, techniqueHit, useShield } from './technique-families';
+import {
+	chargeInventory, paired, prepareInfinity, shieldReady, showInfinity, techniqueHit, useShield,
+} from './technique-families';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
 export const convergenceText = {

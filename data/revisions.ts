@@ -128,7 +128,9 @@ function setCount(side: Side, n: number) {
 // Evaluate once after redirection and ordinary Pressure, even for a spread attack.
 export function spendRevisionToll(source: Pokemon, targets: Pokemon[], move: ActiveMove) {
 	if (move.category === 'Status' || move.id === 'struggle') return false;
-	const target = targets.find(p => !source.isAlly(p) && p.hp && (p.side as Side & { revisions?: History }).revisions?.toll && path(p));
+	const target = targets.find(p =>
+		!source.isAlly(p) && p.hp && (p.side as Side & { revisions?: History }).revisions?.toll && path(p)
+	);
 	if (!target) return false;
 	const bank = history(target.side);
 	bank.toll = false;

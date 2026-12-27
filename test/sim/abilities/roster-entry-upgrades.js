@@ -31,7 +31,7 @@ describe('Roster entry upgrades', () => {
 		for (const mode of ['singlesgame', 'doublesbattle']) {
 			it(species + ' permits ' + ability + ' and coverage in ' + mode, () => {
 				const v = require('../../../dist/sim').TeamValidator.get('gen9nofield' + mode + '@@@Obtainable Abilities, Obtainable Moves');
-				assert.equal(v.validateTeam([{species, ability, moves: [...moves]}, {species: 'Empoleon', ability: 'Hollow Hero', moves: ['surf']}]), null);
+				assert.equal(v.validateTeam([{ species, ability, moves: [...moves] }, { species: 'Empoleon', ability: 'Hollow Hero', moves: ['surf'] }]), null);
 			});
 		}
 	}

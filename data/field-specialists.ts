@@ -93,7 +93,7 @@ export function installSpecialists(a: AbilityDataTable) {
 			user.m.duneEntry = user.m.ultraRivalryEntryToken;
 			for (const id of ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge']) {
 				if (user.side.removeSideCondition(id)) this.add('-sideend', user.side, this.dex.conditions.get(id),
-					'[from] ability: Dune Keeper', '[of] ' + user);
+					'[from] ability: Dune Keeper', '[of] ' + String(user));
 			}
 		},
 	};
