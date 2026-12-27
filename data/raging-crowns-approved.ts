@@ -133,10 +133,6 @@ export function installRagingCrowns(a: AbilityDataTable) {
 		if (boost.accuracy && boost.accuracy < 0) delete boost.accuracy;
 	};
 	delete a.frightfulwings.onModifySTAB;
-	a.frightfulwings.onUpdate = a.owntempo.onUpdate;
-	a.frightfulwings.onHit = a.owntempo.onHit;
-	a.frightfulwings.onTryAddVolatile = a.owntempo.onTryAddVolatile;
-	a.frightfulwings.onTryBoost = a.owntempo.onTryBoost;
 	delete a.venomarmor.onCriticalHit;
 	delete a.venomarmor.onSourceModifyDamage;
 	delete a.venomarmor.onStart;
@@ -252,7 +248,7 @@ export const RagingCrownComponents = {
 	snowpack: ['icebody'],
 	hellfireeclipse: ['agonyflame'],
 	vendetta: ['innerfocus'],
-	frightfulwings: ['intimidate', 'owntempo'],
+	frightfulwings: ['intimidate', 'stormdrain'],
 	venomarmor: ['dualwield'],
 	spiralevolution: ['powerdrill', 'adaptability'],
 	astralwitchcraft: ['levitate', 'magicguard', 'serenegrace'],
@@ -330,8 +326,8 @@ export const RagingCrownDescriptions = {
 		desc: 'Full local Overcoat prevents powder moves, Rage Powder redirection, Effect Spore, sandstorm damage and hail damage. Opposing Pokemon cannot lower its accuracy. Self and ally accuracy changes remain possible.',
 	},
 	frightfulwings: {
-		shortDesc: 'Intimidate + Own Tempo.',
-		desc: 'On entry lowers adjacent foes Attack by 1 stage under normal Intimidate rules. Full Own Tempo prevents and cures confusion and blocks Intimidate Attack drops.',
+		shortDesc: 'Intimidate + Storm Drain.',
+		desc: 'On entry lowers adjacent foes Attack by 1 stage under normal Intimidate rules. Draws in Water moves and absorbs them to raise both offenses.',
 	},
 	venomarmor: {
 		shortDesc: 'Dual Wield; poisoned holder blocks opposing Attack drops.',

@@ -6,10 +6,10 @@ let battle;
 describe('Solar Rush', () => {
 	afterEach(() => battle?.destroy());
 
-	it('gives Cacturne Scarecrow, Solar Rush, and Storm Drain', () => {
+	it('gives Cacturne Oasis Thorns, Solar Rush and Infiltrator', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
 		assert.deepEqual(battle.dex.species.get('Cacturne').abilities, {
-			0: 'Desert Vigil', 1: 'Solar Rush', H: 'Storm Drain',
+			0: 'Oasis Thorns', 1: 'Solar Rush', H: 'Infiltrator',
 		});
 		assert.deepEqual(battle.dex.species.get('Cacturne-Alt').abilities,
 			battle.dex.species.get('Cacturne').abilities);

@@ -14,7 +14,6 @@ import { finishRotomEjections } from '../data/rotom-eject';
 import { RipenSeedItems } from '../data/ripen-seeds';
 import { replaceFalseSalvationBoosts } from '../data/jackpot-salvation';
 import { recordFinisherKO } from './finisher-cost';
-import { starFaint } from '../data/twin-stars';
 import { voiceFaint, recordVoiceAttack, voiceRole } from '../data/borrowed-voices';
 import { revisionFaint } from '../data/revisions';
 import { crossfireReduction, crossfireTier, recordAttack } from './crossfire';
@@ -30,20 +29,9 @@ import { takeCrescentSubDamage } from './crescent-rend';
 import {
 	adaptiveMoveView,
 	adaptiveDisplay,
-	adaptiveMoveSnapshot,
-	adaptiveCaptureMove,
-	adaptiveSkipAbility,
-	adaptiveIgnoresAbility,
-	adaptiveCheckpoint,
-	adaptiveResistsBypass,
-	adaptiveAnalyzed,
-	adaptivePreventDamage,
+	adaptiveAttackBonus,
 	adaptiveDamaged,
 	adaptiveDamageMultiplier,
-	adaptiveEnvironmentalContribution,
-	adaptiveEnvironment,
-	adaptiveBlocksCondition,
-	adaptiveStatus,
 } from './adaptive-cycle';
 
 /**
@@ -504,7 +492,6 @@ export class Battle {
 	}
 
 	suppressingAbility(target?: Pokemon, component?: Ability) {
-		if (target && adaptiveResistsBypass(target, this.activePokemon)) return false;
 		// Active Ultra Instinct protects the holder's composite components and passives from move bypass.
 		if (
 			(target?.hasAbility('ultrainstinct') || target?.getPassiveWithEffect('ultrainstinct')) &&
@@ -1201,33 +1188,6 @@ export class Battle {
 				args[hasRelayVar + 2] = targetMove;
 				this.event.effect = targetMove;
 			}
-			if (
-				effect.effectType === 'Ability' &&
-				effectHolder instanceof Pokemon &&
-				adaptiveSkipAbility(eventid, effectHolder, this.event.target, source)
-			)
-				continue;
-			if (
-				effect.effectType === 'Ability' &&
-				effectHolder instanceof Pokemon &&
-				source instanceof Pokemon &&
-				effectHolder === this.event.target &&
-				adaptiveAnalyzed(source, effectHolder) &&
-				['TryHit', 'Immunity', 'CriticalHit', 'TryPrimaryHit'].includes(eventid) &&
-				sourceEffect?.effectType === 'Move'
-			)
-				continue;
-			if (
-				['Terrain', 'Weather'].includes(effect.effectType) &&
-				['TryMove', 'BeforeMove', 'DisableMove'].includes(eventid) &&
-				this.event.target instanceof Pokemon &&
-				adaptiveEnvironment(
-					this.event.target,
-					effect.effectType === 'Terrain' ? 'fields' : 'weather',
-					effect.id,
-				)
-			)
-				continue;
 			// Stored Foresight uses its real owner for attribution, but carries no owner ability/item procs.
 			// Retaliation has its own source effect, so the owner's defensive effects still apply normally.
 			if (
@@ -1327,16 +1287,6 @@ export class Battle {
 			let returnVal;
 			const previousAccuracy = accuracySensitiveMove?.accuracy;
 			const previousModifier = this.event.modifier;
-			const adaptiveEventMove = ['ModifyMove', 'ModifyType'].includes(eventid) ?
-				(args[0] as ActiveMove) :
-				eventid === 'PrepareHit' ?
-					(sourceEffect as ActiveMove) :
-					null;
-			const adaptiveMoveBefore =
-				adaptiveEventMove?.effectType === 'Move' &&
-				this.getAllActive().some(p => p.ability === 'adaptivecycle') ?
-					adaptiveMoveSnapshot(adaptiveEventMove) :
-					null;
 			if (typeof handler.callback === 'function') {
 				const parentEffect = this.effect;
 				const parentEffectState = this.effectState;
@@ -1395,25 +1345,6 @@ export class Battle {
 			) {
 				// Midnight Zone grants perfect accuracy specifically through the attacker's Illuminate.
 				target.getMoveHitData(accuracySensitiveMove).attackerGuaranteedHit = true;
-			}
-			if (adaptiveMoveBefore && adaptiveEventMove)
-				adaptiveCaptureMove(
-					adaptiveEventMove,
-					adaptiveMoveBefore,
-					effect,
-					effectHolder instanceof Pokemon ? effectHolder : undefined,
-				);
-			if (this.event.target instanceof Pokemon) {
-				returnVal = adaptiveEnvironmentalContribution(
-					this,
-					eventid,
-					effect,
-					this.event.target,
-					source instanceof Pokemon ? source : null,
-					args[0],
-					returnVal,
-					previousModifier,
-				);
 			}
 			if (
 				zMoveDamageModifier &&
@@ -2970,17 +2901,6 @@ export class Battle {
 				if (boost[stat]! > 0) boost[stat]! *= 2;
 			}
 		}
-		if (
-			effect?.effectType === 'Ability' &&
-			(adaptiveIgnoresAbility(target, source) ||
-				(this.effectState?.target instanceof Pokemon &&
-					adaptiveIgnoresAbility(target, this.effectState.target)))
-		)
-			return false;
-		for (const stat of Object.keys(boost) as BoostID[]) {
-			if (boost[stat]! < 0 && adaptiveBlocksCondition(target, effect?.id || '', source, effect))
-				delete boost[stat];
-		}
 		boost = this.runEvent('ChangeBoost', target, source, effect, { ...boost });
 		boost = target.getCappedBoost(boost);
 		boost = this.runEvent('TryBoost', target, source, effect, { ...boost });
@@ -3051,7 +2971,6 @@ export class Battle {
 		}
 		this.runEvent('AfterBoost', target, source, effect, boost);
 		if (success) {
-			if (effect?.id === 'stickyweb') adaptiveStatus(target, '', effect);
 			if (Object.values(boost).some(x => x > 0)) target.statsRaisedThisTurn = true;
 			if (Object.values(boost).some(x => x < 0)) target.statsLoweredThisTurn = true;
 		}
@@ -3088,26 +3007,13 @@ export class Battle {
 			if (targetDamage !== 0) targetDamage = this.clampIntRange(targetDamage, 1);
 
 			const crescentSubDamage = takeCrescentSubDamage(target, effect);
-			if (
-				effect.effectType === 'Ability' &&
-				(adaptiveIgnoresAbility(target, source) ||
-					(this.effectState?.target instanceof Pokemon &&
-						adaptiveIgnoresAbility(target, this.effectState.target)))
-			) {
-				retVals[i] = 0;
-				continue;
-			}
-			if (adaptivePreventDamage(target, source, effect)) {
-				retVals[i] = 0;
-				continue;
-			}
 			// Final adaptation damage must reach survival checks before Focus Sash/Sturdy cap it.
 			if (source && effect.effectType === 'Move' && effect.category !== 'Status') {
 				targetDamage = this.modify(
 					targetDamage,
 					adaptiveDamageMultiplier(target, source, adaptiveMoveView(effect, source, target)),
 				);
-				if (adaptiveAnalyzed(source, target)) targetDamage = this.modify(targetDamage, 1.5);
+				if (source.ability === 'adaptivecycle') targetDamage = this.modify(targetDamage, adaptiveAttackBonus(source, target));
 			}
 			const directAttack = attack && source && attack.category !== 'Status' && !source.isAlly(target);
 			const rearGuard = target.volatiles.rearguard;
@@ -3850,7 +3756,6 @@ export class Battle {
 				if (pokemon.side.pokemonLeft) pokemon.side.pokemonLeft--;
 				if (pokemon.side.totalFainted < 100) pokemon.side.totalFainted++;
 				this.runEvent('Faint', pokemon, faintData.source, faintData.effect);
-				starFaint(pokemon, faintData.source, faintData.effect);
 				revisionFaint(pokemon);
 				voiceFaint(pokemon);
 				courtFaint(pokemon);
@@ -4260,7 +4165,6 @@ export class Battle {
 			);
 			this.fieldEvent('Residual');
 			tickRaids(this);
-			adaptiveCheckpoint(this);
 			if (this.field.terrainState.gardenBurnStage) {
 				this.field.terrainState.gardenBurnTurns++;
 				if (

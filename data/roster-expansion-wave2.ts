@@ -82,12 +82,10 @@ export function applyRosterWave2(base: AbilityDataTable) {
 	});
 	add('titanpincer', 'Titan Pincer', {
 		...base.hypercutter,
-		onModifyMove(move, source) {
-			if (
-				(move.id === 'crabhammer' || (move.type === 'Steel' && move.category === 'Physical')) &&
-				source.getStat('def') > source.getStat('atk')
-			)
-				move.overrideOffensiveStat = 'def';
+		onModifyMove(move) {
+			if (move.id === 'crabhammer' || (move.type === 'Steel' && move.category === 'Physical')) {
+				move.titanPincer = true;
+			}
 		},
 	});
 	add('shellcracker', 'Shellcracker', {
@@ -323,10 +321,10 @@ export function applyRosterWave2(base: AbilityDataTable) {
 		...base.battery,
 		onBeforeSwitchOut(pokemon) {
 			// The switch queue consumes switchFlag before SwitchOut runs.
-			this.effectState.relayVoltSwitch = pokemon.switchFlag === 'voltswitch';
+			this.effectState.relayVoltSwitch = (pokemon.switchFlag === 'voltswitch' || pokemon.switchFlag === 'uturn');
 		},
 		onSwitchOut(pokemon) {
-			if (this.effectState.relayVoltSwitch || pokemon.switchFlag === 'voltswitch') {
+			if (this.effectState.relayVoltSwitch || (pokemon.switchFlag === 'voltswitch' || pokemon.switchFlag === 'uturn')) {
 				pokemon.side.addSlotCondition(pokemon, 'rechargerelay', pokemon, this.effect);
 			}
 			this.effectState.relayVoltSwitch = false;
@@ -334,7 +332,7 @@ export function applyRosterWave2(base: AbilityDataTable) {
 		condition: {
 			onSwitchIn(pokemon) {
 				this.heal(
-					pokemon.baseMaxhp / 8,
+					pokemon.baseMaxhp / 4,
 					pokemon,
 					this.effectState.source,
 					this.dex.abilities.get('rechargerelay'),
@@ -345,7 +343,7 @@ export function applyRosterWave2(base: AbilityDataTable) {
 	});
 	add('hovercannon', 'Hover Cannon', {
 		onModifyMove(move, source) {
-			if (source.hp > source.maxhp / 2 && move.type === 'Electric' && move.category !== 'Status') {
+			if (source.hp > source.maxhp / 2 && ['Bug', 'Electric'].includes(move.type) && move.category !== 'Status') {
 				move.accuracy = true;
 				move.tracksTarget = move.target !== 'scripted';
 			}

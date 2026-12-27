@@ -13,16 +13,15 @@ describe('Transfixing Gaze', () => {
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
 	for (const id of ['uturn', 'voltswitch', 'flipturn', 'partingshot', 'teleport', 'batonpass', 'shedtail']) {
-		it('blocks only the self-switch of ' + id, () => {
+		it('allows the self-switch of ' + id, () => {
 			const [holder, foe] = setup();
 			const move = battle.dex.getActiveMove(id);
 			Object.assign(move, { accuracy: true, willCrit: false, basePower: move.category === 'Status' ? 0 : 1 });
 			if (!foe.moveSlots.some(s => s.id === id)) foe.moveSlots.push({ id, move: move.name, pp: 10, maxpp: 10, target: move.target, disabled: false, used: false });
 			const hp = holder.hp;
 			battle.actions.runMove(move, foe, move.target === 'self' ? 0 : foe.getLocOf(holder));
-			assert(!foe.switchFlag);
-			assert.equal(foe.volatiles.disable?.move, id);
-			assert.equal(foe.volatiles.disable.duration, 2);
+			assert(foe.switchFlag);
+			assert(!foe.volatiles.disable);
 			if (move.category !== 'Status') assert(holder.hp < hp);
 			if (id === 'partingshot') assert.equal(holder.boosts.atk, -1);
 		});
@@ -37,12 +36,12 @@ describe('Transfixing Gaze', () => {
 		battle.actions.runMove(move, foe, foe.getLocOf(battle.p1.active[0]));
 		assert.equal(foe.switchFlag, 'uturn');
 	});
-	it('covers doubles foes and generic custom self-switch moves but allows allies/items', () => {
+	it('leaves doubles self-switches, allies and items alone', () => {
 		const [holder, foe] = setup(true), move = battle.dex.getActiveMove('uturn');
 		move.id = 'custompivot';
 		foe.switchFlag = move.id;
 		battle.runEvent('AfterMove', foe, holder, move);
-		assert(!foe.switchFlag);
+		assert(foe.switchFlag);
 		const ally = battle.p1.active[1];
 		ally.switchFlag = move.id;
 		battle.runEvent('AfterMove', ally, foe, move);
@@ -55,10 +54,9 @@ describe('Transfixing Gaze', () => {
 	it('keeps full Frisk once and the other Espathra slots', () => {
 		const [holder, foe] = setup();
 		foe.setItem('Leftovers');
-		const from = battle.log.length;
-		battle.singleEvent('Start', holder.getAbility(), holder.abilityState, holder);
-		assert(holder.hasAbility('frisk'));
-		assert.equal(battle.log.slice(from).filter(line => line.includes('|-item|') && line.includes('Leftovers')).length, 1);
+		assert(holder.hasAbilityOrPassive('frisk'));
+		assert(!holder.hasAbility('frisk'));
+		assert.deepEqual(holder.getPassives(), ['frisk']);
 		assert.deepEqual(battle.dex.species.get('espathra').abilities, { 0: 'Opportunist', 1: 'Transfixing Gaze', H: 'Speed Boost' });
 	});
 });

@@ -1,4 +1,3 @@
-import { adaptiveFieldMultiplier } from '../sim/adaptive-cycle';
 import { isGroundBoneMove } from './ground-bone-moves';
 import type { TerrainData } from '../sim/dex-terrains';
 
@@ -56,9 +55,9 @@ export const EclipseTerrains: { [id: string]: TerrainData } = {
 			onBasePower(basePower, source, target, move) {
 				let modifier = 1;
 				const types = move.types || [move.type];
-				if (types.includes('Ice')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.2);
-				if (types.includes('Dragon')) modifier *= adaptiveFieldMultiplier(this, source, target, 2);
-				if (types.includes('Dark')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				if (types.includes('Ice')) modifier *= 1.2;
+				if (types.includes('Dragon')) modifier *= 2;
+				if (types.includes('Dark')) modifier *= 1.5;
 				if (
 					[
 						'fierywrath',
@@ -73,9 +72,9 @@ export const EclipseTerrains: { [id: string]: TerrainData } = {
 						'bittermalice',
 					].includes(move.id)
 				)
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+					modifier *= 1.5;
 				if (['hyperspacehole', 'hyperspacefury'].includes(move.id))
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.2);
+					modifier *= 1.2;
 				return this.chainModify(modifier);
 			},
 			onAccuracy(accuracy, target, source, move) {
@@ -110,9 +109,9 @@ export const EclipseTerrains: { [id: string]: TerrainData } = {
 			onBasePower(basePower, source, target, move) {
 				let modifier = 1;
 				const types = move.types || [move.type];
-				if (types.includes('Dark')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
-				if (types.includes('Ghost')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.2);
-				if (types.includes('Fairy')) modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
+				if (types.includes('Dark')) modifier *= 1.5;
+				if (types.includes('Ghost')) modifier *= 1.2;
+				if (types.includes('Fairy')) modifier *= 0.5;
 				if (
 					[
 						'spacialrend',
@@ -125,7 +124,7 @@ export const EclipseTerrains: { [id: string]: TerrainData } = {
 						'eternabeam',
 					].includes(move.id)
 				)
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+					modifier *= 1.5;
 				return this.chainModify(modifier);
 			},
 			onAccuracy(accuracy, target, source, move) {
@@ -201,16 +200,16 @@ export const EclipseTerrains: { [id: string]: TerrainData } = {
 			onBasePower(basePower, source, target, move) {
 				let modifier = 1;
 				if (['judgment', 'originpulse'].includes(move.id) && !this.field.moveTransitionBlocked(source, move)) {
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.3);
+					modifier *= 1.3;
 				}
 				const types = move.types || [move.type];
-				if (types.includes('Fire')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
-				if (types.includes('Dragon')) modifier *= adaptiveFieldMultiplier(this, source, target, 2);
-				if (types.includes('Dark')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
-				if (types.includes('Water')) modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
-				if (types.includes('Ice')) modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
+				if (types.includes('Fire')) modifier *= 1.5;
+				if (types.includes('Dragon')) modifier *= 2;
+				if (types.includes('Dark')) modifier *= 1.5;
+				if (types.includes('Water')) modifier *= 0.5;
+				if (types.includes('Ice')) modifier *= 0.5;
 				if (types.includes('Fairy') && move.id !== 'spiritbreak')
-					modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
+					modifier *= 0.5;
 				if (
 					[
 						'blastburn',
@@ -222,10 +221,10 @@ export const EclipseTerrains: { [id: string]: TerrainData } = {
 						'ragingfury',
 					].includes(move.id)
 				) {
-					modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+					modifier *= 1.5;
 				}
 				if (['punishment', 'smog', 'dreameater'].includes(move.id))
-					modifier *= adaptiveFieldMultiplier(this, source, target, 2);
+					modifier *= 2;
 				return this.chainModify(modifier);
 			},
 			onEffectiveness(typeMod, target, type, move) {

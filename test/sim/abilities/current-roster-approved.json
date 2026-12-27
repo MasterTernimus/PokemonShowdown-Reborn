@@ -18,8 +18,8 @@
     "banette": {"0":"Insomnia"},
     "porygonz": {"H":"Analytic"},
     "ariados": {"1":"Compound Eyes"},
-    "scolipede": {"1":"Swarm"},
-    "scolipedeazzy": {"1":"Swarm"},
+    "scolipede": {"1":"Speed Boost"},
+    "scolipedeazzy": {"1":"Speed Boost"},
     "oranguru": {"H":"Symbiosis"},
     "noctowl": {"H":"Witch's Counsel"},
     "hypno": {"H":"Inner Focus"},
@@ -62,8 +62,6 @@
     "swalot": {"1":"Memory Feast"},
     "hatterene": {"1":"Silent Reprisal","H":"Mourning Mist"},
     "salazzle": {"H":"Mutable Flesh"},
-    "umbreon": { "0": "Dark Aura", "H": "Defiant" },
-    "umbreonperfect": { "0": "Dark Aura", "H": "Defiant" },
     "espeon": {"1":"Empty Library"},
     "medicham": {"0": "Limber", "1": "Telepathy", "H": "Apophyll Mind"},
     "sableye": {"0": "Immutable"},
@@ -142,9 +140,6 @@
     "sawsbucksummer": {
       "0": "Summer Striker",
       "1": "Chlorophyll"
-    },
-    "vikavolt": {
-      "H": "Swarm"
     },
     "jellicent": {
       "0": "Regenerator"
@@ -291,8 +286,33 @@
     "greninja": {"H":"Shadow Retainer"}
   },
   "exactSlots": {
+    "umbreon": {"0":"Dark Aura","1":"Lunar Ward","H":"Defiant","S":"Eclipse"},
+    "umbreonperfect": {"0":"Eclipse Mirror"},
+    "hippowdon": {"0":"Sand Stream","1":"Dune Keeper","H":"Accumulation"},
+    "maractus": {"0":"Solar Rush","1":"Oasis Thorns","H":"Infiltrator"},
+    "cacturne": {"0":"Oasis Thorns","1":"Solar Rush","H":"Infiltrator"},
+    "cacturnealt": {"0":"Oasis Thorns","1":"Solar Rush","H":"Infiltrator"},
+    "furfroustar": {"0":"Lightning Rod","1":"Volt Absorb","H":"Fur Coat"},
+    "espathra": {"0":"Opportunist","1":"Transfixing Gaze","H":"Speed Boost"},
+    "dragalge": {"0":"Swift Swim","1":"Blackwater Venom","H":"Adaptability"},
+    "swellow": {"0":"Guts","1":"Scrappy","H":"Competitive"},
+    "masquerain": {"0":"Frightful Wings","1":"Magic Guard","H":"Silk Spinner"},
+    "barbaracle": {"0":"Tough Claws","1":"Sniper","H":"Riptide Grip"},
+    "barbaraclemega": {"0":"Sevenfold Grip"},
+    "charjabug": {"0":"Shield Dust","1":"Lightning Rod","H":"Static"},
+    "vikavolt": {"0":"Recharge Relay","1":"Speed Boost","H":"Analytic"},
+    "darmanitangalar": {"0":"Gorilla Tactics","1":"Ice Body","H":"Zen Mode"},
+    "oricoriosensu": {"0":"Dancer","1":"Opportunist","H":"Idol's Legacy"},
+    "oricoriopau": {"0":"Dancer","1":"Opportunist","H":"Idol's Legacy"},
+    "oricoriopompom": {"0":"Dancer","1":"Opportunist","H":"Idol's Legacy"},
+    "primarinaalt": {"0":"Encore Aria","1":"Marvel Scale","H":"Idol's Legacy"},
+    "inteleon": {"0":"Blackened Resolve","1":"Rising Marksman","H":"Calculated Shot"},
+    "slowking": {"0":"Neutralization","1":"Blackened Resolve","H":"Regenerator"},
+    "meowstic": {"0":"Symbiosis","1":"Blackened Resolve","H":"Prankster"},
+    "oricorio": {"0":"Dancer","1":"Opportunist","H":"Idol's Legacy"},
+    "bellossom": {"0":"Chlorophyll","1":"Idol's Legacy","H":"Dancer"},
+    "primarina": {"0":"Encore Aria","1":"Marvel Scale","H":"Idol's Legacy"},
     "grafaiai": {"0":"Unburden","1":"Toxic Signature","H":"Corrosion"},
-    "maractus": {"0":"Chlorophyll","1":"Iron Barbs","H":"Solar Power"},
     "aipom": {"0":"Pickup","1":"Prankster","H":"Sticky Fingers"},
     "poliwrath": {"0":"Clinch","1":"Iron Fist","H":"Swift Swim","S":"Aevian Ascendance"},
     "politoed": {"0":"Storm Song","1":"Royal Decree","H":"Drizzle","S":"Aevian King"},
@@ -343,7 +363,7 @@
     "gourgeistsuper": {"0":"Frisk","1":"Harvest","H":"World in Ashes","S":"Soul Fire"},
     "greninja": {"0":"Guardian Tide","1":"Protean","H":"Shadow Retainer","S":"Battle Bond"},
     "heatmor": {"0":"Tough Claws","1":"World in Ashes","H":"Mold Breaker"},
-    "indeedee": {"0":"Neutralization","1":"Friend Guard","H":"Psychic Surge","S":"Loyal Attendant"},
+    "indeedee": {"0":"Neutralization","1":"Blackened Resolve","H":"Psychic Surge","S":"Loyal Attendant"},
     "kabutops": {"0":"Swift Swim","1":"Sharpness","H":"Relic Edge","S":"Bloodstained Smile"},
     "kingambit": {"0":"Defiant","1":"Conqueror's Will","H":"Colourless King"},
     "weezing": {"0":"Aftermath","1":"Neutralizing Gas","H":"Flare Boost"},
@@ -358,8 +378,8 @@
     "polteageist": {"0":"Temporal Shift","1":"Weak Armor","H":"Hospitality","S":"Cursed Collection"},
     "porygonz": {"0":"Defragment","1":"Adaptability","H":"Analytic","S":"Patchwork Heart"},
     "pyroar": {"0":"Fire Mane","1":"Royal Decree","H":"Pridecall","S":"Colourless King"},
-    "scolipede": {"0":"Venom Spurs","1":"Swarm","H":"Speed Boost","S":"Crimson Scorpion"},
-    "scolipedeazzy": {"0":"Venom Spurs","1":"Swarm","H":"Speed Boost","S":"Crimson Scorpion"},
+    "scolipede": {"0":"Crimson Scorpion","1":"Speed Boost","H":"Barbed Charge"},
+    "scolipedeazzy": {"0":"Crimson Scorpion","1":"Speed Boost","H":"Barbed Charge"},
     "swanna": {"0":"Jetstream Ballet","1":"Swift Swim","H":"Competitive","S":"Perfect Idol"},
     "trevenant": {"0":"Harvest","1":"Cursed Collection","H":"Grassy Surge"},
     "tyranitar": {"0":"Earth Eater","1":"Battle Armor","H":"Dread Presence","S":"Colourless King"},
@@ -434,7 +454,7 @@
     "leavanny": {"0":"Spirit Knight","1":"Triage","H":"Sharpness"},
     "crustle": {"0":"Stonewall","1":"Emergency Shell","H":"Weak Armor"},
     "scrafty": {"0":"Shed Skin","1":"Hot Streak","H":"Intimidate"},
-    "zoroark": {"0":"Perfect Illusion","1":"Mutable Flesh","H":"Unnerve","S":"Shadow Retainer"},
+    "zoroark": {"0":"Perfect Illusion","1":"Blackened Resolve","H":"Shadow Retainer"},
     "gothitelle": {"0":"Shadow Tag","1":"Temporal Shift","H":"Predestined End"},
     "vanilluxe": {"0":"Weak Armor","1":"Snow Warning","H":"Slush Rush","S":"Frozen Devotion"},
     "chandelure": {"0":"Soul Siphon","1":"World in Ashes","H":"Cursed Collection","S":"Soul Fire"},
@@ -475,7 +495,7 @@
     "ceruledge": {"0":"Soul Fire","1":"Twin Blades","H":"Weak Armor","S":"Heavenly Restriction","E":"Spirit Knight"},
     "annihilape": {"0":"Shared Anguish","1":"Raging Heart","H":"Defiant"},
     "milotic": {"0":"Prism Scale","1":"Competitive","H":"Queenly Majesty"},
-    "indeedeef": {"0":"Telepathy","1":"Friend Guard","H":"Psychic Surge","S":"False Memories"},
+    "indeedeef": {"0":"Telepathy","1":"Idol's Legacy","H":"Psychic Surge","S":"False Memories"},
     "ninetalesalola": {"0":"Competitive","1":"Frozen Devotion","H":"Snow Warning","S":"Frozen Promise"},
     "weavile": {"0":"Cold Open","1":"Infiltrator","H":"Witchbeast Tamer","S":"Bad Seeds"},
     "hoopa": {"0":"Infiltrator","1":"Ring Trick","S":"Rift Herald"},
@@ -502,7 +522,7 @@
     "exploud": {"0":"Maximum Output","1":"Scrappy","H":"Resonance Force"},
     "delcatty": {"0":"Prankster","1":"Fluffy","H":"False Memories","S":"Perfect Idol"},
     "grumpig": {"0":"Own Tempo","1":"Magic Bounce","H":"Empty Library"},
-    "kecleon": {"0":"Shed Skin","1":"Adaptive Cycle","H":"Mimicry"},
+    "kecleon": {"0":"Shed Skin","1":"Adaptive Cycle","H":"Protean"},
     "banette": {"0":"Insomnia","1":"Infiltrator","H":"Bloodstained Smile","S":"Patchwork Heart"},
     "drifblim": {"0":"Shared Anguish","1":"Unburden","H":"Sky Fold"},
     "drapion": {"0":"Battle Armor","1":"Crimson Scorpion","H":"Crushing Venom","S":"Aevian Toxin"},
@@ -513,7 +533,7 @@
     "escavalier": {"0":"Tough Claws","1":"Divine Favor","H":"Lanceguard","S":"Hollow Hero"},
     "stunfiskgalar": {"0":"Iron Clamp","1":"Baited Counter","H":"Adaptive Cycle"},
     "delphox": {"0":"Guardian Flame","1":"Magic Guard","H":"Flame Body","S":"Predestined End"},
-    "meowsticf": {"0":"Prankster","1":"Infiltrator","H":"Competitive","S":"Empty Library"},
+    "meowsticf": {"0":"Prankster","1":"Infiltrator","H":"Idol's Legacy","S":"Empty Library"},
     "doublade": {"0":"No Guard","1":"Spirit Knight","H":"Crossguard","S":"Azure Flash"},
     "clawitzer": {"0":"Mega Launcher","1":"Swift Swim","H":"Maximum Output"},
     "heliolisk": {"0":"Hydroelectric","1":"Radiant Malice","H":"Frill Flash"},
@@ -684,11 +704,6 @@
       "0": "Accumulation",
       "1": "Drizzle",
       "H": "Rain Courier"
-    },
-    "swellow": {
-      "0": "Guts",
-      "1": "Aerilate",
-      "H": "Slipstream Dive"
     },
     "shiftry": {"0":"Chlorophyll","1":"Merchant of Death","H":"Gale Revel"},
     "celebi": {
@@ -885,6 +900,23 @@
     }
   },
   "passives": {
+    "umbreonperfect": ["innerfocus"],
+    "hippowdon": ["ruinjaw"],
+    "espathra": ["frisk"],
+    "barbaracle": ["solidrock"],
+    "swellow": ["innerfocus"],
+    "charjabug": ["powercell"],
+    "vikavolt": ["hovercannon"],
+    "scolipede": ["venombrood"],
+    "scolipedeazzy": ["venombrood"],
+    "darmanitan": ["vitalspirit"],
+    "darmanitangalar": ["vitalspirit"],
+    "darmanitanzen": ["vitalspirit"],
+    "darmanitangalarzen": ["vitalspirit"],
+    "slowking": ["measuredcounsel"],
+    "indeedee": ["friendguard"],
+    "indeedeef": ["friendguard"],
+    "kecleon": ["stickyhold"],
     "honchkrow": ["superluck"],
     "haxorusmega": ["twincrests"],
     "leavanny": ["sunweaver"],
@@ -1100,9 +1132,6 @@
     ],
     "dusclops": [
       "pressure"
-    ],
-    "swellow": [
-      "scrappy"
     ],
     "shiftry": [
       "windrider"
@@ -1665,6 +1694,7 @@
     "emboarmegaalt": ["ultraego"]
   },
   "stats": {
+    "umbreonperfect": {"hp":95,"atk":65,"def":145,"spa":95,"spd":150,"spe":75},
     "claydol": {"hp":75,"atk":70,"def":105,"spa":70,"spd":120,"spe":75},
     "galvantula": {"hp":70,"atk":77,"def":60,"spa":105,"spd":60,"spe":108},
     "gothorita": {"hp":70,"atk":45,"def":75,"spa":95,"spd":90,"spe":55},

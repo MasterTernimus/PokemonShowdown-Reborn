@@ -22,7 +22,7 @@ export const ShortDescriptionAudit: Record<string, string> = {
 	"evergreen": "Overcoat + Ripen.",
 	"ange": "Fairy Aura.",
 	"lunardread": "Dishearten + Insomnia + Pressure.",
-	"encorearia": "Serene Grace. Primarina turns Sparkling Aria into Tide Aria, which spares allies.",
+	"encorearia": "Liquid Voice + Soundproof. Sparkling Aria becomes Tide Aria.",
 	"voidguile": "Magician + Infiltrator.",
 	"silentreprisal": "Soundproof + Anticipation.",
 	"hauntingveil": "Cursed Body + Infiltrator.",
@@ -41,7 +41,7 @@ export const ShortDescriptionAudit: Record<string, string> = {
 export const PassiveShortDescriptionAudit: Record<string, string> = {
 	"lockinggrip": "First damaging Bug attack each entry can inflict Torment; hitting Substitute spends the use.",
 	"undertow": "Water HP hits ground surviving foes.",
-	"rechargerelay": "Volt Switch heals the incoming teammate by 1/8 max HP.",
+	"rechargerelay": "Volt Switch or U-turn heals the incoming teammate by 1/4 max HP.",
 	"lockjaw": "Biting HP hits inflict 2-turn Torment on surviving foes.",
 };
 export const ContextualShortDescriptionAudit: Record<string, string> = {

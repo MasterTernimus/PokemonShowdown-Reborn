@@ -85,7 +85,7 @@ describe('Approved native signature passive migrations', () => {
 		const [p, q] = setup('Kingler', ability); p.storedStats.def = 300; p.storedStats.atk = 100;
 		for (const id of ['crabhammer', 'ironhead', 'flashcannon', 'tackle']) {
 			const move = Dex.getActiveMove(id); battle.runEvent('ModifyMove', p, q, move, move);
-			assert.equal(move.overrideOffensiveStat, ['crabhammer', 'ironhead'].includes(id) ? 'def' : undefined);
+			assert.equal(!!move.titanPincer, ['crabhammer', 'ironhead'].includes(id));
 		}
 		battle.boost({ atk: -1 }, p, q, Dex.moves.get('growl')); assert.equal(p.boosts.atk, ability === 'Hyper Cutter' ? 0 : -1);
 	});

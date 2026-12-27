@@ -1,6 +1,7 @@
 import { AbilityComponentExclusions } from './passive-ability-cleanup';
 /** Genuine mechanical components shared by battle identity and search. */
 export const AbilityComponents: { [id: string]: string[] } = {
+	worldaxis: ['relicbeam'],
 	rampartwatch: ['stalwart', 'rearguard'],
 	islandcurrent: ['swiftswim', 'windrider'],
 	gangleader: ['moxie', 'turnabout'],
@@ -254,7 +255,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	heavenlychorus: ['pixilate', 'cloudnine', 'fluffy'],
 	voidomen: ['friendguard', 'serenegrace', 'moldbreaker'],
 	heatcoil: ['speedboost', 'flamebody'],
-	coldlogic: ['toughclaws', 'aftermath', 'forewarn'],
+	coldlogic: ['toughclaws', 'forewarn'],
 	ironwill: ['prismarmor', 'secondwind', 'whiplash'],
 	joyride: ['aerilate', 'violentrush', 'vitalspirit'],
 	hardyskin: ['dryskin', 'vitalspirit', 'moxie'],
@@ -380,7 +381,7 @@ Object.assign(AbilityComponents, {
 	breakaway: [],
 	fossilram: ['rockhead'],
 	rootediron: ['stamina'],
-	encorearia: ['serenegrace'],
+	encorearia: ['liquidvoice', 'soundproof'],
 	peppersting: ['insomnia'],
 	sushitrick: ['hospitality'],
 	secondbrew: [],
@@ -528,7 +529,7 @@ Object.assign(AbilityComponents, { searescuer: [], dreepyvanguard: ['stalwart', 
 // Venom Veil forwards selected Corrosion hooks; this identity enables poison-status immunity bypass.
 AbilityComponents.venomveil = ['liquidooze', 'corrosion', 'waterveil'];
 
-AbilityComponents.frightfulwings = ['intimidate'];
+AbilityComponents.frightfulwings = ['intimidate', 'stormdrain'];
 
 AbilityComponents.pulseeruption = ['sturdy'];
 
@@ -568,7 +569,7 @@ AbilityComponents.fluffycraft = ['fluffy', 'technician', 'naturalcure'];
 
 AbilityComponents.dawnherald = ['drought'];
 
-AbilityComponents.transfixinggaze = ['frisk'];
+AbilityComponents.transfixinggaze = [];
 
 AbilityComponents.freshplumage = ['naturalcure', 'windrider'];
 
@@ -669,7 +670,7 @@ Object.assign(AbilityComponents, {
 	scaleshelter: ['shielddust', 'overcoat'],
 	stagesweep: ['screencleaner'],
 	icebreaker: ['hypercutter'],
-	cactuschorus: ['waterabsorb', 'sandrush'],
+	cactuschorus: [],
 	crushingvenom: ['strongjaw'],
 	crosswire: ['ironfist'],
 	deepchill: ['oblivious'],
@@ -1124,7 +1125,7 @@ export const starsCompositeIds = [
 for (const id of starsCompositeIds) (AbilityComponents[id] ??= []).push('misalignedstars');
 AbilityComponents.temporalshift = ['misalignedstars'];
 for (const [id, part] of Object.entries({
-	cursedmarionette: 'patchworkheart', venombastion: 'crimsonscorpion',
+	cursedmarionette: 'patchworkheart', crimsonbastion: 'crimsonscorpion',
 	silkendecoy: 'crimsonscorpion', phalanxform: 'divinefavor',
 })) {
 	AbilityComponents[id] = [...(AbilityComponents[id] || []), part];
@@ -1158,7 +1159,9 @@ AbilityComponents.gildedgrace = ['technician'];
 AbilityComponents.perfectidol = ['dazzling', 'wonderskin'];
 AbilityComponents.agonyflame = ['unnerve'];
 AbilityComponents.alleyambush = ['unburden'];
-AbilityComponents.finalcut = ['infiltrator'];
+AbilityComponents.finalcut = ['infiltrator', 'superluck'];
+AbilityComponents.idolslegacy = ['competitive', 'owntempo'];
+AbilityComponents.blackenedresolve = ['innerfocus', 'frisk'];
 AbilityComponents.fortressshell = ['waterbarrage', 'stalwart', 'friendguard'];
 
 AbilityComponents.cruelshell = [];
@@ -1210,3 +1213,13 @@ AbilityComponents.heavenlyrestriction = ['defiant'];
 
 AbilityComponents.stampede = ['intimidate', 'scrappy'];
 AbilityComponents.oceanicwings = ['waterabsorb', 'hydration', 'friendguard'];
+
+AbilityComponents.powercell = ['battery'];
+AbilityComponents.venombrood = ['swarm', 'poisonpoint'];
+AbilityComponents.venombastion = ['stamina', 'barbedcharge'];
+AbilityComponents.crimsonbastion = ['venombastion', 'crimsonscorpion'];
+
+AbilityComponents.oasisthorns = ['ironbarbs', 'stormdrain'];
+AbilityComponents.toxicrenewal = ['adaptability', 'blackwatervenom'];
+
+AbilityComponents.eclipsemirror = ['magicbounce'];

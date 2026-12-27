@@ -1,89 +1,109 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
+const shared = ' Both stars last 3 turns, survive switches and are spent on one attack by a Shattered Stardom member. ' +
+	'Using a teammate’s star heals the user by 1/8 HP. Stars do not stack or flip automatically.';
+const white = ' White Star reduces incoming damage by 25%.';
+const black = ' Black Star boosts attack power by 25%.';
 export const StarText = {
 	perfectidol: {
 		name: 'Perfect Idol',
-		shortDesc: 'Dazzling + Wonder Skin. Sound STAB. First sound hit marks a foe. Its next attack deals 35% less.',
-		desc: 'Dazzling + Wonder Skin. Status moves that check accuracy have 50% accuracy and fail on Rainbow. Damaging sound moves gain STAB. First sound hit per entry marks a foe for 3 turns. Its next attack deals 35% less to the first target and heals them by 1/8 HP. Delcatty also cures status. With both stars active, this covers the whole side. Spent White Stars turn black with a Final Cut partner, even on the bench. If that partner falls, the next star covers the whole side. Alluring Voice becomes Starlit Lie.',
+		shortDesc: 'Dazzling + Wonder Skin. Sound STAB. First sound hit per entry creates White Star.',
+		desc: 'Dazzling + Wonder Skin. Damaging sound moves gain STAB. First sound hit on a foe per entry creates White Star. ' +
+			'Alluring Voice becomes Starlit Lie.' + white + shared,
 	},
 	finalcut: {
 		name: 'Final Cut',
-		shortDesc: 'Infiltrator. Mark foes that hit you, boost or KO an ally. Strike for +35% through boosts and heal.',
-		desc: 'Infiltrator. Once per foe per entry, mark foes that damage you directly, raise stats or KO an ally. For 3 turns, your next attack on that foe ignores defensive boosts, gains 35% power and heals you and a Perfect Idol partner by 1/8 HP each. Once per entry, spending a Black Star gives that foe a White Star if your partner is alive, even on the bench. Spent White Stars can mark again. Dark Pulse becomes Curtain Fall.',
+		shortDesc: 'Infiltrator + Super Luck. First foe boost or hit taken per entry creates Black Star.',
+		desc: 'Infiltrator + Super Luck. Once per entry, a foe raising a stat or directly damaging you creates Black Star. ' +
+			'Dark Pulse becomes Curtain Fall.' + black + shared,
+	},
+	idolslegacy: {
+		name: "Idol's Legacy",
+		shortDesc: 'Competitive + Own Tempo. White Star on first super-effective hit or replacing a fallen ally.',
+		desc: 'Competitive + Own Tempo. Create White Star on the first super-effective hit against a foe per entry ' +
+			'and when replacing a fainted ally. Dazzling Gleam becomes Rising Star.' + white + shared,
+	},
+	blackenedresolve: {
+		name: 'Blackened Resolve',
+		shortDesc: 'Inner Focus + Frisk. Black Star on switching into an attack or replacing a fallen ally.',
+		desc: 'Inner Focus + Frisk. Create Black Star when directly hit by a foe on the turn you switch in ' +
+			'or when replacing a fainted ally. Psychic becomes Dead Reckoning.' + black + shared,
 	},
 };
 
-function partner(user: Pokemon, ability: string) {
-	return user.side.pokemon.find(p =>
-		p !== user && p.hp && p.ability === ability && (!p.isActive || !p.ignoringAbility()));
+type Star = 'whitestar' | 'blackstar';
+const members = Object.keys(StarText);
+function createStar(user: Pokemon, id: Star) {
+	if (!user.hp || user.side.getSideCondition(id)) return;
+	user.side.addSideCondition(id, user, user.getAbility());
 }
 
-function mark(foe: Pokemon, user: Pokemon, fromWhite = false) {
-	if (!foe.hp || !foe.isActive || foe.isAlly(user) || foe.volatiles.blackstar) return;
-	const marked: Pokemon[] = user.m.blackStars ||= [];
-	const seen = marked.includes(foe);
-	if (seen && !fromWhite) return;
-	if (foe.addVolatile('blackstar', user, user.battle.dex.abilities.get('finalcut')) && !seen) marked.push(foe);
+function firstTrigger(user: Pokemon, id: Star) {
+	if (user.m.starTriggered) return;
+	user.m.starTriggered = true;
+	createStar(user, id);
 }
 
-// A knockout in singles happens before the replacement enters. Keep the mark on the attacker.
-export function starFaint(fallen: Pokemon, source: Pokemon | null, effect: Effect | null) {
-	if (fallen.ability === 'finalcut' && !fallen.ignoringAbility()) {
-		const idol = partner(fallen, 'perfectidol');
-		if (idol) idol.m.sharedStar = true;
+// Only spend after actual damage. Spread moves and multi-hit moves share one star.
+type StarMove = ActiveMove & {
+	starHits?: { id: Star, user: Pokemon, creator: Pokemon }[],
+	risingKO?: boolean,
+};
+function recordStar(id: Star, user: Pokemon, move: StarMove) {
+	const creator = user.side.getSideConditionData(id)?.source;
+	if (!creator || move.starHits?.some(hit => hit.user === user && hit.id === id)) return;
+	(move.starHits ||= []).push({ id, user, creator });
+}
+export function settleStars(battle: Battle, attacker: Pokemon, move?: StarMove | null) {
+	if (!move) return;
+	if (move.risingKO && attacker.hp) battle.heal(attacker.baseMaxhp / 8, attacker, attacker, move);
+	for (const { id, user, creator } of move.starHits || []) {
+		user.side.removeSideCondition(id);
+		if (user !== creator && user.hp) battle.heal(user.baseMaxhp / 8, user, creator, battle.dex.conditions.get(id));
 	}
-	if (source && effect?.effectType === 'Move' && effect.category !== 'Status' && !source.isAlly(fallen)) {
-		const director = partner(fallen, 'finalcut');
-		if (director) mark(source, director);
+}
+
+function eligible(user: Pokemon, foe: Pokemon, move: ActiveMove) {
+	return !!foe && !user.isAlly(foe) && move.effectType === 'Move' &&
+		move.category !== 'Status' && user.hasAbility(members);
+}
+function whiteHit(this: Battle, damage: number, target: Pokemon, user: Pokemon, move: Effect) {
+	if (damage && target.side === this.effectState.target && move?.effectType === 'Move' &&
+		eligible(target, user, move)) {
+		recordStar('whitestar', target, move);
 	}
 }
-
-type StarMove = ActiveMove & { whiteTarget?: Pokemon, whiteTargets?: Pokemon[], blackTargets?: Pokemon[] };
-
-export function hasBlackStar(user: Pokemon, target: Pokemon, move: StarMove) {
-	return move.blackTargets?.includes(target) || (target.volatiles.blackstar?.source?.side === user.side &&
-		user.hasAbility('finalcut'));
+function blackHit(this: Battle, damage: number, target: Pokemon, user: Pokemon, move: Effect) {
+	if (damage && user?.side === this.effectState.target && move?.effectType === 'Move' &&
+		eligible(user, target, move)) {
+		recordStar('blackstar', user, move);
+	}
 }
-
 export const StarConditions: ConditionDataTable = {
 	whitestar: {
-		name: 'White Star', noCopy: true, duration: 3,
-		onStart(foe, user) {
-			this.effectState.shared = !!user.m.sharedStar || (user.isActive && user.hp > 0 &&
-				user.side.active.some(p => p?.hp && p !== user && p.hasAbility('finalcut')));
-			delete user.m.sharedStar;
-			this.add('-start', foe, 'White Star', '[silent]');
+		name: 'White Star', duration: 3,
+		onSideStart(side, source) {
+			this.add('-sidestart', side, 'White Star', '[turns] 3', `[of] ${source}`, '[silent]');
 		},
-		onModifyDamage(damage, foe, target, move: StarMove) {
-			const state = this.effectState;
-			if (target.side !== state.source.side || move.category === 'Status') return;
-			// Spread damage is calculated for all targets before any healing callbacks run.
-			if (!state.shared && (move.whiteTarget ??= target) !== target) return;
-			return this.chainModify(0.65);
+		onAnyModifyDamage(damage, user, target, move) {
+			if (target.side === this.effectState.target && eligible(target, user, move)) return this.chainModify(0.75);
 		},
-		onSourceAfterDamageApplied(damage, target, foe, move: StarMove) {
-			const state = this.effectState;
-			if (!damage || target.side !== state.source.side || move.effectType !== 'Move' || move.category === 'Status' ||
-				move.whiteTargets?.includes(target) || (!state.shared && (move.whiteTarget ??= target) !== target)) return;
-			(move.whiteTargets ||= []).push(target);
-			if (!target.hp) return;
-			this.heal(target.baseMaxhp / 8, target, state.source, this.dex.abilities.get('perfectidol'));
-			if (state.source.species.id === 'delcatty' && target.status) target.cureStatus();
-		},
-		onAnyAfterAttackResolved(foe, target, move: StarMove) {
-			if (this.effectState.target !== foe || !move?.whiteTargets?.length) return;
-			const user = this.effectState.source;
-			foe.removeVolatile('whitestar');
-			const director = partner(user, 'finalcut');
-			if (director) mark(foe, director, true);
-		},
-		onEnd(foe) { this.add('-end', foe, 'White Star', '[silent]'); },
+		onAnyAfterDamageApplied: whiteHit,
+		onAnyAfterSubDamage: whiteHit,
+		onSideEnd(side) { this.add('-sideend', side, 'White Star', '[silent]'); },
 	},
 	blackstar: {
-		name: 'Black Star', noCopy: true, duration: 3,
-		onStart(foe) { this.add('-start', foe, 'Black Star', '[silent]'); },
-		onEnd(foe) { this.add('-end', foe, 'Black Star', '[silent]'); },
+		name: 'Black Star', duration: 3,
+		onSideStart(side, source) {
+			this.add('-sidestart', side, 'Black Star', '[turns] 3', `[of] ${source}`, '[silent]');
+		},
+		onBasePower(power, user, target, move) {
+			if (eligible(user, target, move)) return this.chainModify(1.25);
+		},
+		onAnyAfterDamageApplied: blackHit,
+		onAnyAfterSubDamage: blackHit,
+		onSideEnd(side) { this.add('-sideend', side, 'Black Star', '[silent]'); },
 	},
 };
 
@@ -94,53 +114,44 @@ export function installStars(abilities: AbilityDataTable) {
 			if (move.flags.sound && move.category !== 'Status') move.forceSTAB = true;
 		},
 		onSourceAfterDamageApplied(damage, foe, user, move) {
-			if (!damage || !foe.hp || user.isAlly(foe) || move.effectType !== 'Move' ||
-				!move.flags.sound || move.category === 'Status') return;
-			if (!user.m.whiteStarUsed && !foe.volatiles.whitestar && foe.addVolatile('whitestar', user, this.effect)) {
-				user.m.whiteStarUsed = true;
-			}
-			if (move.name !== 'Starlit Lie' || foe.volatiles.whitestar?.source?.side !== user.side) return;
-			if (Object.values(user.boosts).some(stage => stage < 0)) {
-				for (const stat of Object.keys(user.boosts) as BoostID[]) {
-					if (user.boosts[stat] < 0) user.boosts[stat] = 0;
-				}
-				this.add('-clearnegativeboost', user, '[from] ability: Perfect Idol');
-			}
+			if (damage && move.effectType === 'Move' && move.flags.sound && !foe.isAlly(user)) firstTrigger(user, 'whitestar');
 		},
 	};
 	abilities.finalcut = {
-		...abilities.infiltrator, ...StarText.finalcut, num: 34207, rating: 4,
+		...abilities.infiltrator, ...abilities.superluck, ...StarText.finalcut, num: 34207, rating: 4,
 		onAfterDamageApplied(damage, user, foe, effect) {
-			if (damage > 0 && user.hp && foe && effect?.effectType === 'Move' && effect.category !== 'Status') {
-				mark(foe, user);
+			if (damage && foe && effect?.effectType === 'Move' && !user.isAlly(foe)) firstTrigger(user, 'blackstar');
+		},
+		onFoeAfterEachBoost(boost) {
+			if (Object.values(boost).some(stage => stage > 0)) firstTrigger(this.effectState.target, 'blackstar');
+		},
+	};
+	abilities.idolslegacy = {
+		...abilities.competitive, ...abilities.owntempo, ...StarText.idolslegacy, num: 34281, rating: 4,
+		onStart(user) {
+			if (user.m.starReplacement) {
+				delete user.m.starReplacement;
+				createStar(user, 'whitestar');
 			}
-		},
-		onFoeAfterEachBoost(boost, foe) {
-			if (Object.values(boost).some(stage => stage > 0)) mark(foe, this.effectState.target);
-		},
-		onBasePower(power, user, foe, move: StarMove) {
-			if (hasBlackStar(user, foe, move)) return this.chainModify(1.35);
 		},
 		onSourceAfterDamageApplied(damage, foe, user, move: StarMove) {
-			if (!damage || move.effectType !== 'Move' || move.category === 'Status' ||
-				foe.volatiles.blackstar?.source?.side !== user.side) return;
-			(move.blackTargets ||= []).push(foe);
-			foe.removeVolatile('blackstar');
-			const ability = this.dex.abilities.get('finalcut');
-			this.heal(user.baseMaxhp / 8, user, user, ability);
-			const idol = partner(user, 'perfectidol');
-			if (idol?.isActive) this.heal(idol.baseMaxhp / 8, idol, user, ability);
-			else if (idol) idol.heal(Math.floor(idol.baseMaxhp / 8), user, ability);
-			// Return one star per entry. The partner can be benched in singles.
-			if (idol && foe.hp && !foe.volatiles.whitestar && user.m.returnedStarEntry !== user.m.ultraRivalryEntryToken &&
-				foe.addVolatile('whitestar', idol, this.dex.abilities.get('perfectidol'))) {
-				user.m.returnedStarEntry = user.m.ultraRivalryEntryToken;
+			if (!damage || move.effectType !== 'Move' || foe.isAlly(user)) return;
+			if ((move.moveHitData?.[foe.getSlot()]?.typeMod || 0) > 0) firstTrigger(user, 'whitestar');
+			if (move.name === 'Rising Star' && !foe.hp) move.risingKO = true;
+		},
+	};
+	abilities.blackenedresolve = {
+		...abilities.innerfocus, ...abilities.frisk, ...StarText.blackenedresolve, num: 34282, rating: 4,
+		onStart(user) {
+			abilities.frisk.onStart!.call(this, user);
+			if (user.m.starReplacement) {
+				delete user.m.starReplacement;
+				createStar(user, 'blackstar');
 			}
-			if (move.name !== 'Curtain Fall' || !foe.hp) return;
-			const stat = (Object.keys(foe.boosts) as BoostID[]).reduce((a, b) => foe.boosts[a] >= foe.boosts[b] ? a : b);
-			if (foe.boosts[stat] > 0) {
-				foe.boosts[stat] = 0;
-				this.add('-setboost', foe, stat, 0, '[from] move: Curtain Fall');
+		},
+		onAfterDamageApplied(damage, user, foe, effect) {
+			if (user.m.starSwitchTurn === this.turn && damage && foe && effect?.effectType === 'Move' && !user.isAlly(foe)) {
+				firstTrigger(user, 'blackstar');
 			}
 		},
 	};

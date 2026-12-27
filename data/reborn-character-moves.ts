@@ -1,7 +1,6 @@
 import type { MoveData } from '../sim/dex-moves';
 import type { EffectState } from '../sim/pokemon';
 import { gildedType } from './rejuvenation-advanced-moves';
-import { adaptiveFieldMultiplier } from '../sim/adaptive-cycle';
 
 type CharacterMove = ActiveMove & {
 	characterMessage?: boolean,
@@ -380,7 +379,7 @@ for (const [index, [id, name, type, basePower]] of specs.entries()) {
 				!this.field.isTerrain(profile.powerFields)
 			)
 				return;
-			const factor = adaptiveFieldMultiplier(this, source, target, profile.powerMultiplier);
+			const factor = profile.powerMultiplier;
 			if (move.id === 'blacktestament' && factor > 1) {
 				Object.assign(target.getMoveHitData(move), { testamentField: this.field.terrain });
 			}

@@ -114,7 +114,7 @@ describe('Latest approved passive routing and scope preservation', () => {
 		assert.equal(battle.runEvent('ModifySpA', p, t, m, 100), 130);
 		assert.equal(battle.runEvent('ModifySpA', ally, t, m, 100), 130);
 	});
-	for (const [a, b, passive] of [['Aegislash', 'Aegislash-Blade', 'stancechange'], ['Eiscue', 'Eiscue-Noice', 'overcoat'], ['Morpeko', 'Morpeko-Hangry', 'owntempo'], ['Darmanitan', 'Darmanitan-Zen', 'owntempo'], ['Darmanitan-Galar', 'Darmanitan-Galar-Zen', 'owntempo'], ['Wishiwashi', 'Wishiwashi-School', 'friendguard'], ['Cramorant', 'Cramorant-Gulping', 'gulpmissile'], ['Cramorant', 'Cramorant-Gorging', 'gulpmissile'], ['Palafin', 'Palafin-Hero', 'zerotohero'], ['Mimikyu', 'Mimikyu-Busted', 'disguise'], ['Minior', 'Minior-Meteor', 'shieldsdown']])
+	for (const [a, b, passive] of [['Aegislash', 'Aegislash-Blade', 'stancechange'], ['Eiscue', 'Eiscue-Noice', 'overcoat'], ['Morpeko', 'Morpeko-Hangry', 'owntempo'], ['Darmanitan', 'Darmanitan-Zen', 'vitalspirit'], ['Darmanitan-Galar', 'Darmanitan-Galar-Zen', 'vitalspirit'], ['Wishiwashi', 'Wishiwashi-School', 'friendguard'], ['Cramorant', 'Cramorant-Gulping', 'gulpmissile'], ['Cramorant', 'Cramorant-Gorging', 'gulpmissile'], ['Palafin', 'Palafin-Hero', 'zerotohero'], ['Mimikyu', 'Mimikyu-Busted', 'disguise'], ['Minior', 'Minior-Meteor', 'shieldsdown']])
 		it(a + ' retains its assigned passive through the approved ordinary transformation', () => {
 			const [p] = setup(a);
 			assert.deepEqual(p.getPassives(), [passive]);

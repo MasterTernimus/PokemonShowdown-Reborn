@@ -426,7 +426,7 @@ const meterSummaries: Record<Meter, string> = {
 	astralcore: 'Star Lens + Misaligned Stars. Cosmic Spin clears hazards and raises Speed.',
 	woolyconductor: 'Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.',
 	stormfright: 'Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.',
-	worldaxis: 'Starts Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
+	worldaxis: 'Relic Beam + Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
 	heavyartillery: 'Maximum Output. 2x pulse and bullet power. Counter Battery reloads on a weakness hit once per entry.',
 	phalanxform: 'Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.',
 	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',

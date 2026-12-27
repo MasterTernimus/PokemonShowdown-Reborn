@@ -29,6 +29,18 @@ const cinderRush: Signature = {
 };
 
 export const StoneSignatures: Record<string, Signature> = {
+	umbreonperfect: {
+		base: 'baddybad', name: 'Midnight Reflection', num: 34505,
+		shortDesc: 'Sets Reflect on hit, or Light Screen if Reflect is active.',
+		desc: 'On hit sets Reflect for five turns. If Reflect is already up, sets Light Screen instead. Does not refresh either screen.',
+		changes: {
+			basePower: 90, accuracy: 100,
+			onModifyMove(move, user) {
+				// Use Baddy Bad’s normal on-hit timing. Never modify the shared move template.
+				move.self = { sideCondition: user.side.sideConditions.reflect ? 'lightscreen' : 'reflect' };
+			},
+		},
+	},
 	charizardmegax: cinderRush,
 	charizardmegaxalt: cinderRush,
 	charizardmegay: {

@@ -1,5 +1,5 @@
 import {
-	clearBeforeHit, prepareTechnique, techniqueEntry, techniqueResistance,
+	clearBeforeHit, prepareTechnique, techniqueEntry,
 } from '../data/technique-families';
 import { outgoingCourt, courtSwitch, courtPierces } from '../data/colourless-court';
 import { dualWieldContext, setDualWieldContext, restoreDualWieldContext } from './dual-wield-power';
@@ -14,8 +14,8 @@ import { stolenAttack } from '../data/borrowed-voices';
 import { preparePrideMove } from '../data/pride-signatures';
 import { abilityIncludesComponent } from '../data/ability-components';
 import { finishIgnition, foretold, smileSwitch } from '../data/pride-if';
-import { hasBlackStar } from '../data/twin-stars';
-import { failedAttempt, outgoingPath, revisionSwitch } from '../data/revisions';
+import { settleStars } from '../data/twin-stars';
+import { failedAttempt, outgoingPath, revisionSwitch, spendRevisionToll } from '../data/revisions';
 import { showHunt, smileMarked, smileStage } from '../data/family-links';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
@@ -30,16 +30,9 @@ import { endArsenal } from './adaptive-arsenal';
 import { settleFinisherCost } from './finisher-cost';
 import { settleRecharge } from './recharge';
 import {
-	adaptiveAnalyzed,
-	adaptiveHarmfulStatus,
-	adaptiveMoveSnapshot,
-	adaptiveCaptureNativeMove,
-	adaptiveWeatherSecondaries,
 	adaptiveMoveView,
 	adaptiveAfterMove,
 	adaptiveCountertype,
-	adaptiveSetup,
-	adaptiveKnownMove,
 } from './adaptive-cycle';
 import { Dex, toID } from './dex';
 import { takeCrescentOverflow, hasCrescentSubDamage } from './crescent-rend';
@@ -344,7 +337,9 @@ export class BattleActions {
 		delete pokemon.m.dissonantEchoUsed;
 		delete pokemon.m.maliceWellUsed;
 		delete pokemon.m.gildedGraceUsed;
-		delete pokemon.m.whiteStarUsed;
+		delete pokemon.m.starTriggered;
+		pokemon.m.starReplacement = !!oldActive?.fainted;
+		pokemon.m.starSwitchTurn = oldActive?.hp ? this.battle.turn : undefined;
 		delete pokemon.m.savageResolveUsed;
 		delete pokemon.m.holyCowMilkCuredEntry;
 		delete pokemon.m.pulseBulwarkScreenCuredEntry;
@@ -702,7 +697,6 @@ export class BattleActions {
 		this.battle.singleEvent('AfterMove', move, null, pokemon, target, move);
 		this.battle.runEvent('AfterMove', pokemon, target, move);
 		grandStrategyAfterMove(this.battle, pokemon, move);
-		adaptiveAfterMove(this.battle, pokemon, move, !!moveDidSomething);
 		if (move.flags['cantusetwice'] && pokemon.removeVolatile(move.id)) {
 			this.battle.add(
 				'-hint',
@@ -863,6 +857,7 @@ export class BattleActions {
 			this.battle.activeTarget,
 			this.battle.activeMove,
 		);
+		settleStars(this.battle, pokemon, resolvedMove);
 		settleFinisherCost(this.battle, pokemon, resolvedMove);
 		resolveUltraEgoCombat(this.battle, resolvedMove);
 		if (oldMoveResult === pokemon.moveThisTurnResult) pokemon.moveThisTurnResult = moveResult;
@@ -944,12 +939,8 @@ export class BattleActions {
 
 		prepareTechnique(pokemon, target, move);
 		this.battle.singleEvent('ModifyType', move, null, pokemon, target, move, move);
-		const adaptiveNativeBefore = this.battle.getAllActive().some(p => p.ability === 'adaptivecycle') ?
-			adaptiveMoveSnapshot(move) :
-			null;
 		this.battle.singleEvent('ModifyMove', move, null, pokemon, target, move, move);
 		applyMegaSignatureCategory(move, pokemon);
-		if (adaptiveNativeBefore) adaptiveCaptureNativeMove(this.battle, move, adaptiveNativeBefore);
 		if (baseTarget !== move.target) {
 			// Target changed in ModifyMove, so we must adjust it here
 			// Adjust before the next event so the correct target is passed to the
@@ -1059,8 +1050,11 @@ export class BattleActions {
 					extraPP += ppDrop || 0;
 				}
 			}
+			const chargedMove = callerMoveForPressure || moveOrMoveName;
+			if (!extraPP && targets.some(p => p.volatiles.revisiontoll) && pokemon.getMoveData(chargedMove)?.pp &&
+				spendRevisionToll(pokemon, targets, move)) extraPP++;
 			if (extraPP > 0) {
-				pokemon.deductPP(callerMoveForPressure || moveOrMoveName, extraPP);
+				pokemon.deductPP(chargedMove, extraPP);
 			}
 		}
 
@@ -1226,10 +1220,10 @@ export class BattleActions {
 		if (!moveResult && !atLeastOneFailure) pokemon.moveThisTurnResult = null;
 		const hitSlot = targets.map(p => p.getSlot());
 		if (move.spreadHit) this.battle.attrLastMove('[spread] ' + hitSlot.join(','));
+		adaptiveAfterMove(this.battle, pokemon, move);
 		// Delayed attacks do not pass through runMove's normal AfterMove boundary.
 		if (notActive) {
 			this.battle.runEvent('AfterTargetedMove', pokemon, targets[0], move);
-			adaptiveAfterMove(this.battle, pokemon, move, moveResult);
 		}
 		return moveResult;
 	}
@@ -1256,7 +1250,7 @@ export class BattleActions {
 			!target.runImmunity(move)
 		)
 			return false;
-		if (move.ignoreAbility || adaptiveAnalyzed(pokemon, target)) return true;
+		if (move.ignoreAbility) return true;
 		const immuneAbilities: [string, string[]][] = [
 			[
 				'Water',
@@ -1354,12 +1348,6 @@ export class BattleActions {
 		this.redirectWaterShurikenFromProtect(targets, pokemon, move);
 		this.focusSpiralEvolutionSpreadFromProtect(targets, pokemon, move);
 		const hitResults = targets.map(target => {
-			if (
-				move.category === 'Status' &&
-				adaptiveHarmfulStatus(move) &&
-				adaptiveKnownMove(target, pokemon, move)
-			)
-				return false;
 			// Target-specific move views must share protection results with the executing move.
 			target.getMoveHitData(move);
 			return this.battle.runEvent(
@@ -1473,14 +1461,13 @@ export class BattleActions {
 						const boosts = this.battle.runEvent('ModifyBoost', pokemon, null, null, {
 							...pokemon.boosts,
 						});
-						if (boosts.accuracy > 0 && adaptiveSetup(target, pokemon)) boosts.accuracy = 0;
 						boost = this.battle.clampIntRange(boosts['accuracy'], -6, 6);
 					}
 					if (!move.ignoreEvasion) {
 						const boosts = this.battle.runEvent('ModifyBoost', target, null, null, {
 							...target.boosts,
 						});
-						if (boosts.evasion > 0 && (move.ignorePositiveEvasion || adaptiveSetup(pokemon, target))) boosts.evasion = 0;
+						if (boosts.evasion > 0 && move.ignorePositiveEvasion) boosts.evasion = 0;
 						boost = this.battle.clampIntRange(boost - boosts['evasion'], -6, 6);
 					}
 					if (boost > 0) {
@@ -1810,7 +1797,6 @@ export class BattleActions {
 						const boosts = this.battle.runEvent('ModifyBoost', pokemon, null, null, {
 							...pokemon.boosts,
 						});
-						if (boosts.accuracy > 0 && adaptiveSetup(target, pokemon)) boosts.accuracy = 0;
 						const boost = this.battle.clampIntRange(boosts['accuracy'], -6, 6);
 						if (boost > 0) {
 							accuracy *= boostTable[boost];
@@ -1822,7 +1808,7 @@ export class BattleActions {
 						const boosts = this.battle.runEvent('ModifyBoost', target, null, null, {
 							...target.boosts,
 						});
-						if (boosts.evasion > 0 && (move.ignorePositiveEvasion || adaptiveSetup(pokemon, target))) boosts.evasion = 0;
+						if (boosts.evasion > 0 && move.ignorePositiveEvasion) boosts.evasion = 0;
 						const boost = this.battle.clampIntRange(boosts['evasion'], -6, 6);
 						if (boost > 0) {
 							accuracy /= boostTable[boost];
@@ -2674,17 +2660,11 @@ export class BattleActions {
 				source,
 				moveData,
 				(target ?
-					adaptiveWeatherSecondaries(
-						this.battle,
-						source,
-						target,
-						adaptiveMoveView(moveData, source, target),
-					) :
+					adaptiveMoveView(moveData, source, target).secondaries :
 					moveData.secondaries
 				)?.slice() || [],
 			);
 			for (const secondary of secondaries) {
-				if (target && !secondary.self && adaptiveKnownMove(target, source, move)) continue;
 				// Hydra Bond repeats stat-boost effects with their normal chance, but not other effects.
 				const repeatsOnHydraFollowUp = secondary.boosts || secondary.self?.boosts;
 				if (hydraBondFollowUp && !repeatsOnHydraFollowUp) continue;
@@ -3199,8 +3179,6 @@ export class BattleActions {
 				previewType < 0
 			)
 				previewType = 0;
-			if (adaptiveAnalyzed(target, source)) previewType = Math.min(previewType, -1);
-			else if (adaptiveAnalyzed(source, target)) previewType = Math.max(previewType, 1);
 			previewType = this.battle.clampIntRange(previewType, -6, 6);
 			if (this.battle.movehasType(move, 'Poison') && target.hasAbilityOrPassive('rivalresolve')) {
 				previewType = Math.min(previewType, -1);
@@ -3294,15 +3272,12 @@ export class BattleActions {
 			)
 				atkBoosts = 0;
 		}
-		if (atkBoosts > 0 && adaptiveSetup(target, attacker)) atkBoosts = 0;
-		if (defBoosts > 0 && adaptiveSetup(source, defender)) defBoosts = 0;
 		if (move.name === 'Psi Knuckle' && defender === target && defenseStat === 'def' && defBoosts > 0) defBoosts--;
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
 			courtPierces(source, target) ||
 			(smileStage(source) >= 3 && smileMarked(source, target)) ||
-			hasBlackStar(source, target, move) ||
 			raidMarked(source, target) ||
 			grandStrategyPrepared(source, target, move) ||
 			// Match Echo Break per foe, including when a spread move only hit one target.
@@ -3362,6 +3337,14 @@ export class BattleActions {
 		const sharedOffense = attacker === source && (attackStat === 'atk' || attackStat === 'spa') &&
 			source.hasAbility('protocolzgr') ? Math.max(source.storedStats.atk, source.storedStats.spa) : undefined;
 		let attack = attacker.calculateStat(attackStat, atkBoosts, 1, source, sharedOffense);
+		// Compare both stats after resolving per-target effects, before ordinary Attack modifiers.
+		if (move.titanPincer && attacker === source && attackStat === 'atk') {
+			let stage = move.ignoreOffensive ? 0 : source.damageStage('def', target);
+			if (ignoreNegativeOffensive && stage < 0) stage = 0;
+			const base = source.calculateStat('def', Math.min(stage, 0), 1, source);
+			const pincer = Math.floor(base * (100 + 15 * Math.max(0, stage)) / 100);
+			attack = Math.max(attack, pincer);
+		}
 		let defense = defender.calculateStat(defenseStat, defBoosts, 1, target);
 
 		// Dark Clasp uses modified Sp. Def offensively, while remaining a special attack.
@@ -3406,7 +3389,6 @@ export class BattleActions {
 			const alternateStat = defenseStat === 'def' ? 'spd' : 'def';
 			let alternateBoosts = defender.damageStage(alternateStat, source);
 			if (
-				(alternateBoosts > 0 && adaptiveSetup(source, defender)) ||
 				move.ignoreDefensive ||
 				(ignorePositiveDefensive && alternateBoosts > 0)
 			)
@@ -3566,12 +3548,6 @@ export class BattleActions {
 		) {
 			typeMod = 0;
 		}
-		// Completed defender adaptation wins when both individuals have analyzed each other.
-		if (adaptiveAnalyzed(target, pokemon)) {
-			typeMod = Math.min(typeMod, -1);
-		} else if (adaptiveAnalyzed(pokemon, target)) {
-			typeMod = Math.max(typeMod, 1);
-		}
 		typeMod = this.battle.clampIntRange(typeMod, -6, 6);
 		if (this.battle.movehasType(move, 'Poison') && target.hasAbilityOrPassive('rivalresolve'))
 			typeMod = Math.min(typeMod, -1);
@@ -3593,7 +3569,6 @@ export class BattleActions {
 			target.hasAbilityOrPassive('abyssalrebirth')
 		)
 			typeMod = 0;
-		typeMod = techniqueResistance(pokemon, target, move, typeMod);
 		if (!typeMod && foretold(pokemon, target)) typeMod = 1;
 		typeMod = target.applyEternalFlower(move, typeMod);
 		target.getMoveHitData(move).typeMod = typeMod;

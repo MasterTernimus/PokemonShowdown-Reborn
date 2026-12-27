@@ -17,7 +17,7 @@ describe('Galar Rising and Grand abilities', () => {
 		battle.actions.useMove(m, p, { target: q });
 	}
 	it('assigns the approved slots and retains starter passives', () => {
-		for (const [id, slots, passive] of [['cinderace', ['Defiant', 'Rising Striker', 'Libero'], 'blaze'], ['rillaboom', ['Primal Rhythm', 'Rising Rhythm', 'Grassy Surge'], 'overgrow'], ['inteleon', ['Infiltrator', 'Rising Marksman', 'Calculated Shot'], 'torrent'], ['cinderacegmax', ['Grand Striker'], 'blaze'], ['rillaboomgmax', ['Grand Rhythm'], 'overgrow'], ['inteleongmax', ['Grand Marksman'], 'torrent']]) {
+		for (const [id, slots, passive] of [['cinderace', ['Defiant', 'Rising Striker', 'Libero'], 'blaze'], ['rillaboom', ['Primal Rhythm', 'Rising Rhythm', 'Grassy Surge'], 'overgrow'], ['inteleon', ['Blackened Resolve', 'Rising Marksman', 'Calculated Shot'], 'torrent'], ['cinderacegmax', ['Grand Striker'], 'blaze'], ['rillaboomgmax', ['Grand Rhythm'], 'overgrow'], ['inteleongmax', ['Grand Marksman'], 'torrent']]) {
 			assert.deepEqual(Object.values(Dex.species.get(id).abilities), slots);
 			assert.deepEqual(Dex.species.get(id).passives, [passive]);
 		}

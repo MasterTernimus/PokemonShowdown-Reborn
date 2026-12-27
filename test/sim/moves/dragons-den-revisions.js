@@ -15,6 +15,13 @@ describe('Dragon’s Den field revisions', () => {
 		return [user, battle.p2.active[0]];
 	}
 	afterEach(() => battle?.destroy());
+	it('offers Hail separately to Snowscape learners, including the Sketch pool', () => {
+		for (const [id, { learnset }] of Object.entries(Dex.data.Learnsets)) {
+			if (learnset?.snowscape?.length) assert(learnset.hail?.length, id);
+		}
+		const pool = Dex.species.getMovePool('smeargle', true);
+		assert(pool.has('snowscape') && pool.has('hail'));
+	});
 	it('blocks new hail, forced hail and Snowscape while ordinary Rock attacks have neutral power', () => {
 		const [user, foe] = start();
 		assert.equal(battle.field.setWeather('hail', user), false);

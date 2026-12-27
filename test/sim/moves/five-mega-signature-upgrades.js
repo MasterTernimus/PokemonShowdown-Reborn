@@ -34,7 +34,7 @@ describe('Five Mega ability and signature upgrades', () => {
 		return source.lastMoveUsed;
 	}
 
-	it('Toxic Renewal saves its poison through Substitute, immunity, spread and existing status', () => {
+	it('Toxic Renewal needs a Speed drop for guaranteed poison', () => {
 		const [user, foe] = start('Dragalge', 'sludgebomb');
 		assert(user.hasAbility('adaptability'));
 		assert(!user.hasAbility('poisontouch'));
@@ -54,6 +54,7 @@ describe('Five Mega ability and signature upgrades', () => {
 		hit('sludgebomb', user, foe);
 		assert.equal(foe.status, 'brn');
 		foe.cureStatus();
+		foe.boosts.spe = -1;
 		const first = hit('sludgebomb', user, foe);
 		assert.equal(first.name, 'Bilge Bomb');
 		assert.equal(foe.status, 'psn');
@@ -66,11 +67,13 @@ describe('Five Mega ability and signature upgrades', () => {
 		hit('sludgebomb', user, foe);
 		assert(!foe.volatiles.healblock);
 		foe.cureStatus();
+		foe.boosts.spe = 0;
 		hit('sludgebomb', user, foe);
 		assert.equal(foe.status, '');
 		battle.makeChoices('switch 2', 'move splash');
 		battle.makeChoices('switch 2', 'move splash');
 		assert.equal(battle.p1.active[0], user);
+		foe.boosts.spe = -1;
 		hit('sludgebomb', user, foe);
 		assert.equal(foe.status, 'psn');
 	});

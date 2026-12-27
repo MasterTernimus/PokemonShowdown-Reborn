@@ -236,7 +236,7 @@ export const RegionalPassiveGroups = {
 		'lumineon',
 		'floatzel',
 	],
-	analytic: ['slowbro', 'starmie', 'slowking', 'magnezone', 'porygonz', 'metagross'],
+	analytic: ['slowbro', 'starmie', 'magnezone', 'porygonz', 'metagross'],
 	solidrock: ['golem'],
 	shellarmor: ['cloyster', 'forretress'],
 	infiltrator: [
@@ -446,8 +446,6 @@ export const RegionalPassiveGroups = {
 		'furfroudebutante',
 		'shiinotic',
 		'hatterene',
-		'indeedee',
-		'indeedeef',
 		'oinkologne',
 		'oinkolognef',
 		'dachsbun',
@@ -867,7 +865,7 @@ for (const id of ['milotic', 'miloticterajuma', 'miloticmega', 'miloticaevian'])
 	SpeciesPassives[id] = Object.freeze(['marvelscale']);
 }
 ThematicPassiveIds.add('marvelscale');
-SpeciesPassives.kecleon = Object.freeze(['protean']);
+SpeciesPassives.kecleon = Object.freeze(['stickyhold']);
 ThematicPassiveIds.add('protean');
 SpeciesPassives.drifblim = Object.freeze(['flareboost']);
 ThematicPassiveIds.add('flareboost');
@@ -1405,6 +1403,12 @@ SpeciesPassives.weavile = Object.freeze(['pressure']);
 SpeciesPassives.scrafty = Object.freeze(['gangleader']);
 ThematicPassiveIds.add('gangleader');
 for (const [id, passive] of Object.entries({
+	darmanitan: 'vitalspirit', darmanitanzen: 'vitalspirit',
+	darmanitangalar: 'vitalspirit', darmanitangalarzen: 'vitalspirit',
+	scolipede: 'venombrood', scolipedeazzy: 'venombrood',
+	hippowdon: 'ruinjaw', espathra: 'frisk', swellow: 'innerfocus',
+	barbaracle: 'solidrock', umbreonperfect: 'innerfocus',
+	charjabug: 'powercell', slowking: 'measuredcounsel', indeedee: 'friendguard', indeedeef: 'friendguard',
 	klawf: 'shellarmor', stonjourner: 'rockypayload', komala: 'comatose', pincurchin: 'ironbarbs',
 	squawkabilly: 'windrider', squawkabillyblue: 'windrider', squawkabillyyellow: 'windrider', squawkabillywhite: 'windrider',
 	watchog: 'frisk', ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'liquidooze',

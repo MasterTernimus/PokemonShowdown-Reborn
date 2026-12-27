@@ -9,7 +9,7 @@ export const formSummaries: Record<string, string> = {
 	prismscale: 'Friend Guard + Swift Swim + Mutable Flesh.',
 	ironwill: 'Prism Armor + Whiplash. Iron Pressure anchors Steelix and heals on release.',
 	sacrededge: 'Dual Wield + Divine Favor. Sharpness replaces the slicing multiplier.',
-	heavyartillery: 'Pulse and bullet moves gain 1.75x power, or 2x with Full Output. Includes Counter Battery.',
+	heavyartillery: 'Takes 10% less damage. Pulses and bullets get 1.75x, or 2x at Full Output. Counter Battery.',
 	expiration: 'Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.',
 	patternshift: 'Protean + Shed Skin.',
 	adaptivepower: 'Magic Guard + Huge Power.',
@@ -50,7 +50,6 @@ export function applyFormText(table: Record<Lowercase<string>, { shortDesc?: str
 	revise('prismscale', d => d + ' Mutable Flesh cures status and heals 1/4 HP after surviving a super-effective hit once per entry, ' +
 		'then halves damage from that type until switching.');
 	revise('steelwingescort', d => 'Pressure lowers opposing defenses on entry and drains extra PP. ' + d);
-	revise('endlesspursuit', d => 'Includes Misaligned Stars against repeated attacks. ' + d);
 	for (const id of ['frozenpromise', 'auroradomain']) {
 		revise(id, d => 'Ice Body restores HP in hail and can frostbite on contact. ' + d);
 	}

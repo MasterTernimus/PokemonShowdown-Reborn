@@ -4833,7 +4833,6 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 			1: 'Moonlight Vigil',
 			H: 'Defiant',
 			S: 'Eclipse',
-			G: 'Ascendance',
 		},
 		heightm: 1,
 		weightkg: 27,
@@ -4849,23 +4848,19 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		num: 197,
 		name: 'Umbreon-Perfect',
 		baseSpecies: 'Umbreon',
-		forme: 'Perfect',
-		types: ['Dark'],
+		forme: 'Mega',
+		types: ['Dark', 'Ghost'],
 		genderRatio: { M: 0.875, F: 0.125 },
-		baseStats: { hp: 95, atk: 65, def: 110, spa: 60, spd: 130, spe: 65 },
-		abilities: {
-			0: 'Dark Aura',
-			1: 'Moonlight Vigil',
-			H: 'Defiant',
-			S: 'Eclipse',
-			G: 'Ascendance',
-		},
-		heightm: 1,
-		weightkg: 27,
+		baseStats: { hp: 95, atk: 65, def: 145, spa: 95, spd: 150, spe: 75 },
+		abilities: { 0: 'Eclipse Mirror' },
+		heightm: 1.3,
+		weightkg: 32,
 		color: 'Black',
+		battleOnly: 'Umbreon',
+		requiredItem: 'Umbreonite',
+		eggGroups: ['Field'],
 		changesFrom: 'Umbreon',
 		isNonstandard: 'Custom',
-		isCosmeticForme: true,
 	},
 	murkrow: {
 		num: 198,
@@ -7773,7 +7768,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Kecleon',
 		types: ['Normal'],
 		baseStats: { hp: 90, atk: 115, def: 90, spa: 50, spd: 135, spe: 50 },
-		abilities: { 0: 'Shed Skin', 1: 'Pickpocket', H: 'Mimicry', S: 'Adaptive Cycle' },
+		abilities: { 0: 'Shed Skin', 1: 'Pickpocket', H: 'Protean', S: 'Adaptive Cycle' },
 		heightm: 1,
 		weightkg: 22,
 		color: 'Green',
@@ -12395,7 +12390,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Galar',
 		types: ['Ice'],
 		baseStats: { hp: 105, atk: 140, def: 65, spa: 30, spd: 65, spe: 95 },
-		abilities: { 0: 'Gorilla Tactics', H: 'Zen Mode' },
+		abilities: { 0: 'Gorilla Tactics', 1: 'Ice Body', H: 'Zen Mode' },
 		heightm: 1.7,
 		weightkg: 120,
 		color: 'White',
@@ -16496,7 +16491,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Charjabug',
 		types: ['Bug', 'Electric'],
 		baseStats: { hp: 57, atk: 82, def: 95, spa: 55, spd: 75, spe: 36 },
-		abilities: { 0: 'Battery' },
+		abilities: { 0: 'Shield Dust', 1: 'Lightning Rod', H: 'Static' },
 		heightm: 0.5,
 		weightkg: 10.5,
 		color: 'Green',
@@ -24640,8 +24635,8 @@ for (const [id, abilities] of Object.entries({
 		H: 'Tidal Voice',
 	},
 	vikavolt: {
-		'0': 'Hover Cannon',
-		H: 'Recharge Relay',
+		'0': 'Recharge Relay',
+		H: 'Analytic',
 	},
 	lycanroc: {
 		'0': 'Keen Hunt',
@@ -25087,7 +25082,6 @@ Pokedex.fearow.abilities!['0'] = 'Keen Eye';
 Pokedex.kingler.abilities!['1'] = 'Hyper Cutter';
 Pokedex.cloyster.abilities!['H'] = 'Shell Armor';
 Pokedex.garganacl.abilities!['1'] = 'Inner Focus';
-Pokedex.vikavolt.abilities!['H'] = 'Swarm';
 Pokedex.jellicent.abilities!['0'] = 'Regenerator';
 Pokedex.jellicentazzy.abilities!['0'] = 'Regenerator';
 Pokedex.pinsir.abilities!['0'] = 'Hyper Cutter';
@@ -26232,3 +26226,31 @@ for (const [skin, base] of Object.entries({
 })) {
 	if (SpeedAdjustments[base]) Pokedex[skin as ID].baseStats = { ...Pokedex[base as ID].baseStats! };
 }
+
+// Shattered Stardom uses ordinary slots, including the matching costumes and dance styles.
+for (const id of ['primarina', 'primarinaalt', 'meowsticf', 'oricorio', 'oricoriopompom', 'oricoriopau', 'oricoriosensu']) {
+	Pokedex[id as ID].abilities!.H = "Idol's Legacy";
+}
+Pokedex.bellossom.abilities![1] = "Idol's Legacy";
+Pokedex.indeedeef.abilities![1] = "Idol's Legacy";
+for (const id of ['slowking', 'meowstic', 'indeedee', 'zoroark']) {
+	Pokedex[id as ID].abilities![1] = 'Blackened Resolve';
+}
+Pokedex.inteleon.abilities![0] = 'Blackened Resolve';
+Pokedex.zoroark.abilities!.H = 'Shadow Retainer';
+delete Pokedex.zoroark.abilities!.S;
+
+for (const id of ['scolipede', 'scolipedeazzy'] as const) {
+	Pokedex[id].abilities = { 0: 'Crimson Scorpion', 1: 'Speed Boost', H: 'Barbed Charge' };
+}
+
+Pokedex.hippowdon.abilities![1] = 'Dune Keeper';
+Pokedex.maractus.abilities = { 0: 'Solar Rush', 1: 'Oasis Thorns', H: 'Infiltrator' };
+Pokedex.cacturne.abilities = { 0: 'Oasis Thorns', 1: 'Solar Rush', H: 'Infiltrator' };
+Pokedex.cacturnealt.abilities = { ...Pokedex.cacturne.abilities! };
+Pokedex.masquerain.abilities = { 0: 'Frightful Wings', 1: 'Magic Guard', H: 'Silk Spinner' };
+Pokedex.dragalge.abilities![0] = 'Swift Swim';
+Pokedex.swellow.abilities = { 0: 'Guts', 1: 'Scrappy', H: 'Competitive' };
+Pokedex.barbaracle.abilities!.H = 'Riptide Grip';
+Pokedex.barbaraclemega.abilities = { 0: 'Sevenfold Grip' };
+Pokedex.furfroustar.abilities!.H = 'Fur Coat';

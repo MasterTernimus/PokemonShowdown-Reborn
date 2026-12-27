@@ -150,6 +150,10 @@ describe('Mega signature support moves', () => {
 			assert.equal(Dex.moves.get(spec.name).pp, base.pp);
 			const m = hit(p, t, spec.base); assert.equal(m.name, spec.name); assert.equal(m.id, spec.base);
 			p.formeChange(origin, null, true);
+			if (p.ability === 'blackenedresolve' && spec.base === 'psychic') {
+				assert.equal(p.getMoves()[0].move, 'Dead Reckoning');
+				p.setAbility('Infiltrator');
+			}
 			// Absol also keeps Crimson Carve while using Bloodstained Smile.
 			if (p.ability === 'bloodstainedsmile' && spec.base === 'nightslash') {
 				assert.equal(p.getMoves()[0].move, spec.name);

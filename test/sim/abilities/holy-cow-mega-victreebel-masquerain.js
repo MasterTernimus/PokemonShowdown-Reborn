@@ -11,10 +11,10 @@ describe('Holy Cow, Mega Victreebel, and Masquerain revisions', () => {
 		return [battle.p1.active[0], battle.p2.active[0]];
 	}
 
-	it('keeps Masquerain ordinary slots and gives its hidden slot Storm Drain', () => {
-		const [masquerain] = start([[{ species: 'Masquerain', ability: 'Storm Drain', moves: ['splash'] }]]);
+	it('bundles Storm Drain in Frightful Wings', () => {
+		const [masquerain] = start([[{ species: 'Masquerain', ability: 'Frightful Wings', moves: ['splash'] }]]);
 		assert.deepEqual(masquerain.species.abilities,
-			{ 0: 'Frightful Wings', 1: 'Scale Shelter', H: 'Storm Drain' });
+			{ 0: 'Frightful Wings', 1: 'Magic Guard', H: 'Silk Spinner' });
 		assert(masquerain.hasAbility('stormdrain'));
 	});
 

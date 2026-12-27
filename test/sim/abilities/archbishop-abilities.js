@@ -25,7 +25,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 	for (const [ability, species] of [
 		['Memory Feast', ['guzzlord']],
 		['Shared Anguish', ['annihilape', 'wobbuffet']],
-		['Mutable Flesh', ['zoroark']],
+		['Blackened Resolve', ['zoroark']],
 	]) {
 		for (const mon of species) it(mon + ' can select ' + ability, () => {
 			assert.equal(Dex.species.get(mon).abilities[{ guzzlord: '0', annihilape: '0', wobbuffet: 'H', zoroark: '1' }[mon]], ability);

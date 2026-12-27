@@ -112360,8 +112360,6 @@ const starterEeveeAscendanceLearnset: NonNullable<import('../sim/dex-species').L
 for (const move of starterEeveeAscendanceMoves) starterEeveeAscendanceLearnset[move as IDEntry] = ['9M'];
 mergeLearnsetData((Learnsets as any).eeveestarter, {learnset: starterEeveeAscendanceLearnset});
 
-const umbreonLearnset = (Learnsets as any).umbreon?.learnset;
-if (umbreonLearnset) umbreonLearnset.radiantassault ??= ['9M'];
 
 const bronzongRejuvLevelUp = [
 	'mirrorbeam', 'mirrormove', 'copycat', 'confuseray', 'spotlight', 'flash', 'nightshade',
@@ -112674,7 +112672,7 @@ const documentLearnsetAdditions: {[id: string]: {[move: string]: string[]}} = {
 	florges: {tearfullook: ["9M"]},
 	forretress: {darkestlariat: ["9M"], pinmissile: ["9M"], steelroller: ["9M"]},
 	froslass: {coldsnap: ["9M"], defensecurl: ["9M"], doubleedge: ["9M"], fakeout: ["9M"], healblock: ["9M"], mimic: ["9M"], nastyplot: ["9M"], petaldance: ["9M"]},
-	furfrou: {bodyslam: ["9M"], crunch: ["9M"], doubleedge: ["9M"], doublehit: ["9M"], firefang: ["9M"], hyperbeam: ["9M"], icefang: ["9M"], playrough: ["9M"], skullbash: ["9M"], tailslap: ["9L1"], thunderfang: ["9M"]},
+	furfrou: {morningsun: ["9L1"], bodyslam: ["9M"], crunch: ["9M"], doubleedge: ["9M"], doublehit: ["9M"], firefang: ["9M"], hyperbeam: ["9M"], icefang: ["9M"], playrough: ["9M"], skullbash: ["9M"], tailslap: ["9L1"], thunderfang: ["9M"]},
 	furret: {assurance: ["9M"], fakeout: ["9M"], focusenergy: ["9M"], megapunch: ["9M"], payday: ["9M"], skittersmack: ["9M"], tailslap: ["9M"], tidyup: ["9L1"]},
 	gallade: {cometpunch: ["9M"], defensecurl: ["9M"], doubleedge: ["9M"], mimic: ["9M"], nightmare: ["9M"]},
 	galvantula: {acidarmor: ["9L1"], feintattack: ["9M"]},
@@ -113537,8 +113535,55 @@ for (const [id, move] of Object.entries({
 Learnsets.mightyenagrim = {...Learnsets.mightyena, learnset: {...Learnsets.mightyena.learnset}};
 Learnsets.mightyenamegagrim = {...Learnsets.mightyena, learnset: {...Learnsets.mightyena.learnset}};
 
+// Give the support and pivot sets current-generation sources. Keep older sources intact.
+for (const [species, moves] of Object.entries({
+	mrrime: ['partingshot'], vigoroth: ['machpunch'], swellow: ['airslash'],
+	barbaracle: ['flipturn'],
+	charjabug: ['helpinghand', 'reflect', 'bugbuzz', 'pollenpuff', 'bodypress'],
+	vikavolt: ['uturn', 'weatherball', 'voltswitch', 'earthpower'],
+	darmanitan: ['psychicfangs', 'heatcrash', 'highhorsepower', 'drainpunch', 'trickroom'],
+	darmanitangalar: [
+		'protect', 'substitute', 'uturn', 'icepunch', 'icespinner', 'iciclecrash', 'firepunch',
+		'flareblitz', 'earthquake', 'rockslide', 'ironhead', 'zenheadbutt', 'brickbreak', 'facade',
+		'willowisp', 'bulkup', 'rest', 'sleeptalk', 'endure', 'hail', 'snowscape',
+	],
+})) {
+	const pool = Learnsets[species as ID].learnset!;
+	for (const id of moves) {
+		const sources = pool[id as ID] ||= [];
+		if (!sources.some(source => source.startsWith('9'))) sources.unshift('9M');
+	}
+}
+
+// The current-gen builder hides past-only moves. Retain the original sources and
+// expose reviewed non-event moves for these Gen 8 forms without reviving cuts.
+for (const species of [
+	'ponytagalar', 'rapidashgalar', 'farfetchdgalar', 'sirfetchd', 'mrmimegalar', 'corsolagalar',
+	'zigzagoongalar', 'linoonegalar', 'darumakagalar', 'darmanitangalar', 'yamaskgalar', 'runerigus',
+	'stunfiskgalar', 'dottler', 'thievul', 'dracozolt', 'arctozolt',
+	'meowthgalar', 'slowpokegalar', 'slowbrogalar', 'slowkinggalar', 'weezinggalar',
+	'articunogalar', 'zapdosgalar', 'moltresgalar', 'sinisteaantique', 'polteageistantique',
+	'indeedeef', 'urshifu', 'urshifurapidstrike', 'zarudedada',
+] as const) {
+	const pool = Learnsets[species].learnset!;
+	for (const [move, records] of Object.entries(Gen8Gen9NatDexLearnsets[species].learnset!)) {
+		const sources = pool[move as ID];
+		if (sources?.length && !sources.some(s => s.startsWith('9')) && records.some(s => /^8[LMTE]/.test(s))) {
+			sources.unshift('9M');
+		}
+	}
+}
+
 // Apply the current cuts after regional, cosmetic, and National Dex sources have been merged.
 for (const [id, entry] of Object.entries(Learnsets)) {
 	if (!entry.learnset) continue;
 	for (const move of ApprovedFormMoveExclusions[id] || []) delete entry.learnset[move as ID];
+	// Snowscape sets a field. Its users can also choose the separate weather move.
+	if (entry.learnset.snowscape?.length && !entry.learnset.hail?.length) entry.learnset.hail = ['9M'];
 }
+
+// Learned moves for the Shattered Stardom signatures.
+for (const id of ['meowsticf', 'oricorio']) {
+	Learnsets[id as ID].learnset!.dazzlinggleam = ['9M'];
+}
+Learnsets.inteleon.learnset!.psychic = ['9M'];

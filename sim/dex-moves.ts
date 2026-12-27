@@ -384,6 +384,7 @@ interface MoveHitData {
 
 type MutableMove = BasicEffect & MoveData;
 export interface ActiveMove extends MutableMove {
+	titanPincer?: boolean;
 	bideReleases?: Pokemon[];
 	turnaboutFoe?: Pokemon;
 	corneredTargets?: Pokemon[];

@@ -27,12 +27,9 @@ describe('Mega Scolipede Shell Armor passive', () => {
 		});
 	it('preserves ordinary variants', () => {
 		for (const id of ['scolipede', 'scolipedeazzy']) {
-			assert.deepEqual(Dex.species.get(id).passives, ['merciless']);
+			assert.deepEqual(Dex.species.get(id).passives, ['venombrood']);
 			assert.deepEqual(Dex.species.get(id).abilities, {
-				0: 'Venom Spurs',
-				1: 'Swarm',
-				H: 'Speed Boost',
-				S: 'Crimson Scorpion',
+				0: 'Crimson Scorpion', 1: 'Speed Boost', H: 'Barbed Charge',
 			});
 		}
 	});

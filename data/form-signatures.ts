@@ -102,6 +102,7 @@ export function formSignature(pokemon: Pokemon, move: string) {
 		return;
 	}
 	const entry = FormSignatures[pokemon.species.id as keyof typeof FormSignatures];
+	if (entry?.base === move && entry.ability === 'hovercannon' && pokemon.hasAbilityOrPassive(entry.ability)) return entry;
 	if (entry?.base !== move || (entry.ability && (!pokemon.hasAbility(entry.ability) ||
 		(entry.ability === 'shadowbond' && pokemon.transformed)))) return;
 	return entry;

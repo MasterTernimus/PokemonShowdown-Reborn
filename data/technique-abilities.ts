@@ -5,8 +5,8 @@ import { RelicBeamMoves } from './relic-beam';
 export const TechniqueText = {
 	maximumoutput: {
 		name: 'Maximum Output',
-		shortDesc: 'Inner Focus. Beams, pulses and blasts gain 20%, or 50% after taking a hit.',
-		desc: 'Inner Focus prevents flinching and Intimidate. Special moves ignore negative Sp. Atk stages. ' +
+		shortDesc: 'Take 10% less damage. Beams, pulses and blasts gain 20%, or 50% after a hit.',
+		desc: 'Takes 10% less damage from opposing attacks. Inner Focus prevents flinching and Intimidate. Special moves ignore negative Sp. Atk stages. ' +
 			'Beams, pulse moves and blasts have 1.2× power. Taking opposing attack damage readies 1.5× instead ' +
 			'for the next such attack, at most every other turn. Focus Blast becomes Granite Blast, which ignores ' +
 			'screens and uses the lower defense at Full Output.',
@@ -250,6 +250,9 @@ export function installTechniques(abilities: AbilityDataTable) {
 	abilities.maximumoutput = {
 		...TechniqueText.maximumoutput, num: 33981, rating: 4, flags: { breakable: 1 },
 		onTryBoost: focus.onTryBoost, onTryAddVolatile: focus.onTryAddVolatile,
+		onSourceModifyDamage(damage, source, target, move) {
+			if (!source.isAlly(target) && move.category !== 'Status') return this.chainModify(0.9);
+		},
 		onModifyMove: modifyOutput, onBasePower: outputPower, onAfterDamageApplied: readyOutput,
 		onTryMove(holder, target, move) { spendOutput(holder, move); },
 	};
@@ -278,6 +281,7 @@ export function installTechniques(abilities: AbilityDataTable) {
 	heavy.onTryBoost = focus.onTryBoost;
 	heavy.onTryAddVolatile = focus.onTryAddVolatile;
 	heavy.onAfterDamageApplied = readyOutput;
+	heavy.onSourceModifyDamage = abilities.maximumoutput.onSourceModifyDamage;
 	heavy.onModifyMove = function (move, holder, target) {
 		modify.call(this, move, holder, target);
 		modifyOutput(move, holder);

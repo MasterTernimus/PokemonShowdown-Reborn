@@ -16,7 +16,7 @@ export const ReviewedFieldGuide: { [id: string]: { [section: string]: string[] }
 			'Primary Ghost attacks gain 1.5× base power. Ghost attacks can hit Normal typing; additional move typing can still affect effectiveness.',
 			'Ghost Pokémon gain 1.3× Defense and Special Defense.',
 			'Sleeping non-Ghost Pokémon lose 1/16 base maximum HP each turn. Other immunity and damage-prevention mechanics still apply.',
-			'Adaptive Cycle and other protective abilities can reduce field bonuses. Named bonuses can stack with the type bonus.',
+			'Protective abilities can reduce field bonuses. Named bonuses can stack with the type bonus.',
 		],
 		Abilities: [
 			'Cursed Body: the usual eligible damaging-hit Disable roll always succeeds here, unless the attacker is already disabled or the move is excluded. Its local fainting curse is a shared ability effect, not a Haunted-only effect.',

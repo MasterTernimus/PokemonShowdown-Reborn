@@ -45,7 +45,7 @@ const pairs = [
 	['Water Absorb', ['stormdrain'], 'waterpulse'],
 	['Lightning Rod', ['voltabsorb'], 'thunderbolt'],
 	['Volt Absorb', ['lightningrod'], 'thunderbolt'],
-	['Storm Drain', ['cactuschorus'], 'waterpulse'],
+	['Oasis Thorns', ['waterabsorb'], 'waterpulse'],
 	['Reservoir', ['stormdrain'], 'waterpulse'],
 	['Storm Fright', ['voltabsorb'], 'thunderbolt'],
 	['Abyss Lure', ['lightningrod'], 'thunderbolt'],
@@ -91,7 +91,7 @@ describe('Coexisting absorption effects', () => {
 	for (const [species, selected, move] of [
 		['Vaporeon', 'Water Absorb', 'waterpulse'],
 		['Jolteon', 'Volt Absorb', 'thunderbolt'],
-		['Maractus', 'Cactus Chorus', 'waterpulse'],
+		['Vaporeon', 'Water Absorb', 'waterpulse'],
 	])
 		for (const mode of ['normal', 'suppressed', 'moldbreaker', 'shield']) {
 			it(`${species} absorbs once with identical selected/passive identity: ${mode}`, () => {
@@ -133,7 +133,7 @@ describe('Coexisting absorption effects', () => {
 	for (const [species, selected, move] of [
 		['Vaporeon', 'Storm Drain', 'waterpulse'],
 		['Jolteon', 'Lightning Rod', 'thunderbolt'],
-		['Maractus', 'Storm Drain', 'waterpulse'],
+		['Vaporeon', 'Oasis Thorns', 'waterpulse'],
 	])
 		it(`uses ${species}'s actual registered passive`, () => {
 			const { battle, target, source, cleanup } = setup(selected, null, { species });

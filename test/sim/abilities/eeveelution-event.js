@@ -29,10 +29,10 @@ describe('Eeveelution event abilities', () => {
 			0: 'Z Protean', 1: 'Opportunist', H: 'Unstable Evo', S: 'Mind Freeze', E: 'Sinister Blaze', F: 'Eclipse', G: 'Ascendance',
 		});
 		assert.deepEqual(Dex.species.get('Umbreon').abilities, {
-			0: 'Dark Aura', 1: 'Lunar Ward', H: 'Defiant', S: 'Eclipse', G: 'Ascendance',
+			0: 'Dark Aura', 1: 'Lunar Ward', H: 'Defiant', S: 'Eclipse',
 		});
 		assert.deepEqual(Dex.species.get('Umbreon-Perfect').abilities, {
-			0: 'Dark Aura', 1: 'Moonlight Vigil', H: 'Defiant', S: 'Eclipse', G: 'Ascendance',
+			0: 'Eclipse Mirror',
 		});
 		assert.deepEqual(Dex.species.get('Glaceon').abilities, {
 			0: 'Permafrost', 1: 'Slush Rush', H: 'Technician', S: 'Mind Freeze',
@@ -40,22 +40,12 @@ describe('Eeveelution event abilities', () => {
 		assert.deepEqual(Dex.species.get('Espeon').abilities, { 0: 'Trace', 1: 'Empty Library', H: 'Psychic Surge', S: 'Mind Freeze', E: 'Eclipse' });
 	});
 
-	it('uses Divineon mechanics with Umbreon-Perfect appearance for Umbreon Ascendance', () => {
-		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
-			{ species: 'Umbreon', ability: 'Ascendance', moves: ['radiantassault', 'tackle'] },
-		], [
-			{ species: 'Mew', level: 1, moves: ['splash'] },
-		]]);
-		battle.makeChoices('team 1', 'team 1');
-		const umbreon = battle.p1.active[0];
-		assert.equal(umbreon.species.id, 'divineon');
-		assert.deepEqual(umbreon.species.baseStats, {
-			hp: 65, atk: 110, def: 65, spa: 110, spd: 65, spe: 130,
-		});
-		assert(battle.log.some(line => line.includes('|-formechange|p1a: Umbreon|Umbreon-Perfect|') &&
-			line.includes('[from] ability: Ascendance')));
-		assert.equal(umbreon.ability, 'ascendance');
-		assert(umbreon.hasMove('tackle'));
+	it('reserves the Perfect form for Umbreonite', () => {
+		const mega = Dex.species.get('Umbreon-Perfect');
+		assert(mega.isMega);
+		assert.equal(mega.requiredItem, 'Umbreonite');
+		assert.equal(mega.battleOnly, 'Umbreon');
+		assert(!Object.values(Dex.species.get('Umbreon').abilities).includes('Ascendance'));
 	});
 
 	it('defines Divineon and preserves Eevee-Starter EVs with Z Protean', () => {

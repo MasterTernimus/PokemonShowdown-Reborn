@@ -1,4 +1,3 @@
-import { adaptiveReductionCallback } from './adaptive-cycle';
 import type { PokemonEventMethods, ConditionData, ModdedConditionData } from './dex-conditions';
 import { assignMissingFields, BasicEffect, toID } from './dex-data';
 import { Utils } from '../lib/utils';
@@ -109,19 +108,6 @@ export class Ability extends AbilityEffect implements Readonly<BasicEffect> {
 			}
 		}
 		assignMissingFields(this, data);
-		for (const event of [
-			'onDamage',
-			'onSourceModifyDamage',
-			'onSourceBasePower',
-			'onSourceModifyAtk',
-			'onSourceModifySpA',
-			'onModifyDef',
-			'onModifySpD',
-		]) {
-			const callback = (this as any)[event];
-			if (typeof callback === 'function')
-				(this as any)[event] = adaptiveReductionCallback(this, callback);
-		}
 	}
 }
 

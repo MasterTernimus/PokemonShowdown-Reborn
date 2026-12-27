@@ -48,7 +48,7 @@ export const ReviewedReferenceDetails = {
 				"On Forest, restores two thirds maximum HP. Its existing party-status cure still runs, including its Soundproof and Good as Gold exclusions; the cure displays the Heal Bell message.",
 			],
 			"stabbyswarm": [
-				"On Forest, gains 1.5x power and lowers the target’s Defense by one after positive damage. Adaptive Cycle field protection prevents the field power bonus. The woodwork message is printed when the move is modified on Forest, before hit success is known.",
+				"On Forest, gains 1.5x power and lowers the target’s Defense by one after positive damage. The woodwork message is printed when the move is modified on Forest, before hit success is known.",
 			],
 			"bloomdoom": [
 				"Outside Forest, gains 1.3x power when Grassy Field can be established and attempts to create Grassy Field after use. It leaves Forest intact. Its terrain-setting Z-move path replaces the base field instead of creating an aura.",
@@ -272,7 +272,7 @@ export const ReviewedReferenceDetails = {
 				"Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic entry grant +1 Defense and Special Defense. Its Rock-typing weakness protection applies on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon’s Den, Crystal Cavern and Dark Crystal Cavern. Desert, Icy, Snowy Mountain and Cold Eclipse do not grant that protection by themselves. Aevian Lapras additionally gains Ice typing on Icy/Snowy Mountain/Cold Eclipse or in hail/snow. The visible Rock-protection message announces actual protection and is withheld during Illusion.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 			"duneterror": [
 				"On fainting, establishes Desert for five turns, or refreshes an existing Desert to five turns. Its Sand Spit component runs on damaging hits; on Desert and Ashen Beach it lowers accuracy on the holder’s own side. Sand Stream, Shed Skin and its sand-dependent Ground chip retain their independent conditions.",
@@ -373,13 +373,13 @@ export const ReviewedReferenceDetails = {
 				"Midnight Zone heals 1/8 maximum HP per turn and returns immediately. Misty, Swamp, Water Surface, Underwater and Murkwater first heal 1/8, then also receive the ordinary 1/16 heal: 3/16 total before rounding. The Water Surface/Underwater restoration message accompanies that first heal. Corrosive Mist instead deals 1/16 damage to non-Poison, non-Steel users; Poison and Steel users receive the normal 1/16 heal.",
 			],
 			"barbbarrage": [
-				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland even without status. A target protected from field effects by Adaptive Cycle does not grant this field-only bonus; an existing major status or Comatose can still qualify independently.",
+				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland even without status. A target protected from field effects by",
 			],
 			"venomdrench": [
 				"Corrosive Mist, Corrosive Field, Murkwater and Wasteland remove the poisoned-target requirement. A successful use lowers Attack, Special Attack and Speed by one stage.",
 			],
 			"venoshock": [
-				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland without requiring poison. Adaptive Cycle field protection blocks the field-only bonus; actual poison or bad poison still qualifies.",
+				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland without requiring poison.",
 			],
 			"ickyinjection": [
 				"After dealing positive damage, attempts bad poison instead of ordinary poison on Corrosive Mist, Corrosive Field, Murkwater and Wasteland. Status immunity and existing-status rules still apply.",
@@ -894,7 +894,7 @@ export const ReviewedReferenceDetails = {
 				"After use, attempts to create Electric Aura for three turns, or five with Amplifield Rock. Its one-turn Normal-to-Electric move conversion is separate; the field-activation message explains that conversion.",
 			],
 			"irontail": [
-				"On Electric Field, gains 1.5x power and bypasses accuracy checks. Adaptive Cycle field protection can prevent the field power bonus.",
+				"On Electric Field, gains 1.5x power and bypasses accuracy checks.",
 			],
 			"magneticflux": [
 				"On Electric Field, boosts Defense and Special Defense by two stages for all eligible active allies, without requiring Plus or Minus. Outside that field it retains its ability requirement.",
@@ -909,16 +909,16 @@ export const ReviewedReferenceDetails = {
 				"Gains 1.3x power when Electric Field can be established. On a successful hit, if neither Electric Field nor Electric Aura is active, attempts to create a three-turn Electric Aura, or five turns with Amplifield Rock.",
 			],
 			"psyblade": [
-				"Electric Field or Electric Aura gives 1.5x power. Adaptive Cycle blocks only a field-only contribution, not the separate aura qualification.",
+				"Electric Field or Electric Aura gives 1.5x power.",
 			],
 			"risingvoltage": [
-				"Electric Field or Electric Aura doubles power against a grounded target. The doubled-power hint is printed for an opposing grounded target. Adaptive Cycle blocks only a field-only contribution.",
+				"Electric Field or Electric Aura doubles power against a grounded target. The doubled-power hint is printed for an opposing grounded target.",
 			],
 			"stokedsparksurfer": [
 				"Gains 1.3x power when Electric Field can be established. Its shared Z-move field-setting rule attempts to replace the base field with Electric Field rather than creating an aura.",
 			],
 			"tectonicrage": [
-				"On Electric Field, gains approximately 1.3x power unless Adaptive Cycle protects the target from fields. After use, it clears Electric Field; the shared Z-move field-setting rule may then establish Desert.",
+				"On Electric Field, gains approximately 1.3x power. After use, it clears Electric Field; the shared Z-move field-setting rule may then establish Desert.",
 			],
 			"volttackle": [
 				"On Electric Field, loses recoil. Receives only the normal Electric-type field bonus; no additional Volt Tackle power boost.",
@@ -1004,7 +1004,7 @@ export const ReviewedReferenceDetails = {
 				"On Psychic Field, its guaranteed self Speed boost becomes two stages.",
 			],
 			"expandingforce": [
-				"Psychic Field gives grounded users 1.5x power and all-adjacent-foes targeting. Psychic Aura also grants spread targeting without requiring grounding, but its power bonus still requires a grounded user. Adaptive Cycle can block the field-only power bonus.",
+				"Psychic Field gives grounded users 1.5x power and all-adjacent-foes targeting. Psychic Aura also grants spread targeting without requiring grounding, but its power bonus still requires a grounded user.",
 			],
 			"gravity": [
 				"On Psychic Field, lasts eight turns; Amplifield Rock also gives eight. It promotes an eligible active aura into its matching full field when the shared terrain-transition rules allow it. Existing Water Surface/Underwater/Corrosive Mist transitions take priority. Its ordinary grounding, accuracy and move-disabling effects remain.",
@@ -1082,13 +1082,13 @@ export const ReviewedReferenceDetails = {
 				"Midnight Zone heals 1/8 maximum HP per turn and returns immediately. Misty, Swamp, Water Surface, Underwater and Murkwater first heal 1/8, then also receive the ordinary 1/16 heal: 3/16 total before rounding. The Water Surface/Underwater restoration message accompanies that first heal. Corrosive Mist instead deals 1/16 damage to non-Poison, non-Steel users; Poison and Steel users receive the normal 1/16 heal.",
 			],
 			"barbbarrage": [
-				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland even without status. A target protected from field effects by Adaptive Cycle does not grant this field-only bonus; an existing major status or Comatose can still qualify independently.",
+				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland even without status. A target protected from field effects by",
 			],
 			"venomdrench": [
 				"Corrosive Mist, Corrosive Field, Murkwater and Wasteland remove the poisoned-target requirement. A successful use lowers Attack, Special Attack and Speed by one stage.",
 			],
 			"venoshock": [
-				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland without requiring poison. Adaptive Cycle field protection blocks the field-only bonus; actual poison or bad poison still qualifies.",
+				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland without requiring poison.",
 			],
 			"ickyinjection": [
 				"After dealing positive damage, attempts bad poison instead of ordinary poison on Corrosive Mist, Corrosive Field, Murkwater and Wasteland. Status immunity and existing-status rules still apply.",
@@ -1103,7 +1103,7 @@ export const ReviewedReferenceDetails = {
 				"Holy and Rainbow increase healing to half maximum HP. Water Surface, Underwater and Midnight Zone instead add Aqua Ring and heal one quarter; adding the ring can succeed at full HP. Corrosive Mist and Murkwater add a guaranteed poison secondary, subject to status rules.",
 			],
 			"mistyexplosion": [
-				"Grounded users gain 1.5x power on Misty Field, Corrosive Mist or Misty Aura. Adaptive Cycle field protection blocks the field-only contribution, but not an independent Misty Aura bonus.",
+				"Grounded users gain 1.5x power on Misty Field, Corrosive Mist or Misty Aura.",
 			],
 			"mistyterrain": [
 				"Attempts to establish Misty Field for five turns, or eight with Amplifield Rock. When a different full field already exists and auras are enabled, the shared setter instead creates the corresponding aura. Existing field-lock and ability restrictions apply; the aura and full-field effects are distinct. Grassy Terrain on an existing Flower Garden follows the garden-growth rules rather than replacing it.",
@@ -1142,10 +1142,10 @@ export const ReviewedReferenceDetails = {
 				"Forest and Grassy Field heal 1/8 maximum HP each turn. Flower Garden stages 2-3 heal 1/8 and stages 4-5 heal 1/4. Corrosive Field and Swamp damage non-Poison, non-Steel users by 1/16 instead; Poison and Steel users heal the ordinary 1/16. Its rooting and forced-switch protection remain.",
 			],
 			"grasspledge": [
-				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power unless Adaptive Cycle blocks that field-only contribution. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
+				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
 			],
 			"waterpledge": [
-				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power unless Adaptive Cycle blocks that field-only contribution. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
+				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
 			],
 			"strugglebug": [
 				"On Swamp, its guaranteed Special Attack drop becomes two stages.",
@@ -1182,7 +1182,7 @@ export const ReviewedReferenceDetails = {
 				"On activation, cures poison on the holder and allies. Fairy Tale also raises the holder’s Special Defense by one; this activation can repeat when another Pokémon switches in. Bewitched Woods cancels weaknesses contributed by the holder’s Fairy typing. In Misty or Rainbow Field, outgoing Poison damage is reduced to one quarter for the holder and one half for its allies. They do not reduce incoming Poison damage.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 		},
 		"moves": {
@@ -1240,7 +1240,7 @@ export const ReviewedReferenceDetails = {
 				"On activation, cures poison on the holder and allies. Fairy Tale also raises the holder’s Special Defense by one; this activation can repeat when another Pokémon switches in. Bewitched Woods cancels weaknesses contributed by the holder’s Fairy typing. In Misty or Rainbow Field, outgoing Poison damage is reduced to one quarter for the holder and one half for its allies. They do not reduce incoming Poison damage.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 			"prankster": [
 				"Prankster still gives status moves +1 priority here. Although an older description promises a Bewitched Woods exception, the current move pipeline still blocks opposing Dark targets. Verified with Prankster Growl against Umbreon on this field: it prints the Dark-immunity hint and immunity message, and does not lower Attack.",
@@ -1275,7 +1275,7 @@ export const ReviewedReferenceDetails = {
 				"On Bewitched Woods, recoil becomes one quarter of damage dealt.",
 			],
 			"moonlight": [
-				"Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Adaptive Cycle can neutralize the adverse snow reduction. Healing restrictions still apply.",
+				"Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Healing restrictions still apply.",
 			],
 		},
 	},
@@ -1327,10 +1327,10 @@ export const ReviewedReferenceDetails = {
 				"Burning Field and Volcanic Summit set base accuracy to 100%; Haunted sets it to 90%. A Ghost user bypasses accuracy checks, and a Fire user’s existing 100% base-accuracy rule still applies.",
 			],
 			"firepledge": [
-				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power unless Adaptive Cycle blocks that field-only contribution. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
+				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
 			],
 			"grasspledge": [
-				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power unless Adaptive Cycle blocks that field-only contribution. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
+				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
 			],
 			"grassyterrain": [
 				"Attempts to establish Grassy Field for five turns, or eight with Amplifield Rock. When a different full field already exists and auras are enabled, the shared setter instead creates the corresponding aura. Existing field-lock and ability restrictions apply; the aura and full-field effects are distinct. Grassy Terrain on an existing Flower Garden follows the garden-growth rules rather than replacing it.",
@@ -1395,7 +1395,7 @@ export const ReviewedReferenceDetails = {
 				"Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic entry grant +1 Defense and Special Defense. Its Rock-typing weakness protection applies on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon’s Den, Crystal Cavern and Dark Crystal Cavern. Desert, Icy, Snowy Mountain and Cold Eclipse do not grant that protection by themselves. Aevian Lapras additionally gains Ice typing on Icy/Snowy Mountain/Cold Eclipse or in hail/snow. The visible Rock-protection message announces actual protection and is withheld during Illusion.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 		},
 		"moves": {
@@ -1505,7 +1505,7 @@ export const ReviewedReferenceDetails = {
 				"On Cave or Dragon Den, attacks immediately without spending a charge turn; the preparation/animation messages still play. Tailwind or Strong Winds independently remove charging and add a critical-rate stage.",
 			],
 			"skydrop": [
-				"Cave prevents the pickup. Dragon Den prevents the move before the attack unless Adaptive Cycle shields the attacker from that field effect. The separate Yearning Star version retains its Cave, weight, ally, Substitute and Flying-target restrictions.",
+				"Cave prevents the pickup. Dragon Den prevents the move before the attack. The separate Yearning Star version retains its Cave, weight, ally, Substitute and Flying-target restrictions.",
 			],
 			"dragonrush": [
 				"Dragon Den sets base accuracy to 100%; accuracy/evasion modifiers still apply.",
@@ -1628,7 +1628,7 @@ export const ReviewedReferenceDetails = {
 				"On activation, cures poison on the holder and allies. Fairy Tale also raises the holder’s Special Defense by one; this activation can repeat when another Pokémon switches in. Bewitched Woods cancels weaknesses contributed by the holder’s Fairy typing. In Misty or Rainbow Field, outgoing Poison damage is reduced to one quarter for the holder and one half for its allies. They do not reduce incoming Poison damage.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 			"fortressshell": [
 				"Its Stalwart component raises Special Attack on entry in New World, Starlight Arena, Fairy Tale and Chess Board. Shell Armor adds entry Defense on Fairy Tale or Dragon Den. Its own field-entry effect raises Defense and Special Defense on Fairy Tale, New World, Cold Eclipse or Starlight, tracking changes between fields. New World, Cold Eclipse and Starlight give 1.5x power. Guardian Presence gives allied attacks 1.5x power on Haunted, Bewitched Woods, Holy or Psychic Field (1.3x otherwise), and reduces allied incoming damage by 25%. Electric Aura, Electric Field, Murkwater, Water Surface, Underwater, Midnight Zone, Factory or Short-Circuit activate its Electric redirection/absorption and Attack/Special Attack increases.",
@@ -1690,7 +1690,7 @@ export const ReviewedReferenceDetails = {
 				"If created on Misty, Rainbow, Fairy Tale, Holy or Starlight, stores healing equal to three quarters of the original user’s maximum HP instead of half. The amount is decided when Wish is set, not when it resolves. The Wish healing message appears only when healing succeeds.",
 			],
 			"steelystrike": [
-				"On Fairy Tale, gains 1.5x power unless the target has Adaptive Cycle field protection. The blade-cuts-true message is printed when the power boost applies. Its existing screen removal remains.",
+				"On Fairy Tale, gains 1.5x power. The blade-cuts-true message is printed when the power boost applies. Its existing screen removal remains.",
 			],
 		},
 	},
@@ -1773,7 +1773,7 @@ export const ReviewedReferenceDetails = {
 				"New World, Cold Eclipse and Starlight Arena grant 1.5× move power. Dragon’s Den and Fairy Tale improve the Normal-to-Dragon conversion bonus to 1.5×.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 			"fortressshell": [
 				"Its Stalwart component raises Special Attack on entry in New World, Starlight Arena, Fairy Tale and Chess Board. Shell Armor adds entry Defense on Fairy Tale or Dragon Den. Its own field-entry effect raises Defense and Special Defense on Fairy Tale, New World, Cold Eclipse or Starlight, tracking changes between fields. New World, Cold Eclipse and Starlight give 1.5x power. Guardian Presence gives allied attacks 1.5x power on Haunted, Bewitched Woods, Holy or Psychic Field (1.3x otherwise), and reduces allied incoming damage by 25%. Electric Aura, Electric Field, Murkwater, Water Surface, Underwater, Midnight Zone, Factory or Short-Circuit activate its Electric redirection/absorption and Attack/Special Attack increases.",
@@ -1787,7 +1787,7 @@ export const ReviewedReferenceDetails = {
 				"On New World, Starlight Arena, Psychic Field, Water Surface and Underwater, raises Special Attack and Special Defense by two stages. Its major-status cure remains.",
 			],
 			"moonlight": [
-				"Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Adaptive Cycle can neutralize the adverse snow reduction. Healing restrictions still apply.",
+				"Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Healing restrictions still apply.",
 			],
 			"trickroom": [
 				"Lasts eight turns on Chess Board, New World and Psychic Field, taking precedence over Persistent’s seven-turn duration. Using it while already active still ends it.",
@@ -1799,7 +1799,7 @@ export const ReviewedReferenceDetails = {
 				"Deals three quarters of the target’s current undynamaxed HP on Grassy Field, Forest and New World, or two thirds on Holy, instead of half. Minimum one damage.",
 			],
 			"fissure": [
-				"New World prevents use and prints that the unformed land diffused the attack. Adaptive Cycle field protection bypasses this field-specific failure.",
+				"New World prevents use and prints that the unformed land diffused the attack.",
 			],
 			"heartswap": [
 				"On New World, also averages the two Pokémon’s current HP, using the target’s undynamaxed HP and rounding down, with a minimum of one. Ordinary stat-stage swapping remains.",
@@ -1888,7 +1888,7 @@ export const ReviewedReferenceDetails = {
 				"New World, Cold Eclipse and Starlight Arena grant 1.5× move power. Dragon’s Den and Fairy Tale improve the Normal-to-Dragon conversion bonus to 1.5×.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 			"fortressshell": [
 				"Its Stalwart component raises Special Attack on entry in New World, Starlight Arena, Fairy Tale and Chess Board. Shell Armor adds entry Defense on Fairy Tale or Dragon Den. Its own field-entry effect raises Defense and Special Defense on Fairy Tale, New World, Cold Eclipse or Starlight, tracking changes between fields. New World, Cold Eclipse and Starlight give 1.5x power. Guardian Presence gives allied attacks 1.5x power on Haunted, Bewitched Woods, Holy or Psychic Field (1.3x otherwise), and reduces allied incoming damage by 25%. Electric Aura, Electric Field, Murkwater, Water Surface, Underwater, Midnight Zone, Factory or Short-Circuit activate its Electric redirection/absorption and Attack/Special Attack increases.",
@@ -1908,7 +1908,7 @@ export const ReviewedReferenceDetails = {
 				"On New World, Starlight Arena, Psychic Field, Water Surface and Underwater, raises Special Attack and Special Defense by two stages. Its major-status cure remains.",
 			],
 			"moonlight": [
-				"Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Adaptive Cycle can neutralize the adverse snow reduction. Healing restrictions still apply.",
+				"Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Healing restrictions still apply.",
 			],
 			"auroraveil": [
 				"Can be used without hail or snow on Rainbow, Icy, Mirror Arena, Dark Crystal Cavern, Crystal Cavern, Snowy Mountain, Starlight Arena and Cold Eclipse. Mirror Arena extends ordinary Aurora Veil to eight turns and after use it grants one evasion stage if a successful move has been recorded that turn. Royal Decree can still prevent the screen. G-Max-generated veil keeps its separate four-turn duration.",
@@ -1917,7 +1917,7 @@ export const ReviewedReferenceDetails = {
 				"Fails on Burning, Superheated and Volcanic fields with the message that intense heat prevents snow settling. Fairy Tale instead prints that the tale rejected the changing season; Starlight Arena prints that starlight refused to be eclipsed. Elsewhere its successful use creates Frozen Aura for five turns, or eight with Amplifield Rock; harsh sun can also prevent the move.",
 			],
 			"solarblade": [
-				"Dark Crystal Cavern prevents use unless ordinary Sunny Day is active or Adaptive Cycle shields the user from fields. This check specifically tests ordinary sun, so harsh sun alone does not bypass it. Starlight changes the move to Fairy. Rainbow removes charging independently of weather.",
+				"Dark Crystal Cavern prevents use unless ordinary Sunny Day is active. This check specifically tests ordinary sun, so harsh sun alone does not bypass it. Starlight changes the move to Fairy. Rainbow removes charging independently of weather.",
 			],
 			"healingwish": [
 				"When its slot condition processes an incoming Pokémon on Fairy Tale or Starlight Arena, also raises Attack and Special Attack by one. This boost sits outside the healing-success check; a healthy, status-free entrant can receive it while the unused wish remains.",
@@ -1926,7 +1926,7 @@ export const ReviewedReferenceDetails = {
 				"If created on Misty, Rainbow, Fairy Tale, Holy or Starlight, stores healing equal to three quarters of the original user’s maximum HP instead of half. The amount is decided when Wish is set, not when it resolves. The Wish healing message appears only when healing succeeds.",
 			],
 			"lightthatburnsthesky": [
-				"On Holy and Starlight Arena, gains 1.3x power unless Adaptive Cycle shields the target from fields. After use, prints “The light was consumed!” and clears that field; the field can clear even if the attack misses.",
+				"On Holy and Starlight Arena, gains 1.3x power. After use, prints “The light was consumed!” and clears that field; the field can clear even if the attack misses.",
 			],
 			"lunardance": [
 				"On New World, the entering Pokémon gains Attack, Defense, Special Attack, Special Defense and Speed by one; on Starlight, boosts Attack and Special Attack by one. These boosts occur before the actual healing/PP-restoration check, so an otherwise healthy entrant can receive them.",
@@ -1996,7 +1996,7 @@ export const ReviewedReferenceDetails = {
 				"Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic entry grant +1 Defense and Special Defense. Its Rock-typing weakness protection applies on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon’s Den, Crystal Cavern and Dark Crystal Cavern. Desert, Icy, Snowy Mountain and Cold Eclipse do not grant that protection by themselves. Aevian Lapras additionally gains Ice typing on Icy/Snowy Mountain/Cold Eclipse or in hail/snow. The visible Rock-protection message announces actual protection and is withheld during Illusion.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 		},
 		"moves": {
@@ -2007,7 +2007,7 @@ export const ReviewedReferenceDetails = {
 				"On Cave or Dragon Den, attacks immediately without spending a charge turn; the preparation/animation messages still play. Tailwind or Strong Winds independently remove charging and add a critical-rate stage.",
 			],
 			"skydrop": [
-				"Cave prevents the pickup. Dragon Den prevents the move before the attack unless Adaptive Cycle shields the attacker from that field effect. The separate Yearning Star version retains its Cave, weight, ally, Substitute and Flying-target restrictions.",
+				"Cave prevents the pickup. Dragon Den prevents the move before the attack. The separate Yearning Star version retains its Cave, weight, ally, Substitute and Flying-target restrictions.",
 			],
 			"rockclimb": [
 				"On Mountain, Rocky Field, Cave or Desert, gains one critical-rate stage. Its independent Attack/Speed boost against an already confused target remains.",
@@ -2032,7 +2032,7 @@ export const ReviewedReferenceDetails = {
 				"Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic entry grant +1 Defense and Special Defense. Its Rock-typing weakness protection applies on Rocky, Fairy Tale, Water Surface, Underwater, Murkwater, Midnight Zone, Starlight Arena, New World, Holy, Mountain, Cave, Volcanic, Dragon’s Den, Crystal Cavern and Dark Crystal Cavern. Desert, Icy, Snowy Mountain and Cold Eclipse do not grant that protection by themselves. Aevian Lapras additionally gains Ice typing on Icy/Snowy Mountain/Cold Eclipse or in hail/snow. The visible Rock-protection message announces actual protection and is withheld during Illusion.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 		},
 		"moves": {
@@ -2071,13 +2071,13 @@ export const ReviewedReferenceDetails = {
 		},
 		"moves": {
 			"moonlight": [
-				"Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Adaptive Cycle can neutralize the adverse snow reduction. Healing restrictions still apply.",
+				"Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Healing restrictions still apply.",
 			],
 			"morningsun": [
-				"Cold Eclipse and Dark Crystal Cavern force healing to one quarter maximum HP, unless the user is protected from field effects by Adaptive Cycle. Weather-based healing rules otherwise apply.",
+				"Cold Eclipse and Dark Crystal Cavern force healing to one quarter maximum HP. Weather-based healing rules otherwise apply.",
 			],
 			"synthesis": [
-				"Cold Eclipse and Dark Crystal Cavern force healing to one quarter maximum HP, unless the user is protected from field effects by Adaptive Cycle. Weather-based healing rules otherwise apply.",
+				"Cold Eclipse and Dark Crystal Cavern force healing to one quarter maximum HP. Weather-based healing rules otherwise apply.",
 			],
 			"auroraveil": [
 				"Can be used without hail or snow on Rainbow, Icy, Mirror Arena, Dark Crystal Cavern, Crystal Cavern, Snowy Mountain, Starlight Arena and Cold Eclipse. Mirror Arena extends ordinary Aurora Veil to eight turns and after use it grants one evasion stage if a successful move has been recorded that turn. Royal Decree can still prevent the screen. G-Max-generated veil keeps its separate four-turn duration.",
@@ -2086,10 +2086,10 @@ export const ReviewedReferenceDetails = {
 				"Dark Crystal Cavern, New World and Cold Eclipse set base accuracy to 100% when a target is available to its modifier. Other hit and sleep restrictions remain.",
 			],
 			"solarbeam": [
-				"Dark Crystal Cavern prevents use unless ordinary Sunny Day is active or Adaptive Cycle shields the user from fields. This check specifically tests ordinary sun, so harsh sun alone does not bypass it. Starlight changes the move to Fairy. Rainbow removes charging independently of weather.",
+				"Dark Crystal Cavern prevents use unless ordinary Sunny Day is active. This check specifically tests ordinary sun, so harsh sun alone does not bypass it. Starlight changes the move to Fairy. Rainbow removes charging independently of weather.",
 			],
 			"solarblade": [
-				"Dark Crystal Cavern prevents use unless ordinary Sunny Day is active or Adaptive Cycle shields the user from fields. This check specifically tests ordinary sun, so harsh sun alone does not bypass it. Starlight changes the move to Fairy. Rainbow removes charging independently of weather.",
+				"Dark Crystal Cavern prevents use unless ordinary Sunny Day is active. This check specifically tests ordinary sun, so harsh sun alone does not bypass it. Starlight changes the move to Fairy. Rainbow removes charging independently of weather.",
 			],
 		},
 	},
@@ -2153,7 +2153,7 @@ export const ReviewedReferenceDetails = {
 				"If created on Misty, Rainbow, Fairy Tale, Holy or Starlight, stores healing equal to three quarters of the original user’s maximum HP instead of half. The amount is decided when Wish is set, not when it resolves. The Wish healing message appears only when healing succeeds.",
 			],
 			"lightthatburnsthesky": [
-				"On Holy and Starlight Arena, gains 1.3x power unless Adaptive Cycle shields the target from fields. After use, prints “The light was consumed!” and clears that field; the field can clear even if the attack misses.",
+				"On Holy and Starlight Arena, gains 1.3x power. After use, prints “The light was consumed!” and clears that field; the field can clear even if the attack misses.",
 			],
 			"naturesmadness": [
 				"Deals three quarters of the target’s current undynamaxed HP on Grassy Field, Forest and New World, or two thirds on Holy, instead of half. Minimum one damage.",
@@ -2307,7 +2307,7 @@ export const ReviewedReferenceDetails = {
 			],
 
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 		},
 		"moves": {
@@ -2321,7 +2321,7 @@ export const ReviewedReferenceDetails = {
 				"When a qualifying knockout successfully empties the attacker’s move PP, prints the haunting message and creates three-turn Haunted Field or refreshes it to at least three. Banette and Mega Banette create six turns or add three after that minimum refresh. Z-powered Grudge does not create/extend the field.",
 			],
 			"infernalparade": [
-				"Haunted doubles power without requiring status. Adaptive Cycle field protection removes only that field-based qualification; status, Comatose or Sinister Blaze can still independently double it.",
+				"Haunted doubles power without requiring status.",
 			],
 			"meanlook": [
 				"On Haunted, targets all adjacent foes rather than one. Each target still must be eligible for trapping.",
@@ -2370,7 +2370,7 @@ export const ReviewedReferenceDetails = {
 				"Ordinary Illusion grants no Chessboard power or Mirror Arena evasion bonus; those belong to Perfect Illusion. Cold Eclipse’s separate field rules still recognize ordinary Illusion for 1.5× Defense/Special Defense and exemption from its grounded Speed penalty. Disguise does not copy the target’s mechanical traits.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 		},
 		"moves": {
@@ -2423,13 +2423,13 @@ export const ReviewedReferenceDetails = {
 				"Raises Defense by three stages on Corrosive Field, Corrosive Mist, Fairy Tale and Murkwater.",
 			],
 			"barbbarrage": [
-				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland even without status. A target protected from field effects by Adaptive Cycle does not grant this field-only bonus; an existing major status or Comatose can still qualify independently.",
+				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland even without status. A target protected from field effects by",
 			],
 			"venomdrench": [
 				"Corrosive Mist, Corrosive Field, Murkwater and Wasteland remove the poisoned-target requirement. A successful use lowers Attack, Special Attack and Speed by one stage.",
 			],
 			"venoshock": [
-				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland without requiring poison. Adaptive Cycle field protection blocks the field-only bonus; actual poison or bad poison still qualifies.",
+				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland without requiring poison.",
 			],
 			"ickyinjection": [
 				"After dealing positive damage, attempts bad poison instead of ordinary poison on Corrosive Mist, Corrosive Field, Murkwater and Wasteland. Status immunity and existing-status rules still apply.",
@@ -2477,13 +2477,13 @@ export const ReviewedReferenceDetails = {
 		},
 		"moves": {
 			"barbbarrage": [
-				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland even without status. A target protected from field effects by Adaptive Cycle does not grant this field-only bonus; an existing major status or Comatose can still qualify independently.",
+				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland even without status. A target protected from field effects by",
 			],
 			"venomdrench": [
 				"Corrosive Mist, Corrosive Field, Murkwater and Wasteland remove the poisoned-target requirement. A successful use lowers Attack, Special Attack and Speed by one stage.",
 			],
 			"venoshock": [
-				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland without requiring poison. Adaptive Cycle field protection blocks the field-only bonus; actual poison or bad poison still qualifies.",
+				"Doubles power on Corrosive Mist, Corrosive Field, Murkwater and Wasteland without requiring poison.",
 			],
 			"ickyinjection": [
 				"After dealing positive damage, attempts bad poison instead of ordinary poison on Corrosive Mist, Corrosive Field, Murkwater and Wasteland. Status immunity and existing-status rules still apply.",
@@ -2604,7 +2604,7 @@ export const ReviewedReferenceDetails = {
 				"Ordinary Illusion grants no Chessboard power or Mirror Arena evasion bonus; those belong to Perfect Illusion. Cold Eclipse’s separate field rules still recognize ordinary Illusion for 1.5× Defense/Special Defense and exemption from its grounded Speed penalty. Disguise does not copy the target’s mechanical traits.",
 			],
 			"royaldecree": [
-				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. Mirror Arena’s existing Mirror Armor/Iron Dominion evasion boosts survive the reset, but their new evasion boosts are not allowed by the current ongoing exception. The prevention message appears when a stat change is actually blocked.",
+				"On entry, resets stat stages and screens unless Neutralization blocks the effect; Safeguard protects its side from that reset. Fairy Tale, Chess Board, New World and Starlight Arena additionally raise Defense or Special Defense according to opposing offensive stats: two stages in singles, one otherwise. Chess Board also multiplies both defenses by 1.5 while Neutralization is absent. The reset preserves field-supported positive defenses for Relic Armor/Defeatist on Desert, Fairy Tale, Cave, Crystal Cavern, New World and Volcanic Summit; Magician Special Attack on Fairy Tale, Bewitched Woods, Haunted, Misty and New World; Stalwart Special Attack on New World, Starlight, Fairy Tale and Chess Board. The prevention message appears when a stat change is actually blocked.",
 			],
 			"mirrorarmor": [
 				"Fairy Tale grants one Defense and Special Defense stage on entry; Mirror Arena grants one evasion stage. Royal Decree preserves existing matching field boosts during its entry reset. Starlight Arena protects against opposing priority attacks. Ordinary reflected stat drops still follow Mirror Armor’s targeting and reflection rules.",
@@ -2679,10 +2679,10 @@ export const ReviewedReferenceDetails = {
 				"Can be used without hail or snow on Rainbow, Icy, Mirror Arena, Dark Crystal Cavern, Crystal Cavern, Snowy Mountain, Starlight Arena and Cold Eclipse. Mirror Arena extends ordinary Aurora Veil to eight turns and after use it grants one evasion stage if a successful move has been recorded that turn. Royal Decree can still prevent the screen. G-Max-generated veil keeps its separate four-turn duration.",
 			],
 			"firepledge": [
-				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power unless Adaptive Cycle blocks that field-only contribution. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
+				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
 			],
 			"waterpledge": [
-				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power unless Adaptive Cycle blocks that field-only contribution. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
+				"After a successful hit or Substitute damage, records this pledge for field combinations. Fire + Grass creates Burning Field, Fire + Water creates Rainbow, and Grass + Water creates Swamp. A recorded complementary pledge grants approximately 1.3x power. On an already timed matching combination field, the hit resets its duration to four turns, or seven with Amplifield Rock; this is a reset, not an addition. The move chooses Physical or Special using the higher offensive stat.",
 			],
 			"lifedew": [
 				"Holy and Rainbow increase healing to half maximum HP. Water Surface, Underwater and Midnight Zone instead add Aqua Ring and heal one quarter; adding the ring can succeed at full HP. Corrosive Mist and Murkwater add a guaranteed poison secondary, subject to status rules.",

@@ -914,6 +914,10 @@ export class DexSpecies {
 					for (const move of sketchables) {
 						movePool.add(move.id);
 					}
+					// Hail is a past-generation move, but still available to legal Snowscape users here.
+					if (this.dex.gen >= 9 && learnset[moveid].length && movePool.has('snowscape' as ID)) {
+						movePool.add('hail' as ID);
+					}
 					// Smeargle has some event moves; they're all sketchable, so let's just skip them
 					break;
 				}

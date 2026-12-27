@@ -1,6 +1,6 @@
 const assert = require('assert').strict,
 	common = require('../../common');
-describe('Cold Logic actual Mega knockout retaliation', () => {
+describe('Cold Logic has no retaliation on Mega knockout', () => {
 	let battle;
 	afterEach(() => {
 		battle?.destroy();
@@ -28,10 +28,10 @@ describe('Cold Logic actual Mega knockout retaliation', () => {
 				battle.makeChoices('move splash mega', 'move ' + move);
 				assert(battle.log.some(l => l.startsWith('|-mega|') && l.includes('Metagross')));
 				assert.equal(p.hp, 0);
-				assert.equal(q.hp, hp - Math.floor(q.baseMaxhp / 4));
+				assert.equal(q.hp, hp);
 				assert.equal(
 					battle.log.filter(l => l.includes('executed its final contingency')).length,
-					1
+					0
 				);
 			});
 });
@@ -67,6 +67,6 @@ describe('Cold Logic suppression after actual Mega Evolution', () => {
 				battle.makeChoices('move splash', 'move splash');
 			} else battle.makeChoices('move splash', 'move shadowball');
 			assert.equal(p.hp, 0);
-			assert.equal(q.hp, hp - (mode === 'moldbreaker' ? Math.floor(q.baseMaxhp / 4) : 0));
+			assert.equal(q.hp, hp);
 		});
 });

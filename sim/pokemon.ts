@@ -12,12 +12,6 @@ import {
 	getAbilityComponentAdditions,
 } from '../data/passive-ability-cleanup';
 import { PULSE_FIXED_MOVES } from '../data/pulse-fixed-moves';
-import {
-	adaptiveIgnoresAbility,
-	adaptiveSuppressionException,
-	adaptiveBlocksCondition,
-	adaptiveStatus,
-} from './adaptive-cycle';
 import { AbilityComponents, unstableEvoComponents } from '../data/ability-components';
 import { passiveEffect, passiveState, startGainedPassives, thematicPassives } from './species-passives';
 import { RKSSystemMemoryAbilities } from '../data/rks-system-memory';
@@ -1060,7 +1054,6 @@ export class Pokemon {
 		if (this.hasItem('Ability Shield') || this.ability === ('neutralizinggas' as ID)) return false;
 		for (const pokemon of this.battle.getAllActive()) {
 			// can't use hasAbility because it would lead to infinite recursion
-			if (adaptiveSuppressionException(this, pokemon)) continue;
 			if (
 				pokemon.ability === ('neutralizinggas' as ID) &&
 				!pokemon.volatiles['gastroacid'] &&
@@ -2191,7 +2184,9 @@ export class Pokemon {
 				// Tera forme by Ogerpon or Terapagos breaks the Illusion
 				this.ability = ''; // Don't allow Illusion to wear off
 			}
-			const ability = species.abilities[abilitySlot] || species.abilities['0'];
+			const keepScorpion = ['scolipedemega', 'scolipedemegaazzy'].includes(species.id) &&
+				this.baseAbility === 'crimsonscorpion' && this.ability === 'crimsonscorpion';
+			const ability = keepScorpion ? 'Crimson Bastion' : species.abilities[abilitySlot] || species.abilities['0'];
 			// Ogerpon's forme change doesn't override permanent abilities
 			if (source || !this.getAbility().flags['cantsuppress'])
 				this.setAbility(ability, null, null, true);
@@ -2248,7 +2243,6 @@ export class Pokemon {
 
 	clearVolatile(includeSwitchFlags = true) {
 		// A Black Star earned while benched counts toward the upcoming entry.
-		delete this.m.blackStars;
 		delete this.m.delphoxHexPressureCredits;
 		delete this.m.ultraStages;
 		this.illusion = null;
@@ -2515,7 +2509,6 @@ export class Pokemon {
 		}
 		if (!source) source = this;
 
-		if (status.id && adaptiveBlocksCondition(this, status.id, source, sourceEffect)) return false;
 		if (this.status === status.id) {
 			if ((sourceEffect as Move)?.status === this.status) {
 				this.battle.add('-fail', this, this.status);
@@ -2600,7 +2593,6 @@ export class Pokemon {
 			return false;
 		}
 		if (!status.id && prevStatus) rewardIslandWatch(this);
-		adaptiveStatus(this, status.id, sourceEffect);
 		if (status.id && !this.battle.runEvent('AfterSetStatus', this, source, sourceEffect, status)) {
 			return false;
 		}
@@ -2783,18 +2775,6 @@ export class Pokemon {
 		if (!this.hp) return false;
 		if (typeof ability === 'string') ability = this.battle.dex.abilities.get(ability);
 		if (!sourceEffect && this.battle.effect) sourceEffect = this.battle.effect;
-		if (
-			!isFromFormeChange &&
-			sourceEffect?.effectType === 'Ability' &&
-			adaptiveBlocksCondition(this, 'ability', source, sourceEffect)
-		)
-			return false;
-		if (
-			!isFromFormeChange &&
-			sourceEffect?.effectType === 'Move' &&
-			adaptiveBlocksCondition(this, 'ability', source, sourceEffect)
-		)
-			return false;
 		const oldAbility = this.battle.dex.abilities.get(this.ability);
 		if (!isFromFormeChange) {
 			if (ability.flags['cantsuppress'] || this.getAbility().flags['cantsuppress']) return false;
@@ -2994,26 +2974,6 @@ export class Pokemon {
 	}
 
 	hasAbility(ability: string | string[]) {
-		if (
-			this.battle.activeMove &&
-			![
-				'ModifyMove',
-				'ModifyType',
-				'PrepareHit',
-				'SwitchOut',
-				'SwitchIn',
-				'Start',
-				'End',
-				'Residual',
-				'Update',
-			].includes(this.battle.event?.id || '')
-		) {
-			if (
-				adaptiveIgnoresAbility(this.battle.activePokemon, this) ||
-				adaptiveIgnoresAbility(this.battle.activeTarget, this)
-			)
-				return false;
-		}
 		const abilityAliases = AbilityComponents;
 		const excluded = this.getAbilityComponentExclusions();
 		const abilityids = (Array.isArray(ability) ? ability.map(toID) : [toID(ability)]).map(
@@ -3089,7 +3049,6 @@ export class Pokemon {
 		}
 		if (!source) source = this;
 
-		if (status.id && adaptiveBlocksCondition(this, status.id, source, sourceEffect)) return false;
 		if (this.volatiles[status.id]) {
 			if (!status.onRestart) return false;
 			return this.battle.singleEvent(
@@ -3145,7 +3104,6 @@ export class Pokemon {
 			delete this.volatiles[status.id];
 			return result;
 		}
-		adaptiveStatus(this, status.id, sourceEffect);
 		if (status.id === 'disable') collectDisable(source, this);
 		if (status.id === 'confusion' && source?.m.raid) raidStatus(this, source, true);
 		if (linkedStatus && source) {

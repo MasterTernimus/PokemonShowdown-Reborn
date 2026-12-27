@@ -193,9 +193,9 @@ describe('Approved lore, STAB and rally abilities', () => {
 			assert.deepEqual(Dex.species.get(id).passives, ['eternalflower']);
 		assert(!Dex.species.get('floette').passives.includes('eternalflower'));
 		assert.deepEqual(Dex.species.get('cacturne').abilities, {
-			0: 'Desert Vigil',
+			0: 'Oasis Thorns',
 			1: 'Solar Rush',
-			H: 'Storm Drain',
+			H: 'Infiltrator',
 		});
 		assert.deepEqual(Dex.species.get('cacturne').passives, ['scarecrow']);
 		assert(!Dex.abilities.get('ange').onModifyDamage);

@@ -59,7 +59,7 @@ describe('Star Lens and Pinsir', () => {
 		foe.storedStats.def = 80;
 		assert(hit(p, foe, 'photongeyser') > 2 * first);
 	});
-	it('uses unboosted Defense only for qualifying special attacks', () => {
+	it('applies diminishing Defense scaling on qualifying special attacks only', () => {
 		const [p, foe] = start('Relic Beam', 'Claydol');
 		const power = id => battle.runEvent('BasePower', p, foe, Dex.getActiveMove(id), 100);
 		assert.equal(power('dazzlinggleam'), 130);
@@ -68,8 +68,18 @@ describe('Star Lens and Pinsir', () => {
 		const damage = hit(p, foe, 'icebeam');
 		p.boosts.spa = 3;
 		assert.equal(hit(p, foe, 'icebeam'), damage);
+		const defense = p.getStat('def', true, true);
+		for (const [stages, percent] of [[-2, 100], [0, 100], [1, 110], [2, 120], [3, 125], [4, 130], [5, 135], [6, 140]]) {
+			p.boosts.def = stages;
+			for (const id of ['icebeam', 'shadowball', 'aurasphere']) {
+				const stat = battle.runEvent('ModifySpA', p, foe, Dex.getActiveMove(id), 99);
+				assert.equal(stat, Math.floor(defense * percent / 100), id);
+			}
+		}
+		const maximum = hit(p, foe, 'icebeam');
+		assert(maximum > damage);
 		p.boosts.def = 2;
-		assert.equal(hit(p, foe, 'icebeam'), damage);
+		assert(hit(p, foe, 'icebeam') < maximum);
 		const boosted = hit(p, foe, 'earthpower');
 		p.boosts.spa = 0;
 		const normal = hit(p, foe, 'earthpower');
@@ -82,7 +92,7 @@ describe('Star Lens and Pinsir', () => {
 		assert.equal(battle.runEvent('BasePower', p, foe, Dex.getActiveMove('hydropump'), 100), 130);
 		p.boosts.def = 2; p.boosts.spa = -3;
 		assert.equal(p.getStat('spa'), p.getStat('spa', false, true));
-		assert.equal(battle.runEvent('ModifySpA', p, foe, Dex.getActiveMove('hydropump'), 99), p.getStat('def', true, true));
+		assert.equal(battle.runEvent('ModifySpA', p, foe, Dex.getActiveMove('hydropump'), 99), Math.floor(p.getStat('def', true, true) * 1.2));
 	});
 	for (const [ability, species] of [['Star Lens', 'Mew'], ['No Ability', 'Starmie'],
 		['Star Lens', 'Starmie'], ['Astral Core', 'Starmie-Mega'], ['Wooly Conductor', 'Ampharos-Mega']]) {

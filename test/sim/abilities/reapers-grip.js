@@ -77,12 +77,11 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		assert.equal(mon.m.curses, 1);
 		assert.equal(mon.hp, 170 - mon.getLastAttackedBy().damage);
 	});
-	it('converts Haunted Aura after an opposing Ghost KO and does not extend an existing field', () => {
+	it('retains Haunted Aura without changing the field on a Ghost KO', () => {
 		const mon = setup(), foe = battle.p2.active[0], move = battle.dex.getActiveMove('shadowball');
 		battle.singleEvent('SourceAfterFaint', mon.getAbility(), mon.abilityState, foe, mon, move, 1);
-		assert.equal(battle.field.terrain, 'hauntedterrain');
-		assert.equal(battle.field.terrainState.duration, 5);
-		assert(!battle.field.isAura('hauntedaura'));
+		assert.equal(battle.field.terrain, '');
+		assert(battle.field.isAura('hauntedaura'));
 		battle.field.terrainState.duration = 2;
 		battle.singleEvent('SourceAfterFaint', mon.getAbility(), mon.abilityState, foe, mon, move, 1);
 		assert.equal(battle.field.terrainState.duration, 2);

@@ -263,19 +263,19 @@ CheckedFieldReferences.coldeclipseterrain = {
 	},
 	moves: {
 		moonlight: [
-			'Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Adaptive Cycle can neutralize the adverse snow reduction. Healing restrictions still apply.',
+			'Cold Eclipse restores three quarters maximum HP regardless of weather. Dark Crystal Cavern, New World, Starlight Arena and Bewitched Woods restore three quarters except in sun (approximately two thirds) or snow (one quarter). Healing restrictions still apply.',
 		],
 		morningsun: [
-			'Cold Eclipse and Dark Crystal Cavern force healing to one quarter maximum HP, unless the user is protected from field effects by Adaptive Cycle. Weather-based healing rules otherwise apply.',
+			'Cold Eclipse and Dark Crystal Cavern force healing to one quarter maximum HP. Weather-based healing rules otherwise apply.',
 		],
 		synthesis: [
-			'Cold Eclipse and Dark Crystal Cavern force healing to one quarter maximum HP, unless the user is protected from field effects by Adaptive Cycle. Weather-based healing rules otherwise apply.',
+			'Cold Eclipse and Dark Crystal Cavern force healing to one quarter maximum HP. Weather-based healing rules otherwise apply.',
 		],
 		dragonrage: [
 			'On Cold Eclipse or Frozen Aura, fixed damage becomes 140. Type immunity still applies.',
 		],
 		powertrip: [
-			'On Cold Eclipse, each positive stat stage contributes 40 power instead of 20. A target protected from fields by Adaptive Cycle retains the ordinary 20-per-stage calculation.',
+			'On Cold Eclipse, each positive stat stage contributes 40 power instead of 20.',
 		],
 		shelter: [
 			'On Cold Eclipse, halves incoming Ice move power while its guard is active. Its independent next-damaging-hit guard reduces damage by 20% and then removes Shelter.',

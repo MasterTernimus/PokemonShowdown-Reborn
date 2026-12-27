@@ -40,6 +40,29 @@ describe('World Axis', () => {
 		assert(!p.hasAbility('powerspot'));
 		assert(!p.hasAbility('elevate'));
 	});
+	it('includes one Relic Beam bonus alongside its charge and uses diminishing Defense scaling in Wonder Room', () => {
+		const [p, foe] = setup();
+		assert(p.hasAbility('relicbeam'));
+		const beam = Dex.getActiveMove('icebeam');
+		const power = () => battle.runEvent('BasePower', p, foe, beam, 100);
+		assert.equal(power(), 130);
+		Object.assign(beam, { worldAxisCharged: true });
+		assert.equal(power(), 195);
+		p.boosts.def = 6;
+		const attack = () => battle.runEvent('ModifySpA', p, foe, beam, 99);
+		assert.equal(attack(), Math.floor(p.storedStats.def * 1.4));
+		p.boosts.def = 2;
+		assert.equal(attack(), Math.floor(p.storedStats.def * 1.2));
+		const ground = Dex.getActiveMove('earthpower');
+		assert.equal(battle.runEvent('ModifySpA', p, foe, ground, 99), 99);
+		assert.equal(battle.runEvent('BasePower', p, foe, ground, 100), 100);
+		use('reflect', p);
+		assert.equal(p.side.sideConditions.reflect.duration, 6);
+		p.boosts.def = p.boosts.spd = -2;
+		use('rapidspin', p, foe);
+		assert.equal(p.boosts.def, 0);
+		assert.equal(p.boosts.spd, 0);
+	});
 	it('does not toggle or refresh an existing Wonder Room', () => {
 		const [p] = setup('No Ability');
 		battle.field.addPseudoWeather('wonderroom', p);

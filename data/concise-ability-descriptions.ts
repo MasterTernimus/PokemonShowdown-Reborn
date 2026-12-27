@@ -246,8 +246,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "This Pokemon switches out when it reaches 1/2 or less of its max HP.",
 	},
 	"zenmode": {
-		"desc": "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
-		"shortDesc": "Zen at half HP or on matching fields. Galar heals 1/8 on its first low-HP transformation.",
+		"desc": "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Unovan Darmanitan uses its higher offense for Fire and Psychic attacks in both forms. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
+		"shortDesc": "Zen at half HP or on matching fields. Unova adapts Fire and Psychic. Galar heals 1/8 once.",
 	},
 	"zerotohero": {
 		"desc": "Gains Fighting-type STAB. Palafin changes to Hero Form after switching out or entering Water fields. In Doubles, Multi or Free-for-All, survives one KO at 1 HP. Hero Form has no additional healing or ally damage reduction.",

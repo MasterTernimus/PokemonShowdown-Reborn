@@ -243,7 +243,7 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		assert.equal(domainPower, battle.modify(fieldPower, 1.5));
 	});
 
-	it('Aurora Domain supplies Relic Veil’s Electric and Mist bonuses alongside Refrigerate', () => {
+	it('Aurora Domain keeps perfect Thunder accuracy, Mist and Refrigerate without Electric STAB', () => {
 		const { user, foe } = start('aurorusmega');
 		user.setAbility('Aurora Domain');
 		assert.equal(battle.field.weather, 'hail');
@@ -251,7 +251,7 @@ describe('Mega signatures for Heatran through Breloom', () => {
 		const electric = Dex.getActiveMove('thunder');
 		battle.runEvent('ModifyMove', user, foe, electric, electric);
 		assert.equal(electric.accuracy, true);
-		assert.equal(battle.runEvent('ModifySTAB', user, foe, electric, 1), 1.5);
+		assert.equal(battle.runEvent('ModifySTAB', user, foe, electric, 1), 1);
 		const normal = Dex.getActiveMove('tackle');
 		battle.runEvent('ModifyType', user, foe, normal, normal);
 		assert.equal(normal.type, 'Ice');

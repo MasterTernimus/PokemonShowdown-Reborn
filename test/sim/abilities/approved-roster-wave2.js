@@ -36,8 +36,8 @@ describe('Approved roster follow-up', () => {
 			['Kingler', '1', 'Hyper Cutter', 'Hyper Cutter'], ['Steelix', '1', 'Iron Lash', 'Whiplash'],
 			['Hariyama', '0', 'Grit Grappler', 'Guts'], ['Krookodile', '1', 'Dread Jaw', 'Moxie'],
 			['Beartic', '1', 'Floe Hunter', 'Slush Rush'], ['Escavalier', 'H', 'Lanceguard', 'Shell Armor'],
-			['Primarina', 'H', 'Tidal Performer', 'Liquid Voice'], ['Vikavolt', '0', 'Hover Cannon', 'Levitate'],
-			['Vikavolt', 'H', 'Swarm', 'Swarm'], ['Houndstone', 'H', 'Mourning Coat', 'Fluffy'],
+			['Primarina', '0', 'Encore Aria', 'Liquid Voice'], ['Vikavolt', '0', 'Recharge Relay', 'Battery'],
+			['Vikavolt', 'H', 'Analytic', 'Analytic'], ['Houndstone', 'H', 'Mourning Coat', 'Fluffy'],
 			['Dondozo', '1', 'Dozing Giant', 'Oblivious'], ['Clodsire', '1', 'Quill Reservoir', 'Water Absorb'],
 		]) {
 			assert.equal(Dex.species.get(species).abilities[slot], ability);
@@ -107,11 +107,50 @@ describe('Approved roster follow-up', () => {
 	it('Kingler alternatives change Crabhammer independently', () => {
 		const [p, , foe] = make('Titan Pincer');
 		p.storedStats.def = 500; p.storedStats.atk = 50;
-		assert.equal(modify('crabhammer', p, foe).overrideOffensiveStat, 'def');
+		assert(modify('crabhammer', p, foe).titanPincer);
 		p.setAbility('Shellcracker');
 		const move = modify('crabhammer', p, foe);
 		assert.equal(move.accuracy, 100); assert(move.willCrit);
 		assert(!modify('waterfall', p, foe).willCrit);
+	});
+	it('Titan Pincer rewards every Defense stage and falls back to stronger Attack', () => {
+		const [p, , foe] = make('Shell Armor', 'Kingler');
+		battle.randomizer = damage => damage;
+		p.storedStats.def = 200;
+		p.storedStats.atk = 240;
+		const damage = (id, comparison) => {
+			const move = modify(id, p, foe);
+			move.willCrit = false;
+			if (comparison) {
+				assert(move.titanPincer);
+				delete move.titanPincer;
+			}
+			return battle.actions.getDamage(p, foe, move);
+		};
+		const other = damage('waterfall');
+		for (const stage of [-2, 0, 1, 2, 3, 4, 5, 6]) {
+			p.boosts.def = stage;
+			for (const id of ['crabhammer', 'ironhead']) {
+				const actual = damage(id);
+				p.storedStats.atk = Math.max(240, 200 + stage * 30);
+				assert.equal(actual, damage(id, true), id + ' at ' + stage);
+				p.storedStats.atk = 240;
+			}
+			assert.equal(damage('waterfall'), other);
+		}
+		assert.equal(p.getStat('def'), 800);
+	});
+	it('Mind Freeze boosts Psychic damage only against an already frostbitten target', () => {
+		const [p, , foe, other] = make('Mind Freeze', 'Espeon');
+		const power = (id, target) => battle.runEvent('BasePower', p, target, Dex.getActiveMove(id), 100);
+		assert.equal(power('psychic', foe), 100);
+		foe.setStatus('frz', p);
+		assert.equal(power('psychic', foe), 120);
+		assert.equal(power('psychic', other), 100);
+		assert.equal(power('icebeam', foe), 100);
+		assert.equal(power('calmmind', foe), 100);
+		assert(modify('psychic', p, foe).secondaries.some(e => e.status === 'frz' && e.chance === 40));
+		assert.equal(modify('icepunch', p, foe).category, 'Special');
 	});
 	it('Tidal Dominion blocks slowed foes priority against either ally', () => {
 		const [p, ally, foe] = make('Tidal Dominion');
@@ -219,11 +258,11 @@ describe('Approved roster follow-up', () => {
 		const hp = reserve.hp;
 		hit('voltswitch', p, foe);
 		battle.actions.switchIn(reserve, 0); battle.actions.runSwitch(reserve);
-		assert.equal(reserve.hp - hp, Math.floor(reserve.maxhp / 8));
+		assert.equal(reserve.hp - hp, Math.min(200, Math.floor(reserve.maxhp / 4)));
 		assert(!battle.p1.slotConditions[0].rechargerelay);
 	});
 	it('Hover Cannon bypasses redirection above half HP and retains target immunities', () => {
-		const [p, , foe, other] = make('Hover Cannon', 'Vikavolt');
+		const [p, , foe, other] = make('Speed Boost', 'Vikavolt');
 		other.setAbility('Lightning Rod');
 		hit('thunderbolt', p, foe);
 		assert(foe.hp < foe.maxhp); assert.equal(other.boosts.spa, 0);

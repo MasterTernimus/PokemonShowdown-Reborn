@@ -75,16 +75,16 @@ describe('Warned move protection and Cold Logic contingency', () => {
 		}
 	});
 	for (const move of ['shadowball', 'tackle', 'bulletseed'])
-		it('Cold Logic retaliates once against ' + move + ' KO', () => {
+		it('Cold Logic does not retaliate against ' + move + ' KO', () => {
 			const [p, q] = setup('Metagross-Mega', 'Cold Logic', 'No Ability', move);
 			p.hp = 1;
 			const hp = q.hp;
 			battle.actions.useMove(move, q, { target: p });
 			assert.equal(p.hp, 0);
-			assert.equal(q.hp, hp - Math.floor(q.baseMaxhp / 4));
+			assert.equal(q.hp, hp);
 		});
 	for (const ability of ['Damp', 'Magic Guard'])
-		it(ability + ' prevents contingency damage', () => {
+		it(ability + ' sees no contingency damage', () => {
 			const [p, q] = setup('Metagross-Mega', 'Cold Logic', ability);
 			p.hp = 1;
 			const hp = q.hp;
@@ -92,13 +92,13 @@ describe('Warned move protection and Cold Logic contingency', () => {
 			assert.equal(p.hp, 0);
 			assert.equal(q.hp, hp);
 		});
-	it('Corrosive Mist retains the half-HP retaliation', () => {
+	it('Corrosive Mist cannot reactivate Cold Logic retaliation', () => {
 		const [p, q] = setup('Metagross-Mega', 'Cold Logic');
 		battle.field.terrain = 'corrosivemistterrain';
 		p.hp = 1;
 		const hp = q.hp;
 		battle.actions.useMove('shadowball', q, { target: p });
-		assert.equal(q.hp, hp - Math.floor(q.baseMaxhp / 2));
+		assert.equal(q.hp, hp);
 	});
 	it('ordinary Aftermath still needs contact; residual damage does not trigger Cold Logic', () => {
 		const [p, q] = setup('Mew', 'Aftermath');
@@ -120,7 +120,7 @@ describe('Warned move protection and Cold Logic contingency', () => {
 		assert.equal(q.hp, hp);
 	});
 	for (const format of ['gen9nofielddoublesbattle', 'gen9freeforall4pmistyfieldadrienn'])
-		it('only retaliates against the spread attacker in ' + format, () => {
+		it('does not retaliate against the spread attacker in ' + format, () => {
 			const mon = (species, ability) => ({ species, ability, moves: ['surf', 'splash'] });
 			const teams = [
 				[mon('Metagross-Mega', 'Cold Logic'), mon('Mew', 'No Ability')],
@@ -137,7 +137,7 @@ describe('Warned move protection and Cold Logic contingency', () => {
 			const hp = q.hp;
 			battle.actions.useMove('surf', q, { target: p });
 			assert.equal(p.hp, 0);
-			assert.equal(q.hp, hp - Math.floor(q.baseMaxhp / 4));
-			assert.equal(battle.log.filter(l => l.includes('executed its final contingency')).length, 1);
+			assert.equal(q.hp, hp);
+			assert.equal(battle.log.filter(l => l.includes('executed its final contingency')).length, 0);
 		});
 });

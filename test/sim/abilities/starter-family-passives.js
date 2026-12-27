@@ -88,10 +88,10 @@ describe('Starter family passives', () => {
 			battle = null;
 		}
 	});
-	it('names Fire Mane and Sand Rush in their composite display', () => {
+	it('shows Fire Mane and leaves Cactus Chorus standalone in their composite display', () => {
 		const { getAbilityDisplayComponents } = require('../../../dist/data/ability-display');
 		assert.deepEqual(getAbilityDisplayComponents('blazingmane'), ['flashfire']);
-		assert.deepEqual(getAbilityDisplayComponents('cactuschorus'), ['waterabsorb', 'sandrush']);
+		assert.deepEqual(getAbilityDisplayComponents('cactuschorus'), []);
 	});
 	it('covers the complete current final-starter inventory by original family, with no other grants', () => {
 		// Later Emboar-Ego cosmetics copy existing records; they do not expand the explicit starter registry.

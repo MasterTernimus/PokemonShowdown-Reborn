@@ -229,6 +229,7 @@ exports.stats = (id, fallback) =>
 		) :
 		fallback;
 exports.types = (id, fallback) =>
+	id === 'umbreonperfect' ? ['Dark', 'Ghost'] :
 	['alakazam', 'alakazamalt', 'alakazammega', 'alakazammegaalt'].includes(id) ? ['Psychic'] :
 	id === 'bellossom' ? ['Grass', 'Fire'] :
 	id === 'marshadow' ? ['Ghost', 'Fighting'] :

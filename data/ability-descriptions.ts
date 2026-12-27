@@ -380,7 +380,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'Transforms Druddigon; stronger Sp. Atk with HP cost in rain; contact paralysis; absorbs Electric.',
 	},
 	ascendance: {
-		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 1 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
+		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, its Attack and Special Attack are raised by 1 on entry. Eevee-Starter transforms into Divineon on entry.",
 		shortDesc:
 			'All attacks get STAB and bypass type immunities. Holy entry gives +1 Attack and Sp. Atk.',
 	},
@@ -1574,7 +1574,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Critical hits against poisoned foes or on corrosive fields.',
 	},
 	mirrorarmor: {
-		desc: 'Reflects stat drops back to their source. On entry, gains +1 Defense and Sp. Def on Fairy Tale or +1 evasion on Mirror Arena. Blocks opposing priority on Starlight Arena.',
+		desc: 'Reflects stat drops back to their source. On entry, gains +1 Defense and Sp. Def on Fairy Tale. Blocks opposing priority on Starlight Arena.',
 		shortDesc: 'Reflects stat drops back to their source.',
 	},
 	stormbell: {
@@ -2407,8 +2407,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Reveals strongest move; 25% less damage from it, otherwise 20%.',
 	},
 	coldlogic: {
-		desc: 'Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies.',
-		shortDesc: 'Forewarn + Aftermath; opposing accuracy-drop immunity; noncontact KO retaliation.',
+		desc: 'Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages.',
+		shortDesc: 'Forewarn and immunity to opposing accuracy drops.',
 	},
 	whitesmoke: {
 		desc: "Other Pokemon cannot lower its stat stages. Gains +1 Attack and Sp. Atk on Volcanic or Dragon's Den entry.",
@@ -2636,9 +2636,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 			'First enemy hit each turn heals 1/16 and raises Defense — heals 1/16 HP on turns when it does not attack.',
 	},
 	encorearia: {
-		desc: 'Doubles move secondary-effect chances and removes charging turns. Once per switch-in, successfully applying a move secondary effect creates Safeguard for 5 turns. A blocked secondary does not trigger this effect.',
-		shortDesc:
-			'Double secondary-effect chances; no charging turns — the first secondary effect each entry sets 5-turn Safeguard.',
+		shortDesc: 'Liquid Voice + Soundproof. Sparkling Aria becomes Tide Aria.',
+		desc: 'Sound moves gain 20% power and become Water, or Ice on Icy Field. Blocks incoming sound moves. Primarina turns Sparkling Aria into Tide Aria, an adaptive 95 BP attack that hits adjacent foes, cures their burns and has a 15% chance to lower Sp. Atk.',
 	},
 	peppersting: {
 		desc: "Prevents and cures sleep, blocks Yawn, and gives Dark and Ghost attacks 1.3x power. After using a Fire move, its first Grass attack to damage a foe each switch-in lowers that foe's Speed and Sp. Def by 1 stage.",
@@ -2704,14 +2703,14 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: '1.3x sound, spares allies, first hit clears drops; Aria heals adjacent allies 1/8.',
 	},
 	rechargerelay: {
-		desc: "Battery, including its Electric Terrain effect. Switching with Volt Switch restores 1/8 of the incoming teammate's max HP.",
+		desc: "Battery, including its Electric Terrain effect. Switching with Volt Switch or U-turn restores 1/4 of the incoming teammate's max HP.",
 		shortDesc:
-			"Battery, including its Electric Terrain effect. Switching with Volt Switch restores 1/8 of the incoming teammate's HP.",
+			"Battery, including its Electric Terrain effect. Switching with Volt Switch or U-turn restores 1/4 of the incoming teammate's HP.",
 	},
 	hovercannon: {
-		desc: 'Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Above half HP, damaging Electric moves cannot miss or be redirected. Type and ability immunities still apply.',
+		desc: 'Airborne: immune to Ground attacks, Spikes, Toxic Spikes, Sticky Web and Arena Trap unless grounded. Thousand Arrows can still hit. Above half HP, damaging Bug and Electric moves cannot miss or be redirected. Vikavolt upgrades Bug Buzz to Resonance Cannon. Type and ability immunities still apply.',
 		shortDesc:
-			'Airborne; immune to Ground attacks unless grounded — above half HP, Electric attacks cannot miss or be redirected.',
+			'Levitate. Above half HP, Bug and Electric attacks never miss or redirect. Upgrades Bug Buzz.',
 	},
 	twilightinstinct: {
 		desc: "The first opposing damaging HP hit each stay deals 0.75x damage. If an opponent damages it before it acts, it prepares +1 priority for its next normally zero-priority damaging move on the following turn. One charge, consumed on attempt even if it misses or is protected; expires at that following turn's end. Status and already-prioritized moves receive no boost.",
@@ -3483,11 +3482,6 @@ AbilityDescriptionOverrides.icebreaker = {
 	shortDesc: 'Hyper Cutter; Ice Hammer breaks Reflect before damage and keeps its Speed drop.',
 };
 
-AbilityDescriptionOverrides.cactuschorus = {
-	desc: "Water Absorb absorbs Water moves for 1/4 max HP and has its field healing. Sand Rush doubles Speed in sandstorm, Desert Field, and Ashen Beach, and prevents sandstorm damage. A successful Helping Hand also clears the recipient ally's confusion.",
-	shortDesc:
-		"Water Absorb + Sand Rush; successful Helping Hand clears the recipient ally's confusion.",
-};
 
 AbilityDescriptionOverrides.crushingvenom = {
 	desc: 'Full Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it.',
@@ -3600,8 +3594,8 @@ AbilityDescriptionOverrides.empress = {
 };
 
 AbilityDescriptionOverrides.coldlogic = {
-	desc: 'Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies.',
-	shortDesc: 'Forewarn + Aftermath; opposing accuracy-drop immunity; noncontact KO retaliation.',
+	desc: 'Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages.',
+	shortDesc: 'Forewarn and immunity to opposing accuracy drops.',
 };
 
 AbilityDescriptionOverrides.updraft = {
@@ -4363,9 +4357,8 @@ for (const [id, details] of Object.entries({
 // Approved Primarina description clarification; mechanics unchanged.
 Object.assign(AbilityDescriptionOverrides, {
 	encorearia: {
-		shortDesc:
-			'Serene Grace; first successful secondary after activation grants at least 5-turn Safeguard.',
-		desc: "Full local Serene Grace doubles secondary-effect chances, including chance-based self effects. The first successfully applied secondary effect after activation sets or refreshes the user's side's Safeguard to at least 5 turns, preserving longer durations. Blocked secondary effects do not trigger it. Reactivating the ability resets this allowance.",
+		shortDesc: 'Liquid Voice + Soundproof. Sparkling Aria becomes Tide Aria.',
+		desc: 'Sound moves gain 20% power and become Water, or Ice on Icy Field. Blocks incoming sound moves. Primarina turns Sparkling Aria into Tide Aria, an adaptive 95 BP attack that hits adjacent foes, cures their burns and has a 15% chance to lower Sp. Atk.',
 	},
 	marvelscale: {
 		shortDesc:
@@ -5084,7 +5077,7 @@ AbilityDescriptionOverrides.insight = {
 };
 AbilityDescriptionOverrides.coldlogic = {
 	shortDesc:
-		'Forewarn + Aftermath + Convergence; accuracy-drop protection and noncontact KO retaliation.',
+		'Tough Claws + Forewarn + Limitless.',
 	desc:
 		AbilityDescriptionOverrides.coldlogic.desc + ' ' + AbilityDescriptionOverrides.convergence.desc,
 };

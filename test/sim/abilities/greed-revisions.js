@@ -28,6 +28,100 @@ describe('Greed IF and the copy roster', () => {
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
 
+	it('upgrades personal credit without duplicating it or blocking either teamwork bonus', () => {
+		const [p, q, ally] = start([pig, hero], undefined, true);
+		revise(p);
+		hit(q, p, 'shadowball');
+		assert.equal(p.side.revisions.count, 2);
+		revise(p, 2);
+		assert.equal(p.side.revisions.count, 2);
+		const { revisionSwitch } = require('../../../dist/data/revisions');
+		ally.m.outgoingPath = 'brokensanctuary';
+		revisionSwitch(ally);
+		assert.equal(p.side.revisions.count, 3);
+		hit(p, q, 'tackle');
+		hit(ally, q, 'tackle');
+		assert.equal(p.side.revisions.count, 4);
+		assert(ally.volatiles.paradiseguard && p.volatiles.paradiseguard);
+	});
+	it('credits a noncontact physical hit and ignores crossing half on a neutral special hit', () => {
+		const [p, q] = start([bear]);
+		hit(q, p, 'earthquake');
+		assert.equal(p.side.revisions.count, 1);
+		battle.turn++;
+		p.hp = 801;
+		hit(q, p, 'watergun');
+		assert(p.hp < 800);
+		assert.equal(p.side.revisions.count, 1);
+	});
+	it('allows Ice Body to build once each turn as an alternative to the first Ice hit', () => {
+		const [p, q] = start([mon('Lapras', 'Frozen Devotion')]);
+		battle.field.setWeather('hail', p);
+		hit(p, q, 'icebeam');
+		battle.makeChoices('move splash', 'move splash');
+		assert.equal(p.side.revisions.count, 1);
+		battle.makeChoices('move splash', 'move splash');
+		assert.equal(p.side.revisions.count, 2);
+	});
+	for (const doubles of [false, true]) {
+		it('charges just one extra PP for the next opposing attack in ' + (doubles ? 'doubles' : 'singles'), () => {
+			const [p, q, ally] = start([hero, pig], [mon('Mew', 'No Ability', ['swift', 'splash']), mew], doubles);
+			revise(p, 5);
+			hit(p, q, 'tackle');
+			assert(p.volatiles.revisiontoll);
+			if (doubles) assert(ally.volatiles.revisiontoll);
+			battle.actions.runMove('splash', q, 0);
+			assert(p.volatiles.revisiontoll);
+			const pp = q.moveSlots[0].pp;
+			battle.actions.runMove('swift', q, 1);
+			assert.equal(q.moveSlots[0].pp, pp - 2);
+			assert(!p.volatiles.revisiontoll && !ally.volatiles.revisiontoll);
+			battle.turn++;
+			battle.actions.runMove('swift', q, 1);
+			assert.equal(q.moveSlots[0].pp, pp - 3);
+		});
+	}
+	it('keeps the shared PP charge on switching and spends it once through Protect', () => {
+		const [p, q, replacement] = start([hero, pig], [mon('Mew', 'No Ability', ['splash', 'doublehit'])]);
+		revise(p, 5);
+		hit(p, q, 'tackle');
+		battle.makeChoices('switch 2', 'move splash');
+		assert(replacement.volatiles.revisiontoll);
+		assert(!p.volatiles.revisiontoll);
+		replacement.addVolatile('protect', replacement);
+		const before = q.moveSlots[1].pp;
+		battle.actions.runMove('doublehit', q, 1);
+		assert.equal(q.moveSlots[1].pp, before - 2);
+		assert(!replacement.volatiles.revisiontoll);
+	});
+	it('keeps a single charge across successive payoffs and spends it once on a multihit', () => {
+		const [p, q] = start([pig], [mon('Mew', 'No Ability', ['doublehit'])]);
+		for (let i = 0; i < 2; i++) {
+			battle.turn++;
+			revise(p, 5);
+			hit(p, q, 'tackle');
+		}
+		const before = q.moveSlots[0].pp;
+		hit(q, p, 'doublehit');
+		hit(q, p, 'doublehit');
+		assert.equal(q.moveSlots[0].pp, before - 1);
+		assert(!p.volatiles.revisiontoll);
+	});
+	it('does not stack the cost with Pressure or use it against a nonmember', () => {
+		const [p, q, ally] = start([pig, mon('Mew', 'Pressure')], [mon('Mew', 'No Ability', ['swift', 'tackle']), mew], true);
+		revise(p, 5);
+		hit(p, q, 'tackle');
+		const pp = q.moveSlots[0].pp;
+		battle.actions.runMove('swift', q, 1);
+		assert.equal(q.moveSlots[0].pp, pp - 2);
+		assert(p.volatiles.revisiontoll);
+		ally.setAbility('No Ability');
+		hit(q, ally, 'tackle');
+		assert(p.volatiles.revisiontoll);
+		hit(q, p, 'tackle');
+		assert(!p.volatiles.revisiontoll);
+	});
+
 	it('keeps Escavalier’s three ordinary abilities and offers Hollow Hero as an event choice', () => {
 		assert.deepEqual(Dex.species.get('escavalier').abilities, {
 			0: 'Tough Claws', 1: 'Divine Favor', H: 'Lanceguard', S: 'Hollow Hero',
@@ -86,14 +180,15 @@ describe('Greed IF and the copy roster', () => {
 			assert.equal(p.side.revisions.count, 2);
 		});
 	}
-	it('Gothorita can earn Revisions in singles and heal a benched family member', () => {
+	it('Gothorita heals itself in singles and leaves the bench alone', () => {
 		const [p, foe, ally] = start([mon('Gothorita', 'Competitive'), hero]);
 		hit(foe, p, 'psychic');
 		assert.equal(p.hp, 1400);
 		battle.turn++;
 		hit(p, foe, 'shadowball');
 		assert.equal(p.side.revisions.count, 3);
-		assert.equal(ally.hp, 1200);
+		assert.equal(ally.hp, 1000);
+		assert.equal(p.hp, 1600);
 	});
 
 	it('identifies all Hollow Paradise paths, including the Empty Library composite', () => {
@@ -179,7 +274,7 @@ describe('Greed IF and the copy roster', () => {
 			assert.equal(p.boosts.accuracy, -1);
 		});
 		for (const user of [pig, mon('Meowstic-F-Mega', 'Alchemist Sight')]) {
-			it(user.ability + ' heals active members once plus the weakest ally on a Psychic payoff in ' + mode, () => {
+			it(user.ability + ' heals active members once without double recovery on a Psychic payoff in ' + mode, () => {
 				const [p, q, ally] = start([user, hero, bear, mew], undefined, doubles);
 				ally.hp = 200;
 				revise(p, 5);
@@ -393,7 +488,7 @@ describe('Greed IF and the copy roster', () => {
 		const [p, q] = start([mon('Sableye-Mega', 'Tome of Avarice')]);
 		hit(q, p, 'watergun');
 		assert(p.volatiles.revisionone);
-		assert(p.volatiles.forbiddenknowledgecharge);
+		assert(!p.volatiles.forbiddenknowledgecharge);
 		battle.turn++;
 		revise(p, 3);
 		q.boosts.def = 2;
@@ -646,7 +741,7 @@ describe('Greed IF and the copy roster', () => {
 	it('keeps Unconditional Love off Bisharp and Kecleon and gives Espeon the library', () => {
 		assert.deepEqual(Dex.species.get('Bisharp').abilities, { 0: 'Battle Armor', 1: 'Sharpness', H: 'Heavenly Restriction' });
 		assert.deepEqual(Dex.species.get('Kecleon').abilities, {
-			0: 'Shed Skin', 1: 'Adaptive Cycle', H: 'Mimicry',
+			0: 'Shed Skin', 1: 'Adaptive Cycle', H: 'Protean',
 		});
 		const [p, q] = start([mon('Espeon', 'Empty Library')]);
 		hit(q, p, 'shadowball');

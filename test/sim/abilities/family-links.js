@@ -112,9 +112,10 @@ describe('Family interaction battles', () => {
 		battle.fieldEvent('Residual');
 		assert.equal(p.hp, 1000);
 	});
-	it('Empty Library heals the weakest partner and only reads one offensive page per entry', () => {
-		const [p, q, a] = start([library, hero, armor]);
+	it('Empty Library heals the active partner and only reads one offensive page per entry', () => {
+		const [p, q, a] = start([library, hero, armor], undefined, true);
 		a.hp = 200;
+		p.side.pokemon[2].hp = 1;
 		hit(p, q, 'psychic');
 		assert.equal(a.hp, 400);
 		assert.equal(p.side.revisions.count, 1);

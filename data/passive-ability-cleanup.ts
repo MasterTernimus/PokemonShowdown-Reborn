@@ -79,6 +79,8 @@ for (const id of ['apexpredator', 'tyrantdomain', 'auroradomain']) {
 
 /** Shared packages retain the component for users without the matching species passive. */
 export const SharedPassiveComponents: { [id: string]: readonly string[] } = {
+	finalcut: ['superluck'],
+	idolslegacy: ['owntempo'],
 	thundergod: ['static'],
 	prismscale: ['friendguard'],
 	royalscales: ['marvelscale'],
@@ -357,8 +359,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	rechargerelay: {
 		passive: 'battery',
-		desc: "Switching with Volt Switch restores 1/8 of the incoming teammate's max HP.",
-		shortDesc: "Switching with Volt Switch restores 1/8 of the incoming teammate's max HP.",
+		desc: "Switching with Volt Switch or U-turn restores 1/4 of the incoming teammate's max HP.",
+		shortDesc: "Switching with Volt Switch or U-turn restores 1/4 of the incoming teammate's max HP.",
 	},
 	toxicspines: {
 		passive: 'merciless',

@@ -19,7 +19,9 @@ export function installWorldAxis(abilities: AbilityDataTable) {
 		rating: 4,
 		flags: {},
 		shortDesc: 'Starts Wonder Room. Successful split/swap moves charge the next attack: 1.5x power.',
-		desc: 'Starts Wonder Room on entry, including Mega Evolution, using its normal duration rules. An existing Wonder Room is not toggled off or refreshed. Successfully using Guard Split, Power Split, Guard Swap, Power Swap, Heart Swap, Speed Swap, Pain Split, Power Trick, or Power Shift charges the next damaging move to 1.5x power. Charges do not stack. The charge is spent when the attack is attempted, including misses and Protect; being unable to move preserves it. All hits and targets of that move receive the bonus. Fixed damage is unchanged. Two-turn attacks spend the charge on their attacking turn; delayed attacks retain the bonus in their queued attack. Switching out or losing the ability clears the charge; Baton Pass cannot transfer it.',
+		desc: 'Starts Wonder Room on entry without refreshing it. Guard Split, Power Split, Guard Swap, Power Swap, Heart Swap, Speed Swap, Pain Split, Power Trick or Power Shift charge the next attack to 1.5x on success. One charge only. Misses and Protect spend it. Switching or losing the ability clears it. ' +
+			'Relic Beam gives beams, pulses and bullets 30% more power. Special ones use Defense with +10% for each of the first two positive stages and +5% for each later stage (40% at +6). Screens last 6 turns (8 with Light Clay). Rapid Spin clears defensive drops.',
+		onModifySpA: abilities.relicbeam.onModifySpA,
 		onStart(pokemon) {
 			if (!this.field.getPseudoWeather('wonderroom')) {
 				this.add('-ability', pokemon, 'World Axis');
@@ -66,6 +68,7 @@ export function installWorldAxis(abilities: AbilityDataTable) {
 		},
 		onBasePowerPriority: 23,
 		onBasePower(basePower, source, target, move) {
+			abilities.relicbeam.onBasePower!.call(this, basePower, source, target, move);
 			if ((move as any).worldAxisCharged) return this.chainModify(1.5);
 		},
 		onEnd(pokemon) {

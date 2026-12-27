@@ -73,6 +73,7 @@ export function installDraftSupport(a: AbilityDataTable) {
 	a.relicbeam.onAfterMoveSecondarySelf = function (user, target, move) {
 		if (move.id === 'rapidspin' && user.hp) clearDrops(this, user, ['def', 'spd']);
 	};
+	a.worldaxis.onAfterMoveSecondarySelf = a.relicbeam.onAfterMoveSecondarySelf;
 	a.whiplash.onModifyMove = function (move) {
 		if (move.flags.tail || move.flags.tailmove) delete move.flags.contact;
 	};

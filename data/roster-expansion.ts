@@ -588,15 +588,8 @@ export function applyApprovedRosterAbilities(base: AbilityDataTable) {
 		},
 	});
 	add('encorearia', 'Encore Aria', {
-		...base.serenegrace,
-		onStart() {
-			this.effectState.used = false;
-		},
-		onAfterSuccessfulSecondary(source) {
-			if (this.effectState.used) return;
-			this.effectState.used = true;
-			screen(this, source, 'safeguard', 5);
-		},
+		...base.liquidvoice,
+		...base.soundproof,
 	});
 	add('peppersting', 'Pepper Sting', {
 		...base.insomnia,

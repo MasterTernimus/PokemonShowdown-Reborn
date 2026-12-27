@@ -10,8 +10,8 @@ export const VoiceSignatures: Record<string, typeof identity> = {
 	banette: identity, porygonz: identity, banettemega: { ...identity, ability: 'cursedmarionette' },
 	ariados: snipe, scolipede: snipe, scolipedeazzy: snipe,
 	ariadosmega: { ...snipe, ability: 'silkendecoy' },
-	scolipedemega: { ...snipe, ability: 'venombastion' },
-	scolipedemegaazzy: { ...snipe, ability: 'venombastion' },
+	scolipedemega: { ...snipe, ability: 'crimsonbastion' },
+	scolipedemegaazzy: { ...snipe, ability: 'crimsonbastion' },
 	mimikyu: identity, zoroarkhisui: identity, silvally: identity,
 	drapion: snipe, gliscor: snipe, gliscoralt: snipe,
 };
@@ -65,7 +65,12 @@ export const EchoSignatures = {
 	dusknoir: { base: 'megapunch', name: 'Road Roller', ability: 'theworld' },
 	spinda: { base: 'dizzypunch', name: 'Stumbling Fist', ability: 'drunkenmaster' },
 };
+const ruby = { base: 'dazzlinggleam', name: 'Rising Star', ability: 'idolslegacy' };
+const aqua = { base: 'psychic', name: 'Dead Reckoning', ability: 'blackenedresolve' };
 export const StarSignatures = {
+	primarina: ruby, primarinaalt: ruby, meowsticf: ruby, indeedeef: ruby, bellossom: ruby,
+	oricorio: ruby, oricoriopompom: ruby, oricoriopau: ruby, oricoriosensu: ruby,
+	slowking: aqua, meowstic: aqua, indeedee: aqua, inteleon: aqua, zoroark: aqua,
 	delcatty: idol, swanna: idol, altaria: idol, wigglytuff: idol,
 	persian: director, liepard: director, honchkrow: director, mightyena: director,
 	mightyenadeso: director, mightyenagrim: director,
@@ -143,11 +148,13 @@ export const PrideMoveText = {
 	roadroller: { name: 'Road Roller', shortDesc: 'Adaptive. In Stopped Time, 130 BP and lowers Defense by 1.' },
 	stumblingfist: { name: 'Stumbling Fist', shortDesc: 'Adaptive punch. 50% chance to confuse.' },
 	starlitlie: {
-		name: 'Starlit Lie', shortDesc: 'Adaptive sound. Confuses foes that gained stats this turn. White Star clears user’s stat drops.',
+		name: 'Starlit Lie', shortDesc: 'Adaptive sound. Clears the user’s negative stat stages on hit.',
 	},
 	curtainfall: {
-		name: 'Curtain Fall', shortDesc: 'Adaptive pulse. Clears the highest boosted stat on a Black Star hit.',
+		name: 'Curtain Fall', shortDesc: 'Adaptive pulse. Clears the target’s highest positive stat stage on hit.',
 	},
+	risingstar: { name: 'Rising Star', shortDesc: 'Adaptive. Hits both foes. Heals 1/8 HP on a KO, once per move.' },
+	deadreckoning: { name: 'Dead Reckoning', shortDesc: 'Adaptive. Lowers the higher offensive stat by one stage.' },
 	perfectsphere: {
 		name: sphere.name, shortDesc: 'Adaptive. Ignores screens and defensive boosts. Heals 1/8 HP on hit.',
 	},
@@ -294,11 +301,38 @@ export function installPrideMoves(moves: MoveDataTable) {
 	};
 	moves.starlitlie = {
 		...moves.alluringvoice, ...PrideMoveText.starlitlie, num: 34206, isNonstandard: 'Custom',
-		basePower: 90, flags: { ...moves.alluringvoice.flags, adaptivecategory: 1 },
+		basePower: 90, flags: { ...moves.alluringvoice.flags, adaptivecategory: 1 }, secondary: null,
+		onAfterHit(target, user) {
+			if (!Object.values(user.boosts).some(stage => stage < 0)) return;
+			for (const stat of Object.keys(user.boosts) as BoostID[]) {
+				if (user.boosts[stat] < 0) user.boosts[stat] = 0;
+			}
+			this.add('-clearnegativeboost', user, '[from] move: Starlit Lie');
+		},
 	};
 	moves.curtainfall = {
 		...moves.darkpulse, ...PrideMoveText.curtainfall, num: 34207, isNonstandard: 'Custom',
-		basePower: 90, flags: { ...moves.darkpulse.flags, adaptivecategory: 1 },
+		basePower: 90, flags: { ...moves.darkpulse.flags, adaptivecategory: 1 }, secondary: null,
+		onAfterHit(target) {
+			if (!target.hp) return;
+			const stat = (Object.keys(target.boosts) as BoostID[]).reduce((a, b) => target.boosts[a] >= target.boosts[b] ? a : b);
+			if (target.boosts[stat] <= 0) return;
+			target.boosts[stat] = 0;
+			this.add('-setboost', target, stat, 0, '[from] move: Curtain Fall');
+		},
+	};
+	moves.risingstar = {
+		...moves.dazzlinggleam, ...PrideMoveText.risingstar, num: 34281, isNonstandard: 'Custom',
+		basePower: 85, flags: { ...moves.dazzlinggleam.flags, adaptivecategory: 1 },
+	};
+	moves.deadreckoning = {
+		...moves.psychic, ...PrideMoveText.deadreckoning, num: 34282, isNonstandard: 'Custom',
+		basePower: 90, flags: { ...moves.psychic.flags, adaptivecategory: 1 }, secondary: null,
+		onAfterHit(target, user, move) {
+			if (!target.hp) return;
+			const physical = target.getStat('atk', false, true) >= target.getStat('spa', false, true);
+			this.boost(physical ? { atk: -1 } : { spa: -1 }, target, user, move);
+		},
 	};
 	moves.perfectsphere = {
 		...PrideMoveText.perfectsphere, num: 34201, isNonstandard: 'Custom', type: 'Steel', category: 'Special',

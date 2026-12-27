@@ -9,7 +9,7 @@ describe('Alola performance moves', () => {
 	const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
 	afterEach(() => battle?.destroy());
 	for (const [form, route] of Object.entries(AlolaSignatures)) {
-		it(form + ' converts only with the selected ability, retaining the original PP and move ID', () => {
+		it(form + ' converts with its matching ability or passive, retaining the original PP and move ID', () => {
 			battle = common.createBattle({ gameType: 'doubles' }, [
 				[{ species: form, ability: Dex.abilities.get(route.ability).name, moves: [route.base] }, filler],
 				[filler, filler],
@@ -28,12 +28,14 @@ describe('Alola performance moves', () => {
 			const move = battle.activeMove;
 			assert.equal(move.id, route.base);
 			assert.equal(move.name, route.name);
-			assert.equal(move.basePower, 95);
+			assert.equal(move.basePower, route.ability === 'hovercannon' ? 105 : 95);
 			assert(move.flags.adaptivecategory);
 			if (route.ability === 'encorearia') {
 				assert.equal(ally.hp, ally.maxhp);
 				assert(target.hp < target.maxhp && other.hp < other.maxhp);
-				assert.equal(move.secondaries[1].chance, 30);
+				assert.equal(move.secondaries[1].chance, 15);
+				assert(move.flags.sound);
+			} else if (route.ability === 'hovercannon') {
 				assert(move.flags.sound);
 			} else if (route.ability === 'ringmaster') {
 				assert(move.infiltrates && move.ignoreDefensive && move.flags.contact);
@@ -45,7 +47,7 @@ describe('Alola performance moves', () => {
 			}
 			battle.clearActiveMove();
 			user.setAbility('No Ability');
-			assert.equal(user.getMoves()[0].move, Dex.moves.get(route.base).name);
+			assert.equal(user.getMoves()[0].move, route.ability === 'hovercannon' ? route.name : Dex.moves.get(route.base).name);
 		});
 	}
 	it('keeps Wild Spirit at 10% with Poison Touch as the passive', () => {

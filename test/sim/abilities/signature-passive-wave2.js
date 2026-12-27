@@ -2,7 +2,7 @@
 'use strict';
 const assert = require('assert').strict, common = require('../../common');
 const { Dex } = require('../../../dist/sim');
-const grants = { vikavolt: 'rechargerelay', jellicent: 'waterabsorb', jellicentazzy: 'waterabsorb', pinsir: 'hypercutter', hariyama: 'thickfat', drednaw: 'lockjaw', mudsdale: 'stamina', seismitoad: 'mirechorus' };
+const grants = { vikavolt: 'hovercannon', jellicent: 'waterabsorb', jellicentazzy: 'waterabsorb', pinsir: 'hypercutter', hariyama: 'thickfat', drednaw: 'lockjaw', mudsdale: 'stamina', seismitoad: 'mirechorus' };
 let battle;
 function setup(species, ability = 'No Ability', doubles = false) {
 	const mon = (species = 'Mew', ability = 'No Ability') => ({ species, ability, moves: ['splash', 'voltswitch', 'uturn', 'forcepalm'] });
@@ -23,11 +23,17 @@ describe('Approved custom-only signature passives', () => {
 		assert.deepEqual(p.getPassives(), [passive]); assert(q.transformInto(p)); assert.deepEqual(q.getPassives(), [passive]);
 		q.formeChange('Mew', null, true); assert.deepEqual(q.getPassives(), ['synchronize']);
 	});
-	for (const ability of ['No Ability', 'Recharge Relay', 'Battery'])it('Recharge Relay heals one incoming teammate with ' + ability, () => {
-		const [p] = setup('Vikavolt', ability); const incoming = battle.p1.pokemon[1]; incoming.hp = 1000; p.addVolatile('gastroacid');
-		battle.makeChoices('move 2', 'move 1'); battle.makeChoices('switch 2', ''); assert.equal(battle.p1.active[0], incoming); assert.equal(incoming.hp, 1500);
+	for (const move of ['voltswitch', 'uturn']) it('Recharge Relay heals the replacement on ' + move, () => {
+		const [p] = setup('Vikavolt', 'Recharge Relay');
+		const incoming = battle.p1.pokemon[1];
+		incoming.hp = 1000;
+		p.moveSlots[1].id = move;
+		battle.makeChoices('move 2', 'move 1');
+		battle.makeChoices('switch 2', '');
+		assert.equal(battle.p1.active[0], incoming);
+		assert.equal(incoming.hp, 2000);
 	});
-	it('Recharge Relay has no Battery power and ordinary switching or U-turn gives no heal', () => {
+	it('Hover Cannon alone gives no Battery power or switch healing', () => {
 		const [p, q] = setup('Vikavolt', 'No Ability', true), ally = battle.p1.active[1];
 		for (const field of ['', 'electricterrain']) { battle.field.terrain = field; const move = Dex.getActiveMove('darkpulse'); assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100); assert.equal(battle.runEvent('BasePower', ally, q, move, 100), 100); }
 		battle.field.terrain = ''; const incoming = battle.p1.pokemon[2]; incoming.hp = 1000; battle.makeChoices('switch 3, move 1', 'move 1, move 1'); assert.equal(incoming.hp, 1000);
@@ -106,8 +112,8 @@ describe('Approved custom-only signature passives', () => {
 	it('nonrecipient copied signatures preserve their original primitive identities', () => {
 		const [p] = setup('Mew'); for (const [ability, component] of [['Recharge Relay', 'battery'], ['Undertow', 'waterabsorb'], ['Palm Mastery', 'thickfat'], ['Lockjaw', 'strongjaw'], ['Unyielding', 'innerfocus'], ['Mire Chorus', 'poisontouch']]) { p.setAbility(ability); assert(p.hasAbility(component), ability); }
 	});
-	it('native Battery remains selectable and supplies one self/ally power boost', () => {
-		const [p, q] = setup('Vikavolt', 'Battery', true), ally = battle.p1.active[1]; battle.field.terrain = 'electricterrain'; const move = Dex.getActiveMove('darkpulse');
+	it('Recharge Relay retains Battery and supplies one self/ally power boost', () => {
+		const [p, q] = setup('Vikavolt', 'Recharge Relay', true), ally = battle.p1.active[1]; battle.field.terrain = 'electricterrain'; const move = Dex.getActiveMove('darkpulse');
 		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 195); assert.equal(battle.runEvent('BasePower', ally, q, move, 100), 130);
 	});
 	it('native selected Water Absorb retains its single absorption heal', () => {

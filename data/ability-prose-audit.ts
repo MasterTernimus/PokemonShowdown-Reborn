@@ -474,8 +474,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Form changes at 1/2 HP.",
 	},
 	"simple": {
-		"desc": "When one of its stat stages is raised or lowered, the amount is doubled.",
-		"shortDesc": "When one of its stat stages is raised or lowered, the amount is doubled.",
+		"desc": "Doubles stat changes except positive field and Seed boosts or Z-Power.",
+		"shortDesc": "Doubles stat changes except positive field and Seed boosts or Z-Power.",
 	},
 	"slowstart": {
 		"desc": "On switch-in, its Attack is 0.65x and Speed is 0.5x for 3 turns, and its Defense is doubled. On Holy Field, the Attack and Speed drops are removed and its Defense is 1.5x instead.",
@@ -606,8 +606,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "It can only be damaged by supereffective moves and indirect damage.",
 	},
 	"zenmode": {
-		"desc": "If it is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
-		"shortDesc": "Zen at half HP or on matching fields. Galar heals 1/8 on its first low-HP transformation.",
+		"desc": "If it is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its max HP at the end of a turn. Unovan Darmanitan uses its higher offense for Fire and Psychic attacks in both forms. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its max HP and the matching field is not active, it changes back to Standard Mode.",
+		"shortDesc": "Zen at half HP or on matching fields. Unova adapts Fire and Psychic. Galar heals 1/8 once.",
 	},
 	"mountaineer": {
 		"desc": "On switch-in, it avoids all Rock-type attacks and Stealth Rock.",
@@ -691,8 +691,8 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "Technician + Prankster; Mimecraft screens total +1 priority.",
 	},
 	"fairyring": {
-		"desc": "Special Defense is multiplied by 1.3. Recovery from draining moves, Strength Sap, Leech Seed, Ingrain and Aqua Ring is multiplied by 1.3, stacking once with Big Root. Each turn, each major-statused opposing Pokemon loses 1/16 max HP and it drains the actual HP lost with its recovery bonus. Magic Guard prevents the residual loss; Liquid Ooze reverses draining recovery. Heal Block prevents recovery, not opposing residual damage. On genuine entry, applies ordinary Spotlight to one living adjacent ally until the end of the turn; does not repeat Illuminate's Spotlight.",
-		"shortDesc": "Sp. Def 1.3x; draining healing 1.3x; drains statused foes; entry Spotlights an ally.",
+		"desc": "Special Defense is multiplied by 1.3. Recovery from draining moves, Strength Sap, Leech Seed, Ingrain and Aqua Ring is multiplied by 1.3, stacking once with Big Root. Once per turn, drains 1/16 max HP from the first statused foe that can take damage. Healing uses actual HP lost with the recovery bonus. Magic Guard prevents the residual loss; Liquid Ooze reverses draining recovery. Heal Block prevents recovery, not opposing residual damage. On genuine entry, applies ordinary Spotlight to one living adjacent ally until the end of the turn; does not repeat Illuminate's Spotlight.",
+		"shortDesc": "Sp. Def 1.3x; draining healing 1.3x; drains one statused foe; entry Spotlights an ally.",
 	},
 	"crystalward": {
 		"desc": "Blocks opposing ball/bomb moves targeting it or adjacent active allies. Allied Pollen Puff still works. Protection ends if it leaves, faints or is suppressed; Mold Breaker and Ability Shield apply normally.",

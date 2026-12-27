@@ -220,8 +220,8 @@ export const SelectedAbilityDescriptions: Record<string, { shortDesc: string, de
 		desc: 'Doubles Speed in hail, snow or on Icy, Snowy Mountain and Cold Eclipse. Levitate makes it airborne and immune to Ground attacks and grounded hazards unless grounded. Its Ice-type attacks deal 1.2x damage against targets that are already burned, including Normal moves converted to Ice by its separate Refrigerate passive. Other move types and other target statuses receive no extra damage; this ability does not inflict burn.',
 	},
 	coldlogic: {
-		shortDesc: 'Forewarn + Aftermath; opposing accuracy-drop immunity; noncontact KO retaliation.',
-		desc: 'Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies.',
+		shortDesc: 'Forewarn and immunity to opposing accuracy drops.',
+		desc: 'Forewarn reveals a strongest opposing move and removes foe Illusions on entry. Takes 20% less move damage, or 25% less from the revealed move until switching out; these reductions do not stack, and OHKO moves are excluded from learned-move protection. A successful reveal on Psychic Terrain grants +2 Sp. Atk. Opponents cannot lower its accuracy stages.',
 	},
 	nighthunt: {
 		shortDesc: 'Intimidate + Illuminate.',

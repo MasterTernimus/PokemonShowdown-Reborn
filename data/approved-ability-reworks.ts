@@ -168,7 +168,8 @@ export function installApprovedReworks(abilities: AbilityDataTable) {
 		) {
 			const pending = source.m[key + 'Pending'] || [];
 			source.m[key + 'Pending'] = pending.filter((p: any) => p.move !== move);
-			if (source.m[key + 'Used'] || !source.hp || !source.isActive || !source.hasAbility(id)) return;
+			const seal = id === 'venombastion' ? 'barbedcharge' : id;
+			if (source.m[key + 'Used'] || !source.hp || !source.isActive || !source.hasAbility(seal)) return;
 			for (const event of pending) {
 				if (
 					event.move !== move ||
@@ -180,7 +181,7 @@ export function installApprovedReworks(abilities: AbilityDataTable) {
 				if (event.target.addVolatile('healblock', source, this.effect)) {
 					event.target.volatiles.healblock.duration = 2;
 					source.m[key + 'Used'] = true;
-					this.add('-activate', source, 'ability: ' + a[id].name);
+					this.add('-activate', source, 'ability: ' + source.getAbility().name);
 					break;
 				}
 			}

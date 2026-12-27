@@ -201,12 +201,6 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: 'Full Strong Jaw gives biting moves 1.5x power. Once per entry, its first damaging bite against a foe applies two-turn Heal Block after HP damage. A hit absorbed by Substitute spends the use without affecting its holder; misses, protection and immunity do not spend it.',
 		shortDesc: 'Strong Jaw; first damaging bite each entry applies two-turn Heal Block after damage.',
 	},
-	cactuschorus: {
-		name: 'Cactus Chorus',
-		desc: "Water Absorb absorbs Water moves for 1/4 max HP and has its field healing. Sand Rush doubles Speed in sandstorm, Desert Field, and Ashen Beach, and prevents sandstorm damage. A successful Helping Hand also clears the recipient ally's confusion.",
-		shortDesc:
-			"Water Absorb + Sand Rush; successful Helping Hand clears the recipient ally's confusion.",
-	},
 	icebreaker: {
 		name: 'Icebreaker',
 		desc: 'Full Hyper Cutter prevents other Pokemon from lowering its Attack. Ice Hammer removes opposing Reflect before damage, including through Substitute, but not on protection, a miss or immunity. Its Speed drop is unchanged.',
@@ -528,9 +522,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	adaptivecycle: {
 		name: 'Adaptive Cycle',
-		shortDesc:
-			'Learns to resist attacks and battlefield effects. Z-Moves grant no adaptation progress.',
-		desc: "Z-Moves grant no type or opponent analysis progress and cannot trigger countertyping. Cannot be suppressed by Neutralizing Gas, Gastro Acid or similar effects. Battle-long individual memory pauses while inactive or replaced. After surviving a whole opposing move, its type joins two active memories (oldest archived): active end turns grant 20/35/50% damage reduction. Observed opposing actions grant 1 analysis point per turn (2 with shared typing); 4 points unlock 50% incoming reduction, 1.5x outgoing damage, known harmful move/secondary immunity, interaction-specific negation of that individual's entire ability (including composites) and resistant countertyping. Damaging attacks from that foe are at least resisted; attacks against it bypass type immunities and are at least super effective. Stronger natural effectiveness is retained; completed defender adaptation wins if both have analyzed each other. Fixed-damage and OHKO moves retain their normal damage rules. Type/opponent reductions use the stronger only. Learns each foe's bypass or encountered defensive reduction at turn end. Two observed boosted turns counter positive combat/accuracy stages, not Speed. Status and named chip causes complete in two active end turns, curing/removing the learned condition. Each full field/weather completes in three: ignores personal penalties and incoming direct damage bonuses, retaining benefits, Auras and shared transformations. See the Adapted display for observed progress.",
+		shortDesc: 'Takes 25% less from its last two types hit. Survive 3 attacks from a foe to adapt to it.',
+		desc: 'Remembers the last two distinct attack types survived and takes 25% less damage from them. After surviving three attacks from the same foe, deals 20% more damage to it and changes type to resist its next attacks when possible. Counts each move once. Memory survives switching. Z-Moves cannot teach or trigger a type change.',
 	},
 	reservoir: {
 		name: 'Reservoir',
@@ -853,7 +846,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	ascendance: {
 		name: 'Ascendance',
-		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, this Pokemon's Attack and Special Attack are raised by 1 on entry. Eevee-Starter and Umbreon transform into Divineon on entry; Umbreon uses Umbreon-Perfect's appearance while retaining Umbreon's full movepool.",
+		desc: "All damaging moves get the same-type attack bonus once, including ??? moves, and bypass type immunities. On Holy Field, this Pokemon's Attack and Special Attack are raised by 1 on entry. Eevee-Starter transforms into Divineon on entry.",
 		shortDesc:
 			'All attacks get STAB and bypass type immunities. Holy entry gives +1 Attack and Sp. Atk.',
 	},
@@ -3599,7 +3592,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	simple: {
 		name: 'Simple',
-		shortDesc: "When one of this Pokemon's stat stages is raised or lowered, the amount is doubled.",
+		shortDesc: "Doubles stat changes except positive field and Seed boosts or Z-Power.",
 		gen7: {
 			desc: "When one of this Pokemon's stat stages is raised or lowered, the amount is doubled. This Ability does not affect stat stage increases received from Z-Power effects that happen before a Status Z-Move is used.",
 		},
@@ -4498,8 +4491,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	zenmode: {
 		name: 'Zen Mode',
-		desc: "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its maximum HP at the end of a turn. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its maximum HP and the matching field is not active, it changes back to Standard Mode.",
-		shortDesc: "Zen at half HP or on matching fields. Galar heals 1/8 on its first low-HP transformation.",
+		desc: "If this Pokemon is a Darmanitan or Galarian Darmanitan, it changes to Zen Mode if it has 1/2 or less of its maximum HP at the end of a turn. Unovan Darmanitan uses its higher offense for Fire and Psychic attacks in both forms. Galarian Darmanitan heals 1/8 max HP the first time low HP activates Zen Mode in a battle. Standard Darmanitan is also Zen Mode in Ashen Beach or Psychic Terrain. Galarian Darmanitan is also Zen Mode in Icy Terrain, Snowy Mountain, or Cold Eclipse. If Darmanitan's HP is above 1/2 of its maximum HP and the matching field is not active, it changes back to Standard Mode.",
+		shortDesc: "Zen at half HP or on matching fields. Unova adapts Fire and Psychic. Galar heals 1/8 once.",
 		gen7: {
 			desc: "If this Pokemon is a Darmanitan, it changes to Zen Mode if it has 1/2 or less of its maximum HP at the end of a turn. If Darmanitan's HP is above 1/2 of its maximum HP at the end of a turn, it changes back to Standard Mode.",
 		},
@@ -4722,7 +4715,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	coldlogic: {
 		name: 'Cold Logic',
-		desc: 'Prism Armor + Forewarn + Aftermath. Takes 20% less attack damage, or 40% less against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern. Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow; immune to hail on Cold Eclipse. Forewarn reveals a strongest opposing move and removes foe Illusions; that move deals 25% less damage until switching out, excluding OHKO moves. Uses the stronger Prism Armor or learned-move reduction, not both. Psychic Terrain grants 2 Sp. Atk on a successful reveal and 20% Forewarn protection against moves, including fixed damage; a Psychic aura alone does not qualify. An opposing move that knocks it out triggers Aftermath even without contact: the attacker loses 1/4 max HP, or 1/2 on Corrosive Mist. Damp prevents this, and indirect-damage protection applies.',
+		desc: 'Prism Armor + Forewarn + Aftermath. Takes 20% less attack damage, or 40% less against super-effective attacks or on Crystal Cavern and Dark Crystal Cavern. Defense and Sp. Def are 4/3x on Cold Eclipse, Dark Crystal Cavern and Rainbow; immune to hail on Cold Eclipse. Forewarn reveals a strongest opposing move and removes foe Illusions; that move deals 25% less damage until switching out, excluding OHKO moves. Uses the stronger Prism Armor or learned-move reduction, not both. Psychic Terrain grants 2 Sp. Atk on a successful reveal and 20% Forewarn protection against moves, including fixed damage; a Psychic aura alone does not qualify.',
 		shortDesc: 'Prism Armor + Forewarn + Aftermath; Aftermath also triggers on noncontact KOs.',
 	},
 	neutralization: {
@@ -5016,7 +5009,7 @@ const AbilitySelectorSummaries: { [id: string]: string } = {
 		'Recoil moves ignore defense boosts; surviving recoil gives +1 Defense once per turn.',
 	scorchsweep: 'Once per entry, recoil-move damage clears its side’s hazards.',
 	opensky: 'While itemless: immune to entry hazards; Flying moves make no contact.',
-	hovercannon: 'Levitate; above half HP, Electric attacks cannot miss or be redirected.',
+	hovercannon: 'Levitate; above half HP, Bug and Electric attacks cannot miss or be redirected. Vikavolt upgrades Bug Buzz to Resonance Cannon.',
 	keenhunt: 'Speed cannot be lowered by foes; Rock moves gain accuracy and crits vs. low-HP foes.',
 	bloodchallenge:
 		'First direct hit per entry deals 25% less damage; Counter also answers special hits.',
@@ -6115,11 +6108,9 @@ import { CraftText } from '../construction-light';
 Object.assign(AbilitiesText, CraftText);
 import { StarText } from '../twin-stars';
 Object.assign(AbilitiesText, StarText);
-import { RevisionText } from '../revisions';
+import { RevisionText, rules } from '../revisions';
 Object.assign(AbilitiesText, RevisionText);
-AbilitiesText.alchemistsight.desc = (AbilitiesText.alchemistsight.desc || '') +
-	' Empty Library absorbs a Psychic or Ghost attack once per entry for ¼ HP and 2 Hollow Paradise Revisions. ' +
-	'Perfect Outcome sets Lucky Chant and heals other members by ⅛ HP.';
+AbilitiesText.alchemistsight.desc = 'Competitive + Super Luck + Empty Library. Absorb Psychic or Ghost once per entry for ¼ HP and 2 Revisions. First Psychic or Ghost hit heals your ally or solo user ⅛. Perfect Outcome sets Lucky Chant.' + rules;
 import { EchoText } from '../echo-abilities';
 Object.assign(AbilitiesText, EchoText);
 import { VoiceText, voiceSummaries } from '../borrowed-voices';
@@ -6146,8 +6137,10 @@ Object.assign(AbilitiesText, techniqueText);
 AbilitiesText.reapersgrip.shortDesc = gripSummary;
 AbilitiesText.reapersgrip.desc = (AbilitiesText.reapersgrip.desc || '') + ' ' + techniqueText.cursedcollection.desc;
 
+import { insectText } from '../insect-abilities';
+Object.assign(AbilitiesText, insectText);
 for (const [id, part] of [
-	['cursedmarionette', 'patchworkheart'], ['venombastion', 'crimsonscorpion'],
+	['cursedmarionette', 'patchworkheart'], ['crimsonbastion', 'crimsonscorpion'],
 	['silkendecoy', 'crimsonscorpion'], ['phalanxform', 'divinefavor'],
 ] as const) {
 	const entry = AbilitiesText[id];
@@ -6217,3 +6210,6 @@ Object.assign(AbilitiesText, fossilText);
 
 import { reviewText } from '../battle-review-text';
 Object.assign(AbilitiesText, reviewText);
+
+import { specialistText } from '../field-specialists';
+Object.assign(AbilitiesText, specialistText);

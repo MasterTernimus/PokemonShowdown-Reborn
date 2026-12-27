@@ -243,7 +243,7 @@ describe('Approved field setter reductions', () => {
 		for (const id of ['cursedkeepsake', 'cursedmarionette'])
 			assert.equal(Dex.abilities.get(id).onFaint, undefined);
 		assert.equal(Dex.abilities.get('reapersgrip').onFaint, Dex.abilities.get('cursedbody').onFaint);
-		assert(Dex.abilities.get('reapersgrip').onSourceAfterFaint);
+		assert.equal(Dex.abilities.get('reapersgrip').onSourceAfterFaint, undefined);
 		assert(Dex.abilities.get('bewitchingmajesty').onAfterMove);
 	});
 });

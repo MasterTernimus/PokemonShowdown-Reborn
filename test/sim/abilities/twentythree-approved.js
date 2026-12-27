@@ -54,11 +54,11 @@ describe('Twenty-three selected families', () => {
 	});
 	it('has exact approved slots and all six Castform hidden slots without losing existing options', () => {
 		const slots = {
-			masquerain: { 0: 'Frightful Wings', 1: 'Scale Shelter', H: 'Storm Drain' },
+			masquerain: { 0: 'Frightful Wings', 1: 'Magic Guard', H: 'Silk Spinner' },
 			mrrime: { 0: 'Tap Tempo', 1: 'Curtain Call', H: 'Stage Sweep' },
 			cursola: { 0: 'Weak Armor', 1: 'Perish Body', H: 'Temporal Shift', S: 'Cursed Collection' },
 			crabominable: { 0: 'Hot Streak', 1: 'Iron Fist', H: 'Controlled Fury' },
-			maractus: { 0: 'Chlorophyll', 1: 'Iron Barbs', H: 'Solar Power' },
+			maractus: { 0: 'Solar Rush', 1: 'Oasis Thorns', H: 'Infiltrator' },
 			drapion: { 0: 'Battle Armor', 1: 'Crimson Scorpion', H: 'Crushing Venom', S: 'Aevian Toxin' },
 			electivire: { 0: 'Motor Drive', 1: 'Thunder God', H: 'Dynamo Heart' },
 			walrein: { 0: 'Rimebreaker', 1: 'Deep Chill', H: 'Accumulation' },
@@ -208,7 +208,7 @@ describe('Twenty-three selected families', () => {
 			1400
 		);
 	});
-	it('Cactus Chorus retains absorption and Sand Rush without curing Helping Hand recipients', () => {
+	it('Cactus Chorus allows incoming sound without curing Helping Hand recipients', () => {
 		const [p, t] = start('Cactus Chorus', 'Mew', 'doubles'),
 			a = p.allies()[0];
 		a.addVolatile('confusion');
@@ -217,11 +217,11 @@ describe('Twenty-three selected families', () => {
 		assert(a.volatiles.confusion);
 		assert(a.volatiles.helpinghand);
 		p.hp = 2000;
-		use(t, p, 'watergun');
-		assert.equal(p.hp, 3000);
-		assert(p.hasAbility('waterabsorb'));
+		use(t, p, 'hypervoice');
+		assert(p.hp < 2000);
+		assert(!p.hasAbility('soundproof'));
 		battle.field.setWeather('sandstorm', p);
-		assert.equal(battle.runEvent('ModifySpe', p, null, null, 1000), 2000);
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 1000), 1000);
 	});
 	for (const [ability, move, volatile, spent] of [
 		['Crushing Venom', 'bite', 'healblock', 'crushingvenomspent'],

@@ -60,10 +60,10 @@ describe('Curse', () => {
 		assert.equal(battle.p1.active[0].getMoveRequestData().moves[0].target, 'self');
 	});
 
-	it('lets passive Protean Kecleon select the second opposing slot in doubles', () => {
+	it('lets selected Protean Kecleon select the second opposing slot in doubles', () => {
 		const mon = (species, moves) => ({ species, moves });
 		battle = common.createBattle({ gameType: 'doubles' }, [
-			[mon('Kecleon', ['curse']), mon('Claydol', ['splash'])],
+			[{ ...mon('Kecleon', ['curse']), ability: 'Protean' }, mon('Claydol', ['splash'])],
 			[mon('Pelipper', ['splash']), mon('Archaludon', ['splash'])],
 		]);
 		const [user, ally] = battle.p1.active,

@@ -1,4 +1,3 @@
-import { adaptiveEnvironment } from './adaptive-cycle';
 /**
  * Simulator Field
  * Pokemon Showdown - http://pokemonshowdown.com/
@@ -525,7 +524,6 @@ export class Field {
 
 	/** Only type-wide bonuses shared with an Aura belong in the overlap calculation. */
 	baseAuraTypeBoost(move: ActiveMove, source: Pokemon, target: Pokemon) {
-		if (adaptiveEnvironment(target, 'fields')) return 1;
 		const type = move.type;
 		if (
 			type === 'Ice' &&
@@ -598,7 +596,7 @@ export class Field {
 			this.isTerrain('rainbowterrain')
 		)
 			multiplier = 1;
-		if (this.isAura('frozenaura') && !adaptiveEnvironment(target, 'fields')) {
+		if (this.isAura('frozenaura')) {
 			let shared = 1;
 			if (
 				['icyterrain', 'snowymountainterrain', 'coldeclipseterrain'].includes(this.terrain) &&
@@ -647,15 +645,12 @@ export class Field {
 		for (const [type, boost] of Object.entries(aura.typeMultipliers)) {
 			if (!types.includes(type)) continue;
 			if (this.isAura('riftaura') && type === 'Fairy') {
-				// Share the stronger Fairy penalty; Adaptive Cycle can ignore the base
-				// field's reduction, but the independent Aura still applies its own.
-				const basePenalty = adaptiveEnvironment(source, 'fields') ?
-					1 :
-					this.terrain === 'rifteclipseterrain' ?
+				// Share the stronger Fairy penalty with the Aura.
+				const basePenalty = this.terrain === 'rifteclipseterrain' ?
+					0.5 :
+					this.terrain === 'infernaleclipseterrain' && move.id !== 'spiritbreak' ?
 						0.5 :
-						this.terrain === 'infernaleclipseterrain' && move.id !== 'spiritbreak' ?
-							0.5 :
-							1;
+						1;
 				multiplier *= Math.min(basePenalty, boost) / basePenalty;
 				this.battle.add('-message', aura.typeMessage);
 				continue;

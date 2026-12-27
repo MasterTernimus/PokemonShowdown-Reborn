@@ -8030,7 +8030,7 @@ MovesText.pivotkick = { name: 'Pivot Kick', shortDesc: 'On a miss or Protect, av
 MovesText.greedgospel = {
 	name: 'Greed Gospel',
 	shortDesc: 'Always gets STAB. Can turn Ghost against a foe that damaged the user.',
-	desc: 'Always gets the same-type attack bonus. Starts as Rock. Against a foe that damaged the user since it switched in, it turns Ghost unless the foe resists or is immune to Ghost, or is weak to Rock.',
+	desc: 'Always gets the same-type attack bonus. Starts as Rock. Against a foe that damaged the user since it switched in, it turns Ghost unless the foe resists or is immune to Ghost, or is weak to Rock. With Tome of Avarice, drains up to 2 PP per recorded move once per entry.',
 };
 MovesText.craterburst = { name: 'Crater Burst', shortDesc: 'Hits adjacent foes. 30% chance to burn each target.' };
 MovesText.armorslam = { name: 'Armor Slam', shortDesc:

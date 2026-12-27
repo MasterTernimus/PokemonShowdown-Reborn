@@ -1,4 +1,3 @@
-import { adaptiveFieldMultiplier } from '../sim/adaptive-cycle';
 import type { TerrainData } from '../sim/dex-terrains';
 
 export const SnowyField: TerrainData = {
@@ -67,14 +66,14 @@ export const SnowyField: TerrainData = {
 		onBasePower(basePower, source, target, move) {
 			let modifier = 1;
 			const types = move.types || [move.type];
-			if (types.includes('Ice')) modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
-			if (types.includes('Fire')) modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
+			if (types.includes('Ice')) modifier *= 1.5;
+			if (types.includes('Fire')) modifier *= 0.5;
 			if (['powdersnow', 'chillingwater'].includes(move.id))
-				modifier *= adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 			if (['bleakwindstorm', 'razorwind', 'avalanche', 'icywind'].includes(move.id))
-				modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 			if (['scald', 'steameruption', 'hydrosteam'].includes(move.id))
-				modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 			return this.chainModify(modifier);
 		},
 		onAccuracy(accuracy, target, source, move) {

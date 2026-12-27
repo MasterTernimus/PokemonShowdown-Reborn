@@ -159,14 +159,10 @@ const points: Record<string, string[]> = {
 		teamwork,
 		'Your next neutral hit is super effective. Written Fate bypasses screens and Substitute on burned foes.',
 	],
-	perfectidol: [
-		'With both partners active, protect the whole side. Spent White Stars turn black with Final Cut.',
-		'Starlit Lie clears your stat drops.',
-	],
-	finalcut: [
-		'Perfect Idol shares the heal, even benched. Return one White Star per entry.',
-		'Curtain Fall clears the highest boosted stat.',
-	],
+	perfectidol: ['First sound hit creates White Star. Starlit Lie clears your stat drops.'],
+	finalcut: ['First foe boost or hit taken creates Black Star. Curtain Fall clears the highest boost.'],
+	idolslegacy: ['White Star on replacing a fallen ally or the first super-effective hit. Rising Star heals on KO.'],
+	blackenedresolve: ['Black Star on replacing a fallen ally or switching into damage. Dead Reckoning lowers the higher offense.'],
 	froststalker: [
 		'Each foe damaged adds one charge per move. Build two charges. The next damaging move triggers Feeding Frenzy.',
 	],

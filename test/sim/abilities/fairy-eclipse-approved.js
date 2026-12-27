@@ -74,6 +74,18 @@ describe('Fairy Ring approved passive', () => {
 		assert.equal(ally.hp, 1000);
 		assert.equal(q.side.active[1].hp, 1000);
 	});
+	it('drains one eligible foe per turn even with two statused targets', () => {
+		const [p, q] = setup();
+		const other = q.side.active[1];
+		q.status = other.status = 'brn';
+		p.hp = 100;
+		battle.runEvent('Residual', p);
+		assert.equal(q.hp + other.hp, 1938);
+		assert.equal(p.hp, 100 + battle.modify(62, 1.3));
+		q.setAbility('Magic Guard');
+		battle.runEvent('Residual', p);
+		assert.equal(other.hp, 938);
+	});
 	it('Magic Guard prevents loss and recovery', () => {
 		const [p, q] = setup();
 		p.hp = 100;

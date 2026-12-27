@@ -43,6 +43,7 @@ describe('Approved eleven dancer passives and Anchored Battery extension', () =>
 			if (expectedLearnset) delete expectedLearnset.seedflare;
 			if (expectedLearnset && old.id.startsWith('oricorio')) delete expectedLearnset.revivalblessing;
 			// The approved Invigorate-user grant adds a current-generation source.
+			if (old.id === 'oricorio') expectedLearnset.dazzlinggleam = ['9M'];
 			if (old.id === 'lilliganthisui') expectedLearnset.safeguard = ['9M'];
 			if (expectedLearnset?.mudslap) {
 				expectedLearnset.mudbarrage = expectedLearnset.mudslap;

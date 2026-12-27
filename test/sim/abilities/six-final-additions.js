@@ -67,7 +67,7 @@ describe('Six additions to the approved 28-family batch', () => {
 		);
 		assert.deepEqual(Dex.species.get('slowking').abilities, {
 			0: 'Neutralization',
-			1: 'Measured Counsel',
+			1: 'Blackened Resolve',
 			H: 'Regenerator',
 		});
 		assert.equal(Dex.species.get('slowkinggalar').abilities.S, "Witch's Counsel");
@@ -99,7 +99,7 @@ describe('Six additions to the approved 28-family batch', () => {
 		battle.field.terrain = '';
 		assert.equal(battle.runEvent('Damage', p, t, m, 1000), 800);
 	});
-	it('Cold Logic retains Tough Claws, Forewarn warning and Aftermath', () => {
+	it('Cold Logic keeps Tough Claws and Forewarn without Aftermath', () => {
 		const [p, t] = start('Cold Logic');
 		const m = battle.dex.getActiveMove('tackle');
 		p.getMoveHitData(m).typeMod = 0;
@@ -113,7 +113,7 @@ describe('Six additions to the approved 28-family batch', () => {
 		p.hp = 1;
 		const hp = t.hp;
 		use(t, p, 'tackle');
-		assert.equal(t.hp, hp - t.maxhp / 4);
+		assert.equal(t.hp, hp);
 	});
 	for (const mode of ['singles', 'doubles', 'ffa', 'multi'])
 		it('Updraft uses exactly one recipient in ' + mode, () => {
@@ -215,7 +215,7 @@ describe('Six additions to the approved 28-family batch', () => {
 		assert.equal(a.hp, 2500);
 	});
 	it('Measured Counsel cleans negative SpA only on newly scheduled Future Sight, preserving positives and Own Tempo', () => {
-		const [p, t] = start('Measured Counsel', 'Slowking');
+		const [p, t] = start('Blackened Resolve', 'Slowking');
 		p.boosts.spa = -2;
 		use(p, t, 'futuresight');
 		assert.equal(p.boosts.spa, 0);
@@ -232,7 +232,7 @@ describe('Six additions to the approved 28-family batch', () => {
 		assert.equal(p.boosts.atk, 0);
 	});
 	it('Measured Counsel is disabled by suppression and does not cleanse from other moves', () => {
-		const [p, t] = start('Measured Counsel', 'Slowking');
+		const [p, t] = start('Measured Counsel', 'Mew');
 		p.boosts.spa = -2;
 		use(p, t, 'psychic');
 		assert.equal(p.boosts.spa, -2);

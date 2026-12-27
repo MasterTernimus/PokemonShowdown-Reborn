@@ -21,9 +21,9 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 	},
 	reapersgrip: {
 		shortDesc:
-			'Misaligned Stars. Haunted Aura. Ghost hits drain 25%. Ghost KOs can set Haunted.',
+			'Misaligned Stars. Haunted Aura. Ghost hits drain 25%.',
 		desc: misalignedStarsEffect +
-			' Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. A direct Ghost KO while it survives and Haunted Aura remains attempts to convert the field to Haunted for 5 turns, consuming the Aura only on success. Respects field locks; cannot extend existing Haunted. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.',
+			' Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.',
 	},
 	bewitchingmajesty: {
 		shortDesc: 'Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.',
@@ -180,15 +180,7 @@ export function installAuditReworks(a: AbilityDataTable) {
 			if (damage > 0 && source.hp && !source.isAlly(target) && this.movehasType(move, 'Ghost'))
 				this.heal(damage / 4, source, target, 'drain');
 		},
-		onSourceAfterFaint(length, target, source, effect) {
-			if (
-				effect?.effectType === 'Move' &&
-				effect.category !== 'Status' &&
-				!source.isAlly(target) &&
-				this.movehasType(effect, 'Ghost')
-			)
-				convert(this, source, 'reapersgrip', 'hauntedaura', 'hauntedterrain');
-		},
+
 	};
 	a.mourningmist = {
 		name: 'Mourning Mist', num: 47633, rating: 3.5, flags: { breakable: 1 },

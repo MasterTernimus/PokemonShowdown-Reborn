@@ -1,6 +1,5 @@
 import { yangMessage, type YangMove } from './yang-field-bonuses';
 import { announceYangImpact } from './yang-field-context';
-import { adaptiveFieldMultiplier } from '../sim/adaptive-cycle';
 import { signatureMoveText } from './signature-move-summaries';
 import { isMountainWindField } from './mountain-wind';
 function adaptiveCategory(move: ActiveMove, source: Pokemon) {
@@ -123,7 +122,7 @@ export const YangSignatureMovesB: MoveDataTable = {
 		flags: hitFlags,
 		onBasePower(basePower, source, target) {
 			if (this.field.isTerrain('glitchterrain'))
-				return this.chainModify(adaptiveFieldMultiplier(this, source, target, 1.3));
+				return this.chainModify(1.3);
 		},
 		onHit(target, source, move) {
 			if (!target.isAlly(source) && hasHPDamage(target, move))

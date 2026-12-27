@@ -1,4 +1,3 @@
-import { adaptiveIgnoresAbility } from '../sim/adaptive-cycle';
 import { AbilityComponents } from './ability-components';
 import { removeSpikesLayer } from './dune-carver';
 import type { AbilityData, AbilityDataTable } from '../sim/dex-abilities';
@@ -95,7 +94,6 @@ export function reduceGraveHungerHealing(
 		if (
 			!foe.hp ||
 			!foe.isActive ||
-			adaptiveIgnoresAbility(target, foe) ||
 			!foe.hasAbility('gravehunger')
 		)
 			continue;

@@ -54,7 +54,7 @@ describe('Adaptive Pledge categories', () => {
 				});
 				assert(seen.includes(category));
 			});
-	it('preserves every existing Pledge callback outside category selection', () => {
+	it('preserves every existing Pledge callback except category selection and the retired field bypass', () => {
 		const fs = require('fs'),
 			before = require('../../../artifacts/adaptive-pledges/before.json'),
 			s = fs.readFileSync('data/moves.ts', 'utf8').replace(/\r\n/g, '\n');
@@ -68,7 +68,7 @@ describe('Adaptive Pledge categories', () => {
 						'\t\tonModifyMove(move, pokemon) {\n\t\t\tuseHigherOffensiveStat(pokemon, move);\n\t\t},\n',
 						''
 					),
-				old
+				old.replace("\t\t\tif (adaptiveEnvironment(target, 'fields')) return;\n", '')
 			);
 		}
 	});

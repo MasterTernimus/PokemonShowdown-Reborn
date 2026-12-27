@@ -5,45 +5,37 @@ import { clearEntryHazards, entryHazards } from './dune-carver';
 
 import { markHunt, role, showSmile } from './family-links';
 
-export const rules = ' Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and Defense boosts. Active members heal ¼ and clear drops.';
+export const rules = ' Hollow Paradise • 3 blocks drops and cuts damage 10%. At 5, +25% through screens and defense boosts. Active members heal ¼ and clear drops. Next enemy attack on a member costs +1 PP once.';
 export const RevisionText = {
 	endlesspursuit: {
 		name: 'Endless Pursuit', shortDesc: 'Sturdy saves and successful counters earn 2 Revisions.',
-		desc: 'Sturdy saves and counters give 2 Revisions. ' +
-			'Counter returns 1.5× the last foe’s damage this turn. Mirror Coat returns twice the last hit. Perfect Outcome saves you once.' + rules,
+		desc: 'Includes Misaligned Stars against repeated attacks. Sturdy saves and counters earn 2 Revisions. Counter returns 1.5× damage and Mirror Coat 2×. Perfect Outcome grants one extra survival per battle.' + rules,
 	},
 	hollowhero: {
 		name: 'Hollow Hero', shortDesc: 'Inner Focus. Strike back to clear offensive drops. Fallen Hollow Paradise allies grant priority.',
-		desc: 'Inner Focus. Once per entry, strike back to clear offensive drops and earn 1 Revision. ' +
-			'Each lost member grants one such hit at +1 priority. Perfect Outcome clears all drops and raises your higher offense.' + rules,
+		desc: 'Inner Focus. Strike back once per entry to clear offensive drops and earn 1 Revision. Each fallen member grants one +1 priority attack. Perfect Outcome raises your higher offense.' + rules,
 	},
 	frozendevotion: {
 		name: 'Frozen Devotion', shortDesc: 'Ice Body. Your first Ice hit weakens the foe and shields you.',
-		desc: 'Ice Body. Your first Ice hit weakens the foe and shields you. ' +
-			'Once per entry, lower the foe’s higher offense and take 25% less from the next hit. Ice hits and hail recovery can earn Revisions. Perfect Outcome sets Aurora Veil for 4 turns.' + rules,
+		desc: 'Ice Body. First Ice hit per entry lowers the higher offense and guards the next hit by 25%. Revisions build once per turn from that hit or hail healing. Perfect Outcome sets 4-turn Aurora Veil.' + rules,
 	},
 	emptylibrary: {
 		name: 'Empty Library', shortDesc: 'Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions.',
-		desc: 'Telepathy. Absorb one Psychic or Ghost attack per entry for ¼ HP and 2 Revisions. ' +
-			'Absorbing shields a partner on another path. Your first Psychic or Ghost hit heals the weakest teammate in the family by ⅛. Perfect Outcome sets Lucky Chant.' + rules,
+		desc: 'Telepathy. Once per entry, absorb Psychic or Ghost for ¼ HP, 2 Revisions and a partner guard. First Psychic or Ghost hit heals your ally or solo user ⅛. Perfect Outcome sets Lucky Chant.' + rules,
 	},
 	brokensanctuary: {
 		name: 'Broken Sanctuary', shortDesc: 'Battle Armor. Below half HP, take 20% less physical damage.',
-		desc: 'Battle Armor. Below half HP, take 20% less physical damage. ' +
-			'+1 Revision on entering hazards. Contact or dropping below half earns 1 per turn, 2 for a blocked crit. ' +
-			'At 5 Hollow Paradise Revisions, hit 25% harder through screens and defensive boosts, clear hazards and set Mist. ' +
-			'Active allies and user take 25% less from the next attack within 2 turns.',
+		desc: 'Battle Armor. Below half HP, take 20% less physical damage. Hazards on entry or physical hits earn 1, blocked crits 2. Perfect Outcome clears hazards, sets Mist and guards each ally once for 25%.' + rules,
 	},
 	witchscounsel: {
 		name: "Witch's Counsel", shortDesc: 'Forewarn. Survive the predicted move to heal the family by ⅛ HP.',
-		desc: 'Forewarn. Survive the predicted move to heal the family by ⅛ HP. ' +
-			'Revealing the move earns a Revision. Surviving it earns another once per entry. Perfect Outcome cures the family, clears active allies’ stat drops and sets Safeguard.' + rules,
+		desc: 'Forewarn. Reveal and survive the predicted move for 1 Revision each. Surviving heals members ⅛ once per entry. Perfect Outcome cures family status and sets Safeguard.' + rules,
 	},
 };
 const paths: Record<string, string> = { tomeofavarice: 'tomeofavarice', alchemistsight: 'emptylibrary' };
 for (const key of Object.keys(RevisionText)) paths[key] = key;
 type History = {
-	rewrite?: boolean, starlight?: boolean, warning?: ID,
+	toll?: boolean, rewrite?: boolean, starlight?: boolean, warning?: ID,
 	count: number, swapTurn?: number, tomeTurn?: number, pairTurn?: number,
 };
 type RevisionMove = ActiveMove & {
@@ -78,6 +70,7 @@ badge('revisiontwo', 'Revision Two');
 badge('revisionthree', 'Revision Three');
 badge('revisionfour', 'Revision Four');
 badge('perfectoutcome', 'Perfect Outcome');
+badge('revisiontoll', 'Revision Toll');
 badge('paradiseguard', 'Paradise Guard');
 RevisionConditions.paradiseguard.onSourceModifyDamage = function (damage, source, target, move) {
 	if (source.isAlly(target) || !path(target)) return;
@@ -111,7 +104,12 @@ RevisionConditions.sanctuaryguard.onAnyAfterAttackResolved = function (user, tar
 	if (move && move === this.effectState.attack) this.effectState.target.removeVolatile('sanctuaryguard');
 };
 
-function display(p: Pokemon, count: number) {
+function display(p: Pokemon, count: number, leaving = false) {
+	if (!leaving && history(p.side).toll && path(p)) {
+		if (!p.volatiles.revisiontoll) p.addVolatile('revisiontoll', p);
+	} else if (p.volatiles.revisiontoll) {
+		p.removeVolatile('revisiontoll');
+	}
 	for (const id of stages.slice(1)) {
 		if (id === stages[count]) {
 			if (!p.volatiles[id]) p.addVolatile(id, p);
@@ -125,6 +123,20 @@ function setCount(side: Side, n: number) {
 	for (const p of side.active) {
 		if (p?.hp && path(p)) display(p, count);
 	}
+}
+
+// Evaluate once after redirection and ordinary Pressure, even for a spread attack.
+export function spendRevisionToll(source: Pokemon, targets: Pokemon[], move: ActiveMove) {
+	if (move.category === 'Status' || move.id === 'struggle') return false;
+	const target = targets.find(p => !source.isAlly(p) && p.hp && (p.side as Side & { revisions?: History }).revisions?.toll && path(p));
+	if (!target) return false;
+	const bank = history(target.side);
+	bank.toll = false;
+	for (const p of target.side.active) {
+		if (p?.volatiles.revisiontoll) p.removeVolatile('revisiontoll');
+	}
+	source.battle.add('-message', 'Perfect Outcome made ' + move.name + ' cost 1 extra PP!');
+	return true;
 }
 
 function restore(p: Pokemon, user: Pokemon, fraction: number) {
@@ -146,9 +158,11 @@ function earn(p: Pokemon, amount: number) {
 }
 export function revise(p: Pokemon, amount = 1) {
 	if (!p.hp || !path(p)) return;
-	if (history(p.side).count >= 5 || p.m.revisionTurn === p.battle.turn) return;
+	const credited = p.m.revisionTurn === p.battle.turn ? p.m.revisionCredit || 0 : 0;
+	if (history(p.side).count >= 5 || amount <= credited) return;
 	p.m.revisionTurn = p.battle.turn;
-	earn(p, amount);
+	p.m.revisionCredit = amount;
+	earn(p, amount - credited);
 }
 export function interruptRevisions(side: Side) {
 	if (history(side).count) setCount(side, history(side).count - 1);
@@ -229,6 +243,7 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 	move.fulfilled = true;
 	const battle = user.battle;
 	const rewrite = battle.field.isTerrain('newworldterrain') && !history(user.side).rewrite;
+	history(user.side).toll = true;
 	setCount(user.side, rewrite ? 3 : 2);
 	if (rewrite) {
 		history(user.side).rewrite = true;
@@ -274,7 +289,6 @@ function outcome(user: Pokemon, target: Pokemon, move: RevisionMove) {
 	case 'witchscounsel':
 		user.side.addSideCondition('safeguard', user, user.getAbility());
 		for (const p of family(user)) if (p.status) p.cureStatus();
-		for (const ally of user.alliesAndSelf()) clearDrops(ally);
 		break;
 	case 'brokensanctuary':
 		clearEntryHazards(battle, user, 'ability: Broken Sanctuary');
@@ -298,7 +312,7 @@ function addPath(ability: AbilityDataTable[ID]) {
 	};
 	ability.onEnd = function (user) {
 		prior.onEnd?.call(this, user);
-		display(user, 0);
+		display(user, 0, true);
 	};
 	ability.onModifyMove = function (move: RevisionMove, user, target) {
 		prior.onModifyMove?.call(this, move, user, target);
@@ -359,22 +373,12 @@ function addPath(ability: AbilityDataTable[ID]) {
 		const sanctuary = user.ability === 'brokensanctuary';
 		const weakness = user.getMoveHitData(move).typeMod > 0;
 		const blockedCrit = sanctuary && move.savedCrit?.includes(user);
-		if (weakness || blockedCrit || move.lastWish || (sanctuary && (this.checkMoveMakesContact(move, source, user) ||
-			(user.hp * 2 < user.maxhp && (user.hp + damage) * 2 >= user.maxhp)))) {
+		if (weakness || blockedCrit || move.lastWish || (sanctuary && move.category === 'Physical')) {
 			const bank = history(user.side);
 			const star = weakness && !bank.starlight && bank.count < 5 &&
-				user.m.revisionTurn !== this.turn && this.field.isTerrain('starlightarenaterrain');
+				(user.m.revisionTurn !== this.turn || user.m.revisionCredit < 2) && this.field.isTerrain('starlightarenaterrain');
 			if (star) bank.starlight = true;
-			// A later blocked crit upgrades this turn's single credit, even on a multi-hit move.
-			if (blockedCrit && user.m.sanctuaryContactTurn === this.turn) {
-				delete user.m.sanctuaryContactTurn;
-				earn(user, 1);
-			} else {
-				if (sanctuary && !blockedCrit && !star && user.m.revisionTurn !== this.turn && bank.count < 5) {
-					user.m.sanctuaryContactTurn = this.turn;
-				}
-				revise(user, star || blockedCrit ? 2 : 1);
-			}
+			revise(user, star || blockedCrit ? 2 : 1);
 		}
 		if (user.ability === 'witchscounsel' && user.m.counselEntry !== user.m.ultraRivalryEntryToken &&
 			protectsWarnedMove(user, source, effect)) {
@@ -395,18 +399,15 @@ function addPath(ability: AbilityDataTable[ID]) {
 			revise(user);
 			// Perfect Outcome replaces the first-hit heal with active family recovery.
 			if (!move.perfect) {
-				const ally = family(user).filter(p => p !== user && p.hp < p.maxhp)
-					.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0];
-				if (ally) restore(ally, user, 8);
+				const ally = user.allies().find(p => p.hp);
+				restore(ally || user, user, 8);
 			}
 		}
 		const answer = kind === 'hollowhero' && user.m.heroHit === user.m.ultraRivalryEntryToken &&
 			user.m.heroSpent !== user.m.ultraRivalryEntryToken;
 		if (answer) user.m.heroSpent = user.m.ultraRivalryEntryToken;
-		if (answer || move.avenging) revise(user);
-		outcome(user, foe, move);
-		partnerPlan(user, foe);
 		if ((answer || move.avenging) && !move.avenged) {
+			revise(user);
 			move.avenged = true;
 			for (const stat of ['atk', 'spa'] as const) {
 				if (user.boosts[stat] >= 0) continue;
@@ -414,6 +415,8 @@ function addPath(ability: AbilityDataTable[ID]) {
 				this.add('-setboost', user, stat, 0, '[from] ability: Hollow Hero');
 			}
 		}
+		outcome(user, foe, move);
+		partnerPlan(user, foe);
 		if (user.ability === 'frozendevotion' && move.type === 'Ice' &&
 			user.m.frostEntry !== user.m.ultraRivalryEntryToken) {
 			user.m.frostEntry = user.m.ultraRivalryEntryToken;
@@ -455,9 +458,7 @@ export function installRevisions(a: AbilityDataTable) {
 		...a.icebody, ...RevisionText.frozendevotion, num: 34210, rating: 4,
 		onHeal(amount, user, source, effect) {
 			if (!amount || !['icebody', 'frozendevotion'].includes(effect?.id) || !this.field.isWeather('hail') ||
-				this.activeMove ||
-				user.m.hailEntry === user.m.ultraRivalryEntryToken) return;
-			user.m.hailEntry = user.m.ultraRivalryEntryToken;
+				this.activeMove) return;
 			revise(user);
 		},
 	};
@@ -506,6 +507,7 @@ export function installRevisions(a: AbilityDataTable) {
 			amount < p.hp || effect?.effectType !== 'Move') return;
 		p.m.greedSaved = true;
 		p.m.revisionTurn = this.turn;
+		p.m.revisionCredit = 2;
 		setCount(p.side, 0);
 		this.add('-activate', p, 'ability: Tome of Avarice');
 		const hp = Math.max(1, Math.floor(p.maxhp / 4));

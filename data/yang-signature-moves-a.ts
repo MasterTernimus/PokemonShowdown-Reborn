@@ -1,5 +1,4 @@
 import { yangMessage, type YangMove } from './yang-field-bonuses';
-import { adaptiveFieldMultiplier } from '../sim/adaptive-cycle';
 import type { MoveDataTable } from '../sim/dex-moves';
 import { signatureMoveText } from './signature-move-summaries';
 
@@ -107,7 +106,7 @@ export const YangSignatureMovesA: MoveDataTable = {
 		multihit: 2,
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('desertterrain'))
-				return this.chainModify(adaptiveFieldMultiplier(this, source, target, 1.5));
+				return this.chainModify(1.5);
 		},
 		onAfterHit(target, source, move) {
 			const state = move as ActiveMove & { cactiSpikesSet?: boolean };
@@ -150,7 +149,7 @@ export const YangSignatureMovesA: MoveDataTable = {
 		volatileStatus: 'corrosivestrike',
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('corrosiveterrain'))
-				return this.chainModify(adaptiveFieldMultiplier(this, source, target, 1.5));
+				return this.chainModify(1.5);
 		},
 		condition: {
 			noCopy: true,
@@ -200,7 +199,7 @@ export const YangSignatureMovesA: MoveDataTable = {
 		flags,
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrainOrAura('rainbowterrain'))
-				return this.chainModify(adaptiveFieldMultiplier(this, source, target, 1.5));
+				return this.chainModify(1.5);
 		},
 		onHit(target, source, move) {
 			if ((target.getMoveHitData(move).damage || 0) > 0)
@@ -247,7 +246,7 @@ export const YangSignatureMovesA: MoveDataTable = {
 		critModifier: 2,
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('ashenbeachterrain'))
-				return this.chainModify(adaptiveFieldMultiplier(this, source, target, 1.3));
+				return this.chainModify(1.3);
 		},
 	},
 	gunkrock: {
@@ -263,7 +262,7 @@ export const YangSignatureMovesA: MoveDataTable = {
 		flags: { ...flags, sound: 1 },
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('wastelandterrain'))
-				return this.chainModify(adaptiveFieldMultiplier(this, source, target, 1.5));
+				return this.chainModify(1.5);
 		},
 		secondary: {
 			chance: 30,
@@ -349,7 +348,7 @@ export const YangSignatureMovesA: MoveDataTable = {
 		},
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('darkcrystalcavernterrain'))
-				return this.chainModify(adaptiveFieldMultiplier(this, source, target, 1.5));
+				return this.chainModify(1.5);
 		},
 		onAfterHit(target, source, move) {
 			if ((target.getMoveHitData(move).damage || 0) <= 0) return;

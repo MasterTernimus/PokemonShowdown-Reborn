@@ -200,6 +200,12 @@ describe('Empoleon Mega split', () => {
 		assert.equal(move.secondaries.filter(s => s.status === 'frz').length, 1);
 		assert.equal(move.secondaries.find(s => s.status === 'frz').chance, 30);
 	});
+	it('does not check a frozen recoil condition for a critical hit', () => {
+		const [p] = setup();
+		p.status = 'frz';
+		battle.damage(10, p, p, battle.dex.conditions.get('mindblown'), true);
+		assert.equal(p.status, 'frz');
+	});
 	it('crits an existing frostbite and thaws after damage without refreezing', () => {
 		const [p, q] = setup();
 		q.setStatus('frz', p);

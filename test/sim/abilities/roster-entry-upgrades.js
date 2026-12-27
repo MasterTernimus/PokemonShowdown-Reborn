@@ -5,7 +5,7 @@ const { Dex } = require('../../../dist/sim');
 
 describe('Roster entry upgrades', () => {
 	let battle;
-	afterEach(() => { battle?.destroy(); });
+	afterEach(() => { battle?.destroy(); battle = null; });
 	const mew = { species: 'Mew', ability: 'No Ability', moves: ['splash', 'tackle', 'watershuriken'] };
 	function start(species, ability) {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
@@ -21,6 +21,53 @@ describe('Roster entry upgrades', () => {
 		battle.actions.useMove(move, source, { target });
 		return before - target.hp;
 	}
+	for (const [species, ability, moves] of [
+		['Charjabug', 'Lightning Rod', ['helpinghand', 'reflect', 'pollenpuff', 'bodypress']],
+		['Vikavolt', 'Analytic', ['earthpower', 'weatherball', 'uturn', 'voltswitch']],
+		['Darmanitan', 'Zen Mode', ['heatcrash', 'drainpunch', 'psychicfangs', 'trickroom']],
+		['Darmanitan-Galar', 'Ice Body', ['icespinner', 'flareblitz', 'uturn', 'earthquake']],
+		['Darmanitan-Galar', 'Zen Mode', ['protect', 'rockslide', 'ironhead', 'snowscape']],
+	]) {
+		for (const mode of ['singlesgame', 'doublesbattle']) {
+			it(species + ' permits ' + ability + ' and coverage in ' + mode, () => {
+				const v = require('../../../dist/sim').TeamValidator.get('gen9nofield' + mode + '@@@Obtainable Abilities, Obtainable Moves');
+				assert.equal(v.validateTeam([{species, ability, moves: [...moves]}, {species: 'Empoleon', ability: 'Hollow Hero', moves: ['surf']}]), null);
+			});
+		}
+	}
+	it('Charjabug absorbs Electric attacks with Lightning Rod', () => {
+		const [p, q] = start('Charjabug', 'Lightning Rod');
+		assert.equal(hit('thunderbolt', q, p), 0);
+		assert.equal(p.boosts.spa, 1);
+	});
+	it('Hover Cannon tracks both STAB types above half HP and switches off at half', () => {
+		const [p, q] = start('Vikavolt', 'Speed Boost');
+		for (const id of ['bugbuzz', 'thunder', 'earthpower']) {
+			const move = Dex.getActiveMove(id);
+			battle.runEvent('ModifyMove', p, q, move, move);
+			assert.equal(move.accuracy === true, id !== 'earthpower');
+			assert.equal(!!move.tracksTarget, id !== 'earthpower');
+		}
+		p.hp = Math.floor(p.maxhp / 2);
+		const move = Dex.getActiveMove('bugbuzz');
+		battle.runEvent('ModifyMove', p, q, move, move);
+		assert.equal(move.accuracy, 100);
+	});
+	it('Zen Mode keeps Fire and Psychic usable through the Unovan offense swap', () => {
+		const [p, q] = start('Darmanitan', 'Zen Mode');
+		q.hp = q.maxhp = 10000;
+		for (const [id, expected] of [['flamethrower', 'Physical'], ['psychic', 'Physical']]) {
+			hit(id, p, q);
+			assert.equal(p.lastMoveUsed.category, expected);
+		}
+		p.hp = Math.floor(p.maxhp / 2);
+		battle.fieldEvent('Residual');
+		assert.equal(p.species.id, 'darmanitanzen');
+		for (const [id, expected] of [['firepunch', 'Special'], ['psychicfangs', 'Special'], ['earthquake', 'Physical']]) {
+			hit(id, p, q);
+			assert.equal(p.lastMoveUsed.category, expected);
+		}
+	});
 	it('grants Life Dew to Gastrodon, Heal Pulse to Ribombee, and Poison Touch in Alolan Muk’s Gluttony slot', () => {
 		for (const [species, move] of [['gastrodon', 'lifedew'], ['ribombee', 'healpulse']]) {
 			assert(Dex.species.getLearnsetData(species).learnset[move].includes('9L1'));

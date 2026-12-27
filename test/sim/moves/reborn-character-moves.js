@@ -204,16 +204,14 @@ describe('Reborn character signature moves', () => {
 			assert.equal(battle.log.filter(line => line.includes('prolonged the healing ban')).length, 1);
 		});
 	}
-	it('does not announce a field boost against a foe that has fully adapted to it', () => {
+	it('announces the field boost against Adaptive Cycle', () => {
 		const [p, q] = setup();
 		battle.field.terrain = 'dragonsdenterrain';
 		q.setAbility('adaptivecycle');
-		const { adaptiveMemory } = require('../../../dist/sim/adaptive-cycle');
-		adaptiveMemory(q).fields.dragonsdenterrain = { stage: 3, turn: battle.turn };
 		use('blacktestament', p, q);
 		assert(q.hp < q.maxhp);
 		assert.equal(q.volatiles.healblock.duration, 2);
-		assert(!battle.log.some(line => line.includes('dragons answered')));
+		assert(battle.log.some(line => line.includes('dragons answered')));
 		assert(battle.log.some(line => line.includes('Psychic-type Black Testament')));
 	});
 	it('Heavenfall has Draco Meteor scale and receives its exact New World boost plus the Dark bonus', () => {

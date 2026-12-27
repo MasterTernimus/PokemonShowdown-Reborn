@@ -16,8 +16,8 @@ const tidalVoiceHits = new WeakMap<object, Map<Pokemon, Map<Pokemon, Set<number>
 
 export const PrimarinaApprovedDescriptions = {
 	encorearia: {
-		shortDesc: 'Serene Grace. Primarina turns Sparkling Aria into Tide Aria, which spares allies.',
-		desc: 'Serene Grace doubles secondary-effect chances, including chance-based self effects. Primarina turns Sparkling Aria into Tide Aria. This adaptive 95-power sound move hits only adjacent foes, cures their burns and has a 30% chance to lower Sp. Atk after Serene Grace.',
+		shortDesc: 'Liquid Voice + Soundproof. Sparkling Aria becomes Tide Aria.',
+		desc: 'Sound moves gain 20% power and become Water, or Ice on Icy Field. Blocks incoming sound moves. Primarina turns Sparkling Aria into Tide Aria, an adaptive 95 BP attack that hits adjacent foes, cures their burns and has a 15% chance to lower Sp. Atk.',
 	},
 	tidalvoice: {
 		shortDesc: 'Liquid Voice; team Soundproof; sound bypasses guards; each foe HP hit: 30% +1 SpA.',
@@ -28,11 +28,11 @@ export const PrimarinaApprovedDescriptions = {
 export function installPrimarinaApproved(abilities: AbilityDataTable) {
 	const encore = abilities.encorearia;
 	abilities.encorearia = {
-		...abilities.serenegrace,
+		...abilities.liquidvoice,
+		...abilities.soundproof,
 		name: encore.name,
 		num: encore.num,
 		rating: encore.rating,
-
 	};
 	const tidal = abilities.tidalvoice;
 	abilities.tidalvoice = {

@@ -255,10 +255,10 @@ describe('Approved six species reworks', () => {
 			);
 			assert(!battle.dex.species.get('roseradeaevian').passives.includes('beguilingbouquet'));
 		});
-	it('Venom Spurs replaces charge behavior with Corrosion and Bug poison', () => {
-		const [p, t] = setup('Scolipede', 'Venom Spurs', ['xscissor']);
-		assert.deepEqual(p.getPassives(), ['merciless']);
-		assert(p.hasAbility('corrosion'));
+	it('Barbed Charge retains Bug poison alongside Venom Brood', () => {
+		const [p, t] = setup('Scolipede', 'Barbed Charge', ['xscissor']);
+		assert.deepEqual(p.getPassives(), ['venombrood']);
+		assert(!p.hasAbility('corrosion'));
 		const m = battle.dex.getActiveMove('xscissor');
 		battle.runEvent('ModifyMove', p, t, m, m);
 		assert.deepEqual(
@@ -266,7 +266,7 @@ describe('Approved six species reworks', () => {
 			[30]
 		);
 		assert(!p.getAbility().onBeforeMove);
-		assert.equal(battle.dex.species.get('scolipede').abilities.H, 'Speed Boost');
+		assert.equal(battle.dex.species.get('scolipede').abilities[1], 'Speed Boost');
 		assert.equal(battle.dex.species.get('scolipedemega').abilities[0], 'Venom Bastion');
 		assert.deepEqual(battle.dex.species.get('scolipedemega').passives, ['shellarmor']);
 	});

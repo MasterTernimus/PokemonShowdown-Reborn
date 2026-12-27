@@ -104,8 +104,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 	tomeofavarice: {
 		name: 'Tome of Avarice',
 		shortDesc: 'Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.',
-		desc: 'Immutable + Misaligned Stars. Recorded attacks deal 30% less. After 2 records, Forbidden Knowledge drains up to 2 PP per recorded move on a Dark or Ghost hit. ' +
-			'Hollow Paradise grants boost theft with Greed Gospel at 4 Revisions. At 5, any hit can trigger it or a lethal hit can leave you at ¼ HP once.',
+		desc: 'Immutable + Misaligned Stars. Recorded attacks deal 30% less. Greed Gospel drains up to 2 PP per recorded move once per entry. ' +
+			'Hollow Paradise grants boost theft with Greed Gospel at 4 Revisions. At 5, any hit can trigger it or a lethal hit can leave you at ¼ HP once. After the payoff, the next attack against a member costs 1 extra PP.',
 	},
 	"curseddoll": {
 		"desc": "Contact moves have 1.3x power. Takes half attack damage at full HP. This protection cannot be bypassed by ability-ignoring moves, but suppression disables it. Once per battle, surviving an opposing attack at half HP or less grants +1 Attack. Immune to hail on Cold Eclipse.",

@@ -1,4 +1,4 @@
-import { chargeInventory, paired, releaseInfinity, shieldReady, showInfinity, useShield } from './technique-families';
+import { chargeInventory, paired, prepareInfinity, shieldReady, showInfinity, techniqueHit, useShield } from './technique-families';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
 export const convergenceText = {
@@ -8,7 +8,7 @@ export const convergenceText = {
 
 export const limitlessSummaries = {
 	insight: 'Limitless + Ultra Instinct. At full charge, Infinity halves one incoming attack.',
-	coldlogic: 'Forewarn + Aftermath + Limitless. At full charge, Infinity halves one incoming attack.',
+	coldlogic: 'Tough Claws + Forewarn + Limitless. At full charge, Infinity halves one incoming attack.',
 };
 
 export function limitlessText(id: keyof typeof limitlessSummaries, original: string) {
@@ -22,8 +22,8 @@ export const mirroredText = {
 	limitless: {
 		name: 'Limitless',
 		shortDesc: 'Convergence. At full charge, halves one incoming attack before releasing the 1.5× hit.',
-		desc: convergenceText.desc +
-			' While fully charged, Infinity halves one opposing attack, including all hits. Switching does not restore the shield. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. A fallen collector grants a full charge, a cure, 1/4 HP and 10% Speed.',
+		desc: 'Keen Eye. Land a physical and a special hit in either order. Your next hit deals 1.5× damage and ignores resistances, screens and positive defensive stages. Misses, blocks and switching preserve charges. ' +
+			'At full charge, Infinity halves one attack. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. The first loss of a collector fully charges you, cures status and restores 1/4 HP.',
 	},
 	malevolentshrine: {
 		name: 'Malevolent Shrine',
@@ -83,15 +83,13 @@ export function installMirroredTechniques(abilities: AbilityDataTable) {
 		onSourceAfterSubDamage(damage, target, holder, move) {
 			const ready = holder.m.convergence?.Physical && holder.m.convergence.Special;
 			base.onSourceAfterSubDamage!.call(this, damage, target, holder, move);
+			if (damage > 0) techniqueHit(holder, target, move);
 			if (!ready && holder.m.convergence?.Physical && holder.m.convergence.Special) chargeInventory(holder);
 			showInfinity(holder);
 		},
 		onModifyMove(move: TechniqueMove, holder, target) {
 			base.onModifyMove!.call(this, move, holder, target);
-			if (move.convergenceAttack) releaseInfinity(holder, move);
-		},
-		onModifySpe(spe, holder) {
-			if (holder.m.honoured) return this.chainModify(1.1);
+			if (move.convergenceAttack) prepareInfinity(holder, move);
 		},
 		onDamage(damage, holder, attacker, effect) {
 			if (!damage || !attacker || holder.isAlly(attacker) ||

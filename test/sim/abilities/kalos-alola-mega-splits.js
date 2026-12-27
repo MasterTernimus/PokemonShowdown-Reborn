@@ -41,7 +41,7 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 		it(id + ' acquires its passive through real Mega evolution and Transform', () => {
 			const [p, q] = setup(id);
 			assert.deepEqual(p.getPassives(), [passive]);
-			assert.equal(p.getAbilityComponentExclusions().includes(passive), !['floettemega', 'golisopodmega', 'noivernmega'].includes(id));
+			assert.equal(p.getAbilityComponentExclusions().includes(passive), !['barbaraclemega', 'floettemega', 'golisopodmega', 'noivernmega'].includes(id));
 			assert(q.transformInto(p));
 			assert.deepEqual(q.getPassives(), [passive]);
 			p.setAbility('No Ability');
@@ -94,7 +94,7 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 			assert.equal(p.boosts.atk, -1);
 		}
 	});
-	it('Divine Mockery loses Sniper but retains Hydra Bond and Water STAB', () => {
+	it('Sevenfold Grip keeps Water STAB without Hydra Bond or Sniper', () => {
 		const [p, q] = setup('barbaraclemega');
 		assert.equal(p.boosts.accuracy, 0);
 		assert(!p.hasAbility('sniper'));
@@ -102,8 +102,8 @@ describe('Approved Kalos Alola nine Mega migrations and Ultra damage removal', (
 		battle.runEvent('ModifyMove', p, q, move, move);
 		assert(move.forceSTAB);
 		assert(move.ignoreAbility);
-		assert.equal(move.multihit, 3);
-		q.setAbility('Divine Mockery');
+		assert(!move.multihit);
+		q.setAbility('Sevenfold Grip');
 		assert.equal(q.boosts.accuracy, 0);
 		assert(!q.hasAbility('sniper'));
 		q.setAbility('Sniper');

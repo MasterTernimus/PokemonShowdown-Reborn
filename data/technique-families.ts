@@ -8,7 +8,7 @@ export const techniqueText = {
 		desc: 'Cursed Body. Faints and successful Disables add one curse. Direct KOs add two. ' +
 			'At two or more, take 15% less damage. ' +
 			'At four, Shadow Ball or Dark Pulse becomes Maximum Uzumaki. Limitless charges and shields also add curses. ' +
-			'When both are ready, the pair can use one joint finisher per battle.',
+			'Both ready unlock one shared finisher. The first loss of a Limitless partner fills all four curses, cures status and restores 1/4 HP.',
 	},
 };
 export const techniqueMoves = {
@@ -37,7 +37,8 @@ type TechniqueMove = ActiveMove & {
 	spentTechnique?: boolean, clearedTarget?: Pokemon, covered?: Pokemon[],
 };
 type Group = Side & { reunionSpent?: boolean };
-const infinity = ['insight', 'coldlogic', 'limitless'];
+export const infinityUsers = ['insight', 'coldlogic', 'limitless'];
+const infinity = infinityUsers;
 const collectors = ['cursedcollection', 'reapersgrip'];
 const roles = [...infinity, ...collectors];
 
@@ -47,18 +48,16 @@ function live(p: Pokemon, ids: string[]) {
 function limitReady(p: Pokemon) {
 	return !!(p.m.convergence?.Physical && p.m.convergence.Special);
 }
-function cap(p: Pokemon) {
-	return p.m.parade ? 3 : 4;
-}
+const curseCap = 4;
 function full(p: Pokemon) {
-	return p.m.curses >= cap(p);
+	return p.m.curses >= curseCap;
 }
 function joint(p: Pokemon) {
 	if ((p.side as Group).reunionSpent) return false;
 	if (infinity.includes(p.ability)) {
 		return !!p.m.honoured || live(p, collectors).some(full);
 	}
-	return !!p.m.parade || live(p, infinity).some(limitReady);
+	return !!p.m.honoured || live(p, infinity).some(limitReady);
 }
 function restore(p: Pokemon, fraction: number) {
 	if (!p.hp || p.hp >= p.maxhp) return;
@@ -77,9 +76,9 @@ function display(side: Side) {
 		if (!p?.hp || (!roles.includes(p.ability) && !p.m.techDisplay)) continue;
 		let args: string[] = [];
 		if (collectors.includes(p.ability) && p.m.curses) {
-			args = ['[kind] curses', '[count] ' + p.m.curses, '[cap] ' + String(cap(p)),
+			args = ['[kind] curses', '[count] ' + p.m.curses, '[cap] ' + String(curseCap),
 				'[joint] ' + String(Number(full(p) && joint(p))), '[paired] ' + String(Number(!!live(p, infinity).length))];
-		} else if (infinity.includes(p.ability) && (p.m.honoured || p.m.freeInfinity || (limitReady(p) && paired(p)))) {
+		} else if (infinity.includes(p.ability) && (p.m.freeInfinity || (limitReady(p) && (paired(p) || p.m.honoured)))) {
 			args = ['[kind] infinity', '[honoured] ' + String(Number(!!p.m.honoured)),
 				'[shield] ' + String(Number(!!p.m.freeInfinity || (limitReady(p) && !p.m.convergence.infinitySpent))),
 				'[paired] ' + String(Number(paired(p))), '[joint] ' + String(Number(limitReady(p) && joint(p)))];
@@ -111,15 +110,9 @@ export function techniqueEntry(p: Pokemon) {
 	delete p.m.techDisplay;
 	if (roles.includes(p.ability)) display(p.side);
 }
-export function techniqueResistance(p: Pokemon, foe: Pokemon, move: TechniqueMove, mod: number) {
-	if (mod < 0 && p.m.paradeUntil >= p.battle.turn && collectors.includes(p.ability) &&
-		!p.ignoringAbility() && !p.isAlly(foe) && ['Ghost', 'Dark'].includes(move.type)) return 0;
-	return mod;
-}
-
 function collect(p: Pokemon, n = 1) {
 	const before = p.m.curses || 0;
-	p.m.curses = Math.min(cap(p), before + n);
+	p.m.curses = Math.min(curseCap, before + n);
 	if (before === p.m.curses) return;
 	display(p.side);
 }
@@ -129,19 +122,11 @@ export function collectDisable(p: Pokemon | null | undefined, foe: Pokemon) {
 export function chargeInventory(p: Pokemon) {
 	for (const ally of live(p, collectors)) collect(ally);
 }
-export function releaseInfinity(p: Pokemon, move: TechniqueMove) {
-	p.m.convergence.infinitySpent = false;
-	delete p.m.freeInfinity;
-	if (joint(p)) {
-		const ally = live(p, collectors).find(full);
-		if (ally) ally.m.curses -= 2;
-		(p.side as Group).reunionSpent = true;
-		move.purple = true;
-		move.flags = { ...move.flags, bypasssub: 1 };
-		move.infiltrates = true;
-		p.battle.add('-message', p.name + ' unleashed Hollow Purple!');
-	}
-	showInfinity(p);
+export function prepareInfinity(p: Pokemon, move: TechniqueMove) {
+	if (!joint(p)) return;
+	move.purple = true;
+	move.flags = { ...move.flags, bypasssub: 1 };
+	move.infiltrates = true;
 }
 export function shieldReady(p: Pokemon) {
 	return p.m.freeInfinity || (limitReady(p) && !p.m.convergence.infinitySpent);
@@ -214,7 +199,7 @@ export function prepareTechnique(p: Pokemon, target: Pokemon | null | undefined,
 	move.type = score('Dark') > score('Ghost') ? 'Dark' : 'Ghost';
 }
 export function techniqueHit(p: Pokemon, foe: Pokemon, move: TechniqueMove) {
-	if (move.spentTechnique) return;
+	if (move.spentTechnique || p.isAlly(foe)) return;
 	if (move.uzumaki) {
 		p.m.curses = 0;
 		if (move.unbound) {
@@ -228,11 +213,19 @@ export function techniqueHit(p: Pokemon, foe: Pokemon, move: TechniqueMove) {
 		}
 		clearBoosts(foe, p);
 	} else if (move.convergenceAttack && infinity.includes(p.ability)) {
+		// Commit only after damage, so a miss cannot spend the shield or the shared finisher.
+		p.m.convergence.Physical = p.m.convergence.Special = p.m.convergence.infinitySpent = false;
+		delete p.m.freeInfinity;
 		if (paired(p)) restore(p, 1 / 8);
 		if (move.purple) {
+			const ally = live(p, collectors).find(full);
+			if (ally) ally.m.curses -= 2;
+			(p.side as Group).reunionSpent = true;
+			p.battle.add('-message', p.name + ' unleashed Hollow Purple!');
 			for (const id of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(id);
 			for (const q of live(p, collectors)) restore(q, 1 / 4);
 		}
+		showInfinity(p);
 	} else {
 		return;
 	}
@@ -240,29 +233,24 @@ export function techniqueHit(p: Pokemon, foe: Pokemon, move: TechniqueMove) {
 	display(p.side);
 }
 export function techniqueFaint(p: Pokemon, source?: Pokemon | null, effect?: Effect | null) {
-	if (collectors.includes(p.ability)) {
-		for (const q of live(p, infinity)) {
-			if (q.m.honoured) continue;
-			q.m.honoured = true;
+	const opposite = collectors.includes(p.ability) ? infinity : infinity.includes(p.ability) ? collectors : [];
+	for (const q of live(p, opposite)) {
+		if (q.m.honoured) continue;
+		q.m.honoured = true;
+		if (opposite === infinity) {
 			q.m.convergence = { Physical: true, Special: true, infinitySpent: false };
-			restore(q, 1 / 4);
-			if (q.status) q.cureStatus(!q.isActive);
-			p.battle.add('-message', 'For the first time, the distance between them became infinite.');
 			showInfinity(q);
+		} else {
+			q.m.curses = curseCap;
 		}
+		restore(q, 1 / 4);
+		if (q.status) q.cureStatus(!q.isActive);
+		if (q.isActive) p.battle.add('-message', q.name + ' stood alone and fully charged its technique!');
 	}
 	for (const side of p.battle.sides) {
 		for (const q of side.pokemon) {
 			if (!q.hp || !collectors.includes(q.ability) || (q.isActive && q.ignoringAbility())) continue;
-			if (side === p.side && infinity.includes(p.ability) && !q.m.parade) {
-				q.m.parade = true;
-				q.m.paradeUntil = p.battle.turn + 2;
-				q.m.curses = 3;
-				restore(q, 1 / 4);
-				p.battle.add('-message', 'A hundred curses marched beneath an empty sky.');
-			} else {
-				collect(q, q === source && effect?.effectType === 'Move' && !q.isAlly(p) ? 2 : 1);
-			}
+			collect(q, q === source && effect?.effectType === 'Move' && !q.isAlly(p) ? 2 : 1);
 		}
 		display(side);
 	}

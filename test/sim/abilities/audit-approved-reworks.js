@@ -205,14 +205,13 @@ describe('Approved balance audit reworks', () => {
 		hit('shadowball', p, q);
 		assert.equal(p.hp, 525);
 	});
-	it('Ghost KO converts Haunted Aura and consumes it on success', () => {
+	it('Ghost KO keeps Haunted Aura and the original field', () => {
 		const [p, q] = setup('Reaper’s Grip');
 		q.hp = 50;
 		hit('shadowball', p, q);
 		b.faintMessages();
-		assert.equal(b.field.terrain, 'hauntedterrain');
-		assert.equal(b.field.terrainState.duration, 5);
-		assert.equal(b.field.auraField, '');
+		assert.equal(b.field.terrain, '');
+		assert.equal(b.field.auraField, 'hauntedaura');
 	});
 	it('failed conversion preserves the Aura', () => {
 		const [p, q] = setup('Reaper’s Grip');

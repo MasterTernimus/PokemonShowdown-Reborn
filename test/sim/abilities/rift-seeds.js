@@ -2,7 +2,6 @@
 const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
-const { adaptiveMemory } = require('../../../dist/sim/adaptive-cycle');
 let battle;
 
 function setup(field = 'rockyterrain', item = '', ability = 'riftherald') {
@@ -179,16 +178,15 @@ describe('Rift Herald and Rift Aura', () => {
 			}
 		});
 		for (const adapted of ['none', 'source', 'target']) {
-			it(`combines Fairy penalties on ${field} with ${adapted} adapted to the base field`, () => {
+			it(`combines Fairy penalties on ${field} with ${adapted} using Adaptive Cycle`, () => {
 				const [p, q] = setup(field, '', '');
 				battle.field.setAura('riftaura', 3, p, Dex.moves.get('splash'));
 				if (adapted !== 'none') {
 					const pokemon = adapted === 'source' ? p : q;
 					pokemon.setAbility('adaptivecycle');
-					adaptiveMemory(pokemon).fields[field] = { stage: 3, turn: battle.turn };
 				}
-				// Only the source's adaptation removes the base-field penalty. The independent Aura remains.
-				assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('moonblast'), 400), adapted === 'source' ? 300 : 200);
+				// Adaptive Cycle no longer cancels field penalties.
+				assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('moonblast'), 400), 200);
 			});
 		}
 	}

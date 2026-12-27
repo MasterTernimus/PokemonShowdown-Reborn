@@ -146,7 +146,7 @@ describe('Eight approved simple ability contracts', () => {
 			assert.equal(p.boosts.def, 2);
 			assert.equal(ally.boosts.def, 4);
 		});
-	it('Cactus Chorus keeps its two full components and Helping Hand no longer cures confusion', () => {
+	it('Cactus Chorus allows incoming sound and Helping Hand no longer cures confusion', () => {
 		const [p, q, ally] = setup('Cactus Chorus', 'doubles');
 		ally.addVolatile('confusion');
 		ally.newlySwitched = true;
@@ -154,10 +154,10 @@ describe('Eight approved simple ability contracts', () => {
 		assert(ally.volatiles.confusion);
 		assert(ally.volatiles.helpinghand);
 		p.hp = 2000;
-		use(q, p, 'watergun');
-		assert.equal(p.hp, 3000);
+		use(q, p, 'hypervoice');
+		assert(p.hp < 2000);
 		battle.field.setTerrain('desertterrain', p);
-		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
+		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 100);
 	});
 	it('Noble Armor keeps defenses and cold recovery, but contact cannot inflict frostbite', () => {
 		const [p, q] = setup('Noble Armor');

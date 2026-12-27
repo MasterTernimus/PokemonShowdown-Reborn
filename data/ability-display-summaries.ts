@@ -253,7 +253,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'FFA singles hit all foes at 1.3x; 50% chance to restore a consumed Berry/seed each turn.',
 	burningcrown: 'Intimidate + Blazing Monarch + Levitate; all moves have 1.1x accuracy.',
 	unboundblaze: 'Dragonize + Berserk.',
-	frightfulwings: 'Water attacks receive at least 1.5x STAB without stacking.',
+	frightfulwings: 'Intimidate + Storm Drain.',
 	argentdevotion: 'Inner Focus. First slicing hit readies a 30% contact parry and a Veil Slash riposte.',
 	lancepoint: 'Accuracy protection; drill moves gain +1 critical-hit stage and make no contact.',
 	longreach: 'Removes contact and raises critical-hit rate by one stage.',
@@ -340,7 +340,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	razorcurrent: 'Strong Jaw + Rough Skin. Two Water/Dark hits charge a bite that calls rain. Two-turn cooldown.',
 	rainsovereign:
 		'Eight-turn Rain; Electric/Water/Flying STAB; matching hits heal an ally once per turn.',
-	toxicrenewal: 'Adaptability. The first eligible single-target Poison hit each entry poisons its foe.',
+	toxicrenewal: 'Adaptability + Blackwater Venom.',
 	stormcircuit: 'Combines the listed abilities.',
 	ironmountain: 'Combines the listed abilities.',
 	woolyconductor:
@@ -366,7 +366,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	waterbubble: 'Doubles Water attacking stats; halves incoming Fire attacking stats.',
 	stormsovereign:
 		'Summons 8-turn Strong Winds; Flying priority; accuracy protection; moves never miss.',
-	coldlogic: 'Opponents cannot lower accuracy; Aftermath also triggers on noncontact KOs.',
+	coldlogic: 'Opponents cannot lower accuracy.',
 	layeredcoat: 'Doubles Defense; immune to powder effects, sandstorm and hail damage.',
 	empress: 'Royal Decree + Long Reach.',
 	imperialprincess:
@@ -415,7 +415,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	layeredshell: "Shell Armor. Takes 35% less from its first special attack each entry.",
 	fossilram: 'Once per turn, recoil-move damage lowers the foe’s Speed.',
 	rootediron: 'Heals 1/16 HP on turns when it does not attack.',
-	encorearia: 'The first secondary effect each entry sets 5-turn Safeguard.',
+	encorearia: 'Liquid Voice + Soundproof. Sparkling Aria becomes Tide Aria.',
 	peppersting: 'A Fire move primes the next Grass hit to lower Speed and Sp. Def.',
 	sushitrick:
 		'Entry heals adjacent allies 1/4 HP and clears confusion; alone, clears own confusion and negative accuracy.',
@@ -432,8 +432,8 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	lanceguard: 'Blocking contact with Protect lowers the attacker’s Defense by 1.',
 	herdshelter: 'Adjacent allies are immune to opposing damaging sound moves.',
 	tidalvoice: '1.3x sound, spares allies, first hit clears drops; Aria heals adjacent allies 1/8.',
-	rechargerelay: 'Volt Switch heals the incoming teammate by 1/8 HP.',
-	hovercannon: 'Above half HP, Electric attacks cannot miss or be redirected.',
+	rechargerelay: 'Volt Switch or U-turn heals the incoming teammate by 1/4 HP.',
+	hovercannon: 'Above half HP, Bug and Electric attacks never miss or redirect. Bug Buzz → Resonance Cannon.',
 	heatreservoir: 'A boosted Armor Cannon avoids its own defensive drops.',
 	mourningcoat: 'Double Fire damage until a teammate has fainted.',
 	gravewind: "Entering a fainted ally's slot summons sand for 3 turns.",
@@ -483,7 +483,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	primevalhunger:
 		'Stockpile every 2 eligible turns; drain hits and new seeds block healing and lower a positive attacking stage.',
 	dawnherald: 'Drought. Daybreak charges once per foe hit by Fire or Bug moves. Restores sun or heals in sun.',
-	transfixinggaze: 'Opposing moves cannot pivot while it stays active.',
+	transfixinggaze: 'First Psychic hit disables the last move for two turns.',
 	freshplumage:
 		'First Flying attack has 1.2x power; successful Roost restores the charge once per entry.',
 	moonlithide: November16BalanceDescriptions.moonlithide.shortDesc,
@@ -554,7 +554,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	scaleshelter: 'Blocks powder moves and sandstorm/hail damage.',
 	stagesweep: 'Removing hazards with Rapid Spin clears its negative Defense and Sp. Def.',
 	icebreaker: 'Ice Hammer breaks Reflect before damage and keeps its Speed drop.',
-	cactuschorus: "Successful Helping Hand clears the recipient ally's confusion.",
+	cactuschorus: 'Normal sound attacks become Grass.',
 	crushingvenom: 'First damaging bite each entry applies two-turn Heal Block after damage.',
 	crosswire: 'A damaging punch charges the next special Electric attack to ignore positive Sp. Def.',
 	deepchill: "Oblivious; surviving a foe's physical HP hit lowers its Speed once per turn.",

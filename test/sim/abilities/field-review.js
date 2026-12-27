@@ -22,6 +22,34 @@ describe('Leaf battle review', () => {
 		battle.actions.runMove(m, p, p.getLocOf(q), { externalMove: true });
 		return p.lastMoveUsed;
 	}
+	it('Simple doubles move boosts and drops but not positive field or Seed stages', () => {
+		const [p] = start('Bibarel', 'Simple', ['swordsdance']);
+		hit(p, p, 'swordsdance');
+		assert.equal(p.boosts.atk, 4);
+		battle.boost({ def: 1, spd: -1 }, p, p, Dex.items.get('telluricseed'));
+		assert.equal(p.boosts.def, 1);
+		assert.equal(p.boosts.spd, -2);
+		battle.field.setTerrain('mirrorarenaterrain', p);
+		battle.boost({ spe: 1 }, p, p, battle.field.getTerrain());
+		assert.equal(p.boosts.spe, 1);
+	});
+	it('keeps Electric accuracy in hail but grants Electric STAB only to base Relic Veil', () => {
+		const [p, q] = start('Aurorus-Mega', 'Aurora Domain', ['thunderbolt']);
+		assert.equal(battle.field.weather, 'hail');
+		const move = Dex.getActiveMove('thunderbolt');
+		battle.runEvent('ModifyMove', p, q, move, move);
+		assert.equal(move.accuracy, true);
+		assert.equal(battle.runEvent('ModifySTAB', p, q, move, 1), 1);
+		p.setAbility('Relic Veil');
+		assert.equal(battle.runEvent('ModifySTAB', p, q, move, 1), 1.5);
+	});
+	it('does not multiply Soul Fire mirror damage or absorb the opposing hit', () => {
+		const [p, q] = start('Marowak-Alola', 'Soul Fire', ['ember'], false, '', 'Soul Fire');
+		const move = Dex.getActiveMove('ember');
+		assert.equal(battle.runEvent('ModifyDamage', p, q, move, 100), 100);
+		hit(p, q, 'ember');
+		assert(q.hp < q.maxhp);
+	});
 	for (const doubles of [false, true]) {
 		const mode = doubles ? 'Doubles' : 'Singles';
 		it(mode + ' Soul Fire needs a damaging hit, once per turn across spread targets', () => {

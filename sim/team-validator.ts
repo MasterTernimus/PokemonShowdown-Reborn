@@ -975,10 +975,9 @@ export class TeamValidator {
 		if (
 			dex.gen >= 9 &&
 			outOfBattleSpecies.id === 'umbreon' &&
-			ability.id !== 'ascendance' &&
 			set.moves.some(move => toID(move) === 'radiantassault')
 		) {
-			problems.push(name + ' requires Ascendance to use Radiant Assault.');
+			problems.push(name + ' cannot learn Radiant Assault.');
 		}
 		if (toID(outOfBattleSpecies.baseSpecies) === 'politoed' && ability.id !== 'aevianking') {
 			for (const moveName of set.moves)

@@ -468,6 +468,7 @@ function consumeAccumulationStockpileLayer(battle: Battle, pokemon: Pokemon) {
 	}
 }
 
+import { RipenSeedItems } from './ripen-seeds';
 import { adaptiveMemory, adaptiveDisplay } from '../sim/adaptive-cycle';
 
 function markDesertPivot(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: ActiveMove) {
@@ -2693,9 +2694,8 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	ascendance: {
 		onStart(pokemon) {
 			const sourceSpecies = pokemon.species.id;
-			if (['eeveestarter', 'eeveestarteralt', 'umbreon'].includes(sourceSpecies)) {
-				const visualSpecies = sourceSpecies === 'umbreon' ? 'Umbreon-Perfect' : undefined;
-				pokemon.formeChange('Divineon', this.effect, false, '0', undefined, visualSpecies);
+			if (['eeveestarter', 'eeveestarteralt'].includes(sourceSpecies)) {
+				pokemon.formeChange('Divineon', this.effect, false, '0');
 			}
 			if (this.field.isTerrain('holyterrain')) {
 				this.boost({ atk: 1, spa: 1 }, pokemon, pokemon, this.effect);
@@ -8147,7 +8147,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onModifySpA(spa, pokemon, target, move) {
 			if (!move || move.category !== 'Special' || !qualifiesForRelicBeam(move) ||
 				skipPassiveComponent(this, pokemon, 'relicbeam')) return;
-			return pokemon.getStat('def', true, true);
+			const stages = Math.max(0, pokemon.boosts.def);
+			const percent = 100 + 5 * (stages + Math.min(2, stages));
+			return Math.floor(pokemon.getStat('def', true, true) * percent / 100);
 		},
 		onBasePowerPriority: 21,
 		onBasePower(basePower, pokemon, target, move) {
@@ -8632,9 +8634,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			) {
 				pokemon.abilityState.ironDominionFairyTaleBoosted = true;
 				this.boost({ def: 1, spd: 1 }, pokemon, pokemon, this.dex.abilities.get('irondominion'));
-			}
-			if (this.field.isTerrain('mirrorarenaterrain')) {
-				this.boost({ evasion: 1 }, pokemon, pokemon, this.dex.abilities.get('irondominion'));
 			}
 			this.dex.abilities.get('pressure').onStart?.call(this, pokemon);
 		},
@@ -9896,16 +9895,17 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (type === 'hail') return false;
 		},
 		onModifyMove(move) {
-			if (move.id === 'freezingglare') {
-				for (const secondary of move.secondaries || []) {
-					if (secondary.status === 'frz' && secondary.chance) secondary.chance *= 2;
-				}
-			} else if (move.category !== 'Status' && this.movehasType(move, 'Psychic')) {
+			if (move.category !== 'Status' && this.movehasType(move, 'Psychic')) {
 				if (!move.secondaries) move.secondaries = [];
 				move.secondaries.push({ chance: 40, status: 'frz' });
 			}
 			if (this.movehasType(move, 'Ice') && move.category === 'Physical') {
 				move.category = 'Special';
+			}
+		},
+		onBasePower(power, source, target, move) {
+			if (target?.status === 'frz' && move.category !== 'Status' && this.movehasType(move, 'Psychic')) {
+				return this.chainModify(1.2);
 			}
 		},
 		flags: { cantsuppress: 1 },
@@ -12428,30 +12428,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 5,
 		num: 10261,
 	},
-	divinemockery: {
-		onStart(pokemon) {
-			this.dex.abilities.get('moldbreaker').onStart?.call(this, pokemon);
-		},
-		onModifyMove(move, source, target) {
-			this.dex.abilities.get('moldbreaker').onModifyMove?.call(this, move, source, target);
-			if (move.category !== 'Status' && this.movehasType(move, 'Water')) move.forceSTAB = true;
-			this.dex.abilities.get('hydrabond').onModifyMove?.call(this, move, source, target);
-		},
-		onSourceModifySecondaries(secondaries, target, source, move) {
-			return this.dex.abilities
-				.get('hydrabond')
-				.onSourceModifySecondaries?.call(this, secondaries, target, source, move);
-		},
-		onBasePower(basePower, source, target, move) {
-			return this.dex.abilities
-				.get('hydrabond')
-				.onBasePower?.call(this, basePower, source, target, move);
-		},
-		flags: { breakable: 1 },
-		name: 'Divine Mockery',
-		rating: 5,
-		num: 10147,
-	},
 	truehydra: {
 		onModifyMove(move, source, target) {
 			this.dex.abilities.get('hydrabond').onModifyMove?.call(this, move, source, target);
@@ -14511,9 +14487,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onStart(pokemon) {
 			if (this.field.isTerrain('fairytaleterrain')) {
 				this.boost({ def: 1, spd: 1 }, pokemon, pokemon, this.dex.abilities.get('mirrorarmor'));
-			}
-			if (this.field.isTerrain('mirrorarenaterrain')) {
-				this.boost({ evasion: 1 }, pokemon, pokemon, this.dex.abilities.get('mirrorarmor'));
 			}
 		},
 		onFoeTryMove(target, source, move) {
@@ -18081,9 +18054,11 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	simple: {
 		onChangeBoost(boost, target, source, effect) {
-			if (effect && effect.id === 'zpower') return;
-			let i: BoostID;
-			for (i in boost) {
+			if (effect?.id === 'zpower') return;
+			const fieldBoost = effect?.effectType === 'Terrain' ||
+				(effect?.effectType === 'Item' && RipenSeedItems.has(effect.id));
+			for (const i of Object.keys(boost) as BoostID[]) {
+				if (fieldBoost && boost[i]! > 0) continue;
 				boost[i]! *= 2;
 			}
 		},
@@ -18439,13 +18414,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				this.movehasType(move, 'Ghost')
 			) {
 				return this.chainModify(2);
-			}
-			if (
-				source?.hasAbility('soulfire') &&
-				target.hasAbility('soulfire') &&
-				this.movehasType(move, ['Fire', 'Ghost'])
-			) {
-				return this.chainModify(4);
 			}
 		},
 		onTryHit(target, source, move) {
@@ -19121,12 +19089,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 					active.hasAbility(['mirrorarmor', 'irondominion', 'royaldecree', 'empress'])
 				) {
 					preservePositiveBoosts('def', 'spd');
-				}
-				if (
-					this.field.isTerrain('mirrorarenaterrain') &&
-					active.hasAbility(['mirrorarmor', 'irondominion'])
-				) {
-					preservePositiveBoosts('evasion');
 				}
 				if (
 					this.field.isTerrain([
@@ -22430,18 +22392,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				.get('toughclaws')
 				.onBasePower?.call(this, basePower, attacker, defender, move);
 		},
-		onDamagingHitOrder: 1,
-		onDamagingHit(damage, target, source, move) {
-			if (target.hp || source.isAlly(target) || damage <= 0) return;
-			if (this.getAllActive().some(p => p.hp && p.hasAbilityOrPassive('damp'))) return;
-			this.add('-message', target.name + ' executed its final contingency!');
-			this.damage(
-				source.baseMaxhp / (this.field.isTerrain('corrosivemistterrain') ? 2 : 4),
-				source,
-				target,
-				this.dex.abilities.get('aftermath'),
-			);
-		},
 		onDamage(damage, source, target, effect) {
 			return this.dex.abilities.get('forewarn').onDamage?.call(this, damage, source, target, effect);
 		},
@@ -22653,6 +22603,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	zenmode: {
 		onResidualOrder: 29,
+		onModifyMove(move, user) {
+			if (!['darmanitan', 'darmanitanzen'].includes(user.species.id) || user.transformed ||
+				move.category === 'Status' || move.isZ || move.isMax || !['Fire', 'Psychic'].includes(move.type)) return;
+			move.flags.adaptivecategory = 1;
+			move.category = user.getStat('atk', false, true) > user.getStat('spa', false, true) ? 'Physical' : 'Special';
+		},
 		onSwitchIn(pokemon) {
 			if (!pokemon.transformed && hasZenField(this, pokemon)) pokemon.addVolatile('zenmode');
 		},
@@ -24981,18 +24937,6 @@ Abilities.icebreaker = {
 	rating: 4,
 	num: 11294,
 };
-Abilities.cactuschorus = {
-	...Abilities.waterabsorb,
-	onModifySpe: Abilities.sandrush.onModifySpe,
-	onImmunity: Abilities.sandrush.onImmunity,
-	onAfterMoveSecondarySelf(source, target, move) {
-		if (move.id === 'helpinghand' && target && source !== target && source.isAlly(target))
-			target.removeVolatile('confusion');
-	},
-	name: 'Cactus Chorus',
-	rating: 4,
-	num: 11295,
-};
 Abilities.crushingvenom = {
 	...Abilities.strongjaw,
 	onModifyMove(move) {
@@ -25296,7 +25240,7 @@ Abilities.measuredcounsel = {
 				after &&
 				after !== before &&
 				after.source === source &&
-				source.hasAbility('measuredcounsel')
+				source.hasAbilityOrPassive('measuredcounsel')
 			) {
 				source.removeVolatile('confusion');
 				clearApprovedNegativeStats(this, source, ['spa'], 'Measured Counsel');
@@ -27078,6 +27022,7 @@ Abilities.restlessdrive = {
 		const entry = source.m.ultraRivalryEntryToken;
 		if (source.m.restlessDriveEntry === entry) return;
 		source.m.restlessDriveEntry = entry;
+		this.heal(source.baseMaxhp / 8, source, source, this.dex.abilities.get('restlessdrive'));
 		this.boost({ spe: 1 }, source, source, this.dex.abilities.get('restlessdrive'));
 	},
 };
@@ -27237,6 +27182,8 @@ installRevisions(Abilities);
 import { installEchoes } from './echo-abilities';
 installEchoes(Abilities);
 import { installVoices } from './borrowed-voices';
+import { installInsectAbilities } from './insect-abilities';
+installInsectAbilities(Abilities);
 installVoices(Abilities);
 composeSelectedAbility(Abilities, 'ironvise', ['toughclaws', 'decoypincers', 'perfectconstruction'], true);
 
@@ -27262,3 +27209,6 @@ Abilities.dynamoheart.onTryHit = function (target, source, move) {
 
 import { reviewText } from './battle-review-text';
 for (const [id, text] of Object.entries(reviewText)) Object.assign(Abilities[id as ID], text);
+
+import { installSpecialists } from './field-specialists';
+installSpecialists(Abilities);

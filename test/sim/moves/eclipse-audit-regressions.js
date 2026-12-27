@@ -3,7 +3,6 @@
 const assert = require('assert').strict;
 const common = require('../../common');
 const { TeamValidator } = require('../../../dist/sim');
-const { adaptiveMemory } = require('../../../dist/sim/adaptive-cycle');
 let battle;
 
 function validate(format, teams) {
@@ -142,13 +141,12 @@ describe('Eclipse audit regressions', () => {
 		assert.equal(power('chillingwater').power, 300);
 	});
 
-	it('keeps Frozen Aura independent when the target has adapted to Cold Eclipse', () => {
+	it('keeps Frozen Aura independent for Adaptive Cycle on Cold Eclipse', () => {
 		setupPower();
 		const target = battle.p2.active[0];
 		target.setAbility('adaptivecycle');
-		adaptiveMemory(target).fields.coldeclipseterrain = { stage: 3, turn: battle.turn };
-		assert.equal(power('ancientpower').power, 130);
-		assert.equal(power('freezedry').power, 130);
+		assert.equal(power('ancientpower').power, 150);
+		assert.equal(power('freezedry').power, 150);
 	});
 
 	it('preserves the existing added-Fire overlap with Infernal Eclipse and Ashen Aura', () => {

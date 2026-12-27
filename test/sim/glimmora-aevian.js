@@ -41,7 +41,7 @@ describe('Glimmora-Aevian, Adaptive Core, and Injection', () => {
 		assert.equal(new Set(requestedMoves).size, requestedMoves.length, 'Duplicate requested moves');
 		for (const species of ['glimmoraaevian', 'glimmoraaevianmega']) {
 			const learnset = Dex.species.getLearnsetData(species).learnset;
-			assert.deepEqual(Object.keys(learnset).sort(), [...requestedMoves].sort());
+			assert.deepEqual(Object.keys(learnset).sort(), [...requestedMoves, 'hail'].sort());
 			for (const move of requestedMoves) assert(Dex.moves.get(move).exists, move);
 			assert.equal(learnset.terablast, undefined);
 		}

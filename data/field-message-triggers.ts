@@ -28,7 +28,7 @@ export const FieldMessageTriggers: Record<string, string[]> = {
 
 Object.assign(FieldMessageTriggers, {
 	"bewitchedwoodsterrain": [
-		"“Mystical aura amplified the attack!” — Hex, Mystical Fire or Spirit Break is evaluated for its named 1.5x power modifier. This is separate from type bonuses; Adaptive Cycle can alter the applied field multiplier.",
+		"“Mystical aura amplified the attack!” — Hex, Mystical Fire or Spirit Break is evaluated for its named 1.5x power modifier. This is separate from type bonuses.",
 	],
 	"bigtopterrain": [
 		"“Back, foul beast!” — Fire Lash, Vine Whip or Power Whip is attempted. “What grace!” — Fiery Dance, Petal Dance or Revelation Dance is attempted. “An extravagant aerial finish!” — Acrobatics or Fly is attempted. Their named field power bonus is 1.5x.",
@@ -41,7 +41,7 @@ Object.assign(FieldMessageTriggers, {
 		"“The cave combusted!” — Blast Burn, Eruption, Inferno Overdrive, Mind Blown, Searing Shot or Burn Up immediately requests Volcanic Summit, with the explosion branch first attempting half-max-HP damage against unprotected/nonimmune active Pokémon. Fire Max moves request the transition without that explosion damage. Two accumulated uses of Magma Drift, Fever Pitch, Heat Wave, Lava Plume, Overheat, Incinerate, Inferno, Flame Burst, Fire Pledge or Sacred Fire also trigger it; the first prints the supercritical-temperature warning. Magma Drift retains its transition block. The misspelled Fusion Flare check does not match the real move.",
 	],
 	"chessboardterrain": [
-		"“En Passant!” — Fake Out, Feint, Feint Attack, First Impression, Shadow Sneak, Smart Strike or Sucker Punch receives the named 1.5x field modifier. Adaptive Cycle can alter the applied modifier.",
+		"“En Passant!” — Fake Out, Feint, Feint Attack, First Impression, Shadow Sneak, Smart Strike or Sucker Punch receives the named 1.5x field modifier.",
 	],
 	"coldeclipseterrain": [
 		'“The frozen reality cannot be changed!” — a new Room or Gravity use fails; existing timers remain paused.',
@@ -64,7 +64,7 @@ Object.assign(FieldMessageTriggers, {
 		"“The intense desert heat blunted the attack!” — a grounded user’s primary Water move, excluding Scald, Steam Eruption and Hydro Steam, receives 0.5x power.",
 		"“The floating sand particles partially grounded the attack!” — a primary Electric attack against a grounded target receives 0.5x power.",
 		"“The harsh desert heat augmented the attack!” — Burn Up, Dig, Needle Arm, Heat Wave, Pin Missile, Sand Tomb, Sandsear Storm, Scald, Scorching Sands, Searing Sunraze Smash, Solar Beam, Solar Blade, Steam Eruption, Thousand Waves or Hydro Steam receives its named 1.5x modifier.",
-		"“The lifeless desert strengthened the attack!” — Bonemerang, Bone Club, Bone Rush or Shadow Bone receives its named 1.5x modifier. Adaptive Cycle rules apply to these field modifiers.",
+		"“The lifeless desert strengthened the attack!” — Bonemerang, Bone Club, Bone Rush or Shadow Bone receives its named 1.5x modifier.",
 	],
 	"dragonsdenterrain": [
 		"“The sparkling song stirred the lava into a volcanic eruption!” — Sparkling Aria changes the field straight to Volcanic.",
@@ -79,7 +79,7 @@ Object.assign(FieldMessageTriggers, {
 	"holyterrain": [
 		"“Godspeed!” — Extreme Speed receives its named 1.5x modifier.",
 		"“The holy energy resonated with the attack!” — a special Fairy/Normal move receives 1.5x power, or Mystical Fire, Magical Leaf, Ancient Power, Judgment, Dei Ludicium, Sacred Fire, Sacred Sword or Return receives its separate named 1.5x modifier. Both applicable branches can print.",
-		"“The attack was cleansed...” — a primary Ghost attack or special Dark attack receives 0.5x power. Adaptive Cycle rules apply.",
+		"“The attack was cleansed...” — a primary Ghost attack or special Dark attack receives 0.5x power.",
 	],
 	"mountainterrain": [
 		"“Adieu to disappointment and spleen; What are men to rocks and mountains?” — Mountain begins.",
@@ -97,7 +97,7 @@ Object.assign(FieldMessageTriggers, {
 	],
 	"newworldterrain": [
 		"“The world’s matter reformed!” — after Gravity, Geomancy or Light of Ruin, the field attempts to become Starlight Arena.",
-		"“The ethereal energy strengthened the attack!” — one of the explicitly named 1.5x moves in this page’s move-power list is evaluated. This is not a bonus for all signature moves; the exact listed move must match. Adaptive Cycle rules apply.",
+		"“The ethereal energy strengthened the attack!” — one of the explicitly named 1.5x moves in this page’s move-power list is evaluated. This is not a bonus for all signature moves; the exact listed move must match.",
 	],
 	"rainbowterrain": [
 		"“The bright light pierced through the technicolor madness!” — after Light That Burns the Sky, Rainbow is cleared.",
@@ -107,7 +107,7 @@ Object.assign(FieldMessageTriggers, {
 		"“The snow melted away!” — after Raging Fury, Burning Jealousy, Fire Pledge, Flame Burst, Heat Wave, Incinerate, Lava Plume, Mind Blown, Searing Shot, Inferno Overdrive or a Fire Max move, the field attempts to become Mountain. Infernal Rage requires a qualifying hit to do this.",
 	],
 	"starlightarenaterrain": [
-		"“A star came crashing down!” — Doom Desire receives its named 4x power modifier while the field’s weather gate permits starlight bonuses. Adaptive Cycle rules apply.",
+		"“A star came crashing down!” — Doom Desire receives its named 4x power modifier while the field’s weather gate permits starlight bonuses.",
 	],
 	"superheatedterrain": [
 		"“Steam shot up from the field!” — Muddy Water, Sparkling Aria, Surf, Water Pledge, Water Spout, Hydro Vortex or Oceanic Operetta receives a 0.5625x named modifier. After use, those moves and Water Sport also attempt one Accuracy drop on each non-semi-invulnerable active Pokémon.",

@@ -278,7 +278,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 				assert(!p.hasAbility('telepathy'));
 			} else {
 				assert(p.hasAbility('forewarn'));
-				assert(p.hasAbility('aftermath'));
+				assert(!p.hasAbility('aftermath'));
 			}
 		});
 	it('preserves Keen Eye accuracy protection and Mirror Arena entry effects', () => {
@@ -653,7 +653,12 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 			battle.makeChoices('switch 2', 'move splash');
 			const move = prepare(p, 'tackle');
 			assert(move.convergenceAttack);
-			assert(!p.m.convergence.Physical && !p.m.convergence.Special);
+			assert.equal(!!p.m.convergence.Physical, ability !== 'Convergence');
+			assert.equal(!!p.m.convergence.Special, ability !== 'Convergence');
+			if (ability !== 'Convergence') {
+				hit(p, foe, 'tackle');
+				assert(!p.m.convergence.Physical && !p.m.convergence.Special);
+			}
 		});
 	it('runs passive Frame Perfect once even when it is also selected', () => {
 		const [p, foe] = start('Frame Perfect', false, 'Accelgor');

@@ -49,16 +49,14 @@ describe('October 19 approved restorations', () => {
 		assert(p.hasAbility('hydrabond'));
 		assert(p.hasAbility('stamina'));
 	});
-	it('Maractus selects Iron Barbs and keeps Cactus Chorus as an unsuppressed passive', () => {
-		const [p, q] = setup('Maractus', 'Iron Barbs');
-		assert.equal(Dex.species.get('maractus').abilities[1], 'Iron Barbs');
+	it('Maractus selects Oasis Thorns and keeps Cactus Chorus as an unsuppressed passive', () => {
+		const [p, q] = setup('Maractus', 'Oasis Thorns');
+		assert.equal(Dex.species.get('maractus').abilities[1], 'Oasis Thorns');
 		assert.deepEqual(p.getPassives(), ['cactuschorus']);
 		p.addVolatile('gastroacid');
 		p.hp = 2000;
-		battle.actions.runMove('watergun', q, q.getLocOf(p));
-		assert.equal(p.hp, 3200);
-		battle.field.setWeather('sandstorm');
-		assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
+		battle.actions.runMove('hypervoice', q, q.getLocOf(p), { externalMove: true });
+		assert(p.hp < 2000);
 	});
 	for (const species of ['Corsola', 'Corsola-Reborn'])
 		for (const status of ['', 'par'])
@@ -143,20 +141,14 @@ describe('October 19 approved restorations', () => {
 		assert.equal(battle.runEvent('ModifyDamage', q, ally, m, 100), 75);
 		assert.equal(battle.runEvent('ModifyDamage', q, p, m, 100), 100);
 	});
-	for (const ability of ['Cactus Chorus', 'Sand Rush', 'Water Absorb'])
-		it('Cactus Chorus passive deduplicates selected ' + ability, () => {
+	for (const ability of ['Solar Rush', 'Oasis Thorns', 'Infiltrator'])
+		it('Cactus Chorus allows opposing sound with ' + ability, () => {
 			const [p, q] = setup('Maractus', ability);
 			battle.field.setWeather('sandstorm');
-			assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
-			p.hp = 2000;
-			battle.actions.runMove('watergun', q, q.getLocOf(p));
-			assert.equal(p.hp, 3200);
-			p.setAbility('Cactus Chorus');
-			assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), 200);
-			p.hp = 2000;
-			battle.clearActiveMove();
-			battle.actions.runMove('watergun', q, q.getLocOf(p));
-			assert.equal(p.hp, 3200);
+			assert.equal(battle.runEvent('ModifySpe', p, null, null, 100), ability === 'Solar Rush' ? 200 : 100);
+			battle.actions.runMove('hypervoice', q, q.getLocOf(p), { externalMove: true });
+			assert(p.hp < p.maxhp);
+			assert(!p.hasAbilityOrPassive('soundproof'));
 		});
 	it('shared Sand Rush and Water Absorb work normally without Cactus Chorus', () => {
 		const [p, q] = setup('Mew', 'Sand Rush');

@@ -35,7 +35,7 @@ describe('Approved Primarina abilities', () => {
 			assert.deepEqual(Object.values(s.abilities), [
 				'Encore Aria',
 				'Marvel Scale',
-				'Tidal Performer',
+				"Idol's Legacy",
 			]);
 			assert(s.passives.includes('torrent'));
 		});
@@ -59,15 +59,29 @@ describe('Approved Primarina abilities', () => {
 			],
 		});
 		battle.runEvent('ModifyMove', p, q, m, m);
-		assert.equal(m.secondaries[0].chance, 20);
-		assert.equal(m.secondaries[1].chance, 40);
+		assert.equal(m.secondaries[0].chance, 10);
+		assert.equal(m.secondaries[1].chance, 20);
 		assert(m.flags.charge);
 		battle.runEvent('AfterSuccessfulSecondary', p, q, m);
 		assert(!p.side.sideConditions.safeguard);
 	});
+	it('Encore shields only Primarina from opposing sound', () => {
+		const [p, ally, foe] = setup('Encore Aria');
+		use(foe, p);
+		assert.equal(p.hp, p.maxhp);
+		assert(ally.hp < ally.maxhp);
+	});
+	for (const guard of ['protect', 'wideguard'])
+		it('Encore respects ' + guard, () => {
+			const [p, , q] = setup('Encore Aria');
+			if (guard === 'wideguard') q.side.addSideCondition(guard, q);
+			else q.addVolatile(guard, q);
+			use(p, q);
+			assert.equal(q.hp, q.maxhp);
+		});
 	for (const field of ['', 'icyterrain'])
 		it('Liquid Voice type/power exactly once ' + field, () => {
-			const [p, , q] = setup();
+			const [p, , q] = setup('Encore Aria');
 			battle.field.terrain = field;
 			const m = Dex.getActiveMove('hypervoice');
 			battle.runEvent('ModifyType', p, q, m, m);

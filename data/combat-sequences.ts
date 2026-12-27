@@ -2,6 +2,7 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 import { composeSelectedAbility } from './selected-mega-simplifications';
 import { SharedPassiveAbilityDescriptions, skipPassiveComponent } from './passive-ability-cleanup';
 import { misalignedStarsEffect } from './nov16-balance-descriptions';
+import { infinityUsers } from './technique-families';
 import { convergenceText, installMirroredTechniques } from './mirrored-techniques';
 import { starsCompositeIds } from './ability-components';
 
@@ -125,7 +126,7 @@ export function installCombatSequences(
 		move.convergencePrepared = true;
 		const state = sequence(pokemon, 'convergence');
 		if (!state.Physical || !state.Special) return;
-		state.Physical = state.Special = false;
+		if (!infinityUsers.includes(pokemon.ability)) state.Physical = state.Special = false;
 		move.convergenceAttack = true;
 		move.ignoreScreens = true;
 		move.ignorePositiveDefensive = true;

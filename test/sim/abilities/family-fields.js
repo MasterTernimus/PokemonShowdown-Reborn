@@ -75,7 +75,7 @@ describe('Family field rules', () => {
 	}
 	for (const species of ['Ariados', 'Ariados-Mega', 'Scolipede', 'Scolipede-Mega', 'Scolipede-Azzy', 'Scolipede-Mega-Azzy']) {
 		it('does not stack the partner bonus with a crit item for ' + species, () => {
-			const [p, q, ally] = setup([heart, mon(species, species.includes('-Mega') ?
+			const [p, q, ally] = setup([heart, mon(species, species.startsWith('Scolipede-Mega') ? 'Crimson Bastion' : species.includes('-Mega') ?
 				Dex.species.get(species).abilities[0] : 'Crimson Scorpion', 'pinmissile')], null, true);
 			hit(p, q, 'tackle');
 			const ratio = () => b.runEvent('ModifyCritRatio', ally, q, Dex.getActiveMove('hellssnipe'), 2);
@@ -116,7 +116,7 @@ describe('Family field rules', () => {
 		assert.equal(q.moveSlots[0].pp, pp - 2);
 	});
 	it('lets Mega Scolipede reconstruct a five-shot volley', () => {
-		const [p, q, a] = setup([heart, mon('Scolipede-Mega', 'Venom Bastion', 'pinmissile')], 'newworldterrain', true);
+		const [p, q, a] = setup([heart, mon('Scolipede-Mega', 'Crimson Bastion', 'pinmissile')], 'newworldterrain', true);
 		p.side.voices.pages = 3;
 		const move = hit(a, q, 'pinmissile');
 		assert.equal(move.multihit, 5);

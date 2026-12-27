@@ -5,6 +5,7 @@ const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
 const historical = require('./selected-simplifications-approved.json');
 const approved = { ...historical, exact: { ...historical.exact }, removed: { ...historical.removed } };
+approved.exact.toxicrenewal = ['adaptability', 'blackwatervenom'];
 approved.exact.royalsun = ['supremeoverlord', 'unnerve'];
 approved.exact.solarhydra = ['grassysurge'];
 approved.exact.enlightenment = ['limber', 'apophyllmind'];

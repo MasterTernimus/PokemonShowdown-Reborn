@@ -6,18 +6,18 @@ const { Dex } = require('../../../dist/sim');
 
 let battle;
 
-describe('Divine Mockery', () => {
+describe('Sevenfold Grip', () => {
 	afterEach(() => {
 		battle?.destroy();
 		battle = null;
 	});
 
 	it('replaces Hydra Breaker on Mega Barbaracle and retains the old alias', () => {
-		assert.equal(Dex.species.get('Barbaracle-Mega').abilities[0], 'Divine Mockery');
-		assert.equal(Dex.abilities.get('Hydra Breaker').id, 'divinemockery');
+		assert.equal(Dex.species.get('Barbaracle-Mega').abilities[0], 'Sevenfold Grip');
+		assert.equal(Dex.abilities.get('Hydra Breaker').id, 'sevenfoldgrip');
 	});
 
-	it('combines Hydra Bond and Water STAB with its separate Mold Breaker passive', () => {
+	it('combines Water STAB with its separate Mold Breaker passive', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Barbaracle', item: 'Barbaracite', moves: ['splash', 'waterfall'] },
 		], [
@@ -28,19 +28,16 @@ describe('Divine Mockery', () => {
 		const holder = battle.p1.active[0];
 		const foe = battle.p2.active[0];
 		assert.equal(holder.species.id, 'barbaraclemega');
-		assert.equal(holder.ability, 'divinemockery');
+		assert.equal(holder.ability, 'sevenfoldgrip');
 		assert.equal(holder.boosts.accuracy, 0);
 		assert.deepEqual(holder.getPassives(), ['moldbreaker']);
 		assert(!holder.hasAbility('sniper'));
 		assert(!holder.hasAbility('moldbreaker'));
 		assert(holder.hasAbilityOrPassive('moldbreaker'));
-		for (const component of ['hydrabond']) {
-			assert(holder.hasAbility(component), `Missing ${component}`);
-		}
+		assert(!holder.hasAbility('hydrabond'));
 		const waterMove = battle.dex.getActiveMove('waterfall');
 		battle.runEvent('ModifyMove', holder, foe, waterMove, waterMove);
-		assert.equal(waterMove.multihit, 3);
-		assert.equal(waterMove.multihitType, 'hydrabond');
+		assert(!waterMove.multihit);
 		assert.equal(waterMove.ignoreAbility, true);
 		assert.equal(waterMove.forceSTAB, true);
 		assert(!holder.hasType('Water'), 'Test must exercise granted Water STAB');

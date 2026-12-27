@@ -6,10 +6,20 @@ const entries: Record<string, string[]> = {
 		'Becomes Bronzong-Rejuv. Takes half damage from types the foes had on entry.',
 		'Checks both foes in doubles. Reflect Type replaces the protected types. The user stays Steel.',
 	],
+	mindfreeze: [
+		'Mind Freeze',
+		'Psychic hits have a 40% frostbite chance and gain 20% power against frostbitten targets.',
+		'Transforms eligible users into Auroreon. Immune to Ice attacks, healing 1/4 HP when hit by one. Includes Ice Body. Physical Ice moves become special. Cannot be suppressed.',
+	],
+	titanpincer: [
+		'Titan Pincer',
+		'Crabhammer and physical Steel moves use the higher of Attack or adjusted Defense.',
+		'For damage, each positive Defense stage adds 15% instead of 50%. Defense drops and incoming damage use normal scaling.',
+	],
 	relicbeam: [
 		'Relic Beam',
-		'Beams, pulses and bullets gain 30% power. Special ones use unboosted Defense for Sp. Atk.',
-		'Other special moves use Sp. Atk. Screens last 6 turns (8 with Light Clay). Rapid Spin clears Defense and Sp. Def drops on hit. See /relicbeam for the list.',
+		'Beams, pulses and bullets gain 30% power. Special ones use Defense with up to 40% extra.',
+		'The first two positive Defense stages each add 10% to the attacking stat. Each later stage adds 5%. Defense drops do not lower it. Other special moves use Sp. Atk. Screens last 6 turns (8 with Light Clay). Rapid Spin clears Defense and Sp. Def drops on hit. See /relicbeam for the list.',
 	],
 	invisiblewall: [
 		'Invisible Wall',
@@ -65,7 +75,7 @@ const entries: Record<string, string[]> = {
 	auroradomain: [
 		'Aurora Domain',
 		'Relic Veil + Refrigerate + Frozen Promise.',
-		'Sets hail and Mist. Electric moves get STAB and never miss in hail. Frozen Promise cuts the first hit per entry by 25%. Ice and Fairy hits and frostbite build Glaciation. At three charges, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves get 25% more power and bypass Ice resistance, and incoming special damage falls 20%. Fainting before awakening instead summons hail and lowers opposing Speed by 1.',
+		'Sets hail and Mist. Electric moves never miss in hail. Frozen Promise cuts the first hit per entry by 25%. Ice and Fairy hits and frostbite build Glaciation. At three charges, Puck summons five turns of hail once per battle. For three turns or until switching, Ice moves get 25% more power and bypass Ice resistance, and incoming special damage falls 20%. Fainting before awakening instead summons hail and lowers opposing Speed by 1.',
 	],
 	scaleshelter: [
 		'Scale Shelter',
@@ -85,7 +95,7 @@ const entries: Record<string, string[]> = {
 	soulfire: [
 		'Soul Fire',
 		'Absorbs Fire and Ghost. On certain fields, Fire or Ghost hits raise higher offense once a turn.',
-		'Haunted, Burning, Volcanic and Bewitched Woods grant the hit bonus. Draws in Fire and Ghost moves. Absorbing them or Will-O-Wisp grants +1 Attack and Sp. Atk. Ignores weather damage. Its burns bypass immunity and mist. Fire and Ghost attacks bypass type immunities, are resisted by Steel and Dark, and deal 4x damage to other Soul Fire users.',
+		'Haunted, Burning, Volcanic and Bewitched Woods grant the hit bonus. Draws in Fire and Ghost moves. Absorbing them or Will-O-Wisp grants +1 Attack and Sp. Atk. Ignores weather damage. Its burns bypass immunity and mist. Fire and Ghost attacks bypass type immunities, are resisted by Steel and Dark, and hit other Soul Fire users without a damage bonus.',
 	],
 };
 for (const [id, [name, shortDesc, detail]] of Object.entries(entries)) {

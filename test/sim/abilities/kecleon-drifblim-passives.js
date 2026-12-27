@@ -9,7 +9,7 @@ describe('Explicit Kecleon and Drifblim passives', () => {
 		battle = null;
 	});
 	for (const ability of ['Shed Skin', 'Protean'])
-		it('Kecleon Protean works with ' + ability + ' and suppression', () => {
+		it('Kecleon keeps Sticky Hold with ' + ability + ' and suppression', () => {
 			battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 				[{ species: 'Kecleon', ability, moves: ['watergun', 'ember'] }],
 				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }],
@@ -17,16 +17,18 @@ describe('Explicit Kecleon and Drifblim passives', () => {
 			battle.makeChoices('team 1', 'team 1');
 			const p = battle.p1.active[0],
 				q = battle.p2.active[0];
-			assert.deepEqual(p.getPassives(), ['protean']);
-			p.addVolatile('gastroacid');
+			assert.deepEqual(p.getPassives(), ['stickyhold']);
 			battle.actions.runMove('watergun', p, p.getLocOf(q));
-			assert.deepEqual(p.types, ['Water']);
+			const type = ability === 'Protean' ? 'Water' : 'Normal';
+			assert.deepEqual(p.types, [type]);
+			p.addVolatile('gastroacid');
 			battle.turn++;
 			battle.actions.runMove('ember', p, p.getLocOf(q));
-			assert.deepEqual(p.types, ['Fire']);
+			assert.deepEqual(p.types, [type]);
+			assert.deepEqual(p.getPassives(), ['stickyhold']);
 			assert.equal(
 				battle.log.filter(x => x.includes('|-start|') && x.includes('typechange')).length,
-				2
+				ability === 'Protean' ? 1 : 0
 			);
 		});
 	for (const ability of ['Unburden', 'Flare Boost'])

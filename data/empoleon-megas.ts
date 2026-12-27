@@ -73,7 +73,7 @@ export function installEmpoleonMegas(abilities: AbilityDataTable) {
 	};
 	abilities.monarchofice.onSourceAfterDamageApplied = function (damage, target, source, rawMove) {
 		const move = rawMove as MonarchMove;
-		if (damage > 0 && target.status === 'frz' && target.getMoveHitData(move).crit) {
+		if (damage > 0 && target !== source && target.status === 'frz' && move.moveHitData?.[target.getSlot()]?.crit) {
 			const thaw = (move.monarchThaw ||= []);
 			if (!thaw.includes(target)) thaw.push(target);
 		}

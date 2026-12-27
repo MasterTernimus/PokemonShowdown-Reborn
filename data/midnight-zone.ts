@@ -1,5 +1,4 @@
 import { isGroundBoneMove } from './ground-bone-moves';
-import { adaptiveFieldMultiplier } from '../sim/adaptive-cycle';
 import { type TerrainData } from '../sim/dex-terrains';
 
 /** The deepest stage of the water fields. */
@@ -96,24 +95,19 @@ export const MidnightZone: TerrainData = {
 				Electric: 'The water super-conducted the attack!',
 			};
 			if (messages[move.type]) {
-				modifier *= adaptiveFieldMultiplier(
-					this,
-					source,
-					target,
-					move.type === 'Electric' ? 1.2 : 1.5,
-				);
+				modifier *= move.type === 'Electric' ? 1.2 : 1.5;
 				this.add('-message', messages[move.type]);
 			}
 			if (move.midnightGround || move.type === 'Ground') {
-				modifier *= adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 				this.add('-message', 'The trenches strengthened the attack.');
 			}
 			if (move.id === 'waterpulse') {
-				modifier *= adaptiveFieldMultiplier(this, source, target, 1.5);
+				modifier *= 1.5;
 				this.add('-message', 'Jet-streamed!');
 			}
 			if (['anchorshot', 'dragondarts'].includes(move.id)) {
-				modifier *= adaptiveFieldMultiplier(this, source, target, 2);
+				modifier *= 2;
 				this.add('-message', 'From the depths!');
 			}
 			if (
@@ -128,7 +122,7 @@ export const MidnightZone: TerrainData = {
 					'shadowbone',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveFieldMultiplier(this, source, target, 1.2);
+				modifier *= 1.2;
 				this.add('-message', 'The lightless abyss boosted the attack.');
 			}
 			if (
@@ -145,7 +139,7 @@ export const MidnightZone: TerrainData = {
 					'menacingmoonrazemaelstrom',
 				].includes(move.id)
 			) {
-				modifier *= adaptiveFieldMultiplier(this, source, target, 0.5);
+				modifier *= 0.5;
 				this.add('-message', 'The light disappeared in the dark...');
 			}
 			if (
@@ -153,7 +147,7 @@ export const MidnightZone: TerrainData = {
 				!source.hasType('Water') &&
 				!source.hasAbilityOrPassive(['steelworker', 'schooling', 'swiftswim'])
 			) {
-				modifier *= adaptiveFieldMultiplier(this, source, target, 0.33);
+				modifier *= 0.33;
 			}
 			return this.chainModify(modifier);
 		},

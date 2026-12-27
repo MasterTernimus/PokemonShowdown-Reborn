@@ -56,12 +56,13 @@ describe('Approved Eeveelution and Cloyster passives', () => {
 			assert(!p.hasAbilityOrPassive('runaway'));
 		});
 	it('leaves excluded forms and selected slots intact', () => {
-		for (const id of ['auroreon', 'divineon', 'umbreonperfect'])
+		for (const id of ['auroreon', 'divineon'])
 			assert(!Object.values(mapping).includes(Dex.species.get(id).passives[0]));
 		assert.equal(Dex.species.get('Sylveon').abilities.H, 'Last Colour');
 		assert.equal(Dex.species.get('Umbreon').abilities[1], 'Lunar Ward');
 		assert.equal(Dex.abilities.get('Moonlight Vigil').id, 'moonlightvigil');
-		assert.equal(Dex.species.get('Umbreon-Perfect').abilities[1], 'Moonlight Vigil');
+		assert.deepEqual(Dex.species.get('Umbreon-Perfect').passives, ['innerfocus']);
+		assert.equal(Dex.species.get('Umbreon-Perfect').abilities[0], 'Eclipse Mirror');
 		assert.deepEqual(Dex.species.get('Cloyster').abilities, {
 			0: 'Frozen Fortress',
 			1: 'Skill Link',

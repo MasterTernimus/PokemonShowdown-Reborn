@@ -4161,6 +4161,12 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		num: 883,
 		gen: 7,
 	},
+	umbreonite: {
+		name: 'Umbreonite', spritenum: 509,
+		megaStone: { Umbreon: 'Umbreon-Perfect' }, itemUser: ['Umbreon'],
+		onTakeItem(item, source) { return source.baseSpecies.baseSpecies !== 'Umbreon'; },
+		num: 20006, gen: 9,
+	},
 	magearnitez: {
 		name: "Magearnite Z",
 		spritenum: 509,

@@ -60,7 +60,7 @@ describe('Ripen held Seeds', () => {
 			if (item === 'Telluric Seed') assert.equal(p.boosts.accuracy, -1);
 		});
 	for (const [ability, expected] of [
-		['Simple', 4],
+		['Simple', 2],
 		['Contrary', -2],
 	])
 		it('scales the Seed before ' + ability, () => {

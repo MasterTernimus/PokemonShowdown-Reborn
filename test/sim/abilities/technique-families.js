@@ -27,6 +27,27 @@ describe('Hidden Inventory', () => {
 		hit(p, q, 'watergun', { damage: 100, ...props });
 		return before - q.hp;
 	}
+	for (const doubles of [false, true]) {
+		it('preserves both resources on a miss and Protect, without refreshing Infinity, doubles=' + doubles, () => {
+			const [a] = start([limit, collector], doubles);
+			const q = battle.p1.pokemon[1], foe = battle.p2.active[0];
+			ready(a, foe);
+			damage(foe, a);
+			q.m.curses = 4;
+			hit(a, foe, 'watergun', { accuracy: 0 });
+			foe.addVolatile('protect');
+			hit(a, foe);
+			foe.removeVolatile('protect');
+			assert(a.m.convergence.infinitySpent && a.m.convergence.Physical && a.m.convergence.Special);
+			assert.equal(q.m.curses, 4);
+			assert(!a.side.reunionSpent);
+			assert.equal(damage(foe, a), 100);
+			assert(hit(a, foe).purple);
+			assert.equal(q.m.curses, 2);
+			assert(a.side.reunionSpent);
+			assert(!a.m.convergence.Physical && !a.m.convergence.Special);
+		});
+	}
 	function faint(p) {
 		p.faint();
 		battle.faintMessages();
@@ -256,16 +277,18 @@ describe('Hidden Inventory', () => {
 		assert.equal(damage(foe, a), 40);
 		assert.equal(damage(foe, a), 100);
 	});
-	it('a benched collector inherits Night Parade, a lower cap and a single Unbound', () => {
+	it('a benched collector recovers, fills all four curses and gets one Unbound', () => {
 		const [a, foe] = start([limit, collector]);
 		const q = battle.p1.pokemon[1];
 		q.hp = 1000;
+		q.setStatus('brn');
 		faint(a);
+		assert.equal(q.status, '');
 		assert.equal(q.hp, 1800);
-		assert.equal(q.m.curses, 3);
+		assert.equal(q.m.curses, 4);
 		battle.actions.switchIn(q, 0);
 		assert.equal(hit(q, foe, 'darkpulse').basePower, 165);
-		q.m.curses = 3;
+		q.m.curses = 4;
 		assert.equal(hit(q, foe, 'shadowball').basePower, 145);
 	});
 	it('triggers Cursed Body once and grants no Ghost damage bonus at three curses', () => {
@@ -291,7 +314,7 @@ describe('Hidden Inventory', () => {
 		faint(q);
 		assert.equal(a.hp, 1800);
 		assert.equal(a.status, '');
-		assert(a.getStat('spe') > spe);
+		assert.equal(a.getStat('spe'), spe);
 		assert(hit(a, foe).purple);
 		ready(a, foe);
 		assert(!hit(a, foe).purple);

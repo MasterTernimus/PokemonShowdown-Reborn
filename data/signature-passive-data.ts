@@ -7,7 +7,7 @@ export const SignaturePassiveSelections: { [id: string]: string } = {
 	kingler: 'titanpincer',
 	cloyster: 'pearlcurrent',
 	garganacl: 'saltbastion',
-	vikavolt: 'rechargerelay',
+	vikavolt: 'hovercannon',
 	jellicent: 'waterabsorb',
 	jellicentazzy: 'waterabsorb',
 	pinsir: 'lockinggrip',
@@ -17,6 +17,10 @@ export const SignaturePassiveSelections: { [id: string]: string } = {
 };
 /** Full ability components retained by signature passives. */
 export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
+	hovercannon: ['levitate'],
+	powercell: ['battery'],
+	ruinjaw: ['strongjaw', 'eartheater'],
+	venombrood: ['swarm', 'poisonpoint'],
 	reservoir: ['waterabsorb', 'gluttony'],
 	sunweaver: ['swarm', 'chlorophyll'],
 	wingedwraith: ['innerfocus', 'infiltrator'],
@@ -38,7 +42,7 @@ export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	spinfiend: ['technician', 'steadfast'],
 	royalremedy: ['naturalcure', 'healer'],
 	freeflight: ['moxie'],
-	cactuschorus: ['waterabsorb', 'sandrush'],
+	cactuschorus: [],
 	naturalrecovery: ['naturalcure', 'regenerator'],
 	noseformation: ['elevate'],
 	unbridledwrath: ['sheerforce', 'innerfocus'],
@@ -69,8 +73,8 @@ export const SignaturePassiveRemovedComponents: { [id: string]: readonly string[
 };
 export const SignaturePassiveDescriptions: { [id: string]: { shortDesc: string, desc: string } } = {
 	rechargerelay: {
-		shortDesc: 'Volt Switch heals the incoming teammate by 1/8 max HP.',
-		desc: 'Switching with Volt Switch heals the incoming teammate by 1/8 of its base maximum HP.',
+		shortDesc: 'Volt Switch or U-turn heals the incoming teammate by 1/4 max HP.',
+		desc: 'Switching with Volt Switch or U-turn heals the incoming teammate by 1/4 of its base maximum HP.',
 	},
 	undertow: {
 		shortDesc: 'Water attacks dealing HP damage ground surviving foes.',

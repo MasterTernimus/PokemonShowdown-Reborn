@@ -21,22 +21,6 @@ import {
 
 /** Local, individually approved reductions. Shared primitives and field rules stay intact. */
 export function installAuditCleanup(abilities: AbilityDataTable) {
-	// Native Cactus Chorus owns its callbacks, including selected/copied shared primitives.
-	for (const id of ['cactuschorus', 'waterabsorb', 'sandrush'] as const) {
-		const ability = abilities[id];
-		for (const [event, callback] of Object.entries(ability)) {
-			if (!event.startsWith('on') || typeof callback !== 'function') continue;
-			(ability as any)[event] = function (this: Battle, ...args: any[]) {
-				if (
-					this.effectState.speciesPassive !== 'cactuschorus' &&
-					this.effectState.target?.getPassives().includes('cactuschorus')
-				)
-					return;
-				return callback.apply(this, args);
-			};
-		}
-	}
-
 	delete abilities.witheringshell.onTryHit;
 	delete abilities.witheringshell.onDamage;
 	delete abilities.witheringshell.onCheckShow;
@@ -79,7 +63,6 @@ export function installAuditCleanup(abilities: AbilityDataTable) {
 	delete abilities.caverndrake.onModifyMove;
 	delete abilities.plushwhiplash.onSourceModifyDamage;
 	delete abilities.resonanceforce.onModifyMove;
-	delete abilities.cactuschorus.onAfterMoveSecondarySelf;
 	delete abilities.noblearmor.onDamagingHit;
 	// Ice Body is now only a partial effect here, so retain its recovery explicitly.
 	abilities.noblearmor.onWeather = function (pokemon, source, effect) {
@@ -188,7 +171,7 @@ export const AuditCleanupComponents: { [id: string]: string[] } = {
 	plushwhiplash: ['whiplash', 'technician'],
 	resonanceforce: [],
 	magneticbulwark: ['filter'],
-	cactuschorus: ['waterabsorb', 'sandrush'],
+	cactuschorus: [],
 	noblearmor: ['prismarmor'],
 	nightmarepulse: ['pendulumswing', 'filter', 'cursedbody', 'baddreams'],
 	gooey: [],
@@ -251,10 +234,6 @@ export const AuditCleanupDescriptions: { [id: string]: { shortDesc: string, desc
 	magneticbulwark: {
 		shortDesc: November16BalanceDescriptions.magneticbulwark.shortDesc,
 		desc: November16BalanceDescriptions.magneticbulwark.desc,
-	},
-	cactuschorus: {
-		shortDesc: 'Water Absorb + Sand Rush.',
-		desc: "Absorbs Water moves for 1/4 max HP and has Water Absorb's field healing. Doubles Speed in sandstorm, Desert and Ashen Beach; prevents sandstorm damage.",
 	},
 	noblearmor: {
 		shortDesc: 'Reduces damage; boosts defenses on certain fields; recovers in cold conditions.',

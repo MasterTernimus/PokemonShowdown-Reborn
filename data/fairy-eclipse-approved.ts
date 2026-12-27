@@ -34,8 +34,8 @@ export const FairyEclipseDescriptions = {
 	},
 	fairyring: {
 		name: 'Fairy Ring',
-		shortDesc: 'Sp. Def 1.3x; draining healing 1.3x; drains statused foes; entry Spotlights an ally.',
-		desc: "Special Defense is multiplied by 1.3. Recovery from draining moves, Strength Sap, Leech Seed, Ingrain and Aqua Ring is multiplied by 1.3, stacking once with Big Root. Each turn, each major-statused opposing Pokemon loses 1/16 max HP and this Pokemon drains the actual HP lost with its recovery bonus. Magic Guard prevents the residual loss; Liquid Ooze reverses draining recovery. Heal Block prevents recovery, not opposing residual damage. On genuine entry, applies ordinary Spotlight to one living adjacent ally until the end of the turn; does not repeat Illuminate's Spotlight.",
+		shortDesc: 'Sp. Def 1.3x; draining healing 1.3x; drains one statused foe; entry Spotlights an ally.',
+		desc: "Special Defense is multiplied by 1.3. Recovery from draining moves, Strength Sap, Leech Seed, Ingrain and Aqua Ring is multiplied by 1.3, stacking once with Big Root. Once per turn, drains 1/16 max HP from the first statused foe that can take damage. Healing uses actual HP lost with the recovery bonus. Magic Guard prevents the residual loss; Liquid Ooze reverses draining recovery. Heal Block prevents recovery, not opposing residual damage. On genuine entry, applies ordinary Spotlight to one living adjacent ally until the end of the turn; does not repeat Illuminate's Spotlight.",
 	},
 	guidingglow: {
 		name: 'Guiding Glow',
@@ -188,7 +188,10 @@ export function installFairyEclipse(abilities: AbilityDataTable) {
 				if (!foe.hp || !foe.status) continue;
 				const lost = this.damage(foe.maxhp / 16, foe, pokemon, this.effect);
 				if (!pokemon.hp || !pokemon.isActive) break;
-				if (typeof lost === 'number' && lost > 0) this.heal(lost, pokemon, foe, 'drain');
+				if (typeof lost === 'number' && lost > 0) {
+					this.heal(lost, pokemon, foe, 'drain');
+					break;
+				}
 			}
 		},
 	};

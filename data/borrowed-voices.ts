@@ -36,9 +36,9 @@ const claw = 'crimsonscorpion';
 export const voiceSummaries: Record<string, string> = {
 	cursedmarionette: 'Patchwork Heart + Misaligned Stars. Curses foes and deals 30% more to them.',
 	silkendecoy: 'Crimson Scorpion + Swarm + Self Sufficient. Other faints renew the cocoon.',
-	venombastion: 'Crimson Scorpion + Stamina. Poison or Steel hits can block a poisoned foe’s healing.',
+	crimsonbastion: 'Venom Bastion + Crimson Scorpion.',
 };
-const roles: Record<string, string> = { cursedmarionette: heart, silkendecoy: claw, venombastion: claw };
+const roles: Record<string, string> = { cursedmarionette: heart, silkendecoy: claw, crimsonbastion: claw };
 export function voiceRole(id: string) {
 	return roles[id] || id;
 }

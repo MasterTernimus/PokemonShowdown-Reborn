@@ -106,8 +106,10 @@ export function installFieldSetterReductions(abilities: AbilityDataTable) {
 	abilities.duneterror.shortDesc =
 		'Summons sand on entry and when hit; Shed Skin; sand chips foes with Ground damage.';
 	composeSelectedAbility(abilities, 'auroradomain', ['relicveil', 'refrigerate']);
+	// Base Relic Veil keeps its Electric STAB. The Mega only inherits its weather and accuracy effects.
+	delete abilities.auroradomain.onModifySTAB;
 	abilities.auroradomain.desc =
-		'Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves gain STAB and never miss in hail.';
+		'Relic Veil + Refrigerate + Frozen Promise. Sets hail and Mist. Electric moves never miss in hail.';
 	abilities.auroradomain.shortDesc = 'Relic Veil + Refrigerate + Frozen Promise.';
 	composeSelectedAbility(abilities, 'tyrantdomain', ['reliccrown', 'supremeoverlord', 'strongjaw']);
 	const startTyrantDomain = abilities.tyrantdomain.onStart!;

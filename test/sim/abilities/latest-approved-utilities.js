@@ -18,23 +18,24 @@ describe('Frightful Wings Own Tempo, Venom Armor removal and Crustle canon slot'
 		for (const s of b.sides) for (const p of s.pokemon) p.hp = p.maxhp = p.baseMaxhp = 4800;
 		return [b.p1.active[0], b.p2.active[0]];
 	}
-	it('Frightful Wings keeps Intimidate and adds full Own Tempo', () => {
+	it('Frightful Wings keeps Intimidate and draws Water', () => {
 		const [p, q] = setup('Masquerain', 'Frightful Wings');
 		assert.equal(q.boosts.atk, -1);
-		assert(p.hasAbility('owntempo'));
-		assert(!p.addVolatile('confusion', q));
+		assert(!p.hasAbility('owntempo'));
+		assert(p.hasAbility('stormdrain'));
+		assert(p.addVolatile('confusion', q));
 		b.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
-		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.boosts.atk, -1);
 		assert.deepEqual(p.getPassives(), ['prismskimmer']);
 		assert(!p.getAbility().onModifySTAB);
 		assert.equal(b.runEvent('ModifySTAB', p, q, Dex.getActiveMove('watergun'), 1), 1.5);
 	});
-	it('Own Tempo cures existing confusion on acquisition', () => {
+	it('Storm Drain leaves existing confusion on acquisition', () => {
 		const [p, q] = setup('Mew', 'No Ability');
 		p.addVolatile('confusion', q);
 		p.setAbility('Frightful Wings');
 		b.runEvent('Update', p);
-		assert(!p.volatiles.confusion);
+		assert(p.volatiles.confusion);
 	});
 	it('Venom Armor loses every Battle Armor callback and retains Dual Wield', () => {
 		const [p, q] = setup('Zangoose', 'Venom Armor');

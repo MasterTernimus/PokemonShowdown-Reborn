@@ -129,8 +129,8 @@ describe('Paradox passives and Farigiraf', () => {
 		assert.deepEqual(species.passives, ['armortail']);
 		assert.deepEqual(Object.values(species.abilities), ['Gluttony', 'Twin Focus', 'Sap Sipper']);
 		const king = Dex.species.get('Slowking');
-		assert.deepEqual(king.passives, ['analytic']);
-		assert.deepEqual(Object.values(king.abilities), ['Neutralization', 'Measured Counsel', 'Regenerator']);
+		assert.deepEqual(king.passives, ['measuredcounsel']);
+		assert.deepEqual(Object.values(king.abilities), ['Neutralization', 'Blackened Resolve', 'Regenerator']);
 		assert(!Object.values(Dex.species.get('Slowking-Galar').abilities).includes('Royal Decree'));
 	});
 	it('Farigiraf absorbs Grass with Sap Sipper and still blocks priority', () => {

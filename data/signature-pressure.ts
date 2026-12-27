@@ -92,31 +92,27 @@ export function resolveAbsolDoom(battle: Battle, holder: Pokemon, id: 'omenedge'
 	}
 }
 
-function installForbiddenKnowledge(tome: AbilityDataTable[ID]) {
-	const charge = 'forbiddenknowledgecharge', ready = 'forbiddenknowledgeready';
-	installPressureBank(tome, charge, ready);
+function installGospelRecords(tome: AbilityDataTable[ID]) {
 	const record = tome.onDamagingHit!;
 	tome.onDamagingHit = function (damage, holder, attacker, move) {
 		const known = holder.m.tomeOfAvariceMoves?.length || 0;
 		record.call(this, damage, holder, attacker, move);
 		if (holder.m.tomeOfAvariceMoves?.length > known) revise(holder);
-		if (holder.species.id !== 'sableyemega' || !holder.hp || holder.volatiles[ready] ||
-			!(holder.m.tomeOfAvariceMoves?.length > known)) return;
-		holder.addVolatile(holder.removeVolatile(charge) ? ready : charge);
 	};
 	tome.onSourceDamagingHit = function (damage, foe, holder, move) {
-		if (!holder.volatiles[ready] || !holder.hp || !foe.hp || !damage || holder.isAlly(foe) ||
-			move.category === 'Status' || move.flags.futuremove || !this.movehasType(move, ['Dark', 'Ghost'])) return;
+		if (holder.species.id !== 'sableyemega' || move.name !== 'Greed Gospel' ||
+			holder.m.gospelDrainEntry === holder.m.ultraRivalryEntryToken ||
+			!holder.hp || !foe.hp || !damage || holder.isAlly(foe)) return;
 		const recorded: ID[] = holder.m.tomeOfAvariceMoves || [];
 		let drained = 0;
 		for (const slot of foe.moveSlots) {
 			if (slot.pp && recorded.includes(slot.id)) drained += foe.deductPP(slot.id, 2);
 		}
 		if (!drained) return;
+		holder.m.gospelDrainEntry = holder.m.ultraRivalryEntryToken;
 		revise(holder);
-		holder.removeVolatile(ready);
 		this.add('-activate', holder, 'ability: Tome of Avarice');
-		this.add('-message', 'Forbidden Knowledge drained ' + String(drained) + ' PP from ' + foe.name + '’s recorded moves!');
+		this.add('-message', 'Greed Gospel drained ' + String(drained) + ' PP from ' + foe.name + '’s recorded moves!');
 	};
 }
 
@@ -307,7 +303,7 @@ export function installSignaturePressure(abilities: AbilityDataTable) {
 			this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
 		}
 	};
-	installForbiddenKnowledge(abilities.tomeofavarice);
+	installGospelRecords(abilities.tomeofavarice);
 	installIllOmen(abilities.omenedge);
 	installIllOmen(abilities.doomwarning);
 	installAttackSequence(abilities.heartofthefurnace, 'forgecharge', 'forgeready', 'forge');

@@ -9,7 +9,6 @@ function ignoresEntryHazards(battle: Battle, pokemon: Pokemon) {
 import { callTailwindWeather, isMountainWindField, restoreTailwindWeather } from './mountain-wind';
 import { removeSpikesLayer } from './dune-carver';
 import { rewardFirstDraft, rewardTeamCure, rewardWideGuard } from './legendary-abilities';
-import { adaptiveFieldMultiplier, adaptiveEnvironment } from '../sim/adaptive-cycle';
 import { clearWonderRoomDrops, wonderRoomPowerTrick } from './room-move-effects';
 import { resolveNaturePowerMove } from './nature-power';
 import { tidalSoundproofSource } from './primarina-approved';
@@ -286,7 +285,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 55,
 		basePowerCallback(pokemon, target, move) {
-			if (pokemon.item && adaptiveEnvironment(target, 'fields')) return move.basePower;
 			if (!pokemon.item || this.field.isTerrain('bigtopterrain')) {
 				this.debug("BP doubled for no item");
 				return move.basePower * 2;
@@ -1374,7 +1372,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onBasePower(basePower, pokemon, target) {
-			if (adaptiveEnvironment(target, 'fields') && !(target.status || target.hasAbilityOrPassive('comatose'))) return;
 			if (target.status || target.hasAbilityOrPassive('comatose') || this.field.isTerrain(['corrosivemistterrain', 'murkwatersurfaceterrain', 'corrosiveterrain', 'wastelandterrain'])) {
 				return this.chainModify(2);
 			}
@@ -5375,13 +5372,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				let modifier = 1;
 				const electrified = ['explosion', 'hurricane', 'muddywater', 'selfdestruct', 'smackdown', 'thousandarrows', 'surf', 'overdrive', 'wildboltstorm'];
 				if (move.type === 'Electric' && attacker.canBenefitFromTerrain() && !attacker.isSemiInvulnerable()) {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 				}
 				if (move.id === 'magnetbomb') {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 2);
+					modifier *= 2;
 				}
 				if (electrified.includes(move.id)) {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 				}
 				return this.chainModify(modifier);
 			},
@@ -5845,7 +5842,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields') && !this.field.isAura('psychicterrain')) return;
 			if (this.field.isTerrainOrAura('psychicterrain') && source.canBenefitFromTerrain()) {
 				this.debug('terrain buff');
 				return this.chainModify(1.5);
@@ -6313,7 +6309,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, nonsky: 1, metronome: 1 },
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (this.field.terrainState.terrainChanges?.get('waterpledge') === 1 || this.field.terrainState.terrainChanges?.get('grasspledge') === 1) {
 				return this.chainModify(1.3);
 			}
@@ -6435,7 +6430,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, nonsky: 1, metronome: 1 },
 		onTryMove(attacker) {
-			if (adaptiveEnvironment(attacker, 'fields')) return;
 			if (this.field.isTerrain('newworldterrain')) {
 				this.add('-message', 'The unformed land diffused the attack...');
 				return false;
@@ -8891,7 +8885,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, nonsky: 1, metronome: 1 },
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (this.field.terrainState.terrainChanges?.get('waterpledge') === 1 || this.field.terrainState.terrainChanges?.get('firepledge') === 1) {
 				return this.chainModify([5325, 4096]);
 			}
@@ -8999,30 +8992,30 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				let modifier = 1;
 				if (weakenedMoves.includes(move.id)) {
 					this.debug('move weakened by grassy terrain');
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 0.5);
+					modifier *= 0.5;
 				}
 				if (move.type === 'Grass' && attacker.canBenefitFromTerrain()) {
 					this.debug('grassy terrain boost');
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 				}
 				if (move.type === 'Fire' && defender.isGrounded()) {
 					this.debug('grassy terrain boost');
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 				}
 				if (windyMoves.includes(move.id)) {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 					this.add('-message', 'The wind picked up strength from the field!');
 				}
 				if ((igniteMoves.includes(move.id) && !this.field.isWeather(['raindance', 'primordealsea']) && !this.field.pseudoWeather['watersport']) || (move.isMax && move.type === 'Fire')) {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+					modifier *= 1.3;
 				}
 				if (move.id === 'sludgewave' || move.id === 'aciddownpour')
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+					modifier *= 1.3;
 				if (move.id === 'muddywater' || move.id === 'surf') {
 					const marshCounter = move.id === 'muddywater' ? 2 : 1;
 					const currentCounter = this.field.terrainState.terrainChanges?.get('swampterrain') ?? 0;
 					if (currentCounter + marshCounter >= 3) {
-						modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+						modifier *= 1.3;
 					}
 				}
 				return this.chainModify(modifier);
@@ -10562,7 +10555,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				break;
 			}
 			if (this.field.isTerrain('skyterrain')) move.accuracy = true;
-			if (typeof move.accuracy === 'number' && move.accuracy < 70 && adaptiveEnvironment(pokemon, 'weather')) move.accuracy = 70;
 		},
 		secondary: {
 			chance: 30,
@@ -11097,7 +11089,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 65,
 		basePowerCallback(pokemon, target, move) {
-			if (adaptiveEnvironment(target, 'fields') && !target.status && !target.hasAbilityOrPassive('comatose') && !pokemon.hasAbility('sinisterblaze')) return move.basePower;
 			if (
 				target.status || target.hasAbilityOrPassive('comatose') ||
 				this.field.isTerrain('hauntedterrain') ||
@@ -11349,7 +11340,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { tail: 1, contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (this.field.isTerrain('electricterrain')) return this.chainModify(1.5);
 		},
 		onModifyMove(move) {
@@ -12084,7 +12074,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (pokemon.getStat('atk', false, true) > pokemon.getStat('spa', false, true)) move.category = 'Physical';
 		},
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (this.field.isTerrain('holyterrain') || this.field.isTerrain('starlightarenaterrain')) {
 				return this.chainModify(1.3);
 			}
@@ -14067,7 +14056,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		selfdestruct: "always",
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields') && !this.field.isAura('mistyterrain')) return;
 			if ((this.field.isTerrain(['mistyterrain', 'corrosivemistterrain']) || this.field.isAura('mistyterrain')) && source.canBenefitFromTerrain()) {
 				this.debug('misty terrain boost');
 				return this.chainModify(1.5);
@@ -14134,26 +14122,26 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (move.type === 'Dragon') {
 					this.debug('misty terrain weaken');
 					this.add('-message', 'The draconic energy was leeched by the terrain!');
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 0.5);
+					modifier *= 0.5;
 				}
 				if (move.type === 'Fairy') {
 					this.add('-message', 'The mist buoyed the fairy type move!');
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 				}
 				if (weakMoves.includes(move.id)) {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 0.5);
+					modifier *= 0.5;
 				}
 				if (strMoves.includes(move.id)) {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 				}
 				if (move.id === 'mistyexplosion') {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 2);
+					modifier *= 2;
 				}
 				if ((corrosiveMoves.includes(move.id) && this.field.terrainState.terrainChanges?.get('corrosivemistterrain') === 1) || move.id === 'aciddownpour') {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+					modifier *= 1.3;
 				}
 				if (windyMoves.includes(move.id)) {
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.3);
+					modifier *= 1.3;
 				}
 				return this.chainModify(modifier);
 			},
@@ -14258,7 +14246,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (this.field.isTerrain('coldeclipseterrain')) {
 				factor = 0.75;
 			}
-			if (factor < 0.5 && adaptiveEnvironment(pokemon, 'weather')) factor = 0.5;
 			const success = !!this.heal(this.modify(pokemon.maxhp, factor));
 			if (!success) {
 				this.add('-fail', pokemon, 'heal');
@@ -14295,8 +14282,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				factor = 0.25;
 				break;
 			}
-			if (factor < 0.5 && adaptiveEnvironment(pokemon, 'weather')) factor = 0.5;
-			if (!adaptiveEnvironment(pokemon, 'fields') && this.field.isTerrain(['coldeclipseterrain', 'darkcrystalcavernterrain'])) {
+			if (this.field.isTerrain(['coldeclipseterrain', 'darkcrystalcavernterrain'])) {
 				factor = 0.25;
 			}
 			const success = !!this.heal(this.modify(pokemon.maxhp, factor));
@@ -16103,7 +16089,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 20,
 		basePowerCallback(pokemon, target, move) {
-			if (adaptiveEnvironment(target, 'fields')) return move.basePower + 20 * pokemon.positiveBoosts();
 			let modifier = 1;
 			if (this.field.isTerrain('coldeclipseterrain')) {
 				modifier = 2;
@@ -16317,7 +16302,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields') && !this.field.isAura('electricterrain')) return;
 			if (this.field.isTerrainOrAura('electricterrain')) {
 				this.debug('psyblade electric terrain boost');
 				return this.chainModify(1.5);
@@ -16459,11 +16443,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				let modifier = 1;
 				if (move.type === 'Psychic' && attacker.canBenefitFromTerrain() && !attacker.isSemiInvulnerable()) {
 					this.debug('psychic terrain boost');
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 				}
 				if (strengthenedMoves.includes(move.id)) {
 					this.debug('psychic terrain boost');
-					modifier *= adaptiveFieldMultiplier(this, attacker, defender, 1.5);
+					modifier *= 1.5;
 				}
 				return this.chainModify(modifier);
 			},
@@ -17656,7 +17640,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 70,
 		basePowerCallback(source, target, move) {
-			if (adaptiveEnvironment(target, 'fields') && !this.field.isAura('electricterrain')) return move.basePower;
 			if (this.field.isTerrainOrAura('electricterrain') && target.isGrounded()) {
 				if (!source.isAlly(target)) this.hint(`${move.name}'s BP doubled on grounded target.`);
 				return move.basePower * 2;
@@ -19692,7 +19675,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			return !target.fainted;
 		},
 		onTryMove(attacker) {
-			if (adaptiveEnvironment(attacker, 'fields')) return;
 			if (this.field.isTerrain(['dragonsdenterrain'])) {
 				return null;
 			}
@@ -20328,7 +20310,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			}
 		},
 		onTryMove(attacker, defender, move) {
-			if (!adaptiveEnvironment(attacker, 'fields') && this.field.isTerrain(['darkcrystalcavernterrain']) && !this.field.isWeather('sunnyday')) {
+			if (this.field.isTerrain(['darkcrystalcavernterrain']) && !this.field.isWeather('sunnyday')) {
 				this.debug('Dark Crystal Cavern sun suppress');
 				this.add('-fail', attacker, move, '[from] Dark Crystal Cavern');
 				this.attrLastMove('[still]');
@@ -20351,7 +20333,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			return null;
 		},
 		onBasePower(basePower, pokemon, target) {
-			if (adaptiveEnvironment(pokemon, 'weather')) return;
 			const weakWeathers = ['raindance', 'primordialsea', 'sandstorm', 'hail', 'snowscape'];
 			if (weakWeathers.includes(pokemon.effectiveWeather())) {
 				this.debug('weakened by weather');
@@ -20377,7 +20358,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			}
 		},
 		onTryMove(attacker, defender, move) {
-			if (!adaptiveEnvironment(attacker, 'fields') && this.field.isTerrain(['darkcrystalcavernterrain']) && !this.field.isWeather('sunnyday')) {
+			if (this.field.isTerrain(['darkcrystalcavernterrain']) && !this.field.isWeather('sunnyday')) {
 				this.debug('Dark Crystal Cavern sun suppress');
 				this.add('-fail', attacker, move, '[from] Dark Crystal Cavern');
 				this.attrLastMove('[still]');
@@ -20399,7 +20380,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			return null;
 		},
 		onBasePower(basePower, pokemon, target) {
-			if (adaptiveEnvironment(pokemon, 'weather')) return;
 			const weakWeathers = ['raindance', 'primordialsea', 'sandstorm', 'hail', 'snowscape'];
 			if (weakWeathers.includes(pokemon.effectiveWeather())) {
 				this.debug('weakened by weather');
@@ -22216,8 +22196,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				break;
 			default:
 			}
-			if (factor < 0.5 && adaptiveEnvironment(pokemon, 'weather')) factor = 0.5;
-			if (!adaptiveEnvironment(pokemon, 'fields') && this.field.isTerrain(['darkcrystalcavernterrain', 'coldeclipseterrain'])) {
+			if (this.field.isTerrain(['darkcrystalcavernterrain', 'coldeclipseterrain'])) {
 				factor = 0.25;
 			}
 			const success = !!this.heal(this.modify(pokemon.maxhp, factor));
@@ -22604,7 +22583,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: {},
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (this.field.isTerrain('electricterrain')) {
 				return this.chainModify(5325 / 4096);
 			}
@@ -22804,7 +22782,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1, pulse: 1 },
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (!this.field.getAura() && this.field.isTerrain(['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain', 'rainbowterrain', 'mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) return this.chainModify(2);
 		},
 		onModifyType(move, pokemon) {
@@ -23044,7 +23021,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				break;
 			}
 			if (this.field.isTerrain(['mountainterrain', 'snowymountainterrain', 'volcanictopterrain', 'skyterrain'])) move.accuracy = true;
-			if (typeof move.accuracy === 'number' && move.accuracy < 70 && adaptiveEnvironment(pokemon, 'weather')) move.accuracy = 70;
 		},
 		secondary: {
 			chance: 30,
@@ -24056,7 +24032,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		onBasePower(basePower, pokemon, target) {
-			if (adaptiveEnvironment(target, 'fields') && !(['psn', 'tox'].includes(target.status))) return;
 			if (target.status === 'psn' || target.status === 'tox' || this.field.isTerrain(['corrosivemistterrain', 'corrosiveterrain', 'murkwatersurfaceterrain', 'wastelandterrain'])) {
 				return this.chainModify(2);
 			}
@@ -24257,7 +24232,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, nonsky: 1, metronome: 1 },
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (this.field.terrainState.terrainChanges?.get('grasspledge') === 1 || this.field.terrainState.terrainChanges?.get('firepledge') === 1) {
 				return this.chainModify([5325, 4096]);
 			}
@@ -25114,7 +25088,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (this.field.isTerrain('fairytaleterrain')) {
 				this.add('-message', 'The blade cuts true!');
 				return this.chainModify(1.5);
@@ -25140,7 +25113,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (this.field.isTerrain('forestterrain')) this.add('-message', "They're coming out of the woodwork!");
 		},
 		onBasePower(basePower, source, target) {
-			if (adaptiveEnvironment(target, 'fields')) return;
 			if (this.field.isTerrain('forestterrain')) return this.chainModify(1.5);
 		},
 		onAfterHit(target, source, move) {

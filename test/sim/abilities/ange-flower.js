@@ -32,7 +32,7 @@ describe('Ange flower strike and Eternal Floette', () => {
 			assert.equal(battle.runEvent(event, p, q, Dex.getActiveMove(id), 100), power, id);
 		}
 	});
-	for (const species of ['Eevee-Starter', 'Umbreon', 'Divineon']) {
+	for (const species of ['Eevee-Starter', 'Divineon']) {
 		it(species + ' gains one stage in each offense upon Holy entry through Ascendance', () => {
 			battle = common.createBattle({ formatid: 'gen9holyfield' }, [
 				[{ species, ability: 'Ascendance', moves: ['tackle'] }],

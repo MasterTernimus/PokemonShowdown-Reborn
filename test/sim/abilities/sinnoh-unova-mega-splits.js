@@ -164,8 +164,8 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		battle.runEvent('DamagingHit', p, q, Dex.getActiveMove('tackle'), 1);
 		assert.equal(battle.field.terrain, '');
 		battle.singleEvent('SourceAfterFaint', p.getAbility(), p.abilityState, q, p, Dex.getActiveMove('shadowball'), 1);
-		assert.equal(battle.field.terrain, 'hauntedterrain');
-		assert.equal(battle.field.terrainState.duration, 5);
+		assert.equal(battle.field.terrain, '');
+		assert(battle.field.isAura('hauntedaura'));
 	});
 	it('Scrafty preserves shared one-quarter healing and cleansing after suppression and ability changes', () => {
 		const [p] = setup('Scrafty-Mega');

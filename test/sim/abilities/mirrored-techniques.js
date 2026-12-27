@@ -129,7 +129,7 @@ describe('Mirrored techniques and Mega Pressure', () => {
 		});
 	}
 	for (const ability of ['Malevolent Shrine', 'Limitless']) {
-		it(ability + ' cannot charge through Protect or regain a spent charge on a block', () => {
+		it(ability + ' only charges on hits and follows its own spending rule on Protect', () => {
 			start(ability);
 			q.addVolatile('protect');
 			hit('slash');
@@ -141,25 +141,26 @@ describe('Mirrored techniques and Mega Pressure', () => {
 			assert(p.volatiles[key]);
 			q.addVolatile('protect');
 			assert.equal(hit('tackle'), 0);
-			assert(!p.volatiles[key]);
+			assert.equal(!!p.volatiles[key], ability === 'Limitless');
 		});
 	}
-	it('Forbidden Knowledge needs two distinct records and drains only known moves once', () => {
+	it('Greed Gospel drains only recorded moves once per entry without a second meter', () => {
 		start('Tome of Avarice', 'Sableye-Mega');
 		hit('watergun', q, p, { multihit: 3 });
-		hit('watergun', q, p);
-		assert(p.volatiles.forbiddenknowledgecharge);
-		hit('ember', q, p);
-		assert(p.volatiles.forbiddenknowledgeready);
-		swap(2);
-		hit('watergun');
-		assert(p.volatiles.forbiddenknowledgeready);
-		const pp = q.moveSlots.map(m => m.pp);
-		hit('bite', p, q, { multihit: 2 });
-		assert.deepEqual(q.moveSlots.map((m, i) => pp[i] - m.pp), [0, 2, 2, 0]);
-		assert(!p.volatiles.forbiddenknowledgeready);
-		hit('ember', q, p);
 		assert(!p.volatiles.forbiddenknowledgecharge);
+		const pp = q.moveSlots.map(m => m.pp);
+		hit('bite');
+		assert.deepEqual(q.moveSlots.map(m => m.pp), pp);
+		hit('powergem');
+		assert.deepEqual(q.moveSlots.map((m, i) => pp[i] - m.pp), [0, 2, 0, 0]);
+		hit('ember', q, p);
+		assert(!p.volatiles.forbiddenknowledgeready);
+		hit('powergem');
+		assert.deepEqual(q.moveSlots.map((m, i) => pp[i] - m.pp), [0, 2, 0, 0]);
+		swap();
+		const reentry = q.moveSlots.map(m => m.pp);
+		hit('powergem');
+		assert.deepEqual(q.moveSlots.map((m, i) => reentry[i] - m.pp), [0, 2, 2, 0]);
 	});
 	it('Devotion counts spread targets separately and heals active allies on release', () => {
 		start('Void Voice', 'Gardevoir-Mega-Alt', true);

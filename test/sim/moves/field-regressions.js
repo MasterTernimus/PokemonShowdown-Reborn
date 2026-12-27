@@ -204,11 +204,13 @@ describe('Field audit regressions', () => {
 			assert.equal(Dex.terrains.get(id).condition.onFieldStart, Dex.data.Terrains[id].condition.onFieldStart, id);
 		}
 	});
-	it('activates Mirror Armor evasion on Mirror Arena entry', () => {
+	it('does not grant Mirror Armor evasion on Mirror Arena entry', () => {
 		const [source] = setup();
 		battle.field.startTerrain('mirrorarenaterrain');
 		source.setAbility('mirrorarmor');
-		assert.equal(source.boosts.evasion, 1);
+		assert.equal(source.boosts.evasion, 0);
+		source.setAbility('irondominion');
+		assert.equal(source.boosts.evasion, 0);
 	});
 	it('puts Stealth Rock on both sides when a Telluric Seed activates on Wasteland', () => {
 		const [source] = setup();
