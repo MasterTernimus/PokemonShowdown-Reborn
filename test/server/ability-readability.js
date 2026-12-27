@@ -4,6 +4,7 @@ const { Dex } = require('../../dist/sim');
 const { ReadableAbilitySummaries, PlainLanguageAbilityDescriptions, PlainLanguagePassiveDescriptions } = require('../../dist/data/ability-readability');
 const { AbilityDescriptionOverrides } = require('../../dist/data/ability-descriptions');
 const { AbilityDisplaySummaries } = require('../../dist/data/ability-display-summaries');
+const { fossilText } = require('../../dist/data/fossil-text');
 const { AbilitiesText } = require('../../dist/data/text/abilities');
 const { SignaturePassiveDescriptions } = require('../../dist/data/signature-passive-data');
 describe('Readable ability summaries', () => {
@@ -24,7 +25,12 @@ describe('Readable ability summaries', () => {
 		};
 		for (const [id, shortDesc] of Object.entries(ReadableAbilitySummaries)) {
 			assert.equal(Dex.abilities.get(id).shortDesc, require('../../dist/data/form-balance-text').formSummaries[id] || revised[id] || shortDesc);
-			assert(Dex.abilities.get(id).desc.length > shortDesc.length, id);
+			// The fossil catalog also contains complete single-line rules.
+			if (fossilText[id]?.desc === shortDesc) {
+				assert.equal(Dex.abilities.get(id).desc, fossilText[id].desc, id);
+			} else {
+				assert(Dex.abilities.get(id).desc.length > shortDesc.length, id);
+			}
 		}
 		assert.match(Dex.abilities.get('skytyrant').desc, /Dragon and Flying attacks ignore positive defensive stages/);
 		assert.match(Dex.abilities.get('forewarn').desc, /excluding OHKO moves/);

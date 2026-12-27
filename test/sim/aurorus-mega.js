@@ -20,7 +20,7 @@ describe('Aurorus-Mega', () => {
 		assert.equal(Dex.items.get('Aurorite').megaStone.Aurorus, mega.name);
 	});
 
-	it('starts Snow Warning without entry Veil, then sets five-turn Veil without changing the field on faint', () => {
+	it('starts hail and never sets automatic Veil on entry or faint', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Aurorus', item: 'Aurorite', ability: 'relicarmor', moves: ['splash', 'tackle'] },
 		], [{ species: 'Magikarp', moves: ['splash'] }]]);
@@ -42,8 +42,8 @@ describe('Aurorus-Mega', () => {
 		aurorus.faint();
 		battle.faintMessages();
 		assert.equal(battle.field.terrain, '');
-		assert.equal(aurorus.side.sideConditions['auroraveil'].duration, 5);
-		assert(battle.log.some(line => line.startsWith('|-sidestart|') && line.includes('Aurora Veil')));
+		assert(!aurorus.side.getSideCondition('auroraveil'));
+		assert(!battle.log.some(line => line.startsWith('|-sidestart|') && line.includes('Aurora Veil')));
 	});
 
 	it('does not retain removed Relic Armor healing and permits manual Aurora Veil', () => {

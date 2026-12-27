@@ -107,7 +107,8 @@ describe('Signature immunity and event form', () => {
 			assert.equal(p.species.id, 'galvantularejuv');
 			assert.deepEqual(p.getTypes(), ['Bug', 'Rock']);
 			assert.deepEqual(p.species.baseStats, { hp: 70, atk: 127, def: 60, spa: 47, spd: 60, spe: 108 });
-			assert.equal(p.species.bst, Dex.species.get('galvantula').bst);
+			assert.equal(p.species.bst, 472);
+			assert.equal(Dex.species.get('galvantula').bst, 480, 'The Sp. Atk buff belongs to base Galvantula');
 		} finally {
 			b.destroy();
 		}

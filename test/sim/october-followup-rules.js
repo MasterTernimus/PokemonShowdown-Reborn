@@ -63,10 +63,9 @@ describe('October follow-up rules', () => {
 		assert.deepEqual(species.passives, ['infiltrator']);
 		assert.deepEqual(species.abilities, {
 			0: 'Soul Siphon',
-			1: 'Flame Body',
+			1: 'World in Ashes',
 			H: 'Cursed Collection',
 			S: 'Soul Fire',
-			E: 'World in Ashes',
 		});
 		for (const ability of Object.values(species.abilities)) {
 			const result = new TeamValidator('gen9nofieldsinglesgame').validateTeam([

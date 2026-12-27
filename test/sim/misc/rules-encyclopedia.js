@@ -13,7 +13,7 @@ describe('Public custom rules and read-only team clinic', () => {
 	});
 	it('shows Politoed regular slots, passive, forms and event distinctions', () => {
 		const d = rulesDetail('species', 'Politoed');
-		assert.deepEqual(d.abilities.filter(a => a.slot !== 'S').map(a => a.name), ['Damp', 'Royal Decree', 'Storm Song']);
+		assert.deepEqual(d.abilities.filter(a => a.slot !== 'S').map(a => a.name), ['Storm Song', 'Royal Decree', 'Drizzle']);
 		assert.equal(d.passives[0].name, 'Zen');
 		assert(d.forms.includes('Politoed-Rejuv'));
 		assert(d.event.moves.find(m => m.id === 'dragoncheer').exclusive);
