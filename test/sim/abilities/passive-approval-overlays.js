@@ -783,6 +783,7 @@ const priorRoster = {
 	stats: exports.stats,
 };
 exports.abilities = (id, fallback) => {
+	if (id === 'chandelureaevian') return { 0: 'Volt Siphon', 1: 'Levitate', H: 'Magic Guard' };
 	if (id === 'roseradeaevian') return { 0: 'Aevian Mask' };
 	if (id === 'skeledirgeaevian') return { 0: 'Aevian Dirge' };
 	const slots = {
