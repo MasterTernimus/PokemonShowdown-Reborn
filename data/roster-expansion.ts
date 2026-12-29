@@ -63,6 +63,11 @@ export function applyApprovedRosterAbilities(base: AbilityDataTable) {
 	});
 	add('corneredfang', 'Cornered Fang', {
 		...base.guts,
+		onSourceAfterDamageApplied(damage, target, user, move) {
+			if (move.effectType === 'Move' && move.flags.bite && foeHit(damage, target, user)) {
+				this.heal(damage / 4, user, user, this.effect);
+			}
+		},
 		onStart() {
 			this.effectState.used = false;
 		},
@@ -77,19 +82,19 @@ export function applyApprovedRosterAbilities(base: AbilityDataTable) {
 		},
 	});
 	add('nighthoard', 'Night Hoard', {
+		...base.thickfat,
 		onStart() {
 			this.effectState.primed = false;
 		},
 		onEatItem(item, pokemon) {
 			if (!item.isBerry) return;
-			this.heal(pokemon.baseMaxhp / 8, pokemon, pokemon, this.effect);
+			this.heal(pokemon.baseMaxhp / 4, pokemon, pokemon, this.effect);
 			this.effectState.primed = true;
 		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (
 				!foeHit(damage, target, source) ||
 				!this.effectState.primed ||
-				move.type !== 'Dark' ||
 				!move.flags['bite']
 			)
 				return;

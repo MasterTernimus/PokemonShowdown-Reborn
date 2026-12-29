@@ -1,10 +1,11 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
+import { soundPower } from './draft-support';
 import { composeSelectedAbility } from './selected-mega-simplifications';
 
 export const specialistText = {
 	eclipsemirror: {
-		name: 'Eclipse Mirror', shortDesc: 'Magic Bounce. Reflecting a move clears your Defense and Sp. Def drops.',
-		desc: 'Magic Bounce reflects eligible status moves and hazards. Each reflection clears your negative Defense and Sp. Def stages. Mega Umbreon upgrades Baddy Bad to Midnight Reflection.',
+		name: 'Eclipse Mirror', shortDesc: 'Magic Bounce. Reflect to clear defensive drops and heal 1/8 HP once a turn.',
+		desc: 'Magic Bounce reflects eligible status moves and hazards. Each reflection clears your negative Defense and Sp. Def stages. The first reflection each turn restores 1/8 HP. Mega Umbreon upgrades Baddy Bad to Midnight Reflection.',
 	},
 	dunekeeper: {
 		name: 'Dune Keeper', shortDesc: 'The first Ground hit each entry clears hazards on your side.',
@@ -15,8 +16,8 @@ export const specialistText = {
 		desc: 'Contact costs the attacker 1/8 HP. Draws in Water moves and absorbs them to raise Attack and Sp. Atk by 1.',
 	},
 	cactuschorus: {
-		name: 'Cactus Chorus', shortDesc: 'Normal sound attacks become Grass.',
-		desc: 'Your damaging Normal sound moves become Grass, including Hyper Voice.',
+		name: 'Cactus Chorus', shortDesc: 'Wind Power. Sound attacks gain 30% power. Normal sound attacks become Grass.',
+		desc: 'Wind Power absorbs wind moves for +1 Sp. Atk and boosts Sp. Atk under Tailwind. Sound attacks gain 30% power. Damaging Normal sound moves become Grass. Only the strongest sound bonus applies.',
 	},
 	frightfulwings: {
 		name: 'Frightful Wings', shortDesc: 'Intimidate + Storm Drain.',
@@ -48,6 +49,10 @@ export const specialistText = {
 	},
 };
 function restoreMirrorDefenses(battle: Battle, holder: Pokemon) {
+	if (holder.m.mirrorHealTurn !== battle.turn) {
+		holder.m.mirrorHealTurn = battle.turn;
+		battle.heal(holder.baseMaxhp / 8, holder, holder, battle.effect);
+	}
 	for (const stat of ['def', 'spd'] as const) {
 		if (holder.boosts[stat] >= 0) continue;
 		holder.boosts[stat] = 0;
@@ -80,7 +85,10 @@ export function installSpecialists(a: AbilityDataTable) {
 	composeSelectedAbility(a, 'frightfulwings', ['intimidate', 'stormdrain'], true);
 	composeSelectedAbility(a, 'toxicrenewal', ['adaptability', 'blackwatervenom'], true);
 	a.cactuschorus = {
-		...specialistText.cactuschorus, num: 11295, rating: 3, flags: {},
+		...a.windpower, ...specialistText.cactuschorus, num: 11295, rating: 4, flags: {},
+		onBasePower(power, user, target, move) {
+			if (move.category !== 'Status' && move.flags.sound) soundPower(this, 1.3);
+		},
 		onModifyType(move) {
 			if (move.category !== 'Status' && move.type === 'Normal' && move.flags.sound) move.type = 'Grass';
 		},
@@ -136,7 +144,13 @@ export function installSpecialists(a: AbilityDataTable) {
 				!['Water', 'Fighting', 'Rock'].includes(move.type)) return;
 			const old = this.effectState.gripType;
 			this.effectState.gripType = move.type;
-			if (old && old !== move.type) this.heal(user.baseMaxhp / 8, user, user, this.effect);
+			if (!old || old === move.type) return;
+			if (user.hp === user.maxhp && user.boosts.spe < 0) {
+				user.boosts.spe = 0;
+				this.add('-setboost', user, 'spe', 0, '[from] ability: Sevenfold Grip');
+			} else {
+				this.heal(user.baseMaxhp / 8, user, user, this.effect);
+			}
 		},
 	};
 	for (const [id, text] of Object.entries(specialistText)) Object.assign(a[id as ID], text);

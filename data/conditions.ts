@@ -1690,11 +1690,11 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 			if (data.source.hasAbility('normalize') && this.gen >= 6) {
 				data.moveData.type = 'Normal';
 			}
-			if (data.move === 'writtenfate' && target.status === 'brn') {
+			if (data.move === 'writtenfate' && target.status) {
 				data.moveData.flags = { ...data.moveData.flags, bypasssub: 1 };
 			}
 			const hitMove = new this.dex.Move(data.moveData) as ActiveMove;
-			if (data.move === 'writtenfate' && target.status === 'brn') hitMove.ignoreScreens = true;
+			if (data.move === 'writtenfate') hitMove.ignoreScreens = true;
 
 			const hitResult = this.actions.trySpreadMoveHit([target], data.source, hitMove, true);
 			resolveUltraEgoCombat(this, hitMove);
@@ -2317,6 +2317,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 				for (const volatile of Object.keys(pokemon.volatiles)) {
 					if (
 						volatile === 'dynamax' ||
+						(['kiaicharge', 'kiaiready'].includes(volatile) && pokemon.hasAbilityOrPassive('perfectform')) ||
 						(volatile === 'stellarhealing' && pokemon.terastallized === 'Stellar')
 					)
 						continue;

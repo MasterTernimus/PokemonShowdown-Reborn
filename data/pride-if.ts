@@ -22,9 +22,9 @@ export const PrideText = {
 	},
 	predestinedend: {
 		name: 'Predestined End',
-		shortDesc: 'Magician. Take 30% less from a repeated attack once per foe per entry.',
-		desc: 'Magician. Take 30% less from a repeated attack once per foe per entry. ' +
-			'After that repeat, your next neutral hit on that foe is super effective. Future Sight becomes Written Fate.' + family,
+		shortDesc: 'Magician. Take 40% less from a repeat until you earn a counter.',
+		desc: 'Magician. Take 40% less from a repeat until you earn a counter. ' +
+			'Your next neutral hit on that foe becomes super effective, then tracking restarts. Future Sight becomes Written Fate.' + family,
 	},
 	merchantofdeath: {
 		name: 'Merchant of Death',
@@ -497,7 +497,7 @@ const healer: AbilityDataTable[ID] = {
 	},
 };
 
-type Prediction = { foe: Pokemon, last: ID, spent?: boolean, ready?: boolean };
+type Prediction = { foe: Pokemon, last: ID, ready?: boolean };
 function predictions(user: Pokemon): Prediction[] {
 	user.abilityState.predictions ||= [];
 	return user.abilityState.predictions;
@@ -511,10 +511,10 @@ const oracle: AbilityDataTable[ID] = {
 	},
 	onSourceModifyDamage(damage, foe, holder, move: ActiveMove & { predictedBy?: Set<Pokemon> }) {
 		const record = predictions(holder).find(p => p.foe === foe);
-		if (record && !record.spent && record.last === move.id && (move.hit || 1) === 1) {
+		if (record && !record.ready && record.last === move.id && (move.hit || 1) === 1) {
 			(move.predictedBy ||= new Set()).add(holder);
 		}
-		if (move.predictedBy?.has(holder)) return this.chainModify(0.7);
+		if (move.predictedBy?.has(holder)) return this.chainModify(0.6);
 	},
 	onAfterDamageApplied(damage, holder, foe, move) {
 		if (!damage || !holder.hp || !foe || holder.isAlly(foe) || move.effectType !== 'Move' ||
@@ -522,15 +522,17 @@ const oracle: AbilityDataTable[ID] = {
 		const records = predictions(holder);
 		const record = records.find(p => p.foe === foe);
 		if (!record) records.push({ foe, last: move.id });
-		else if (!record.spent && record.last === move.id) {
-			record.spent = record.ready = true;
+		else if (!record.ready && record.last === move.id) {
+			record.ready = true;
 			this.add('-activate', holder, 'ability: Predestined End', `[of] ${foe}`);
 		} else record.last = move.id;
 	},
 	onSourceAfterDamageApplied(damage, target, holder, move) {
 		if (!damage || move.effectType !== 'Move' || move.category === 'Status') return;
-		const record = predictions(holder).find(p => p.foe === target);
-		if (record) record.ready = false;
+		if (!target.getMoveHitData(move).foretoldHit) return;
+		const records = predictions(holder);
+		const index = records.findIndex(p => p.foe === target && p.ready);
+		if (index >= 0) records.splice(index, 1);
 	},
 };
 

@@ -494,8 +494,8 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		num: 20,
 		name: 'Raticate',
 		types: ['Normal'],
-		baseStats: { hp: 75, atk: 115, def: 75, spa: 50, spd: 75, spe: 90 },
-		abilities: { 0: 'Cornered Fang', 1: 'Strong Jaw', H: 'Hustle' },
+		baseStats: { hp: 80, atk: 120, def: 80, spa: 50, spd: 80, spe: 90 },
+		abilities: { 0: 'Cornered Fang', 1: 'Plunder Fang', H: 'Scrap Fighter' },
 		heightm: 0.7,
 		weightkg: 18.5,
 		color: 'Brown',
@@ -511,8 +511,8 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		baseSpecies: 'Raticate',
 		forme: 'Alola',
 		types: ['Dark', 'Normal'],
-		baseStats: { hp: 90, atk: 105, def: 80, spa: 40, spd: 90, spe: 75 },
-		abilities: { '0': 'Pickup', '1': 'Night Hoard', H: 'Thick Fat' },
+		baseStats: { hp: 100, atk: 110, def: 85, spa: 40, spd: 90, spe: 75 },
+		abilities: { '0': 'Plunder Fang', '1': 'Night Hoard', H: 'Scrap Fighter' },
 		heightm: 0.7,
 		weightkg: 25.5,
 		color: 'Black',
@@ -5682,7 +5682,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Normal'],
 		gender: 'F',
 		baseStats: { hp: 105, atk: 100, def: 120, spa: 30, spd: 85, spe: 100 },
-		abilities: { 0: 'Thick Fat', 1: 'Scrappy', H: 'Stamina', S: 'Holy Cow' },
+		abilities: { 0: 'Dairy Duty', 1: 'Barnstormer', H: 'Pasture Guard', S: 'Holy Cow' },
 		heightm: 1.2,
 		weightkg: 75.5,
 		color: 'Pink',
@@ -8968,9 +8968,10 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Roserade-Aevian',
 		baseSpecies: 'Roserade-Aevian',
 		forme: 'Aevian',
+		standalone: true,
 		types: ['Ground', 'Fighting'],
 		baseStats: { hp: 75, atk: 60, def: 75, spa: 125, spd: 115, spe: 90 },
-		abilities: { 0: 'Dry Skin', 1: 'Technician', H: 'False Devotion' },
+		abilities: { 0: 'Aevian Mask' },
 		heightm: 0.9,
 		weightkg: 14.5,
 		color: 'Brown',
@@ -16070,7 +16071,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Dragon', 'Ground'],
 		gender: 'N',
 		baseStats: { hp: 108, atk: 100, def: 121, spa: 81, spd: 95, spe: 95 },
-		abilities: { 0: 'Aura Break', S: 'Power Construct' },
+		abilities: { 0: 'Shed Skin', S: 'Power Construct', H: 'Sand Force' },
 		heightm: 5,
 		weightkg: 305,
 		color: 'Green',
@@ -16095,7 +16096,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Dragon', 'Ground'],
 		gender: 'N',
 		baseStats: { hp: 54, atk: 100, def: 71, spa: 61, spd: 85, spe: 115 },
-		abilities: { 0: 'Aura Break', S: 'Power Construct' },
+		abilities: { 0: 'Infiltrator', S: 'Power Construct', H: 'Strong Jaw' },
 		heightm: 1.2,
 		weightkg: 33.5,
 		color: 'Black',
@@ -16128,7 +16129,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Dragon', 'Ground'],
 		gender: 'N',
 		baseStats: { hp: 216, atk: 70, def: 91, spa: 216, spd: 85, spe: 100 },
-		abilities: { 0: 'Aura Break' },
+		abilities: { 0: 'Core Authority' },
 		heightm: 7.7,
 		weightkg: 610,
 		color: 'Green',
@@ -18285,7 +18286,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel', 'Fairy'],
 		gender: 'N',
 		baseStats: { hp: 80, atk: 125, def: 115, spa: 170, spd: 115, spe: 95 },
-		abilities: { 0: 'Clockwork Core' },
+		abilities: { 0: 'Hallowed Heart' },
 		heightm: 1.3,
 		weightkg: 248.1,
 		color: 'Gray',
@@ -18301,7 +18302,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Steel', 'Fairy'],
 		gender: 'N',
 		baseStats: { hp: 80, atk: 125, def: 115, spa: 170, spd: 115, spe: 95 },
-		abilities: { 0: 'Clockwork Core' },
+		abilities: { 0: 'Hallowed Heart' },
 		heightm: 1.3,
 		weightkg: 248.1,
 		color: 'Red',
@@ -20623,7 +20624,8 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		evoLevel: 36,
 		eggGroups: ['Field'],
 		cosmeticFormes: ['Skeledirge-Alt'],
-		formeOrder: ['Skeledirge', 'Skeledirge-Alt'],
+		otherFormes: ['Skeledirge-Aevian'],
+		formeOrder: ['Skeledirge', 'Skeledirge-Alt', 'Skeledirge-Aevian'],
 	},
 	skeledirgealt: {
 		isCosmeticForme: true,
@@ -20643,7 +20645,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Fairy', 'Poison'],
 		genderRatio: { M: 0.875, F: 0.125 },
 		baseStats: { hp: 90, atk: 50, def: 110, spa: 103, spd: 105, spe: 77 },
-		abilities: { 0: 'Unaware', 1: 'Misty Surge', H: 'Venom Canticle' },
+		abilities: { 0: 'Aevian Dirge' },
 		heightm: 1.6,
 		weightkg: 326.5,
 		color: 'Purple',
@@ -25079,7 +25081,7 @@ Pokedex.cursola.abilities!['0'] = 'Cursed Body';
 
 Pokedex.mrmime.abilities!['1'] = 'Soundproof';
 Pokedex.fearow.abilities!['0'] = 'Keen Eye';
-Pokedex.kingler.abilities!['1'] = 'Hyper Cutter';
+Pokedex.kingler.abilities = { 0: 'Reef Armor', 1: 'Tough Claws', H: 'Shellcracker' };
 Pokedex.cloyster.abilities!['H'] = 'Shell Armor';
 Pokedex.garganacl.abilities!['1'] = 'Inner Focus';
 Pokedex.jellicent.abilities!['0'] = 'Regenerator';
@@ -25318,8 +25320,8 @@ Pokedex.houndoom.abilities!['1'] = 'Infiltrator';
 
 Pokedex.ferrothorn.abilities!['0'] = 'Mineral Grip';
 
-Pokedex.stunfisk.baseStats = { hp: 109, atk: 66, def: 99, spa: 95, spd: 109, spe: 32 };
-Pokedex.stunfiskgalar.baseStats = { hp: 109, atk: 95, def: 109, spa: 66, spd: 99, spe: 32 };
+Pokedex.stunfisk.baseStats = { hp: 109, atk: 66, def: 105, spa: 115, spd: 113, spe: 32 };
+Pokedex.stunfiskgalar.baseStats = { hp: 109, atk: 115, def: 113, spa: 66, spd: 105, spe: 32 };
 Object.assign(Pokedex.stunfisk.abilities!, { 0: 'Livewire Trap', 1: 'Mudflat Dynamo' });
 Object.assign(Pokedex.stunfiskgalar.abilities!, { 0: 'Iron Clamp', 1: 'Baited Counter' });
 
@@ -25592,7 +25594,7 @@ Pokedex.lapras.abilities!.H = 'Storm Memory';
 Pokedex.swanna.abilities = { 0: 'Jetstream Ballet', 1: 'Swift Swim', H: 'Perfect Idol' };
 
 // Apply cosmetic equivalence after all approved base-species revisions.
-Pokedex.machamp.abilities = { 0: 'Grit and Glory', 1: 'Fourthhold Guard', H: 'Perfect Form' };
+Pokedex.machamp.abilities = { 0: 'Grit and Glory', 1: 'Fourthhold Guard', H: 'No Guard' };
 Pokedex.machampgmax.abilities = { 0: "Titan's Knuckles" };
 Pokedex.pinsirmega.abilities = { 0: 'Unbridled Flight' };
 Pokedex.heracrossmega.abilities = { 0: 'Herculean Might' };
@@ -25669,7 +25671,7 @@ Pokedex.feraligatrmega.abilities = { 0: 'Tidal Eruption' };
 Pokedex.venusaur.abilities![1] = 'Unaware';
 Pokedex.charizard.abilities![1] = 'Rivalry';
 Pokedex.blastoise.abilities!.H = 'Rain Dish';
-Pokedex.machamp.abilities = { 0: 'Guts', 1: 'Inner Focus', H: 'Perfect Form' };
+
 Pokedex.mrmime.abilities = { 0: 'Soundproof', 1: 'Technician', H: 'Filter' };
 Pokedex.electabuzz.abilities![0] = 'Motor Drive';
 Pokedex.magmar.abilities![0] = 'White Smoke';
@@ -25957,7 +25959,7 @@ const promotedEvents = {
 	0: [
 		'raichu', 'exploud', 'meowsticf', 'crabominable', 'mimikyu',
 		'mimikyubusted', 'guzzlord', 'drednaw', 'clefable', 'persian', 'marowak', 'hitmontop',
-		'miltank', 'altaria', 'absol', 'luxray', 'vespiquen', 'honchkrow', 'audino',
+		'altaria', 'absol', 'luxray', 'vespiquen', 'honchkrow', 'audino',
 		'vanilluxe', 'stunfisk', 'chesnaught', 'corviknight', 'thievul', 'frosmoth', 'annihilape',
 	],
 	1: [
@@ -26074,7 +26076,7 @@ Pokedex.watchog.baseStats = { hp: 75, atk: 100, def: 85, spa: 55, spd: 85, spe: 
 // Lower-usage species. Keep regional and Mega stat spreads independent.
 for (const [id, changes] of Object.entries({
 	flygon: { spa: 90 }, grafaiai: { def: 75 }, klawf: { hp: 85, spd: 70 },
-	stonjourner: { spd: 50 }, pincurchin: { hp: 68, spd: 95 },
+	stonjourner: { hp: 115, atk: 140, def: 145, spd: 90 }, pincurchin: { hp: 68, spd: 95 },
 	farfetchd: { hp: 77, atk: 105, def: 65, spd: 72, spe: 80 },
 	vigoroth: { atk: 95, spe: 95 }, dewott: { atk: 90, spe: 70 },
 	wartortle: { hp: 70, spa: 75 }, bayleef: { hp: 75, spd: 90 }, grovyle: { atk: 85, spe: 105 },
@@ -26083,7 +26085,7 @@ for (const id of ['squawkabilly', 'squawkabillyblue', 'squawkabillyyellow', 'squ
 	Pokedex[id].baseStats = { ...Pokedex[id].baseStats!, hp: 92, def: 61 };
 }
 Pokedex.klawf.abilities = { 0: 'Anger Shell', 1: 'Solid Rock', H: 'Regenerator' };
-Pokedex.stonjourner.abilities = { 0: 'Power Spot', 1: 'Sturdy', H: 'Solid Rock' };
+Pokedex.stonjourner.abilities = { 0: 'Stone Circle', 1: 'Sturdy', H: 'Solid Rock' };
 Pokedex.komala.abilities = { 0: 'Thick Fat', 1: 'Sap Sipper', H: 'Sleepwalker' };
 Pokedex.pincurchin.abilities = { 0: 'Lightning Rod', 1: 'Electric Surge', H: 'Regenerator' };
 Pokedex.farfetchd.abilities = { 0: 'Hollow Hero', 1: 'Azure Flash', H: 'Clean Sweep' };
@@ -26182,7 +26184,7 @@ const familyChoices: Record<string, FamilyChoices> = {
 	talonflame: { H: 'Infiltrator' },
 	tyranitar: { event: 'Colourless King' },
 	tyrantrum: { 1: 'Strong Jaw' },
-	vanilluxe: { 0: 'Weak Armor' },
+	vanilluxe: { 0: 'Twin Scoops' },
 	vespiquen: { 0: 'Royal Decree' },
 	watchog: { H: 'Analytic' },
 	wigglytuff: { 1: 'Competitive' },
@@ -26229,7 +26231,7 @@ for (const [skin, base] of Object.entries({
 
 // Shattered Stardom uses ordinary slots, including the matching costumes and dance styles.
 for (const id of [
-	'primarina', 'primarinaalt', 'meowsticf', 'oricorio', 'oricoriopompom', 'oricoriopau', 'oricoriosensu',
+	'primarina', 'primarinaalt', 'meowsticf',
 ]) {
 	Pokedex[id as ID].abilities!.H = "Idol's Legacy";
 }
@@ -26256,3 +26258,122 @@ Pokedex.swellow.abilities = { 0: 'Guts', 1: 'Scrappy', H: 'Competitive' };
 Pokedex.barbaracle.abilities!.H = 'Riptide Grip';
 Pokedex.barbaraclemega.abilities = { 0: 'Sevenfold Grip' };
 Pokedex.furfroustar.abilities!.H = 'Fur Coat';
+
+Pokedex.crawdaunt.abilities = { 0: 'Adaptability', 1: 'Unburden', H: 'Siege Claw' };
+Pokedex.granbull.abilities = { 0: 'Loyal Guard', 1: 'Guts', H: 'Ego Breaker' };
+Pokedex.granbullalt.abilities = { ...Pokedex.granbull.abilities };
+Pokedex.mismagiusaevian.abilities!.H = 'Briar Hex';
+Pokedex.melmetal.abilities = { 0: 'Filter', 1: 'Clear Body', H: 'Forge Heart' };
+for (const id of ['oricorio', 'oricoriopompom', 'oricoriopau', 'oricoriosensu'] as const) {
+	Pokedex[id].abilities!.H = 'Dance of Dawn';
+}
+Pokedex.obstagoon.abilities![0] = 'Scrappy';
+Pokedex.revavroom.abilities = { 0: 'Levitate', 1: 'Motor Drive', H: 'Redline' };
+Pokedex.dragalge.abilities!.S = 'Mutable Flesh';
+Pokedex.wobbuffet.abilities = { 0: 'Aroma Veil', 1: 'Counterbalance', H: 'Shared Anguish', S: 'Endless Pursuit' };
+Pokedex.shuckle.abilities = { 0: 'Sticky Hold', 1: 'Berry Cask', H: 'Contrary' };
+Pokedex.revavroom.baseStats = { hp: 90, atk: 125, def: 95, spa: 54, spd: 80, spe: 96 };
+Pokedex.forretress.abilities = { 0: 'Caltrop Case', 1: 'Kiln Shell', H: 'Perfect Construction' };
+Pokedex.kecleon.abilities = { 0: 'Shed and Seek', 1: 'Adaptive Cycle', H: 'Protean' };
+Pokedex.kecleon.baseStats = { hp: 95, atk: 120, def: 95, spa: 60, spd: 125, spe: 45 };
+Pokedex.forretress.baseStats = { ...Pokedex.forretress.baseStats!, spa: 85, spd: 90 };
+Pokedex.relicanth.baseStats = { ...Pokedex.relicanth.baseStats!, spd: 84 };
+Pokedex.cramorant.baseStats = { hp: 90, atk: 85, def: 85, spa: 105, spd: 105, spe: 90 };
+for (const id of ['cramorantgulping', 'cramorantgorging'] as const) {
+	Pokedex[id].baseStats = { ...Pokedex.cramorant.baseStats, def: 95, spd: 115 };
+}
+
+/** Preserve normal, hidden and event slots separately when changing a role. */
+for (const [id, slots] of Object.entries({
+	rapidash: { 0: 'Blazing Lance', H: 'Home Stretch' },
+	rapidashgalar: { H: 'Dreamstride' },
+	onix: { 1: 'Sand Rush' },
+	chansey: { 0: 'Friend Guard' },
+	tangela: { 1: 'Stamina' },
+	sudowoodo: { 0: 'Rock Head', 1: 'Forest Mimic', H: 'Sap Sipper' },
+	piloswine: { 1: 'Snow Warning', H: 'Scrappy' },
+	donphan: { 0: 'Technician' },
+	nosepass: { H: 'Sand Stream' },
+	lairon: { H: 'Filter' },
+	camerupt: { 1: 'Lava Reservoir' },
+	dusclops: { 0: 'Prankster' },
+	tropius: { H: 'Harvest' }, komala: { 0: 'Battle Armor' }, illumise: { 1: 'Regenerator' },
+	dunsparce: { 1: 'Shed Skin' }, swalot: { 0: 'Cursed Body' },
+	plusle: { 1: 'Competitive' }, minun: { H: 'Frisk' },
+	spinda: { 1: 'Regenerator' }, togetic: { 0: 'Friend Guard' },
+	buneary: { 0: 'Prankster' },
+	riolu: { 0: 'Scrappy' },
+	lickitung: { 0: 'Thick Fat', 1: 'Gluttony' },
+	lickilicky: { H: 'Unaware' },
+	simisage: { H: 'Monkey Business' }, simisear: { H: 'Monkey Business' }, simipour: { H: 'Monkey Business' },
+	amoonguss: { 1: 'Dry Skin' },
+	florges: { 0: 'Garden Grace', S: 'Reborn Flower' },
+	barraskewda: { S: 'Infiltrator' },
+	sneasleraevian: { S: 'Shadow Retainer' },
+	pawmot: { 1: 'Emergency Response' },
+})) {
+	const species = Pokedex[id as ID];
+	species.abilities = { ...species.abilities!, ...slots };
+}
+Pokedex.florgesreborn.abilities = { ...Pokedex.florges.abilities! };
+Pokedex.skeledirgealt.abilities = { ...Pokedex.skeledirge.abilities! };
+
+for (const [id, [hp, atk, def, spa, spd, spe]] of Object.entries({
+	luxraymega: [85, 160, 96, 75, 104, 115],
+	ledian: [85, 75, 50, 55, 110, 90], ledianmega: [85, 100, 90, 95, 90, 115],
+	onix: [55, 75, 160, 30, 65, 70], sudowoodo: [110, 130, 125, 30, 95, 30],
+	nosepass: [60, 45, 135, 65, 100, 30], lairon: [75, 100, 140, 50, 65, 40],
+	piloswine: [100, 105, 80, 60, 70, 50], vigoroth: [80, 100, 80, 55, 65, 95],
+	mothim: [80, 75, 65, 120, 65, 95],
+	buneary: [65, 76, 59, 44, 66, 90], riolu: [55, 85, 55, 40, 55, 75],
+	lickitung: [100, 75, 80, 60, 85, 30], vanilluxe: [91, 85, 90, 124, 100, 90],
+	falinks: [75, 110, 100, 70, 75, 75], falinksmega: [75, 145, 135, 70, 80, 100],
+	barraskewda: [71, 123, 65, 60, 55, 136],
+})) {
+	Pokedex[id as ID].baseStats = { hp, atk, def, spa, spd, spe };
+}
+
+for (const id of ['polteageist', 'polteageistantique'] as const) {
+	Pokedex[id].baseStats = { hp: 80, atk: 65, def: 77, spa: 134, spd: 114, spe: 70 };
+	Pokedex[id].abilities = { ...Pokedex.polteageist.abilities!, H: 'Second Pour' };
+}
+Pokedex.hypno.baseStats = { hp: 100, atk: 50, def: 85, spa: 113, spd: 125, spe: 67 };
+Pokedex.hypno.abilities!.H = 'Magic Guard';
+
+Pokedex.diancie.abilities = { 0: 'Clear Body', 1: 'Sturdy', H: 'Competitive' };
+Pokedex.carbink.abilities = { 0: 'Arcane Chamber', 1: 'Crown Jewel', H: 'Filter' };
+Pokedex.tapukoko.abilities = { 0: 'Island Watch', 1: 'Lightning Rod', H: 'Island Chorus' };
+Pokedex.tapulele.abilities = { 0: 'Island Watch', 1: 'Competitive', H: 'Island Chorus' };
+Pokedex.tapubulu.abilities = { 0: 'Island Watch', 1: 'Sap Sipper', H: 'Island Chorus' };
+Pokedex.tapufini.abilities = { 0: 'Island Watch', 1: 'Water Absorb', H: 'Island Chorus' };
+Pokedex.granbull.abilities.S = 'Broken Sanctuary';
+Pokedex.drednaw.abilities![0] = 'Reef Breaker';
+Pokedex.slurpuff.abilities!.H = 'Cheek Pouch';
+Pokedex.aromatisse.abilities![1] = 'Regenerator';
+Pokedex.dedenne.abilities![1] = 'Electric Surge';
+Pokedex.comfey.abilities!.H = 'Regenerator';
+Pokedex.carbink.baseStats = { hp: 65, atk: 75, def: 150, spa: 75, spd: 150, spe: 45 };
+Pokedex.drednaw.baseStats = { hp: 95, atk: 125, def: 110, spa: 48, spd: 83, spe: 74 };
+Pokedex.drednawgmax.baseStats = { hp: 153, atk: 135, def: 115, spa: 48, spd: 90, spe: 74 };
+Pokedex.slurpuff.baseStats = { hp: 105, atk: 82, def: 98, spa: 90, spd: 93, spe: 72 };
+Pokedex.aromatisse.baseStats = { hp: 111, atk: 72, def: 88, spa: 109, spd: 111, spe: 29 };
+Pokedex.dedenne.baseStats = { hp: 82, atk: 58, def: 72, spa: 106, spd: 82, spe: 110 };
+Pokedex.comfey.baseStats = { hp: 71, atk: 52, def: 95, spa: 92, spd: 115, spe: 100 };
+
+// Crown transformations and rock specialists.
+Pokedex.avalugg.abilities = { ...Pokedex.avalugg.abilities!, 0: 'Glacial Plow' };
+Pokedex.avalugghisui.abilities = { ...Pokedex.avalugghisui.abilities!, H: 'Calving Armor' };
+Pokedex.garganacl.abilities = { ...Pokedex.garganacl.abilities!, 1: 'Solid Rock' };
+Pokedex.golem.baseStats = { hp: 98, atk: 138, def: 130, spa: 55, spd: 72, spe: 57 };
+Pokedex.golemalola.baseStats = { hp: 98, atk: 138, def: 130, spa: 55, spd: 72, spe: 57 };
+Pokedex.crustle.baseStats = { hp: 95, atk: 125, def: 135, spa: 45, spd: 95, spe: 50 };
+Pokedex.druddigon.baseStats = { hp: 101, atk: 132, def: 103, spa: 65, spd: 92, spe: 57 };
+Pokedex.druddigonrejuv.baseStats = { hp: 101, atk: 54, def: 91, spa: 132, spd: 96, spe: 76 };
+Pokedex.avalugg.baseStats = { hp: 105, atk: 120, def: 184, spa: 44, spd: 79, spe: 28 };
+Pokedex.avalugghisui.baseStats = { hp: 105, atk: 135, def: 184, spa: 34, spd: 64, spe: 38 };
+Pokedex.coalossal.baseStats = { hp: 110, atk: 95, def: 120, spa: 95, spd: 95, spe: 30 };
+Pokedex.coalossalgmax.baseStats = { hp: 165, atk: 95, def: 120, spa: 95, spd: 95, spe: 30 };
+Pokedex.garganacl.baseStats = { hp: 105, atk: 110, def: 130, spa: 45, spd: 95, spe: 35 };
+Pokedex.rabsca.abilities = { 0: 'Cradle Ward', 1: 'Elevate', H: 'Astral Orb' };
+Pokedex.corsolagalar.abilities![0] = 'Pale Reef';
+Pokedex.corsolagalar.baseStats = { hp: 70, atk: 55, def: 100, spa: 85, spd: 100, spe: 30 };

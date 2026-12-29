@@ -143,7 +143,7 @@ describe('Approved thematic species passives', () => {
 				}
 			);
 	it('Hyper Cutter blocks only external Attack drops with a duplicate composite once', () => {
-		const [p, t] = setup('Crawdaunt', 'Icebreaker');
+		const [p, t] = setup('Pinsir', 'Icebreaker');
 		suppression(p, t, () => {
 			battle.boost({ atk: -1, def: -1 }, p, t, Dex.moves.get('growl'));
 			assert.equal(p.boosts.atk, 0);

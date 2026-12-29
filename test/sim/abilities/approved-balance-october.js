@@ -59,7 +59,7 @@ describe('Approved Soul Cremation, Dread Maw and Star Boxer balance', () => {
 		const [p, t] = setup('Soul Cremation', true);
 		p.hp = 1;
 		p.setItem('bigroot');
-		hit(p, t, 'heatwave', { basePower: 200, target: 'allAdjacentFoes' });
+		hit(p, t, 'heatwave', { basePower: 300, target: 'allAdjacentFoes' });
 		hit(p, t, 'flamethrower', { basePower: 200 });
 		assert.equal(p.hp - 1, Math.floor(p.maxhp / 6));
 		assert(battle.p2.active.every(x => x.volatiles.soulsiphonblock));

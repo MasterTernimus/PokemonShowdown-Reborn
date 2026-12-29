@@ -22,13 +22,13 @@ describe('Kingler Water/Steel refinement', () => {
 		const kingler = Dex.species.get('Kingler');
 		assert.deepEqual(kingler.types, ['Water', 'Steel']);
 		assert.deepEqual(kingler.passives, ['titanpincer']);
-		assert.deepEqual(kingler.abilities, { 0: 'Shell Armor', 1: 'Hyper Cutter', H: 'Shellcracker' });
+		assert.deepEqual(kingler.abilities, { 0: 'Reef Armor', 1: 'Tough Claws', H: 'Shellcracker' });
 		assert.deepEqual(Dex.species.get('Kingler-Gmax').types, ['Water', 'Steel']);
 		assert.equal(Dex.species.get('Kingler-Gmax').abilities[0], 'Crushing Depths');
 	});
 	it('uses stronger Defense for Crabhammer and physical Steel but not special Steel or other attacks', () => {
 		const p = setup(); p.storedStats.def = 500; p.storedStats.atk = 100;
-		for (const id of ['crabhammer', 'ironhead', 'metalclaw']) assert(modified(id, p).titanPincer);
+		for (const id of ['crabhammer', 'hammerarm', 'ironhead', 'metalclaw']) assert(modified(id, p).titanPincer);
 		for (const id of ['flashcannon', 'waterfall', 'bodyslam']) assert(!modified(id, p).titanPincer);
 	});
 	it('retains Attack when higher or tied, and considers current defensive stages', () => {
@@ -45,8 +45,8 @@ describe('Kingler Water/Steel refinement', () => {
 		p.boosts.def = 1;
 		assert(damage() > baseline);
 	});
-	it('offers Hyper Cutter protection separately from the Titan Pincer passive', () => {
-		const p = setup('Hyper Cutter');
+	it('offers Hyper Cutter protection through the Titan Pincer passive', () => {
+		const p = setup('Reef Armor');
 		battle.boost({ atk: -1 }, p, battle.p2.active[0], battle.dex.abilities.get('intimidate'));
 		assert.equal(p.boosts.atk, 0);
 		battle.boost({ atk: -1 }, p, p, battle.dex.moves.get('superpower'));

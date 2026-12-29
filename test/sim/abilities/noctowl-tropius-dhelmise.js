@@ -57,7 +57,7 @@ describe('Approved Noctowl, Tropius and Dhelmise abilities', () => {
 			],
 			[
 				'tropius',
-				{ 0: 'Fruitful Bough', 1: 'Hospitality', H: 'Windy Surge' },
+				{ 0: 'Fruitful Bough', 1: 'Hospitality', H: 'Harvest' },
 				[105, 90, 90, 75, 90, 65],
 			],
 			[

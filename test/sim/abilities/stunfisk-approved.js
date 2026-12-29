@@ -28,7 +28,7 @@ function hit(p, t, id = 'tackle', extra = {}) {
 		{ target: t }
 	);
 }
-describe('Both approved 510 BST Stunfisk kits', () => {
+describe('Both approved 540 BST Stunfisk kits', () => {
 	afterEach(() => {
 		b?.destroy();
 		b = null;
@@ -37,20 +37,20 @@ describe('Both approved 510 BST Stunfisk kits', () => {
 		for (const [id, stats, passive, abilities] of [
 			[
 				'stunfisk',
-				[109, 66, 99, 95, 109, 32],
+				[109, 66, 105, 115, 113, 32],
 				'damp',
 				{ 0: 'Adaptive Cycle', 1: 'Mudflat Dynamo', H: 'Earth Eater' },
 			],
 			[
 				'stunfiskgalar',
-				[109, 95, 109, 66, 99, 32],
+				[109, 115, 113, 66, 105, 32],
 				'suctioncups',
 				{ 0: 'Iron Clamp', 1: 'Baited Counter', H: 'Adaptive Cycle' },
 			],
 		]) {
 			const p = Dex.species.get(id);
 			assert.deepEqual(Object.values(p.baseStats), stats);
-			assert.equal(p.bst, 510);
+			assert.equal(p.bst, 540);
 			assert.deepEqual(p.passives, [passive]);
 			assert.deepEqual(p.abilities, abilities);
 		}
@@ -196,4 +196,64 @@ describe('Both approved 510 BST Stunfisk kits', () => {
 			else hit(kind === 'ally' ? a : q, p);
 			assert.equal(b.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
 		});
+});
+
+describe('Wetland signature moves', () => {
+	afterEach(() => { b?.destroy(); b = null; });
+	for (const [species, ability, other, base, name, power, type, coverage] of [
+		['Stunfisk', 'Mudflat Dynamo', 'Earth Eater', 'electroweb', 'Bog Surge', 75, 'Electric', ['voltswitch', 'paraboliccharge', 'spikes']],
+		['Stunfisk-Galar', 'Iron Clamp', 'Baited Counter', 'snaptrap', 'Steel Maw', 85, 'Steel', ['ironhead', 'bodypress', 'spikes', 'jawlock']],
+		['Carnivine', 'Apex Flytrap', 'Regenerator', 'snaptrap', 'Pitcher Trap', 85, 'Grass', ['hornleech', 'spikyshield', 'psychicfangs', 'jawlock']],
+	]) {
+		it(species + ' learns coverage and upgrades only with ' + ability, () => {
+			const mon = Dex.species.get(species);
+			assert.equal(mon.bst, 540);
+			const pool = Dex.species.getLearnsetData(mon.id).learnset;
+			for (const move of [base, ...coverage]) assert(pool[move], move);
+			const [p, ally, q] = setup(ability, species);
+			const alt = Dex.getActiveMove(base);
+			p.setAbility(other);
+			alt.onModifyMove.call(b, alt, p, q);
+			assert.equal(alt.name, Dex.moves.get(base).name);
+			p.setAbility(ability);
+			for (const flag of ['isZ', 'isMax']) {
+				const special = Dex.getActiveMove(base);
+				special[flag] = true;
+				special.onModifyMove.call(b, special, p, q);
+				assert.equal(special.name, Dex.moves.get(base).name);
+			}
+			const move = Dex.getActiveMove(base);
+			move.onModifyMove.call(b, move, p, q);
+			assert.deepEqual([move.id, move.name, move.basePower, move.type], [base, name, power, type]);
+			assert.equal(Dex.moves.get(name).pp, Dex.moves.get(base).pp);
+			assert(!pool[Dex.moves.get(name).id]);
+		});
+		it(name + ' resolves in battle with normal PP and targeting', () => {
+			const doubles = base === 'electroweb';
+			const foe = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+			const user = { species, ability, moves: [base] };
+			b = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [
+				doubles ? [user, foe] : [user], doubles ? [foe, foe] : [foe],
+			]);
+			b.field.terrain = '';
+			const [p, ally] = b.p1.active;
+			const [q, r] = b.p2.active;
+			const pp = p.moveSlots[0].pp;
+			p.hp = 100;
+			if (doubles) hit(q, p);
+			const before = p.hp;
+			b.makeChoices(...(doubles ? ['move 1, move 1', 'move 1, move 1'] : ['move 1', 'move 1']));
+			assert.equal(p.moveSlots[0].pp, pp - 1);
+			assert(b.log.some(line => line.includes('|' + name + '|')), b.log.join('\n'));
+			if (doubles) {
+				assert(!p.m.mudflatCharge);
+				assert.deepEqual([q.boosts.spe, r.boosts.spe, ally.boosts.spe], [-1, -1, 0]);
+				assert.equal(ally.hp, ally.maxhp);
+			} else {
+				assert(q.volatiles.partiallytrapped);
+				if (type === 'Grass') assert(p.hp > before);
+				else assert.equal(p.hp, before);
+			}
+		});
+	}
 });

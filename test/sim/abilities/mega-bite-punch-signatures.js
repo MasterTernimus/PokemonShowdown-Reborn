@@ -32,9 +32,9 @@ describe('Mega bite and punch conversions', () => {
 			assert.equal(m.basePower, 80); assert.equal(Dex.moves.get('Crush Bite').basePower, 80);
 			assert(m.flags.bite); assert(m.ignorePositiveDefensive);
 		} else {
-			assert.equal(m.category, 'Special'); assert(m.flags.punch);
+			assert.equal(m.category, 'Physical'); assert(m.flags.punch);
 			assert.equal(m.multihit, 4);
-			p.boosts.atk = 6; battle.makeChoices('move 1', 'move 1'); assert.equal(p.lastMoveUsed.category, 'Physical');
+			p.boosts.spa = 6; battle.makeChoices('move 1', 'move 1'); assert.equal(p.lastMoveUsed.category, 'Special');
 		}
 	});
 });

@@ -60,8 +60,8 @@ describe('Exact five winged bug passive forms', () => {
 				if (state === 'gastroacid' || state === 'meridianseal') p.removeVolatile(state);
 			}
 			t.setAbility('Pressure'); battle.actions.useMove('skillswap', p, { target: t });
-			assert.deepEqual(p.getPassives(), id === 'butterfreegmax' ? pair : []);
-			assert.deepEqual(t.getPassives(), id === 'butterfreegmax' ? [] : pair);
+			assert.deepEqual(p.getPassives(), id === 'butterfreegmax' ? pair : ['naturalcure']);
+			assert.deepEqual(t.getPassives(), id === 'butterfreegmax' ? ['naturalcure'] : pair);
 		});
 		it(id + ' honors every grounding override without a hardcoded immunity', () => {
 			const [p, t] = setup(id);
@@ -87,7 +87,7 @@ describe('Exact five winged bug passive forms', () => {
 		});
 		it(id + ' copies actual passives with Transform and keeps Illusion private', () => {
 			const [p, t] = setup(id); assert(t.transformInto(p)); assert.deepEqual(t.getPassives(), pair);
-			t.formeChange('Chansey', null, true); assert.deepEqual(t.getPassives(), []);
+			t.formeChange('Chansey', null, true); assert.deepEqual(t.getPassives(), ['naturalcure']);
 			p.illusion = battle.p1.pokemon[1]; const start = battle.log.length;
 			p.runImmunity('Ground', true); assert(!battle.log.slice(start).join('\n').includes('Levitate'));
 			assert.deepEqual(p.getPassives(), pair);

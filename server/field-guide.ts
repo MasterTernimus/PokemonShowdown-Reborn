@@ -1,3 +1,4 @@
+import { localEffects } from './field-guide-local';
 import { ReviewedReferenceDetails } from '../data/field-guide-reviewed-reference-data';
 import { FieldMessageTriggers } from '../data/field-message-triggers';
 import { CheckedFieldReferences } from '../data/field-guide-reference-details';
@@ -246,6 +247,22 @@ export function publicFieldGuide() {
 	// on every field. Composite aliases remain searchable, not duplicate ability rows.
 	for (const entry of [...fields, ...auras]) {
 		const sections = entry.sections as Record<string, string[]>;
+		if (entry.id === 'starlightarenaterrain') {
+			sections.Moves = [
+				'No weather: 4× power for Doom Desire.',
+				'No weather: 2× power for Draco Meteor, Meteor Mash, Comet Punch, Spacial Rend, Swift, Hyperspace Hole, Hyperspace Fury, Moongeist Beam, Sunsteel Strike, Black Hole Eclipse, Searing Sunraze Smash and Menacing Moonraze Maelstrom.',
+				'No weather: 1.5× power for Aurora Beam, Signal Beam, Flash Cannon, Luster Purge, Dazzling Gleam, Mirror Shot, Techno Blast, Solar Beam, Photon Geyser, Moonblast, Meteor Beam, Mirror Beam and Lightfall.',
+				'Meteor Assault: No recharge, even during weather.',
+				'Black Testament: Power is 1.2\u00d7.',
+				'Secret Power: 30% chance to lower Sp. Def by one stage.',
+			];
+			sections.Abilities = ['Misaligned Stars: On surviving a repeated attack, heal 1/3 HP once per turn. ' +
+				'The first repeat after switching back in heals 1/6 instead.'];
+			sections['Boosts and general effects'] = ['No weather: Dark and Psychic attacks gain 1.5× power.',
+				'No weather: Fairy attacks gain 1.3× power. Nostra\u2019s Wish gains 2× instead.',
+				'Dark attacks also count as Fairy, even in weather.'];
+		}
+
 		if (entry.kind === 'field') {
 			sections.Transitions = FieldTransitionNotes[entry.id] || sections.Transitions || [];
 		}
@@ -382,6 +399,7 @@ function fieldReferenceDetails(field: string) {
 					name: effect.name,
 					reviewed: !!notes.length,
 					fieldEffects: conciseFieldNotes(notes),
+					localEffects: localEffects(field, id, conciseFieldNotes(notes)),
 					generalSummary: '',
 					...(kind === 'moves' ?
 						{

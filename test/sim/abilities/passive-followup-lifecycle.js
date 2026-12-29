@@ -57,7 +57,7 @@ describe('Approved passive copy lifecycle and component replacements', () => {
 	});
 	it('disguise without passives masks the actual passive without public identity leakage', () => {
 		const [p] = setup('Raichu', 'Perfect Illusion', 'Chansey');
-		assert.deepEqual(p.getPassives(), []);
+		assert.deepEqual(p.getPassives(), ['naturalcure']);
 		assert(!battle.log.some(l => l.startsWith('|switch|p1') && /Raichu|Static/.test(l)));
 	});
 	it('Lanturn Illuminate has its full Mirror Arena effect once with Abyss Lure', () => {

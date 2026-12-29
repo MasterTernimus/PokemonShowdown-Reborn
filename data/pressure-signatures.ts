@@ -72,7 +72,7 @@ export const PressureMoveText = {
 export function installPressureMoves(moves: MoveDataTable) {
 	for (const [route, id, num, basePower] of [
 		[PressureSignatures.drapion, 'visecrunch', 33371, 90],
-		[chi, 'fourfoldchi', 33372, 85],
+		[chi, 'fourfoldchi', 33372, 90],
 		[PressureSignatures.electivire, 'voltagefist', 33373, 80],
 		[PressureSignatures.magmortar, 'furnacejet', 33374, 80],
 		[PressureSignatures.nidoking, 'crownjab', 33375, 95],
@@ -95,7 +95,7 @@ export function installPressureMoves(moves: MoveDataTable) {
 		original.onModifyMove = function (move, user, target) {
 			prior?.call(this, move, user, target);
 			if (move.isMax || move.isZ || PressureSignatures[user.species.id as keyof typeof PressureSignatures] !== route ||
-				!user.hasAbility(route.ability)) return;
+				!(id === 'fourfoldchi' ? user.hasAbilityOrPassive(route.ability) : user.hasAbility(route.ability))) return;
 			Object.assign(move, upgrade);
 			if (id === 'fourfoldchi') move.flags = { ...move.flags, punch: 1 };
 		};

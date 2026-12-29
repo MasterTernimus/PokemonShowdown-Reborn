@@ -37,14 +37,14 @@ describe('Magearna Mega choices', () => {
 			}
 			assert.equal(user.moveSlots[0].pp, pp - 2);
 		});
-		it(species + ' keeps Fleur Salvo, Filter and self-drop recovery on its regular Mega', () => {
+		it(species + ' keeps Fleur Salvo, Hallowed Heart and Soul-Heart on its regular Mega', () => {
 			const [user] = start(species, 'Magearnite');
-			assert.equal(user.ability, 'clockworkcore');
-			assert(user.hasAbility('filter'));
+			assert.equal(user.ability, 'hallowedheart');
+			assert(!user.hasAbility('filter'));
 			user.hp = 100;
 			b.makeChoices('move 1', 'move 1');
 			assert.equal(user.lastMoveUsed.name, 'Fleur Salvo');
-			assert.equal(user.hp, 100 + Math.floor(user.baseMaxhp / 6));
+			assert.equal(user.hp, 100);
 		});
 	}
 	it('shares only raw offense, including when actual Attack is higher', () => {

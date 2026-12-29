@@ -109,7 +109,7 @@ describe('Approved eleven dancer passives and Anchored Battery extension', () =>
 		}
 		t.setAbility('Pressure');
 		use('skillswap', p, t);
-		assert(t.getPassives().includes('owntempo'));
+		assert(t.getPassives().includes(p.species.id.startsWith('oricorio') ? 'idolslegacy' : 'owntempo'));
 		assert.deepEqual(p.getPassives(), ['synchronize']);
 	});
 	for (const shield of [false, true]) it('Own Tempo respects attack-scoped bypass with Ability Shield = ' + shield, () => {

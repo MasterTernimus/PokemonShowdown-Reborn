@@ -67,8 +67,8 @@ describe('Twenty-three selected families', () => {
 			sandaconda: { 0: 'Buried Coil', 1: 'Stamina', H: 'Shed Skin' },
 			arctozolt: { 0: 'Relic Mishap', 1: 'Relic Chill', H: 'Slush Rush' },
 			pinsir: { 0: 'Siege Grip', 1: 'Iron Maiden', H: 'Violent Rush' },
-			comfey: { 0: 'Garland Gift', 1: 'Triage', H: 'Natural Cure' },
-			obstagoon: { 0: 'Violent Rush', 1: 'Guts', H: 'Riot Stance' },
+			comfey: { 0: 'Garland Gift', 1: 'Triage', H: 'Regenerator' },
+			obstagoon: { 0: 'Scrappy', 1: 'Guts', H: 'Riot Stance' },
 		};
 		const meta = require('../../../dist/sim/custom-calculator').calculatorMetadata();
 		for (const [id, a] of Object.entries(slots)) {
@@ -587,7 +587,7 @@ describe('Twenty-three selected families', () => {
 			battle.boost({ def: -1 }, p, p, battle.dex.abilities.get('weakarmor'));
 			assert.equal(p.boosts.def, 0);
 		});
-	it('Riot Stance arms only on real damaging Obstruct block and spends only on executing Dark attack', () => {
+	it('Riot Stance arms only on real damaging Obstruct block and spends only on executing Dark or Normal attack', () => {
 		const [p, t] = start('Riot Stance');
 		p.addVolatile('obstruct');
 		use(t, p, 'growl');
@@ -597,7 +597,7 @@ describe('Twenty-three selected families', () => {
 		const m = battle.dex.getActiveMove('knockoff');
 		for (let i = 0; i < 3; i++) assert.equal(battle.runEvent('ModifyPriority', p, t, m, 0), 1);
 		assert(p.volatiles.riotstancecharge);
-		use(p, t, 'tackle');
+		use(p, t, 'watergun');
 		assert(p.volatiles.riotstancecharge);
 		use(p, t, 'knockoff');
 		assert(!p.volatiles.riotstancecharge);

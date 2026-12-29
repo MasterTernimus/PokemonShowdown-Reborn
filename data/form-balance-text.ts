@@ -1,7 +1,7 @@
 /** Shared by the battle dex, exported client and ability selectors. */
 export const formSummaries: Record<string, string> = {
 	mimecraft: 'Technician. Priority screens heal a hurt ally or the user once per entry.',
-	holycow: 'Thick Fat. Two charges let the next hit set Holy. Milk Drink can cure status.',
+	holycow: 'Aroma Veil. Two charges let the next hit set Holy. Milk Drink can cure status.',
 	steelwingescort: 'Pressure + Sworn Duty. U-turn shields the replacement from hazards.',
 	witchbeasttamer: 'Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.',
 	frozenpromise: 'Ice Body. First hit deals 25% less. Ice and Fairy hits build toward hail.',
@@ -15,7 +15,7 @@ export const formSummaries: Record<string, string> = {
 	adaptivepower: 'Magic Guard + Huge Power.',
 	truedevotion: 'Prankster + Technician.',
 	apexarmor: 'Bulletproof + Stalwart. Contact attackers take Rough Skin damage.',
-	phalanxform: 'Hydra Bond + Friend Guard. Fighting or Steel hits charge a 3-turn Reflect.',
+	phalanxform: 'Hydra Bond + Friend Guard + Rear Guard. Fighting/Steel hits charge Reflect.',
 	relentlesshunt: 'Rough Skin. +1 priority up to 60 BP, or 70 BP on Cold Eclipse.',
 	rimeknuckle: 'Iron Fist + Ice Body. Attacks can cause frostbite. KOs restore HP.',
 	treasuretitan: 'Absorbs Ground for 1/4 HP. Weight-based moves have at least 120 power.',
@@ -43,12 +43,12 @@ export function applyFormText(table: Record<Lowercase<string>, { shortDesc?: str
 		const text = table[id as Lowercase<string>];
 		if (text?.desc) text.desc = change(text.desc);
 	};
-	revise('holycow', () => 'Thick Fat. Gain one charge per foe damaged per attack. Switching keeps charges. ' +
+	revise('holycow', () => 'Aroma Veil. Gain one charge per foe damaged per attack. Switching keeps charges. ' +
 		'At two, the next damaging hit sets Holy Field for five turns. Cannot charge during Holy or replace protected fields. ' +
-		'Once per entry, Milk Drink cures status if it restores HP.');
+		'Once per entry, Milk Drink cures its recipient\'s status if it restores HP.');
 	revise('mimecraft', d => 'Technician boosts attacks of 60 power or less by 50%. ' + d);
-	revise('prismscale', d => d + ' Mutable Flesh cures status and heals 1/4 HP after surviving a super-effective hit once per entry, ' +
-		'then halves damage from that type until switching.');
+	revise('prismscale', d => d + ' Mutable Flesh reduces the first super-effective attack each entry by 20%. Survive it to cure status, heal 1/4 HP and ' +
+		'halve damage from that type until switching.');
 	revise('steelwingescort', d => 'Pressure lowers opposing defenses on entry and drains extra PP. ' + d);
 	for (const id of ['frozenpromise', 'auroradomain']) {
 		revise(id, d => 'Ice Body restores HP in hail and can frostbite on contact. ' + d);
@@ -66,7 +66,8 @@ export function applyFormText(table: Record<Lowercase<string>, { shortDesc?: str
 	revise('truedevotion', d => d.replace('Prankster, Serene Grace and Technician', 'Prankster and Technician')
 		.replace(/ Doubles move secondary-effect.*?again\./, ''));
 	revise('apexarmor', d => d.split(recovery)[0]);
-	revise('phalanxform', d => d.replace(/ Prevents critical hits.*?its stats\./, ' '));
+	revise('phalanxform', d => d.replace(/ Prevents critical hits.*?its stats\./, ' ') +
+		' Rear Guard reduces the first attack by 30% on a manual switch for an ally at half HP or less.');
 	revise('treasuretitan', d => d.replace(/ On entry, lowers adjacent.*?less super-effective attack damage\./, ''));
 	revise('furnaceengine', d => d.replace(' Heals 1/16 max HP each turn.', ''));
 	revise('fortressshell', d => d.replace(/Guardian Presence boosts.*?by 25%\./, 'Friend Guard reduces damage to allies by 25%.'));

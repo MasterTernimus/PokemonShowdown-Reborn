@@ -6,7 +6,7 @@ const { Dex } = require('../../../dist/sim');
 
 describe('Immutable', () => {
 	let battle;
-	afterEach(() => battle?.destroy());
+	afterEach(() => { battle?.destroy(); battle = null; });
 
 	function setup(species = 'Gholdengo', ability = 'Immutable') {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame', seed: [4, 2, 3, 1] }, [
@@ -20,6 +20,57 @@ describe('Immutable', () => {
 	function damageMod(p, foe) {
 		return battle.runEvent('ModifyDamage', foe, p, Dex.getActiveMove('watergun'), 100);
 	}
+
+	for (const ability of ['Divine Favor', 'Sacred Edge', 'Phalanx Form', 'Hollow Hero']) {
+		it(ability + ' takes 10% less only at zero stages and trades damage bypasses with Immutable', () => {
+			const [p, foe] = setup('Mew', ability);
+			assert.equal(damageMod(p, foe), 90);
+			for (const stat of Object.keys(p.boosts)) {
+				for (const sign of [-1, 1]) {
+					p.boosts[stat] = sign;
+					assert.equal(damageMod(p, foe), 100, stat);
+				}
+				p.boosts[stat] = 0;
+			}
+			assert.equal(damageMod(p, foe), 90);
+			foe.setAbility('Immutable');
+			assert.equal(damageMod(p, foe), 100);
+			assert.equal(damageMod(foe, p), 100);
+			foe.setAbility('No Ability');
+			p.addVolatile('gastroacid', foe);
+			assert.equal(damageMod(p, foe), 100);
+		});
+	}
+
+	it('combines the personal and super-effective guards multiplicatively', () => {
+		const [p, foe] = setup('Mew', 'Divine Favor');
+		const attack = Dex.getActiveMove('shadowball');
+		p.getMoveHitData(attack).typeMod = 1;
+		assert.equal(battle.runEvent('ModifyDamage', foe, p, attack, 1000), 675);
+		p.boosts.spe = 1;
+		assert.equal(battle.runEvent('ModifyDamage', foe, p, attack, 1000), 750);
+	});
+
+	it('blocks crits and phazing until a stage changes, even in doubles', () => {
+		const mon = { species: 'Mew', ability: 'No Ability', moves: ['splash', 'roar', 'frostbreath'] };
+		battle = common.createBattle({ gameType: 'doubles' }, [
+			[{ ...mon, ability: 'Immutable' }, mon, mon], [mon, mon],
+		]);
+		const [p, ally] = battle.p1.active;
+		const attack = Dex.getActiveMove('frostbreath');
+		assert.equal(battle.runEvent('CriticalHit', p, null, attack), false);
+		assert.equal(battle.runEvent('CriticalHit', ally, null, attack), true);
+		battle.makeChoices('move splash, move splash', 'move roar 1, move splash');
+		assert.equal(battle.p1.active[0], p);
+		assert(battle.log.some(line => line.includes('ability: Immutable')));
+		p.boosts.spa = -1;
+		assert.equal(battle.runEvent('CriticalHit', p, null, attack), true);
+		p.clearBoosts();
+		assert.equal(battle.runEvent('CriticalHit', p, null, attack), false);
+		p.boosts.atk = 1;
+		battle.makeChoices('move splash, move splash', 'move roar 1, move splash');
+		assert.notEqual(battle.p1.active[0], p);
+	});
 
 	it('is limited to the four approved slots and keeps Good as Gold passive', () => {
 		const assigned = Dex.species.all().filter(s => Object.values(s.abilities).includes('Immutable'));
@@ -53,6 +104,8 @@ describe('Immutable', () => {
 			battle.runEvent('ModifyMove', p, foe, move, move);
 			assert(move.ignorePositiveDefensive);
 			assert.equal(damageMod(p, foe), 68);
+			assert.equal(battle.runEvent('CriticalHit', p, null, move), false);
+			assert.equal(battle.runEvent('DragOut', p, foe, Dex.getActiveMove('roar')), null);
 			p.boosts.spa = -1;
 			assert.equal(damageMod(p, foe), 90);
 			p.clearBoosts();
@@ -103,6 +156,8 @@ describe('Immutable', () => {
 		p.clearBoosts();
 		p.addVolatile('gastroacid', foe);
 		assert.equal(damageMod(p, foe), 100);
+		assert.equal(battle.runEvent('CriticalHit', p, null, Dex.getActiveMove('slash')), true);
+		assert.equal(battle.runEvent('DragOut', p, foe, Dex.getActiveMove('roar')), true);
 		battle.boost({ spe: -1 }, p, foe, Dex.getActiveMove('icywind'));
 		assert.equal(p.boosts.spe, -1);
 	});

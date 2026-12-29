@@ -9,7 +9,7 @@ describe('Roserade-Aevian', () => {
 		const species = Dex.species.get('Roserade-Aevian');
 		assert.deepEqual(species.types, ['Ground', 'Fighting']);
 		assert.deepEqual(species.baseStats, { hp: 75, atk: 60, def: 75, spa: 125, spd: 115, spe: 90 });
-		assert.deepEqual(species.abilities, { 0: 'Dry Skin', 1: 'Technician', H: 'False Devotion' });
+		assert.deepEqual(species.abilities, { 0: 'Aevian Mask' });
 
 		const learnset = Learnsets.roseradeaevian.learnset;
 		assert(learnset.rockthrow.includes('9L1'));

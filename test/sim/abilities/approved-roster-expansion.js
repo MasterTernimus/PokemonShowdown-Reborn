@@ -54,7 +54,7 @@ describe('Approved roster expansion and component search', () => {
 		assert.deepEqual(Dex.species.get('Dustox').abilities, { 0: 'Night Forager', 1: 'Unaware', H: 'Shield Dust' });
 		assert.deepEqual(Dex.species.get('Dustox').passives, ['rivalry']);
 		assert.deepEqual(Dex.species.get('Beautifly').abilities, { 0: 'Windy Surge', 1: 'Pastel Sanctuary', H: 'Gale Bloom' });
-		for (const [name, bst] of [['Raticate', 480], ['Raticate-Alola', 480], ['Dustox', 485], ['Beautifly', 480], ['Kricketune', 510]])
+		for (const [name, bst] of [['Raticate', 500], ['Raticate-Alola', 500], ['Dustox', 485], ['Beautifly', 480], ['Kricketune', 510]])
 			assert.equal(Dex.species.get(name).bst, bst);
 		assert.equal(Dex.species.get('Scolipede-Mega').abilities[0], 'Venom Bastion');
 		assert.equal(Dex.species.get('Gengar').abilities[0], 'Shadow Shield');
@@ -84,7 +84,7 @@ describe('Approved roster expansion and component search', () => {
 		p.hp -= 100;
 		const before = p.hp;
 		event('EatItem', p, battle.dex.items.get('oranberry'), p);
-		assert.equal(p.hp - before, Math.floor(p.baseMaxhp / 8));
+		assert.equal(p.hp - before, Math.floor(p.baseMaxhp / 4));
 		foe.addVolatile('protect', foe);
 		hit('bite', p, foe);
 		assert(p.abilityState.primed);

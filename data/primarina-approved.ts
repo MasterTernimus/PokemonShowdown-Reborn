@@ -44,6 +44,7 @@ export function installPrimarinaApproved(abilities: AbilityDataTable) {
 				tidalSoundproofSource(this, target) !== this.effectState.target
 			)
 				return;
+			if (this.pierceGmaxGuard(target, move, 'Tidal Voice')) return;
 			this.add('-immune', target, '[from] ability: Tidal Voice');
 			return null;
 		},

@@ -443,6 +443,7 @@ export function applyApprovedSignatures(base: AbilityDataTable) {
 		flags: { breakable: 1 },
 		onTryHit(target, source, move) {
 			if (!target.isAlly(source) && move.flags.sound) {
+				if (this.pierceGmaxGuard(target, move, 'Dissonant Chime')) return;
 				this.add('-immune', target, '[from] ability: Dissonant Chime');
 				return null;
 			}

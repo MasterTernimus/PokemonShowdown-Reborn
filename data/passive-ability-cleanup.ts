@@ -56,7 +56,6 @@ export const AbilityComponentExclusions: { [id: string]: readonly string[] } = {
 	shadowbond: ['proficient'],
 	shadowcurrent: ['proficient'],
 	highnoon: ['proficient'],
-	titanpincer: ['hypercutter'],
 	lockinggrip: ['hypercutter'],
 	cruelshell: ['hypercutter'],
 	scaleshelter: ['shielddust'],
@@ -226,8 +225,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	witheringshell: {
 		passive: 'naturalcure',
-		desc: "Physical hits set Stealth Rock on the attacker's side except in water fields. Switching out restores exactly 1/3 max HP, sharing this recovery with passive Natural Cure. At full HP, survives a hit with at least 1 HP; OHKO moves fail.",
-		shortDesc: 'Physical hits set opposing Stealth Rock; switch recovery; Sturdy.',
+		desc: "Physical hits set opposing Stealth Rock outside water fields. The first special hit survived each turn lowers the attacker's Speed by one stage.",
+		shortDesc: 'Physical hits set rocks outside water fields. Special hits slow the attacker once a turn.',
 	},
 	razorreach: {
 		passive: 'keeneye',
@@ -514,7 +513,7 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	ironvise: {
 		passive: 'intimidate',
-		desc: 'Contact moves gain 30%. First hit per entry deals 25% less and lowers Attack. Armor blocks crits and reduces damage by 20% until two hits ready Perfect Sphere. Armor returns after a full turn following use.',
+		desc: 'Contact moves gain 30%. First hit per entry deals 25% less and lowers Attack. Deal or take hits to ready Perfect Sphere. Hitting with it heals 1/4 HP. Armor returns after a full turn following use.',
 		shortDesc: 'Tough Claws + Decoy Pincers + Perfect Construction.',
 	},
 	mirrorgreed: {
@@ -677,7 +676,6 @@ Object.assign(SharedPassiveComponents, {
 	stormbell: ['mirrorarmor'],
 	froststalker: ['stakeout'],
 	reapersgrip: ['unaware'],
-	streettyrant: ['shedskin'],
 	stormcircuit: ['elevate'],
 
 	phantomfist: ['noguard'],
@@ -714,8 +712,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 		desc: 'Has Self Sufficient, Dark Aura and its unique Haunted Terrain triggers.',
 	},
 	streettyrant: {
-		passive: 'shedskin',
-		shortDesc: 'Entry Attack reduction and ability bypass on damaging moves.',
+		passive: 'gangleader',
+		shortDesc: 'Intimidate + Mold Breaker + Shed Skin.',
 		desc: "Has its opposing Attack reduction and ability bypass for damaging moves. Shed Skin is supplied by the species passive with Scrafty's 1/8 HP recovery, cleansing and Dragon's Den behavior.",
 	},
 	adaptivepower: {
@@ -973,7 +971,7 @@ for (const [id, parts] of Object.entries(AuditCleanupRemovals))
 for (const [id, text] of Object.entries(AuditCleanupDescriptions))
 	if (SharedPassiveAbilityDescriptions[id]) Object.assign(SharedPassiveAbilityDescriptions[id], text);
 
-SharedPassiveAbilityDescriptions.witheringshell.passive = 'naturalrecovery';
+SharedPassiveAbilityDescriptions.witheringshell.passive = 'reefguard';
 
 // Absol's sensing belongs to Omen Sight; Doom Warning combines Magic Bounce with Disaster Call.
 SharedPassiveComponents.doomwarning = ['magicbounce'];

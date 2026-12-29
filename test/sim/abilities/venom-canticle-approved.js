@@ -45,7 +45,7 @@ describe('Approved Venom Canticle sound power', () => {
 		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 100);
 		assert.deepEqual(p.getPassives(), ['blaze']);
 	});
-	it('has only its existing species user and no nested or inherited Liquid Voice package', () => {
+	it('is supplied by Aevian Dirge without a or inherited Liquid Voice package', () => {
 		const {
 			AbilityComponents,
 			abilityIncludesComponent,
@@ -55,14 +55,14 @@ describe('Approved Venom Canticle sound power', () => {
 				.all()
 				.filter(s => Object.values(s.abilities).includes('Venom Canticle'))
 				.map(s => s.id),
-			['skeledirgeaevian']
+			[]
 		);
 		assert.deepEqual(AbilityComponents.venomcanticle, []);
 		assert.deepEqual(
 			Object.keys(AbilityComponents).filter(
 				id => id !== 'venomcanticle' && abilityIncludesComponent(id, 'venomcanticle')
 			),
-			[]
+			['aeviandirge']
 		);
 		assert(!abilityIncludesComponent('venomcanticle', 'liquidvoice'));
 		assert(!abilityIncludesComponent('stormcalling', 'venomcanticle'));

@@ -22,7 +22,24 @@ function finishAfterlifeGate(this: Battle, source: Pokemon) {
 }
 
 export function installGmaxSelectedAbilities(abilities: AbilityDataTable) {
+	abilities.reefarmor = {
+		...abilities.shellarmor, name: 'Reef Armor', num: 36628,
+		shortDesc: 'Shell Armor. The first physical hit survived each entry raises Defense by 1.',
+		desc: 'Shell Armor prevents critical hits and reduces attack damage by 20%. Surviving a physical hit from a foe raises Defense by 1 once per entry.',
+		onDamagingHit(damage, user, source, move) {
+			if (!damage || !user.hp || user.isAlly(source) || move.category !== 'Physical' || this.effectState.hardened) return;
+			this.effectState.hardened = true;
+			this.boost({ def: 1 }, user, user, this.effect);
+		},
+	};
 	abilities.crushingdepths = {
+		...abilities.swiftswim, ...abilities.shellarmor,
+		onSourceAfterDamageApplied(damage, foe, user, move) {
+			if (damage <= 0 || !user.hp || user.isAlly(foe) || foe.boosts.def >= 0 || move.effectType !== 'Move' ||
+				move.category !== 'Physical' || !this.movehasType(move, 'Steel') || user.m.depthHealTurn === this.turn) return;
+			user.m.depthHealTurn = this.turn;
+			this.heal(user.baseMaxhp / 8, user, user, this.effect);
+		},
 		name: 'Crushing Depths', num: 11427, rating: 4, flags: {},
 		onBeforeMove() { delete this.effectState.depthTargets; },
 		onSourceDamagingHit(damage, target, source, move) {
@@ -31,6 +48,9 @@ export function installGmaxSelectedAbilities(abilities: AbilityDataTable) {
 			if (!this.effectState.depthTargets.includes(target)) this.effectState.depthTargets.push(target);
 		},
 		onAfterMove: finishCrushingDepths,
+		onAnyAfterAttackResolved(source) {
+			if (source === this.effectState.target) finishCrushingDepths.call(this, source);
+		},
 		onAnyAfterTargetedMove(source) {
 			if (source === this.effectState.target) finishCrushingDepths.call(this, source);
 		},

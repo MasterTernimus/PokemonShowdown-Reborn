@@ -13,7 +13,7 @@ describe('November roster balance', () => {
 		battle.makeChoices('team 12', 'team 12'); return [battle.p1.active[0], battle.p2.active[0]];
 	}
 	it('keeps the approved slots and one passive per species', () => {
-		const expected = { magneton: [['Magnet Pull', 'Elevate', 'Analytic'], 'hydrabond'], kingdra: [['Damp', 'Abyss Sniper', 'Storm Drain'], 'swiftswim'], honchkrow: [['Final Cut', 'Moxie', 'Colourless King', 'Witchbeast Tamer'], 'superluck'], drapion: [['Battle Armor', 'Crimson Scorpion', 'Crushing Venom', 'Aevian Toxin'], 'poisontouch'], toxicroak: [['Adaptability', 'Shadow Retainer', 'Great Marsh'], 'misalignedstars'], conkeldurr: [['Guts', 'Stamina', 'Wrecking Crew'], 'rockypayload'], maushold: [['Technician', 'Cheek Pouch', 'Hospitality', 'Loyal Attendant'], 'friendguard'], mausholdfour: [['Technician', 'Cheek Pouch', 'Hospitality', 'Loyal Attendant'], 'friendguard'], dachsbun: [['Sweet Veil', 'Aroma Veil', 'Friend Guard'], 'wellbakedbody'], revavroom: [['Filter', 'Motor Drive', 'Reckless'], 'overcoat'] };
+		const expected = { magneton: [['Magnet Pull', 'Elevate', 'Analytic'], 'hydrabond'], kingdra: [['Damp', 'Abyss Sniper', 'Storm Drain'], 'swiftswim'], honchkrow: [['Final Cut', 'Moxie', 'Colourless King', 'Witchbeast Tamer'], 'superluck'], drapion: [['Battle Armor', 'Crimson Scorpion', 'Crushing Venom', 'Aevian Toxin'], 'poisontouch'], toxicroak: [['Adaptability', 'Shadow Retainer', 'Great Marsh'], 'misalignedstars'], conkeldurr: [['Guts', 'Stamina', 'Wrecking Crew'], 'rockypayload'], maushold: [['Technician', 'Cheek Pouch', 'Hospitality', 'Loyal Attendant'], 'friendguard'], mausholdfour: [['Technician', 'Cheek Pouch', 'Hospitality', 'Loyal Attendant'], 'friendguard'], dachsbun: [['Sweet Veil', 'Aroma Veil', 'Friend Guard'], 'wellbakedbody'], revavroom: [['Levitate', 'Motor Drive', 'Redline'], 'filter'] };
 		for (const [id, [abilities, passive]] of Object.entries(expected)) {
 			const p = Dex.species.get(id);
 			assert.deepEqual(Object.values(p.abilities), abilities, id);
@@ -86,9 +86,9 @@ describe('November roster balance', () => {
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('ember'), { accuracy: true, willCrit: false }), q, { target: p });
 		assert.equal(p.hp, hp); assert.equal(p.boosts.def, 2);
 	});
-	it('Revavroom Motor Drive absorbs Electric independently of its powder passive', () => {
+	it('Revavroom Motor Drive absorbs Electric alongside Filter', () => {
 		const [p, q] = setup('Motor Drive', 'Revavroom'); const hp = p.hp;
 		battle.actions.useMove(Object.assign(Dex.getActiveMove('thunderbolt'), { accuracy: true, willCrit: false }), q, { target: p });
-		assert.equal(p.hp, hp); assert.equal(p.boosts.spe, 1); assert(p.hasAbilityOrPassive('overcoat'));
+		assert.equal(p.hp, hp); assert.equal(p.boosts.spe, 1); assert(p.hasAbilityOrPassive('filter'));
 	});
 });

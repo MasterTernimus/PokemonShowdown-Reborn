@@ -8,8 +8,8 @@ const rules = ' Bring both. Each faint adds a page and records its last eligible
 	'In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.';
 export const VoiceText = {
 	patchworkheart: {
-		name: 'Patchwork Heart', shortDesc: 'Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.',
-		desc: 'Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. ' +
+		name: 'Patchwork Heart', shortDesc: 'Oblivious. Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.',
+		desc: 'Oblivious. Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. ' +
 			'Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. ' +
 			'Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach.' + rules,
 	},
@@ -276,7 +276,7 @@ const shared: AbilityDataTable[ID] = {
 
 export function installVoices(a: AbilityDataTable) {
 	a.patchworkheart = {
-		...shared, ...VoiceText.patchworkheart, num: 34301, rating: 4,
+		...a.oblivious, ...shared, ...VoiceText.patchworkheart, num: 34301, rating: 4,
 		onStart(p) {
 			if (loneVoice(p)) a.sniper.onStart!.call(this, p);
 			showVoices(p);

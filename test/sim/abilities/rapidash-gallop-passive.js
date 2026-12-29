@@ -7,7 +7,7 @@ describe('Galarian Rapidash Guiding Gallop passive', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	function setup(ability = 'Rapid Response') {
+	function setup(ability = 'Dreamstride') {
 		const mon = (species = 'Mew', ability = 'No Ability') => ({
 			species,
 			ability,
@@ -20,18 +20,18 @@ describe('Galarian Rapidash Guiding Gallop passive', () => {
 		battle.makeChoices();
 		return [battle.p1.active[0], battle.p1.active[1], battle.p2.active[0]];
 	}
-	it('changes only Galarian passive and preserves both selected rosters', () => {
+	it('records both updated Rapidash lineups', () => {
 		const [p] = setup();
 		assert.deepEqual(p.getPassives(), ['guidinggallop']);
 		assert(p.hasAbilityOrPassive('pastelveil'));
 		assert.deepEqual(p.species.abilities, {
 			0: 'Psychic Surge',
 			1: 'Speed Boost',
-			H: 'Rapid Response',
+			H: 'Dreamstride',
 			S: 'False Memories',
 		});
 		const normal = battle.dex.species.get('rapidash');
-		assert.deepEqual(normal.abilities, { 0: 'Fire Mane', 1: 'Speed Boost', H: 'Power Drill' });
+		assert.deepEqual(normal.abilities, { 0: 'Blazing Lance', 1: 'Speed Boost', H: 'Home Stretch' });
 		assert.deepEqual(normal.passives, ['racingspirit']);
 	});
 	for (const suppressed of [false, true])
@@ -41,7 +41,7 @@ describe('Galarian Rapidash Guiding Gallop passive', () => {
 			assert.equal(p.trySetStatus('tox', t), false);
 			assert.equal(a.trySetStatus('psn', t), false);
 		});
-	for (const ability of ['Rapid Response', 'Guiding Gallop', 'Pastel Veil'])
+	for (const ability of ['Dreamstride', 'Guiding Gallop', 'Pastel Veil'])
 		it('opposing Poison move lowers offenses exactly once with ' + ability, () => {
 			const [p, a, t] = setup(ability);
 			battle.runEvent('TryMove', t, a, battle.dex.getActiveMove('sludgebomb'));

@@ -4,7 +4,7 @@ const assert = require('../../assert'),
 let battle;
 describe("Night Hunt and Reaper's Grip", () => {
 	afterEach(() => battle?.destroy());
-	it('Mega Evolves Luxray with Strong Jaw, Intimidate and Illuminate', () => {
+	it('Mega Evolves Luxray with Strong Jaw, Intimidate and Infiltrator', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 			[
 				{ species: 'Luxray', item: 'Luxranite', ability: 'Galvanize', moves: ['splash'] },
@@ -21,17 +21,17 @@ describe("Night Hunt and Reaper's Grip", () => {
 		assert.deepEqual(mon.species.baseStats, {
 			hp: 85,
 			atk: 160,
-			def: 91,
-			spa: 90,
+			def: 96,
+			spa: 75,
 			spd: 104,
-			spe: 105,
+			spe: 115,
 		});
 		assert.equal(mon.ability, 'nighthunt');
 		assert.statStage(foe, 'atk', -1);
 		const move = battle.dex.getActiveMove('crunch');
 		battle.singleEvent('ModifyMove', mon.getAbility(), mon.abilityState, move, mon);
-		assert(!move.infiltrates);
-		assert(move.ignoreEvasion);
+		assert(move.infiltrates);
+		assert(move.ignorePositiveDefensive);
 		assert.equal(battle.runEvent('BasePower', mon, foe, move, 100), 150);
 		battle.makeChoices('switch 2', 'move splash');
 		battle.makeChoices('switch 2', 'move splash');

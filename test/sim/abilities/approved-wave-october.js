@@ -49,7 +49,7 @@ describe('Approved Breakwater, Meowstic, Heavy Artillery and Mythic Scale', () =
 		assert.deepEqual(Dex.species.get('barraskewda').abilities, {
 			0: 'Swift Swim',
 			1: 'Pursuit Wake',
-			H: 'Breakwater',
+			H: 'Breakwater', S: 'Infiltrator',
 		});
 		assert.equal(Dex.species.get('arrokuda').abilities.H, 'Propeller Tail');
 		const [p] = setup();

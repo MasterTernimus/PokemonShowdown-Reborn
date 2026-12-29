@@ -2526,13 +2526,12 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'On entry, it summons harsh sunlight. Its moves ignore opposing Abilities.',
 	},
 	corneredfang: {
-		desc: 'Attack is 1.5x while statused, and burn does not weaken physical attacks. Once per switch-in, the first biting move selected while at half HP or less has +1 priority. Using that move spends the priority effect even if it misses or is blocked.',
-		shortDesc:
-			'1.5x Attack while statused; ignores burn attack penalty — at half HP, the first biting move each entry gains +1 priority.',
+		desc: 'Guts raises Attack by 50% while statused and ignores burn’s Attack penalty. Bites restore 25% of damage dealt to foes. Once per entry, the first bite selected at half HP or less gains +1 priority, even if it misses or is blocked.',
+		shortDesc: 'Guts. Bites heal 25% of damage dealt. First bite at half HP or less each entry gets +1 priority.',
 	},
 	nighthoard: {
-		desc: 'Eating a Berry restores an additional 1/8 max HP and primes the next Dark-type biting attack that damages a foe to apply Taunt for 2 turns. Misses and blocked attacks preserve the charge.',
-		shortDesc: 'Eating a Berry heals 1/8 more and charges the next Dark bite to Taunt.',
+		desc: 'Thick Fat halves Fire and Ice damage and prevents hail damage. Eating a Berry heals an extra 25% of max HP. The next bite to damage a foe Taunts it for two turns. Misses and blocks keep the charge.',
+		shortDesc: 'Thick Fat. Berries heal an extra 25% of max HP and prime the next bite to Taunt.',
 	},
 	dunerunner: {
 		desc: 'Doubles Speed in sandstorm or on Desert and Ashen Beach. Immune to sandstorm damage. Once per switch-in, being active in sandstorm clears entry hazards from its side.',
@@ -3575,9 +3574,9 @@ AbilityDescriptionOverrides.disguise = {
 };
 
 AbilityDescriptionOverrides.riotstance = {
-	desc: 'Full Defiant. Once per entry, successfully blocking an opposing damaging attack with Obstruct stores one charge. Its next damaging Dark move gains +1 priority and consumes the charge when actually attempted, not during priority previews. Switching clears the charge; subsequent blocks cannot rearm it that entry. Sucker Punch still requires its usual success condition.',
+	desc: 'Defiant. Once per turn, blocking a damaging move from a foe with Obstruct heals 1/6 HP and readies +1 priority for the next Dark or Normal attack. Charges do not stack and clear on switching.',
 	shortDesc:
-		'Defiant; first damaging Obstruct block each entry grants +1 priority to its next damaging Dark move.',
+		'Defiant. Obstruct heals 1/6 HP on a damaging block and readies +1 priority for a Dark or Normal attack.',
 };
 
 AbilityDescriptionOverrides.royaldecree = {

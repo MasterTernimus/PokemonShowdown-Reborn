@@ -84,7 +84,7 @@ describe('Passive and selected component separation', () => {
 						row.id === 'gliscor' ?
 							'Venom Pincer' :
 							selected(row.id, slot.slot, slot.name);
-				const [p] = setup(row.id, row.id === 'watchog' ? 'Infiltrator' : name);
+				const [p] = setup(row.id, row.id === 'crawdaunt' ? 'Siege Claw' : row.id === 'watchog' ? 'Infiltrator' : name);
 				if (row.id === 'watchog') {
 					assert.deepEqual(p.getPassives(), ['frisk']);
 					assert.equal(p.ability, 'infiltrator');
@@ -128,7 +128,7 @@ describe('Passive and selected component separation', () => {
 						]);
 						assert.equal(
 							p.hasAbilityOrPassive(component),
-							row.id === 'pinsir' && component === 'hypercutter'
+							['pinsir', 'kingler'].includes(row.id) && component === 'hypercutter'
 						);
 						continue;
 					}
@@ -141,6 +141,11 @@ describe('Passive and selected component separation', () => {
 						assert.deepEqual(p.getPassives(), ['telepathy']);
 						assert.equal(p.ability, 'nightwatch');
 						assert(!p.hasAbilityOrPassive(component));
+						continue;
+					}
+					if (row.id === 'crawdaunt') {
+						assert.deepEqual(p.getPassives(), ['shellarmor']);
+						assert.equal(p.ability, 'siegeclaw');
 						continue;
 					}
 					if (row.id === 'dustox') {

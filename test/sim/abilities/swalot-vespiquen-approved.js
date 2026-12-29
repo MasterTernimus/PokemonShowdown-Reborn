@@ -33,7 +33,7 @@ describe('Approved Swalot passive and packages', () => {
 	});
 	it('ordinary Swalot only changes its exact lineup/passive', () => {
 		assert.deepEqual(Dex.species.get('swalot').abilities, {
-			0: 'Adhesive Armor',
+			0: 'Cursed Body',
 			1: 'Memory Feast',
 			H: 'Caustic Ooze',
 		});

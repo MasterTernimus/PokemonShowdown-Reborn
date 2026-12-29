@@ -9,7 +9,7 @@ describe('FFA Crossfire Guard', () => {
 
 	function start(count, ability = 'No Ability', bench = false) {
 		const teams = Array.from({ length: count }, (_, i) => [{
-			species: i === 0 ? 'Blissey' : 'Mew',
+			species: i === 0 ? 'Snorlax' : 'Mew',
 			name: 'Player' + (i + 1),
 			ability: i === 0 ? ability : 'No Ability',
 			moves: i === 0 ? ['shelltrap', 'quickguard', 'retaliate', 'splash'] : ['shockwave', 'tackle', 'splash', 'protect'],

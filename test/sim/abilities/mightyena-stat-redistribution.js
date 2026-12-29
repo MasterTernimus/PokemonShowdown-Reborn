@@ -5,10 +5,10 @@ const { Dex } = require('../../../dist/sim/dex');
 
 describe('Mightyena ordinary-form stat redistribution', () => {
 	for (const id of ['mightyena', 'mightyenadeso', 'mightyenagrim']) {
-		it(`${id} shares the 515 BST spread`, () => {
+		it(`${id} shares the 540 BST spread`, () => {
 			const species = Dex.species.get(id);
-			assert.deepEqual(species.baseStats, { hp: 85, atk: 105, def: 75, spa: 90, spd: 75, spe: 85 });
-			assert.equal(species.bst, 515);
+			assert.deepEqual(species.baseStats, { hp: 85, atk: 115, def: 90, spa: 75, spd: 90, spe: 85 });
+			assert.equal(species.bst, 540);
 			assert.deepEqual(species.abilities, { 0: 'Intimidate', 1: 'Black Fang', H: 'Colourless King', S: 'Final Cut' });
 			assert.deepEqual(species.passives, ['rivalry']);
 		});

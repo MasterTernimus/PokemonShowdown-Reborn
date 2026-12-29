@@ -47,7 +47,7 @@ describe('Dream Sickness ally rescue', () => {
 		const [holder, ally, foe] = start('Void Voice');
 		assert(!holder.hasAbility('dreamsickness'));
 		battle.boost({ atk: -1 }, holder, foe, battle.dex.getActiveMove('growl'));
-		assert.equal(holder.boosts.atk, -1);
+		assert.equal(holder.boosts.atk, 0, 'Last Colour includes Clear Body');
 		ally.hp = 10;
 		assert.equal(battle.damage(10, ally, foe, battle.dex.getActiveMove('tackle')), 10);
 		assert.equal(ally.hp, 0);

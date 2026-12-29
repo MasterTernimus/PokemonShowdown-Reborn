@@ -13,7 +13,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	crosscurrent: 'Alternating damaging physical and special attacks gain 1.3x power.',
 	pearlcurrent: 'First Water absorption each entry also heals an ally by 1/8 HP.',
 	slipstream: 'First landed Flying attack each switch-in sets 3-turn Tailwind.',
-	apexflytrap: 'Once per entry, traps a contact attacker through the following turn.',
+	apexflytrap: 'Levitate. Traps contact attackers. Snap Trap becomes Pitcher Trap.',
 	forgegrit: 'First opposing HP hit while statused each entry gives +1 Defense.',
 	masonsfist: "Punches that damage a foe break that side's screens.",
 	marshconduit:
@@ -392,7 +392,9 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'Boosts team healing; may cure allies each turn; protects Grass allies from status/stat drops; Florges transforms.',
 	toxicspines: 'Combines the listed abilities.',
 	helios: 'On entry, it summons harsh sunlight. Its moves ignore opposing Abilities.',
-	corneredfang: 'At half HP, the first biting move each entry gains +1 priority.',
+	corneredfang: 'Bites heal 25% of damage dealt. The first bite at half HP or less each entry gets +1 priority.',
+	nighthoard: 'Berries heal an extra 25% of max HP. The next bite to hit a foe Taunts for two turns.',
+	stonecircle: 'Opposing spread attacks deal 25% less damage to your side.',
 	dunerunner: "Entering during sand clears its side's hazards once.",
 	frostrunner: 'Double Speed in hail, snow and icy fields.',
 	bedrockclaw: 'First Ground contact hit per entry breaks a screen.',
@@ -423,7 +425,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	railsight:
 		'Inner Focus; surviving a foe HP-damaging move once per entry powers the next Electric attack by 1.5x.',
 	pollenengine: 'Grass or powder hits heal it and its allies, more in sun.',
-	titanpincer: 'Crabhammer and physical Steel moves use Defense when higher than Attack.',
+	titanpincer: 'Hyper Cutter. Crabhammer, Hammer Arm and physical Steel moves can use higher Defense.',
 	tidaldominion: 'Foes with lowered Speed cannot use priority against its side.',
 	ironlash: 'Tail hits raise Sp. Def once per turn.',
 	gritgrappler: 'While statused, damaging Fighting hits heal 1/16 HP once per turn.',
@@ -554,7 +556,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	scaleshelter: 'Blocks powder moves and sandstorm/hail damage.',
 	stagesweep: 'Removing hazards with Rapid Spin clears its negative Defense and Sp. Def.',
 	icebreaker: 'Ice Hammer breaks Reflect before damage and keeps its Speed drop.',
-	cactuschorus: 'Normal sound attacks become Grass.',
+	cactuschorus: 'Wind Power. Sound attacks gain 30% power. Normal sound attacks become Grass.',
 	crushingvenom: 'First damaging bite each entry applies two-turn Heal Block after damage.',
 	crosswire: 'A damaging punch charges the next special Electric attack to ignore positive Sp. Def.',
 	deepchill: "Oblivious; surviving a foe's physical HP hit lowers its Speed once per turn.",
@@ -566,7 +568,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	garlandgift:
 		'First successful Floral Healing each entry clears recipient confusion and negative accuracy.',
 	riotstance:
-		'First damaging Obstruct block each entry grants +1 priority to its next damaging Dark move.',
+		'Obstruct heals 1/6 HP on a damaging block and readies +1 priority for a Dark or Normal attack.',
 	drumguard:
 		'First successful Drum Beating Speed drop each entry clears own negative Defense and Sp. Def.',
 	measuredcounsel: 'Successful Future Sight clears own confusion and negative Sp. Atk.',
@@ -615,7 +617,7 @@ Object.assign(AbilityDisplaySummaries, {
 	shadowbond: 'Water Shuriken hits 3 times at 30 power and always critically hits.',
 	shadowcurrent: 'Changes type before attacks; boosts weak moves; scouts threats.',
 	highnoon: 'Accurate attacks; stronger pulse/bullet and Water moves; eligible moves hit twice.',
-	titanpincer: 'Crabhammer and physical Steel moves use Defense when higher than Attack.',
+	titanpincer: 'Hyper Cutter. Crabhammer, Hammer Arm and physical Steel moves can use higher Defense.',
 	lockinggrip: 'First damaging Bug attack each entry applies Torment after damage.',
 	cruelshell: 'Combines the listed abilities.',
 	scaleshelter: 'Blocks powder moves and sandstorm/hail damage.',
@@ -1047,7 +1049,7 @@ for (const id of [
 Object.assign(AbilityDisplaySummaries, {
 	atrocity: 'Blazing Monarch + Magma Armor.',
 	fireward: 'Defense and Sp. Def 1.3x; 1.5x on Cold Eclipse or Dragon’s Den.',
-	witheringshell: 'Physical hits set Stealth Rock outside water fields.',
+	witheringshell: 'Physical hits set rocks outside water fields. The first special hit each turn slows its attacker.',
 	apexpredator: 'Wind Rider + Tough Claws.',
 });
 
@@ -1156,7 +1158,7 @@ for (const id of ['argentdevotion']) {
 }
 
 AbilityDisplaySummaries.silentreprisal = 'Misaligned Stars + Shared Anguish.';
-AbilityDisplaySummaries.ironvise = 'Two hits turn Flash Cannon into Perfect Sphere.';
+AbilityDisplaySummaries.ironvise = 'Deal or take hits to upgrade Flash Cannon into Perfect Sphere.';
 AbilityDisplaySummaries.divineintervention = 'Water STAB. A fallen Smile ally triggers team recovery once.';
 AbilityDisplaySummaries.astralwitchcraft = 'Punishes repeated attacks. Status and Hexfire drops build Hex Pressure.';
 AbilityDisplaySummaries.bewitchingmajesty = 'Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.';

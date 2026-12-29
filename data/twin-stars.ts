@@ -66,7 +66,7 @@ export function settleStars(battle: Battle, attacker: Pokemon, move?: StarMove |
 
 function eligible(user: Pokemon, foe: Pokemon, move: ActiveMove) {
 	return !!foe && !user.isAlly(foe) && move.effectType === 'Move' &&
-		move.category !== 'Status' && user.hasAbility(members);
+		move.category !== 'Status' && user.hasAbilityOrPassive(members);
 }
 function whiteHit(this: Battle, damage: number, target: Pokemon, user: Pokemon, move: Effect) {
 	if (damage && target.side === this.effectState.target && move?.effectType === 'Move' &&

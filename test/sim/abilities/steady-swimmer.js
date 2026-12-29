@@ -122,7 +122,7 @@ describe('Seaking confusion-only Steady Swimmer', () => {
 	it('Skill Swap transfers Steady Swimmer and its confusion protection', () => {
 		const [p, t] = setup('Seaking', 'Pressure');
 		battle.actions.useMove('skillswap', p, { target: t });
-		assert.deepEqual(p.getPassives(), []);
+		assert.deepEqual(p.getPassives(), ['naturalcure']);
 		assert.deepEqual(t.getPassives(), ['steadyswimmer']);
 		assert(!t.addVolatile('confusion', p));
 		assert(p.addVolatile('confusion', t));

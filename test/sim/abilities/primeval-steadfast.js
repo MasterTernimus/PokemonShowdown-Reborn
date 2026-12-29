@@ -71,7 +71,7 @@ describe('Primeval Hunt approved Steadfast replacement', () => {
 		assert.equal(b.runEvent('BasePower', p, q, m, 100), 100);
 	});
 	it('does not double a shared Steadfast passive', () => {
-		setup('Falinks');
+		setup('Sirfetchd');
 		b.field.terrain = 'electricterrain';
 		b.singleEvent('Start', p.getAbility(), p.abilityState, p);
 		assert.equal(p.boosts.spe, 0);

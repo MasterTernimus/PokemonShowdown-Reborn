@@ -25,7 +25,7 @@ describe('Legendary and mythical roster', () => {
 	it('loads all reviewed forms, slots, usable abilities and required items', () => {
 		for (const [id, forms] of Object.entries(legendaryPassiveGroups)) {
 			assert(Dex.abilities.get(id).exists, id);
-			for (const f of forms) assert.deepEqual(Dex.species.get(f).passives, [id], f);
+			for (const f of forms) assert.deepEqual(Dex.species.get(f).passives, require('./passive-approval-overlays').current(f, [id]), f);
 		}
 		for (const [f, slots] of Object.entries(legendarySlots)) {
 			const expected = require('./passive-approval-overlays').abilities(f, slots);
@@ -77,7 +77,7 @@ describe('Legendary and mythical roster', () => {
 		}
 	});
 	it('Island Watch only pays for other teammates, once per entry', () => {
-		const [p, q, ally] = start(mon('Tapu Fini', 'Telepathy', 'splash'), spare());
+		const [p, q, ally] = start(mon('Tapu Fini', 'Island Watch', 'splash'), spare());
 		p.hp = 1;
 		for (const mon of [q, p]) {
 			mon.status = 'psn';

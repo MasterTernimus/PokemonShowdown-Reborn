@@ -217,13 +217,15 @@ describe('Fossil specialties', () => {
 			assert(first > 10 && Math.abs(second - ratio * first) <= 2);
 		}
 	});
-	it('Relic Scale mitigates a weakness only at full HP', () => {
+	it('Relic Scale mitigates a weakness above half HP', () => {
 		const [p, q] = setup('Relicanth', 'Relic Scale');
 		const move = Dex.getActiveMove('thunderbolt');
 		p.getMoveHitData(move).typeMod = 1;
 		const damage = () => battle.runEvent('ModifyDamage', q, p, move, 100);
 		assert.equal(damage(), 54);
 		p.hp--;
+		assert.equal(damage(), 54);
+		p.hp = Math.floor(p.maxhp / 2);
 		assert.equal(damage(), 90);
 	});
 	for (const [species, ability] of [['Rampardos', 'Relic Impact'], ['Archeops', 'Relic Fury']]) {

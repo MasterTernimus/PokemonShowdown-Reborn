@@ -50,12 +50,13 @@ describe('Twin Stars and Fallen Smile', () => {
 			it('preserves the disabled Grim cosmetic and its base signature mapping', () => {
 				const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities');
 				assert.deepEqual(validator.validateTeam([mon(species, 'Final Cut', ['darkpulse'])]), ['Mightyena-Grim is disabled.']);
-				assert.equal(prideRoute({ species: Dex.species.get(species), hasAbility: a => a === 'finalcut' }, 'darkpulse').name, 'Curtain Fall');
+				assert.equal(prideRoute({ species: Dex.species.get(species), hasAbilityOrPassive: a => a === 'finalcut' }, 'darkpulse').name, 'Curtain Fall');
 			});
 			continue;
 		}
 		it(species + ' converts only its selected signature and spends one PP', () => {
-			const set = mon(species, Dex.abilities.get(route.ability).name, [route.base]);
+			const ability = species.startsWith('oricorio') ? 'Dance of Dawn' : Dex.abilities.get(route.ability).name;
+			const set = mon(species, ability, [route.base]);
 			const problems = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Abilities').validateTeam([set]);
 			assert.equal(problems, null);
 			const [p] = start([set]);

@@ -1200,6 +1200,7 @@ export class Pokemon {
 	}
 
 	signatureMoveTarget(move: Move) {
+		if (move.id === 'milkdrink' && this.hasAbilityOrPassive('moomoomagic')) return 'adjacentAllyOrSelf';
 		if (move.id === 'snarl' && this.hasAbility('colourlessking')) return 'normal';
 		if (formSignature(this, move.id)?.name === 'Tide Aria') return 'allAdjacentFoes';
 		return signatureTarget(this.species.id, move.id) || move.target;
@@ -1275,7 +1276,8 @@ export class Pokemon {
 			let target = this.usesFallenStarTarget(move) ?
 				'adjacentFoe' :
 				moveName === 'Purge Order' || moveName === 'Colourless End' ? 'normal' :
-				moveName === 'Tide Aria' ? 'allAdjacentFoes' : signatureTarget(this.species.id, move.id) || moveSlot.target;
+				moveName === 'Tide Aria' ? 'allAdjacentFoes' :
+				move.id === 'milkdrink' ? this.signatureMoveTarget(move) : signatureTarget(this.species.id, move.id) || moveSlot.target;
 			if (moveSlot.id === 'decorate' && this.hasAbility('masterpatissier')) target = 'normalOrSelf';
 			if (moveSlot.id === 'bide' && this.battle.crossfireActive) target = 'adjacentFoe';
 			switch (moveSlot.id) {
@@ -1588,6 +1590,7 @@ export class Pokemon {
 			baseAbility: this.baseAbility,
 			passives: this.getPassives(),
 			rageFistBonus: this.m.rageFistBonus || 0,
+			...(!forAlly && this.isActive && this.m.prismLastType ? { prismLastType: this.m.prismLastType } : {}),
 			item: this.item,
 			pokeball: this.pokeball,
 		};
@@ -1605,7 +1608,7 @@ export class Pokemon {
 			if (['ironvise', 'perfectconstruction'].includes(this.ability) && this.m.construction) {
 				entry.bankedPressure = this.m.construction;
 			}
-			if (this.ability === 'radiantmalice' && (this.m.intentFoe?.hp || this.m.intentHits === 2)) {
+			if (this.ability === 'radiantmalice' && this.m.intentHits === 2) {
 				entry.bankedPressure = this.m.intentHits;
 			}
 			const spirits = ['spiritknight', 'argentdevotion'].includes(this.ability) ? this.m.spiritTypes?.length :
@@ -1652,6 +1655,10 @@ export class Pokemon {
 			if (allyActive[i] && !allyActive[i].fainted) return false;
 		}
 		return true;
+	}
+
+	hasNeutralStages() {
+		return Object.values(this.boosts).every(stage => stage === 0);
 	}
 
 	positiveBoosts() {

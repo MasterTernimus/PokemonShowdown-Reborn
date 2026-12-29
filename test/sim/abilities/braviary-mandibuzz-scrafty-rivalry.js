@@ -29,7 +29,7 @@ describe('Explicit Braviary and Mandibuzz Rivalry passives', () => {
 	}
 	it('does not distribute to pre-evolutions or Scrafty Mega', () => {
 		for (const id of ['rufflet', 'vullaby', 'scraggy']) assert(!Dex.species.get(id).passives.includes('rivalry'), id);
-		assert.deepEqual(Dex.species.get('scraftymega').passives, ['shedskin']);
+		assert.deepEqual(Dex.species.get('scraftymega').passives, ['gangleader']);
 	});
 	it('gives non-Mega Mightyena Rivalry while preserving selected slots and both Megas', () => {
 		for (const id of ['mightyena', 'mightyenagrim', 'mightyenadeso']) {

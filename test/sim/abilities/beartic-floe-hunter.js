@@ -34,7 +34,7 @@ describe('Beartic approved Thick Fat and Floe Hunter', () => {
 		assert.deepEqual(s.abilities, { ...old.abilities, S: 'Frozen Promise' });
 		assert.deepEqual(s.types, old.types);
 		assert.deepEqual(s.baseStats, require('./passive-approval-overlays').stats('beartic', old.baseStats));
-		assert.equal(s.bst, 525);
+		assert.equal(s.bst, 560);
 	});
 	for (const weather of ['hail', 'snow', ''])
 		for (const types of [['Water'], ['Water', 'Dragon'], ['Normal']])

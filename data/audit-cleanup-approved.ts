@@ -28,6 +28,10 @@ export function installAuditCleanup(abilities: AbilityDataTable) {
 	delete abilities.witheringshell.onResidual;
 	abilities.witheringshell.onDamagingHit = function (damage, target, source, move) {
 		this.dex.abilities.get('crumblingshell').onDamagingHit?.call(this, damage, target, source, move);
+		if (!damage || !target.hp || !source.hp || target.isAlly(source) || move.category !== 'Special' ||
+			target.m.witheringTurn === this.turn) return;
+		target.m.witheringTurn = this.turn;
+		this.boost({ spe: -1 }, source, target, this.effect);
 	};
 	delete abilities.witheringshell.onFaint;
 	delete abilities.witheringshell.onWeather;
@@ -171,7 +175,7 @@ export const AuditCleanupComponents: { [id: string]: string[] } = {
 	plushwhiplash: ['whiplash', 'technician'],
 	resonanceforce: [],
 	magneticbulwark: ['filter'],
-	cactuschorus: [],
+	cactuschorus: ['windpower'],
 	noblearmor: ['prismarmor'],
 	nightmarepulse: ['pendulumswing', 'filter', 'cursedbody', 'baddreams'],
 	gooey: [],
@@ -196,8 +200,8 @@ export const AuditCleanupDescriptions: { [id: string]: { shortDesc: string, desc
 	...RepeatableDescriptions,
 	...OrdinaryDescriptions,
 	witheringshell: {
-		shortDesc: 'Physical hits set Stealth Rock outside water fields.',
-		desc: 'Physical HP hits set opposing Stealth Rock except on water fields.',
+		shortDesc: 'Physical hits set Stealth Rock outside water fields. First special hit each turn slows the attacker.',
+		desc: 'Crumbling Shell sets opposing Stealth Rock on physical hits outside water fields. Surviving the first special hit from a foe each turn lowers its Speed by one stage, including on water fields.',
 	},
 	relicinstinct: {
 		shortDesc: 'Above half HP: ignores abilities. At half HP or less: defensive mode.',

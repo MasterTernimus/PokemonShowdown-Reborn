@@ -132,6 +132,23 @@ function queueRoarOfTimeFuture(battle: Battle, source: Pokemon, target: Pokemon)
 	return true;
 }
 
+function clearRapidSpin(battle: Battle, pokemon: Pokemon, move: ActiveMove) {
+	if (!pokemon.hp || move.hasSheerForce) return;
+	if (pokemon.removeVolatile('leechseed')) {
+		battle.add('-end', pokemon, 'Leech Seed', '[from] move: Rapid Spin', `[of] ${pokemon}`);
+	}
+	let cleared = false;
+	for (const id of ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'dragonrend']) {
+		if (!pokemon.side.removeSideCondition(id)) continue;
+		cleared = true;
+		battle.add('-sideend', pokemon.side, battle.dex.conditions.get(id).name, '[from] move: Rapid Spin', `[of] ${pokemon}`);
+	}
+	pokemon.removeVolatile('partiallytrapped');
+	if (cleared && pokemon.hasAbilityOrPassive('splintershell')) {
+		battle.heal(pokemon.baseMaxhp / 6, pokemon, pokemon, battle.dex.abilities.get('splintershell'));
+	}
+}
+
 export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	riftopening: {
 		num: 31001, name: 'Rift Opening', accuracy: true, basePower: 0, category: 'Status',
@@ -1037,7 +1054,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return source?.hasAbility('relicbeam') ? 6 : 5;
+				return source?.hasAbility('relicbeam') && !source.hasAbility('worldaxis') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target)) {
@@ -7905,11 +7922,15 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Chi Strike",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { punch: 1 },
 		isMax: "Machamp",
 		self: {
 			onHit(source) {
 				for (const pokemon of source.alliesAndSelf()) {
+					if (this.gen >= 9 && pokemon.boosts.atk < 0) {
+						pokemon.setBoost({ atk: 0 });
+						this.add('-setboost', pokemon, 'atk', 0, '[from] move: G-Max Chi Strike');
+					}
 					pokemon.addVolatile('gmaxchistrike');
 				}
 			},
@@ -8002,7 +8023,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Drum Solo",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { sound: 1, bypasssub: 1 },
 		isMax: "Rillaboom",
 		ignoreAbility: true,
 		target: "adjacentFoe",
@@ -8040,7 +8061,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Fireball",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { kick: 1 },
 		isMax: "Cinderace",
 		ignoreAbility: true,
 		target: "adjacentFoe",
@@ -8060,6 +8081,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		isMax: "Kingler",
 		self: {
 			onHit(source) {
+				if (this.gen >= 9) {
+					source.addVolatile('aquaring');
+					for (const side of new Set(source.foes().map(foe => foe.side))) {
+						side.removeSideCondition('reflect');
+						side.removeSideCondition('auroraveil');
+					}
+				}
 				const speedDrop = this.field.isTerrain('murkwatersurfaceterrain') ? 4 : this.field.isTerrain('watersurfaceterrain') ? 3 : 2;
 				for (const pokemon of source.foes()) {
 					this.boost({ spe: -speedDrop }, pokemon);
@@ -8204,7 +8232,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max One Blow",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { punch: 1 },
 		isMax: "Urshifu",
 		target: "adjacentFoe",
 		type: "Dark",
@@ -8219,7 +8247,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Rapid Flow",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { punch: 1 },
 		isMax: "Urshifu-Rapid-Strike",
 		target: "adjacentFoe",
 		type: "Water",
@@ -8267,7 +8295,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Resonance",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { sound: 1, bypasssub: 1 },
 		isMax: "Lapras",
 		self: {
 			sideCondition: 'auroraveil',
@@ -8422,7 +8450,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Stun Shock",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { sound: 1, bypasssub: 1 },
 		isMax: "Toxtricity",
 		onTryHit(target, source, move) {
 			(move as ActiveMove & { stunShockTarget?: Pokemon }).stunShockTarget = target;
@@ -8450,7 +8478,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Flare Shock",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { sound: 1, bypasssub: 1 },
 		isMax: "Toxtricity-Aevian",
 		self: {
 			onHit(source) {
@@ -8472,7 +8500,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Echo Resonance",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { sound: 1, bypasssub: 1 },
 		isMax: "Lapras-Aevian",
 		self: { sideCondition: 'auroraveil' },
 		target: "adjacentFoe",
@@ -8712,7 +8740,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Wind Rage",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { wind: 1 },
 		isMax: "Corviknight",
 		self: {
 			onHit(source) {
@@ -8749,7 +8777,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Final Verdict",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { slicing: 1 },
 		isMax: "Aegislash",
 		onModifyMove(move, pokemon) {
 			if (pokemon.getStat('spa', false, true) > pokemon.getStat('atk', false, true)) {
@@ -8779,7 +8807,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Spirit Volley",
 		pp: 5,
 		priority: 0,
-		flags: {},
+		flags: { bullet: 1 },
 		isMax: "Dragapult",
 		onModifyMove(move, pokemon) {
 			useHigherOffensiveStat(pokemon, move, true);
@@ -8815,7 +8843,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "G-Max Death Roll",
 		pp: 5,
 		priority: 0,
-		flags: { contact: 1 },
+		flags: { contact: 1, bite: 1 },
 		isMax: "Feraligatr",
 		onModifyMove(move) {
 			move.category = "Physical";
@@ -12023,7 +12051,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return source?.hasAbility('relicbeam') ? 6 : 5;
+				return source?.hasAbility('relicbeam') && !source.hasAbility('worldaxis') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Special') {
@@ -12281,7 +12309,16 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			const cured = pokemon.cureStatus();
 			const healed = !!this.heal(this.modify(pokemon.maxhp, cured ? 0.25 : 0.125));
 			if (cured) rewardTeamCure(this, move, source, pokemon);
-			return cured || healed;
+			let restored = false;
+			if (source.hasAbilityOrPassive('crescentmoon')) {
+				for (const stat of ['def', 'spd'] as const) {
+					if (pokemon.boosts[stat] >= 0) continue;
+					pokemon.boosts[stat] = 0;
+					this.add('-setboost', pokemon, stat, 0, '[from] ability: Crescent Moon');
+					restored = true;
+				}
+			}
+			return cured || healed || restored;
 		},
 		target: "allies",
 		type: "Psychic",
@@ -13977,6 +14014,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			duration: 5,
 			durationCallback(source, user, effect) {
 				if (effect?.name === 'Polar Prism') return 3;
+				if (effect?.id === 'dreamstride') return 3;
 				if (effect?.id === 'stormcall' || effect?.id === 'brokensanctuary') return 5;
 				if (this.field.getPseudoWeather('magicroom')) return 8;
 				if (source?.effectiveWeather && ['hail', 'snow'].includes(source.effectiveWeather())) return 8;
@@ -14835,14 +14873,14 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 100,
 		category: "Special",
-		isNonstandard: "Future",
+		isNonstandard: null,
 		name: "Nihil Light",
 		pp: 10,
 		priority: 0,
-		flags: { protect: 1, mirror: 1, metronome: 1 },
+		flags: { protect: 1, mirror: 1, metronome: 1, adaptivecategory: 1 },
 		ignoreEvasion: true,
 		ignoreDefensive: true,
-		ignoreImmunity: { 'Fairy': true },
+		ignoreImmunity: { Dragon: true },
 		target: "allAdjacentFoes",
 		type: "Dragon",
 	},
@@ -17109,36 +17147,10 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		onAfterHit(target, pokemon, move) {
-			if (!move.hasSheerForce) {
-				if (pokemon.hp && pokemon.removeVolatile('leechseed')) {
-					this.add('-end', pokemon, 'Leech Seed', '[from] move: Rapid Spin', `[of] ${pokemon}`);
-				}
-				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'dragonrend'];
-				for (const condition of sideConditions) {
-					if (pokemon.hp && pokemon.side.removeSideCondition(condition)) {
-						this.add('-sideend', pokemon.side, this.dex.conditions.get(condition).name, '[from] move: Rapid Spin', `[of] ${pokemon}`);
-					}
-				}
-				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
-					pokemon.removeVolatile('partiallytrapped');
-				}
-			}
+			clearRapidSpin(this, pokemon, move);
 		},
 		onAfterSubDamage(damage, target, pokemon, move) {
-			if (!move.hasSheerForce) {
-				if (pokemon.hp && pokemon.removeVolatile('leechseed')) {
-					this.add('-end', pokemon, 'Leech Seed', '[from] move: Rapid Spin', `[of] ${pokemon}`);
-				}
-				const sideConditions = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', 'dragonrend'];
-				for (const condition of sideConditions) {
-					if (pokemon.hp && pokemon.side.removeSideCondition(condition)) {
-						this.add('-sideend', pokemon.side, this.dex.conditions.get(condition).name, '[from] move: Rapid Spin', `[of] ${pokemon}`);
-					}
-				}
-				if (pokemon.hp && pokemon.volatiles['partiallytrapped']) {
-					pokemon.removeVolatile('partiallytrapped');
-				}
-			}
+			clearRapidSpin(this, pokemon, move);
 		},
 		secondary: {
 			chance: 100,
@@ -17322,7 +17334,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return source?.hasAbility('relicbeam') ? 6 : 5;
+				return source?.hasAbility('relicbeam') && !source.hasAbility('worldaxis') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Physical') {
@@ -17963,6 +17975,11 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, failinstruct: 1, noparentalbond: 1 },
 		onModifyMove(move, pokemon, target) {
+			if (pokemon.hasAbilityOrPassive('rollingfortress')) {
+				move.basePower = 90;
+				move.accuracy = 100;
+				return;
+			}
 			if (pokemon.volatiles['rollout'] || pokemon.status === 'slp' || !target) return;
 			pokemon.addVolatile('rollout');
 			if (move.sourceEffect) pokemon.lastMoveTargetLoc = pokemon.getLocOf(target);
@@ -18791,16 +18808,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	etherealtempest: {
 		num: 10004,
 		accuracy: 100,
-		basePower: 100,
+		basePower: 85,
 		category: "Special",
 		name: "Ethereal Tempest",
 		pp: 15,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, distance: 1, metronome: 1 },
-		secondaries: [
-			{ chance: 30, status: "par" },
-			{ chance: 10, volatileStatus: "flinch" },
-		],
+		secondary: { chance: 20, status: "par" },
 		target: "normal",
 		type: "Flying",
 		contestType: "Beautiful",
@@ -22542,7 +22556,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				}
 			}
 			this.add('-fieldactivate', 'move: Teatime');
-			if (!targets.length) {
+			let served = false;
+			if (source.hasAbility('secondpour')) {
+				for (const ally of source.alliesAndSelf()) {
+					if (ally.hp && this.heal(ally.baseMaxhp / 4, ally, source, this.dex.abilities.get('secondpour'))) served = true;
+				}
+			}
+			if (!served && !targets.length) {
 				this.add('-fail', source, 'move: Teatime');
 				this.attrLastMove('[still]');
 				return this.NOT_FAIL;
@@ -25388,10 +25408,10 @@ const priorRiotObstructHit = riotObstruct.onTryHit;
 riotObstruct.onTryHit = function (target, source, move) {
 	const result = typeof priorRiotObstructHit === 'function' ? priorRiotObstructHit.call(this, target, source, move) : priorRiotObstructHit;
 	if (result === this.NOT_FAIL && move.category !== 'Status' && !target.isAlly(source) && target.hp &&
-		target.hasAbility('riotstance') && !target.volatiles['riotstancespent']) {
-		target.addVolatile('riotstancespent', target, this.dex.abilities.get('riotstance'));
+		target.hasAbility('riotstance') && target.m.riotBlockTurn !== this.turn) {
+		target.m.riotBlockTurn = this.turn;
 		target.addVolatile('riotstancecharge', target, this.dex.abilities.get('riotstance'));
-		this.heal(target.baseMaxhp / 8, target, target, this.dex.abilities.get('riotstance'));
+		this.heal(target.baseMaxhp / 6, target, target, this.dex.abilities.get('riotstance'));
 	}
 	return result;
 };

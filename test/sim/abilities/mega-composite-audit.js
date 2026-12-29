@@ -115,7 +115,7 @@ describe('Mega composite ability components', () => {
 	it('Phalanx Form loses Battle Armor damage reduction', () => {
 		const [falinks, foe] = mega('Falinks', 'Falinksite');
 		assert.equal(falinks.ability, 'phalanxform');
-		assert.equal(battle.runEvent('SourceModifyDamage', falinks, foe, battle.dex.getActiveMove('tackle'), 100), 100);
+		assert.equal(battle.runEvent('SourceModifyDamage', falinks, foe, battle.dex.getActiveMove('tackle'), 100), 90);
 	});
 
 	it('Mega Slowbro has Slow Clamp with Shell Armor, Own Tempo, and Analytic', () => {

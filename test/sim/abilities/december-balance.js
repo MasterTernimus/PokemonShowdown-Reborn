@@ -52,7 +52,11 @@ describe('December balance pass', () => {
 		for (const id of 'mightyena mightyenamega medicham medichammega beedrill beedrillmega dustox beautifly furret mothim corsola magcargo azumarill chatot kecleon diggersby sunflora sunfloramega mightyenadeso mightyenagrim mightyenamegagrim'.split(' ')) {
 			const s = Dex.species.get(id);
 			assert.deepEqual(s.baseStats, roster.stats[id], id);
-			if (s.isMega) assert.equal(s.bst, Dex.species.get(s.baseSpecies).bst + 100, id);
+			if (s.isMega) {
+				// Mightyena's standalone buff leaves its Mega at 615.
+				const gain = id.startsWith('mightyena') ? 75 : 100;
+				assert.equal(s.bst, Dex.species.get(s.baseSpecies).bst + gain, id);
+			}
 		}
 		assert.equal(Dex.species.get('beautifly').bst, 480);
 		assert.deepEqual(Dex.species.get('starmiemega').passives, ['purepower']);

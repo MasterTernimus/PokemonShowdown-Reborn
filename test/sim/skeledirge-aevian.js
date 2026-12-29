@@ -12,7 +12,7 @@ describe('Skeledirge-Aevian', () => {
 		assert.deepEqual(species.types, ['Fairy', 'Poison']);
 		assert.deepEqual(species.baseStats, { hp: 90, atk: 50, def: 110, spa: 103, spd: 105, spe: 77 });
 		assert.equal(species.bst, 535);
-		assert.deepEqual(species.abilities, { '0': 'Unaware', '1': 'Misty Surge', H: 'Venom Canticle' });
+		assert.deepEqual(species.abilities, { '0': 'Aevian Dirge' });
 		const learnset = Dex.species.getLearnsetData(species.id).learnset;
 		assert.equal(Object.keys(learnset).length, 38);
 		assert.deepEqual(learnset.flamethrower, ['9M', '9L1']);

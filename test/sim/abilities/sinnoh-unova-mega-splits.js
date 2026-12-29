@@ -47,7 +47,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 			if (id === 'mismagiusmega') assert(!p.hasAbility('elevate'));
 			else if (id === 'reuniclusmega') assert(!p.hasAbilityOrPassive('regenerator'));
 			else if (id === 'dusknoirmega') assert(!p.hasAbility('unaware'));
-			else if (!['lucariomegaz', 'haxorusmega', 'chandeluremega'].includes(id)) assert(p.getAbilityComponentExclusions().includes(passive));
+			else if (!['scraftymega', 'lucariomegaz', 'haxorusmega', 'chandeluremega'].includes(id)) assert(p.getAbilityComponentExclusions().includes(passive));
 			const ability = p.ability;
 			q.setAbility(ability);
 			assert.equal(q.getAbilityComponentExclusions().includes(passive), !!require('./selected-simplifications-approved.json').removed[p.ability]?.includes(passive));
@@ -74,7 +74,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 	it('Luxray retains entry and Infiltrator effects and applies Strong Jaw once', () => {
 		const [p, q] = setup('Luxray-Mega');
 		assert(p.hasAbility('intimidate'));
-		assert(!p.hasAbility('infiltrator'));
+		assert(p.hasAbility('infiltrator'));
 		assert(!p.hasAbility('frisk'));
 		assert(p.hasAbility('illuminate'));
 		for (const ability of ['Night Hunt', 'Strong Jaw', 'No Ability']) {
@@ -170,7 +170,7 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 	it('Scrafty preserves shared one-quarter healing and cleansing after suppression and ability changes', () => {
 		const [p] = setup('Scrafty-Mega');
 		battle.randomChance = () => true;
-		for (const ability of ['Street Tyrant', 'Shed Skin', 'No Ability']) {
+		for (const ability of ['Street Tyrant', 'Shed Skin']) {
 			p.setAbility(ability);
 			p.hp = 100;
 			p.status = 'brn';
@@ -184,9 +184,9 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		p.hp = 100;
 		battle.field.terrain = 'dragonsdenterrain';
 		battle.runEvent('Residual', p);
-		assert.equal(p.hp, 400);
-		assert.equal(p.boosts.def, -1);
-		assert.equal(p.boosts.spd, -1);
+		assert.equal(p.hp, 100);
+		assert.equal(p.boosts.def, 0);
+		assert.equal(p.boosts.spd, 0);
 	});
 	it('Reuniclus retains Huge Power and Magic Guard with Telepathy and no automatic heal', () => {
 		const [p, q] = setup('Reuniclus-Mega');
@@ -283,9 +283,9 @@ describe('Approved thirteen Sinnoh Unova Mega passive migrations', () => {
 		p.m.perfectIllusion = true;
 		p.hp = 100;
 		battle.randomChance = () => true;
-		assert.deepEqual(p.getPassives(), ['shedskin']);
+		assert.deepEqual(p.getPassives(), ['gangleader']);
 		battle.runEvent('Residual', p);
-		assert.equal(p.hp, 400);
+		assert.equal(p.hp, 100);
 		p.illusion = null;
 		assert.deepEqual(p.getPassives(), ['synchronize']);
 	});

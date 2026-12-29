@@ -12,8 +12,9 @@ export const RevisionText = {
 		desc: 'Includes Misaligned Stars against repeated attacks. Sturdy saves and counters earn 2 Revisions. Counter returns 1.5× damage and Mirror Coat 2×. Perfect Outcome grants one extra survival per battle.' + rules,
 	},
 	hollowhero: {
-		name: 'Hollow Hero', shortDesc: 'Inner Focus. Strike back to clear offensive drops. Fallen Hollow Paradise allies grant priority.',
-		desc: 'Inner Focus. Strike back once per entry to clear offensive drops and earn 1 Revision. Each fallen member grants one +1 priority attack. Perfect Outcome raises your higher offense.' + rules,
+		name: 'Hollow Hero', shortDesc: 'Inner Focus. Survive a KO once and hit back at +30%. Fallen Hollow Paradise allies give priority.',
+		desc: 'Inner Focus. At neutral stages, take 10% less except vs Immutable. Endure once above 1 HP. After a hit, counter at +30% and clear attack drops for 1 Revision. Each fallen member gives one +1 priority counter. ' +
+			'Hollow Paradise at 3 stops drops and cuts 10%. At 5, +25% through screens and defense boosts, boost best offense, heal 25%, clear drops and tax the next enemy hit 1 PP.',
 	},
 	frozendevotion: {
 		name: 'Frozen Devotion', shortDesc: 'Ice Body. Your first Ice hit weakens the foe and shields you.',
@@ -39,8 +40,9 @@ type History = {
 	count: number, swapTurn?: number, tomeTurn?: number, pairTurn?: number,
 };
 type RevisionMove = ActiveMove & {
+	heroEligible?: Pokemon[], heroSaves?: Pokemon[],
 	rewriteGuard?: Pokemon, lastWish?: boolean, revisions?: number, perfect?: boolean, fulfilled?: boolean,
-	avenging?: boolean, avenged?: boolean, savedCrit?: Pokemon[],
+	avenging?: boolean, avenged?: boolean, heroAnswer?: boolean, savedCrit?: Pokemon[],
 };
 function history(side: Side) {
 	const team = side as Side & { revisions?: History };
@@ -71,6 +73,8 @@ badge('revisionthree', 'Revision Three');
 badge('revisionfour', 'Revision Four');
 badge('perfectoutcome', 'Perfect Outcome');
 badge('revisiontoll', 'Revision Toll');
+badge('heroanswer', 'Hero Answer');
+badge('heropriority', 'Hero Priority');
 badge('paradiseguard', 'Paradise Guard');
 RevisionConditions.paradiseguard.onSourceModifyDamage = function (damage, source, target, move) {
 	if (source.isAlly(target) || !path(target)) return;
@@ -104,7 +108,14 @@ RevisionConditions.sanctuaryguard.onAnyAfterAttackResolved = function (user, tar
 	if (move && move === this.effectState.attack) this.effectState.target.removeVolatile('sanctuaryguard');
 };
 
+function showHero(p: Pokemon, leaving = false) {
+	const priority = !leaving && p.ability === 'hollowhero' && p.m.heroTurns;
+	if (priority && !p.volatiles.heropriority) p.addVolatile('heropriority', p);
+	if (!priority && p.volatiles.heropriority) p.removeVolatile('heropriority');
+	if (leaving && p.volatiles.heroanswer) p.removeVolatile('heroanswer');
+}
 function display(p: Pokemon, count: number, leaving = false) {
+	showHero(p, leaving);
 	if (!leaving && history(p.side).toll && path(p)) {
 		if (!p.volatiles.revisiontoll) p.addVolatile('revisiontoll', p);
 	} else if (p.volatiles.revisiontoll) {
@@ -327,10 +338,16 @@ function addPath(ability: AbilityDataTable[ID]) {
 		if (move.heroPriority && user.m.heroTurns && !move.avenging) {
 			move.avenging = true;
 			user.m.heroTurns--;
+			showHero(user);
+		}
+		if (user.ability === 'hollowhero' && (user.volatiles.heroanswer || move.avenging)) {
+			move.heroAnswer = true;
+			move.ignoreNegativeOffensive = true;
 		}
 	};
 	ability.onBasePower = function (power, user, target, move: RevisionMove) {
 		prior.onBasePower?.call(this, power, user, target, move);
+		if (move.heroAnswer && !user.isAlly(target)) this.chainModify(1.3);
 		if (move.perfect) return this.chainModify(1.25);
 	};
 	ability.onSourceModifyDamage = function (damage, source, holder, move) {
@@ -368,9 +385,7 @@ function addPath(ability: AbilityDataTable[ID]) {
 		if (!damage || !user.hp || !source || user.isAlly(source) || effect.effectType !== 'Move' ||
 			effect.category === 'Status') return;
 		user.m.revisionCombat = true;
-		if (user.ability === 'hollowhero' && user.m.heroSpent !== user.m.ultraRivalryEntryToken) {
-			user.m.heroHit = user.m.ultraRivalryEntryToken;
-		}
+		if (user.ability === 'hollowhero' && !user.volatiles.heroanswer) user.addVolatile('heroanswer', user);
 		const move = effect as RevisionMove;
 		const sanctuary = user.ability === 'brokensanctuary';
 		const weakness = user.getMoveHitData(move).typeMod > 0;
@@ -405,10 +420,8 @@ function addPath(ability: AbilityDataTable[ID]) {
 				restore(ally || user, user, 8);
 			}
 		}
-		const answer = kind === 'hollowhero' && user.m.heroHit === user.m.ultraRivalryEntryToken &&
-			user.m.heroSpent !== user.m.ultraRivalryEntryToken;
-		if (answer) user.m.heroSpent = user.m.ultraRivalryEntryToken;
-		if ((answer || move.avenging) && !move.avenged) {
+		if (kind === 'hollowhero' && move.heroAnswer && !move.avenged) {
+			if (user.volatiles.heroanswer) user.removeVolatile('heroanswer');
 			revise(user);
 			move.avenged = true;
 			for (const stat of ['atk', 'spa'] as const) {
@@ -449,6 +462,29 @@ export function installRevisions(a: AbilityDataTable) {
 	};
 	a.hollowhero = {
 		...a.innerfocus, ...RevisionText.hollowhero, num: 34209, rating: 4,
+		onSourceModifyDamage(damage, source, holder) {
+			if (source && !holder.isAlly(source) && !source.hasAbilityOrPassive('immutable') && holder.hasNeutralStages()) {
+				this.chainModify(0.9);
+			}
+		},
+		onDamagePriority: -35,
+		onDamage(damage, user, source, effect) {
+			if (!source || source.isAlly(user) || effect?.effectType !== 'Move' || effect.category === 'Status') return;
+			const move = effect as RevisionMove;
+			if (damage < user.hp) {
+				// A nonlethal first hit can leave exactly 1 HP before the next hit lands.
+				if (damage && user.hp - damage === 1) (move.heroEligible ||= []).push(user);
+				return;
+			}
+			// Endure the rest of this attack only. A second foe can still finish the holder.
+			if (move.heroSaves?.includes(user)) return user.hp - 1;
+			if (user.m.heroSaved || (user.hp <= 1 && !move.heroEligible?.includes(user))) return;
+			user.m.heroSaved = true;
+			(move.heroSaves ||= []).push(user);
+			this.add('-activate', user, 'ability: Hollow Hero');
+			this.add('-message', user.name + ' refused to fall!');
+			return user.hp - 1;
+		},
 		onModifyPriority(priority, user, target, move) {
 			if (!user.m.heroTurns || move.category === 'Status' || move.ohko || move.flags.futuremove) return;
 			// Only spend a charge if this attack received priority. Called moves do not qualify.

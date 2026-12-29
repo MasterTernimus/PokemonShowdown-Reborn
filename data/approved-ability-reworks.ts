@@ -19,8 +19,8 @@ export const ApprovedReworkDescriptions = {
 	},
 	floehunter: {
 		name: 'Floe Hunter',
-		shortDesc: 'Slush Rush; physical Ice attacks ignore Water’s Ice resistance.',
-		desc: 'Full local Slush Rush doubles Speed in hail or snow and on Icy, Snowy Mountain and Cold Eclipse fields. Physical Ice attacks ignore only the Water type’s Ice resistance; the target’s other defensive types still apply.',
+		shortDesc: 'Slush Rush. Physical Ice hits ignore Water resistance and heal 1/6 HP once per entry.',
+		desc: 'Full local Slush Rush doubles Speed in hail or snow and on Icy, Snowy Mountain and Cold Eclipse fields. Physical Ice attacks ignore only the Water type’s Ice resistance; the target’s other defensive types still apply. The first such attack to damage any foe while injured restores 1/6 max HP once per entry.',
 	},
 	headlongresolve: {
 		name: 'Headlong Resolve',
@@ -69,6 +69,11 @@ export function installApprovedReworks(abilities: AbilityDataTable) {
 		...a.slushrush,
 		name: 'Floe Hunter',
 		num: a.floehunter.num,
+		onSourceDamagingHit(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: ActiveMove) {
+			if (!damage || source.isAlly(target) || source.hp >= source.maxhp || this.effectState.fed ||
+				move.category !== 'Physical' || move.type !== 'Ice') return;
+			if (this.heal(source.baseMaxhp / 6, source, source, this.effect)) this.effectState.fed = true;
+		},
 		onModifyMove(move: ActiveMove) {
 			if (move.type !== 'Ice' || move.category !== 'Physical') return;
 			const previous = move.onEffectiveness;

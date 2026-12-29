@@ -206,8 +206,8 @@ const reviewedStats = {
 	mewtwomegax: [106, 195, 130, 99, 100, 150],
 	mewtwomegay: [106, 90, 100, 199, 130, 155],
 	probopass: [75, 35, 150, 110, 155, 25],
-	stunfisk: [109, 66, 99, 95, 109, 32],
-	stunfiskgalar: [109, 95, 109, 66, 99, 32],
+	stunfisk: [109, 66, 105, 115, 113, 32],
+	stunfiskgalar: [109, 115, 113, 66, 105, 32],
 	kingdra: [85, 105, 90, 105, 90, 95],
 	mightyena: [90, 115, 80, 75, 80, 110],
 	mightyenadeso: [90, 115, 80, 75, 80, 110],
@@ -651,7 +651,7 @@ exports.passives = expected =>
 		laprasaeviangmax: ['owntempo'],
 		ampharosaevian: ['static'],
 		ampharosaevianmega: ['static'],
-		roseradeaevian: ['poisonpoint'],
+		roseradeaevian: ['beguilingbouquet'],
 		gastrodonaevian: ['stickyhold'],
 		gastrodoneastaevian: ['stickyhold'],
 		mismagiusaevian: ['owntempo'],
@@ -783,6 +783,8 @@ const priorRoster = {
 	stats: exports.stats,
 };
 exports.abilities = (id, fallback) => {
+	if (id === 'roseradeaevian') return { 0: 'Aevian Mask' };
+	if (id === 'skeledirgeaevian') return { 0: 'Aevian Dirge' };
 	const slots = {
 		...(currentRoster.exactSlots[id] || priorRoster.abilities(id, fallback)),
 		...currentRoster.slots[id],
@@ -802,5 +804,6 @@ exports.passives = expected => {
 	for (const [id, passives] of Object.entries(currentRoster.passives)) expected[id] = [...passives];
 	return expected;
 };
-exports.stats = (id, fallback) =>
-	currentRoster.stats[id] ? { ...currentRoster.stats[id] } : priorRoster.stats(id, fallback);
+exports.stats = (id, fallback) => {
+	return currentRoster.stats[id] ? { ...currentRoster.stats[id] } : priorRoster.stats(id, fallback);
+};

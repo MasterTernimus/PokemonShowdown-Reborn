@@ -56,12 +56,12 @@ describe('Approved ability reworks', () => {
 	}
 	it('changes only approved species slots and passives; aliases resolve without duplicate abilities', () => {
 		assert.deepEqual(Dex.species.get('donphan').abilities, {
-			0: 'Sturdy',
+			0: 'Technician',
 			1: 'Rolling Fortress',
 			H: 'Siege Tusks',
 			S: 'Aevian Frost',
 		});
-		assert.deepEqual(Dex.species.get('donphan').passives, ['battlearmor']);
+		assert.deepEqual(Dex.species.get('donphan').passives, ['tuskarmor']);
 		assert.deepEqual(Dex.species.get('donphanrejuv').passives, ['heatproof']);
 		assert.deepEqual(Dex.species.get('donphanrejuv').abilities, { 0: 'Aevian Frost' });
 		for (const id of ['scolipedemega', 'scolipedemegaazzy'])

@@ -44,10 +44,10 @@ describe('Seven latest approved species abilities', () => {
 		const slots = {
 			abomasnow: { 0: 'Rimebark', 1: 'Evergreen', H: 'Soundproof' },
 			heracross: { 0: 'Violent Rush', 1: 'Guts', H: 'Moxie' },
-			slurpuff: { 0: 'Unburden', 1: 'Violent Rush', H: 'Scent Scout' },
+			slurpuff: { 0: 'Unburden', 1: 'Violent Rush', H: 'Cheek Pouch' },
 			mudsdale: { 0: 'Unyielding', 1: 'Mold Breaker', H: 'Surefoot' },
 			victreebel: { 0: 'Chlorophyll', 1: 'Corrosion', H: 'Baited Bloom' },
-			rapidash: { 0: 'Fire Mane', 1: 'Speed Boost', H: 'Power Drill' },
+			rapidash: { 0: 'Blazing Lance', 1: 'Speed Boost', H: 'Home Stretch' },
 			mandibuzz: { 0: 'Scavenger', 1: 'Stamina', H: 'Carrion Watch' },
 		};
 		const m = require('../../../dist/sim/custom-calculator').calculatorMetadata();
@@ -58,7 +58,7 @@ describe('Seven latest approved species abilities', () => {
 		assert.deepEqual(Dex.species.get('rapidashgalar').abilities, {
 			0: 'Psychic Surge',
 			1: 'Speed Boost',
-			H: 'Rapid Response',
+			H: 'Dreamstride',
 			S: 'False Memories',
 		});
 		assert.deepEqual(m.abilityComponents.evergreen, ['Harvest']);

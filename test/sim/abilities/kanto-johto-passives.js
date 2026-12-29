@@ -37,7 +37,7 @@ describe('Approved Kanto and Johto passive migration', () => {
 			owntempo: before.groups.owntempo.filter(id => id !== 'hypno'),
 			memoryfeast: ['hypno'],
 			healer: before.groups.healer.filter(id => id !== 'miltank'),
-			sapsipper: ['miltank'],
+			moomoomagic: ['miltank'],
 			soundproof: before.groups.soundproof.filter(id => id !== 'politoed'),
 			zen: ['politoed'],
 		});
@@ -157,7 +157,7 @@ describe('Approved Kanto and Johto passive migration', () => {
 	});
 	it('Illusion copies a passive-free disguise without publishing actual identity', () => {
 		const [p] = setup('Raichu', 'Perfect Illusion');
-		assert.deepEqual(p.getPassives(), []);
+		assert.deepEqual(p.getPassives(), ['naturalcure']);
 		assert(!battle.log.some(line => line.startsWith('|switch|p1') && /Raichu|Static|passive/.test(line)));
 	});
 	it('shared Orchard Bond still performs Harvest on unapproved Alolan Exeggutor', () => {

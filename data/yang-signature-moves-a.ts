@@ -242,7 +242,7 @@ export const YangSignatureMovesA: MoveDataTable = {
 		pp: 15,
 		priority: 0,
 		target: 'normal',
-		flags: contact,
+		flags: { ...contact, punch: 1 },
 		critModifier: 2,
 		onBasePower(bp, source, target) {
 			if (this.field.isTerrain('ashenbeachterrain'))
@@ -498,7 +498,7 @@ const descriptions: { [id: string]: [string, string] } = {
 	spiritmend: ['Shade', 'Heals half maximum HP.'],
 	chistrike: [
 		'Kiki',
-		'Always hits. Critical hits deal 2x damage; does not raise critical-hit chance.',
+		'Punch. Always hits. Critical hits deal 2x damage.',
 	],
 	gunkrock: [
 		'Aya',

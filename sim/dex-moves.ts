@@ -342,6 +342,8 @@ interface MoveHitData {
 	[targetSlotid: string]: {
 		auraRead?: boolean,
 		responseDamage?: number,
+		gmaxGuard?: string,
+		foretoldHit?: boolean,
 		feintBrokeProtection?: boolean,
 		nobleRoarEcho?: boolean,
 		rearGuardFirst?: boolean,

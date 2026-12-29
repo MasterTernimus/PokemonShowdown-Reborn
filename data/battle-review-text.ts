@@ -13,8 +13,8 @@ const entries: Record<string, string[]> = {
 	],
 	titanpincer: [
 		'Titan Pincer',
-		'Crabhammer and physical Steel moves use the higher of Attack or adjusted Defense.',
-		'For damage, each positive Defense stage adds 15% instead of 50%. Defense drops and incoming damage use normal scaling.',
+		'Hyper Cutter. Crabhammer, Hammer Arm and physical Steel moves use the higher offense.',
+		'Uses Attack or Defense, whichever is higher. For damage, each positive Defense stage adds 15% instead of 50%. Defense drops and incoming damage use normal scaling.',
 	],
 	relicbeam: [
 		'Relic Beam',
@@ -31,8 +31,8 @@ const entries: Record<string, string[]> = {
 	],
 	riotstance: [
 		'Riot Stance',
-		'Defiant. First damaging Obstruct block heals 1/8 HP and readies a priority Dark attack.',
-		'Once per entry, block a damaging move from a foe to give the next damaging Dark move +1 priority.',
+		'Defiant. Obstruct heals 1/6 HP and readies a priority Dark or Normal attack.',
+		'Once a turn, block a damaging move from a foe with Obstruct to heal 1/6 HP and give the next Dark or Normal attack +1 priority. Charges do not stack.',
 	],
 	stampede: [
 		'Stampede',

@@ -70,7 +70,7 @@ describe('Approved October signatures', () => {
 			1: 'Sturdy',
 			H: 'Burning Quake',
 		});
-		assert.equal(Dex.species.get('Skeledirge-Aevian').abilities.H, 'Venom Canticle');
+		assert.equal(Dex.species.get('Skeledirge-Aevian').abilities[0], 'Aevian Dirge');
 		assert.equal(Dex.species.get('Chimecho').abilities[0], 'Temple Chime');
 		for (const [a, c] of [
 			['solarhydra', 'selfrepair'],

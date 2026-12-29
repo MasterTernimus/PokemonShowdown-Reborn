@@ -18,7 +18,7 @@ describe('Gardevoir-Void and Void Voice', () => {
 		battle.runEvent('ModifyType', mon, foe, move, move);
 		assert.equal(move.type, 'Fairy'); assert.equal(battle.runEvent('BasePower', mon, foe, move, 100), 120);
 		battle.boost({ atk: -1, spe: -1 }, mon, foe, battle.dex.getActiveMove('growl'));
-		assert.statStage(mon, 'atk', -1); assert.statStage(mon, 'spe', -1);
+		assert.statStage(mon, 'atk', 0); assert.statStage(mon, 'spe', 0);
 		mon.hp -= 100; const hp = mon.hp;
 		battle.singleEvent('Residual', mon.getAbility(), mon.abilityState, mon);
 		assert.equal(mon.hp, hp);

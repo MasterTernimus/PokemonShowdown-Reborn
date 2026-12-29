@@ -1,7 +1,6 @@
 import { November16BalanceDescriptions } from './nov16-balance-descriptions';
 /** Individually approved component cuts and exact replacements; unanswered choices are absent. */
 export const SelectedComponentRemovals: { [id: string]: string[] } = {
-	streettyrant: ['shedskin'],
 	ange: ['fairyaura', 'magicguard'],
 	siegelauncher: ['selfsufficient'],
 	stormfright: ['intimidate', 'static'],
@@ -42,7 +41,7 @@ export const SelectedComponentRemovals: { [id: string]: string[] } = {
 	astralengine: ['analytic'],
 	royalscales: ['oblivious'],
 	hauntedchime: ['elevate'],
-	nighthunt: ['frisk', 'infiltrator'],
+	nighthunt: ['frisk'],
 	uncheckedassault: ['striker'],
 	queensguard: ['infiltrator'],
 	heavyartillery: ['shellarmor'],
@@ -59,7 +58,7 @@ export const SelectedExactComponents: { [id: string]: string[] } = {
 	enlightenment: ['limber', 'apophyllmind'],
 	stormfright: ['stormpower', 'lightningrod'],
 	apexcleave: ['dualwield', 'moxie'],
-	streettyrant: ['intimidate', 'moldbreaker'],
+	streettyrant: ['intimidate', 'moldbreaker', 'shedskin'],
 	adaptivepower: ['magicguard', 'hugepower'],
 	phantomfist: ['unseenfist', 'aftermath', 'selfsufficient'],
 	toxicrenewal: ['adaptability'],

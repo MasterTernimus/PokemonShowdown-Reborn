@@ -56,7 +56,7 @@ describe('Approved Levitate selected-slot replacements', () => {
 		}
 		for (const [id, ability] of [['chimecho', 'Temple Chime'], ['mismagius', 'Void Crossing'], ['solrock', 'Solar Idol'], ['lunatone', 'Lunar Idol']])assert(Object.values(Dex.species.get(id).abilities).includes(ability), id);
 		assert.deepEqual(Dex.species.get('hydreigon').abilities, { 0: 'Intimidate', 1: 'Puppet Strings', H: 'Dark Aura' }); assert.deepEqual(Dex.species.get('hydreigon').passives, ['levitate']);
-		assert.deepEqual(Dex.species.get('dusclops').passives, ['pressure']);
+		assert.deepEqual(Dex.species.get('dusclops').passives, ['frisk']);
 		for (const id of ['chingling', 'vibrava'])assert.deepEqual(Dex.species.get(id).passives, []);
 	});
 });

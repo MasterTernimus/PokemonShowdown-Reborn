@@ -146,7 +146,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		});
 	}
 	it('offers Galarian Corsola three abilities', () => {
-		assert.deepEqual(Dex.species.get('corsolagalar').abilities, { 0: 'Weak Armor', 1: 'Cursed Body', H: 'Misaligned Stars' });
+		assert.deepEqual(Dex.species.get('corsolagalar').abilities, { 0: 'Pale Reef', 1: 'Cursed Body', H: 'Misaligned Stars' });
 	});
 	function charged(p) {
 		p.m.convergence = { entry: p.m.ultraRivalryEntryToken, Physical: true, Special: true };

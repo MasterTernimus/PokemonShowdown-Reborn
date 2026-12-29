@@ -72,8 +72,8 @@ describe('Adaptive Cycle', () => {
 	}
 	it('keeps Sticky Hold separate from the three selectable abilities', () => {
 		const species = Dex.species.get('kecleon');
-		assert.deepEqual(species.passives, ['stickyhold']);
-		assert.deepEqual(species.abilities, { 0: 'Shed Skin', 1: 'Adaptive Cycle', H: 'Protean' });
+		assert.deepEqual(species.passives, ['prismskin']);
+		assert.deepEqual(species.abilities, { 0: 'Shed and Seek', 1: 'Adaptive Cycle', H: 'Protean' });
 		setup();
 		assert(p.hasAbilityOrPassive('stickyhold'));
 		assert(!p.hasAbilityOrPassive('protean'));

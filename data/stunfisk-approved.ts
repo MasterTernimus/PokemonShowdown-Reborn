@@ -6,12 +6,12 @@ export const StunfiskDescriptions = {
 		desc: 'Full local Static, including its doubled contact paralysis chance on Electric and Short-Circuit fields. Damaging Electric attacks have 1.3x power against opponents with a major status condition.',
 	},
 	mudflatdynamo: {
-		shortDesc: 'Battle Armor; surviving an opposing attack stores one 1.5x Electric attack.',
-		desc: 'Full local Battle Armor, including critical-hit immunity, 20% incoming damage reduction and field callbacks. After surviving an opposing direct HP-damaging move, stores one charge. The next attempted damaging Electric move uses 1.5x power across its whole move and spends the charge, even on a miss, protection or immunity. Electric status moves do not spend it. Charges cannot stack; switching clears them. Allied, recoil, residual and Substitute-only damage do not qualify.',
+		shortDesc: 'Battle Armor. Survive a hit for 1.5x on the next Electric attack. Electroweb becomes Bog Surge.',
+		desc: 'Battle Armor. Stunfisk turns Electroweb into Bog Surge (75 BP, 100% accurate, lowers opposing Speed). After surviving an opposing direct HP-damaging move, stores one charge. The next attempted damaging Electric move uses 1.5x power across its whole move and spends the charge, even on a miss, protection or immunity. Electric status moves do not spend it. Charges cannot stack; switching clears them. Allied, recoil, residual and Substitute-only damage do not qualify.',
 	},
 	ironclamp: {
-		shortDesc: 'Battle Armor; opposing contact HP damage lowers attacker Speed once per move.',
-		desc: 'Full local Battle Armor. After an opposing contact move damages its HP, lowers the attacker’s Speed by 1 once after the whole move. Normal stat-drop protections apply.',
+		shortDesc: 'Battle Armor. Contact attackers lose Speed. Snap Trap becomes Steel Maw.',
+		desc: 'Battle Armor. Galarian Stunfisk turns Snap Trap into Steel Maw (85 BP Steel, binds for 4-5 turns). After an opposing contact move damages its HP, lowers the attacker’s Speed by 1 once after the whole move. Normal stat-drop protections apply.',
 	},
 	baitedcounter: {
 		shortDesc: 'Filter; physical attacks gain 1.3x after opposing attack HP damage that turn.',

@@ -17,6 +17,9 @@ export const SignaturePassiveSelections: { [id: string]: string } = {
 };
 /** Full ability components retained by signature passives. */
 export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
+	splintershell: ['shellarmor', 'aftermath'], streetrunner: ['quickfeet'],
+	hoardinstinct: ['gluttony', 'ripen'], prismskin: ['stickyhold'],
+	memoryfeast: ['gluttony'],
 	hovercannon: ['levitate'],
 	powercell: ['battery'],
 	ruinjaw: ['strongjaw', 'eartheater'],
@@ -33,7 +36,9 @@ export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	abyssalgrip: ['suctioncups', 'infiltrator'],
 	siegebeak: ['rockhead'],
 	tatteredmemory: ['cursedbody', 'frisk'],
-	spinyhide: ['roughskin', 'poisonpoint'],
+	quillguard: ['roughskin', 'poisonpoint'],
+	reefguard: ['naturalrecovery', 'naturalcure', 'regenerator'],
+	trailguard: ['gluttony'],
 	omensight: ['misalignedstars', 'forewarn', 'anticipation'],
 	omensightmega: ['misalignedstars', 'frisk', 'anticipation'],
 	breakingnews: ['forewarn'],
@@ -42,7 +47,7 @@ export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	spinfiend: ['technician', 'steadfast'],
 	royalremedy: ['naturalcure', 'healer'],
 	freeflight: ['moxie'],
-	cactuschorus: [],
+	cactuschorus: ['windpower'],
 	naturalrecovery: ['naturalcure', 'regenerator'],
 	noseformation: ['elevate'],
 	unbridledwrath: ['sheerforce', 'innerfocus'],
@@ -175,3 +180,10 @@ SignaturePassiveComponents.frameperfect = ['innerfocus'];
 SignaturePassiveComponents.starlens = ['illuminate'];
 
 SignaturePassiveComponents.doublestrike = ['skilllink', 'technician'];
+
+Object.assign(SignaturePassiveComponents, {
+	guidinggallop: ['pastelveil', 'innerfocus'], tuskarmor: ['battlearmor', 'sturdy'],
+	vigorguard: ['vitalspirit'], timekeeper: ['oblivious'], spaceweaver: ['suctioncups'],
+	distortionlord: ['infiltrator'], crescentmoon: ['healer'], moonlessnight: ['earlybird'],
+	sporeshroud: ['effectspore'],
+});

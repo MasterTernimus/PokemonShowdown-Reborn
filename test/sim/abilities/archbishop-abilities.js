@@ -34,7 +34,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		});
 	}
 	it('base Hypno can run special coverage and Dream Eater without a PULSE stone', () => {
-		assert.deepEqual(Dex.species.get('hypno').baseStats, { hp: 90, atk: 50, def: 80, spa: 108, spd: 115, spe: 67 });
+		assert.deepEqual(Dex.species.get('hypno').baseStats, { hp: 100, atk: 50, def: 85, spa: 113, spd: 125, spe: 67 });
 		assert.equal(Dex.species.get('hypnopulse').baseStats.spa, 105);
 		const validator = TeamValidator.get('gen9nofieldsinglesgame');
 		assert.equal(validator.validateTeam([{
@@ -49,7 +49,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		hit('dreameater');
 		assert.equal(foe.hp, 2400);
 	});
-	for (const ability of ['Pendulum Swing', 'Neutralizing Gas', 'Inner Focus', "Witch's Counsel"]) {
+	for (const ability of ['Pendulum Swing', 'Neutralizing Gas', 'Magic Guard', "Witch's Counsel"]) {
 		it('Hypno uses passive Memory Feast with ' + ability, () => {
 			setup(ability, false, 'Hypno');
 			assert.deepEqual(holder.getPassives(), ['memoryfeast']);
@@ -58,10 +58,10 @@ describe('Archbishop abilities and Razor Plume', () => {
 			holder.hp = 1000;
 			hit('tackle');
 			assert.equal(foe.volatiles.disable.move, 'tackle');
-			assert.equal(holder.hp, 1480);
+			assert.equal(holder.hp, 1600);
 			const hp = foe.hp;
 			hit('dreameater');
-			assert(foe.hp < hp && holder.hp > 1480);
+			assert(foe.hp < hp && holder.hp > 1600);
 			foe.removeVolatile('disable');
 			const after = foe.hp;
 			hit('dreameater');
@@ -86,13 +86,13 @@ describe('Archbishop abilities and Razor Plume', () => {
 			hit('tackle', foe, holder);
 			const loss = 1000 - holder.hp;
 			assert(loss > 0);
-			assert.equal(foe.hp, 2400 - Math.floor(loss * 2 / 5));
+			assert.equal(foe.hp, 2400 - Math.floor(loss / 2));
 			battle.makeChoices('move 1', 'move 1');
 			const before = holder.hp, enemy = foe.hp;
 			hit('tackle', foe, holder);
 			const reduced = before + 600 - holder.hp;
 			assert(Math.abs(reduced - loss / 2) <= 1);
-			assert.equal(foe.hp, enemy - Math.floor(reduced * 2 / 5));
+			assert.equal(foe.hp, enemy - Math.floor(reduced / 2));
 		});
 	}
 	for (const [species, ability, attack] of [
@@ -107,7 +107,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 			assert(loss > 0 && loss < 500);
 			const before = holder.hp;
 			hit(attack, foe, holder);
-			assert(Math.abs(before - holder.hp - loss / 2) <= 1);
+			assert(Math.abs(before - holder.hp - loss * 5 / 8) <= 1);
 			if (species === 'Salazzle-Mega') {
 				hit('ember');
 				assert(holder.volatiles.fevercharge);
@@ -133,7 +133,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		battle.makeChoices('move 1', 'move 2');
 		const hp = holder.hp;
 		hit('tackle');
-		assert.equal(holder.hp, hp + 480);
+		assert.equal(holder.hp, hp + 600);
 		assert.equal(foe.volatiles.disable.move, 'tackle');
 		assert.equal(foe.volatiles.disable.duration, 3);
 		foe.removeVolatile('disable');
@@ -159,20 +159,20 @@ describe('Archbishop abilities and Razor Plume', () => {
 		battle.makeChoices('move 1, move 1', 'move 1, move 1');
 		holder.hp = 1200;
 		hit('swift');
-		assert.equal(holder.hp, 1680);
+		assert.equal(holder.hp, 1800);
 		assert.equal(holder.foes().filter(p => p.volatiles.disable).length, 1);
 	});
 	it('Shared Anguish sums a multi-hit attack and hits only opponents once per turn', () => {
 		setup('Shared Anguish', true);
 		hit('tackle', foe, holder, { damage: 90, multihit: 3 });
 		assert.equal(holder.hp, 2130);
-		for (const p of holder.foes()) assert.equal(p.hp, 2292);
+		for (const p of holder.foes()) assert.equal(p.hp, 2265);
 		hit('tackle', foe, holder, { damage: 60 });
-		assert.equal(foe.hp, 2292);
+		assert.equal(foe.hp, 2265);
 		assert.equal(battle.p1.active[1].hp, 2400);
 		battle.makeChoices('move 1, move 1', 'move 1, move 1');
 		hit('tackle', foe, holder, { damage: 1200 });
-		assert.equal(foe.hp, 1992);
+		assert.equal(foe.hp, 1865);
 	});
 	it('Shared Anguish ignores allied hits and never bounces its own damage back', () => {
 		setup('Shared Anguish', true);
@@ -180,7 +180,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		hit('tackle', battle.p1.active[1], holder, { damage: 180 });
 		assert.equal(foe.hp, 2400);
 		hit('tackle', foe, holder, { damage: 180 });
-		assert.equal(foe.hp, 2328);
+		assert.equal(foe.hp, 2310);
 		assert.equal(holder.hp, 2040);
 	});
 	it('Shared Anguish cannot retaliate after a knockout', () => {
@@ -194,21 +194,21 @@ describe('Archbishop abilities and Razor Plume', () => {
 		setup('Mutable Flesh');
 		holder.setType('Fire');
 		holder.hp = 1000;
-		holder.setStatus('par');
+		holder.setStatus('psn');
 		hit('tackle', foe, holder);
-		assert.equal(holder.status, 'par');
+		assert.equal(holder.status, 'psn');
 		const hp = holder.hp;
 		hit('watergun', foe, holder);
 		assert.equal(holder.status, '');
-		holder.setStatus('par');
+		holder.setStatus('psn');
 		const first = hp + 600 - holder.hp;
 		assert(first > 0 && first < 500);
 		const healed = holder.hp;
 		hit('watergun', foe, holder);
-		assert(Math.abs(healed - holder.hp - first / 2) <= 1);
+		assert(Math.abs(healed - holder.hp - first * 5 / 8) <= 1);
 		hit('mudshot', foe, holder);
 		assert.equal(holder.m.mutableType, 'Water');
-		assert.equal(holder.status, 'par');
+		assert.equal(holder.status, 'psn');
 		assert(holder.hasType('Fire'));
 		battle.makeChoices('switch 2', 'move 1');
 		battle.makeChoices('switch 2', 'move 1');

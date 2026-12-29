@@ -315,14 +315,68 @@ describe('Greed IF and the copy roster', () => {
 		battle.singleEvent('Start', next.getAbility(), next.abilityState, next);
 		assert(next.volatiles.perfectoutcome);
 	});
-	it('Hollow Hero answers direct hits once per entry without a family partner', () => {
+	it('keeps the family guard independent of Hollow Hero’s neutral guard in doubles', () => {
+		const [p, q, ally] = start([hero, pig], undefined, true);
+		const damage = (foe, holder) => battle.runEvent('ModifyDamage', foe, holder, Dex.getActiveMove('swift'), 100);
+		assert.equal(damage(q, p), 90);
+		assert.equal(damage(q, ally), 100);
+		assert.equal(damage(ally, p), 100);
+		revise(ally, 3);
+		assert.equal(damage(q, p), 81);
+		assert.equal(damage(q, ally), 90);
+		p.boosts.spe = 1;
+		assert.equal(damage(q, p), 90);
+		p.clearBoosts();
+		q.setAbility('Immutable');
+		assert.equal(damage(q, p), 90);
+	});
+	it('Hollow Hero survives a lethal multi-hit move, counters and cannot reset the save by switching', () => {
+		const [p, q] = start([hero, mew]);
+		p.hp = 60;
+		hit(q, p, 'doublehit', { damage: 100 });
+		assert.equal(p.hp, 1);
+		assert(p.volatiles.heroanswer);
+		assert.equal(battle.log.filter(line => line.includes('refused to fall')).length, 1);
+		hit(p, q, 'tackle');
+		assert.equal(p.side.revisions.count, 1);
+		battle.makeChoices('switch 2', 'move splash');
+		battle.makeChoices('switch 2', 'move splash');
+		p.hp = 60;
+		hit(q, p, 'tackle', { damage: 100 });
+		assert.equal(p.hp, 0);
+	});
+	it('checks the starting HP of a multi-hit attack even if the first hit leaves exactly 1 HP', () => {
+		const [p, q] = start([hero]);
+		p.hp = 101;
+		hit(q, p, 'doublehit', { damage: 100 });
+		assert.equal(p.hp, 1);
+		assert(p.m.heroSaved);
+	});
+	it('the second foe can finish Hollow Hero in doubles and a spread attack saves each hero separately', () => {
+		const [p, q, ally] = start([hero, hero], [mew, mew], true);
+		p.hp = ally.hp = 50;
+		hit(q, p, 'swift', { damage: 100 });
+		assert.deepEqual([p.hp, ally.hp], [1, 1]);
+		hit(battle.p2.active[1], p, 'tackle', { damage: 100 });
+		assert.deepEqual([p.hp, ally.hp], [0, 1]);
+	});
+	it('Hollow Hero cannot endure friendly fire or residual damage', () => {
+		const [p, q, ally] = start([hero, hero], [mew, mew], true);
+		p.hp = ally.hp = 50;
+		hit(ally, p, 'tackle', { damage: 100 });
+		battle.damage(100, ally, q, Dex.conditions.get('psn'));
+		assert.deepEqual([p.hp, ally.hp], [0, 0]);
+	});
+	it('Hollow Hero repeatedly answers direct hits without a family partner', () => {
 		const [p, q] = start([hero]);
 		p.boosts.atk = -2;
 		p.boosts.spa = -1;
 		hit(p, q, 'tackle');
 		assert.equal(p.boosts.atk, -2);
 		hit(q, p, 'tackle');
+		assert(p.volatiles.heroanswer);
 		hit(p, q, 'swift');
+		assert(!p.volatiles.heroanswer);
 		assert.equal(p.boosts.atk, 0);
 		assert.equal(p.boosts.spa, 0);
 		assert.equal(p.side.revisions.count, 1);
@@ -330,9 +384,30 @@ describe('Greed IF and the copy roster', () => {
 		battle.turn++;
 		hit(q, p, 'tackle');
 		hit(p, q, 'tackle');
-		assert.equal(p.boosts.atk, -1);
-		assert.equal(p.side.revisions.count, 1);
+		assert.equal(p.boosts.atk, 0);
+		assert.equal(p.side.revisions.count, 2);
 		assert.equal(battle.runEvent('ModifyPriority', p, q, Dex.getActiveMove('tackle'), 0), 0);
+	});
+	it('charges on enemy hits only, waits through Protect and boosts a full spread answer once', () => {
+		const [p, q, ally] = start([hero, mew], [mew, mew], true);
+		const other = battle.p2.active[1];
+		hit(ally, p, 'tackle');
+		assert(!p.volatiles.heroanswer);
+		hit(p, q, 'dazzlinggleam');
+		const raw = 1000 - q.hp;
+		p.boosts.spa = -3;
+		hit(q, p, 'doublehit');
+		hit(other, p, 'tackle');
+		q.addVolatile('protect');
+		hit(p, q, 'tackle');
+		assert(p.volatiles.heroanswer);
+		q.removeVolatile('protect');
+		const before = [q.hp, other.hp];
+		hit(p, q, 'dazzlinggleam');
+		for (const [i, foe] of [q, other].entries()) assert(Math.abs(before[i] - foe.hp - raw * 1.3) < 3);
+		assert.equal(p.boosts.spa, 0);
+		assert(!p.volatiles.heroanswer);
+		assert.equal(p.side.revisions.count, 1);
 	});
 	it('only Hollow Paradise losses grant priority, including from the bench', () => {
 		const [ally, q, p] = start([mew, hero, pig]);
@@ -351,11 +426,14 @@ describe('Greed IF and the copy roster', () => {
 		ally.hp = 1;
 		battle.makeChoices('move splash, move splash', 'move quickattack 2, move splash');
 		assert.equal(p.m.heroTurns, 1);
+		assert(p.volatiles.heropriority);
 		battle.makeChoices('pass, switch 3', '');
 		battle.makeChoices('move splash, move splash', 'move quickattack 1, move splash');
 		assert.equal(p.m.heroTurns, 1);
 		battle.makeChoices('move tackle 1, move splash', 'move quickattack 1, move splash');
 		assert.equal(p.m.heroTurns, 0);
+		assert(!p.volatiles.heropriority);
+		assert(p.lastMoveUsed.heroAnswer);
 		assert.equal(p.lastMoveUsed.priority, 1);
 	});
 	it('banks one for a fallen path and grants priority without revenge healing', () => {
@@ -741,7 +819,7 @@ describe('Greed IF and the copy roster', () => {
 	it('keeps Unconditional Love off Bisharp and Kecleon and gives Espeon the library', () => {
 		assert.deepEqual(Dex.species.get('Bisharp').abilities, { 0: 'Battle Armor', 1: 'Sharpness', H: 'Heavenly Restriction' });
 		assert.deepEqual(Dex.species.get('Kecleon').abilities, {
-			0: 'Shed Skin', 1: 'Adaptive Cycle', H: 'Protean',
+			0: 'Shed and Seek', 1: 'Adaptive Cycle', H: 'Protean',
 		});
 		const [p, q] = start([mon('Espeon', 'Empty Library')]);
 		hit(q, p, 'shadowball');

@@ -133,7 +133,7 @@ describe('Colourless Court', () => {
 			if (route.name === 'Severing Gale') {
 				assert(p.lastMoveUsed.flags.adaptivecategory);
 				assert.equal(p.lastMoveUsed.category, species === 'gardevoirmegaz' ? 'Physical' : 'Special');
-				assert.equal(p.lastMoveUsed.basePower, 80);
+				assert.equal(p.lastMoveUsed.basePower, 90);
 				assert(p.lastMoveUsed.flags.wind && p.lastMoveUsed.infiltrates && p.lastMoveUsed.ignoreScreens);
 			} else {
 				assert(p.lastMoveUsed.flags.adaptivecategory);
@@ -274,7 +274,7 @@ describe('Colourless Court', () => {
 		assert.equal(physical.category, 'Physical');
 		assert.equal(physical.basePower, 100);
 		assert(physical.flags.wind && physical.ignoreScreens && physical.infiltrates);
-		assert.equal(hit(a, other, 'fairywind').basePower, 80);
+		assert.equal(hit(a, other, 'fairywind').basePower, 90);
 		a.clearBoosts();
 		assert.equal(hit(a, q, 'fairywind').category, 'Special');
 	});
@@ -287,7 +287,7 @@ describe('Colourless Court', () => {
 		assert.equal(hit(a, q, 'fairywind').basePower, 100);
 		assert.equal(hit(a, q, 'fairywind').basePower, 100);
 		assert.equal(q.boosts.atk, 2);
-		assert.equal(hit(a, other, 'fairywind').basePower, 80);
+		assert.equal(hit(a, other, 'fairywind').basePower, 90);
 		a.side.court.points = 4;
 		hit(a, q, 'fairywind');
 		assert.equal(a.side.court.points, 0);

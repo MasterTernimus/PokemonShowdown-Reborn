@@ -1,8 +1,6 @@
 {
   "removed": {
-    "streettyrant": [
-      "shedskin"
-    ],
+    "streettyrant": [],
     "ange": [
       "fairyaura",
       "magicguard"
@@ -150,8 +148,7 @@
       "elevate"
     ],
     "nighthunt": [
-      "frisk",
-      "infiltrator"
+      "frisk"
     ],
     "uncheckedassault": [
       "striker"
@@ -207,7 +204,8 @@
     ],
     "streettyrant": [
       "intimidate",
-      "moldbreaker"
+      "moldbreaker",
+      "shedskin"
     ],
     "adaptivepower": [
       "magicguard",

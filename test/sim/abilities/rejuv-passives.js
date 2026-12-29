@@ -82,7 +82,7 @@ describe('Approved Rejuv passives', () => {
 			parasect: 'mycelialbond',
 			poliwrath: 'reservoir',
 			politoed: 'zen',
-			donphan: 'battlearmor',
+			donphan: 'tuskarmor',
 			breloom: 'effectspore',
 			bronzong: 'heatproof',
 			drapion: 'poisontouch',

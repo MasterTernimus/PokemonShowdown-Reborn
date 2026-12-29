@@ -19,7 +19,7 @@ describe('Mega and G-Max component revisions', () => {
 		const [holder] = start('Mew', 'No Ability');
 		const expected = [
 			['Emboar-Mega', 'Heart of the Furnace', ['ultraego', 'flamebody']],
-			['Machamp-Gmax', "Titan's Knuckles", ['ironfist']],
+			['Machamp-Gmax', "Titan's Knuckles", ['innerfocus']],
 			['Snorlax-Gmax', 'Mountain Hunger', ['sapsipper', 'thickfat']],
 			['Pyroar-Mega', 'Royal Sun', ['unnerve', 'supremeoverlord']],
 			['Ampharos-Aevian-Mega', 'Absolute Zero', ['snowwarning', 'moldbreaker', 'filter']],

@@ -33,9 +33,10 @@ describe('Partner Pressure and signature moves', () => {
 			if (base === 'crunch') assert(move.flags.bite && move.critRatio >= 2);
 			battle.clearActiveMove();
 			user.setAbility('No Ability');
-			assert.equal(user.getMoves()[0].move, Dex.moves.get(base).name);
+			const next = base === 'chistrike' ? name : Dex.moves.get(base).name;
+			assert.equal(user.getMoves()[0].move, next);
 			battle.actions.useMove(base, user, { target });
-			assert.equal(battle.activeMove.name, Dex.moves.get(base).name);
+			assert.equal(battle.activeMove.name, next);
 		});
 	}
 	it('Drapion learns U-turn, gets Bug STAB and banks the hit before leaving', () => {
@@ -131,7 +132,7 @@ describe('Partner Pressure and signature moves', () => {
 	}
 	it('G-Max Chi Strike gives one crit stage per recipient without healing or repeating the salute', () => {
 		battle = common.createBattle({ gameType: 'doubles' }, [[
-			{ species: 'Machamp', ability: 'Perfect Form', moves: ['chistrike'], gigantamax: true }, filler,
+			{ species: 'Machamp', ability: 'No Guard', moves: ['chistrike'], gigantamax: true }, filler,
 		], [filler, filler]]);
 		const [user, ally] = battle.p1.active;
 		const foe = battle.p2.active[0];

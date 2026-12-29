@@ -117,7 +117,8 @@ export function prideRoute(user: Pokemon, base: string) {
 	const star = StarSignatures[user.species.id as keyof typeof StarSignatures];
 	const route = star?.base === base ? star : SkillSignatures[user.species.id as keyof typeof SkillSignatures];
 	if (route?.name === sphere.name && user.m.construction !== 2) return;
-	if (route?.base === base && user.hasAbility(route.ability)) return route;
+	if (route?.base !== base) return;
+	if (route === star ? user.hasAbilityOrPassive(route.ability) : user.hasAbility(route.ability)) return route;
 }
 
 export const PrideMoveText = {
@@ -156,17 +157,17 @@ export const PrideMoveText = {
 	risingstar: { name: 'Rising Star', shortDesc: 'Adaptive. Hits both foes. Heals 1/8 HP on a KO, once per move.' },
 	deadreckoning: { name: 'Dead Reckoning', shortDesc: 'Adaptive. Lowers the higher offensive stat by one stage.' },
 	perfectsphere: {
-		name: sphere.name, shortDesc: 'Adaptive. Ignores screens and defensive boosts. Heals 1/8 HP on hit.',
+		name: sphere.name, shortDesc: 'Adaptive. Ignores screens and defensive boosts. Heals 1/4 HP on hit.',
 	},
 	lightfall: {
 		name: light.name, shortDesc: 'Adaptive. Uses the primary type. 105 BP during Sublight. Hits adjacent foes.',
 	},
 	mercysdebt: {
 		name: mercy.name,
-		shortDesc: 'Heals an ally by half and cures burn. Against foes, drains 1/8 max HP and blocks healing for 3 turns.',
+		shortDesc: 'Heals an ally by half and cures status. Against foes, drains 1/8 max HP and blocks healing for 3 turns.',
 	},
 	writtenfate: {
-		name: fate.name, shortDesc: 'Adaptive. Strikes next turn. Ignores screens and Substitute against burned foes.',
+		name: fate.name, shortDesc: 'Adaptive. Strikes next turn. Ignores screens and bypasses Substitute on statused foes.',
 	},
 	capitalablaze: {
 		name: fire.name, shortDesc: 'Adaptive. 50% burn. Great Fire raises power to 130 and guarantees burn.',
@@ -218,7 +219,7 @@ export function installPrideMoves(moves: MoveDataTable) {
 	};
 	moves.severinggale = {
 		...moves.fairywind, ...PrideMoveText.severinggale, num: 34406, isNonstandard: 'Custom',
-		type: 'Fairy', category: 'Special', basePower: 80, accuracy: 100, secondary: null,
+		type: 'Fairy', category: 'Special', basePower: 90, accuracy: 100, secondary: null,
 		flags: { ...moves.fairywind.flags, wind: 1, adaptivecategory: 1 },
 	};
 	moves.purgeorder = {
@@ -257,7 +258,7 @@ export function installPrideMoves(moves: MoveDataTable) {
 	};
 	moves.stolenidentity = {
 		...PrideMoveText.stolenidentity, num: 34301, isNonstandard: 'Custom', category: 'Special', type: 'Ghost',
-		basePower: 85, accuracy: 100, pp: 10, target: 'normal', priority: 0,
+		basePower: 95, accuracy: 100, pp: 10, target: 'normal', priority: 0,
 		flags: { protect: 1, mirror: 1, adaptivecategory: 1, failmimic: 1 },
 	};
 	moves.hellssnipe = {
@@ -352,7 +353,7 @@ export function installPrideMoves(moves: MoveDataTable) {
 		flags: { protect: 1, distance: 1, heal: 1, pulse: 1 },
 		onHit(target, source) {
 			if (target.isAlly(source)) {
-				const cured = target.status === 'brn' && target.cureStatus();
+				const cured = !!target.status && target.cureStatus();
 				return !!this.heal(target.baseMaxhp / 2, target, source, this.effect) || !!cured;
 			}
 			const block = target.volatiles.healblock;

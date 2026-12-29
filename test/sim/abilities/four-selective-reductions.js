@@ -47,7 +47,7 @@ describe('Four additional selective reductions', () => {
 			p.formeChange(species, null, true);
 			p.setAbility('Withering Shell');
 			p.hp = p.maxhp = p.baseMaxhp = 3000;
-			assert(p.getPassives().includes('naturalrecovery'));
+			assert(p.getPassives().includes('reefguard'));
 			const m = Dex.getActiveMove('tackle');
 			assert.equal(battle.runEvent('Damage', p, q, m, 4000), 4000);
 			assert.notEqual(

@@ -2032,6 +2032,13 @@ export class Battle {
 		return !move.clockAttack && move.priority > threshold;
 	}
 
+	/** Called only from a matching flag immunity. Other immunity checks still run. */
+	pierceGmaxGuard(target: Pokemon, move: ActiveMove, guard: string) {
+		if (this.gen !== 9 || !move.isMax || !move.id.startsWith('gmax') || move.category === 'Status') return false;
+		target.getMoveHitData(move).gmaxGuard ||= guard;
+		return true;
+	}
+
 	checkMoveBypassesProtect(
 		move: ActiveMove,
 		attacker: Pokemon,

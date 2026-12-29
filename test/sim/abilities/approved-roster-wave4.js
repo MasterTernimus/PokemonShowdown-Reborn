@@ -268,6 +268,8 @@ describe('Approved fourth roster pass', () => {
 	});
 	for (const ability of ['Vital Circuit', 'Storm Circuit']) it(ability + ' drains Electric damage with one cap across targets per turn', () => {
 		const [p, , foe, other] = make(ability);
+		// Deal enough damage through Friend Guard to reach the recovery cap.
+		p.storedStats.spa *= 2;
 		p.setItem('bigroot');
 		p.hp -= 150;
 		const hp = p.hp;

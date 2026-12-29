@@ -54,3 +54,30 @@ describe('Concise Field Notes', () => {
 		assert(!JSON.stringify(ability('coldeclipseterrain', 'battlebond')).includes('recovery rules'));
 	});
 });
+
+describe('Field-local guide text', () => {
+	const fields = require('../../dist/server/field-guide').publicFieldGuide().entries.filter(e => e.kind === 'field');
+	const ref = (field, id) => Object.values(fields.find(e => e.id === field).referenceDetails).flat().find(row => row.id === id).localEffects;
+	it('separates Starlight-only effects from unrelated bonuses and inbound routes', () => {
+		const star = fields.find(e => e.id === 'starlightarenaterrain');
+		const rows = Object.values(star.referenceDetails).flat().flatMap(row => row.localEffects).join(' ');
+		assert(!/Mirror Arena|Fairy Tale|New World|Cold Eclipse|Bewitched Woods|Dark Crystal/.test(rows));
+		assert.match(rows, /priority/);
+		assert.match(star.sections.Moves.join(' '), /1.5×.*Lightfall/);
+		assert.equal(ref(star.id, 'flash').length, 0);
+		assert.equal(ref(star.id, 'geomancy').length, 0);
+		assert(star.transitions.incoming.some(r => r.trigger.includes('Geomancy')));
+		assert.match(ref(star.id, 'auroraveil')[0], /without hail/);
+	});
+	it('shows different results for the same ability across fields', () => {
+		assert.match(ref('mountainterrain', 'echofiend')[0], /Flying.*1.5×/);
+		assert.match(ref('volcanicterrain', 'echofiend')[0], /Fire.*2×/);
+		assert.match(ref('crystalcavernterrain', 'echofiend')[0], /Crystal.*2×/);
+		assert.match(ref('starlightarenaterrain', 'duskilate')[0], /Dark/);
+		assert.match(ref('holyterrain', 'duskilate')[0], /Fairy/);
+		for (const field of fields) for (const row of Object.values(field.referenceDetails).flat()) {
+			assert(Array.isArray(row.localEffects));
+			assert(!row.localEffects.some(line => line.includes('undefined')));
+		}
+	});
+});

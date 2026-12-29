@@ -509,7 +509,7 @@ describe('Composite ability cleanup', () => {
 			0: 'Dry Skin', 1: 'Regenerator', H: 'Tidal Mastery',
 		});
 		assert.deepEqual(battle.dex.species.get('Crawdaunt').abilities, {
-			0: 'Adaptability', 1: 'Swift Swim', H: 'Cruel Shell',
+			0: 'Adaptability', 1: 'Unburden', H: 'Siege Claw',
 		});
 		assert.deepEqual(battle.dex.species.get('Altaria').abilities, {
 			0: 'Echo Fiend',

@@ -35,26 +35,26 @@ describe('Machamp rework', () => {
 		for (const id of ['machamp', 'machampalt', 'machampgmax', 'machampgmaxalt']) {
 			const s = Dex.species.get(id),
 				g = id.includes('gmax');
-			assert.deepEqual(s.passives, [g ? 'innerfocus' : 'noguard']);
+			assert.deepEqual(s.passives, ['perfectform']);
 			assert.deepEqual(s.baseStats, require('./passive-approval-overlays').stats(id, {
 				hp: g ? 150 : 100,
-				atk: 130,
-				def: 90,
+				atk: g ? 140 : 130,
+				def: g ? 100 : 95,
 				spa: 70,
-				spd: 85,
-				spe: 75,
+				spd: g ? 95 : 90,
+				spe: 65,
 			}));
 			assert.deepEqual(
 				s.abilities,
-				g ? { 0: "Titan's Knuckles" } : { 0: 'Guts', 1: 'Inner Focus', H: 'Perfect Form' }
+				g ? { 0: "Titan's Knuckles" } : { 0: 'Grit and Glory', 1: 'Fourthhold Guard', H: 'No Guard' }
 			);
 		}
 	});
-	it('Grit and Glory has Guts, heals on foe attack KOs and grants no Iron Fist', () => {
+	it('Grit and Glory has Guts, heals on foe attack KOs and keeps passive Iron Fist', () => {
 		const [p, t] = start('Grit and Glory');
 		p.setStatus('brn');
 		assert.equal(b.runEvent('ModifyAtk', p, t, b.dex.getActiveMove('tackle'), 100), 150);
-		assert.equal(b.runEvent('BasePower', p, t, b.dex.getActiveMove('machpunch'), 100), 100);
+		assert.equal(b.runEvent('BasePower', p, t, b.dex.getActiveMove('machpunch'), 100), 140);
 		p.hp = 100;
 		t.hp = 1;
 		hit(p, t, 'tackle');
@@ -71,7 +71,7 @@ describe('Machamp rework', () => {
 		b.turn++;
 		hit(t, p, 'seismictoss', { damage: 100 });
 		assert.equal(p.hp, 1400);
-		assert.equal(b.runEvent('CriticalHit', p, t, b.dex.getActiveMove('tackle')), false);
+		assert(!p.addVolatile('flinch', t));
 	});
 	it('suppression removes Guard and does not grant protection from allied damage', () => {
 		const [p, t] = start('Fourthhold Guard');
@@ -83,7 +83,7 @@ describe('Machamp rework', () => {
 		assert.equal(p.hp, 800);
 	});
 	it('Perfect Form boosts punches once, bypasses Defense boosts and still checks accuracy', () => {
-		const [p, t] = start('Perfect Form');
+		const [p, t] = start('Fourthhold Guard');
 		assert.equal(b.runEvent('BasePower', p, t, b.dex.getActiveMove('machpunch'), 100), 140);
 		t.hp = t.maxhp = t.baseMaxhp = 3000;
 		let before = t.hp;
@@ -98,9 +98,9 @@ describe('Machamp rework', () => {
 		assert.equal(move.accuracy, 50);
 		assert(!hit(p, t, 'tackle').ignorePositiveDefensive);
 		p.addVolatile('gastroacid', t);
-		assert.equal(b.runEvent('BasePower', p, t, b.dex.getActiveMove('machpunch'), 100), 100);
+		assert.equal(b.runEvent('BasePower', p, t, b.dex.getActiveMove('machpunch'), 100), 140);
 	});
-	it('Titan breaks screens without critical healing or a second raid meter', () => {
+	it('Titan breaks screens and heals only through the shared Kiai meter', () => {
 		const [p, t] = start("Titan's Knuckles", 'Machamp-Gmax');
 		t.hp = t.maxhp = t.baseMaxhp = 3000;
 		p.hp = 100;
@@ -112,10 +112,10 @@ describe('Machamp rework', () => {
 			b.turn++;
 			hit(p, t, 'machpunch', { willCrit: true });
 		}
-		assert.equal(p.hp, 100);
+		assert.equal(p.hp, 100 + Math.floor(p.baseMaxhp / 16) + Math.floor(p.baseMaxhp / 8));
 		assert(!p.side.sideConditions.reflect && !p.side.sideConditions.mist);
 	});
-	it('blocked punches do not shatter screens or heal; suppression removes both effects', () => {
+	it('blocked punches do not shatter screens or heal; suppression removes screen breaking but preserves passive Kiai', () => {
 		const [p, t] = start("Titan's Knuckles", 'Machamp-Gmax');
 		p.hp = 100;
 		t.side.addSideCondition('reflect', t);
@@ -127,7 +127,7 @@ describe('Machamp rework', () => {
 		p.addVolatile('gastroacid', t);
 		hit(p, t, 'machpunch', { willCrit: true });
 		assert(t.side.sideConditions.reflect);
-		assert.equal(p.hp, 100);
+		assert.equal(p.hp, 100 + Math.floor(p.baseMaxhp / 16));
 	});
 	it('Guard survives ability changes without refreshing and failed attacks do not consume it', () => {
 		const [p, t] = start('Fourthhold Guard');

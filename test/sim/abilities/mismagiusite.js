@@ -12,6 +12,9 @@ describe('Mega Mismagius restored Dusk Stone', () => {
 	for (const [species, item, mega] of [
 		['Mismagius', 'Mismagiusite', null],
 		['Mismagius', 'Dusk Stone', 'Mismagius-Mega'],
+		['Mismagius-Aevian', 'Dusk Stone', 'Mismagius-Mega'],
+		['Mismagius-Aevian', 'Mismagiusite', null],
+		['Mismagius-Aevian', 'Leaf Stone', null],
 		['Gardevoir', 'Dusk Stone', 'Gardevoir-Void-Mega'],
 		['Gardevoir', 'Mismagiusite', null],
 	])

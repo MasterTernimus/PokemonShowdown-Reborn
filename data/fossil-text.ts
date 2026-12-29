@@ -26,8 +26,8 @@ export const fossilText = {
 	},
 	relicscale: {
 		name: 'Relic Scale',
-		shortDesc: 'Water Veil. At full HP, super-effective hits deal 40% less. First such hit per entry heals 1/8 HP.',
-		desc: 'Water Veil. Takes 40% less super-effective damage at full HP. The first such hit each entry heals 1/8 HP.',
+		shortDesc: 'Water Veil. Above half HP, super-effective hits deal 40% less. First weakness hit heals 1/6 HP.',
+		desc: 'Water Veil. Takes 40% less super-effective damage above half HP. The first weakness hit each entry heals 1/6 HP.',
 	},
 	relicimpact: {
 		name: 'Relic Impact',

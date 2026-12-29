@@ -13,7 +13,7 @@ describe('Approved Corsola and Octillery refinements', () => {
 		battle.makeChoices('team 1, 2', 'team 1');
 		return battle.p1.active[0];
 	}
-	it('loads exact stats and moves while preserving Galarian Corsola', () => {
+	it('loads exact stats and moves including the Galarian Corsola revision', () => {
 		for (const id of ['corsola', 'corsolaalt']) {
 			assert.deepEqual(Dex.species.get(id).baseStats, { hp: 85, atk: 55, def: 100, spa: 105, spd: 120, spe: 30 });
 			assert.deepEqual(Dex.species.get(id).abilities, {
@@ -21,7 +21,7 @@ describe('Approved Corsola and Octillery refinements', () => {
 				...(id === 'corsola' ? { S: 'Broken Sanctuary' } : {}),
 			});
 		}
-		assert.deepEqual(Dex.species.get('corsolagalar').baseStats, { hp: 60, atk: 55, def: 100, spa: 65, spd: 100, spe: 30 });
+		assert.deepEqual(Dex.species.get('corsolagalar').baseStats, { hp: 70, atk: 55, def: 100, spa: 85, spd: 100, spe: 30 });
 		assert.deepEqual(Dex.species.get('octillery').baseStats, { hp: 81, atk: 105, def: 88, spa: 111, spd: 85, spe: 45 });
 		assert.deepEqual(Dex.species.get('octillery').abilities, { 0: 'Anchored Battery', 1: 'Sniper', H: 'No Guard' });
 		assert(Dex.species.getLearnsetData('corsola').learnset.flipturn.length);

@@ -13030,7 +13030,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			metronome: [],
 			mudshot: [],
 			mudslap: [],
-			naturepower: ["7M"],
+			naturepower: ["9M", "7M"],
 			powergem: [],
 		protect: ["8V", "7M"],
 			rest: ["8V", "7M"],
@@ -82565,7 +82565,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			hex: ["9M", "8M"],
 			hiddenpower: ["9M", "7M"],
 			hurricane: ["9M", "8M"],
-			hyperbeam: ["9M", "8M"],			imprison: ["9M", "8M"],
+			hyperbeam: ["9M", "8M"],			imprison: ["9M", "8M"],
 			knockoff: ["9M"],
 			laserfocus: ["9L1", "7T"],
 			leafage: ["9L4", "8L1", "7L1"],
@@ -82608,7 +82608,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			snipeshot: ["9L1"],
 			snore: ["9M", "8M", "7T"],
 			solarbeam: ["9M", "8M", "7M"],
-			solarblade: ["9M", "8M"],			spiritshackle: ["9L39", "8L0", "7L1"],
+			solarblade: ["9M", "8M"],			spiritshackle: ["9L39", "8L0", "7L1"],
 			spite: ["9L1", "8L1", "7T"],
 			steelwing: ["9M", "8M", "7M"],
 			substitute: ["9M", "8M", "7M"],
@@ -82680,7 +82680,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			helpinghand: [],
 			hex: [],
 			hurricane: [],
-			hyperbeam: [],			imprison: [],
+			hyperbeam: [],			imprison: [],
 			knockoff: [],
 			laserfocus: [],
 			leafage: ["9L4"],
@@ -82723,7 +82723,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			snipeshot: ["9M"],
 			solarbeam: [],
 			solarblade: [],
-			spikes: ["9L1"],			spiritshackle: ["9M"],
+			spikes: ["9L1"],			spiritshackle: ["9M"],
 			spite: [],
 			steelwing: [],
 			stomp: ["9M"],
@@ -113587,3 +113587,67 @@ for (const id of ['meowsticf', 'oricorio']) {
 	Learnsets[id as ID].learnset!.dazzlinggleam = ['9M'];
 }
 Learnsets.inteleon.learnset!.psychic = ['9M'];
+Learnsets.mismagiusaevian.learnset!.moonblast = ['9M'];
+for (const id of ['corsola', 'corsolaalt'] as const) {
+	for (const move of ['chillingwater', 'muddywater', 'haze', 'helpinghand'] as const) {
+		Learnsets[id].learnset![move] = ['9M'];
+	}
+}
+
+const rosterCoverage: Record<string, string[]> = {
+	rabsca: ['healpulse', 'helpinghand', 'afteryou', 'lifedew', 'healingwish'],
+	corsolagalar: ['chillingwater', 'clearsmog', 'painsplit', 'infernalparade'],
+	kingler: ['heavyslam', 'smartstrike', 'bulletpunch', 'jawlock', 'steelroller'],
+	kecleon: ['uturn', 'icespinner', 'rockblast', 'trailblaze', 'poisonfang', 'naturepower'],
+	golem: ['accelerock', 'headsmash'],
+	golemalola: ['accelerock', 'headsmash', 'rapidspin'],
+	crustle: ['leechlife', 'rapidspin', 'highhorsepower'],
+	druddigon: ['bodypress', 'earthpower', 'powergem'],
+	avalugg: ['icehammer', 'knockoff'],
+	avalugghisui: ['headsmash', 'icehammer'],
+	coalossal: ['flashcannon', 'morningsun'],
+	garganacl: ['knockoff'],
+	glimmora: ['banefulbunker'],
+	typenull: ['multiattack'],
+	nidoking: ['tailsmash'], steelix: ['tailsmash'], seviper: ['tailsmash'], ambipom: ['tailsmash'],
+	miloticterajuma: ['tailsmash'], cinccino: ['tailsmash'], cinccinodeso: ['tailsmash'],
+	onix: ['bodypress', 'shoreup', 'stealthrock', 'dragontail'],
+	rapidash: ['drillrun', 'hornleech'], rapidashgalar: ['healpulse', 'expandingforce'],
+	chansey: ['helpinghand', 'lifedew'], blissey: ['pollenpuff', 'lifedew'],
+	tangela: ['pollenpuff', 'strengthsap'], gyarados: ['dualwingbeat'],
+	ledian: ['machpunch', 'drainpunch', 'icepunch', 'thunderpunch'],
+	sudowoodo: ['headsmash', 'woodhammer', 'hornleech', 'shoreup'],
+	quagsire: ['haze', 'clearsmog'], clodsire: ['haze', 'clearsmog'],
+	piloswine: ['iceshard', 'iciclecrash', 'highhorsepower', 'slackoff'],
+	vigoroth: ['knockoff', 'drainpunch'], donphan: ['rollout', 'defensecurl', 'iceshard'],
+	nosepass: ['bodypress', 'voltswitch', 'shoreup', 'powergem'], lairon: ['bodypress', 'headsmash', 'slackoff'],
+	carbink: ['recover', 'moonblast', 'lifedew'], drednaw: ['flipturn', 'jawlock'],
+	slurpuff: ['lifedew', 'encore'], aromatisse: ['wish', 'lifedew', 'partingshot'],
+	dedenne: ['paraboliccharge', 'pollenpuff', 'nuzzle'], comfey: ['lifedew', 'healbell'],
+	zygarde: ['nihillight'], zygarde10: ['nihillight'],
+	polteageist: ['helpinghand', 'lifedew', 'healbell', 'pollenpuff', 'encore'],
+	polteageistantique: ['helpinghand', 'lifedew', 'healbell', 'pollenpuff', 'encore'],
+	hypno: ['sleeptalk', 'recover', 'glare', 'partingshot', 'snarl', 'healbell'],
+	stunfisk: ['voltswitch', 'paraboliccharge', 'spikes'],
+	stunfiskgalar: ['ironhead', 'bodypress', 'spikes', 'jawlock'],
+	carnivine: ['hornleech', 'spikyshield', 'psychicfangs', 'jawlock'],
+	mightyena: ['willowisp', 'uturn'], mightyenagrim: ['willowisp', 'uturn'],
+	mightyenamegagrim: ['willowisp', 'uturn'], delcatty: ['moonlight', 'dazzlinggleam'],
+	dusclops: ['partingshot', 'haze'], mothim: ['roost', 'hurricane', 'leafstorm', 'earthpower', 'flashcannon'],
+	buneary: ['encore', 'partingshot', 'fakeout'], riolu: ['machpunch', 'drainpunch', 'quickguard'],
+	mantine: ['flipturn', 'hurricane', 'roost'], sneasler: ['lunge'],
+	sneasleraevian: ['uturn', 'playrough', 'sacredsword'], lickitung: ['wish', 'knockoff', 'bodypress'],
+	lickilicky: ['wish', 'bodypress', 'slackoff'], vanilluxe: ['freezedry', 'earthpower', 'chillyreception', 'dazzlinggleam', 'encore', 'powergem'],
+	beartic: ['iceshard', 'icehammer', 'slackoff'],
+	simisage: ['leafblade', 'knockoff'], simisear: ['firelash', 'knockoff'], simipour: ['liquidation', 'knockoff'],
+	florges: ['pollenpuff', 'lifedew'], barraskewda: ['crunch', 'psychicfangs', 'flipturn', 'jawlock'],
+	falinks: ['ironhead', 'firstimpression', 'rapidspin'], pawmot: ['thunderpunch', 'drainpunch'],
+	luxray: ['psychicfangs', 'firefang', 'icefang', 'thunderfang'],
+};
+for (const [id, attacks] of Object.entries(rosterCoverage)) {
+	const pool = Learnsets[id as ID]?.learnset;
+	if (!pool) continue;
+	for (const attack of attacks) {
+		if (!ApprovedFormMoveExclusions[id]?.includes(attack)) pool[attack as ID] ??= ['9M'];
+	}
+}

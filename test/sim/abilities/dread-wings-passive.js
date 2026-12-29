@@ -75,10 +75,10 @@ describe('Hydreigon Hydra Flight and legacy Dread Wings', () => {
 			const [, t] = setup(ability, species);
 			assert.equal(t.boosts.atk, 0);
 		});
-	it('Kingler without selected Hyper Cutter can be Intimidated with its Titan Pincer passive', () => {
+	it('Titan Pincer shields Kingler from Intimidate', () => {
 		const [, t] = setup('No Ability', 'Kingler');
 		assert.deepEqual(t.getPassives(), ['titanpincer']);
-		assert.equal(t.boosts.atk, -1);
+		assert.equal(t.boosts.atk, 0);
 	});
 	it('preserves Unnerve Cold Eclipse entry slowdown and avoids replaying entry effects', () => {
 		const [p, t] = setup();

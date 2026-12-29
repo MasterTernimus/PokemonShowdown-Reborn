@@ -82,7 +82,8 @@ describe('Fire-only Fire Mane and simplified Blazing Mane', () => {
 		assert.equal(battle.p1.active[0].boosts.spe, 0);
 	});
 	it('preserves each actual selected-ability distribution', () => {
-		for (const id of ['rapidash', 'taurospaldeablaze', 'pyroar']) assert(Object.values(Dex.species.get(id).abilities).includes('Fire Mane'), id);
+		assert.equal(Dex.species.get('rapidash').abilities[0], 'Blazing Lance');
+		for (const id of ['taurospaldeablaze', 'pyroar']) assert(Object.values(Dex.species.get(id).abilities).includes('Fire Mane'), id);
 		assert.equal(Dex.species.get('flareon').abilities[1], 'Flame Body');
 		for (const id of ['typhlosion', 'typhlosionalt', 'typhlosionhisui']) assert.equal(Dex.species.get(id).abilities[0], 'Plasma Awakening');
 	});

@@ -1387,7 +1387,7 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		num: 12100,
 		gen: 9,
 		isNonstandard: "Custom",
-	},	empoleonitey: {
+	},	empoleonitey: {
 		name: "Empoleonite Y",
 		spritenum: 0,
 		megaStone: { Empoleon: "Empoleon-Mega-Y" },
@@ -1958,8 +1958,8 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 		fling: {
 			basePower: 80,
 		},
-		megaStone: { "Mismagius": "Mismagius-Mega", "Gardevoir": "Gardevoir-Void-Mega" },
-		itemUser: ["Mismagius", "Gardevoir"],
+		megaStone: { "Mismagius": "Mismagius-Mega", "Mismagius-Aevian": "Mismagius-Mega", "Gardevoir": "Gardevoir-Void-Mega" },
+		itemUser: ["Mismagius", "Mismagius-Aevian", "Gardevoir"],
 		onTakeItem(item, source) {
 			return !item.megaStone?.[source.baseSpecies.baseSpecies];
 		},
@@ -5871,8 +5871,8 @@ export const Items: import('../sim/dex-items').ItemDataTable = {
 	roseradite: {
 		name: "Roseradite",
 		spritenum: 0,
-		megaStone: { "Roserade": "Roserade-Mega" },
-		itemUser: ["Roserade"],
+		megaStone: { "Roserade": "Roserade-Mega", "Roserade-Aevian": "Roserade-Mega" },
+		itemUser: ["Roserade", "Roserade-Aevian"],
 		onTakeItem(item, source) {
 			return !item.megaStone?.[source.baseSpecies.baseSpecies];
 		},

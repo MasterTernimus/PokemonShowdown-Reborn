@@ -63,7 +63,7 @@ describe('Three explicitly approved nerfs', () => {
 		assert(p.side.totalFainted > 5);
 		assert.equal(battle.runEvent('BasePower', p, t, battle.dex.getActiveMove('tackle'), 1000), 1500);
 	});
-	// Shed Skin is now shared quarter recovery; Mega Scrafty supplies it as a passive.
+	// Shed Skin is now shared quarter recovery; Mega Scrafty supplies it through Street Tyrant.
 	for (const [species, ability, divisor] of [
 		['Scrafty', 'Shed Skin', 4],
 		['Scrafty-Mega', 'Street Tyrant', 4],
@@ -105,15 +105,15 @@ describe('Three explicitly approved nerfs', () => {
 					assert(!p.volatiles.confusion);
 				}
 			});
-	it('copied Street Tyrant does not also grant the species Shed Skin passive', () => {
+	it('copied Street Tyrant grants Shed Skin once', () => {
 		const [p] = start('Street Tyrant', 'Mew');
 		p.maxhp = p.baseMaxhp = 800;
 		p.hp = 200;
 		p.status = 'par';
 		battle.randomChance = () => true;
 		battle.runEvent('Residual', p);
-		assert.equal(p.hp, 200);
-		assert.equal(p.status, 'par');
+		assert.equal(p.hp, 400);
+		assert.equal(p.status, '');
 	});
 	it('retains Scrafty activation eligibility and failed 50% rolls', () => {
 		const [p] = start('Shed Skin', 'Scrafty');

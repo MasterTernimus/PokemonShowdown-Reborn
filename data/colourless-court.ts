@@ -420,6 +420,11 @@ export function installCourt(a: AbilityDataTable) {
 	a.lastcolour = { ...CourtText.lastcolour, num: 34405, rating: 4, flags: {} };
 	for (const id of ['lastcolour', 'argentdevotion', 'voidvoice'] as const) {
 		const ability = a[id];
+		const priorBoost = ability.onTryBoost;
+		ability.onTryBoost = function (boost, p, foe, effect) {
+			const result = a.clearbody.onTryBoost!.call(this, boost, p, foe, effect);
+			return priorBoost?.call(this, boost, p, foe, effect) ?? result;
+		};
 		const modify = ability.onModifyMove;
 		const power = ability.onBasePower;
 		const residual = ability.onResidual;

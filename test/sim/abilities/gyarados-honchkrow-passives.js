@@ -188,6 +188,7 @@ describe('Approved local Kingdra balance and scope', () => {
 					reviewed.stats = Object.fromEntries(
 						['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map((k, i) => [k, laterStats[old.id][i]])
 					);
+
 				if (old.id === 'empoleonmega') reviewed.id = 'empoleonmegay';
 				const current = Dex.species.get(old.id);
 				if (laterStats[old.id])

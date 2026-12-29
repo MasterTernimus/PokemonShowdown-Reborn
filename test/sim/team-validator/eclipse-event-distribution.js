@@ -12,7 +12,7 @@ const holders = [
 	['Typhlosion-Hisui', 'Ashen Seeds', 'eruption', ['blaze']],
 	['Ninetales', 'Ashen Seeds', 'heatwave', ['flashfire']],
 	['Ninetales-Reborn', 'Ashen Seeds', 'heatwave', ['flashfire']],
-	['Camerupt', 'Ashen Seeds', 'eruption', ['soundproof']],
+	['Camerupt', 'Ashen Seeds', 'eruption', ['solidrock']],
 	['Torkoal', 'Ashen Seeds', 'eruption', ['whitesmoke']],
 	['Hoopa', 'Rift Herald', 'riftopening', ['magician']],
 	['Mismagius', 'Rift Herald', 'riftopening', ['levitate']],

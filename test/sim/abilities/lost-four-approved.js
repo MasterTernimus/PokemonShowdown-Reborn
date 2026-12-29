@@ -253,7 +253,7 @@ describe('Approved six species reworks', () => {
 				m.secondaries.filter(s => s.status === 'psn').map(s => s.chance),
 				[60]
 			);
-			assert(!battle.dex.species.get('roseradeaevian').passives.includes('beguilingbouquet'));
+			assert(battle.dex.species.get('roseradeaevian').passives.includes('beguilingbouquet'));
 		});
 	it('Barbed Charge retains Bug poison alongside Venom Brood', () => {
 		const [p, t] = setup('Scolipede', 'Barbed Charge', ['xscissor']);

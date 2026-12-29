@@ -87,7 +87,7 @@ describe('Approved native signature passive migrations', () => {
 			const move = Dex.getActiveMove(id); battle.runEvent('ModifyMove', p, q, move, move);
 			assert.equal(!!move.titanPincer, ['crabhammer', 'ironhead'].includes(id));
 		}
-		battle.boost({ atk: -1 }, p, q, Dex.moves.get('growl')); assert.equal(p.boosts.atk, ability === 'Hyper Cutter' ? 0 : -1);
+		battle.boost({ atk: -1 }, p, q, Dex.moves.get('growl')); assert.equal(p.boosts.atk, 0);
 	});
 	for (const ability of ['Shell Armor', 'Pearl Current', 'Water Absorb']) it('Cloyster Water Absorb stays passive while selected Pearl Current owns ally recovery: ' + ability, () => {
 		const [p, q] = setup('Cloyster', ability, true), ally = battle.p1.active[1]; p.hp = ally.hp = 1000; p.addVolatile('gastroacid');

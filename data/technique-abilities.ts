@@ -21,8 +21,8 @@ export const TechniqueText = {
 	},
 	thundergod: {
 		name: 'Thunder God',
-		shortDesc: 'Static. Contact builds charge. Discharge, then reach half HP for Mythical Beast Amber.',
-		desc: 'Static. Contact gains 15% power and marks each foe once per move. Two marks polarize a foe ' +
+		shortDesc: 'Static. Contact instantly polarizes. Two ranged hits also work. Discharge to unlock Amber.',
+		desc: 'Static. Contact gains 15% power. Polarize each foe with one contact hit or two other attacks ' +
 			'(one if paralyzed). Both sides keep progress through switches. The next Electric hit on that foe ' +
 			'cannot miss, gains 50% instead, resets marks and has a 30% paralysis chance. Thunder Punch becomes ' +
 			'Lightning Rend and ignores Defense boosts on discharge. Once per battle after a discharge, at or below ' +
@@ -222,9 +222,9 @@ const thunderGod: AbilityDataTable[ID] = {
 		(move.thunderHits ||= []).push(foe);
 		if (discharging(holder, foe, move)) {
 			(move.discharges ||= []).push(foe);
-		} else if (foe.hp && this.checkMoveMakesContact(move, holder, foe) && level(holder, foe) < 2) {
+		} else if (foe.hp && level(holder, foe) < 2) {
 			const mark = marks(holder).find(entry => entry.foe === foe);
-			const count = mark || foe.status === 'par' ? 2 : 1;
+			const count = mark || foe.status === 'par' || this.checkMoveMakesContact(move, holder, foe) ? 2 : 1;
 			if (mark) mark.count = count;
 			else marks(holder).push({ foe, count });
 			showMarks(foe);

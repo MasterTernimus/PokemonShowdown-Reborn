@@ -95,7 +95,7 @@ describe('Approved scouting distribution', () => {
 		assert.equal(move.critRatio, 2);
 		assert(p.hasAbility('frisk'));
 	});
-	it('Night Hunt retains Intimidate and Illuminate while excluding the removed Frisk and Infiltrator', () => {
+	it('Night Hunt retains Intimidate, Infiltrator and Illuminate without Frisk', () => {
 		const p = setup('Luxray-Mega'), rolls = [];
 		battle.field.changeTerrain('starlightarenaterrain', p);
 		for (const foe of p.foes())foe.illusion = foe.side.active[1];
@@ -113,13 +113,13 @@ describe('Approved scouting distribution', () => {
 		assert.equal(battle.log.slice(from).filter(x => x.startsWith('|-item|')).length, 0);
 		const move = battle.dex.getActiveMove('bite');
 		battle.singleEvent('ModifyMove', p.getAbility(), p.abilityState, move, p, p.foes()[0]);
-		assert(move.ignoreEvasion);
-		assert(!move.infiltrates);
+		assert(move.ignorePositiveDefensive);
+		assert(move.infiltrates);
 		assert(!p.hasAbility('frisk'));
-		assert(!p.hasAbility('infiltrator'));
+		assert(p.hasAbility('infiltrator'));
 		battle.field.clearTerrain();
 		assert.equal(battle.runEvent('BasePower', p, p.foes()[0], move, 100), 150);
-		assert.deepEqual(AbilityComponents.nighthunt, ['strongjaw', 'intimidate', 'illuminate']);
+		assert.deepEqual(AbilityComponents.nighthunt, ['intimidate', 'infiltrator', 'illuminate']);
 		p.setAbility('No Ability');
 		battle.field.changeTerrain('mirrorarenaterrain', p);
 		p.setAbility('Night Hunt');

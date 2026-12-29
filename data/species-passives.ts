@@ -185,7 +185,7 @@ export const KantoJohtoPassiveGroups = {
 	zen: ['politoed'],
 	harvest: ['exeggutor'],
 	healer: ['kangaskhan', 'kangaskhanmega', 'blissey', 'celebi'],
-	sapsipper: ['miltank'],
+	moomoomagic: ['miltank'],
 	synchronize: ['mew'],
 	wingedwraith: ['crobat'],
 	innerfocus: ['granbull', 'raikou', 'entei', 'suicune'],
@@ -418,8 +418,6 @@ export const RegionalPassiveGroups = {
 		'furfrouheart',
 		'toxtricity',
 		'toxtricitylowkey',
-		'polteageist',
-		'polteageistantique',
 		'obstagoon',
 		'mrrime',
 		'morpeko',
@@ -577,7 +575,7 @@ export const LatestPassiveGroups = {
 	flamebody: ['armarouge'],
 	stickyhold: ['tinkaton'],
 	flowergift: ['cherrim', 'cherrimsunshine'],
-	owntempo: ['bellibolt', 'scovillain', 'rabsca', 'dondozo'],
+	owntempo: ['bellibolt', 'scovillain', 'dondozo'],
 } as const;
 for (const [passive, ids] of Object.entries(LatestPassiveGroups)) {
 	ThematicPassiveIds.add(passive);
@@ -762,8 +760,8 @@ for (const [id, passive] of Object.entries({
 	drifblim: 'aftermath',
 	beheeyem: 'analytic',
 	farigiraf: 'gluttony',
-	polteageist: 'liquidooze',
-	polteageistantique: 'liquidooze',
+	polteageist: 'hospitality',
+	polteageistantique: 'hospitality',
 	dedenne: 'plus',
 })) {
 	SpeciesPassives[id] = Object.freeze([passive]);
@@ -818,6 +816,8 @@ SpeciesPassives.murkrow = Object.freeze(['infiltrator']);
 SpeciesPassives.porygon2 = Object.freeze(['analytic']);
 SpeciesPassives.dusclops = Object.freeze(['unnerve']);
 SpeciesPassives.gligar = Object.freeze(['poisontouch']);
+SpeciesPassives.rabsca = Object.freeze(['broodkeeper']);
+ThematicPassiveIds.add('broodkeeper');
 SpeciesPassives.corsolagalar = Object.freeze(['infiltrator']);
 SpeciesPassives.mightyena = Object.freeze(['rattled']);
 ThematicPassiveIds.add('rattled');
@@ -1058,7 +1058,10 @@ for (const id of ['dudunsparce', 'dudunsparcethreesegment'])
 	);
 ThematicPassiveIds.add('powerdrill');
 SpeciesPassives.maractus = Object.freeze(['cactuschorus']);
-for (const id of ['corsola', 'corsolareborn']) SpeciesPassives[id] = Object.freeze(['naturalrecovery']);
+for (const id of ['corsola', 'corsolareborn']) SpeciesPassives[id] = Object.freeze(['reefguard']);
+ThematicPassiveIds.add('reefguard');
+SpeciesPassives.linoone = Object.freeze(['trailguard']);
+ThematicPassiveIds.add('trailguard');
 ThematicPassiveIds.add('cactuschorus');
 ThematicPassiveIds.add('naturalrecovery');
 SpeciesPassives.electivire = Object.freeze(['static']);
@@ -1212,8 +1215,8 @@ ThematicPassiveIds.add('sharpness');
 SpeciesPassives.banette = Object.freeze(['tatteredmemory']);
 ThematicPassiveIds.add('tatteredmemory');
 
-SpeciesPassives.qwilfish = Object.freeze(['spinyhide']);
-ThematicPassiveIds.add('spinyhide');
+SpeciesPassives.qwilfish = Object.freeze(['quillguard']);
+ThematicPassiveIds.add('quillguard');
 
 SpeciesPassives.dodrio = Object.freeze(['hydrabond']);
 ThematicPassiveIds.add('hydrabond');
@@ -1230,8 +1233,6 @@ ThematicPassiveIds.add('galvanize');
 SpeciesPassives.laprasgmax = Object.freeze(['liquidvoice']);
 ThematicPassiveIds.add('liquidvoice');
 
-for (const id of ['machamp', 'machampalt', 'machampgmax', 'machampgmaxalt'])
-	SpeciesPassives[id] = Object.freeze(['innerfocus']);
 ThematicPassiveIds.add('innerfocus');
 SpeciesPassives.sableye = Object.freeze(['prankster']);
 ThematicPassiveIds.add('prankster');
@@ -1290,7 +1291,10 @@ for (const [id, passives] of Object.entries(NovemberRosterPassives)) {
 }
 SpeciesPassives.centiskorch = Object.freeze(['flashfire']);
 ThematicPassiveIds.add('flashfire');
-SpeciesPassives.machamp = Object.freeze(['noguard']);
+for (const id of ['machamp', 'machampalt', 'machampgmax', 'machampgmaxalt']) {
+	SpeciesPassives[id] = Object.freeze(['perfectform']);
+}
+ThematicPassiveIds.add('perfectform');
 SpeciesPassives.electabuzz = Object.freeze(['static']);
 SpeciesPassives.magmar = Object.freeze(['flamebody']);
 for (const id of ['noguard', 'static', 'flamebody']) ThematicPassiveIds.add(id);
@@ -1409,13 +1413,27 @@ for (const [id, passive] of Object.entries({
 	hippowdon: 'ruinjaw', espathra: 'frisk', swellow: 'innerfocus',
 	barbaracle: 'solidrock', umbreonperfect: 'innerfocus',
 	charjabug: 'powercell', slowking: 'measuredcounsel', indeedee: 'friendguard', indeedeef: 'friendguard',
-	klawf: 'shellarmor', stonjourner: 'rockypayload', komala: 'comatose', pincurchin: 'ironbarbs',
+	klawf: 'shellarmor', stonjourner: 'powerspot', komala: 'comatose', pincurchin: 'ironbarbs',
 	squawkabilly: 'windrider', squawkabillyblue: 'windrider', squawkabillyyellow: 'windrider', squawkabillywhite: 'windrider',
 	watchog: 'frisk', ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'liquidooze',
 	sneasler: 'stickyhold', sneasleraevian: 'stickyhold',
 	greedent: 'gluttony', palossand: 'watercompaction', grumpig: 'thickfat',
-	kilowattrel: 'voltabsorb', pachirisu: 'cheekpouch', raticatealola: 'gluttony',
+	kilowattrel: 'voltabsorb', pachirisu: 'cheekpouch', raticate: 'streetrunner', raticatealola: 'hoardinstinct', kecleon: 'prismskin',
 	bombirdier: 'rockypayload', luxray: 'intimidate', flamigo: 'scrappy',
+	crawdaunt: 'shellarmor', melmetal: 'ironfist', sawk: 'scrappy', throh: 'stamina',
+	oricorio: 'idolslegacy', oricoriopompom: 'idolslegacy', oricoriopau: 'idolslegacy', oricoriosensu: 'idolslegacy',
+	obstagoon: 'bruteforce', revavroom: 'filter',
+	wobbuffet: 'shadowtag', shuckle: 'sturdy',
+	carbink: 'sturdy', tapukoko: 'electricsurge', tapulele: 'psychicsurge', tapubulu: 'grassysurge', tapufini: 'mistysurge',
+	onix: 'sturdy', chansey: 'naturalcure', blissey: 'friendguard', tangela: 'overcoat',
+	quagsire: 'steadybank', clodsire: 'steadybank', piloswine: 'thickfat',
+	vigoroth: 'vigorguard', skarmory: 'ironbarbs', donphan: 'tuskarmor',
+	nosepass: 'levitate', lairon: 'battlearmor', camerupt: 'solidrock', dusclops: 'frisk',
+	buneary: 'fluffy', riolu: 'vitalspirit', mantine: 'multiscale', lickitung: 'owntempo', lickilicky: 'stickyhold',
+	dialga: 'timekeeper', dialgaorigin: 'timekeeper', palkia: 'spaceweaver', palkiaorigin: 'spaceweaver',
+	giratina: 'distortionlord', giratinaorigin: 'distortionlord', cresselia: 'crescentmoon', darkrai: 'moonlessnight',
+	simisage: 'scrappy', simisear: 'scrappy', simipour: 'scrappy', scraftymega: 'gangleader',
+	amoonguss: 'sporeshroud', hawlucha: 'innerfocus', falinks: 'battlearmor', pawmot: 'thundergod',
 })) {
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);

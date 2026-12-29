@@ -46,7 +46,7 @@ describe('Fourteen approved roster refinements', () => {
 		const slots = {
 			emboar: { 0: 'Controlled Fury', 1: 'Thick Fat', H: 'Brute Force' },
 			mrmime: { 0: 'Unconditional Love', 1: 'Sky Fold', H: 'Filter' },
-			barraskewda: { 0: 'Swift Swim', 1: 'Pursuit Wake', H: 'Breakwater' },
+			barraskewda: { 0: 'Swift Swim', 1: 'Pursuit Wake', H: 'Breakwater', S: 'Infiltrator' },
 			golurk: { 0: 'Sentinel Fist', 1: 'No Guard', H: 'Self Repair' },
 			drampa: { 0: 'Dragonize', 1: 'Sap Sipper', H: 'Gentle Giant' },
 			hawlucha: { 0: 'Ringcraft', 1: 'Unburden', H: 'Mold Breaker' },

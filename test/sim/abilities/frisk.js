@@ -12,7 +12,7 @@ describe('Frisk', () => {
 
 	it(`should reveal opposing Pokemon's items`, () => {
 		battle = common.createBattle({ gameType: 'doubles' }, [[
-			{ species: 'Dusclops', ability: 'frisk', moves: ['snore'] },
+			{ species: 'Mew', ability: 'frisk', moves: ['snore'] },
 			{ species: 'Duskull', ability: 'levitate', moves: ['snore'] },
 		], [
 			{ species: 'Spectrier', ability: 'grimneigh', item: 'choicespecs', moves: ['shadowball'] },
@@ -25,7 +25,7 @@ describe('Frisk', () => {
 
 	it(`should not reveal opposing fainted Pokemon's items`, () => {
 		battle = common.createBattle({ gameType: 'doubles' }, [[
-			{ species: 'Dusclops', ability: 'frisk', moves: ['snore'] },
+			{ species: 'Mew', ability: 'frisk', moves: ['snore'] },
 			{ species: 'Duskull', ability: 'levitate', moves: ['snore'] },
 		], [
 			{ species: 'Pikachu', ability: 'static', item: 'lightball', moves: ['snore'] },

@@ -62,7 +62,7 @@ describe('October 19 approved restorations', () => {
 		for (const status of ['', 'par'])
 			it(species + ' Natural Recovery switch healing ' + (status || 'healthy'), () => {
 				const [p] = setup(species, 'Withering Shell');
-				assert.deepEqual(p.getPassives(), ['naturalrecovery']);
+				assert.deepEqual(p.getPassives(), ['reefguard']);
 				p.hp = 1000;
 				if (status) p.setStatus(status);
 				battle.makeChoices('switch 2', 'move splash');
@@ -348,7 +348,7 @@ describe('October 19 approved restorations', () => {
 	}
 	it('a Heart copied onto a Vital Spirit passive holder boosts Fighting attacks once', () => {
 		const [p, q] = setup('Vigoroth', 'Furnace Heart');
-		assert.deepEqual(p.getPassives(), ['vitalspirit']);
+		assert.deepEqual(p.getPassives(), ['vigorguard']);
 		assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('brickbreak'), 100), 130);
 		assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('aurasphere'), 100), 130);
 	});

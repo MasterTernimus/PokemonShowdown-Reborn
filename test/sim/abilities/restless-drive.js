@@ -19,7 +19,7 @@ describe('Vigoroth and Restless Drive', () => {
 		it('keeps modded Vital Spirit with ' + ability, () => {
 			const [vigoroth, foe] = start(ability);
 			assert.deepEqual(vigoroth.species.abilities, { 0: 'Tough Claws', 1: 'Scrappy', H: 'Restless Drive' });
-			assert.deepEqual(vigoroth.getPassives(), ['vitalspirit']);
+			assert.deepEqual(vigoroth.getPassives(), ['vigorguard']);
 			assert(!vigoroth.trySetStatus('slp', foe));
 			assert(!vigoroth.addVolatile('yawn', foe));
 			for (const event of ['ModifyAtk', 'ModifySpA']) {

@@ -10,7 +10,7 @@ export const reserveSlots = {
 	keldeoresolute: { 0: 'Sharpness', 1: 'Inner Focus', H: 'Rushing Blade' },
 	victini: { 0: 'Flame Body', 1: 'Own Tempo', H: 'Victory Lap' },
 	meltan: { 0: 'Magnet Pull', 1: 'Sturdy', H: 'Scrap Collector' },
-	phione: { 0: 'Sea Blessing', 1: 'Hydration' },
+	phione: { 0: 'Sea Blessing', 1: 'Hydration', H: 'Rain Crown' },
 };
 export const reservePassives = {
 	articunogalar: 'keeneye', zapdosgalar: 'steadfast', moltresgalar: 'unnerve',

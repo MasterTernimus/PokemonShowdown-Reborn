@@ -101,6 +101,7 @@ export interface PokemonSwitchRequestData {
 	/** Private owner-side species traits; never announced through ability messages. */
 	passives?: readonly string[];
 	rageFistBonus?: number;
+	prismLastType?: string;
 	bankedPressure?: 1 | 2 | 3;
 	bankedPressureMax?: 3;
 	/** Owner-only active foe slots that can trigger Greed Gospel's Ghost typing. */
@@ -197,6 +198,7 @@ export interface WaitRequest {
 export type ChoiceRequest = SwitchRequest | TeamPreviewRequest | MoveRequest | WaitRequest;
 
 export class Side {
+	fortunateWingTurn = -1;
 	readonly battle: Battle;
 	readonly id: SideID;
 	/** Index in `battle.sides`: `battle.sides[side.n] === side` */

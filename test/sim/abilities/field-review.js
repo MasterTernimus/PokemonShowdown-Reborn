@@ -150,14 +150,14 @@ describe('Leaf battle review', () => {
 			assert(!p.volatiles[id]);
 		}
 	});
-	it('rewards the first successful Coil or damaging Obstruct block only once', () => {
+	it('rewards the first successful Coil per entry and one damaging Obstruct block per turn', () => {
 		const [p, q] = start('Sandaconda', 'Buried Coil', ['coil']);
 		p.hp = 2000;
 		hit(p, p, 'coil');
 		hit(p, p, 'coil');
 		assert.equal(p.hp, 2500);
 		p.setAbility('Riot Stance');
-		for (const expected of [3000, 3000]) {
+		for (const expected of [3166, 3166]) {
 			p.addVolatile('obstruct', p);
 			hit(q, p, 'tackle');
 			assert.equal(p.hp, expected);

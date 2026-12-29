@@ -180,7 +180,7 @@ describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', (
 		const start = battle.log.length;
 		use(passive === 'stickyhold' ? 'knockoff' : passive === 'soundproof' ? 'hypervoice' : 'roar', t, p, { basePower: passive === 'suctioncups' ? 0 : 1 });
 		assert(!battle.log.slice(start).join('\n').includes('passive:'));
-		assert.deepEqual(p.getPassives(), ['healer']);
+		assert.deepEqual(p.getPassives(), ['friendguard']);
 	});
 	it('Conductivity retains Electric vs Steel and copied packages lose only the removed component', () => {
 		const [p, t] = setup('Mew', 'Conductivity');

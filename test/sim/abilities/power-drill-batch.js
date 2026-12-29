@@ -26,8 +26,8 @@ describe('Approved Power Drill roster and Twin Drills', () => {
 		assert.deepEqual(Dex.species.get('fearow').passives, ['lancepoint']);
 		assert.equal(Dex.species.get('beedrill').abilities[1], 'Twin Drills');
 		assert.equal(Dex.species.get('beedrillmega').abilities[0], 'Spiral Evolution');
-		assert.equal(Dex.species.get('rapidash').abilities.H, 'Power Drill');
-		assert.equal(Dex.species.get('rapidashgalar').abilities.H, 'Rapid Response');
+		assert.equal(Dex.species.get('rapidash').abilities.H, 'Home Stretch');
+		assert.equal(Dex.species.get('rapidashgalar').abilities.H, 'Dreamstride');
 		for (const id of ['dudunsparce', 'dudunsparcethreesegment'])
 			assert.deepEqual(Dex.species.get(id).passives, ['powerdrill']);
 	});

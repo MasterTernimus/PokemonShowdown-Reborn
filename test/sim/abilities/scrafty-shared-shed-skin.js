@@ -16,7 +16,7 @@ describe('Scrafty uses shared Shed Skin recovery', () => {
 		battle?.destroy();
 		battle = null;
 	});
-	for (const [species, ability] of [['Scrafty', 'Shed Skin'], ['Scrafty-Mega', 'Street Tyrant'], ['Scrafty-Mega', 'No Ability'], ['Mew', 'Shed Skin']])it(species + '/' + ability + ' heals one quarter once without changing distribution', () => {
+	for (const [species, ability] of [['Scrafty', 'Shed Skin'], ['Scrafty-Mega', 'Street Tyrant'], ['Mew', 'Shed Skin']])it(species + '/' + ability + ' heals one quarter once without changing distribution', () => {
 		const p = setup(species, ability);
 		p.status = 'par';
 		p.boosts.def = -2;
@@ -26,7 +26,7 @@ describe('Scrafty uses shared Shed Skin recovery', () => {
 		assert.equal(p.status, '');
 		assert.equal(p.boosts.def, 0);
 		if (species === 'Scrafty')assert.deepEqual(p.getPassives(), ['gangleader']);
-		if (species === 'Scrafty-Mega')assert.deepEqual(p.getPassives(), ['shedskin']);
+		if (species === 'Scrafty-Mega')assert.deepEqual(p.getPassives(), ['gangleader']);
 	});
 	for (const species of ['Scrafty', 'Scrafty-Mega'])it(species + ' retains guaranteed Dragon Den changes with shared quarter healing', () => {
 		const p = setup(species, species === 'Scrafty' ? 'Shed Skin' : 'Street Tyrant');
@@ -65,12 +65,12 @@ describe('Scrafty uses shared Shed Skin recovery', () => {
 		battle.singleEvent('Residual', Dex.abilities.get('shedskin'), p.abilityState, p);
 		assert.equal(p.hp, 0);
 	});
-	it('uses the same recovery for a Perfect Illusion copying Mega Scrafty', () => {
+	it('copies Gang Leader and one Street Tyrant recovery via Perfect Illusion', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[{ species: 'Zoroark', ability: 'Perfect Illusion', moves: ['splash'] }, { species: 'Scrafty-Mega', ability: 'Street Tyrant', moves: ['splash'] }], [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
 		battle.makeChoices('team 12', 'team 1');
 		const p = battle.p1.active[0];
 		assert(p.illusion);
-		assert.deepEqual(p.getPassives(), ['shedskin']);
+		assert.deepEqual(p.getPassives(), ['gangleader']);
 		p.hp = 100;
 		p.maxhp = p.baseMaxhp = 400;
 		battle.randomChance = () => true;

@@ -2,7 +2,7 @@
 const assert = require('assert').strict,
 	common = require('../../common'),
 	{ Dex } = require('../../../dist/sim');
-describe('Skarmory Thorn-Tempered', () => {
+describe('Skarmory Iron Barbs', () => {
 	let b;
 	afterEach(() => {
 		b?.destroy();
@@ -32,20 +32,20 @@ describe('Skarmory Thorn-Tempered', () => {
 	}
 	it('replaces only base passive and keeps slots', () => {
 		const [p] = setup();
-		assert.deepEqual(p.getPassives(), ['thorntempered']);
+		assert.deepEqual(p.getPassives(), ['ironbarbs']);
 		assert.deepEqual(p.species.abilities, { 0: 'Fresh Plumage', 1: 'Sturdy', H: 'Burning Quake' });
 	});
 	for (const a of ['Rough Skin', 'Iron Barbs', 'Relentless Hunt'])
-		it('blocks ' + a + ' retaliation under suppression', () => {
+		it('takes ' + a + ' retaliation under suppression', () => {
 			const [p, q] = setup('Skarmory', a, 'Rocky Helmet');
 			p.addVolatile('gastroacid');
 			hit(p, q);
-			assert.equal(p.hp, p.maxhp);
+			assert(p.hp < p.maxhp);
 		});
-	it('blocks species passive Rough Skin', () => {
+	it('takes species passive Rough Skin', () => {
 		const [p, q] = setup('Skarmory', 'No Ability', '', 'Garchomp');
 		hit(p, q);
-		assert.equal(p.hp, p.maxhp);
+		assert(p.hp < p.maxhp);
 	});
 	it('preserves Brave Bird recoil', () => {
 		const [p, q] = setup('Skarmory', 'Rough Skin', 'Rocky Helmet');

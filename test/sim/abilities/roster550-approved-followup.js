@@ -73,7 +73,7 @@ describe('Approved Rattled Shield Dust and selected replacements', () => {
 		assert.deepEqual(Dex.species.get('rapidashgalar').abilities, {
 			0: 'Psychic Surge',
 			1: 'Speed Boost',
-			H: 'Rapid Response',
+			H: 'Dreamstride',
 			S: 'False Memories',
 		});
 		assert.deepEqual(Dex.species.get('drifblim').abilities, {

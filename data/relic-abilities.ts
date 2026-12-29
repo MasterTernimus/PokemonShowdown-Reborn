@@ -67,7 +67,7 @@ export function installRelicAbilities(a: AbilityDataTable) {
 			move.multihit > 1 && move.hit === move.multihit) this.boost({ def: -1 }, target, source, this.effect);
 	};
 	a.relicscale.onSourceModifyDamage = function (damage, source, holder, move) {
-		if (holder.hp === holder.maxhp && !holder.isAlly(source) && holder.getMoveHitData(move).typeMod > 0) {
+		if (holder.hp > holder.maxhp / 2 && !holder.isAlly(source) && holder.getMoveHitData(move).typeMod > 0) {
 			return this.chainModify(0.6);
 		}
 	};
@@ -75,7 +75,7 @@ export function installRelicAbilities(a: AbilityDataTable) {
 		if (!damage || !holder.hp || holder.isAlly(source) || this.effectState.relicUsed ||
 			holder.getMoveHitData(move).typeMod <= 0) return;
 		this.effectState.relicUsed = true;
-		this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
+		this.heal(holder.baseMaxhp / 6, holder, holder, this.effect);
 	};
 	for (const id of ['relicimpact', 'relicfury', 'relicwall'] as const) {
 		a[id].onDamagingHit = function (damage, holder, source) {

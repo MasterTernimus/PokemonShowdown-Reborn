@@ -33,7 +33,7 @@ describe('Unclaimed roster utility', () => {
 				set('Gogoat', 'Unaware', ['Rock Slide']),
 				set('Eiscue', 'Ice Face', ['Helping Hand', 'Encore']),
 				set('Morpeko', 'Hunger Switch', ['Parting Shot']),
-				set('Sudowoodo', 'Rattled', ['Wide Guard']),
+				set('Sudowoodo', 'Rock Head', ['Wide Guard']),
 			]) {
 				assert.equal(validator.validateSet(mon, {}), null, mon.species);
 			}
@@ -70,7 +70,7 @@ describe('Unclaimed roster utility', () => {
 		const [p, q] = start([set('Bruxish', 'Dazzling', ['Thunder Fang'])]);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('thunderfang'), 100), 150);
 	});
-	for (const [species, ability] of [['Magcargo', 'Flame Body'], ['Sudowoodo', 'Rattled']]) {
+	for (const [species, ability] of [['Magcargo', 'Flame Body'], ['Sudowoodo', 'Rock Head']]) {
 		it('protects both slots from Earthquake with ' + species, () => {
 			const [p, ally] = start([set(species, ability, ['Wide Guard']), set()],
 				[set('Mew', 'No Ability', ['Earthquake']), set()]);

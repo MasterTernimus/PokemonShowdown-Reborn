@@ -17,7 +17,7 @@ describe('Aevian Bolt', () => {
 		assert.equal(Dex.species.get('Druddigon').abilities.S, 'Aevian Bolt');
 		const rejuv = Dex.species.get('Druddigon-Rejuv');
 		assert.deepEqual(rejuv.types, ['Dragon', 'Electric']);
-		assert.deepEqual(rejuv.baseStats, { hp: 96, atk: 54, def: 86, spa: 130, spd: 90, spe: 74 });
+		assert.deepEqual(rejuv.baseStats, { hp: 101, atk: 54, def: 91, spa: 132, spd: 96, spe: 76 });
 		assert.equal(rejuv.requiredAbility, 'Aevian Bolt');
 		for (const move of ['agility', 'airslash', 'bravebird', 'discharge', 'hurricane', 'risingvoltage', 'voltswitch', 'zapcannon']) {
 			assert(Learnsets.druddigon.learnset[move], `Druddigon should learn ${move}`);

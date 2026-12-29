@@ -28,7 +28,7 @@ describe('Technique abilities', () => {
 	for (const [ability, species, move] of [
 		['Maximum Output', 'Clawitzer Armarouge Exploud', 'focusblast'],
 		['Sky Fold', 'Xatu MrMime Orbeetle Swoobat Noctowl Starmie Drifblim', 'psychic'],
-		['Thunder God', 'Pawmot Raichu Electivire Toxtricity ToxtricityLowKey', 'thunderpunch'],
+		['Thunder God', 'Raichu Electivire Toxtricity ToxtricityLowKey', 'thunderpunch'],
 		['Thunder God', 'Luxray', 'wildcharge'],
 	]) {
 		it(ability + ' is legal with ' + move + ' on ' + species, () => {
@@ -37,7 +37,7 @@ describe('Technique abilities', () => {
 				const mon = Dex.species.get(name);
 				const slot = { clawitzer: 'H', exploud: '0', orbeetle: 'H', starmie: 'H', drifblim: 'H',
 					raichu: '0', toxtricity: '1', xatu: 'H',
-					mrmime: '1', swoobat: '1', noctowl: '1', gardevoir: '1', gardevoirvoid: '1', pawmot: '1',
+					mrmime: '1', swoobat: '1', noctowl: '1', gardevoir: '1', gardevoirvoid: '1',
 					electivire: '1', toxtricitylowkey: '1', luxray: '0' }[mon.id] || 'S';
 				assert.equal(mon.abilities[slot], ability);
 				assert(Dex.species.getMovePool(mon.id, true).has(move), name);
@@ -58,8 +58,7 @@ describe('Technique abilities', () => {
 			const spark = Dex.getActiveMove('spark');
 			assert.equal(battle.runEvent('BasePower', user, foe, spark, 100), 115);
 			use('flamecharge');
-			assert(foe.volatiles.positivecharge);
-			use('flamecharge');
+			assert(!foe.volatiles.positivecharge);
 			assert(foe.volatiles.polarized);
 			switchBoth();
 			assert(foe.volatiles.polarized);
@@ -138,16 +137,16 @@ describe('Technique abilities', () => {
 		assert.equal(battle.activeMove.name, 'Psychic');
 		assert(!user.volatiles.skyfoldguard);
 	});
-	it('banks contact per opponent across switches by either side and spends only on a real hit', () => {
-		setup('Thunder God', ['nuzzle', 'thunderpunch', 'tackle', 'splash']);
+	it('banks ranged hits per opponent across switches by either side and spends only on a real hit', () => {
+		setup('Thunder God', ['nuzzle', 'thunderpunch', 'watergun', 'splash']);
 		foe.boosts.def = 6;
-		use('tackle');
+		use('watergun');
 		assert(foe.volatiles.positivecharge);
 		battle.makeChoices('move 4', 'switch 2');
 		assert(!battle.p2.active[0].volatiles.positivecharge);
 		battle.makeChoices('move 4', 'switch 2');
 		assert(foe.volatiles.positivecharge);
-		use('tackle');
+		use('watergun');
 		assert(foe.volatiles.polarized);
 		switchBoth();
 		assert(foe.volatiles.polarized);
@@ -198,8 +197,8 @@ describe('Technique abilities', () => {
 		assert.equal(user.getStat('spe'), speed);
 	});
 	it('counts a multihit move once and never discharges into Ground immunity', () => {
-		setup('Thunder God', ['doublekick', 'thunderpunch', 'tackle'], 'Pawmot', { ...bench(), species: 'Hippowdon' });
-		use('doublekick');
+		setup('Iron Fist', ['pinmissile', 'thunderpunch', 'tackle'], 'Pawmot', { ...bench(), species: 'Hippowdon' });
+		use('pinmissile');
 		assert(foe.volatiles.positivecharge);
 		use('tackle');
 		use('thunderpunch');

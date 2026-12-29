@@ -51,7 +51,7 @@ describe('Fifteen newly approved signatures', () => {
 			wailord: { 0: 'Drizzle', 1: 'Stamina', H: 'Deep Resonance' },
 			golemalola: { 0: 'Siege Magnet', 1: 'Sturdy', H: 'Rock Head' },
 			inteleon: { 0: 'Blackened Resolve', 1: 'Rising Marksman', H: 'Calculated Shot' },
-			rabsca: { 0: 'Cradle Ward', 1: 'Elevate', H: 'Telepathy' },
+			rabsca: { 0: 'Cradle Ward', 1: 'Elevate', H: 'Astral Orb' },
 			sunflora: { 0: 'Sun Reserve', 1: 'Solar Power', H: 'Chlorophyll' },
 			hatterene: { 0: 'Invigorate', 1: 'Silent Reprisal', H: 'Mourning Mist' },
 			musharna: { 0: 'Neutralization', 1: 'Dream Refuge', H: 'False Salvation', S: 'Aevian Dream' },

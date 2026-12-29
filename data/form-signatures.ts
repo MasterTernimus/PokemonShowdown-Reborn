@@ -1,6 +1,6 @@
 import { prideRoute } from './pride-signatures';
 import { techniqueSignature, TechniqueSignatures } from './technique-signatures';
-import { AlolaSignatures } from './alola-signatures';
+import { AlolaSignatures, TrapSignatures } from './alola-signatures';
 import { PressureSignatures } from './pressure-signatures';
 /** Form-bound signatures keep the original move slot and its PP. */
 import { StoneSignatures } from './stone-signatures';
@@ -8,6 +8,7 @@ import { SamurottSignatures } from './samurott-shogun';
 export const FormSignatures = {
 	...SamurottSignatures,
 	...AlolaSignatures,
+	...TrapSignatures,
 	...TechniqueSignatures,
 	typhlosionhisui: { base: 'infernalparade', name: 'Lantern Wake', ability: 'wraithprocession' },
 	gallademega: { base: 'psychocut', name: 'Saber Parry', ability: '' },
@@ -95,7 +96,8 @@ export function formSignature(pokemon: Pokemon, move: string) {
 	const stone = StoneSignatures[pokemon.species.id];
 	if (stone?.base === move) return stone;
 	const pressure = PressureSignatures[pokemon.species.id as keyof typeof PressureSignatures];
-	if (pressure?.base === move && pokemon.hasAbility(pressure.ability)) return pressure;
+	if (pressure?.base === move && (pressure.ability === 'perfectform' ?
+		pokemon.hasAbilityOrPassive(pressure.ability) : pokemon.hasAbility(pressure.ability))) return pressure;
 	const technique = techniqueSignature(pokemon.species.id, move);
 	if (technique) {
 		if (technique.base === move && pokemon.hasAbilityOrPassive(technique.ability)) return technique;

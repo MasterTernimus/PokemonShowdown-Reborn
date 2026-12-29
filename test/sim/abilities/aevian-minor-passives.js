@@ -32,7 +32,7 @@ describe('Aevian passive additions and approved stats', () => {
 			['alakazamrejuv', [75, 115, 90, 45, 85, 120]],
 			['arcanineaevian', [105, 115, 75, 95, 75, 115]],
 			['drapionrejuv', [80, 120, 100, 60, 75, 95]],
-			['druddigonrejuv', [96, 54, 86, 130, 90, 74]],
+			['druddigonrejuv', [101, 54, 91, 132, 96, 76]],
 			['glalieaevianmega', [110, 135, 105, 85, 85, 80]],
 			['sneasleraevian', [80, 120, 70, 55, 60, 125]],
 			['unfezantrejuv', [83, 125, 100, 40, 80, 107]],

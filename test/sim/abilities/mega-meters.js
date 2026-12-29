@@ -79,6 +79,8 @@ describe('Mega Pressure cycles', () => {
 			if (id === 'crushingvenom') {
 				assert(user.volatiles.pincerguard);
 				assert.equal(user.hp, before);
+			} else if (id === 'worldaxis') {
+				assert.equal(user.hp, before);
 			} else if (id !== 'adaptivecore') {
 				assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16));
 			}
@@ -175,7 +177,7 @@ describe('Mega Pressure cycles', () => {
 				assert.equal(foe.boosts.spe, -1); assert.equal(foe.boosts.def, -1);
 				assert.equal(user.hp, hp); break;
 			case 'perfectform':
-				assert(user.volatiles.laserfocus);
+				assert(!user.volatiles.laserfocus);
 				assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 8));
 				hit('bulletpunch');
 				assert(!user.volatiles.laserfocus); break;

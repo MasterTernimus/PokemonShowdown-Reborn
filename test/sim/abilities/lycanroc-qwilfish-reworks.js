@@ -8,7 +8,7 @@ const mon = (ability = 'No Ability', species = 'Mew', item = '') => ({
 	item,
 	moves: ['splash', 'counter', 'watergun', 'tackle'],
 });
-describe('Lycanroc options and Qwilfish Spiny Hide', () => {
+describe('Lycanroc options and Qwilfish Quill Guard', () => {
 	let battle;
 	afterEach(() => {
 		battle?.destroy();
@@ -168,11 +168,12 @@ describe('Lycanroc options and Qwilfish Spiny Hide', () => {
 		hit(t, p, 'seismictoss');
 		assert.equal(hp - p.hp, 100);
 	});
-	it('only regular Qwilfish receives Spiny Hide and both defenses increase 20%', () => {
+	it('only regular Qwilfish receives Quill Guard and both defenses increase 50%', () => {
 		const [p] = start(mon('No Ability', 'Qwilfish'));
-		assert.deepEqual(p.getPassives(), ['spinyhide']);
-		assert.equal(battle.runEvent('ModifyDef', p, null, null, 1000), 1200);
-		assert.equal(battle.runEvent('ModifySpD', p, null, null, 1000), 1200);
+		assert.deepEqual(p.getPassives(), ['quillguard']);
+		for (const stat of ['ModifyDef', 'ModifySpD']) assert.equal(battle.runEvent(stat, p, null, null, 1000), 1500);
+		p.setItem('eviolite');
+		for (const stat of ['ModifyDef', 'ModifySpD']) assert.equal(battle.runEvent(stat, p, null, null, 1000), 1500);
 		assert.deepEqual(Dex.species.get('qwilfishhisui').passives, ['ironbarbs']);
 		assert.deepEqual(Dex.species.get('overqwil').passives, ['aftermath']);
 	});

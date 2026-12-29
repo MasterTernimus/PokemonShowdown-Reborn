@@ -148,9 +148,10 @@ function installSpiritPressure(abilities: AbilityDataTable) {
 		const previous = ability.onSourceAfterDamageApplied;
 		ability.onSourceAfterDamageApplied = function (damage, target, holder, move: PressureAttack) {
 			previous?.call(this, damage, target, holder, move);
+			const aevian = id === 'voidcraft' && this.dex.species.get(holder.set.species).id === 'mismagiusaevian';
 			if (damage <= 0 || !holder.hp || holder.species.id !== form || holder.isAlly(target) ||
 				move.category === 'Status' || move.isZ || move.isMax || move.flags.futuremove ||
-				!this.movehasType(move, [type1, type2]) || !countTarget(move, holder, target, ready)) return;
+				!this.movehasType(move, [type1, aevian ? 'Grass' : type2]) || !countTarget(move, holder, target, ready)) return;
 			if (!holder.volatiles[ready]) {
 				buildPressure(this, holder, charge, ready);
 				if (id === 'wraithprocession' && target.status === 'brn') {

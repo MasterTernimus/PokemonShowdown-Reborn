@@ -507,8 +507,8 @@ export const ConciseAbilityDescriptions: Record<string, { desc: string, shortDes
 		"shortDesc": "First successful Floral Healing each entry clears recipient confusion and negative accuracy.",
 	},
 	"riotstance": {
-		"desc": "Defiant. Once per entry, successfully blocking an opposing damaging attack with Obstruct stores one charge. Its next damaging Dark move gains +1 priority and consumes the charge when actually attempted, not during priority previews. Switching clears the charge; subsequent blocks cannot rearm it that entry. Sucker Punch still requires its usual success condition.",
-		"shortDesc": "First damaging Obstruct block each entry grants +1 priority to its next damaging Dark move.",
+		"desc": "Defiant. Once per turn, blocking a damaging move from a foe with Obstruct heals 1/6 HP and readies +1 priority for the next Dark or Normal attack. Charges do not stack and clear on switching.",
+		"shortDesc": "Obstruct heals 1/6 HP on a damaging block and readies +1 priority for a Dark or Normal attack.",
 	},
 	"drumguard": {
 		"desc": "Soundproof. Once per entry, Drum Beating successfully lowering an opposing Pokemon's Speed clears only the user's negative Defense and Sp. Def stages. Positive stages remain. Misses, immunity and blocked Speed drops do not trigger or spend the use.",

@@ -21,7 +21,7 @@ describe('Vanilluxe Ice Body passive Levitate slot', () => {
 		const [p] = setup();
 		assert.deepEqual(p.species.types, ['Ice', 'Poison']);
 		assert.deepEqual(p.species.abilities, {
-			0: 'Weak Armor',
+			0: 'Twin Scoops',
 			1: 'Snow Warning',
 			H: 'Slush Rush',
 			S: 'Frozen Devotion',

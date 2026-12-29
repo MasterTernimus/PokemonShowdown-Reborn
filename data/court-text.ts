@@ -10,8 +10,8 @@ export const CourtText = {
 	},
 	lastcolour: {
 		name: 'Last Colour',
-		shortDesc: 'Wind attacks pierce screens and Substitute. After an ally falls, the next gains 30% power.',
-		desc: 'Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally ' +
+		shortDesc: 'Clear Body. Wind attacks pierce screens and Substitute. After an ally falls, the next gets +30%.',
+		desc: 'Clear Body. Fairy Wind becomes Severing Gale. Damaging winds bypass screens and Substitute. After an ally ' +
 			'faints, the next wind hit gains 30% power. This does not stack. With a living King, heal 1/16 HP ' +
 			'each turn. Once per turn, a wind hit on a marked foe lowers its higher offense by 1. When the last ' +
 			'King falls, that wind hit also ignores defensive boosts and gains 10% power per remaining Loyalty. ' +

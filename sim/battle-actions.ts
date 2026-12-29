@@ -960,6 +960,16 @@ export class BattleActions {
 			return false;
 		}
 
+		// Spend on the actual attempt, never on a preview or once per spread target.
+		if (pokemon.side.fortunateWingTurn !== this.battle.turn && move.category !== 'Status' &&
+			!move.ohko && !move.damage && !move.damageCallback && !move.flags.futuremove &&
+			pokemon.side.active.some(ally => ally?.hp && ally.hasAbilityOrPassive('fortunatewing'))) {
+			pokemon.side.fortunateWingTurn = this.battle.turn;
+			(move as ActiveMove & { luckyBreak?: boolean }).luckyBreak = true;
+			if (typeof move.accuracy === 'number') move.accuracy = Math.min(100, move.accuracy + 10);
+			this.battle.add('-activate', pokemon, 'ability: Fortunate Wing', '[msg]');
+		}
+
 		let attrs = '';
 		if (move.id === 'secretpower' && this.battle.field.isTerrain('midnightzoneterrain'))
 			attrs += '|[anim]Dark Void';
@@ -3248,7 +3258,9 @@ export class BattleActions {
 		if (move.id === 'darkclasp' && !move.overrideOffensiveStat && this.battle.field.isTerrain('darkcrystalcavernterrain')) {
 			attackStat = 'spd';
 		}
-		const defenseStat: StatIDExceptHP = move.overrideDefensiveStat || (isPhysical ? 'def' : 'spd');
+		const defenseStat: StatIDExceptHP = move.name === 'Null Burst' ?
+			(target.getStat('def') < target.getStat('spd') ? 'def' : 'spd') :
+			move.overrideDefensiveStat || (isPhysical ? 'def' : 'spd');
 
 		const statTable = { atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
 
@@ -3507,8 +3519,9 @@ export class BattleActions {
 		// random factor - also not a modifier
 		if (!move.noDamageVariance) {
 			const roll = this.battle.randomizer(baseDamage);
-			baseDamage = !pokemon.isAlly(target) && target.hasAbilityOrPassive('fortunatewing') ?
-				Math.min(roll, this.battle.randomizer(baseDamage)) : roll;
+			const better = !!(move as ActiveMove & { luckyBreak?: boolean }).luckyBreak;
+			const worse = !pokemon.isAlly(target) && target.hasAbilityOrPassive('fortunatewing');
+			baseDamage = better === worse ? roll : (better ? Math.max : Math.min)(roll, this.battle.randomizer(baseDamage));
 		}
 
 		// STAB
@@ -3569,8 +3582,12 @@ export class BattleActions {
 			target.hasAbilityOrPassive('abyssalrebirth')
 		)
 			typeMod = 0;
-		if (!typeMod && foretold(pokemon, target)) typeMod = 1;
+		if (!typeMod && foretold(pokemon, target)) {
+			typeMod = 1;
+			target.getMoveHitData(move).foretoldHit = true;
+		}
 		typeMod = target.applyEternalFlower(move, typeMod);
+		if ((target.getMoveHitData(move) as { hallowed?: boolean }).hallowed) typeMod = -1;
 		target.getMoveHitData(move).typeMod = typeMod;
 		if (typeMod > 0) {
 			if (!suppressMessages) this.battle.add('-supereffective', target);
@@ -3650,8 +3667,13 @@ export class BattleActions {
 		}
 		if (sourceIsGmax) baseDamage = this.battle.modify(baseDamage, raidPower(pokemon, target, move));
 
-		const bypassProtect = target.getMoveHitData(move).bypassProtect;
-		if (bypassProtect) {
+		const { bypassProtect, gmaxGuard } = target.getMoveHitData(move);
+		if (gmaxGuard) {
+			// Resolve after all modifiers, once per target even through Protect.
+			baseDamage = this.battle.modify(baseDamage, 0.25);
+			this.battle.add('-message', move.name + ' broke through ' + gmaxGuard +
+			(bypassProtect ? ' and protection' : '') + ' for quarter damage!');
+		} else if (bypassProtect) {
 			const shadowFeint = bypassProtect !== true && bypassProtect.id === 'shadowfeint';
 			baseDamage = this.battle.modify(baseDamage, move.clockAttack ? 0.5 : shadowFeint ? [1, 3] : 0.25);
 			if (bypassProtect !== true && bypassProtect.effectType === 'Ability') {

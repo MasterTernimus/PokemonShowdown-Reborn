@@ -191,7 +191,7 @@ export const YangSignatureMovesB: MoveDataTable = {
 		pp: 10,
 		priority: 0,
 		target: 'normal',
-		flags: hitFlags,
+		flags: { ...hitFlags, contact: 1, slicing: 1 },
 		drain: [1, 3],
 		onModifyMove: adaptiveCategory,
 	},

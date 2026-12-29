@@ -91,6 +91,11 @@ export function absorbHit(
 		}
 	}
 	if (absorbed) {
+		if (type === 'Electric' && target.species.id === 'zeraoramega' &&
+			target.hasAbility('voltabsorb') && target.boosts.spe < 0) {
+			target.boosts.spe = 0;
+			battle.add('-setboost', target, 'spe', 0, '[from] ability: Volt Absorb');
+		}
 		resolved.add(target);
 		return null;
 	}

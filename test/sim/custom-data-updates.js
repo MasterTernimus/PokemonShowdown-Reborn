@@ -178,8 +178,8 @@ describe('Custom battle data updates', () => {
 		assert.deepEqual(seviper.baseStats, { hp: 75, atk: 104, def: 74, spa: 100, spd: 68, spe: 79 });
 		assert.equal(Object.values(seviper.baseStats).reduce((sum, stat) => sum + stat, 0), 500);
 		assert.equal(seviper.bst, 500);
-		assert.deepEqual(dex.species.get('Kingler').baseStats, { hp: 73, atk: 130, def: 115, spa: 59, spd: 68, spe: 75 });
-		assert.deepEqual(dex.species.get('Kingler-Gmax').baseStats, { hp: 120, atk: 135, def: 115, spa: 60, spd: 80, spe: 75 });
+		assert.deepEqual(dex.species.get('Kingler').baseStats, { hp: 85, atk: 130, def: 120, spa: 59, spd: 81, spe: 75 });
+		assert.deepEqual(dex.species.get('Kingler-Gmax').baseStats, { hp: 130, atk: 145, def: 125, spa: 60, spd: 90, spe: 75 });
 		assert.equal(dex.species.get('Yanmega').abilities.H, 'Slipstream');
 		assert.equal(dex.species.get('Starmie-Mega').baseStats.atk, 100);
 		assert.equal(dex.moves.get('Needle Arm').basePower, 100);

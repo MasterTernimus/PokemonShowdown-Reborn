@@ -47,6 +47,7 @@ describe('Exact approved regional passive whitelist', () => {
 		for (const key of Object.keys(groups)) {
 			groups[key] = groups[key].filter(id => !['leavanny', 'arctozolt', 'arctovish', 'dracozolt', 'dracovish'].includes(id));
 		}
+		groups.owntempo = groups.owntempo.filter(id => !['polteageist', 'polteageistantique'].includes(id));
 		groups.sunweaver = ['leavanny'];
 		groups.analytic = groups.analytic.filter(id => id !== 'slowking');
 		groups.sweetveil = groups.sweetveil.filter(id => !['indeedee', 'indeedeef'].includes(id));
@@ -72,7 +73,7 @@ describe('Exact approved regional passive whitelist', () => {
 		const alias = Dex.species.get('corsolareborn');
 		assert.deepEqual(alias.abilities, Dex.species.get('corsolaalt').abilities);
 		assert(alias.abilities[0]);
-		assert.deepEqual(alias.passives, ['naturalrecovery']);
+		assert.deepEqual(alias.passives, ['reefguard']);
 	});
 	it('exports calculator metadata for all approved forms', () => {
 		const metadata = calculatorMetadata();

@@ -3,21 +3,21 @@ import type { AbilityDataTable } from '../sim/dex-abilities';
 export const archbishopText = {
 	memoryfeast: {
 		name: 'Memory Feast',
-		shortDesc: 'Once per entry, disable the foe’s last move and heal 1/5 HP. Dream Eater hits disabled foes.',
-		desc: 'Once per entry, after damaging a foe, disable its last move for two turns and heal ' +
-			'1/5 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. ' +
+		shortDesc: 'Gluttony. Once per entry, disable a move and heal 1/4 HP. Dream Eater hits disabled foes.',
+		desc: 'Gluttony. Once per entry, after damaging a foe, disable its last move for two turns and heal ' +
+			'1/4 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. ' +
 			'Dream Eater also works on awake targets with a disabled move. On Psychic or Haunted, it takes one positive stage.',
 	},
 	sharedanguish: {
 		name: 'Shared Anguish',
-		shortDesc: 'Once a turn, share 40% of HP lost with each foe (50% in FFA).',
-		desc: 'Once per turn after surviving a direct enemy attack, each foe takes 40% of the HP lost to that ' +
-			'attack, capped at 1/8 of that foe’s max HP. In FFA, share half the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.',
+		shortDesc: 'Synchronize. Once a turn, share half the HP lost with each foe (60% in FFA).',
+		desc: 'Synchronize. Once per turn after surviving a direct enemy attack, each foe takes 50% of the HP lost to that ' +
+			'attack, capped at 1/6 of that foe’s max HP. In FFA, share 60% of the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.',
 	},
 	mutableflesh: {
 		name: 'Mutable Flesh',
-		shortDesc: 'Survive a super-effective hit to cure status, heal 1/4 HP and halve later damage of that type.',
-		desc: 'Once per entry, after surviving a super-effective enemy attack, cure status and recover 1/4 max HP. ' +
+		shortDesc: 'Sticky Hold. First weakness hit deals 20% less. Survive to heal 1/4, cure status and resist it.',
+		desc: 'Sticky Hold. The first super-effective enemy attack each entry deals 20% less. Survive it to cure status and recover 1/4 max HP. ' +
 			'Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.',
 	},
 };
@@ -78,7 +78,7 @@ export const archbishopAbilities: AbilityDataTable = {
 				}
 				holder.m.feastEntry = holder.previouslySwitchedIn;
 				foe.volatiles.disable.duration = this.queue.willMove(foe) ? 2 : 3;
-				this.heal(holder.baseMaxhp / 5, holder, holder, this.effect);
+				this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
 				break;
 			}
 		},
@@ -106,7 +106,7 @@ export const archbishopAbilities: AbilityDataTable = {
 			}
 			const ffa = this.gameType === 'freeforall';
 			for (const foe of holder.foes()) {
-				const share = Math.min(ffa ? loss / 2 : loss * 2 / 5, foe.baseMaxhp / (ffa ? 5 : 8));
+				const share = Math.min(ffa ? loss * 3 / 5 : loss / 2, foe.baseMaxhp / (ffa ? 5 : 6));
 				if (foe.hp) this.damage(Math.max(1, Math.floor(share)), foe, holder, this.effect);
 			}
 		},
@@ -136,7 +136,11 @@ export const archbishopAbilities: AbilityDataTable = {
 			this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
 		},
 		onSourceModifyDamage(damage, source, holder, move) {
-			if (holder.m.mutableEntry === holder.previouslySwitchedIn && move.type === holder.m.mutableType) {
+			if (holder.m.mutableEntry !== holder.previouslySwitchedIn) {
+				if (!holder.isAlly(source) && !move.flags.futuremove && holder.getMoveHitData(move).typeMod > 0) {
+					return this.chainModify(0.8);
+				}
+			} else if (move.type === holder.m.mutableType) {
 				return this.chainModify(0.5);
 			}
 		},

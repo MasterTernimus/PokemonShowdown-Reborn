@@ -196,6 +196,8 @@ for (const id of formIDs) {
 			(!species && Aliases[form as ID]);
 		form = parent ? speciesID(parent) : '';
 	}
+	// Ground/Fighting Roserade had Earth Power before becoming an ability form.
+	if (id === 'roseradeaevian') excluded.delete('earthpower');
 	if (SawsbuckSeasonalMoves[id]) {
 		for (const move of Object.values(SawsbuckSeasonalMoves)) {
 			if (move !== SawsbuckSeasonalMoves[id]) excluded.add(move);

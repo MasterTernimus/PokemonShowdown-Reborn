@@ -27,7 +27,7 @@ export const megaMeters = [
 	['crushingvenom', 'drapion', 'Pincer', 'Dark, Poison, Bug or biting',
 		'Lower one surviving foe’s Defense and Speed by one stage each.'],
 	['perfectform', 'machamp', 'Kiai', 'Fighting or punching',
-		'Gain Laser Focus for the next attack and heal 1/8 HP.'],
+		'The hit is a guaranteed critical hit and heals 1/8 HP.'],
 	['dynamoheart', 'electivire', 'Dynamo', 'Electric or Fighting',
 		'Paralyze one surviving foe and set Light Screen for 3 turns.'],
 	['furnaceheart', 'magmortar', 'Furnace', 'Fire or Fighting',
@@ -186,9 +186,10 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		if (foe.hp) battle.boost({ def: -1, spe: -1 }, foe, holder, battle.effect);
 		break;
 	case 'perfectform':
+		heal(8);
+		break;
 	case 'abysssniper':
 		holder.addVolatile('laserfocus', holder, battle.effect);
-		if (id === 'perfectform') heal(8);
 		break;
 	case 'dynamoheart':
 	case 'furnaceheart':
@@ -351,7 +352,7 @@ export function installMegaMeters(
 				!(id === 'abysssniper' && source.species.id === 'vaporeon') &&
 				!(id === 'furnaceheart' && source.species.id === 'flareon') &&
 				!(id === 'dawnherald' && source.species.id === 'ironmoth') &&
-				!(id === 'perfectform' && source.species.id === 'machampalt') &&
+				!(id === 'perfectform' && ['machampalt', 'machampgmax', 'machampgmaxalt'].includes(source.species.id)) &&
 				!(id === 'voidvoice' && source.species.id === 'gardevoirmegaalt')) return;
 			if (move.packStrike || !source.hp || damage <= 0 || source.isAlly(target) || move.effectType !== 'Move' ||
 				move.category === 'Status' || move.flags.futuremove || !qualifies(this, id, move, types)) return;
@@ -384,9 +385,13 @@ export function installMegaMeters(
 				return;
 			}
 			const partial = holder.removeVolatile(charge);
+			if (id === 'perfectform' && !partial && holder.boosts.atk < 0) {
+				holder.setBoost({ atk: 0 });
+				this.add('-setboost', holder, 'atk', 0, '[from] ability: Perfect Form');
+			}
 			if (!partial && id === 'crushingvenom') {
 				holder.addVolatile('pincerguard');
-			} else if (!partial && id !== 'adaptivecore' && id !== 'unleashedego') {
+			} else if (!partial && id !== 'adaptivecore' && id !== 'unleashedego' && id !== 'worldaxis') {
 				this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
 			}
 			if (id === 'woolyconductor' && foes.length >= 2) {
@@ -415,7 +420,7 @@ const meterSummaries: Record<Meter, string> = {
 	matriarchsvigil: 'Thick Fat + Power Drill + Sweet Veil. Regency heals active allies and sets Mist.',
 	gentleembrace: 'Hydration and 20% less contact damage. Dewdrop heals the active team and sets Safeguard.',
 	shellboundfury: 'Physical hits raise Sp. Atk once a turn. Shellguard clears stat drops and sets Reflect.',
-	perfectform: 'Punches gain 40% power and bypass Defense boosts. Kiai heals 1/8 HP and grants Laser Focus.',
+	perfectform: 'Punches bypass Defense boosts. Kiai makes the next qualifying hit crit and heal 1/8 HP.',
 	dynamoheart: 'Vital Spirit and an Electric opening boost. Dynamo charges paralysis and Light Screen.',
 	furnaceheart: 'Vital Spirit and a Fire opening boost. Furnace charges burn and Reflect.',
 	windchime: 'Armorize. Sound or Steel hits charge a free Heal Bell.',
@@ -445,7 +450,8 @@ export function addMeterText(
 	const twoHits = id === 'woolyconductor' || id === 'adaptivecore';
 	const description = twoHits ? reward :
 		(id === 'crushingvenom' ? 'First charge cuts the next attack by 25%. ' :
-		id === 'unleashedego' ? '' : 'The first heals 1/16 HP. ') +
+		id === 'perfectform' ? 'The first heals 1/16 HP and clears Attack drops. ' :
+		id === 'unleashedego' || id === 'worldaxis' ? '' : 'The first heals 1/16 HP. ') +
 		'After two charges the next qualifying hit releases the effect. ' + reward;
 	const signature = Object.values(PressureSignatures).find(route => route.ability === id);
 	const extra = id === 'crushingvenom' ? ' Bug attacks also get STAB.' :

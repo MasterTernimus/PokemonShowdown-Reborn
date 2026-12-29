@@ -181,6 +181,16 @@ export const MegaSignatureDisplayRoutes = {
 };
 
 // Historical standalone move data for saved replays.
+// Additional routes let these Megas keep their existing Fleur Cannon signature.
+const nullBurst: Signature = {
+	base: 'steelbeam', name: 'Null Burst', num: 36544,
+	desc: 'Uses the target’s weaker defense. Keeps Steel Beam’s HP cost.',
+	changes: {},
+};
+export const ExtraStoneSignatures: Record<string, Signature> = {
+	magearnamega: nullBurst, magearnaoriginalmega: nullBurst,
+};
+
 export const RetiredStoneSignatures: Record<string, Signature> = {
 	garlandburst: {
 		base: 'magicalleaf', name: 'Garland Burst', num: 32920,
@@ -227,7 +237,9 @@ export function installStoneSignatures(moves: MoveDataTable) {
 		...MegaSignaturesNov26A, ...MegaSignaturesNov26B, ...MegaSignaturesNov26C,
 	}));
 	const originalModifiers = new Map<string, MoveData['onModifyMove']>();
-	for (const [form, signature] of Object.entries({ ...StoneSignatures, ...RetiredStoneSignatures })) {
+	for (const [form, signature] of [
+		...Object.entries({ ...StoneSignatures, ...RetiredStoneSignatures }), ...Object.entries(ExtraStoneSignatures),
+	]) {
 		const { base, name, num, changes, baseAccuracy, baseType } = signature;
 		const original = moves[base as ID];
 		const { onModifyMove, ...properties } = changes;
@@ -250,7 +262,9 @@ export function installStoneSignatures(moves: MoveDataTable) {
 		};
 		// Direct lookups (including calculator sets) run the learned move's native effects too.
 		moves[id].onModifyMove = function (move, user, target) {
-			if (StoneSignatures[user.species.id]?.name === name) (move as { id: ID }).id = base as ID;
+			if (StoneSignatures[user.species.id]?.name === name || ExtraStoneSignatures[user.species.id]?.name === name) {
+				(move as { id: ID }).id = base as ID;
+			}
 			baseModifier?.call(this, move, user, target);
 			applySignature.call(this, move, user, target);
 		};

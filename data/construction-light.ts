@@ -8,13 +8,13 @@ export const CraftText = {
 	},
 	perfectconstruction: {
 		name: 'Perfect Construction',
-		shortDesc: 'Battle Armor. Takes 20% less damage until firing Perfect Sphere. A hit restores 1/8 HP.',
-		desc: 'Blocks critical hits. Takes 20% less attack damage while charging or ready. Gain one charge per foe damaged per move. At two, Flash Cannon becomes Perfect Sphere and heals 1/8 max HP on hit. After firing, damage reduction and charging pause through the next turn. Switching keeps charges.',
+		shortDesc: 'Deal or take hits to charge Perfect Sphere. A hit heals 1/4 HP.',
+		desc: 'Blocks critical hits. Takes 20% less attack damage while charging or ready. Gain one charge per foe damaged per move and one for surviving an opposing attack each turn. At two, Flash Cannon becomes Perfect Sphere and heals 1/4 HP on hit. After firing, damage reduction and charging pause through the next turn. Switching keeps charges.',
 	},
 	radiantmalice: {
 		name: 'Radiant Malice',
-		shortDesc: 'Hit a foe twice to pierce it for 1/12 HP. Your next attack gains +1 priority and 30% power.',
-		desc: 'Mark the first foe damaged. A second attack on it fires a light spear for 1/12 of its max HP and readies Sublight. The next non-Z, non-Max attack gains +1 priority and 30% power, costing 1/8 max HP on hit. Two-turn cooldown. Switching keeps progress. Swift becomes Lightfall.',
+		shortDesc: 'Infiltrator. Hit a foe to ready Sublight. The next attack gets +1 priority and 30% power.',
+		desc: 'Infiltrator. Dealing attack damage readies Sublight, even on a KO. Your next non-Z, non-Max attack gains +1 priority and 30% power. On hit, a light spear deals 1/12 max HP to one surviving foe and costs you 1/8 HP once. One turn of cooldown. Switching keeps progress. Swift becomes Lightfall.',
 	},
 };
 
@@ -42,11 +42,16 @@ function weave(this: Battle, user: Pokemon) {
 }
 
 type Hit = ActiveMove & {
-	builtFor?: Set<Pokemon>, sphereHealed?: boolean, markedIntent?: boolean, sublightAttack?: boolean, lightHit?: boolean,
+	builtFor?: Set<Pokemon>, sphereHealed?: boolean, sublightAttack?: boolean, lightHit?: boolean, spearUsed?: boolean,
 };
 
 function armored(user: Pokemon) {
 	return user.battle.turn > (user.m.rebuildUntil || 0);
+}
+function addCharge(user: Pokemon) {
+	user.m.construction = (user.m.construction || 0) + 1;
+	if (user.m.construction === 2) user.removeVolatile('constructioncharge');
+	showArmor(user);
 }
 function showArmor(user: Pokemon) {
 	if (user.m.construction === 2) user.addVolatile('sphereready');
@@ -56,9 +61,7 @@ function lightReady(user: Pokemon) {
 	return user.m.intentHits === 2;
 }
 function clearIntent(user: Pokemon) {
-	delete user.m.intentFoe;
 	delete user.m.intentHits;
-	user.removeVolatile('killingintent');
 	user.removeVolatile('sublight');
 }
 
@@ -78,19 +81,23 @@ export function installCraft(abilities: AbilityDataTable) {
 		},
 		onCriticalHit() { return false; },
 		onSourceModifyDamage(damage, source, target) {
-			if (armored(target)) return this.chainModify(0.8);
+			if (armored(target) && !target.hasAbilityOrPassive('shellarmor')) return this.chainModify(0.8);
+		},
+		onDamagingHit(damage, user, source) {
+			if (!damage || !user.hp || user.isAlly(source) || user.m.constructionTakenTurn === this.turn) return;
+			if (!armored(user) || user.m.construction === 2) return;
+			user.m.constructionTakenTurn = this.turn;
+			addCharge(user);
 		},
 		onSourceAfterDamageApplied(damage, foe, user, move: Hit) {
 			if (!damage || !user.hp || user.isAlly(foe) || move.effectType !== 'Move' || move.category === 'Status') return;
 			if (move.name === 'Perfect Sphere' && !move.sphereHealed) {
 				move.sphereHealed = true;
-				this.heal(user.baseMaxhp / 8, user, user, this.effect);
+				this.heal(user.baseMaxhp / 4, user, user, this.effect);
 			}
 			if (user.m.construction === 2 || !armored(user) || move.builtFor?.has(foe)) return;
 			(move.builtFor ||= new Set()).add(foe);
-			user.m.construction = (user.m.construction || 0) + 1;
-			if (user.m.construction === 2) user.removeVolatile('constructioncharge');
-			showArmor(user);
+			addCharge(user);
 		},
 		onTryMove(user, target, move) {
 			if (move.name !== 'Perfect Sphere' || user.m.construction !== 2) return;
@@ -101,19 +108,13 @@ export function installCraft(abilities: AbilityDataTable) {
 		},
 	};
 	abilities.radiantmalice = {
-		...CraftText.radiantmalice, num: 34203, rating: 4, flags: {},
+		...abilities.infiltrator, ...CraftText.radiantmalice, num: 34203, rating: 4, flags: {},
 		onStart(user) {
 			if (lightReady(user)) user.addVolatile('sublight');
-			else if (user.m.intentFoe?.hp) user.addVolatile('killingintent');
 			else clearIntent(user);
 		},
 		onEnd(user) {
-			user.removeVolatile('killingintent');
 			user.removeVolatile('sublight');
-		},
-		onFoeFaint(foe) {
-			const user = this.effectState.target;
-			if (user.m.intentFoe === foe && !lightReady(user)) clearIntent(user);
 		},
 		onModifyPriority(priority, user, target, move) {
 			if (lightReady(user) && move.category !== 'Status' && !move.isZ && !move.isMax) return priority + 1;
@@ -122,7 +123,7 @@ export function installCraft(abilities: AbilityDataTable) {
 			if (!lightReady(user) || move.category === 'Status' || move.isZ || move.isMax) return;
 			move.sublightAttack = true;
 			clearIntent(user);
-			user.m.lightUntil = this.turn + 2;
+			user.m.lightUntil = this.turn + 1;
 			this.add('-message', 'The light itself bore killing intent!');
 		},
 		onBasePower(power, user, foe, move: Hit) {
@@ -131,31 +132,22 @@ export function installCraft(abilities: AbilityDataTable) {
 		onSourceAfterDamageApplied(damage, foe, user, move: Hit) {
 			if (!damage || !user.hp || user.isAlly(foe) || move.effectType !== 'Move' || move.category === 'Status') return;
 			if (move.sublightAttack) {
-				move.lightHit = true;
-				return;
-			}
-			if (move.markedIntent || lightReady(user) || this.turn <= (user.m.lightUntil || 0)) return;
-			if (!user.m.intentFoe?.hp && foe.hp) {
-				user.m.intentFoe = foe;
-				user.m.intentHits = 1;
-				user.addVolatile('killingintent');
-				this.add('-message', user.name + ' fixed its gaze on ' + foe.name + '!');
-			} else if (user.m.intentFoe === foe) {
-				user.m.intentHits = 2;
-				user.removeVolatile('killingintent');
-				user.addVolatile('sublight');
-				if (foe.hp) {
+				if (!move.spearUsed && foe.hp) {
+					move.spearUsed = true;
 					this.add('-message', 'A spear of light pierced ' + foe.name + '!');
 					this.damage(foe.baseMaxhp / 12, foe, user, this.effect);
 				}
-			} else {
+				move.lightHit = true;
 				return;
 			}
-			move.markedIntent = true;
+			if (lightReady(user) || this.turn <= (user.m.lightUntil || 0)) return;
+			user.m.intentHits = 2;
+			user.addVolatile('sublight');
 		},
 		onAnyAfterAttackResolved(user, foe, move: Hit) {
 			if (this.effectState.target !== user || !move?.lightHit || !user.hp) return;
 			delete move.lightHit;
+			delete move.spearUsed;
 			this.damage(user.baseMaxhp / 8, user, user, this.effect);
 		},
 	};

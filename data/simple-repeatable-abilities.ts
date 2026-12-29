@@ -159,7 +159,7 @@ export const RepeatableDescriptions: { [id: string]: { shortDesc: string, desc: 
 		desc: "Full local Insomnia prevents and cures sleep, blocks Yawn and boosts Dark/Ghost attacks by 1.3x. After an opposing status move successfully affects it, uses normal Disable against that move's user. Failed or blocked moves, self-setup and allied moves do not trigger it. Normal Disable restrictions apply; Night Watch responses cannot trigger one another.",
 	},
 	apexflytrap: {
-		shortDesc: 'Levitate; damaging contact traps foes through the following turn.',
-		desc: 'Levitate grants Ground immunity. A foe that damages it with contact is trapped through the end of the following turn while the holder remains active. Further qualifying hits refresh the short duration. Switching out or fainting releases the trap. Normal trapping immunities and escape effects apply; allied hits and Substitute-only damage do not qualify.',
+		shortDesc: 'Levitate. Traps contact attackers. Snap Trap becomes Pitcher Trap.',
+		desc: 'Levitate grants Ground immunity. Carnivine turns Snap Trap into Pitcher Trap (85 BP Grass, binds for 4-5 turns and heals half the initial damage). A foe that damages it with contact is trapped through the end of the following turn while the holder remains active. Further qualifying hits refresh the short duration. Switching out or fainting releases the trap. Normal trapping immunities and escape effects apply; allied hits and Substitute-only damage do not qualify.',
 	},
 };

@@ -26,7 +26,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	voidvoice: 'Queenly Majesty + Void Veil + Last Colour. Devotion heals allies and sets Safeguard.',
 	forewarn: 'Reveals strongest moves; takes 20% less move damage, or 25% less from the latest warning.',
 	galewings: 'Flying: +1 priority at 75%+ HP. In effective Strong Winds: all moves +1 priority at any HP.',
-	gulpmissile: 'Surf/Dive loads a counterattack: 1/4 attacker HP plus -1 Defense or paralysis. Field variants.',
+	gulpmissile: 'Surf/Dive loads a counterattack. Firing heals 1/8 HP once a turn and damages the attacker.',
 	hydrabond: 'Eligible attacks hit 3 times; maximizes variable hits in singles/doubles; chains after KOs.',
 	imperialmandate: 'Normally doubles attack power at 50% HP or more and Speed below 50%. Field bonuses vary.',
 	argentdevotion: 'Spirit Knight + Last Colour. First slicing hit readies a contact parry and Veil Slash riposte.',
@@ -62,6 +62,13 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 
 /** Plain-language explanations, shared by battle data, reference text and client exports. */
 export const PlainLanguageAbilityDescriptions: Record<string, { shortDesc: string, desc: string }> = {
+	gulpmissile: {
+		shortDesc: ReadableAbilitySummaries.gulpmissile,
+		desc: 'Surf or Dive loads a projectile. When hit, fire it for 1/4 of the attacker’s max HP. ' +
+			'Survive to heal 1/8 max HP once per turn. Arrokuda lowers Defense by one stage. ' +
+			'At half HP or less, load Pikachu instead to paralyze. Water Surface and Underwater load Arrokuda on entry. ' +
+			'Electric, Factory and Short-Circuit make Surf load Pikachu. Underwater applies Water effectiveness to damage.',
+	},
 	malicewell: { shortDesc: 'Has Flame Body.', desc: 'Uses Flame Body, including its field effects.' },
 	soulcremation: {
 		shortDesc: "Soul Siphon + Flame Body + World in Ashes.",

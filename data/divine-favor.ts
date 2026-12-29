@@ -4,9 +4,11 @@ import type { ConditionDataTable } from '../sim/dex-conditions';
 
 export const favorText = {
 	name: 'Divine Favor',
-	shortDesc: 'Inner Focus. Stronger slices ignore defensive boosts. Three blessings ready Heaven’s Verdict.',
-	desc: 'Inner Focus. Slices gain 20% power and ignore defensive boosts. Take 25% less from the first super-effective attack and heal 1/4 HP the first time damage drops you below half HP each entry. ' +
-		'Each earns a blessing, as does the first slice to hit a boosted foe each entry. Switching keeps blessings. At three, the next slice that damages a foe gets 50% instead, bypasses screens, clears positive stages and heals 1/4 HP once per battle. ' +
+	shortDesc: 'Start with 1 blessing. Slices earn 1 blessing per foe, 2 if boosted. Spend 3 for Heaven’s Verdict.',
+	desc: 'Inner Focus. Take 10% less attack damage while all stat stages are zero. Start with 1 blessing once per battle. Switching keeps progress. ' +
+		'Slices gain 20% power, ignore defensive boosts and earn 1 blessing per foe hit, or 2 if boosted. ' +
+		'On entry and after each Verdict, take 25% less from the next super-effective attack. Once per entry, heal 1/4 HP when damage drops you below half HP. Each protection earns 1 blessing. ' +
+		'At 3, the next slice to damage a foe spends all blessings. It gains 50% power instead, bypasses screens, clears foes’ boosts and heals 1/4 HP once. Rebuild with later attacks. ' +
 		'Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
 };
 export const sacredFavorText = {
@@ -14,7 +16,9 @@ export const sacredFavorText = {
 	desc: 'Dual Wield. Entry heals adjacent allies by 1/4 HP (1/3 on Fairy Tale). Sharpness replaces the slicing multiplier while active. ' + favorText.desc,
 };
 
-type FavorMove = ActiveMove & { firstSight?: Pokemon[], verdict?: boolean, verdictPaid?: boolean };
+type FavorMove = ActiveMove & {
+	firstSight?: Pokemon[], blessedFoes?: Pokemon[], verdict?: boolean, verdictPaid?: boolean,
+};
 const markers = ['blessing1', 'blessing2', 'verdictready'];
 function marker(name: string): ConditionDataTable[ID] {
 	return {
@@ -41,25 +45,28 @@ function display(holder: Pokemon, clear = false) {
 	}
 }
 
-// The volatile tracks one field stay, including Mega Evolution. Only the meter belongs to the Pokémon.
-function earn(battle: Battle, holder: Pokemon, protection: 'sight' | 'renewal' | 'judgment') {
+function earn(battle: Battle, holder: Pokemon, amount: number) {
+	if (holder.m.divineBlessings >= 3) return;
+	holder.m.divineBlessings = Math.min(3, (holder.m.divineBlessings || 0) + amount);
+	display(holder);
+	if (holder.m.divineBlessings === 3) battle.add('-message', holder.name + ' is ready to deliver Heaven’s Verdict!');
+}
+
+// Verdict renews the guard, but the emergency heal only resets on entry.
+function protect(battle: Battle, holder: Pokemon, protection: 'sight' | 'renewal') {
 	if (!holder.volatiles.favorentry) holder.addVolatile('favorentry');
 	const state = holder.volatiles.favorentry;
 	if (!state || state[protection]) return false;
 	state[protection] = true;
 	battle.add('-activate', holder, 'ability: Divine Favor');
-	if (!holder.m.verdictUsed && (holder.m.divineBlessings || 0) < 3) {
-		holder.m.divineBlessings = (holder.m.divineBlessings || 0) + 1;
-		display(holder);
-		if (holder.m.divineBlessings === 3) battle.add('-message', 'The heavens have acknowledged a worthy opponent!');
-	}
+	earn(battle, holder, 1);
 	return true;
 }
 
 function prepare(move: FavorMove, holder: Pokemon) {
 	if (move.category === 'Status' || !move.flags.slicing) return;
 	move.ignorePositiveDefensive = true;
-	if (holder.m.divineBlessings === 3 && !holder.m.verdictUsed) {
+	if (holder.m.divineBlessings === 3) {
 		move.verdict = true;
 		move.ignoreScreens = true;
 	}
@@ -69,9 +76,10 @@ function strike(this: Battle, damage: number, foe: Pokemon, holder: Pokemon, mov
 	if (!damage || !holder.hp || move.effectType !== 'Move' || !move.flags?.slicing || holder.isAlly(foe)) return;
 	const stats = (Object.keys(foe.boosts) as BoostID[]).filter(stat => foe.boosts[stat] > 0);
 	if (move.verdict) {
-		if (!move.verdictPaid && !holder.m.verdictUsed) {
-			move.verdictPaid = holder.m.verdictUsed = true;
+		if (!move.verdictPaid) {
+			move.verdictPaid = true;
 			holder.m.divineBlessings = 0;
+			if (holder.volatiles.favorentry) delete holder.volatiles.favorentry.sight;
 			display(holder);
 			this.add('-message', holder.name + ' delivered Heaven’s Verdict!');
 			this.heal(holder.baseMaxhp / 4, holder, holder, this.dex.abilities.get('divinefavor'));
@@ -80,23 +88,29 @@ function strike(this: Battle, damage: number, foe: Pokemon, holder: Pokemon, mov
 			foe.setBoost(Object.fromEntries(stats.map(stat => [stat, 0])));
 			this.add('-clearpositiveboost', foe, holder, 'ability: Divine Favor');
 		}
-	} else if (stats.length && !holder.m.verdictUsed && (holder.m.divineBlessings || 0) < 3) {
-		earn(this, holder, 'judgment');
+	} else if (!move.blessedFoes?.includes(foe)) {
+		(move.blessedFoes ||= []).push(foe);
+		earn(this, holder, stats.length ? 2 : 1);
 	}
 }
 
 export function installDivineFavor(abilities: AbilityDataTable) {
 	const favor = abilities.divinefavor = {
 		...abilities.innerfocus, ...favorText, num: 33992, rating: 4,
-		onStart(holder) { display(holder); },
+		onStart(holder) {
+			// Zero is a spent meter. Switching or changing forme must not refill it.
+			holder.m.divineBlessings ??= 1;
+			display(holder);
+		},
 		onEnd(holder) { display(holder, true); },
 		onModifyMove: prepare,
 		onBasePower(power, holder, target, move: FavorMove) {
 			if (move.category !== 'Status' && move.flags.slicing) return this.chainModify(move.verdict ? 1.5 : 1.2);
 		},
 		onSourceModifyDamage(damage, source, holder, move: FavorMove) {
-			if (holder.isAlly(source) || source.hasAbilityOrPassive('immutable') ||
-				!(holder.getMoveHitData(move).typeMod > 0)) return;
+			if (holder.isAlly(source) || source.hasAbilityOrPassive('immutable')) return;
+			if (holder.hasNeutralStages()) this.chainModify(0.9);
+			if (!(holder.getMoveHitData(move).typeMod > 0)) return;
 			if (!move.firstSight?.includes(holder)) {
 				if (holder.volatiles.favorentry?.sight) return;
 				(move.firstSight ||= []).push(holder);
@@ -105,9 +119,9 @@ export function installDivineFavor(abilities: AbilityDataTable) {
 		},
 		onAfterDamageApplied(damage, holder, source, effect) {
 			if (!damage || !holder.hp) return;
-			if ((effect as FavorMove)?.firstSight?.includes(holder)) earn(this, holder, 'sight');
+			if ((effect as FavorMove)?.firstSight?.includes(holder)) protect(this, holder, 'sight');
 			if (holder.hp * 2 < holder.maxhp && (holder.hp + damage) * 2 >= holder.maxhp &&
-				earn(this, holder, 'renewal')) {
+				protect(this, holder, 'renewal')) {
 				this.heal(holder.baseMaxhp / 4, holder, holder, this.dex.abilities.get('divinefavor'));
 			}
 		},
@@ -121,9 +135,7 @@ export function installDivineFavor(abilities: AbilityDataTable) {
 		...edge, ...sacredFavorText,
 		onTryBoost: favor.onTryBoost,
 		onTryAddVolatile: favor.onTryAddVolatile,
-		onStart(holder) {
-			display(holder);
-		},
+		onStart: favor.onStart,
 		onEnd: favor.onEnd,
 		onModifyMove(move, holder, foe) {
 			modify.call(this, move, holder, foe);

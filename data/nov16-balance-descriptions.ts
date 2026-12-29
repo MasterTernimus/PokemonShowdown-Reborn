@@ -41,8 +41,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		desc: "The first dance the user successfully performs after switching in restores 1/8 of its maximum HP. Dances copied with Dancer count.",
 	},
 	splintershell: {
-		name: "Splinter Shell", shortDesc: "Blocks critical hits. Contact KOs trigger Aftermath.",
-		desc: "Prevents critical hits. A foe that knocks out the holder with a contact move loses 1/4 of its maximum HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
+		name: "Splinter Shell", shortDesc: "Shell Armor + Aftermath. Rapid Spin hits Ghosts and heals 1/6 HP when clearing hazards.",
+		desc: "Shell Armor blocks critical hits and cuts attack damage by 20%. Rapid Spin hits Ghost types and heals 1/6 max HP if it clears any entry hazards. A foe that knocks out the holder with a contact move loses 1/4 of its maximum HP, or 1/2 on Corrosive Mist. Damp prevents this damage.",
 	},
 	ballastplating: {
 		name: "Ballast Plating", shortDesc: "Body Press, Heavy Slam and Gyro Ball have 1.2× power.",
@@ -94,8 +94,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 		"shortDesc": "Half attack damage at full HP. Immune to indirect damage.",
 	},
 	"voidcraft": {
-		"desc": 'Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. ' + misalignedStarsEffect + ' Fairy attacks gain STAB. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.',
-		"shortDesc": 'Temporal Shift, Shadow Shield and Fairy STAB. Ghost/Fairy hits charge Witch Moon to block healing.',
+		"desc": 'Temporal Shift queues a 100-power Future Sight of the user’s primary type on the turn after a damaging move and prevents opposing stat drops. ' + misalignedStarsEffect + ' Fairy attacks gain STAB. For Aevian Mismagius, Grass replaces Fairy for STAB, Witch Moon and Knell. Shadow Shield halves attack damage at full HP and protects against hail on Cold Eclipse. Ghost or Fairy attacks that damage opposing HP build Knell once per foe per move, excluding delayed attacks. The first charge heals 1/16 max HP. At two charges, the next Witch Moon hit blocks healing for three turns and restores 1/8 max HP. Switching banks charges.',
+		"shortDesc": 'Temporal Shift + Shadow Shield. Ghost + Fairy charge Witch Moon. Aevian uses Grass over Fairy.',
 	},
 	temporalshift: {
 		shortDesc: 'Misaligned Stars. Blocks opposing stat drops. Attacking queues a 100-power Future Sight.',
@@ -104,8 +104,8 @@ export const November16BalanceDescriptions: Record<string, { name?: string, desc
 	tomeofavarice: {
 		name: 'Tome of Avarice',
 		shortDesc: 'Immutable + Misaligned Stars. Records attacks for 30% resistance and a PP drain.',
-		desc: 'Immutable + Misaligned Stars. Recorded attacks deal 30% less. Greed Gospel drains up to 2 PP per recorded move once per entry. ' +
-			'Hollow Paradise grants boost theft with Greed Gospel at 4 Revisions. At 5, any hit can trigger it or a lethal hit can leave you at ¼ HP once. After the payoff, the next attack against a member costs 1 extra PP.',
+		desc: 'Immutable + Misaligned Stars. At neutral stages, take 25% less attack damage and block critical hits and forced switches. Recorded attacks deal 30% less. Greed Gospel drains up to 2 PP per recorded move once per entry. ' +
+			'Hollow Paradise at 4 lets Greed Gospel steal boosts. At 5, any hit can steal or survive a KO at ¼ HP once. The next attack on a member costs +1 PP.',
 	},
 	"curseddoll": {
 		"desc": "Contact moves have 1.3x power. Takes half attack damage at full HP. This protection cannot be bypassed by ability-ignoring moves, but suppression disables it. Once per battle, surviving an opposing attack at half HP or less grants +1 Attack. Immune to hail on Cold Eclipse.",

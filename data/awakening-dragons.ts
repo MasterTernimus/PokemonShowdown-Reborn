@@ -20,6 +20,7 @@ export function installAwakeningDragons(abilities: AbilityDataTable) {
 	composeSelectedAbility(abilities, 'skytyrant', ['intimidate'], true);
 	abilities.skytyrant.onTryHit = function (target, source, move) {
 		if (target === source || !move.flags.wind) return;
+		if (this.pierceGmaxGuard(target, move, 'Sky Tyrant')) return;
 		if (target.m.skyTyrantBoostTurn === this.turn) {
 			this.add('-immune', target, '[from] ability: Sky Tyrant');
 			return null;

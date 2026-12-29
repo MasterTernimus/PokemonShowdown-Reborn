@@ -91,7 +91,7 @@ describe('Special Event promotions', () => {
 		['guzzlord', '0', 'Gluttony', 'Memory Feast'],
 		['zeraora', '1', 'Hyper Cutter', 'Radiant Malice'],
 		['orbeetle', 'H', 'Telepathy', 'Sky Fold'],
-		['drednaw', '0', 'Hyper Cutter', 'Emergency Shell'],
+		['drednaw', '0', 'Hyper Cutter', 'Reef Breaker'],
 		['toxtricity', '1', 'Plus', 'Thunder God'],
 		['sirfetchd', '1', '', 'Ruined Sky'],
 		['zamazenta', '1', '', 'Hold the Line'],

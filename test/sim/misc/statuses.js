@@ -156,7 +156,7 @@ describe('Toxic Poison', () => {
 
 	it('should reset the damage counter when the Pokemon switches out', () => {
 		battle = common.createBattle([
-			[{ species: 'Chansey', ability: 'serenegrace', moves: ['counter'] }, { species: 'Snorlax', ability: 'immunity', moves: ['curse'] }],
+			[{ species: 'Wigglytuff', ability: 'serenegrace', moves: ['counter'] }, { species: 'Snorlax', ability: 'immunity', moves: ['curse'] }],
 			[{ species: 'Crobat', ability: 'infiltrator', moves: ['toxic', 'whirlwind'] }],
 		]);
 		for (let i = 0; i < 4; i++) {

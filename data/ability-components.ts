@@ -1,7 +1,9 @@
 import { AbilityComponentExclusions } from './passive-ability-cleanup';
 /** Genuine mechanical components shared by battle identity and search. */
 export const AbilityComponents: { [id: string]: string[] } = {
+	glacialplow: ['scrappy'], calvingarmor: ['rockhead', 'crumblingshell'],
 	worldaxis: ['relicbeam'],
+	islandchorus: ['telepathy'], crownjewel: ['selfsufficient'], coreauthority: ['suctioncups'],
 	rampartwatch: ['stalwart', 'rearguard'],
 	islandcurrent: ['swiftswim', 'windrider'],
 	gangleader: ['moxie', 'turnabout'],
@@ -129,7 +131,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	aquashell: ['heatproof', 'frisk'],
 	armoredshell: ['heatproof'],
 	tripwirekick: ['hydrabond'],
-	warship: ['swiftswim', 'strongjaw'],
+	warship: ['swiftswim', 'strongjaw', 'reefbreaker'],
 	sweetdecay: ['hustle', 'gluttony', 'sweetveil', 'corrosion'],
 	bakedbliss: ['wellbakedbody', 'sweetveil', 'gluttony'],
 	hydraheart: ['hydrabond', 'stamina'],
@@ -349,7 +351,8 @@ export const AbilityComponents: { [id: string]: string[] } = {
 Object.assign(AbilityComponents, {
 	updraft: ['competitive'],
 	corneredfang: ['guts'],
-	nighthoard: [],
+	nighthoard: ['thickfat'],
+	stonecircle: ['rockypayload'],
 	dunerunner: ['sandrush'],
 	frostrunner: ['slushrush'],
 	bedrockclaw: ['toughclaws'],
@@ -670,7 +673,7 @@ Object.assign(AbilityComponents, {
 	scaleshelter: ['shielddust', 'overcoat'],
 	stagesweep: ['screencleaner'],
 	icebreaker: ['hypercutter'],
-	cactuschorus: [],
+	cactuschorus: ['windpower'],
 	crushingvenom: ['strongjaw'],
 	crosswire: ['ironfist'],
 	deepchill: ['oblivious'],
@@ -745,7 +748,8 @@ import { GmaxExtractedComponents } from './gmax-passive-data';
 for (const [id, components] of Object.entries(GmaxExtractedComponents)) {
 	AbilityComponents[id] = [...new Set([...(AbilityComponents[id] || []), ...components])];
 }
-AbilityComponents.crushingdepths = [];
+AbilityComponents.crushingdepths = ['swiftswim', 'shellarmor'];
+AbilityComponents.reefarmor = ['shellarmor'];
 AbilityComponents.afterlifegate = ['shadowshield'];
 
 AbilityComponents.grapplingclaws = ['toughclaws'];
@@ -788,7 +792,11 @@ AbilityComponents.wintersmalice = ['refrigerate', 'berserk', 'cursedbody'];
 AbilityComponents.bloomingsun = ['flowerveil'];
 AbilityComponents.skywarden = ['windrider'];
 AbilityComponents.steelwingescort = ['swornduty', 'pressure'];
-AbilityComponents.holycow = ['thickfat'];
+AbilityComponents.holycow = ['aromaveil'];
+AbilityComponents.moomoomagic = ['sapsipper', 'scrappy'];
+AbilityComponents.dairyduty = ['thickfat'];
+AbilityComponents.barnstormer = ['rockhead'];
+AbilityComponents.pastureguard = ['stamina'];
 AbilityComponents.mimecraft = ['technician'];
 AbilityComponents.frozenpromise = ['icebody'];
 AbilityComponents.soulreaver = ['infiltrator'];
@@ -1048,7 +1056,9 @@ AbilityComponents.shellboundfury = [];
 AbilityComponents.soulforgedarmor = ['flashfire'];
 AbilityComponents.dunecarver = [];
 AbilityComponents.tatteredmemory = ['cursedbody', 'frisk'];
-AbilityComponents.spinyhide = ['roughskin', 'poisonpoint'];
+AbilityComponents.quillguard = ['roughskin', 'poisonpoint'];
+AbilityComponents.reefguard = ['naturalrecovery'];
+AbilityComponents.trailguard = ['gluttony'];
 AbilityComponents.triplethreat = ['innerfocus', 'keeneye', 'earlybird'];
 AbilityComponents.longstride = ['striker'];
 AbilityComponents.safeharbor = ['waterabsorb', 'hydration'];
@@ -1059,9 +1069,9 @@ AbilityComponents.tidalmastery = ['damp'];
 
 AbilityComponents.gritandglory = ['guts'];
 // Fourth Hold Guard grants only critical-hit immunity.
-AbilityComponents.fourthholdguard = [];
+AbilityComponents.fourthholdguard = ['innerfocus'];
 AbilityComponents.perfectform = ['ironfist'];
-AbilityComponents.titansknuckles = ['ironfist'];
+AbilityComponents.titansknuckles = ['innerfocus'];
 
 AbilityComponents.cursedkeepsake = [];
 AbilityComponents.cursedmarionette = [];
@@ -1136,7 +1146,11 @@ AbilityComponents.insight = ['limitless', 'ultrainstinct'];
 AbilityComponents.coldlogic = [...AbilityComponents.coldlogic, 'limitless'];
 
 AbilityComponents.starlens = ['illuminate'];
-AbilityComponents.splintershell = ['aftermath'];
+AbilityComponents.splintershell = ['shellarmor', 'aftermath'];
+Object.assign(AbilityComponents, {
+	caltropcase: ['sturdy'], kilnshell: ['heatproof'], streetrunner: ['quickfeet'], hoardinstinct: ['gluttony', 'ripen'],
+	plunderfang: ['strongjaw'], scrapfighter: ['hustle', 'scrappy'], prismskin: ['stickyhold'], shedandseek: ['shedskin', 'technician'],
+});
 AbilityComponents.ironmaiden = ['moxie'];
 AbilityComponents.siegegrip = ['moldbreaker'];
 
@@ -1223,3 +1237,20 @@ AbilityComponents.oasisthorns = ['ironbarbs', 'stormdrain'];
 AbilityComponents.toxicrenewal = ['adaptability', 'blackwatervenom'];
 
 AbilityComponents.eclipsemirror = ['magicbounce'];
+AbilityComponents.berrycask = ['gluttony'];
+
+Object.assign(AbilityComponents, {
+	nighthunt: ['intimidate', 'infiltrator', 'illuminate'], blazinglance: ['firemane', 'powerdrill'],
+	radiantmalice: ['infiltrator'], guidinggallop: ['pastelveil', 'innerfocus'],
+	vigorguard: ['vitalspirit'], tuskarmor: ['battlearmor', 'sturdy'],
+	aevianmask: ['dryskin', 'falsedevotion'], aeviandirge: ['venomcanticle'], gardengrace: ['flowerveil'],
+	timekeeper: ['oblivious'], spaceweaver: ['suctioncups'], distortionlord: ['infiltrator'],
+	crescentmoon: ['healer'], moonlessnight: ['earlybird'],
+	memoryfeast: ['gluttony'], sharedanguish: ['synchronize'], mutableflesh: ['stickyhold'], secondpour: ['naturalcure'],
+	lastcolour: ['clearbody'], patchworkheart: ['oblivious'],
+});
+AbilityComponents.phalanxform.push('rearguard');
+AbilityComponents.broodkeeper = ['owntempo', 'aromaveil'];
+AbilityComponents.astralorb = ['telepathy'];
+AbilityComponents.palereef = ['waterabsorb'];
+AbilityComponents.twinscoops = ['competitive'];

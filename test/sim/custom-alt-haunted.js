@@ -39,7 +39,7 @@ describe('Custom alts and Haunted field rules', () => {
 
 	it('should apply the requested ability and learnset updates', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' });
-		assert.equal(battle.dex.species.get('Obstagoon').abilities[0], 'Violent Rush');
+		assert.equal(battle.dex.species.get('Obstagoon').abilities[0], 'Scrappy');
 		assert.deepEqual(battle.dex.species.get('Manectric').baseStats, {
 			hp: 70, atk: 97, def: 65, spa: 118, spd: 65, spe: 105,
 		});

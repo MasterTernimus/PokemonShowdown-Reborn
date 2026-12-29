@@ -24,7 +24,7 @@ describe('Approved field/passive batch calculator parity', () => {
 		const metadata = calculatorMetadata();
 		for (const r of require('./abilities/approved-passive-replacements.json')) {
 			const row = metadata.species.find(s => Dex.species.get(s.name).id === r.id);
-			assert.equal(row.abilities[r.slot], r.after, r.id);
+			assert.equal(row.abilities[r.slot], require('./abilities/passive-approval-overlays').abilities(r.id, { [r.slot]: r.after })[r.slot], r.id);
 			assert.deepEqual(row.passives, Dex.species.get(r.id).passives);
 		}
 	});

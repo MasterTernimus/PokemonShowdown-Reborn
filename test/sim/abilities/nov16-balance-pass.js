@@ -22,6 +22,7 @@ describe('November 16 approved balance changes', () => {
 			const { AbilityDescriptionOverrides } = require('../../../dist/data/ability-descriptions');
 			const expected = { ...(AbilityDescriptionOverrides[id] || text) };
 			require('../../../dist/data/form-balance-text').applyFormText({ [id]: expected });
+			if (id === 'warship') Object.assign(expected, require('../../../dist/data/island-jewels').islandText.warship);
 			const meter = require('../../../dist/data/mega-meters').megaMeters.find(([key]) => key === id);
 			if (id === 'hellfireeclipse') {
 				assert(!meter);

@@ -386,16 +386,16 @@ describe('Retained recipient passives function under signature suppression', () 
 		move(q, p, 'knockoff');
 		assert.equal(p.item, 'leftovers');
 	});
-	it('Skarmory Thorn-Tempered blocks Rough Skin under suppression but permits Defense drops', () => {
+	it('Skarmory still takes Rough Skin damage and Defense drops', () => {
 		const [p, q] = setup('Skarmory', 'Burning Quake');
 		p.addVolatile('gastroacid', q);
-		assert.deepEqual(p.getPassives(), ['thorntempered']);
+		assert.deepEqual(p.getPassives(), ['ironbarbs']);
 		battle.boost({ def: -1 }, p, q, Dex.moves.get('leer'));
 		assert.equal(p.boosts.def, -1);
 		q.setAbility('Rough Skin');
 		const hp = p.hp;
 		move(p, q, 'tackle');
-		assert.equal(p.hp, hp);
+		assert.equal(p.hp, hp - Math.floor(p.maxhp / 8));
 	});
 	it('Corviknight Mirror Armor reflects opposing drops under suppression', () => {
 		const [p, q] = setup('Corviknight', 'Burning Quake');

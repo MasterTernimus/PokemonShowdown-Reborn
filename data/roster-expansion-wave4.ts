@@ -326,11 +326,19 @@ export function applyRosterWave4(base: AbilityDataTable) {
 			}
 		},
 	});
+	function callStorm(this: Battle, source: Pokemon) {
+		if (!source.hp || source.side.getSideCondition('mist') ||
+			source.m.stormcallEntry === source.previouslySwitchedIn) return;
+		if (source.side.addSideCondition('mist', source, this.dex.abilities.get('stormcall'))) {
+			source.m.stormcallEntry = source.previouslySwitchedIn;
+		}
+	}
 	add('stormcall', 'Stormcall', {
 		onAfterMoveSecondarySelf(source, target, move) {
-			if (move.id !== 'dragondance' || source.m.stormcallEntry === source.previouslySwitchedIn) return;
-			source.m.stormcallEntry = source.previouslySwitchedIn;
-			source.side.addSideCondition('mist', source, this.dex.abilities.get('stormcall'));
+			if (move.id === 'dragondance') callStorm.call(this, source);
+		},
+		onSourceDamagingHit(damage, target, source, move) {
+			if (foeHit(damage, target, source) && ['Water', 'Flying'].includes(move.type)) callStorm.call(this, source);
 		},
 	});
 	add('shipwreck', 'Shipwreck', {

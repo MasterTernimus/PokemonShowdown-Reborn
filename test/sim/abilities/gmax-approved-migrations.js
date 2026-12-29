@@ -176,7 +176,7 @@ describe('Approved Gmax migrations and selected redesigns', () => {
 		input.actors[0] = { species: 'Kingler', gimmick: 'gmax' };
 		const result = buildCalculatorBattle(validateScenario(input), 0); battle = result.battle;
 		const p = battle.p1.active[0]; assert.equal(p.species.id, 'kinglergmax'); assert.equal(p.ability, 'crushingdepths');
-		assert.deepEqual(p.getPassives(), ['swiftswim']); assert.deepEqual(p.types, ['Water', 'Steel']);
+		assert.deepEqual(p.getPassives(), ['titanpincer']); assert.deepEqual(p.types, ['Water', 'Steel']);
 	});
 	it('normal queued turns finish Crushing Depths and Afterlife Gate without synthetic completion', () => {
 		for (const [species, choice, volatile] of [['Kingler-Gmax', 'move 2', false], ['Gengar-Gmax', 'move 3', true]]) {
@@ -188,7 +188,7 @@ describe('Approved Gmax migrations and selected redesigns', () => {
 	it('Transform takes the Gmax passive and later form changes replace it', () => {
 		const [p, q] = setup('Drednaw-Gmax'); q.transformInto(p);
 		assert.deepEqual(q.getPassives(), ['strongjaw']); q.formeChange('Kingler-Gmax', null, true);
-		assert.deepEqual(q.getPassives(), ['swiftswim']);
+		assert.deepEqual(q.getPassives(), ['titanpincer']);
 	});
 	it('Friend Guard and Heavy Metal retain exactly one passive multiplier', () => {
 		const [p, q] = setup('Alcremie-Gmax', 'Sweet Sanctuary', true), ally = battle.p1.active[1];

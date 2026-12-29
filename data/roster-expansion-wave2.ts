@@ -83,7 +83,7 @@ export function applyRosterWave2(base: AbilityDataTable) {
 	add('titanpincer', 'Titan Pincer', {
 		...base.hypercutter,
 		onModifyMove(move) {
-			if (move.id === 'crabhammer' || (move.type === 'Steel' && move.category === 'Physical')) {
+			if (move.id === 'crabhammer' || move.id === 'hammerarm' || (move.type === 'Steel' && move.category === 'Physical')) {
 				move.titanPincer = true;
 			}
 		},
@@ -259,6 +259,7 @@ export function applyRosterWave2(base: AbilityDataTable) {
 				move.category === 'Status'
 			)
 				return;
+			if (this.pierceGmaxGuard(target, move, 'Herd Shelter')) return;
 			this.add('-immune', target, '[from] ability: Herd Shelter', `[of] ${holder}`);
 			return null;
 		},

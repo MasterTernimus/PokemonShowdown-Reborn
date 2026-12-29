@@ -32,7 +32,7 @@ describe('Withering Shell custom effects', () => {
 		battle.makeChoices('team 1', 'team 1');
 		const corsola = battle.p1.active[0];
 		assert(corsola.hasAbility('crumblingshell'));
-		assert.deepEqual(corsola.getPassives(), ['naturalrecovery']);
+		assert.deepEqual(corsola.getPassives(), ['reefguard']);
 		assert(corsola.hasAbilityOrPassive('naturalrecovery'));
 		assert(!corsola.hasAbility('raindish'));
 		assert(!corsola.hasAbility('stickyhold'));

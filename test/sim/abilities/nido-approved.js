@@ -135,8 +135,8 @@ describe('Approved Nido pair and defensive passive swaps', () => {
 			mewtwomegax: { hp: 106, atk: 195, def: 130, spa: 99, spd: 100, spe: 150 },
 			mewtwomegay: { hp: 106, atk: 90, def: 100, spa: 199, spd: 130, spe: 155 },
 			probopass: { hp: 75, atk: 35, def: 150, spa: 110, spd: 155, spe: 25 },
-			stunfisk: { hp: 109, atk: 66, def: 99, spa: 95, spd: 109, spe: 32 },
-			stunfiskgalar: { hp: 109, atk: 95, def: 109, spa: 66, spd: 99, spe: 32 },
+			stunfisk: { hp: 109, atk: 66, def: 105, spa: 115, spd: 113, spe: 32 },
+			stunfiskgalar: { hp: 109, atk: 115, def: 113, spa: 66, spd: 105, spe: 32 },
 			staraptor: { hp: 85, atk: 120, def: 80, spa: 50, spd: 70, spe: 105 },
 			staraptormega: { hp: 85, atk: 145, def: 110, spa: 60, spd: 100, spe: 110 },
 			sevipermega: { hp: 75, atk: 132, def: 113, spa: 100, spd: 110, spe: 65 },
@@ -209,7 +209,7 @@ describe('Approved Nido pair and defensive passive swaps', () => {
 		assert.deepEqual(Dex.species.get('duraludon').passives, ['keeneye']);
 		assert.deepEqual(Dex.species.get('murkrow').passives, ['infiltrator']);
 		assert.deepEqual(Dex.species.get('porygon2').passives, ['download']);
-		assert.deepEqual(Dex.species.get('dusclops').passives, ['pressure']);
+		assert.deepEqual(Dex.species.get('dusclops').passives, ['frisk']);
 		assert.deepEqual(Dex.species.get('gligar').passives, ['poisontouch']);
 		assert.deepEqual(Dex.species.get('corsolagalar').passives, ['infiltrator']);
 		assert.deepEqual(Dex.species.get('mightyena').passives, ['rivalry']);

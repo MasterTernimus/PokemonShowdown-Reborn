@@ -2578,10 +2578,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxchistrike: {
 		name: 'G-Max Chi Strike',
-		desc: "Uses the base move's Max power. The user and active allies gain one critical-hit stage until they switch out. Repeated uses do not stack.",
-		shortDesc: 'User and active allies gain +1 crit stage until switching. Does not stack.',
-
-		start: '#focusenergy',
+		desc: 'Punch. Clears Attack drops for the user and active allies and grants one critical-hit stage until switching. The stage does not stack.',
+		shortDesc: 'Punch. Clears team Attack drops and grants one non-stacking crit stage.',
 	},
 	gmaxcuddle: {
 		name: 'G-Max Cuddle',
@@ -2612,8 +2610,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	gmaxfoamburst: {
 		name: 'G-Max Foam Burst',
-		desc: "Power is equal to the base move's Max Move power. If this move is successful, the Speed of each Pokemon on the opposing side is lowered by 2 stages, even if they have a substitute.",
-		shortDesc: 'Base move affects power. Foes: -2 Speed.',
+		desc: 'Lowers all foes\' Speed by 2 stages (3 on Water Surface, 4 on Murkwater Surface). Grants Aqua Ring and removes opposing Reflect and Aurora Veil after damage.',
+		shortDesc: 'Slows foes, grants Aqua Ring and removes opposing Reflect and Aurora Veil.',
 	},
 	gmaxgoldrush: {
 		name: 'G-Max Gold Rush',
@@ -4579,8 +4577,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	nihillight: {
 		name: 'Nihil Light',
-		desc: 'Hits all adjacent foes, ignoring their evasion and defensive stat changes. Fairy-type targets remain immune to this Dragon-type move.',
-		shortDesc: 'Hits adjacent foes; ignores evasion and defensive stat changes.',
+		desc: 'Uses the stronger attacking category. Hits adjacent foes, including Fairy types, ignoring evasion and defensive stages.',
+		shortDesc: 'Adaptive. Hits Fairy types and ignores evasion and defensive stages.',
 	},
 	nobleroar: {
 		name: 'Noble Roar',
@@ -5790,8 +5788,8 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 	},
 	etherealtempest: {
 		name: 'Ethereal Tempest',
-		desc: 'A 100-power Flying-type special move with a 30% chance to paralyze and a 10% chance to flinch the target. It is 1.5x in Volcanic Terrain, Mountain, and Snowy Mountain, and 0.5x in Cave.',
-		shortDesc: '100 BP; 30% paralysis; 10% flinch; field-modified.',
+		desc: 'An 85-power Flying-type special move with a 20% chance to paralyze. It is 1.5x in Volcanic Terrain, Mountain, and Snowy Mountain, and 0.5x in Cave.',
+		shortDesc: '85 BP; 20% paralysis; field-modified.',
 	},
 	mirrorbeam: {
 		name: 'Mirror Beam',
@@ -8072,11 +8070,13 @@ MovesText.voidvolley = {
 	shortDesc: 'Never misses. A foe left at half HP or less cannot heal through the end of next turn.',
 };
 
-import { StoneSignatures, RetiredStoneSignatures } from '../stone-signatures';
+import { StoneSignatures, RetiredStoneSignatures, ExtraStoneSignatures } from '../stone-signatures';
 import { ShogunMoveText } from '../samurott-shogun';
 MovesText.crestingcut = { name: 'Cresting Cut', ...ShogunMoveText.crestingcut };
 MovesText.moonlesscut = { name: 'Moonless Cut', ...ShogunMoveText.moonlesscut };
-for (const { name, desc, shortDesc = desc } of Object.values({ ...StoneSignatures, ...RetiredStoneSignatures })) {
+for (const { name, desc, shortDesc = desc } of [
+	...Object.values({ ...StoneSignatures, ...RetiredStoneSignatures }), ...Object.values(ExtraStoneSignatures),
+]) {
 	MovesText[name.toLowerCase().replace(/[^a-z0-9]/g, '') as ID] = { name, shortDesc, desc };
 }
 

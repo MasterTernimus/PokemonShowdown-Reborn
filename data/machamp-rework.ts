@@ -1,3 +1,4 @@
+import { skipPassiveComponent } from './passive-ability-cleanup';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
 export function installMachampRework(abilities: AbilityDataTable) {
@@ -5,21 +6,24 @@ export function installMachampRework(abilities: AbilityDataTable) {
 		...abilities.guts,
 		name: 'Grit and Glory',
 		num: 12083,
-		shortDesc: 'Guts. Attack KOs against foes restore 1/8 max HP.',
-		desc: 'Attack is 1.5x while statused; burn does not weaken physical attacks. Knocking out an opponent with an attack restores 1/8 max HP.',
+		shortDesc: 'Guts. Halves burn and poison damage. Attack KOs restore 1/8 HP.',
+		desc: 'Attack is 1.5x while statused; burn does not weaken physical attacks. Burn and poison damage are halved. Knocking out an opponent with an attack restores 1/8 max HP.',
+		onDamage(damage, user, source, effect) {
+			if (['brn', 'psn', 'tox'].includes(effect.id)) return this.chainModify(0.5);
+		},
 		onSourceAfterFaint(length, target, source, effect) {
 			if (effect?.effectType === 'Move' && !source.isAlly(target) && source.hp)
 				this.heal((source.baseMaxhp / 8) * length, source);
 		},
 	};
 	abilities.fourthholdguard = {
+		...abilities.innerfocus,
 		name: 'Fourthhold Guard',
 		num: 12084,
 		rating: 4,
 		flags: { breakable: 1 },
-		shortDesc: 'Critical-hit immunity. First foe attack each turn deals 25% less damage.',
-		desc: 'Cannot be critically hit. The first opposing attack to damage its HP each turn deals 25% less damage across all hits. Switching or changing abilities does not refresh this protection.',
-		onCriticalHit: false,
+		shortDesc: 'Inner Focus. First foe attack each turn deals 25% less damage.',
+		desc: 'Prevents flinching and Intimidate. The first opposing attack to damage its HP each turn deals 25% less damage across all hits. Switching or changing abilities does not refresh this protection.',
 		onDamagePriority: 0,
 		onDamage(damage, target, source, move) {
 			if (
@@ -54,17 +58,23 @@ export function installMachampRework(abilities: AbilityDataTable) {
 		name: 'Perfect Form',
 		num: 12085,
 		shortDesc: 'Punches have 1.4x power and ignore positive Defense stages.',
-		desc: 'Punching attacks gain 40% power and ignore the target’s positive Defense stages. Accuracy checks still apply.',
-		onModifyMove(move) {
+		desc: 'Punching attacks gain 40% power and ignore the target’s positive Defense stages. G-Max Chi Strike gains 20% instead of 40%.',
+		onBasePower(power, attacker, defender, move) {
+			if (skipPassiveComponent(this, attacker, 'perfectform')) return;
+			if (move.flags.punch) return this.chainModify(move.id === 'gmaxchistrike' ? 1.2 : 1.4);
+		},
+		onModifyMove(move, user) {
 			if (move.flags.punch) move.ignorePositiveDefensive = true;
+			if (user.volatiles.kiaiready && (move.flags.punch || this.movehasType(move, 'Fighting')) &&
+				move.category !== 'Status' && !move.flags.futuremove) move.willCrit = true;
 		},
 	};
 	abilities.titansknuckles = {
-		...abilities.ironfist,
+		...abilities.innerfocus,
 		name: "Titan's Knuckles",
 		num: 12086,
-		shortDesc: 'Punches gain 40% power and break screens.',
-		desc: 'Punching moves gain 40% power and break Reflect, Light Screen and Aurora Veil before damage.',
+		shortDesc: 'Inner Focus. Punches break screens before damage.',
+		desc: 'Prevents flinching and Intimidate. Punches break Reflect, Light Screen and Aurora Veil before damage.',
 		onModifyMove(move) {
 			if (!move.flags.punch) return;
 			const previous = move.onTryHit;

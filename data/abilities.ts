@@ -4589,6 +4589,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			// Mega Launcher boosts the same pulse and bullet move classes blocked here.
 			const isMegaLauncherBoosted = move.flags['bullet'] || move.flags['pulse'];
 			if (isMegaLauncherBoosted) {
+				if (this.pierceGmaxGuard(pokemon, move, 'Bulletproof')) return;
 				this.add('-immune', pokemon, '[from] ability: Bulletproof');
 				return null;
 			}
@@ -4816,6 +4817,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	conductivity: {
 		onTryHit(target, source, move) {
 			if (target !== source && move.flags['sound']) {
+				if (this.pierceGmaxGuard(target, move, 'Conductivity')) return;
 				this.add('-immune', target, '[from] ability: Conductivity');
 				return null;
 			}
@@ -9286,6 +9288,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onTryHit(target, source, move) {
 			if (skipPassiveComponent(this, target, 'soundproof')) return;
 			if (target !== source && move.flags['sound']) {
+				if (this.pierceGmaxGuard(target, move, 'Echo Fiend')) return;
 				this.add('-immune', target, '[from] ability: Echo Fiend');
 				return null;
 			}
@@ -9340,6 +9343,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			if (target === pokemon && pokemon.getPassives().includes('soundproof')) return;
 			if (!target || !source || !move.flags['sound'] || move.category === 'Status') return;
 			if (source.isAlly(pokemon) && target.isAlly(pokemon) && target !== source) {
+				if (this.pierceGmaxGuard(target, move, 'Echo Fiend')) return;
 				this.add('-immune', target, '[from] ability: Echo Fiend');
 				return null;
 			}
@@ -11123,28 +11127,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 				user.addVolatile(user.m.holyCharge === 2 ? 'sanctuaryready' : 'sanctuarycharge');
 			}
 		},
-		onModifyMove(move, source) {
-			if (move.id !== 'milkdrink' || source.m.holyCowMilkCuredEntry) return;
-			const hpBefore = source.hp;
-			const original = move.onHit;
-			move.onHit = function (target, user, activeMove) {
-				const result =
-					typeof original === 'function' ?
-						original.call(this, target, user, activeMove) :
-						original;
-				if (
-					user === source &&
-					user.hp > hpBefore &&
-					user.status &&
-					user.hasAbility('holycow') &&
-					!user.m.holyCowMilkCuredEntry
-				) {
-					user.m.holyCowMilkCuredEntry = true;
-					this.add('-activate', user, 'ability: Holy Cow');
-					user.cureStatus();
-				}
-				return result;
-			};
+		onSourceHeal(amount, recipient, user, move) {
+			if (amount <= 0 || move?.id !== 'milkdrink' || !user?.hp || !user.isAlly(recipient) ||
+				!recipient.status || user.m.holyCowMilkCuredEntry) return;
+			user.m.holyCowMilkCuredEntry = true;
+			this.add('-activate', user, 'ability: Holy Cow');
+			recipient.cureStatus();
 		},
 		flags: {},
 		name: 'Holy Cow',
@@ -11872,6 +11860,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 					source.trySetStatus('par', target, move);
 				}
 				target.formeChange('cramorant', move);
+				if (target.hp && target.m.gulpRecoveryTurn !== this.turn) {
+					target.m.gulpRecoveryTurn = this.turn;
+					this.heal(target.baseMaxhp / 8, target, target, this.dex.abilities.get('gulpmissile'));
+				}
 			}
 		},
 		// The Dive part of this mechanic is implemented in Dive's `onTryMove` in moves.ts
@@ -15917,13 +15909,23 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	powerconstruct: {
 		onResidualOrder: 29,
 		onResidual(pokemon) {
-			if (pokemon.baseSpecies.baseSpecies !== 'Zygarde' || pokemon.transformed || !pokemon.hp)
-				return;
-			if (pokemon.species.id === 'zygardecomplete' || pokemon.hp > pokemon.maxhp / 2) return;
+			if (!pokemon.hp || pokemon.transformed || !['zygarde10', 'zygarde'].includes(pokemon.species.id)) return;
+			const complete = pokemon.hp * 2 <= pokemon.maxhp;
+			if (!complete && (pokemon.species.id !== 'zygarde10' || pokemon.hp * 4 > pokemon.maxhp * 3)) return;
+			// Check HP once before assembly. A large hit can cross both thresholds.
 			this.add('-activate', pokemon, 'ability: Power Construct');
-			pokemon.formeChange('Zygarde-Complete', this.effect, true);
-			pokemon.canMegaEvo = pokemon.canMegaEvo === false ? false : this.actions.canMegaEvo(pokemon);
+			const next = complete ? 'Zygarde-Complete' : 'Zygarde';
+			if (!pokemon.formeChange(next, this.effect, true, complete ? '0' : '1')) return;
 			pokemon.formeRegression = true;
+			if (!complete) return;
+			clearApprovedNegativeStats(this, pokemon, Object.keys(pokemon.boosts) as BoostID[], 'Power Construct');
+			if (pokemon.canMegaEvo !== false) pokemon.canMegaEvo = this.actions.canMegaEvo(pokemon);
+		},
+		onDragOutPriority: 1,
+		onDragOut(pokemon) {
+			if (pokemon.species.id !== 'zygardecomplete') return;
+			this.add('-activate', pokemon, 'ability: Power Construct');
+			return null;
 		},
 		flags: {
 			failroleplay: 1,
@@ -18617,6 +18619,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onTryHit(target, source, move) {
 			if (skipPassiveComponent(this, target, 'soundproof')) return;
 			if (target !== source && move.flags['sound']) {
+				if (this.pierceGmaxGuard(target, move, 'Soundproof')) return;
 				this.add('-immune', target, '[from] ability: Soundproof');
 				return null;
 			}
@@ -20450,6 +20453,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	},
 	swiftswim: {
 		onModifySpe(spe, pokemon) {
+			if (skipPassiveComponent(this, pokemon, 'swiftswim')) return;
 			if (
 				['raindance', 'primordialsea'].includes(pokemon.effectiveWeather()) ||
 				this.field.isTerrain('watersurfaceterrain') ||
@@ -22485,6 +22489,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onTryHit(target, source, move) {
 			if (target !== source && move.flags['wind']) {
+				if (this.pierceGmaxGuard(target, move, 'Wind Power')) return;
 				if (!this.boost({ spa: 1 }, target, target)) {
 					this.add('-immune', target, '[from] ability: Wind Power');
 				}
@@ -22521,6 +22526,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onTryHit(target, source, move) {
 			if (target !== source && move.flags['wind']) {
+				if (this.pierceGmaxGuard(target, move, 'Wind Rider')) return;
 				if (!this.boost({ atk: 1 }, target, target)) {
 					this.add('-immune', target, '[from] ability: Wind Rider');
 				}
@@ -23423,7 +23429,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	rebornflower: {
 		onStart(pokemon) {
 			if (pokemon.species.baseSpecies === 'Florges' && pokemon.species.id !== 'florgesreborn') {
-				pokemon.formeChange('Florges-Reborn', this.effect, true);
+				pokemon.formeChange('Florges-Reborn', this.effect, true, 'S');
 			}
 		},
 		onAnyTryHeal(damage, target, source, effect) {
@@ -24375,16 +24381,26 @@ Abilities.immutable = {
 	name: 'Immutable',
 	num: 33991,
 	rating: 4,
-	shortDesc: 'Clear Body. Ignores Defense and Sp. Def boosts. Takes 25% less attack damage at neutral stages.',
-	desc: 'Clear Body blocks stat drops from other Pokémon. Attacks ignore positive Defense and Sp. Def stages. ' +
-		'Takes 25% less attack damage while all seven stat stages are at zero. Even self-inflicted drops disable this protection until all stages return to zero. Divine Favor and Immutable bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
+	shortDesc: 'Clear Body. At neutral stages, take 25% less damage and block critical hits and forced switches.',
+	desc: 'Clear Body. Attacks ignore Defense and Sp. Def boosts. While all seven stat stages are zero, take 25% less attack damage and block critical hits and forced switches. ' +
+		'Any stat change, even a self-inflicted drop, disables these protections until all stages return to zero. Divine Favor and Hollow Hero bypass the damage reduction and vice versa. ' +
+		'In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
 	onModifyMove(move) {
 		if (move.category !== 'Status') move.ignorePositiveDefensive = true;
 	},
 	onSourceModifyDamage(damage, source, target) {
-		if (!source.hasAbilityOrPassive('divinefavor') && Object.values(target.boosts).every(stage => stage === 0)) {
+		if (!source.hasAbilityOrPassive(['divinefavor', 'hollowhero']) && target.hasNeutralStages()) {
 			return this.chainModify(0.75);
 		}
+	},
+	onCriticalHit(holder) {
+		if (holder.hasNeutralStages()) return false;
+	},
+	onDragOutPriority: 1,
+	onDragOut(holder) {
+		if (!holder.hasNeutralStages()) return;
+		this.add('-activate', holder, 'ability: Immutable');
+		return null;
 	},
 };
 Abilities.closedcircuit = {
@@ -25147,7 +25163,8 @@ Abilities.garlandgift = {
 			return;
 		source.addVolatile('garlandgiftspent', source, this.effect);
 		target.removeVolatile('confusion');
-		clearApprovedNegativeStats(this, target, ['accuracy'], 'Garland Gift');
+		target.cureStatus();
+		clearApprovedNegativeStats(this, target, Object.keys(target.boosts) as BoostID[], 'Garland Gift');
 	},
 	name: 'Garland Gift',
 	rating: 4,
@@ -25160,12 +25177,12 @@ Abilities.riotstance = {
 		if (
 			source.volatiles['riotstancecharge'] &&
 			move.category !== 'Status' &&
-			this.movehasType(move, 'Dark')
+			this.movehasType(move, ['Dark', 'Normal'])
 		)
 			return priority + 1;
 	},
 	onTryMove(source, target, move) {
-		if (move.category !== 'Status' && this.movehasType(move, 'Dark'))
+		if (move.category !== 'Status' && this.movehasType(move, ['Dark', 'Normal']))
 			source.removeVolatile('riotstancecharge');
 	},
 	name: 'Riot Stance',
@@ -26009,6 +26026,7 @@ Abilities.crystalward = {
 			!move.flags.bullet
 		)
 			return;
+		if (this.pierceGmaxGuard(target, move, 'Crystal Ward')) return;
 		this.add('-immune', target, '[from] passive: Crystal Ward');
 		this.add(
 			'-message',
@@ -26053,6 +26071,7 @@ Abilities.rimeboundspirit = {
 	onTryHit(target, source, move) {
 		if (skipPassiveComponent(this, target, 'rimeboundspirit')) return;
 		if (move.flags.wind) {
+			if (this.pierceGmaxGuard(target, move, 'Rimebound Spirit')) return;
 			this.add('-immune', target, '[from] passive: Rimebound Spirit');
 			return null;
 		}
@@ -26637,8 +26656,10 @@ installCombatSequences(Abilities, NovemberFinalDescriptions);
 // Temporal Shift now has its Misaligned Stars hooks; inherit the whole package.
 composeSelectedAbility(Abilities, 'voidcraft', ['temporalshift', 'shadowshield']);
 Abilities.voidcraft.queueTemporalHex = Abilities.temporalshift.queueTemporalHex;
-Abilities.voidcraft.onModifyMove = function (move) {
-	if (move.category !== 'Status' && this.movehasType(move, 'Fairy')) move.forceSTAB = true;
+Abilities.voidcraft.onModifyMove = function (move, user) {
+	const aevian = this.dex.species.get(user.set.species).id === 'mismagiusaevian';
+	if (aevian && move.name === 'Witch Moon') move.type = 'Grass';
+	if (move.category !== 'Status' && this.movehasType(move, aevian ? 'Grass' : 'Fairy')) move.forceSTAB = true;
 };
 
 import { installLightPinsir } from './malignant-light-pinsir';
@@ -26837,11 +26858,14 @@ Abilities.petalrhythm = {
 	},
 };
 Abilities.splintershell = {
+	...Abilities.shellarmor,
 	...Abilities.aftermath,
 	name: 'Splinter Shell',
 	num: 32600,
-	rating: 3,
-	onCriticalHit: false,
+	rating: 4,
+	onModifyMove(move) {
+		if (move.id === 'rapidspin') move.ignoreImmunity = true;
+	},
 };
 Abilities.ballastplating = {
 	name: 'Ballast Plating',
@@ -27141,6 +27165,9 @@ installSpiritContracts(Abilities);
 
 import { archbishopAbilities, addArchbishopText } from './archbishop-abilities';
 Object.assign(Abilities, archbishopAbilities);
+for (const [id, base] of [['memoryfeast', 'gluttony'], ['sharedanguish', 'synchronize'], ['mutableflesh', 'stickyhold']] as const) {
+	Abilities[id] = { ...Abilities[base], ...Abilities[id] };
+}
 composeSelectedAbility(Abilities, 'silentreprisal', AbilityComponents.silentreprisal, true);
 // Majesty implements the stronger mist itself. Keep both entry and damage callbacks
 // without also applying the base version's aura, healing or faint multipliers.
@@ -27158,12 +27185,45 @@ Abilities.bewitchingmajesty = {
 };
 Abilities.prismscale = { ...Abilities.mutableflesh, ...Abilities.prismscale };
 Abilities.mimecraft = { ...Abilities.technician, ...Abilities.mimecraft };
-Abilities.holycow = { ...Abilities.thickfat, ...Abilities.holycow };
+Abilities.holycow = { ...Abilities.aromaveil, ...Abilities.holycow };
+Abilities.moomoomagic = {
+	...Abilities.sapsipper, ...Abilities.scrappy,
+	name: 'Moomoo Magic', num: 36629, rating: 4,
+	shortDesc: 'Sap Sipper + Scrappy. Milk Drink can heal the user or an adjacent ally.',
+	desc: 'Sap Sipper and Scrappy. Milk Drink restores half the maximum HP of the user or a chosen adjacent ally.',
+};
+Abilities.dairyduty = {
+	...Abilities.thickfat, name: 'Dairy Duty', num: 36630, rating: 4,
+	shortDesc: 'Thick Fat. When Milk Drink heals, the other active teammates recover 1/8 HP.',
+	desc: 'Thick Fat halves Fire and Ice damage and prevents hail damage. When Milk Drink restores HP, all other active teammates, including the user if it healed an ally, recover 1/8 max HP.',
+	onSourceHeal(amount, recipient, user, move) {
+		if (amount <= 0 || move?.id !== 'milkdrink' || !user?.hp || !user.isAlly(recipient)) return;
+		for (const ally of user.alliesAndSelf()) {
+			if (ally !== recipient && ally.hp) this.heal(ally.baseMaxhp / 8, ally, user, this.effect);
+		}
+	},
+};
+Abilities.barnstormer = {
+	...Abilities.rockhead, name: 'Barnstormer', num: 36631, rating: 4,
+	shortDesc: 'Rock Head. Normal attacks gain 30% power.',
+	desc: 'Rock Head prevents recoil from attacks such as Double-Edge. Normal attacks gain 30% power.',
+	onBasePower(power, user, target, move) {
+		if (this.movehasType(move, 'Normal')) return this.chainModify(1.3);
+	},
+};
+Abilities.pastureguard = {
+	...Abilities.stamina, name: 'Pasture Guard', num: 36632, rating: 4,
+	shortDesc: 'Stamina. Body Press gains STAB.',
+	desc: 'The first enemy hit each turn raises Defense by 1 and restores 1/16 HP. Body Press gains same-type attack bonus.',
+	onModifyMove(move) {
+		if (move.id === 'bodypress') move.forceSTAB = true;
+	},
+};
 composeSelectedAbility(Abilities, 'royalscales', AbilityComponents.royalscales, true);
 
 const burn = Abilities.corrosiveburn;
 Abilities.corrosiveburn = {
-	...burn,
+	...Abilities.limber, ...burn,
 	onAfterDamageApplied: Abilities.mutableflesh.onAfterDamageApplied,
 	onSourceModifyDamage: Abilities.mutableflesh.onSourceModifyDamage,
 	onAnyAfterAttackResolved(source, target, move) {
@@ -27212,3 +27272,74 @@ for (const [id, text] of Object.entries(reviewText)) Object.assign(Abilities[id 
 
 import { installSpecialists } from './field-specialists';
 installSpecialists(Abilities);
+
+import { rosterSpecialties, specialtyText } from './roster-specialties';
+Object.assign(Abilities, rosterSpecialties);
+Abilities.berrycask = { ...Abilities.gluttony, ...Abilities.berrycask };
+
+// Regional Guards keep the original trait and share Leek Guard's Eviolite rule.
+Abilities.reefguard = { ...Abilities.naturalrecovery, ...specialtyText.reefguard, num: 36509 };
+Abilities.trailguard = { ...Abilities.gluttony, ...specialtyText.trailguard, num: 36510 };
+Abilities.vigorguard = { ...Abilities.vitalspirit, name: 'Vigor Guard', num: 36511 };
+for (const guard of [Abilities.reefguard, Abilities.trailguard, Abilities.vigorguard]) {
+	guard.onModifyDefPriority = Abilities.leekguard.onModifyDefPriority;
+	guard.onModifySpDPriority = Abilities.leekguard.onModifySpDPriority;
+	guard.onModifyDef = Abilities.leekguard.onModifyDef;
+	guard.onModifySpD = Abilities.leekguard.onModifySpD;
+}
+
+import { installRefresh } from './roster-refresh';
+installRefresh(Abilities);
+
+Abilities.secondpour = { ...Abilities.naturalcure, name: 'Second Pour', num: 36599, rating: 3.5 };
+const pendulumPower = Abilities.pendulumswing.onBasePower;
+Abilities.pendulumswing.onBasePower = function (power, source, target, move) {
+	const result = pendulumPower?.call(this, power, source, target, move);
+	if (!source.isAlly(target) && (target.volatiles['disable'] || target.status === 'slp') && move.category !== 'Status') {
+		this.chainModify(1.25);
+	}
+	return result;
+};
+
+import { installIslandAbilities } from './island-jewels';
+installIslandAbilities(Abilities);
+
+import { installShellAndFang } from './shell-and-fang';
+installShellAndFang(Abilities);
+
+Abilities.broodkeeper = {
+	...Abilities.owntempo, ...Abilities.aromaveil, name: 'Brood Keeper', num: 36633, rating: 4,
+	shortDesc: 'Own Tempo + Aroma Veil. Protects the team from Taunt, Encore and similar effects.',
+	desc: 'Own Tempo blocks confusion and Intimidate. Aroma Veil protects the user and its allies from Taunt, Encore, Disable, Heal Block, Torment and infatuation.',
+};
+Abilities.astralorb = {
+	...Abilities.telepathy, name: 'Astral Orb', num: 36634, rating: 4,
+	shortDesc: 'Telepathy. Bug and Psychic attacks gain 30% power during Trick Room.',
+	desc: 'Avoids allied attacks. Doubles Speed on Psychic Terrain or Psychic Aura. Bug and Psychic attacks gain 30% power in Trick Room.',
+	onBasePower(power, user, target, move) {
+		if (this.field.getPseudoWeather('trickroom') && this.movehasType(move, ['Bug', 'Psychic'])) {
+			return this.chainModify(1.3);
+		}
+	},
+};
+Abilities.palereef = {
+	...Abilities.waterabsorb, name: 'Pale Reef', num: 36635, rating: 4,
+	shortDesc: 'Water Absorb. The first foe to deal contact damage each turn loses 1 Speed stage.',
+	desc: 'Water attacks restore 1/4 maximum HP instead of dealing damage. Once per turn, taking contact damage from a foe lowers its Speed by 1.',
+	onDamagingHit(damage, user, foe, move) {
+		if (!damage || user.isAlly(foe) || user.m.reefTurn === this.turn ||
+			!this.checkMoveMakesContact(move, foe, user)) return;
+		user.m.reefTurn = this.turn;
+		this.boost({ spe: -1 }, foe, user, this.effect);
+	},
+};
+Abilities.twinscoops = {
+	...Abilities.competitive, name: 'Twin Scoops', num: 36636, rating: 4,
+	shortDesc: 'Competitive. First damaging Ice hit each entry sets Mist for five turns.',
+	desc: 'Competitive raises Sp. Atk by 2 when a foe lowers a stat. The first Ice attack to damage a foe each entry sets Mist, protecting the team from opposing stat drops for five turns.',
+	onSourceDamagingHit(damage, target, source, move) {
+		if (!damage || source.isAlly(target) || this.effectState.served || !this.movehasType(move, 'Ice')) return;
+		this.effectState.served = true;
+		source.side.addSideCondition('mist', source, this.effect);
+	},
+};

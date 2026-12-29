@@ -1,4 +1,5 @@
 export const Aliases: import('../sim/dex').AliasesTable = {
+	spinyhide: 'Quill Guard',
 	umbreonmega: 'Umbreon-Perfect',
 	divinemockery: 'Sevenfold Grip',
 	wreckingball: 'Shatterguard',

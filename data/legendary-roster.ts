@@ -1,12 +1,9 @@
 export const legendaryPassiveGroups: Record<string, string[]> = {
 	oblivious: ['dialga', 'dialgaorigin'],
+	aurabreak: ['zygarde', 'zygarde10', 'zygardecomplete', 'zygardemega'],
 	suctioncups: [
 		'palkia',
 		'palkiaorigin',
-		'zygarde',
-		'zygarde10',
-		'zygardecomplete',
-		'zygardemega',
 		'tinglu',
 	],
 	infiltrator: ['giratina', 'giratinaorigin', 'marshadow'],
@@ -117,7 +114,7 @@ export const legendarySlots = {
 	hoopa: { 0: 'Infiltrator', 1: 'Ring Trick', S: 'Rift Herald' },
 	hoopaunbound: { 0: 'Infiltrator', 1: 'Ring Trick' },
 	volcanion: { 0: 'Water Absorb', 1: 'Flame Body', H: 'Boiler Vent' },
-	typenull: { 0: 'Hyper Cutter', 1: 'Steadfast', H: 'Rattled' },
+	typenull: { 0: 'Hyper Cutter', 1: 'Steadfast', H: 'Unbound Crown' },
 	marshadow: { 0: 'Technician', 1: 'Shadow Step' },
 	zeraora: { 0: 'Volt Absorb', 1: 'Hyper Cutter', H: 'Scrappy' },
 	kubfu: { 0: 'Inner Focus', 1: 'Hyper Cutter', H: 'Iron Fist' },

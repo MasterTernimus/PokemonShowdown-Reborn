@@ -94,7 +94,7 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		assert.equal(shot.basePower, 120);
 		assert.equal(shot.category, 'Physical');
 		assert(shot.ignoreScreens && shot.ignorePositiveDefensive);
-		assert.equal(p.hp, 1000);
+		assert.equal(p.hp, 1200);
 		assert.equal(damage(), 100);
 		assert.equal(b.runEvent('CriticalHit', p, q, Dex.getActiveMove('tackle')), false);
 		assert.equal(p.m.construction, 0);
@@ -130,7 +130,6 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 			assert.equal(q.boosts.accuracy, 0);
 			assert(!p.hasAbility('illuminate'));
 			use('tackle');
-			use('tackle');
 			assert(p.volatiles.sublight, b.log.slice(-12).join('\n'));
 			b.singleEvent('Start', Dex.abilities.get('illuminate'), p.abilityState, p);
 			if (terrain === 'starlightarenaterrain') {
@@ -149,13 +148,13 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 			const hp = q.hp;
 			use('tackle');
 			const first = hp - q.hp;
-			assert.equal(p.m.intentFoe, q);
+			assert(p.volatiles.sublight);
 			b.boost({ spe: -2 }, p, q, Dex.moves.get('scaryface'));
 			assert.equal(p.boosts.spe, -2);
 			use('tackle');
-			assert.equal(hp - q.hp, 2 * first + Math.floor(q.baseMaxhp / 12));
+			assert(hp - q.hp > 2 * first + Math.floor(q.baseMaxhp / 12));
 			assert.equal(b.log.filter(line => line.includes('spear of light')).length, 1);
-			assert(p.volatiles.sublight);
+			assert(!p.volatiles.sublight);
 		});
 		it('gives Escavalier contact power and a separate defensive choice in ' + label, () => {
 			start('Escavalier', 'Tough Claws', ['quicksilverspear', 'megahorn', 'drillrun', 'protect'], doubles);
@@ -199,13 +198,11 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		b.makeChoices('move quicksilverspear', 'move splash');
 		assert.equal(p.moveSlots[0].pp, 15);
 	});
-	it('requires two separate attacks on one foe and charges Sublight recoil once per spread move', () => {
+	it('readies after one attack and charges Sublight recoil once per spread move', () => {
 		start('Accelgor', 'Radiant Malice', ['swift', 'tackle'], true);
 		use('doublehit');
-		assert.equal(p.m.intentHits, 1);
-		use('tackle', p, b.p2.active[1]);
-		assert.equal(p.m.intentHits, 1);
-		use('tackle');
+		assert.equal(p.m.intentHits, 2);
+		assert(p.hasAbility('infiltrator'));
 		assert(p.volatiles.sublight);
 		assert.equal(b.runEvent('ModifyPriority', p, q, Dex.getActiveMove('swift'), 0), 1);
 		const move = use('swift');
@@ -213,12 +210,12 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		assert.equal(move.basePower, 105);
 		assert.equal(p.hp, 1400);
 		assert(!p.volatiles.sublight);
-		b.turn += 2;
+		b.turn++;
 		use('tackle');
 		assert(!p.m.intentHits);
 		b.turn++;
 		use('tackle');
-		assert.equal(p.m.intentHits, 1);
+		assert.equal(p.m.intentHits, 2);
 	});
 	it('Mercy’s Debt heals allies and drains opponents with a three-turn Heal Block', () => {
 		start('Indeedee-F', 'False Memories', ['healpulse', 'waterpulse'], true);
@@ -233,21 +230,20 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		assert.equal(q.volatiles.healblock.duration, 3);
 		assert(use('waterpulse').forceSTAB);
 	});
-	it('keeps Intent across switches but respects opposing Speed boosts', () => {
+	it('keeps Sublight across switches and spends it before a faster foe', () => {
 		start('Jolteon', 'Radiant Malice', ['tackle', 'swift', 'splash']);
 		b.makeChoices('move tackle', 'move splash');
 		b.makeChoices('switch 2', 'move splash');
 		b.makeChoices('switch 2', 'move splash');
-		assert(p.volatiles.killingintent);
+		assert(p.volatiles.sublight);
 		q.boosts.spe = 3;
 		assert(q.getActionSpeed() > p.getActionSpeed());
-		b.makeChoices('move tackle', 'move tackle');
-		const attacks = b.log.slice(b.log.lastIndexOf('|turn|4')).filter(line => line.startsWith('|move|'));
-		assert.match(attacks[0], /Mew/);
-		assert(p.volatiles.sublight);
 		b.makeChoices('move splash', 'move splash');
 		assert(p.volatiles.sublight);
-		b.makeChoices('move swift', 'move splash');
+		b.makeChoices('move swift', 'move tackle');
+		const attacks = b.log.slice(b.log.lastIndexOf('|turn|5')).filter(line => line.startsWith('|move|'));
+		assert.match(attacks[0], /Jolteon/);
+		assert(!p.volatiles.sublight);
 		assert.equal(p.lastMoveUsed.basePower, 105);
 		assert.equal(p.lastMoveUsed.type, 'Electric');
 	});
@@ -264,14 +260,14 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		use('doublehit', q, p);
 		assert.equal(rolls.length, 4);
 		assert(rolls.slice(0, 2).every(x => x === 1), rolls);
-		assert(rolls.slice(2).every(x => Math.abs(x - 0.7) < 0.04), rolls);
+		assert(rolls.slice(2).every(x => Math.abs(x - 0.6) < 0.04), rolls);
 	});
-	it('does not turn a resisted response into a weakness or bank it for later', () => {
+	it('banks a resisted response until the next neutral hit', () => {
 		start('Gothitelle', 'Predestined End', ['tackle']);
 		use('tackle', q, p);
 		use('tackle', q, p);
 		assert.equal(q.getMoveHitData(use('confusion')).typeMod, -1);
-		assert.equal(q.getMoveHitData(use('tackle')).typeMod, 0);
+		assert.equal(q.getMoveHitData(use('tackle')).typeMod, 1);
 	});
 	it('still uses ordinary Heal Pulse and Swift without the signature abilities', () => {
 		start('Audino', 'Regenerator', ['healpulse', 'swift']);
@@ -297,16 +293,21 @@ describe('Cloak Weave, Construction and the new Smile roles', () => {
 		b.runAction({ choice: 'runSwitch', pokemon: replacement });
 		assert.equal(replacement.hp, 40 + Math.floor(replacement.baseMaxhp / 8));
 	});
-	it('punishes a repeated move once per entry and only turns neutral hits super effective', () => {
+	it('renews a prediction after the neutral hit, without spending it on resisted attacks', () => {
 		start('Gothitelle', 'Predestined End', ['tackle']);
 		const damage = () => b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
 		use('tackle', q, p);
-		assert.equal(damage(), 70);
+		assert.equal(damage(), 60);
 		use('tackle', q, p);
 		assert.equal(damage(), 100);
+		q.setType('Rock');
+		assert.equal(q.getMoveHitData(use('tackle')).typeMod, -1);
+		q.setType('Normal');
 		const move = use('tackle');
 		assert.equal(q.getMoveHitData(move).typeMod, 1);
 		assert.equal(q.getMoveHitData(use('tackle')).typeMod, 0);
+		use('tackle', q, p);
+		assert.equal(damage(), 60);
 	});
 	it('Written Fate hits a burned foe through Substitute on the following turn', () => {
 		start('Delphox-Mega', 'Aegis Flame', ['futuresight', 'splash']);

@@ -3,7 +3,7 @@ const assert = require('assert').strict;
 const common = require('../../common');
 describe('Machamp G-Max ability', () => {
 	for (const species of ['Machamp', 'Machamp-Alt']) {
-		for (const ability of ['Grit and Glory', 'Fourthhold Guard', 'Perfect Form']) {
+		for (const ability of ['Grit and Glory', 'Fourthhold Guard', 'No Guard']) {
 			it(`${species} gains Titan's Knuckles from ${ability}`, () => {
 				const battle = common.createBattle({ formatid: 'gen9mistyfieldadrienn' }, [
 					[{ species, ability, gigantamax: true, moves: ['splash'] }],

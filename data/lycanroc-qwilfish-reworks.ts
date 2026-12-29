@@ -66,23 +66,23 @@ export function installLycanrocQwilfishReworks(abilities: AbilityDataTable) {
 			'First foe attack each turn deals 35% less damage. Counter answers either category and heals 25% HP.',
 		desc: "The first opposing attack to damage its HP each turn deals 35% less damage across all hits. Counter answers physical or special attacks. Once per turn, Counter hitting a foe or its Substitute heals 25% max HP. Switching or ability changes do not reset either allowance; blocked healing spends that turn's heal.",
 	});
-	abilities.spinyhide = {
-		name: 'Spiny Hide',
+	abilities.quillguard = {
+		name: 'Quill Guard',
 		num: 12067,
 		rating: 4,
 		flags: {},
-		shortDesc: 'Defense and Sp. Def are 20% higher. Rough Skin + Poison Point.',
-		desc: "Defense and Sp. Def are 20% higher. Contact attackers lose 1/8 max HP and have a 30% chance to be poisoned, or 60% on Wasteland. Rough Skin's Thorn Tempered exception and normal contact protections apply.",
+		shortDesc: 'Defense and Sp. Def are 50% higher. Rough Skin + Poison Point.',
+		desc: "Defense and Sp. Def are 50% higher without stacking with Eviolite. Contact attackers lose 1/8 max HP and have a 30% chance to be poisoned, or 60% on Wasteland. Rough Skin's Thorn Tempered exception and normal contact protections apply.",
 	};
-	composeSelectedAbility(abilities, 'spinyhide', ['roughskin', 'poisonpoint']);
-	abilities.spinyhide.onModifyDefPriority = 6;
-	abilities.spinyhide.onModifySpDPriority = 6;
-	abilities.spinyhide.onModifyDef = abilities.spinyhide.onModifySpD = function (stat, pokemon) {
+	composeSelectedAbility(abilities, 'quillguard', ['roughskin', 'poisonpoint']);
+	abilities.quillguard.onModifyDefPriority = 6;
+	abilities.quillguard.onModifySpDPriority = 6;
+	abilities.quillguard.onModifyDef = abilities.quillguard.onModifySpD = function (stat, pokemon) {
 		if (
-			(!this.effectState.speciesPassive && pokemon.getPassives().includes('spinyhide')) ||
-			this.suppressingAbility(pokemon, this.dex.abilities.get('spinyhide'))
+			(!this.effectState.speciesPassive && pokemon.getPassives().includes('quillguard')) ||
+			this.suppressingAbility(pokemon, this.dex.abilities.get('quillguard'))
 		)
 			return;
-		return this.chainModify(1.2);
+		if (!(pokemon.baseSpecies.nfe && pokemon.hasItem('eviolite'))) return this.chainModify(1.5);
 	};
 }

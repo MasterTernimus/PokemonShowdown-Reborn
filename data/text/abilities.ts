@@ -131,9 +131,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	riotstance: {
 		name: 'Riot Stance',
-		desc: 'Full Defiant. Once per entry, successfully blocking an opposing damaging attack with Obstruct stores one charge. Its next damaging Dark move gains +1 priority and consumes the charge when actually attempted, not during priority previews. Switching clears the charge; subsequent blocks cannot rearm it that entry. Sucker Punch still requires its usual success condition.',
+		desc: 'Defiant. Once per turn, blocking a damaging move from a foe with Obstruct heals 1/6 HP and readies +1 priority for the next Dark or Normal attack. Charges do not stack and clear on switching.',
 		shortDesc:
-			'Defiant; first damaging Obstruct block each entry grants +1 priority to its next damaging Dark move.',
+			'Defiant. Obstruct heals 1/6 HP on a damaging block and readies +1 priority for a Dark or Normal attack.',
 	},
 	mudmeditation: {
 		name: 'Mud Meditation',
@@ -5595,6 +5595,7 @@ import { GarchompPoiseDescriptions } from '../garchomp-poise-approved';
 for (const [id, text] of Object.entries(GarchompPoiseDescriptions)) AbilitiesText[id as ID] = text;
 
 AbilitiesText.gulpmissile.desc = (AbilitiesText.gulpmissile.desc || '') +
+	' Firing a projectile heals a surviving Cramorant by 1/8 max HP once per turn.' +
 	' Species passive on all three Cramorant forms, replacing Gluttony; works independently of the selected ability and preserves it through loading and discharge. Water Surface/Underwater force Gulping on entry or terrain change; Electric/Factory/Short-Circuit make Surf load Gorging. Underwater projectile damage is quarter target max HP multiplied by ordinary Water effectiveness (zero if Water-immune); other fields keep the ordinary quarter-HP projectile.';
 
 import { CramorantGoodraKommoDescriptions } from '../cramorant-goodra-kommo-approved';
@@ -6213,3 +6214,24 @@ Object.assign(AbilitiesText, reviewText);
 
 import { specialistText } from '../field-specialists';
 Object.assign(AbilitiesText, specialistText);
+
+import { specialtyText } from '../roster-specialties';
+Object.assign(AbilitiesText, specialtyText);
+
+import { refreshText } from '../roster-refresh';
+Object.assign(AbilitiesText, refreshText);
+
+AbilitiesText.secondpour = {
+	name: 'Second Pour', shortDesc: 'Natural Cure. Teatime also heals your active side by 25%, even without Berries.',
+	desc: 'Switching out cures status. Teatime heals the user and its active allies by 1/4 max HP before all active Pok\u00e9mon eat their Berries.',
+};
+AbilitiesText.pendulumswing.shortDesc = AbilitiesText.pendulumswing.desc =
+	'Insomnia. Attacks cannot miss and deal 25% more damage to sleeping or Disabled foes.';
+
+import { islandText } from '../island-jewels';
+Object.assign(AbilitiesText, islandText);
+AbilitiesText.voltabsorb.desc = (AbilitiesText.voltabsorb.desc || AbilitiesText.voltabsorb.shortDesc || '') +
+	' Mega Zeraora also clears its Speed drops when absorbing an Electric move.';
+
+import { shellAndFangText } from '../shell-and-fang';
+Object.assign(AbilitiesText, shellAndFangText);

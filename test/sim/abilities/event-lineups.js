@@ -110,10 +110,10 @@ describe('Event lineup interactions', () => {
 		assert.equal(battle.runEvent('BasePower', user, foe, Dex.getActiveMove('bite'), 60), 60);
 	});
 
-	it('Granbull keeps Rattled and all its previous choices', () => {
+	it('Granbull keeps Rattled alongside Guts and Ego Breaker', () => {
 		const bull = Dex.species.get('granbull');
 		assert.deepEqual(bull.passives, ['rattled']);
-		assert.deepEqual(bull.abilities, { 0: 'Loyal Guard', 1: 'Cornered Instinct', H: 'Strong Jaw' });
+		assert.deepEqual(bull.abilities, { 0: 'Loyal Guard', 1: 'Guts', H: 'Ego Breaker', S: 'Broken Sanctuary' });
 	});
 
 	for (const [species, ability] of [['Greedent', 'Cheek Pouch'], ['Raticate-Alola', 'Night Hoard']]) {
@@ -127,7 +127,7 @@ describe('Event lineup interactions', () => {
 			const before = user.hp;
 			battle.runEvent('Update', user);
 			assert.equal(user.item, '');
-			assert.equal(user.boosts.atk, 1);
+			assert.equal(user.boosts.atk, species === 'Raticate-Alola' ? 2 : 1);
 			assert(user.hp > before);
 		});
 	}
