@@ -655,7 +655,7 @@ exports.passives = expected =>
 		gastrodonaevian: ['stickyhold'],
 		gastrodoneastaevian: ['stickyhold'],
 		mismagiusaevian: ['owntempo'],
-		chandelureaevian: ['static'],
+		chandelureaevian: ['illuminate'],
 		volcaronaaevian: ['bigpecks'],
 		golisopodaevian: ['heatproof'],
 		golisopodaevianmega: ['heatproof'],

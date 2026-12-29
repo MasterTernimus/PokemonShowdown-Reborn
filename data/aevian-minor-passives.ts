@@ -14,7 +14,7 @@ export const AevianMinorPassives: { [id: string]: string } = {
 	"gastrodonaevian": "stickyhold",
 	"gastrodoneastaevian": "stickyhold",
 	"mismagiusaevian": "levitate",
-	"chandelureaevian": "static",
+	"chandelureaevian": "illuminate",
 	"volcaronaaevian": "bigpecks",
 	"golisopodaevian": "heatproof",
 	"golisopodaevianmega": "heatproof",

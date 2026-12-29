@@ -578,6 +578,7 @@ AbilityComponents.freshplumage = ['naturalcure', 'windrider'];
 
 AbilityComponents.pulsefiltration = ['waterabsorb', 'liquidooze'];
 
+AbilityComponents.voltsiphon = ['voltabsorb'];
 AbilityComponents.soulsiphon = ['flashfire'];
 
 AbilityComponents.conquerorswill = ['unnerve'];

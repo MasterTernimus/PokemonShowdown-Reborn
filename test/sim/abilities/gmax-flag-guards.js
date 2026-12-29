@@ -29,6 +29,24 @@ describe('G-Max flag guards, family signatures and Ice revisions', () => {
 		b.clearActiveMove();
 		return before - target.hp;
 	}
+	it('Volt Siphon drains across foes, blocks recovery and weakens one paralyzed foe per turn', () => {
+		start('No Ability', 'Chandelure-Aevian', 'Volt Siphon', 'No Ability');
+		const other = b.p2.active[1];
+		q.setStatus('par');
+		other.setStatus('par');
+		p.hp = 500;
+		const loss = hit('shadowball', q, { secondaries: null });
+		assert.equal(p.hp, 500 + Math.floor(loss / 3));
+		assert.equal(q.boosts.spd, -1);
+		assert(q.volatiles.soulsiphonblock);
+		assert(b.log.some(line => line.includes('[from] ability: Volt Siphon')));
+		hit('shadowball', other, { secondaries: null });
+		assert.equal(other.boosts.spd, 0);
+		hit('thunderbolt', other, { basePower: 1500 });
+		assert.equal(p.hp, 900);
+		b.actions.useMove('thunderbolt', q, { target: p });
+		assert.equal(p.hp, 1500);
+	});
 	it('retains the attack families in active G-Max moves', () => {
 		for (const id of ['drumsolo', 'stunshock', 'flareshock', 'resonance', 'echoresonance']) {
 			const move = Dex.getActiveMove('gmax' + id);

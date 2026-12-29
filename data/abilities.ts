@@ -486,6 +486,70 @@ function flareStep(this: Battle, damage: number, target: Pokemon, source: Pokemo
 	removeSpikesLayer(this, source.side);
 }
 
+function siphonHooks(electric: boolean): Pick<import('../sim/dex-abilities').AbilityData,
+	'onAnyAfterDamageApplied' | 'onTryHealPriority' | 'onTryHeal'> {
+	return {
+		onAnyAfterDamageApplied(damage, target, source, effect) {
+			if (!electric) Abilities.soulpyre.onAnyAfterDamageApplied?.call(this, damage, target, source, effect);
+			const holder = this.effectState.target;
+			if (
+				source !== holder ||
+				!source.hp ||
+				!source.isActive ||
+				source.isAlly(target) ||
+				damage <= 0 ||
+				effect.effectType !== 'Move'
+			)
+				return;
+			const move = effect;
+			if (
+				move.category === 'Status' ||
+				move.flags['futuremove'] ||
+				!this.movehasType(move, [electric ? 'Electric' : 'Fire', 'Ghost'])
+			)
+				return;
+			if (target.hp)
+				target.addVolatile('soulsiphonblock', source, this.dex.abilities.get(electric ? 'voltsiphon' : 'soulsiphon'));
+			if (electric && target.hp && target.status === 'par' && this.movehasType(move, ['Ghost']) &&
+				source.m.voltSiphonTurn !== this.turn) {
+				source.m.voltSiphonTurn = this.turn;
+				this.boost({ spd: -1 }, target, source, this.dex.abilities.get('voltsiphon'));
+			}
+			if (move.drain) return;
+			if (source.m.soulSiphonTurn !== this.turn) {
+				source.m.soulSiphonTurn = this.turn;
+				source.m.soulSiphonDamage = 0;
+				source.m.soulSiphonHealed = 0;
+			}
+			const before = Math.floor(source.m.soulSiphonDamage / 3);
+			source.m.soulSiphonDamage += damage;
+			const amount = Math.min(
+				Math.floor(source.m.soulSiphonDamage / 3) - before,
+				Math.floor(source.maxhp / 6) - source.m.soulSiphonHealed,
+			);
+			if (amount <= 0) return;
+			source.m.soulSiphonHealing = true;
+			try {
+				const healed = this.heal(amount, source, target, 'drain');
+				if (typeof healed === 'number' && healed > 0) source.m.soulSiphonHealed += healed;
+			} finally {
+				delete source.m.soulSiphonHealing;
+			}
+		},
+		onTryHealPriority: -100,
+		onTryHeal(damage, target, source, effect) {
+			if (target.m.soulSiphonHealing && effect?.id === 'drain') {
+				const modified = this.modify(damage, this.event.modifier);
+				this.event.modifier = 1;
+				return Math.min(
+					modified,
+					Math.max(0, Math.floor(target.maxhp / 6) - target.m.soulSiphonHealed),
+				);
+			}
+		},
+	};
+}
+
 export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 	gravitycontrol: {
 		name: 'Gravity Control', num: 15521, rating: 3, flags: {},
@@ -18464,6 +18528,19 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 4,
 		num: 10008,
 	},
+	voltsiphon: {
+		name: 'Volt Siphon',
+		num: 12984,
+		rating: 4,
+		flags: { breakable: 1 },
+		onTryHit(target, source, move) {
+			return absorbHit(this, target, source, move, 'Electric');
+		},
+		onResidual(pokemon) {
+			Abilities.voltabsorb.onResidual?.call(this, pokemon, pokemon, this.effect);
+		},
+		...siphonHooks(true),
+	},
 	soulsiphon: {
 		onTerrainChange(pokemon, source, effect) {
 			return Abilities.flashfire.onTerrainChange?.call(this, pokemon, source, effect);
@@ -18486,59 +18563,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onSourceDamagingHit(damage, target, source, move) {
 			Abilities.soulpyre.onSourceDamagingHit?.call(this, damage, target, source, move);
 		},
-		onAnyAfterDamageApplied(damage, target, source, effect) {
-			Abilities.soulpyre.onAnyAfterDamageApplied?.call(this, damage, target, source, effect);
-			const holder = this.effectState.target;
-			if (
-				source !== holder ||
-				!source.hp ||
-				!source.isActive ||
-				source.isAlly(target) ||
-				damage <= 0 ||
-				effect.effectType !== 'Move'
-			)
-				return;
-			const move = effect;
-			if (
-				move.category === 'Status' ||
-				move.flags['futuremove'] ||
-				!this.movehasType(move, ['Fire', 'Ghost'])
-			)
-				return;
-			if (target.hp)
-				target.addVolatile('soulsiphonblock', source, this.dex.abilities.get('soulsiphon'));
-			if (move.drain) return;
-			if (source.m.soulSiphonTurn !== this.turn) {
-				source.m.soulSiphonTurn = this.turn;
-				source.m.soulSiphonDamage = 0;
-				source.m.soulSiphonHealed = 0;
-			}
-			const before = Math.floor(source.m.soulSiphonDamage / 3);
-			source.m.soulSiphonDamage += damage;
-			const amount = Math.min(
-				Math.floor(source.m.soulSiphonDamage / 3) - before,
-				Math.floor(source.maxhp / 6) - source.m.soulSiphonHealed,
-			);
-			if (amount <= 0) return;
-			source.m.soulSiphonHealing = true;
-			try {
-				const healed = this.heal(amount, source, target, 'drain');
-				if (typeof healed === 'number' && healed > 0) source.m.soulSiphonHealed += healed;
-			} finally {
-				delete source.m.soulSiphonHealing;
-			}
-		},
-		onTryHealPriority: -100,
-		onTryHeal(damage, target, source, effect) {
-			if (target.m.soulSiphonHealing && effect?.id === 'drain') {
-				const modified = this.modify(damage, this.event.modifier);
-				this.event.modifier = 1;
-				return Math.min(
-					modified,
-					Math.max(0, Math.floor(target.maxhp / 6) - target.m.soulSiphonHealed),
-				);
-			}
-		},
+		...siphonHooks(false),
 		flags: { breakable: 1 },
 		name: 'Soul Siphon',
 		rating: 4,

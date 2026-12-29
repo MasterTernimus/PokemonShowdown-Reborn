@@ -3908,6 +3908,11 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: 'Solid Rock + Magma Armor. Two hits taken charge a Fire/Ground hit that calls sun. Then vents for two turns. The charged hit heals 1/8 max HP.',
 		shortDesc: 'Solid Rock + Magma Armor. Take two hits, then land a Fire/Ground hit for sun. Two-turn cooldown.',
 	},
+	voltsiphon: {
+		name: 'Volt Siphon',
+		shortDesc: 'Volt Absorb. Electric/Ghost hits drain HP and block healing. Ghost hits punish paralysis.',
+		desc: 'Volt Absorb. Electric and Ghost hits block foe healing through the next turn and drain 1/3 of HP damage, up to 1/6 max HP per turn. No extra drain on draining moves. Once per turn, a Ghost hit lowers a paralyzed foe\'s Sp. Def by 1.',
+	},
 	soulsiphon: {
 		name: 'Soul Siphon',
 		desc: 'Direct Fire/Ghost damage to opponents heals one-third of actual HP damage, capped at one-sixth max HP per turn across all hits and targets. Also prevents the damaged target from recovering HP through the end of the following turn; switching clears this effect and repeated hits refresh it. Does not siphon from substitutes, allies, residual or future damage, or moves that already drain. Normal drain interactions apply.',

@@ -517,8 +517,9 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 		name: 'Soul Siphon Block',
 		duration: 2,
 		noCopy: true,
-		onStart(pokemon) {
-			this.add('-start', pokemon, 'move: Heal Block', '[from] ability: Soul Siphon');
+		onStart(pokemon, source, effect) {
+			const name = effect?.id === 'voltsiphon' ? 'Volt Siphon' : 'Soul Siphon';
+			this.add('-start', pokemon, 'move: Heal Block', '[from] ability: ' + name);
 		},
 		onRestart() {
 			this.effectState.duration = 2;

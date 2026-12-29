@@ -13401,7 +13401,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Aevian',
 		types: ['Ghost', 'Electric'],
 		baseStats: { hp: 85, atk: 50, def: 90, spa: 145, spd: 90, spe: 80 },
-		abilities: { 0: 'Illuminate', 1: 'Levitate', H: 'Magic Guard' },
+		abilities: { 0: 'Volt Siphon', 1: 'Levitate', H: 'Magic Guard' },
 		heightm: 1,
 		weightkg: 34.3,
 		color: 'Black',
