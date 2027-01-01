@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "1071dfb4d84a351699d9c007330debcfdcc2516c5d8ee4d85068305fc4ffbdb9",
-  "packageManifestSHA256": "cde23afcd6289e1f73abf38faeb47463cb5cd4b0aa75869a90c90f741b85361a",
-  "mechanicsSHA256": "216b0ea8c60709554abe56c0309edb712dd75ac83b654bc85ce4a39847563b2d",
+  "packageEngineRevision": "8cdb9f3c6f32de83d623d21385e9abcd93dcaeb378205e44479e2fb0b5a445bf",
+  "packageManifestSHA256": "ca3402689438cdc6146392e6d926c93bf010e2168ea670678316f8a3639b87c6",
+  "mechanicsSHA256": "a15e68fea045c60b98cd00d3b7c2f01132a5edfe17481d80aa9324d075f6889a",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -15,11 +15,11 @@
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "aeeaa01182af3bc9dd4af9f7a079b87f61821281e26ba085be7d9c41e24561d3"
+      "sha256": "be3f6681677206f528978004f8a111fa4341731f5c84733822fa643256e827ae"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "dd4331fb975bb3d9d0057bad4e97e8da8121dd0cb58543224cf5725cbfe52fec"
+      "sha256": "05aa7e8e37cf73b10ce61347ad1e52f8f586fa917d0513c4a81fa2abe4476c5b"
     },
     {
       "file": "dist/data/ability-display.js",
@@ -779,7 +779,7 @@
     },
     {
       "file": "dist/data/mothborn.js",
-      "sha256": "46375dd7c5f187530e5cbeb8b5effdd43944983f2f3d1efb348a9a95a3c2084a"
+      "sha256": "352780527cc89f53bcbfb8f6bba3abaa02e44c850e443a8e3290b52096009496"
     },
     {
       "file": "dist/data/mountain-wind.js",
@@ -1203,7 +1203,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "577b1686f29ef4a3970070601fdaff7a753df4dcec09dd0cf241aea4bf2b0e91"
+      "sha256": "21eda235426732def3c4fcd7c93672677a89df969a9bceb04d558fbc73ef9962"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1582,7 +1582,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "1258d2a251a00c21ab4b00077556c1148171cb5ce97b227e28dfddca5239faf8",
+      "sha256": "b666efcbf700e3d22d336529fc03e732d5a82c491744811dc91b267ea1c3d102",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

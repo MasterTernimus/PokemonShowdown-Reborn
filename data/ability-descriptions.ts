@@ -4712,8 +4712,8 @@ import { DustoxAbilityDescriptions } from './dustox-approved';
 Object.assign(AbilityDescriptionOverrides, DustoxAbilityDescriptions);
 
 AbilityDescriptionOverrides.mothborn = {
-	shortDesc: 'Bug attacks gain STAB without stacking; Shield Dust.',
-	desc: "Bug-type damaging moves receive STAB through the normal custom STAB rules, without changing this Pokemon's types or stacking with Bug STAB. Adaptability, Terastallization and form changes retain their normal interactions. Full local Shield Dust blocks incoming move secondary effects on this Pokemon, while preserving effects on the attacker and primary move effects. Shield Dust follows normal ability bypass and suppression rules.",
+	shortDesc: 'Levitate + Shield Dust. Gains Bug STAB and resistances.',
+	desc: "Levitate grants Ground immunity while airborne. Shield Dust blocks opposing secondary effects. Gains Bug STAB and Bug resistances without extra weaknesses. When grounded, Bug resistance still halves Ground damage.",
 };
 AbilityDescriptionOverrides.prismwings = {
 	shortDesc: 'Tinted Lens; first resisted foe HP hit after activation gives +1 Speed.',

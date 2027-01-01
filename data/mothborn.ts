@@ -1,9 +1,9 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import { SignaturePassiveComponents } from './passive-ability-cleanup';
 
-/** Venomoth's independent Bug STAB and Shield Dust package. */
+/** Venomoth's independent Bug STAB, Shield Dust and Levitate package. */
 export function installMothborn(abilities: AbilityDataTable) {
-	SignaturePassiveComponents.mothborn = ['shielddust'];
+	SignaturePassiveComponents.mothborn = ['shielddust', 'levitate'];
 	abilities.mothborn = {
 		name: 'Mothborn', num: 11968, rating: 3.5, flags: {},
 		onModifyMove(move) {

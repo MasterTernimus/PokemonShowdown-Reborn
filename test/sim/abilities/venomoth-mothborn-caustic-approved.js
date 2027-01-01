@@ -42,6 +42,26 @@ describe('Approved Venomoth Mothborn, Caustic Scales and Prism Wings documentati
 		assert(p.hasAbilityOrPassive('shielddust'));
 		assert(!Dex.species.get('mew').passives.includes('mothborn'));
 	});
+	it('Mothborn grants Levitate, retaining Bug resistance when grounded', () => {
+		const [p, q] = setup('Prism Wings', 'Venomoth');
+		assert(p.hasAbilityOrPassive('levitate'));
+		assert.equal(p.isGrounded(), null);
+		hit(q, p, 'earthpower');
+		assert.equal(p.hp, p.maxhp);
+		p.setItem('ironball');
+		assert.equal(p.isGrounded(), true);
+		assert.equal(p.runEffectiveness(Dex.getActiveMove('earthpower')), 0);
+		hit(q, p, 'earthpower');
+		assert(p.hp < p.maxhp);
+	});
+	it('Mold Breaker bypasses the Levitate component without removing the passive', () => {
+		const [p, q] = setup('Prism Wings', 'Venomoth');
+		q.setAbility('Mold Breaker');
+		hit(q, p, 'earthpower');
+		assert(p.hp < p.maxhp);
+		battle.clearActiveMove();
+		assert.equal(p.isGrounded(), null);
+	});
 	it('only damaging Bug moves gain custom STAB, without changing typing', () => {
 		const [p, q] = setup();
 		for (const id of ['bugbuzz', 'uturn']) assert.equal(modified(p, q, id).forceSTAB, true);

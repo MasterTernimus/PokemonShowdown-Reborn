@@ -5803,8 +5803,8 @@ Object.assign(AbilitiesText.rousingfeast, {
 AbilitiesText.mothborn = {
 	name: 'Mothborn',
 	...{
-		shortDesc: 'Bug attacks gain STAB without stacking; Shield Dust.',
-		desc: "Bug-type damaging moves receive STAB through the normal custom STAB rules, without changing this Pokemon's types or stacking with Bug STAB. Adaptability, Terastallization and form changes retain their normal interactions. Full local Shield Dust blocks incoming move secondary effects on this Pokemon, while preserving effects on the attacker and primary move effects. Shield Dust follows normal ability bypass and suppression rules.",
+		shortDesc: 'Levitate + Shield Dust. Gains Bug STAB and resistances.',
+		desc: "Levitate grants Ground immunity while airborne. Shield Dust blocks opposing secondary effects. Gains Bug STAB and Bug resistances without extra weaknesses. When grounded, Bug resistance still halves Ground damage.",
 	},
 };
 Object.assign(AbilitiesText.prismwings, {
@@ -6251,10 +6251,6 @@ AbilitiesText.phalanxform = {
 		'Remaining hits can retarget after a KO. No Retreat clears negative stat stages before boosting.',
 };
 
-Object.assign(AbilitiesText.mothborn, {
-	shortDesc: 'Shield Dust. Gains Bug STAB and Bug resistances without changing type.',
-	desc: 'Shield Dust blocks incoming secondary effects. Gains Bug STAB and resists Grass, Ground and Fighting without gaining Bug weaknesses. Does not stack with Bug typing.',
-});
 Object.assign(AbilitiesText.wastingsurge, {
 	shortDesc: 'Sets Wasteland on entry, or Murkwater on water fields.',
 	desc: 'Sets Wasteland on entry. Water Surface and Underwater become Murkwater Surface unless Neutralization blocks it. Rising from Underwater knocks out exposed non-Poison, non-Steel Pokémon.',

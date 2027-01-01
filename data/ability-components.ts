@@ -1011,7 +1011,7 @@ AbilityComponents.atrocity = ['unboundblaze', 'magmaarmor'];
 AbilityComponents.sunsovereign = ['infernaldominion', 'whitesmoke'];
 AbilityComponents.wrathshield = ['dauntlessshield', 'selfrepair'];
 
-AbilityComponents.mothborn = ['shielddust'];
+AbilityComponents.mothborn = ['shielddust', 'levitate'];
 
 AbilityComponents.pastelsanctuary = ['pastelveil'];
 

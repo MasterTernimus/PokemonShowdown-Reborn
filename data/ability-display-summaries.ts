@@ -1020,7 +1020,7 @@ import { DustoxAbilityDescriptions } from './dustox-approved';
 for (const [id, text] of Object.entries(DustoxAbilityDescriptions))
 	AbilityDisplaySummaries[id] = text.shortDesc;
 
-AbilityDisplaySummaries.mothborn = 'Bug STAB and resistances. Shield Dust.';
+AbilityDisplaySummaries.mothborn = 'Levitate + Shield Dust. Gains Bug STAB and resistances.';
 AbilityDisplaySummaries.prismwings =
 	'Tinted Lens; first resisted foe HP hit after activation gives +1 Speed.';
 
