@@ -1,4 +1,5 @@
 import { officialReports } from './official-report-outbox';
+import { LeafPractice, practiceReport } from './leaf-practice';
 import { MoveSheetConsent } from './move-sheet-consent';
 /**
  * Room Battle
@@ -419,6 +420,7 @@ export class RoomBattleTimer {
 				!(this.battle.soloMulti && player === this.battle.p1 && !this.battle.p3.request.isWait)
 			)
 				continue;
+			if (this.battle.leafPractice?.holding(player)) continue;
 			if (player.knownActive) {
 				player.secondsLeft -= TICK_TIME;
 				player.turnSecondsLeft -= TICK_TIME;
@@ -524,7 +526,12 @@ export class RoomBattleTimer {
 			if (player.eliminated) continue;
 			if (player.turnSecondsLeft > 0) continue;
 			if (this.settings.timeoutAutoChoose && player.secondsLeft > 0 && player.knownActive) {
+				if (this.battle.leafPractice?.holding(player)) continue;
 				void this.battle.stream.write(`>${player.slot} default`);
+				if (this.battle.leafPractice && player.id !== 'aoleaf') {
+					const bot = this.battle.playerTable.aoleaf;
+					if (bot && this.battle.leafPractice.holding(bot)) this.battle.leafPractice.finish(this.battle, bot.request.rqid, null);
+				}
 				didSomething = true;
 			} else {
 				this.battle.forfeitPlayer(player, ' lost due to inactivity.');
@@ -576,6 +583,7 @@ export interface RoomBattleOptions {
 }
 
 export class RoomBattle extends RoomGame<RoomBattlePlayer> {
+	readonly leafPractice = new LeafPractice();
 	readonly moveSheetConsent = new MoveSheetConsent();
 	moveSheets(user: User, action = '', token = '') {
 		const player = this.playerTable[user.id];
@@ -803,6 +811,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			else player.sendRoom(`|error|[Invalid choice] ${message}`);
 		};
 		const request = player.request;
+		if (this.leafPractice?.locked(player) || this.leafPractice?.holding(player)) return;
 		if (request.isWait !== false && request.isWait !== true) {
 			sendError(`There's nothing to choose`);
 			return;
@@ -845,6 +854,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 				}),
 			);
 		} else void this.stream.write('>' + player.slot + ' ' + choice);
+		this.leafPractice?.submitted(this, player);
 		if (this.soloMulti && player === this.p3) this.sendSoloControls();
 	}
 	override undo(user: User, data: string) {
@@ -858,6 +868,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			else player.sendRoom(`|error|[Invalid choice] ${message}`);
 		};
 		const request = player.request;
+		if (this.leafPractice?.locked(player)) return;
 		if (request.isWait !== true) {
 			sendError(`There's nothing to cancel`);
 			return;
@@ -1097,6 +1108,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		}
 	}
 	override setEnded() {
+		this.leafPractice?.clear();
 		this.started = true;
 		for (const player of this.players) {
 			player.request = { rqid: 0, request: '', isWait: 'cantUndo', choice: '' };
@@ -1109,6 +1121,12 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		for (const player of this.players) player.wantsTie = false;
 
 		switch (lines[0]) {
+		case 'leafpractice': {
+			const report = JSON.parse(lines[2]);
+			if (report !== null) this.leafPractice.finish(this, Number(lines[1]), report);
+			else this.leafPractice.cancelDeadline();
+			break;
+		}
 		case 'engineidentity': {
 			const actual = JSON.parse(lines[1] || '{}');
 			const worker = streamWorkers.get(this.stream);
@@ -1178,6 +1196,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 				this.rqid++;
 				const request = JSON.parse(lines[2].slice(9));
 				request.rqid = this.rqid;
+				this.leafPractice?.prepare(this, player, request);
 				const requestJSON = JSON.stringify(request);
 				this[slot].request = {
 					rqid: this.rqid,
@@ -1189,7 +1208,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 				if (this.soloMulti && player === this.p3) {
 					this.sendSoloControls();
 				} else {
-					player?.sendRoom(`|request|${requestJSON}`);
+					if (!this.leafPractice?.holding(player)) player?.sendRoom(`|request|${requestJSON}`);
 					if (!request.update) this.timer.nextRequest(player);
 				}
 				break;
@@ -1374,7 +1393,7 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 			} catch {}
 		}
 		const request = player.request;
-		if (request.request) {
+		if (request.request && !this.leafPractice?.holding(player)) {
 			let data = `|request|${request.request}`;
 			if (request.choice) data += `\n|sentchoice|${request.choice}`;
 			(connection || user).sendTo(this.roomid, data);
@@ -1589,7 +1608,10 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 	}
 
 	override setPlayerUser(player: RoomBattlePlayer, user: User | null, playerOpts?: { team?: string }) {
-		if (player.id !== user?.id || playerOpts?.team) this.moveSheetConsent.reset();
+		if (player.id !== user?.id || playerOpts?.team) {
+			this.moveSheetConsent.reset();
+			this.leafPractice?.reset(this);
+		}
 		if (this.soloMulti && player === this.p4 && playerOpts?.team) {
 			playerOpts = {
 				...playerOpts,
@@ -1812,6 +1834,13 @@ export class RoomBattleStream extends BattleStream {
 	}
 
 	override _write(chunk: string) {
+		if (chunk.startsWith('>leafpractice ')) {
+			const match = /^>leafpractice (p[12]) (\d+) (scout|read|blind)$/.exec(chunk);
+			if (!match || !this.battle) return;
+			const result = practiceReport(this.battle, match[1] as 'p1' | 'p2', match[3] === 'scout');
+			this.push('leafpractice\n' + match[2] + '\n' + JSON.stringify(result && match[3] === 'blind' ? [] : result));
+			return;
+		}
 		if (this.engineControl.handle(chunk)) return;
 		const startTime = Date.now();
 		if (this.battle && Config.debugsimprocesses && process.send) {

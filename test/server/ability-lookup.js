@@ -42,6 +42,10 @@ describe('Ability descriptions and full command lookup', function () {
 		const a = Dex.abilities.get('soulcremation'), html = getAbilityMechanicsHTML(a, Dex);
 		assert(a.desc.includes('⅙ HP per turn'));
 		assert.doesNotMatch(html, /Berserk|crossing half HP/i);
-		for (const s of ['Soul Siphon', 'Flame Body', 'World in Ashes', '2 roles share 4 Obsession', '20% damage for 4 turns'])assert(html.includes(s), s);
+		for (const s of [
+			'Soul Siphon', 'Flame Body', 'World in Ashes', '2+ roles unlock healing and a guard',
+			'Only all 6 roles can ignite Great Fire at 4 Obsession, once per team',
+		]) assert(html.includes(s), s);
+		assert.doesNotMatch(html, /2 roles share 4 Obsession/);
 	});
 });
