@@ -243,7 +243,7 @@ describe('Individually selected Mega simplifications', () => {
 			battle.field.terrain = field;
 			assert.equal(battle.runEvent('ModifySpA', p, q, Dex.getActiveMove('energyball'), 100), 150 * mult);
 			const move = Dex.getActiveMove('focusblast'); battle.runEvent('ModifyMove', p, q, move, move);
-			assert.equal(move.ignoreAbility, true); const primitive = Dex.getActiveMove('focusblast'); p.setAbility('Fairy Aura'); battle.runEvent('ModifyMove', p, q, primitive, primitive); p.setAbility('Ange'); assert.equal(move.accuracy, primitive.accuracy);
+			assert(!move.ignoreAbility); const primitive = Dex.getActiveMove('focusblast'); p.setAbility('Fairy Aura'); battle.runEvent('ModifyMove', p, q, primitive, primitive); p.setAbility('Ange'); assert.equal(move.accuracy, primitive.accuracy);
 		}
 		battle.field.terrain = ''; assert.equal(battle.damage(100, p, q, Dex.conditions.get('brn')), 100);
 	});

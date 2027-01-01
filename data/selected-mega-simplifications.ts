@@ -112,9 +112,7 @@ export function installSelectedMegaSimplifications(abilities: AbilityDataTable) 
 	compose('queensguard', ['shedskin', 'intimidate']);
 	compose('shadowcurrent', ['anticipation', 'infiltrator']);
 	compose('perfectstriker', ['striker', 'libero']);
-	// Eternal Flower already supplies move-level Mold Breaker; only its entry is additional.
-	compose('ange', ['eternalflower']);
-	abilities.ange.onStart = abilities.moldbreaker.onStart;
+	// The current Ange package is installed separately from the Eternal Flower passive.
 
 	// A later installation used to restore Shield Dust to both evolution packages.
 	delete abilities.spiralevolution.onModifySecondaries;

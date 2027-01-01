@@ -234,7 +234,7 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "It switches out when it reaches 1/2 or less of its max HP.",
 	},
 	"eternalflower": {
-		"desc": "Mold Breaker. Resists Grass and Poison. No weaknesses in Flower Garden. Holy Field and Grass moves each multiply Attack and Sp. Atk by 1.5. Deals double damage to Pulse forms and weakens gimmick foes. Fainting heals the replacement once per battle.",
+		"desc": "Resists Grass and Poison. No weaknesses in Flower Garden. Holy Field and Grass moves each multiply Attack and Sp. Atk by 1.5. Deals double damage to Pulse forms and weakens gimmick foes. Fainting heals the replacement once per battle.",
 		"shortDesc": "Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.",
 	},
 	"fairyaura": {

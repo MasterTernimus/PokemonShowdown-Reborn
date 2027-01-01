@@ -12,7 +12,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	grandmaster: ['innerfocus'],
 	swiftvenom: ['swiftswim', 'merciless'],
 	dreaddominion: ['hydrabond', 'intimidate'],
-	eternalflower: ['moldbreaker'],
+	eternalflower: [],
 	ange: ['moldbreaker'],
 	reservoir: ['waterabsorb', 'gluttony'],
 	relicmishap: ['waterabsorb', 'voltabsorb', 'overcoat'],

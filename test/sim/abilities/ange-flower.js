@@ -132,6 +132,21 @@ describe('Ange flower strike and Eternal Floette', () => {
 		p.setAbility('No Ability'); p.setAbility('Ange');
 		assert.equal(damages(attack(p, q)).length, 2);
 	});
+	it('respects Water Absorb before and after Mega Evolution with Eternal Flower', () => {
+		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
+			{ species: 'Floette-Eternal', ability: 'Natural Cure', item: 'Floettite', moves: ['waterpulse'] },
+		], [{ species: 'Mew', ability: 'Water Absorb', moves: ['splash'] }]]);
+		battle.makeChoices('team 1', 'team 1');
+		const p = battle.p1.active[0], q = battle.p2.active[0];
+		for (const mega of [false, true]) {
+			if (mega) assert(battle.actions.runMegaEvo(p));
+			assert(p.hasAbilityOrPassive('eternalflower'));
+			assert(!p.hasAbilityOrPassive('moldbreaker'));
+			q.hp = 100;
+			battle.makeChoices('move waterpulse', 'move splash');
+			assert(q.hp > 100);
+		}
+	});
 	it('keeps Fairy Aura and charges ordinary recoil on Mega Floette', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Floette-Eternal', ability: 'Natural Cure', item: 'Floettite', moves: ['lightofruin'] },

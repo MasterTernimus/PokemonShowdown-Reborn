@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d0f7ab7415b0714cf6bc6fefb32b7ed38fd34322269b9d35a6e7ea98481603ba",
-  "packageManifestSHA256": "e75c43991c4272b28d7ca481b61b75748ab9e690c7e015b259e2e52eec8aea15",
-  "mechanicsSHA256": "25dd6acdff515423f8d0856d144fbb460ab20bdc093a14d3218c892165dd66cd",
+  "packageEngineRevision": "c72d4c260ae29ea0a26b977fb657832b1702cab45047a56b496253e8c24b1603",
+  "packageManifestSHA256": "db6bbb88bf7c217cc878fb82b6e6e4c3fe3fc0ba2faaa6a4f1d0b09850525078",
+  "mechanicsSHA256": "fb0e7428353936941364475e47269edf01b60bafa2f9fb941ca6ae3df0be5871",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "0f8a578b92563b5c43eb008336e35024c1002f49cc774d44cd67a5602f062b40"
+      "sha256": "279e12ef6f942b752157ee1490d2b12b9c830a1a30f7d70a0321f6222e75cb66"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "56fed8eb64e4c1b31a6fb813c22bdc81070eb032d547b9c8f584454842b435a9"
+      "sha256": "0df7d7445cb668fc6333b9c96def8454607c4d94131f811bb4eea7665c0e3f80"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -343,7 +343,7 @@
     },
     {
       "file": "dist/data/field-setter-reductions.js",
-      "sha256": "caceaa97bf88483373e12f4bf17082bfd109429ef02723aa74917a8fb0be293d"
+      "sha256": "3b55e78a302ec5cebc50d30406a95c7357bd038299f5760326e51a0da4ff342c"
     },
     {
       "file": "dist/data/field-specialists.js",
@@ -1083,7 +1083,7 @@
     },
     {
       "file": "dist/data/selected-mega-simplifications.js",
-      "sha256": "d33129bf35b2fcafc62b16686c293cfa6c2c35cfdb553cf6f69bdbde1e41174a"
+      "sha256": "1d75246704bd53d2f0ddeb7cb9e2a5fce5b4daaa27d00233ac4da1f5ca24fdca"
     },
     {
       "file": "dist/data/shell-and-fang.js",
@@ -1203,7 +1203,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "77bf96d899e34b40016b99157a6cb12db2f3261473f96bea2dbb89c598cbed7e"
+      "sha256": "574d806d54d4e3d9bd22681bd77d9804068fe3f373d1f9067f0611a11f7dea5a"
     },
     {
       "file": "dist/data/text/default.js",
@@ -1587,7 +1587,7 @@
     },
     {
       "file": "dist/data/ability-prose-audit.js",
-      "sha256": "28db5618d1df413949d6d89d8916f87d32f1e436b3df4dd527a8bbc3a16671f3",
+      "sha256": "384fa415302f9c58529d4bb354f613cfea25cb80bb81beaa1ed41501f8d63b8b",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

@@ -9527,9 +9527,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 194,
 	},
 	eternalflower: {
-		onModifyMove(move) {
-			move.ignoreAbility = true;
-		},
 		onModifyDamage(damage, source, target, move) {
 			if (move.category !== 'Status' && /^Pulse(?:-|$)/i.test(target.species.forme))
 				return this.chainModify(2);
