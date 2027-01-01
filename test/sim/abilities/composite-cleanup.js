@@ -425,7 +425,7 @@ describe('Composite ability cleanup', () => {
 			furnaceengine: ['steamengine', 'flamebody', 'solidrock'],
 			hisuianoath: ['swornduty', 'toughclaws', 'corrosion'],
 			moonlitwings: ['serenegrace'],
-			phalanxform: ['friendguard'],
+			phalanxform: ['guardianpresence'],
 			windchime: ['armorize', 'levitate'],
 			hauntedchime: ['cursedbody', 'restorativechime'],
 			auramaster: ['dualwield', 'innerfocus', 'technician'],

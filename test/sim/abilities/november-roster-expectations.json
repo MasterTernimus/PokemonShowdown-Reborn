@@ -144,7 +144,7 @@
     "pelipper": {"1":"Keen Eye"},
     "machamp": {"0":"Grit and Glory","1":"Fourthhold Guard","H":"Perfect Form"},
     "machampgmax": {"0":"Titan's Knuckles"},
-    "arbolivaaevian": {"1":"Arena Trap","S":"Bad Seeds"},
+    "arbolivaaevian": {"0":"Hospitality","1":"Arena Trap","S":"Bad Seeds"},
     "emboarego": {"0":"Controlled Fury"}
   },
   "passives": {

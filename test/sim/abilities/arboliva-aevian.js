@@ -1,5 +1,6 @@
 'use strict';
 const assert = require('assert').strict;
+const common = require('../../common');
 const { Dex, TeamValidator } = require('../../../dist/sim');
 function sortedSources(learnset) {
 	return Object.fromEntries(
@@ -35,10 +36,33 @@ const levels = {
 	blizzard: 78,
 };
 const machine =
-	'auroraveil blizzard bulletseed charm chillingwater darkpulse earthpower energyball frostbreath gigadrain grassknot helpinghand icebeam icespinner iciclecrash iciclespear icywind lashout leafstorm magicalleaf nastyplot seedbomb sheercold snarl solarbeam solarblade sunnyday swift synthesis taunt torment weatherball memento'.split(
+	'auroraveil blizzard bulletseed charm chillingwater darkpulse earthpower energyball frostbreath gigadrain grassknot helpinghand icebeam icespinner iciclecrash iciclespear icywind lashout leafstorm magicalleaf nastyplot seedbomb sheercold snarl solarbeam solarblade sunnyday swift synthesis taunt torment weatherball memento freezedry naturepower pollenpuff protect shadowball waterpulse'.split(
 		' '
 	);
 describe('Arboliva-Aevian approved independent form', () => {
+	it('heals its partner on entry and recovers a spent berry in sun', () => {
+		const filler = { species: 'Mew', ability: 'No Ability', moves: ['splash'] };
+		const battle = common.createBattle({ formatid: 'gen9nofielddoublesbattle' }, [
+			[filler, filler, { species: 'Arboliva-Aevian', ability: 'Hospitality', item: 'Sitrus Berry', moves: ['protect'] }],
+			[filler, filler],
+		]);
+		try {
+			battle.makeChoices('team 123', 'team 12');
+			const ally = battle.p1.active[0];
+			ally.hp = 100;
+			battle.makeChoices('move 1, switch 3', 'move 1, move 1');
+			assert.equal(ally.hp, 100 + Math.floor(ally.baseMaxhp / 4));
+			const tree = battle.p1.active[1];
+			battle.field.setWeather('sunnyday', tree);
+			tree.hp -= 10;
+			assert(tree.eatItem());
+			assert.equal(tree.item, '');
+			battle.makeChoices('move 1, move 1', 'move 1, move 1');
+			assert.equal(tree.item, 'sitrusberry');
+		} finally {
+			battle.destroy();
+		}
+	});
 	it('matches ordinary Arboliva display tiers', () => {
 		const base = Dex.species.get('arboliva'),
 			regional = Dex.species.get('arbolivaaevian');
@@ -53,12 +77,12 @@ describe('Arboliva-Aevian approved independent form', () => {
 		assert.deepEqual(s.baseStats, { hp: 78, atk: 69, def: 90, spa: 125, spd: 109, spe: 39 });
 		assert.equal(s.bst, 510);
 		assert.deepEqual(s.abilities, {
-			0: 'Harvest',
+			0: 'Hospitality',
 			1: 'Arena Trap',
 			H: "Winter's Malice",
 			S: 'Bad Seeds',
 		});
-		assert.deepEqual(s.passives, ['earlybird']);
+		assert.deepEqual(s.passives, ['harvest']);
 		assert(!s.prevo);
 		assert.equal(Dex.species.learnsetParent(s, true), null);
 	});
@@ -77,24 +101,24 @@ describe('Arboliva-Aevian approved independent form', () => {
 			l.map(x => x.species.id),
 			['arbolivaaevian']
 		);
-		for (const id of ['dazzlinggleam', 'alluringvoice', 'naturepower', 'encore'])
+		for (const id of ['dazzlinggleam', 'alluringvoice', 'encore'])
 			assert(!Dex.species.getLearnsetData('arbolivaaevian').learnset[id]);
 	});
-	it('keeps normal Arboliva independent with its approved Floral Healing addition', () => {
+	it('keeps normal Arboliva independent with its own coverage additions', () => {
 		const before = require('../../../artifacts/arboliva-aevian/normal-before.json');
 		assert.deepEqual(JSON.parse(JSON.stringify(Dex.species.get('arboliva'))), before.species);
 		assert.deepEqual(JSON.parse(JSON.stringify(Dex.species.getLearnsetData('arboliva'))), {
 			...before.learnset,
-			learnset: sortedSources({ ...before.learnset.learnset, floralhealing: ['9M'] }),
+			learnset: sortedSources({ ...before.learnset.learnset, floralhealing: ['9M'], shadowball: ['9M'], waterpulse: ['9M'] }),
 		});
 	});
-	for (const ability of ['Harvest', 'Bad Seeds', "Winter's Malice", 'Arena Trap'])
+	for (const ability of ['Hospitality', 'Bad Seeds', "Winter's Malice", 'Arena Trap'])
 		it('accepts ' + ability + ' in the regional kit', () => {
 			const v = new TeamValidator('gen9nofieldsinglesgame@@@Obtainable Abilities');
 			const errors = v.validateSet({
 				species: 'Arboliva-Aevian',
 				ability,
-				moves: ['icebeam', 'darkpulse', 'weatherball', 'memento'],
+				moves: ['naturepower', 'freezedry', 'pollenpuff', 'protect'],
 				nature: 'Modest',
 				evs: { hp: 252, spa: 252, spd: 4 },
 			});

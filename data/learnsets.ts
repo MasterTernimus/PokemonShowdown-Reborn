@@ -112577,7 +112577,7 @@ const documentLearnsetAdditions: {[id: string]: {[move: string]: string[]}} = {
 	appletun: {naturepower: ["9M"], suckerpunch: ["9M"], twister: ["9L1"]},
 	araquanid: {watersport: ["9L1"]},
 	arbok: {beatup: ["9M"], corrosivegas: ["9M"], crosspoison: ["9M"], fakeout: ["9M"], nastyplot: ["9M"], venomdrench: ["9M"]},
-	arboliva: {naturepower: ["9M"], synthesis: ["9M"]},
+	arboliva: {naturepower: ["9M"], synthesis: ["9M"], shadowball: ["9M"], waterpulse: ["9M"]},
 	archaludon: {laserfocus: ["9M"], screech: ["9M"], steelroller: ["9M"], stompingtantrum: ["9M"], strength: ["9M"]},
 	archeops: {bite: ["9M"], switcheroo: ["9M"]},
 	arctozolt: {coldsnap: ["9M"]},

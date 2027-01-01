@@ -5,7 +5,7 @@ const { officialMovesValidationFormat } = require('../../../dist/server/official
 const common = require('../../common');
 
 const holders = [
-	['Arboliva-Aevian', 'Bad Seeds', 'blizzard', ['earlybird']],
+	['Arboliva-Aevian', 'Bad Seeds', 'blizzard', ['harvest']],
 	['Froslass', 'Bad Seeds', 'blizzard', ['levitate']],
 	['Glalie', 'Bad Seeds', 'blizzard', ['levitate']],
 	['Weavile', 'Bad Seeds', 'blizzard', ['pressure']],
@@ -60,7 +60,7 @@ describe('Eclipse Special Event ability distribution', () => {
 
 	it('retains Arboliva-Aevian ordinary choices after exchanging its two slots', () => {
 		assert.deepEqual(Dex.species.get('arbolivaaevian').abilities, {
-			0: 'Harvest', 1: 'Arena Trap', H: "Winter's Malice", S: 'Bad Seeds',
+			0: 'Hospitality', 1: 'Arena Trap', H: "Winter's Malice", S: 'Bad Seeds',
 		});
 	});
 

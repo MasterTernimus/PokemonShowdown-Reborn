@@ -6045,6 +6045,10 @@ AbilitiesText.calderacore.shortDesc = calderaSummary;
 AbilitiesText.calderacore.activate = '  [POKEMON] released its stored volcanic pressure!';
 AbilitiesText.calderacharge = { name: 'Caldera Charge', start: "  Pressure built inside [POKEMON]'s caldera!" };
 AbilitiesText.calderaready = { name: 'Caldera Ready', start: "  [POKEMON]'s caldera is ready to erupt!" };
+AbilitiesText.witchfire = {
+	name: 'Witchfire', start: "  [POKEMON] was cursed by Witchfire!",
+	damage: "  Witchfire hurt [POKEMON]!", end: "  [POKEMON]'s Witchfire faded!",
+};
 AbilitiesText.hexpressure = { name: 'Hex Pressure 1/2', start: "  [POKEMON]'s hex began to kindle!" };
 AbilitiesText.hexpressureready = { name: 'Hex Pressure 2/2', start: "  [POKEMON]'s hex is fully charged!" };
 AbilitiesText.flyingstab = { name: 'Flying STAB', ...AbilityDescriptionOverrides.flyingstab };
@@ -6246,8 +6250,8 @@ AbilitiesText.unitedfront = {
 	desc: 'Inner Focus. Same-type attacks gain 20% power. No Retreat sets Reflect for 3 turns and lets this Pokémon switch out.',
 };
 AbilitiesText.phalanxform = {
-	name: 'Phalanx Form', shortDesc: 'Friend Guard. Single-target attacks hit at 60%, 15%, 15%. No Retreat clears stat drops.',
-	desc: 'Allies take 25% less attack damage. Eligible single-target attacks hit three times at 60%, 15% and 15% damage. ' +
+	name: 'Phalanx Form', shortDesc: 'Guardian Presence. Three strikes. Cannot be forced out. No Retreat clears drops.',
+	desc: 'Allies take 25% less attack damage and deal 30% more (50% on Haunted, Bewitched Woods, Holy and Psychic fields). Blocks forced switches. Eligible single-target attacks hit at 60%, 15% and 15%. ' +
 		'Remaining hits can retarget after a KO. No Retreat clears negative stat stages before boosting.',
 };
 

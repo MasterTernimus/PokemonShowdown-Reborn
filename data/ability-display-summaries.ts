@@ -83,7 +83,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	voidomen:
 		'First applied secondary each entry wards the holder or an ally against one opposing stat-drop event.',
 	greatmarsh: 'Dry Skin + Toxic Chain.',
-	phalanxform: 'Gains Steel STAB and cannot be trapped.',
+	phalanxform: 'Guardian Presence. Three strikes. Blocks forced switches.',
 	windchime: 'Armorize. Sound or Steel hits charge a free Heal Bell.',
 	hauntedchime: 'Cursed Body + Restorative Chime. Sound or Ghost hits charge Light Screen and Mist.',
 	auramaster: 'Takes half damage from contact moves.',
@@ -1159,7 +1159,7 @@ for (const id of ['argentdevotion']) {
 AbilityDisplaySummaries.silentreprisal = 'Misaligned Stars + Shared Anguish.';
 AbilityDisplaySummaries.ironvise = 'Deal or take hits to upgrade Flash Cannon into Perfect Sphere.';
 AbilityDisplaySummaries.divineintervention = 'Water STAB. A fallen Smile ally triggers team recovery once.';
-AbilityDisplaySummaries.astralwitchcraft = 'Punishes repeated attacks. Status and Hexfire drops build Hex Pressure.';
+AbilityDisplaySummaries.astralwitchcraft = 'Punishes repeats. Hex Pressure triggers Spite, Disable, then Witchfire.';
 AbilityDisplaySummaries.bewitchingmajesty = 'Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.';
 AbilityDisplaySummaries.royalscales = 'Prism Scale + Dragonize.';
 AbilityDisplaySummaries.corrosiveburn = 'Corrosion + Venom Ignition + Mutable Flesh. Fire and Poison hits build Fever.';

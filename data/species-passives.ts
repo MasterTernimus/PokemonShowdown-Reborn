@@ -1435,7 +1435,7 @@ for (const [id, passive] of Object.entries({
 	dialga: 'timekeeper', dialgaorigin: 'timekeeper', palkia: 'spaceweaver', palkiaorigin: 'spaceweaver',
 	giratina: 'distortionlord', giratinaorigin: 'distortionlord', cresselia: 'crescentmoon', darkrai: 'moonlessnight',
 	simisage: 'scrappy', simisear: 'scrappy', simipour: 'scrappy', scraftymega: 'gangleader',
-	amoonguss: 'sporeshroud', hawlucha: 'innerfocus', falinks: 'battlearmor', falinksmega: 'unitedfront', pawmot: 'thundergod',
+	amoonguss: 'sporeshroud', hawlucha: 'innerfocus', falinks: 'unitedfront', falinksmega: 'unitedfront', pawmot: 'thundergod',
 })) {
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);

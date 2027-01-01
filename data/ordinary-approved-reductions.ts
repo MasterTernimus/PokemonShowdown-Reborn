@@ -20,6 +20,9 @@ export function installOrdinaryReductions(a: AbilityDataTable) {
 		onAllyBasePower: a.powerspot.onAllyBasePower,
 		onAnyModifyDamage: a.friendguard.onAnyModifyDamage,
 	};
+	a.phalanxform.onAllyBasePowerPriority = a.guardianpresence.onAllyBasePowerPriority;
+	a.phalanxform.onAllyBasePower = a.guardianpresence.onAllyBasePower;
+	a.phalanxform.onAnyModifyDamage = a.guardianpresence.onAnyModifyDamage;
 	const fortressStart = a.fortressshell.onStart;
 	a.fortressshell.onStart = function (pokemon) {
 		fortressStart?.call(this, pokemon);

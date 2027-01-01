@@ -145,7 +145,7 @@ describe('Family field rules', () => {
 	});
 	it('supports the new ordinary move slots', () => {
 		const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Moves, Obtainable Abilities');
-		for (const set of [king, heart, claw, court[1], mon('Falinks', 'United Front', 'noretreat'),
+		for (const set of [king, heart, claw, court[1], mon('Falinks', 'Battle Armor', 'noretreat'),
 			mon('Beheeyem', 'Predestined End', 'futuresight'), mon('Forretress', 'Perfect Construction', 'flashcannon')]) {
 			assert.equal(validator.validateTeam([{ ...set, moves: set.moves.slice(0, 1) }]), null, set.species);
 		}

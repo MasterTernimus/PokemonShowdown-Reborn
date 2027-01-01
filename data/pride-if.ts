@@ -838,8 +838,8 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 	for (const [id, short, detail] of [
 		['divineintervention', 'Vital Signs + False Salvation + Regenerator + False Memories.',
 			'Boosts healing by 30%. Once per teammate, surviving a foe’s hit at half HP or less cures status and restores ¼ HP.'],
-		['astralwitchcraft', 'Magic Guard + Predestined End. Status and Hexfire drops build Hex Pressure.',
-			'Two hits on afflicted foes or Hexfire drops prime a 30% boost to your next special Fire, Psychic or Ghost attack. A charged Hexfire drops the higher offense by 2.'],
+		['astralwitchcraft', 'Magic Guard + Predestined End. Spite → Disable → Witchfire.',
+			'Hits on afflicted foes or Hexfire drops punish the last move and heal 1/16 HP per foe. Next special Fire, Psychic or Ghost hit heals ⅛ and curses foes hit for ⅛ HP this turn and next. Switch to clear.'],
 		['soulcremation', 'Soul Siphon + Flame Body + World in Ashes.',
 			'Absorb Fire. Contact has a 30% burn chance. Fire and Ghost hits drain ⅓ of damage, capped at ⅙ HP per turn, and block healing. Ghost hits lower burned foes’ Sp. Def once per turn.'],
 		['hellfireeclipse', 'Agony Flame + World in Ashes. Sun speeds up solo Obsession.',

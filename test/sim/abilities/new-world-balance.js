@@ -128,13 +128,25 @@ describe('New World balance', () => {
 		});
 	}
 	it('United Front sets three-turn Reflect and allows a switch after No Retreat', () => {
-		const [p, q] = start(mon('Falinks', 'United Front'));
+		const [p, q] = start(mon('Falinks', 'Battle Armor'));
+		assert.deepEqual(p.getPassives(), ['unitedfront']);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('brickbreak'), 100), 120);
 		battle.makeChoices('move noretreat', 'move splash');
 		assert.equal(p.side.sideConditions.reflect.duration, 2);
 		assert.equal(p.boosts.atk, 1);
 		battle.makeChoices('switch 2', 'move splash');
 		assert(!p.isActive);
+	});
+	it('Phalanx Form supports only allies, resists forced switches and permits a voluntary switch', () => {
+		const [p, q] = start(mon('Falinks-Mega', 'Phalanx Form'), mon(), true);
+		const ally = battle.p1.active[1];
+		const move = Dex.getActiveMove('tackle');
+		assert.equal(battle.runEvent('BasePower', ally, q, move, 100), 130);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 100);
+		assert.equal(battle.runEvent('ModifyDamage', q, ally, move, 100), 75);
+		assert.equal(battle.runEvent('ModifyDamage', q, p, move, 100), 100);
+		assert(!battle.runEvent('DragOut', p, q, Dex.getActiveMove('roar')));
+		assert(!p.trapped);
 	});
 	it('United Front follows both active types, including after a type change', () => {
 		const [p, q] = start(mon('Falinks-Mega', 'Phalanx Form'));

@@ -13,4 +13,5 @@ for (const id of [
 	'iciclecrash', 'iciclespear', 'icywind', 'lashout', 'leafstorm', 'magicalleaf', 'nastyplot',
 	'seedbomb', 'snarl', 'solarbeam', 'solarblade', 'sunnyday', 'swift', 'synthesis', 'taunt',
 	'torment', 'weatherball', 'memento',
+	'freezedry', 'naturepower', 'pollenpuff', 'protect', 'shadowball', 'waterpulse',
 ]) (ArbolivaAevianLearnset[id as ID] ||= []).push('9M');

@@ -3074,8 +3074,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			move.multihitType = 'hydrabond';
 			move.phalanxStrike = true;
 		},
-		onAnyModifyDamage(damage, source, target, move) {
-			return this.dex.abilities.get('friendguard').onAnyModifyDamage?.call(this, damage, source, target, move);
+		onDragOutPriority: 1,
+		onDragOut(pokemon) {
+			this.add('-activate', pokemon, 'ability: Phalanx Form');
+			return null;
 		},
 	},
 	windchime: {
@@ -26713,30 +26715,16 @@ function buildDelphoxHexPressure(battle: Battle, source: Pokemon, target: Pokemo
 		source,
 		battle.dex.abilities.get('astralwitchcraft'),
 	);
-	const stat = previous === 0 ?
-		source.getStat('atk', false, true) > source.getStat('spa', false, true) ? 'atk' : 'spa' :
-		'spe';
-	const before = source.boosts[stat];
-	battle.boost({ [stat]: 1 }, source, source, battle.dex.abilities.get('astralwitchcraft'));
-	const credit = source.boosts[stat] - before;
-	const credits = source.m.delphoxHexPressureCredits || (source.m.delphoxHexPressureCredits = {});
-	credits[stat] = (credits[stat] || 0) + credit;
-	battle.heal(source.baseMaxhp / 16, source, source, battle.dex.abilities.get('astralwitchcraft'));
-	battle.add('-message', previous === 0 ?
-		`${source.name}'s Hex Pressure focused its ${stat === 'atk' ? 'Attack' : 'Sp. Atk'}!` :
-		`${source.name}'s Hex Pressure reached 2/2; its Speed rose and the hex is ready!`);
-}
-
-function clearDelphoxHexPressureBoosts(battle: Battle, source: Pokemon) {
-	const credits = source.m.delphoxHexPressureCredits as Partial<Record<'atk' | 'spa' | 'spe', number>> | undefined;
-	if (!credits) return;
-	for (const stat of ['atk', 'spa', 'spe'] as const) {
-		const credit = credits[stat] || 0;
-		if (!credit) continue;
-		source.setBoost({ [stat]: Math.max(-6, Math.min(6, source.boosts[stat] - credit)) });
-		battle.add('-setboost', source, stat, source.boosts[stat], '[from] ability: Astral Witchcraft');
+	const ability = battle.dex.abilities.get('astralwitchcraft');
+	battle.heal(source.baseMaxhp / 16, source, source, ability);
+	if (!target.hp) return;
+	// Use the native PP rules without launching a second move or recursing into Pressure.
+	if (previous === 0) {
+		battle.singleEvent('Hit', battle.dex.getActiveMove('spite'), null, target, source, ability);
+	} else if (target.lastMove && !target.lastMove.isZOrMaxPowered && !target.lastMove.isMax &&
+		target.lastMove.id !== 'struggle' && target.getMoveData(target.lastMove.id)?.pp) {
+		target.addVolatile('disable', source, ability);
 	}
-	delete source.m.delphoxHexPressureCredits;
 }
 
 Abilities.astralwitchcraft.onSourceDamagingHit = function (damage, target, source, move) {
@@ -26752,10 +26740,7 @@ Abilities.astralwitchcraft.onStart = function (source) {
 	if (marker) source.addVolatile(marker, source, this.effect);
 };
 Abilities.astralwitchcraft.onEnd = function (source) {
-	if (source.beingCalledBack) {
-		delete source.m.delphoxHexPressureCredits;
-	} else {
-		clearDelphoxHexPressureBoosts(this, source);
+	if (!source.beingCalledBack) {
 		source.m.delphoxHexPressure = 0;
 		source.removeVolatile('hexpressure');
 		source.removeVolatile('hexpressureready');
@@ -26775,22 +26760,19 @@ Abilities.astralwitchcraft.onAnyAfterEachBoost = function (boost, target, source
 Abilities.astralwitchcraft.onModifyMove = function (move, source) {
 	if (source.m.delphoxHexPressure >= 2 && move.category === 'Special' && ['Fire', 'Psychic', 'Ghost'].includes(move.type)) {
 		(move as any).delphoxHexBurst = true;
-		this.add('-activate', source, 'ability: Astral Witchcraft', 'Hex Pressure');
 	}
 };
-Abilities.astralwitchcraft.onBasePowerPriority = 23;
-Abilities.astralwitchcraft.onBasePower = function (power, source, target, move) {
-	if ((move as any).delphoxHexBurst) return this.chainModify(1.3);
-};
 Abilities.astralwitchcraft.onSourceAfterDamageApplied = function (damage, target, source, move) {
-	if (damage <= 0 || !(move as any).delphoxHexBurst || (move as any).delphoxHexSpent) return;
-	(move as any).delphoxHexSpent = true;
+	const attack = move as ActiveMove & { delphoxHexBurst?: boolean, delphoxHexSpent?: boolean };
+	if (damage <= 0 || !attack.delphoxHexBurst || source.isAlly(target)) return;
+	// A spread hit curses each surviving foe, but spends the meter and heals only once.
+	if (target.hp) target.addVolatile('witchfire', source, this.effect);
+	if (attack.delphoxHexSpent) return;
+	attack.delphoxHexSpent = true;
 	source.m.delphoxHexPressure = 0;
 	source.removeVolatile('hexpressure');
 	source.removeVolatile('hexpressureready');
-	clearDelphoxHexPressureBoosts(this, source);
 	this.heal(source.baseMaxhp / 8, source, source, this.effect);
-	this.add('-message', `${source.name} released its Hex Pressure!`);
 };
 
 composeSelectedAbility(Abilities, 'pollenbloom', ['thickfat', 'aromaveil']);

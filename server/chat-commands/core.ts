@@ -979,18 +979,6 @@ export const commands: Chat.ChatCommands = {
 		game.confirmReady(user);
 	},
 
-	leafready(target, room, user) {
-		const battle = this.requireRoom().battle;
-		if (battle && user.id === 'aoleaf') battle.leafPractice.open(battle, user, toID(target));
-	},
-	leafmode(target, room, user) {
-		const battle = this.requireRoom().battle;
-		if (!battle?.leafPractice.select(battle, user, target.trim())) {
-			throw new Chat.ErrorMessage('Use /leafmode off, scout or omniscient during Leaf practice preview.');
-		}
-		this.sendReply(toID(target) === 'off' ? 'Leaf will only use public information.' : 'Practice setting saved.');
-	},
-	leafmodehelp: ['/leafmode off - Disable move reading during team preview against AoLeaf.'],
 	movesheets(target, room, user) {
 		const battle = this.requireRoom().battle;
 		if (!battle) throw new Chat.ErrorMessage('Must be in a battle room.');

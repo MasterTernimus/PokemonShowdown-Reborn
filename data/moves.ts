@@ -16374,7 +16374,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			let i: BoostID;
 			delete source.m.ultraStages;
 			for (i in target.boosts) {
-				source.updatePressureCredits(i);
 				source.boosts[i] = target.boosts[i];
 			}
 			const volatilesToCopy = ['focusenergy', 'gmaxchistrike', 'laserfocus'];
@@ -23278,7 +23277,6 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			for (i in target.boosts) {
 				if (target.boosts[i] === 0) continue;
 				if (target.m.ultraStages) delete target.m.ultraStages[i];
-				target.updatePressureCredits(i);
 				target.boosts[i] = -target.boosts[i];
 			}
 			this.add('-invertboost', target, '[from] move: Topsy-Turvy');

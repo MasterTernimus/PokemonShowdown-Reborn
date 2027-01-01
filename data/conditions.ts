@@ -2793,6 +2793,23 @@ Object.assign(Conditions, LoreConditions);
 Conditions.lastbloom = { name: 'Last Bloom' };
 Conditions.tyrantlegacy = { name: 'Tyrant Legacy' };
 Conditions.harborpassage = { name: 'Harbor Passage' };
+Conditions.witchfire = {
+	name: 'Witchfire',
+	noCopy: true,
+	onStart(target) {
+		this.effectState.ticks = 2;
+		this.add('-start', target, 'Witchfire');
+	},
+	onRestart() {
+		this.effectState.ticks = 2;
+	},
+	onResidualOrder: 12,
+	onResidual(target) {
+		this.damage(target.baseMaxhp / 8, target, this.effectState.source, this.effect);
+		if (--this.effectState.ticks <= 0) target.removeVolatile('witchfire');
+	},
+	onEnd(target) { this.add('-end', target, 'Witchfire'); },
+};
 Conditions.hexpressure = {
 	name: 'Hex Pressure 1/2', noCopy: true,
 	onStart(pokemon) { this.add('-start', pokemon, 'Hex Pressure 1/2'); },

@@ -62,7 +62,7 @@ const summaries: Record<string, string> = {
 	hellfireeclipse: 'Sun speeds up solo Obsession. Great Fire needs 3 solo charges or 4 with all six roles.',
 	soulcremation: 'Fire and Ghost hits drain HP and block healing. Solo burns build Obsession.',
 	voidcraft: 'Ghost + Fairy charge Witch Moon. Aevian uses Grass instead of Fairy for STAB, Knell and charge.',
-	phalanxform: 'Eligible attacks hit three times. Fighting and Steel hits charge Reflect.',
+	phalanxform: 'Guardian Presence. Eligible attacks hit three times. Blocks forced switches.',
 	omensight: 'Scouts threats, weakens repeated attacks and blocks repeated status moves.',
 	ultraego: 'Ignores abilities. Surviving hits can raise both offenses twice per entry.',
 	heartofthefurnace: 'Flame Body. Fire and Fighting hits build Heat. Fighting hits burned foes 10% harder.',

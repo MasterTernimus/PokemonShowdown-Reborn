@@ -93,7 +93,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	hisuianoath: ['swornduty', 'toughclaws', 'corrosion'],
 	abysslure: ['voltabsorb', 'waterabsorb', 'illuminate'],
 	celestialheart: ['soulheart', 'friendguard', 'serenegrace'],
-	phalanxform: ['friendguard'],
+	phalanxform: ['guardianpresence'],
 	unitedfront: ['innerfocus'],
 	worldaxis: ['relicbeam'],
 	astralcore: ['starlens'],

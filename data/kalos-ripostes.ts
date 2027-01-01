@@ -16,13 +16,12 @@ export const KalosRipostes: Record<string, Signature> = {
 	delphoxmega: {
 		base: 'mysticalfire', name: 'Hexfire', num: 32830,
 		shortDesc: 'Lowers the target’s higher Attack or Sp. Atk; an Aegis Flame-charged hit clears Light Screen.',
-		desc: 'Lowers the target’s higher Attack or Sp. Atk by 1 stage (Sp. Atk on ties). At full Hex Pressure, it lowers that stat by 2 instead. Fully blocking a foe’s damaging move with Protect or Spiky Shield stores one Aegis Flame charge. Your next Fire attack spends it for 1.2× power, even if it misses. If Hexfire spends it and damages a foe, that side’s Light Screen breaks after the damage. Switching clears the Aegis Flame charge.',
+		desc: 'Lowers the target’s higher Attack or Sp. Atk by 1 stage (Sp. Atk on ties). At full Hex Pressure, it also inflicts Witchfire (1/8 max HP damage at the end of this turn and the next, cleared by switching). Fully blocking a foe’s damaging move with Protect or Spiky Shield stores one Aegis Flame charge. Your next Fire attack spends it for 1.2× power, even if it misses. If Hexfire spends it and damages a foe, that side’s Light Screen breaks after the damage. Switching clears the Aegis Flame charge.',
 		changes: {
 			onModifyMove(move, source, target) {
 				if (!target) return;
 				const stat = target.getStat('atk', false, true) > target.getStat('spa', false, true) ? 'atk' : 'spa';
-				const drop = source.hasAbility('astralwitchcraft') && !source.ignoringAbility() &&
-					source.m.delphoxHexPressure >= 2 ? -2 : -1;
+				const drop = -1;
 				const secondary = move.secondaries?.find(effect => effect.boosts?.spa && effect.boosts.spa < 0);
 				if (secondary?.boosts) {
 					delete secondary.boosts.spa;

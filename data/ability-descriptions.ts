@@ -5131,8 +5131,8 @@ AbilityDescriptionOverrides.siegelauncher = {
 	desc: AbilityDescriptionOverrides.waterbarrage.desc + ' ' + AbilityDescriptionOverrides.stalwart.desc,
 };
 AbilityDescriptionOverrides.astralwitchcraft = {
-	shortDesc: 'Statused foes and Mystical Fire/Hexfire stat drops charge Hex Pressure for boosts and healing.',
-	desc: 'Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per foe per move, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. At 1/2, raises Delphox’s higher Attack or Sp. Atk by 1 and heals 1/16 max HP; at 2/2, raises Speed by 1 and heals 1/16. The next special Fire, Psychic or Ghost move gains 1.3× power. A full-pressure Hexfire lowers the target’s higher Attack or Sp. Atk by 2 instead of 1. When the boosted move deals damage, it spends both charges, removes the stat stages Hex Pressure granted and heals 1/8 max HP. Charges persist through switching, but stat boosts reset normally.',
+	shortDesc: 'Status and Hexfire drops trigger Spite, Disable, then Witchfire.',
+	desc: 'Magic Guard prevents indirect damage and Magician can take an item after a damaging hit. Once per foe per move, damaging a foe with a major status or Curse, or lowering its Attack/Sp. Atk with Mystical Fire or Hexfire, builds 1 Hex Pressure. Each charge heals 1/16 max HP. The first uses Spite on the last move and the second disables it. At two charges, the next special Fire, Psychic or Ghost hit heals 1/8 max HP once and inflicts Witchfire on each foe damaged. They lose 1/8 max HP at the end of this turn and the next. Switching clears Witchfire but preserves Hex Pressure.',
 };
 AbilityDescriptionOverrides.blazemastery = {
 	shortDesc: 'Striker + Flying STAB + Flame Body.',

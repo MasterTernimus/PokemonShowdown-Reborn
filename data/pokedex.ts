@@ -25143,7 +25143,7 @@ Pokedex.arbolivaaevian = {
 	spriteid: 'arboliva-aevian',
 	types: ['Ice', 'Dark'],
 	baseStats: { hp: 78, atk: 69, def: 90, spa: 125, spd: 109, spe: 39 },
-	abilities: { 0: 'Harvest', 1: 'Arena Trap', H: "Winter's Malice", S: 'Bad Seeds' },
+	abilities: { 0: 'Hospitality', 1: 'Arena Trap', H: "Winter's Malice", S: 'Bad Seeds' },
 	heightm: 1.4,
 	weightkg: 48.2,
 	color: 'Blue',
@@ -26377,7 +26377,7 @@ Pokedex.garganacl.baseStats = { hp: 105, atk: 110, def: 130, spa: 45, spd: 95, s
 Pokedex.rabsca.abilities = { 0: 'Cradle Ward', 1: 'Elevate', H: 'Astral Orb' };
 Pokedex.corsolagalar.abilities![0] = 'Pale Reef';
 Pokedex.corsolagalar.baseStats = { hp: 70, atk: 55, def: 100, spa: 85, spd: 100, spe: 30 };
-Pokedex.falinks.abilities = { 0: 'Scrappy', 1: 'Defiant', H: 'United Front' };
+Pokedex.falinks.abilities = { 0: 'Scrappy', 1: 'Defiant', H: 'Battle Armor' };
 
 Pokedex.swalot.abilities.H = 'Water Absorb';
 Pokedex.swalot.baseStats = { hp: 135, atk: 74, def: 95, spa: 81, spd: 98, spe: 45 };

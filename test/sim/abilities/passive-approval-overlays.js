@@ -662,7 +662,7 @@ exports.passives = expected =>
 		golisopodaevianmega: ['heatproof'],
 		kommooaevian: ['owntempo'],
 		sneasleraevian: ['stickyhold'],
-		arbolivaaevian: ['earlybird'],
+		arbolivaaevian: ['harvest'],
 		glimmoraaevian: ['selfrepair'],
 		glimmoraaevianmega: ['selfrepair'],
 	};

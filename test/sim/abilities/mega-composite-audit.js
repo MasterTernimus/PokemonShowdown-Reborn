@@ -112,7 +112,7 @@ describe('Mega composite ability components', () => {
 		assert.equal(battle.runEvent('BasePower', golurk, foe, battle.dex.getActiveMove('shadowpunch'), 100), 140);
 	});
 
-	it('Mega Falinks trades its own Battle Armor protection for United Front', () => {
+	it('Mega Falinks keeps United Front and gains Phalanx Form', () => {
 		const [falinks, foe] = mega('Falinks', 'Falinksite');
 		assert.equal(falinks.ability, 'phalanxform');
 		assert.deepEqual(falinks.getPassives(), ['unitedfront']);

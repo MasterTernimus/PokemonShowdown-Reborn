@@ -20,7 +20,7 @@ export const AevianMinorPassives: { [id: string]: string } = {
 	"golisopodaevianmega": "heatproof",
 	"kommooaevian": "poisontouch",
 	"sneasleraevian": "stickyhold",
-	"arbolivaaevian": "earlybird",
+	"arbolivaaevian": "harvest",
 	"glimmoraaevian": "selfrepair",
 	"glimmoraaevianmega": "selfrepair",
 };

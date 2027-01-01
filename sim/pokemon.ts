@@ -1692,24 +1692,12 @@ export class Pokemon {
 		return cappedBoost;
 	}
 
-	// A drop spends temporary stages first. An absolute reset or copied stage replaces their owner.
-	updatePressureCredits(stat: BoostID, delta?: number) {
-		if (stat !== 'atk' && stat !== 'spa' && stat !== 'spe') return;
-		const credits = this.m.delphoxHexPressureCredits;
-		const credit = credits?.[stat];
-		if (!credit) return;
-		if (delta === undefined) delete credits[stat];
-		else if (credit > 0 && delta < 0) credits[stat] = Math.max(0, credit + delta);
-		else if (credit < 0 && delta > 0) credits[stat] = Math.min(0, credit + delta);
-	}
-
 	boostBy(boosts: SparseBoostsTable, ultraStage = false) {
 		boosts = this.getCappedBoost(boosts);
 		let delta = 0;
 		let boostName: BoostID;
 		for (boostName in boosts) {
 			delta = boosts[boostName]!;
-			this.updatePressureCredits(boostName, delta);
 			const core = this.volatiles.plasmacore;
 			if (core && (boostName === 'atk' || boostName === 'spa' || boostName === 'spe')) {
 				const key = `${boostName}Credit`,
@@ -1746,7 +1734,6 @@ export class Pokemon {
 		this.removeVolatile('artilleryfired');
 		let boostName: BoostID;
 		for (boostName in this.boosts) {
-			this.updatePressureCredits(boostName);
 			this.boosts[boostName] = 0;
 		}
 	}
@@ -1762,7 +1749,6 @@ export class Pokemon {
 				this.volatiles.plasmacore[`${boostName}Credit`] = 0;
 			}
 			if (this.m.ultraStages) delete this.m.ultraStages[boostName];
-			this.updatePressureCredits(boostName);
 			this.boosts[boostName] = boosts[boostName]!;
 		}
 	}
@@ -1986,7 +1972,6 @@ export class Pokemon {
 		let boostName: BoostID;
 		delete this.m.ultraStages;
 		for (boostName in pokemon.boosts) {
-			this.updatePressureCredits(boostName);
 			this.boosts[boostName] = pokemon.boosts[boostName];
 		}
 		if (this.battle.gen >= 6) {
@@ -2260,7 +2245,6 @@ export class Pokemon {
 
 	clearVolatile(includeSwitchFlags = true) {
 		// A Black Star earned while benched counts toward the upcoming entry.
-		delete this.m.delphoxHexPressureCredits;
 		delete this.m.ultraStages;
 		this.illusion = null;
 		delete this.m.perfectIllusion;
