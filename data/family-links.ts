@@ -77,7 +77,7 @@ export function markedHunt(side: Side, foe: Pokemon) {
 export function huntedByAlly(holder: Pokemon, target: Pokemon) {
 	return (familyFire(holder.side) && smileRoles(holder.side).includes('tamer') && !holder.isAlly(target)) ||
 		markedHunt(holder.side, target) ||
-		holder.side.pokemon.some(p => p.hp && role(p) === 'tamer' && p.m.huntedFoe === target);
+		holder.side.active.some(p => p?.hp && role(p) === 'tamer' && !p.ignoringAbility() && p.m.huntedFoe === target);
 }
 export function showHunt(foe: Pokemon) {
 	if (foe.foes().some(p => huntedByAlly(p, foe)) && !foe.volatiles.hunted) foe.addVolatile('hunted', foe);

@@ -16,7 +16,7 @@ const summaries: Record<string, string> = {
 	crimsonscorpion: 'Sniper + Long Reach. Bug and Poison STAB. Pair with Patchwork Heart to power up Pin Missile.',
 	worldinashes: 'Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.',
 	bloodstainedsmile: 'Super Luck. Slices heal. Hits build shared Obsession.',
-	witchbeasttamer: 'Unnerve. Hunt one foe to deal 20% more and take 20% less against it.',
+	witchbeasttamer: 'Unnerve. The first foe you damage takes 15% more from you next turn. Either switch ends Hunt.',
 	merchantofdeath: 'Frisk. Oil empowers an ally’s next hit. Hits build shared Obsession.',
 	perfectconstruction: 'Armor blocks crits and reduces damage by 20% until two foes are hit.',
 	ironvise: 'Tough Claws, Decoy Pincers and Perfect Construction. Two hits ready Perfect Sphere.',
@@ -121,7 +121,7 @@ const perfectOutcome = 'At 3, take 10% less and block drops. At 5, hit 25% harde
 const points: Record<string, string[]> = {
 	witchbeasttamer: [
 		teamwork,
-		'Defeat your quarry to heal ¼ HP and clear drops once per entry. Witchbeast Parade hits 3 times at 25 BP. No consecutive uses.',
+		'Each foe hit adds 1 charge per move. At 2, your next attack adds a 50 BP Dark hit. Defeat your quarry to heal ¼ HP and clear drops once per entry. Witchbeast Parade hits 3 times at 25 BP. No consecutive uses.',
 	],
 	bloodstainedsmile: [teamwork],
 	merchantofdeath: [teamwork],

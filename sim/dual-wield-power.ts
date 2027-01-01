@@ -94,7 +94,9 @@ export function dualWieldFinalDamageBoost(
 	case 'mourningmist': case 'bewitchingmajesty':
 		return !source.isAlly(target) && battle.sides.some(side =>
 			(side === source.side || side === source.side.allySide) && side.pokemon.some(p => p.fainted));
-	case 'witchbeasttamer': case 'froststalker': return source.m.huntedFoe === target;
+	case 'witchbeasttamer': case 'froststalker':
+		return source.m.huntedFoe === target && source.m.huntTurn === battle.turn &&
+			!(move as ActiveMove & { packStrike?: boolean }).packStrike;
 	case 'corrosiveburn': case 'venomignition':
 		return battle.movehasType(move, 'Fire') && ['psn', 'tox'].includes(target.status);
 	case 'freezerburn': return target.status === 'brn' && battle.movehasType(move, 'Ice');

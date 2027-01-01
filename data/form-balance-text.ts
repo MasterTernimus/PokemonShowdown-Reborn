@@ -3,7 +3,7 @@ export const formSummaries: Record<string, string> = {
 	mimecraft: 'Technician. Priority screens heal a hurt ally or the user once per entry.',
 	holycow: 'Aroma Veil. Two charges let the next hit set Holy. Milk Drink can cure status.',
 	steelwingescort: 'Pressure + Sworn Duty. U-turn shields the replacement from hazards.',
-	witchbeasttamer: 'Unnerve. Hunts one foe for 20% more damage dealt and 20% less taken.',
+	witchbeasttamer: 'Unnerve. Hunt the first foe hit for +15% damage next turn. Switching ends Hunt.',
 	frozenpromise: 'Ice Body. First hit deals 25% less. Ice and Fairy hits build toward hail.',
 	endlesspursuit: 'Misaligned Stars + Sturdy. A Sturdy save grants two Revisions. Upgrades counters.',
 	prismscale: 'Friend Guard + Swift Swim + Mutable Flesh.',

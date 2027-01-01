@@ -40,7 +40,7 @@ export const ApprovedStatRebalances: Record<string, StatsTable> = {
 	ninetalesalola: { hp: 73, atk: 67, def: 75, spa: 98, spd: 104, spe: 113 },
 	venomoth: { hp: 70, atk: 65, def: 70, spa: 110, spd: 85, spe: 100 },
 	persian: { hp: 75, atk: 95, def: 65, spa: 110, spd: 65, spe: 115 },
-	persianalola: { hp: 90, atk: 70, def: 80, spa: 90, spd: 90, spe: 110 },
+	persianalola: { hp: 90, atk: 70, def: 80, spa: 90, spd: 90, spe: 105 },
 	poliwrath: { hp: 94, atk: 95, def: 99, spa: 87, spd: 90, spe: 75 },
 	politoed: { hp: 105, atk: 75, def: 80, spa: 100, spd: 100, spe: 70 },
 	politoedrejuv: { hp: 105, atk: 70, def: 105, spa: 95, spd: 85, spe: 70 },

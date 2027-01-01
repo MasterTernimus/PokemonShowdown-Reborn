@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "ebe08e2b88afcffeaade002131a9bbd0f296d78beca9ea7fb29845d3ec4fe208",
-  "packageManifestSHA256": "b28ea77ea6fe1aab2077cf29b716f41019efeb9ebbdd9c0a5936fa09c567068e",
-  "mechanicsSHA256": "2b0484a2be76da15d3912bfd1feb7e6ed92063e7878a849d7a9e530830d95dcd",
+  "packageEngineRevision": "296f7b4ff37e1ad7ddc1cc054d6cbc59e2e919b0a8e80e729f53e311e141bc5a",
+  "packageManifestSHA256": "f6db81488e580582b31271d6f601a30cdb748f96645e5136c72590aa3bd13b4b",
+  "mechanicsSHA256": "40eff0a1f5370707034fc56d224f24cc939088413c164ea1778dcd90b2d4ad81",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -299,7 +299,7 @@
     },
     {
       "file": "dist/data/family-links.js",
-      "sha256": "0dcdd33db1ea063a81366eb9873458abbf53f5213a048a75c7866622fe8780dd"
+      "sha256": "299e34b6b3275770f9ad435ab6bcc5994e82289df424c93835c7a950b85ccd19"
     },
     {
       "file": "dist/data/family-replacements.js",
@@ -371,7 +371,7 @@
     },
     {
       "file": "dist/data/form-balance-text.js",
-      "sha256": "8dff7632eda26d1bf6bb0ae1c2cc2a3d6f198d31e0a6180c6f0036f6a7f0311f"
+      "sha256": "5b771988a48e3ef62c194ac821687b679ceff2c77afc851b74b49561b5a44c87"
     },
     {
       "file": "dist/data/form-move-aliases.js",
@@ -883,7 +883,7 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "08318468bdc7b14153f650e328522f4051e8d40e2764d9dc32d4e1d0ec117da3"
+      "sha256": "0dacc5e1bd414fbfcdd157507dc6be51f0e5378bcc59002b397b69f53f88267b"
     },
     {
       "file": "dist/data/pride-signatures.js",
@@ -1155,7 +1155,7 @@
     },
     {
       "file": "dist/data/stat-balance-approved.js",
-      "sha256": "dae8e507a0ee1db556a23cc9a1fd36010a0b372fc34f70667fc1b21c5eb36d4f"
+      "sha256": "d648604518c13334ac2a472a05da86072be16877f2291405ef33dd4a73f7616c"
     },
     {
       "file": "dist/data/stone-signatures.js",
@@ -1447,7 +1447,7 @@
     },
     {
       "file": "dist/sim/dual-wield-power.js",
-      "sha256": "6188e5692b32346265492031b31c0eb0e1e7ed95bca751ec34889b17083e1d5b"
+      "sha256": "4d19be7dcfe99126ecb682c74126ee4918c2d611a19a0159ab48d474f2dbc8dd"
     },
     {
       "file": "dist/sim/encore-aria.js",

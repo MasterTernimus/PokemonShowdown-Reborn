@@ -8,9 +8,9 @@ import {
 import { interruptRevisions } from './revisions';
 
 type Attack = ActiveMove & {
-	burnHunt?: Pokemon, greatFireIgnition?: Pokemon, smileHits?: Set<Pokemon>,
+	greatFireIgnition?: Pokemon, smileHits?: Set<Pokemon>,
 	obsessionHits?: Set<Pokemon>, packHits?: Set<Pokemon>, frenzyTarget?: Pokemon, frenzySpent?: boolean,
-	firstMark?: Pokemon, packStrike?: boolean, dulled?: boolean, dollCrit?: boolean,
+	packStrike?: boolean, dollCrit?: boolean,
 };
 const family = ' Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.';
 export const PrideText = {
@@ -46,9 +46,9 @@ export const PrideText = {
 	},
 	witchbeasttamer: {
 		name: 'Witchbeast Tamer',
-		shortDesc: 'Unnerve. Deal 20% more to your quarry and take 20% less from it.',
-		desc: 'Unnerve. Deal 20% more to your quarry and take 20% less from it. ' +
-			'Hunt the first foe to survive a hit. KO it to heal ¼ and clear drops once per entry. Beat Up becomes Witchbeast Parade. No consecutive uses. After 2 charges, the next attack adds a 50 BP Dark strike.' + family,
+		shortDesc: 'Unnerve. Hunt the first foe hit for +15% damage next turn. Switching ends Hunt.',
+		desc: 'Unnerve. Hunt the first foe hit for +15% damage next turn. Switching ends Hunt. ' +
+			'KO your quarry to heal ¼ and clear drops once per entry. Beat Up becomes Witchbeast Parade. No consecutive uses. At 2 charges, the next attack adds a 50 BP Dark hit.' + family,
 	},
 };
 
@@ -176,22 +176,6 @@ export const PrideConditions: ConditionDataTable = {
 	},
 	frenzycharge: marker('Frenzy Charge'),
 	frenzyready: marker('Frenzy Ready'),
-	packfear: {
-		...marker('Pack Fear'),
-		onModifyMove(move: Attack, holder) {
-			if (move.category !== 'Status') move.dulled = true;
-		},
-		onModifyDamage(damage, holder, foe, move: Attack) {
-			if (move.dulled && !holder.isAlly(foe)) return this.chainModify(0.6);
-		},
-		onAfterMove(holder, target, move: Attack) {
-			if (!move.dulled) return;
-			for (const p of holder.foes()) {
-				if (p.m.huntedFoe === holder) delete p.m.packFear;
-			}
-			holder.removeVolatile('packfear');
-		},
-	},
 };
 
 // A role is lost only after its last user faints. Benched partners count in singles too.
@@ -663,15 +647,17 @@ const smile: AbilityDataTable[ID] = {
 	},
 };
 
-function refreshHunt(foe: Pokemon, leaving?: Pokemon) {
+function refreshHunt(foe: Pokemon) {
 	if (!foe.hp || !foe.isActive) return;
-	const hunters = foe.foes().filter(p =>
-		p !== leaving && p.hp && p.m.huntedFoe === foe && role(p) === 'tamer' && !p.ignoringAbility());
-	if (hunters.length || foe.foes().some(p => markedHunt(p.side, foe) ||
-		(familyFire(p.side) && smileRoles(p.side).includes('tamer')))) foe.addVolatile('hunted');
+	if (foe.foes().some(p => huntedByAlly(p, foe))) foe.addVolatile('hunted');
 	else foe.removeVolatile('hunted');
-	if (hunters.some(p => p.m.packFear)) foe.addVolatile('packfear');
-	else foe.removeVolatile('packfear');
+}
+
+function endHunt(holder: Pokemon) {
+	const foe = holder.m.huntedFoe;
+	delete holder.m.huntedFoe;
+	delete holder.m.huntTurn;
+	if (foe) refreshHunt(foe);
 }
 
 const tamer: AbilityDataTable[ID] = {
@@ -687,17 +673,18 @@ const tamer: AbilityDataTable[ID] = {
 	onStart(holder) {
 		receive(this, holder);
 		if (holder.m.frenzy) holder.addVolatile(holder.m.frenzy === 2 ? 'frenzyready' : 'frenzycharge');
-		if (holder.m.huntedFoe) refreshHunt(holder.m.huntedFoe);
 	},
 	onEnd(holder) {
 		holder.removeVolatile('frenzycharge');
 		holder.removeVolatile('frenzyready');
-		const foe = holder.m.huntedFoe;
-		if (foe) refreshHunt(foe, holder);
+		endHunt(holder);
 	},
-	onUpdate(holder) {
-		const foe = holder.m.huntedFoe;
-		if (foe?.isActive && !foe.volatiles.hunted) refreshHunt(foe);
+	onAnySwitchOut(pokemon) {
+		const holder = this.effectState.target;
+		if (holder.m.huntedFoe === pokemon) endHunt(holder);
+	},
+	onResidual(holder) {
+		if (holder.m.huntTurn <= this.turn) endHunt(holder);
 	},
 	onFoeFaint(foe, attacker, effect) {
 		const holder = this.effectState.target;
@@ -712,23 +699,13 @@ const tamer: AbilityDataTable[ID] = {
 				this.add('-clearnegativeboost', holder, '[from] ability: Witchbeast Tamer');
 				this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
 			}
-			foe.m.lastHuntSide = holder.side;
-			delete holder.m.huntedFoe;
-			delete holder.m.packFear;
+			endHunt(holder);
 		}
 	},
 	onModifyDamage(damage, holder, foe, move: Attack) {
-		if (foe.status === 'brn' && !holder.isAlly(foe) && holder.m.burnHuntTurn !== this.turn) {
-			holder.m.burnHuntTurn = this.turn;
-			markHunt(holder, foe);
-			move.burnHunt = foe;
+		if (!move.packStrike && holder.m.huntedFoe === foe && holder.m.huntTurn === this.turn) {
+			return this.chainModify(1.15);
 		}
-		if (move.burnHunt === foe || (holder.m.huntedFoe === foe && move.firstMark !== foe)) {
-			return this.chainModify(1.2);
-		}
-	},
-	onSourceModifyDamage(damage, foe, holder) {
-		if (holder.m.huntedFoe === foe) return this.chainModify(0.8);
 	},
 	onSourceAfterDamageApplied(damage, foe, holder, move: Attack) {
 		if (!damage || !holder.hp || holder.isAlly(foe) || move.effectType !== 'Move' || move.category === 'Status') return;
@@ -744,8 +721,8 @@ const tamer: AbilityDataTable[ID] = {
 		const count = (move.packHits ||= new Set()).size;
 		move.packHits.add(foe);
 		if (!holder.m.huntedFoe?.hp && foe.hp) {
-			delete holder.m.packFear;
-			move.firstMark = holder.m.huntedFoe = foe;
+			holder.m.huntedFoe = foe;
+			holder.m.huntTurn = this.turn + 1;
 			refreshHunt(foe);
 		}
 		if (holder.m.frenzy === 2) {
@@ -756,14 +733,9 @@ const tamer: AbilityDataTable[ID] = {
 			holder.m.frenzy = 2;
 			holder.removeVolatile('frenzycharge');
 			holder.addVolatile('frenzyready');
-			if (holder.m.huntedFoe?.hp) {
-				holder.m.packFear = true;
-				refreshHunt(holder.m.huntedFoe);
-			}
 		} else {
 			holder.m.frenzy = 1;
 			holder.addVolatile('frenzycharge');
-			this.heal(holder.baseMaxhp / 8, holder, holder, this.effect);
 		}
 	},
 	onAnyAfterAttackResolved(holder, target, move: Attack) {
@@ -877,7 +849,7 @@ export function addPrideText(entries: Record<Lowercase<string>, { shortDesc?: st
 		['omenedge', 'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.',
 			'Target the lower defense. After 2 qualifying hits, the next one applies Embargo for two turns and queues a 60-power Steel attack. Fainting strengthens pending omens.'],
 		['froststalker', 'Stakeout + Sharpness + Refrigerate + Witchbeast Tamer. Feeding Frenzy blocks healing.',
-			'Hunt one foe for +20% damage dealt and −20% taken. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns.'],
+			'Hunt the first foe hit for +15% damage next turn. Switching ends Hunt. After 2 charges, add a 50-power Dark hit. This extra hit blocks healing for 3 turns.'],
 	] as const) {
 		const entry = entries[id];
 		if (!entry?.shortDesc) continue;

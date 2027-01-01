@@ -99,9 +99,10 @@ describe('Pride IF', () => {
 		assert.equal(battle.log.filter(line => line.includes('|Witchbeast Parade|')).length, 4);
 	});
 	it('keeps normal Beat Up repeatable and applies the two Persian stat cuts', () => {
+		assert.match(Dex.abilities.get('witchbeasttamer').shortDesc, /15% damage next turn/);
 		assert.equal(Dex.moves.get('witchbeastparade').basePower, 25);
 		assert.deepEqual(Dex.species.get('persian').baseStats, { hp: 75, atk: 95, def: 65, spa: 110, spd: 65, spe: 115 });
-		assert.deepEqual(Dex.species.get('persianalola').baseStats, { hp: 90, atk: 70, def: 80, spa: 90, spd: 90, spe: 110 });
+		assert.deepEqual(Dex.species.get('persianalola').baseStats, { hp: 90, atk: 70, def: 80, spa: 90, spd: 90, spe: 105 });
 		setup('persianalola', false, [filler], { ability: 'Fur Coat', base: 'beatup' });
 		battle.makeChoices('move beatup', 'move splash');
 		assert(!user.side.activeRequest.active[0].moves[0].disabled);
@@ -247,8 +248,16 @@ describe('Pride IF', () => {
 		use('heatwave');
 		assert.equal(user.m.frenzy, 2);
 		const hunted = user.m.huntedFoe;
-		assert(hunted.volatiles.hunted && hunted.volatiles.packfear);
-		assert.equal(battle.runEvent('ModifyDamage', user, hunted, Dex.getActiveMove('surf'), 1000), 1200);
+		assert(hunted.volatiles.hunted && !hunted.volatiles.packfear);
+		assert.equal(user.hp, 800);
+		const damage = (from, to, extra = {}) => battle.runEvent('ModifyDamage', from, to,
+			Object.assign(Dex.getActiveMove('surf'), extra), 1000);
+		assert.equal(damage(user, hunted), 1000);
+		battle.turn++;
+		assert.equal(damage(user, hunted), 1150);
+		assert.equal(damage(user, hunted, { packStrike: true }), 1000);
+		assert.equal(damage(user, user.foes().find(p => p !== hunted)), 1000);
+		assert.equal(damage(hunted, user), 1000);
 		const strikes = [];
 		const original = battle.actions.useMove.bind(battle.actions);
 		battle.actions.useMove = (move, ...args) => {
@@ -260,13 +269,34 @@ describe('Pride IF', () => {
 		assert.equal(battle.log.filter(line => line.includes('|Feeding Frenzy|')).length, 1);
 		assert.equal(user.m.frenzy, 0);
 	});
-	it('retains the same Hunted Pokémon and one charge across double switches', () => {
+	it('drops Hunt but retains one charge across double switches', () => {
 		setup('thievul');
 		use('tackle');
 		battle.makeChoices('switch 2', 'switch 2');
 		battle.makeChoices('switch 2', 'switch 2');
-		assert.equal(user.m.huntedFoe, foe);
-		assert(foe.volatiles.hunted && user.volatiles.frenzycharge);
+		assert(!user.m.huntedFoe && !foe.volatiles.hunted);
+		assert(user.volatiles.frenzycharge);
+	});
+	for (const side of ['hunter', 'target']) {
+		it('releases the personal Hunt when the ' + side + ' switches', () => {
+			setup('persianalola');
+			battle.makeChoices('move tackle', 'move splash');
+			assert(foe.volatiles.hunted);
+			battle.makeChoices(side === 'hunter' ? 'switch 2' : 'move splash', side === 'target' ? 'switch 2' : 'move splash');
+			assert(!user.m.huntedFoe && !foe.volatiles.hunted);
+		});
+	}
+	it('expires after the next turn even on repeat hits and gives no instant burn bonus', () => {
+		setup('persianalola');
+		foe.setStatus('brn');
+		const power = () => battle.runEvent('ModifyDamage', user, foe, Dex.getActiveMove('surf'), 1000);
+		assert.equal(power(), 1000);
+		battle.makeChoices('move beatup', 'move splash');
+		assert(foe.volatiles.hunted);
+		assert.equal(power(), 1150);
+		battle.makeChoices('move tackle', 'move splash');
+		assert(!user.m.huntedFoe && !foe.volatiles.hunted);
+		assert.equal(power(), 1000);
 	});
 	for (const form of ['houndoom', 'houndoomvoid']) {
 		it(form + ' banks Obsession through Mega Evolution and can use Capital Ablaze without a second meter', () => {
