@@ -57,6 +57,14 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 			assert.equal(announcements(), 2);
 		});
 	}
+	it('keeps both offenses at 90 across all Mimikyu disguises', () => {
+		for (const id of ['mimikyu', 'mimikyubusted', 'mimikyutotem', 'mimikyubustedtotem']) {
+			const species = Dex.species.get(id);
+			assert.equal(species.baseStats.atk, 90);
+			assert.equal(species.baseStats.spa, 90);
+			assert.equal(species.bst, 516);
+		}
+	});
 	it('keeps the new slots through stance, disguise and schooling changes', () => {
 		for (const species of ['mimikyubusted', 'mimikyutotem', 'mimikyubustedtotem'])
 			assert.equal(Dex.species.get(species).abilities[1], 'Misaligned Stars');

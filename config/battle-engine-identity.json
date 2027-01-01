@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "c72d4c260ae29ea0a26b977fb657832b1702cab45047a56b496253e8c24b1603",
-  "packageManifestSHA256": "db6bbb88bf7c217cc878fb82b6e6e4c3fe3fc0ba2faaa6a4f1d0b09850525078",
-  "mechanicsSHA256": "fb0e7428353936941364475e47269edf01b60bafa2f9fb941ca6ae3df0be5871",
+  "packageEngineRevision": "47925878e1c5b5a3898539b489d9fc1513a0d8cec266c78de11facc575539857",
+  "packageManifestSHA256": "73ee9081554792cc682ec87401ce2d7392c180b6e3b89e84a757b3b0ec40bea6",
+  "mechanicsSHA256": "cad762f6e356133db6cc9f53aa96fa7839698b0419aa82c75ea252288f8df19d",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -1155,7 +1155,7 @@
     },
     {
       "file": "dist/data/stat-balance-approved.js",
-      "sha256": "d648604518c13334ac2a472a05da86072be16877f2291405ef33dd4a73f7616c"
+      "sha256": "5ab5b6d8984ee2bc3b0da9d6a9942491590a68696d2c8ad8e94d97e61d61b79a"
     },
     {
       "file": "dist/data/stone-signatures.js",
