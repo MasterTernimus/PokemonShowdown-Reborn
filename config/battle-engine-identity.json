@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "296f7b4ff37e1ad7ddc1cc054d6cbc59e2e919b0a8e80e729f53e311e141bc5a",
-  "packageManifestSHA256": "f6db81488e580582b31271d6f601a30cdb748f96645e5136c72590aa3bd13b4b",
+  "packageEngineRevision": "4169f15cae973d65fbcf14448f7940426f5bda44e331bbfb9c3043b07588da24",
+  "packageManifestSHA256": "45559e4f688ab624173f3dfb7e2c52029bce3ab04a1beff4e1cd50e44195360f",
   "mechanicsSHA256": "40eff0a1f5370707034fc56d224f24cc939088413c164ea1778dcd90b2d4ad81",
   "files": [
     {
@@ -1582,7 +1582,7 @@
     },
     {
       "file": "dist/data/ability-descriptions.js",
-      "sha256": "b666efcbf700e3d22d336529fc03e732d5a82c491744811dc91b267ea1c3d102",
+      "sha256": "9d614f7afeb55c2d3398ebdcb49b1d6ecd80f18a785858c43af993cf2afa8257",
       "reason": "Reviewed description-only table or license/readme."
     },
     {

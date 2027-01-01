@@ -167,6 +167,12 @@ describe('Star Lens and Pinsir', () => {
 		assert.equal(p.boosts.spa, 2);
 		assert.equal(battle.log.filter(line => line.includes('dazzling shine put a spotlight')).length, 1);
 	});
+	it('describes only the current Astral Core effects in the expanded guide', () => {
+		const [p] = start('Astral Core', 'Starmie-Mega');
+		const { desc, shortDesc } = p.getAbility();
+		assert.match(desc, /Star Lens.*Illuminate.*lower Defense.*Cosmic Spin.*hazards.*Speed/i);
+		assert.doesNotMatch(shortDesc + desc, /Misaligned Stars|Anticipation|repeat attack|remembers moves|Natural Cure/i);
+	});
 	it('keeps Pure Power as Mega Starmie’s passive and cures no status with Astral Core', () => {
 		const [p] = start('Astral Core', 'Starmie-Mega');
 		assert.equal(p.getStat('atk'), p.getStat('atk', false, true) * 2);

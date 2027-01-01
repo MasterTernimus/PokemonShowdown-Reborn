@@ -5096,11 +5096,8 @@ AbilityDescriptionOverrides.ironmaiden.desc =
 AbilityDescriptionOverrides.siegegrip.desc =
 	AbilityDescriptionOverrides.moldbreaker.desc + ' ' + LightPinsirDescriptions.siegegrip.desc;
 AbilityDescriptionOverrides.astralcore = {
-	shortDesc: 'Star Lens + Misaligned Stars.',
-	desc: [
-		AbilityDescriptionOverrides.starlens.desc,
-		AbilityDescriptionOverrides.misalignedstars.desc,
-	].join(' '),
+	shortDesc: 'Star Lens. Cosmic Spin clears hazards and raises Speed.',
+	desc: 'Star Lens includes Illuminate. ' + AbilityDescriptionOverrides.starlens.desc,
 };
 
 import { November16BalanceDescriptions } from './nov16-balance-descriptions';
