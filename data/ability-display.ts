@@ -26,7 +26,7 @@ const AdditionalDisplayComponents: { [id: string]: string[] } = {
 	bruteforce: ['reckless', 'rockhead'],
 	fightingfiend: ['vitalspirit', 'multiscale'],
 	kickfiend: ['striker', 'violentrush', 'limber'],
-	punchfiend: ['keeneye', 'innerfocus', 'unseenfist'],
+	punchfiend: ['ironfist'],
 	spinfiend: ['technician', 'vitalspirit'],
 	aevianoath: ['swornduty', 'dualwield', 'battlearmor'],
 	cruelshell: ['hypercutter', 'shellarmor', 'angershell'],

@@ -2110,22 +2110,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10353,
 	},
 	punchfiend: {
-		onStart(pokemon) {
-			this.dex.abilities.get('keeneye').onStart?.call(this, pokemon);
-		},
-		onModifyMove(move, pokemon, target) {
-			this.dex.abilities.get('unseenfist').onModifyMove?.call(this, move, pokemon, target);
-			this.dex.abilities.get('keeneye').onModifyMove?.call(this, move, pokemon, target);
-		},
-		onTryAddVolatile(status, pokemon, source, effect) {
-			return this.dex.abilities
-				.get('innerfocus')
-				.onTryAddVolatile?.call(this, status, pokemon, source, effect);
-		},
-		onTryBoost(boost, target, source, effect) {
-			this.dex.abilities.get('innerfocus').onTryBoost?.call(this, boost, target, source, effect);
-			this.dex.abilities.get('keeneye').onTryBoost?.call(this, boost, target, source, effect);
-		},
 		flags: { breakable: 1 },
 		name: 'Punch Fiend',
 		rating: 4,

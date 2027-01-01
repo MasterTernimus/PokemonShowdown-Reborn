@@ -3815,11 +3815,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 		desc: "This Pokemon has Striker, Violent Rush, and Limber's effects.",
 		shortDesc: 'Striker + Violent Rush + Limber.',
 	},
-	punchfiend: {
-		name: 'Punch Fiend',
-		desc: "This Pokemon has Iron Fist, Inner Focus, and Unseen Fist's effects.",
-		shortDesc: 'Iron Fist + Inner Focus + Unseen Fist.',
-	},
+	punchfiend: { name: 'Punch Fiend' },
 	spinfiend: {
 		name: 'Spin Fiend',
 		desc: "This Pokemon has Technician and Vital Spirit's effects.",

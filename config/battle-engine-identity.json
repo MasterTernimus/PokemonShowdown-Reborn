@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "d2d025b6768dd83e79f69271c4afd0a8464d57285ee4d022dad1f4feee569a81",
-  "packageManifestSHA256": "2463e13f62f2a8cbce1a51b1b8c7fd14300f75424b83a9e02496656b256d04a2",
-  "mechanicsSHA256": "6de5818fe13ca833d7ed183d5d54af9bd40470e94f1b18edaff7076ca750addf",
+  "packageEngineRevision": "e830537afb16a060bb2301de6463ad88a659e7b4c183eca100d7e850b32c493a",
+  "packageManifestSHA256": "6c7de98258a931ccbcc3ffc71f8b3f13361f43a0d021346a8c901f88f6a0d85e",
+  "mechanicsSHA256": "1e1aa48310534a443596ad665857747fac97beff0559b225d83aa1c1a5b4c445",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,19 +11,19 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "2cb31b1dc6c928e23455760ccbebb47eb4671489bbed7a974cd0483a32905c2a"
+      "sha256": "3072f2ea2da84fba3b9f6d4badecc28ed5803212b180abb83e90c8df44ef97d1"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "bcbceb58b4dd33def967531fadd0cd8d54731cefeda5822243175cb454fa80ef"
+      "sha256": "9a85d0c60679b0792d5002f44b75d08c92909fdb980bff28f2b3861ca5fadd95"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "fe1f371c4816a952749aaa8904bcff8831e853742e19b36fa32f7d256e25dc57"
+      "sha256": "dd4331fb975bb3d9d0057bad4e97e8da8121dd0cb58543224cf5725cbfe52fec"
     },
     {
       "file": "dist/data/ability-display.js",
-      "sha256": "4c25db457c3bb5fe56525c721c3345247f39b14778aebe074ab1b4d825ad3e56"
+      "sha256": "68230b616be2e51caa66a36717775e56a470f8bc0fec89a052c7c7835ff72cd1"
     },
     {
       "file": "dist/data/ability-readability.js",
@@ -211,7 +211,7 @@
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
-      "sha256": "674654cb4818c053fb7a59e835b3716e6d5166fb0eb46ee140e30d93f310500b"
+      "sha256": "e034c57931cd59692302332c4cd7dc5ed2204a91f7030025f4e730ab8ee7f6b2"
     },
     {
       "file": "dist/data/conditions.js",
@@ -439,7 +439,7 @@
     },
     {
       "file": "dist/data/hitmon-rework.js",
-      "sha256": "008055e210d92798e57765e61aece9ce9b0000ae54fa084931e8141f3a6069df"
+      "sha256": "1597603011ce03fa092e24f75328e8ee75c99c63065350f5612cd8708e845a37"
     },
     {
       "file": "dist/data/hoenn-mastery.js",
@@ -1103,7 +1103,7 @@
     },
     {
       "file": "dist/data/signature-passive-data.js",
-      "sha256": "9d8ecc4b5e04aad266388f53262a0dd8cf4c471999d8e8cb74bc872851127d06"
+      "sha256": "50d0fb17ff35a8914904c48ee52241f749c6b200e7560dde4b0bf8515493228c"
     },
     {
       "file": "dist/data/signature-pressure.js",
@@ -1203,7 +1203,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "f113ab2851438bba1c319906f52b6bff13b43588d5d9d0960f9513e89d2e6e9f"
+      "sha256": "ff31b23d9fe5a709c67bec68d8d0aad625d090f2b0e880fe3d78ce5fd6bc0558"
     },
     {
       "file": "dist/data/text/default.js",

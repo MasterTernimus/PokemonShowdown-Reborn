@@ -47,7 +47,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	astralward: 'Reflects status moves; Psychic-field Speed boost; reveals threats and Illusions.',
 	moonlightvigil: 'Blocks Intimidate; opposing moves spend extra PP; reveals Illusions.',
 	neurotoxin: 'Combines the listed abilities.',
-	punchfiend: 'Keen Eye, Unseen Fist and Inner Focus.',
+	punchfiend: AbilityDescriptionOverrides.punchfiend.shortDesc,
 	doublestrike:
 		'Maximizes multi-hit counts; 1.5x weak-move and 1.4x punching power, stacking when both apply.',
 	spinfiend: '1.5x power for moves at 60 power or less (80 on Factory); Prevents and cures sleep.',

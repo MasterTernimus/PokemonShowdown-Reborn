@@ -766,7 +766,6 @@ AbilityComponents.frostsovereign = ['snowwarning', ...SovereignPairs.frostsovere
 
 AbilityComponents.burningspirit = ['ultrainstinct', 'magmaarmor'];
 AbilityComponents.venompincer = ['poisontouch'];
-AbilityComponents.punchfiend = ['keeneye', 'innerfocus', 'unseenfist'];
 
 AbilityComponents.unbridledwrath = ['sheerforce', 'innerfocus'];
 

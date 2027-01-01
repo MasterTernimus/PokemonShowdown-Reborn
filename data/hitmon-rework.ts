@@ -3,7 +3,7 @@ import { composeSelectedAbility } from './selected-mega-simplifications';
 import { skipPassiveComponent } from './passive-ability-cleanup';
 
 export const HitmonComponents: { [id: string]: string[] } = {
-	punchfiend: ['ironfist', 'keeneye'],
+	punchfiend: ['ironfist'],
 	kickfiend: ['striker', 'limber'],
 	spinfiend: ['technician', 'steadfast'],
 	checkhook: ['unseenfist', 'ironfist'],
@@ -12,8 +12,8 @@ export const HitmonComponents: { [id: string]: string[] } = {
 };
 export const HitmonDescriptions = {
 	punchfiend: {
-		shortDesc: 'Iron Fist + Keen Eye.',
-		desc: 'Punching moves have 1.4x power. Prevents opposing accuracy drops, ignores evasion boosts, and reveals opposing Illusions. Mirror Arena entry grants +1 accuracy and Laser Focus.',
+		shortDesc: 'Iron Fist. Half damage from punches, 25% less from other priority. First punch taken per turn gives +1 Atk.',
+		desc: 'Iron Fist boosts punching moves by 40%. Takes half damage from punches and 25% less from other priority attacks. The first opposing punch to damage this Pokémon each turn raises Attack by 1.',
 	},
 	kickfiend: {
 		shortDesc: 'Striker + Limber.',
@@ -56,6 +56,19 @@ export function installHitmonRework(abilities: AbilityDataTable) {
 	for (const id of ['punchfiend', 'kickfiend', 'spinfiend'] as const) {
 		Object.assign(abilities[id], HitmonDescriptions[id]);
 		composeSelectedAbility(abilities, id, HitmonComponents[id], true);
+		if (id === 'punchfiend') {
+			abilities.punchfiend.onSourceModifyDamage = function (damage, source, target, move) {
+				if (source === target || move.category === 'Status') return;
+				if (move.flags.punch) return this.chainModify(0.5);
+				if (this.isBlockablePriority(move, 0)) return this.chainModify(0.75);
+			};
+			abilities.punchfiend.onAfterDamageApplied = function (damage, target, source, effect) {
+				if (!target.hp || !source || target.isAlly(source) || damage <= 0 ||
+					effect.effectType !== 'Move' || !effect.flags.punch || target.m.punchFiendTurn === this.turn) return;
+				target.m.punchFiendTurn = this.turn;
+				this.boost({ atk: 1 }, target, target, this.effect);
+			};
+		}
 		// An acquired selected copy must not repeat its own species passive.
 		for (const [key, handler] of Object.entries(abilities[id])) {
 			if (!key.startsWith('on') || typeof handler !== 'function') continue;

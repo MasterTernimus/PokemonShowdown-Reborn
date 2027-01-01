@@ -63,19 +63,19 @@ describe('Approved Pincer Punch Fiend and Pickpocket', () => {
 		assert.equal(q.status, 'psn');
 	});
 
-	it('Punch Fiend supplies Iron Fist and Keen Eye as a passive without removed contact protections', () => {
+	it('Punch Fiend keeps Iron Fist without Keen Eye or contact bypass', () => {
 		const [p, q] = setup('Punch Fiend', 'Hitmonchan', 'mirrorarenaterrain');
 		assert.deepEqual(p.getPassives(), ['punchfiend']);
-		assert.equal(p.boosts.accuracy, 1);
-		assert(p.volatiles.laserfocus);
+		assert.equal(p.boosts.accuracy, 0);
+		assert(!p.volatiles.laserfocus);
 		battle.boost({ accuracy: -1 }, p, q, Dex.moves.get('sandattack'));
-		assert.equal(p.boosts.accuracy, 1);
+		assert.equal(p.boosts.accuracy, -1);
 		assert(p.addVolatile('flinch', q));
 		battle.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
 		assert.equal(p.boosts.atk, -1);
 		const m = Dex.getActiveMove('machpunch');
 		battle.runEvent('ModifyMove', p, q, m, m);
-		assert(m.ignoreEvasion);
+		assert(!m.ignoreEvasion);
 		assert(!m.quarterContactProtect);
 		assert.equal(battle.runEvent('BasePower', p, q, m, 100), 140);
 		p.setAbility('No Ability');

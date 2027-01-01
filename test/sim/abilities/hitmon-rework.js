@@ -72,14 +72,41 @@ describe('Hitmon passive and signature rework', () => {
 			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('firepunch'), 100), 100);
 		});
 	}
-	it('Punch Fiend supplies Iron Fist once and Keen Eye without Serene Grace', () => {
+	it('Punch Fiend supplies Iron Fist once without Keen Eye or Serene Grace', () => {
 		const [p, q] = setup();
 		const move = hit(p, q, 'firepunch');
 		assert.equal(battle.runEvent('BasePower', p, q, move, 1000), 1400);
 		assert.equal(move.secondaries[0].chance, 20);
-		assert(move.ignoreEvasion);
+		assert(!move.ignoreEvasion);
 		battle.boost({ accuracy: -1 }, p, q);
-		assert.equal(p.boosts.accuracy, 0);
+		assert.equal(p.boosts.accuracy, -1);
+	});
+	for (const ability of ['Check Hook', 'Scrappy', 'Punch Fiend']) {
+		it('guards against punches and priority once with ' + ability, () => {
+			const [p, q] = setup('Hitmonchan', ability);
+			const damage = move => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove(move), 100);
+			assert.equal(damage('tackle'), 100);
+			assert.equal(damage('quickattack'), 75);
+			assert.equal(damage('firepunch'), 50);
+			assert.equal(damage('machpunch'), 50);
+			assert(!p.hasAbility('keeneye'));
+		});
+	}
+	it('raises Attack once per turn only for opposing punches that reach HP', () => {
+		const [p, q] = setup('Hitmonchan', 'Scrappy', 'doubles');
+		hit(p.allies()[0], p, 'machpunch');
+		hit(q, p, 'quickattack');
+		assert.equal(p.boosts.atk, 0);
+		p.addVolatile('substitute');
+		hit(q, p, 'firepunch');
+		assert.equal(p.boosts.atk, 0);
+		p.removeVolatile('substitute');
+		hit(q, p, 'cometpunch', { multihit: 3 });
+		hit(q.allies()[0], p, 'machpunch');
+		assert.equal(p.boosts.atk, 1);
+		battle.turn++;
+		hit(q, p, 'firepunch');
+		assert.equal(p.boosts.atk, 2);
 	});
 	it('Kick Fiend supplies Striker and Limber without Serene Grace or first-turn stat multipliers', () => {
 		const [p, q] = setup('Hitmonlee', 'Springheel');

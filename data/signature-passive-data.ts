@@ -45,7 +45,7 @@ export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	omensight: ['misalignedstars', 'forewarn', 'anticipation'],
 	omensightmega: ['misalignedstars', 'frisk', 'anticipation'],
 	breakingnews: ['forewarn'],
-	punchfiend: ['ironfist', 'keeneye'],
+	punchfiend: ['ironfist'],
 	kickfiend: ['striker', 'limber'],
 	spinfiend: ['technician', 'steadfast'],
 	royalremedy: ['naturalcure', 'healer'],
