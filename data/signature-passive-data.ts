@@ -19,6 +19,7 @@ export const SignaturePassiveSelections: { [id: string]: string } = {
 export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	splintershell: ['shellarmor', 'aftermath'], streetrunner: ['quickfeet'],
 	hoardinstinct: ['gluttony', 'ripen'], prismskin: ['stickyhold'],
+	polarfleece: ['static', 'icebody'],
 	crackback: ['angershell', 'shellarmor'],
 	toxicfallout: ['liquidooze', 'aftermath'],
 	causticooze: ['accumulation', 'liquidooze'],

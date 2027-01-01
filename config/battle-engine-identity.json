@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "e830537afb16a060bb2301de6463ad88a659e7b4c183eca100d7e850b32c493a",
-  "packageManifestSHA256": "6c7de98258a931ccbcc3ffc71f8b3f13361f43a0d021346a8c901f88f6a0d85e",
-  "mechanicsSHA256": "1e1aa48310534a443596ad665857747fac97beff0559b225d83aa1c1a5b4c445",
+  "packageEngineRevision": "0308c8dfe858e050b1720c85db07e5d3b98181192f618da61d85f0f9ce8850be",
+  "packageManifestSHA256": "ee0c6ef9e225d682cf31c0c904ff4f6d113f18f91a91c3ad285b95a5a3aa0f7e",
+  "mechanicsSHA256": "1e2df082ac105df994f8d768e353e9dde5eb7387282e61e2aa60bdf377f6de2a",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,11 +11,11 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "3072f2ea2da84fba3b9f6d4badecc28ed5803212b180abb83e90c8df44ef97d1"
+      "sha256": "c01cab0919bba8aab0eebec299500969ff99d6c04006a3511b947cb0cb0ae07c"
     },
     {
       "file": "dist/data/ability-components.js",
-      "sha256": "9a85d0c60679b0792d5002f44b75d08c92909fdb980bff28f2b3861ca5fadd95"
+      "sha256": "aeeaa01182af3bc9dd4af9f7a079b87f61821281e26ba085be7d9c41e24561d3"
     },
     {
       "file": "dist/data/ability-display-summaries.js",
@@ -51,7 +51,7 @@
     },
     {
       "file": "dist/data/aevian-minor-passives.js",
-      "sha256": "581cab9ccdaeec6f1203d999564663821391c73f99afe73d70c3ea715eabd931"
+      "sha256": "d3a1af9fcc2acce023ecb87bc0b37b4415a73cecee4508dd3c347ac433181eff"
     },
     {
       "file": "dist/data/aevian-web-moves.js",
@@ -1103,7 +1103,7 @@
     },
     {
       "file": "dist/data/signature-passive-data.js",
-      "sha256": "50d0fb17ff35a8914904c48ee52241f749c6b200e7560dde4b0bf8515493228c"
+      "sha256": "edb764b8b39238c80111158ba10b92fa3de13871d6ce3c243bdaf8f8f4a6acbf"
     },
     {
       "file": "dist/data/signature-pressure.js",
@@ -1203,7 +1203,7 @@
     },
     {
       "file": "dist/data/text/abilities.js",
-      "sha256": "ff31b23d9fe5a709c67bec68d8d0aad625d090f2b0e880fe3d78ce5fd6bc0558"
+      "sha256": "577b1686f29ef4a3970070601fdaff7a753df4dcec09dd0cf241aea4bf2b0e91"
     },
     {
       "file": "dist/data/text/default.js",

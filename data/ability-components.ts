@@ -1260,4 +1260,5 @@ AbilityComponents.twinscoops = ['competitive'];
 AbilityComponents.unbridledflight = ['limber'];
 AbilityComponents.siegeclaw = ['hypercutter'];
 AbilityComponents.toxicfallout = ['liquidooze', 'aftermath'];
+AbilityComponents.polarfleece = ['static', 'icebody'];
 AbilityComponents.crackback = ['angershell', 'shellarmor'];

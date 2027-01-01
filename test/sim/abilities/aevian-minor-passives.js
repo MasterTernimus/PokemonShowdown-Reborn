@@ -8,6 +8,22 @@ describe('Aevian passive additions and approved stats', () => {
 		battle?.destroy();
 		battle = null;
 	});
+	for (const [species, ability] of [['Ampharos-Aevian', 'Fluffy'], ['Ampharos-Aevian-Mega', 'Absolute Zero']]) {
+		it(species + ' retains Static and sustains with Ice Body each turn of hail', () => {
+			battle = common.createBattle([[
+				{ species, ability, moves: ['splash'] },
+			], [{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
+			const p = battle.p1.active[0];
+			assert.deepEqual(p.getPassives(), ['polarfleece']);
+			assert.deepEqual(AbilityComponents.polarfleece, ['static', 'icebody']);
+			if (ability === 'Fluffy') battle.field.setWeather('hail', p);
+			assert.equal(battle.field.weather, 'hail');
+			p.hp = 40;
+			battle.makeChoices('move 1', 'move 1');
+			battle.makeChoices('move 1', 'move 1');
+			assert.equal(p.hp, 40 + 2 * Math.floor(p.baseMaxhp / 16));
+		});
+	}
 	it('fills all empty slots with one approved passive and preserves existing passives', () => {
 		const preserved = { gyaradosaevian: 'ashenwake', gyaradosaevianmega: 'afterglow', froslassaevian: 'levitate', froslassaevianmega: 'hydration', volcaronaaevian: 'shielddust', laprasaevian: 'relicarmor', miloticaevian: 'marvelscale', toxtricityaevian: 'feedback', toxtricityaeviangmax: 'feedback', skeledirgeaevian: 'blaze' };
 		for (const species of Dex.species.all().filter(s => s.name.includes('Aevian'))) {

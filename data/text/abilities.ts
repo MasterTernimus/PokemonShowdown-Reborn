@@ -6270,6 +6270,12 @@ AbilitiesText.toxicfallout = {
 	desc: 'Liquid Ooze reverses drains at 1.5×, or 2× on Wasteland or Murkwater. Aftermath costs a foe 1/6 max HP for a ranged KO or 1/3 on contact (1/2 in Corrosive Mist).',
 };
 
+AbilitiesText.polarfleece = {
+	name: 'Polar Fleece',
+	shortDesc: 'Static + Ice Body. Heals 1/16 HP in hail. Contact can paralyze or cause frostbite.',
+	desc: 'Static can paralyze contact attackers. Ice Body can inflict frostbite and restores 1/16 HP each turn in hail or on Icy, Snowy Mountain or Cold Eclipse. Hail on Cold Eclipse restores 1/8 instead.',
+};
+
 AbilitiesText.crackback = {
 	name: 'Crackback',
 	shortDesc: 'Shell Armor + Anger Shell. Crossing half HP raises both offenses and Speed, lowering defenses.',

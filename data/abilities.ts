@@ -27347,5 +27347,8 @@ Abilities.toxicfallout = {
 	},
 };
 
+Abilities.polarfleece = { name: 'Polar Fleece', num: 47967, rating: 4, flags: {} };
+composeSelectedAbility(Abilities, 'polarfleece', AbilityComponents.polarfleece, true);
+
 Abilities.crackback = { name: 'Crackback', num: 47964, rating: 4, flags: {} };
 composeSelectedAbility(Abilities, 'crackback', ['angershell', 'shellarmor'], true);
