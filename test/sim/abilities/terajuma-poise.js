@@ -63,6 +63,30 @@ describe('Milotic-Terajuma Tidal Poise', () => {
 		user.setStatus('par', target);
 		assert.equal(battle.runEvent('ModifyDef', user, target, null, 100), 150);
 	});
+	it('turns Aqua Tail into Tidal Lash, drops Defense and heals once per turn for either tail', () => {
+		const [user, target] = start();
+		user.hp = 50;
+		target.hp = target.maxhp = 10000;
+		const recovery = Math.floor(user.baseMaxhp / 16);
+		assert.equal(user.getMoves()[0].move, 'Tidal Lash');
+		battle.makeChoices('move 1', 'move 1');
+		assert.equal(target.boosts.def, -1);
+		assert.equal(user.hp, 50 + recovery);
+		assert.equal(user.moveSlots[0].pp, user.moveSlots[0].maxpp - 1);
+		battle.makeChoices('move 2', 'move 1');
+		assert.equal(user.hp, 50 + recovery * 2);
+		battle.actions.useMove('tailsmash', user, { target });
+		const afterFirst = user.hp;
+		battle.actions.useMove('aquatail', user, { target });
+		assert.equal(user.hp, afterFirst);
+		assert.equal(battle.activeMove.basePower, 100);
+		assert.equal(battle.activeMove.accuracy, true);
+		assert.equal(battle.activeMove.type, 'Water');
+		assert.equal(battle.activeMove.id, 'aquatail');
+		assert.equal(battle.runEvent('BasePower', user, target, battle.activeMove, 100), 150);
+		user.addVolatile('gastroacid');
+		assert.equal(user.getMoves()[0].move, 'Aqua Tail');
+	});
 	it('does not change the standalone abilities or ordinary Milotic', () => {
 		assert(!Object.values(Dex.species.get('milotic').abilities).includes('Tidal Poise'));
 		const [user, target] = start('Whiplash');

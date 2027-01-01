@@ -3,6 +3,7 @@ import type { MoveDataTable } from '../sim/dex-moves';
 const jet = { base: 'flamethrower', name: 'Furnace Jet', ability: 'furnaceheart' };
 const chi = { base: 'chistrike', name: 'Fourfold Chi', ability: 'perfectform' };
 export const PressureSignatures = {
+	miloticterajuma: { base: 'aquatail', name: 'Tidal Lash', ability: 'tidalpoise' },
 	nidoking: { base: 'poisonjab', name: 'Crown Jab', ability: 'patriarchswrath' },
 	nidoqueen: { base: 'earthpower', name: 'Crown Quake', ability: 'matriarchsvigil' },
 	goodra: { base: 'dragonpulse', name: 'Shelter Pulse', ability: 'gentleembrace' },
@@ -16,6 +17,11 @@ export const PressureSignatures = {
 };
 
 export const PressureMoveText = {
+	tidallash: {
+		name: PressureSignatures.miloticterajuma.name,
+		shortDesc: 'Never misses. Lowers Defense by 1.',
+		desc: 'This tail attack bypasses accuracy checks and lowers the target’s Defense by 1 stage.',
+	},
 	crownjab: {
 		name: PressureSignatures.nidoking.name,
 		shortDesc: '30% chance to poison.',
@@ -71,6 +77,7 @@ export const PressureMoveText = {
 // Upgrade the learned move in place so PP, fields, Max moves and other users keep the original ID.
 export function installPressureMoves(moves: MoveDataTable) {
 	for (const [route, id, num, basePower] of [
+		[PressureSignatures.miloticterajuma, 'tidallash', 33382, 100],
 		[PressureSignatures.drapion, 'visecrunch', 33371, 90],
 		[chi, 'fourfoldchi', 33372, 90],
 		[PressureSignatures.electivire, 'voltagefist', 33373, 80],
@@ -87,6 +94,7 @@ export function installPressureMoves(moves: MoveDataTable) {
 		const upgrade = {
 			name: route.name, basePower,
 			...(id === 'visecrunch' ? { critRatio: 2 } : {}),
+			...(id === 'tidallash' ? { secondary: { chance: 100, boosts: { def: -1 } } } : {}),
 		};
 		moves[id] = {
 			...original, ...PressureMoveText[id], ...upgrade, num, isNonstandard: 'Custom',
@@ -97,6 +105,10 @@ export function installPressureMoves(moves: MoveDataTable) {
 			if (move.isMax || move.isZ || PressureSignatures[user.species.id as keyof typeof PressureSignatures] !== route ||
 				!(id === 'fourfoldchi' ? user.hasAbilityOrPassive(route.ability) : user.hasAbility(route.ability))) return;
 			Object.assign(move, upgrade);
+			if (upgrade.secondary) {
+				move.secondary = { ...upgrade.secondary, boosts: { ...upgrade.secondary.boosts } };
+				move.secondaries = [move.secondary];
+			}
 			if (id === 'fourfoldchi') move.flags = { ...move.flags, punch: 1 };
 		};
 	}

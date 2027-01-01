@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "0308c8dfe858e050b1720c85db07e5d3b98181192f618da61d85f0f9ce8850be",
-  "packageManifestSHA256": "ee0c6ef9e225d682cf31c0c904ff4f6d113f18f91a91c3ad285b95a5a3aa0f7e",
-  "mechanicsSHA256": "1e2df082ac105df994f8d768e353e9dde5eb7387282e61e2aa60bdf377f6de2a",
+  "packageEngineRevision": "cab944acdc87d739bdb005f19566aae4896a6e20b6b79dd66b11746487fb202f",
+  "packageManifestSHA256": "928461c84dd66bef0d0bab9218da417f72da2b795106b2508d57f080ca5675b0",
+  "mechanicsSHA256": "6f562e1dbf36689e7dee4622e5f8c7d2bf3135d83de75a7ee3ac88c729015e83",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -439,7 +439,7 @@
     },
     {
       "file": "dist/data/hitmon-rework.js",
-      "sha256": "1597603011ce03fa092e24f75328e8ee75c99c63065350f5612cd8708e845a37"
+      "sha256": "8a836a3879890ebbe492702a0bd0b5f536635b5a258713c20080a112d3cfbc88"
     },
     {
       "file": "dist/data/hoenn-mastery.js",
@@ -879,7 +879,7 @@
     },
     {
       "file": "dist/data/pressure-signatures.js",
-      "sha256": "8cfc7b78f1c129992cc023c80ef5c82c326fb4210c02ff5d6688daec9a53f9a7"
+      "sha256": "9e4c0fd0b6a901fedabea7c7effaddfe0ad113279086dc848954602fe82a3226"
     },
     {
       "file": "dist/data/pride-if.js",
@@ -1195,7 +1195,7 @@
     },
     {
       "file": "dist/data/terajuma-poise.js",
-      "sha256": "6fd8fc8b404dc47c3447f5cfb746857582c8c7b2b1b6c8c21b61c55fb64dc9ff"
+      "sha256": "d651ba8fdb84519d2efa537ce67c1c7ac2b80d525a5f54876115ea136f9943ea"
     },
     {
       "file": "dist/data/terrains.js",

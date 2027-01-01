@@ -12,7 +12,7 @@ export const HitmonComponents: { [id: string]: string[] } = {
 };
 export const HitmonDescriptions = {
 	punchfiend: {
-		shortDesc: 'Iron Fist. Half damage from punches, 25% less from other priority. First punch taken per turn gives +1 Atk.',
+		shortDesc: 'Iron Fist. Takes 50% less from punches, 25% less from other priority. +1 Atk on a punch once/turn.',
 		desc: 'Iron Fist boosts punching moves by 40%. Takes half damage from punches and 25% less from other priority attacks. The first opposing punch to damage this Pokémon each turn raises Attack by 1.',
 	},
 	kickfiend: {
