@@ -85,7 +85,7 @@ describe('Approved Rejuv passives', () => {
 			donphan: 'tuskarmor',
 			breloom: 'effectspore',
 			bronzong: 'heatproof',
-			drapion: 'poisontouch',
+			drapion: 'battlearmor',
 			musharna: 'owntempo',
 			unfezant: 'rivalry',
 			sigilyph: 'misalignedstars',

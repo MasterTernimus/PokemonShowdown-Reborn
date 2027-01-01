@@ -156,7 +156,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	cursedkeepsake: 'Curses attackers; cursed foes deal 0.5x; heals 1/2 Curse damage.',
 	curseddoll: November16BalanceDescriptions.curseddoll.shortDesc,
 	cursedmarionette:
-		'Status priority; attacks and incoming hits curse; cursed foes deal 20% less damage; Curse damage heals it.',
+		'Cursed Body + Patchwork Heart. Curse foes with status moves. +20% power against cursed foes.',
 	sandsovereign: 'Solid Rock; eight-turn sand; Rock/Ground matchup; Rock/Dark hits break screens.',
 	tyrantstream: 'Biting moves have 1.5x power.',
 	frostsovereign:
@@ -206,8 +206,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	riptideclaws:
 		'Double Speed in rain; 1.3x contact power; critical-hit/damage protection; ignores abilities.',
 	tidaljaw: November16BalanceDescriptions.tidaljaw.shortDesc,
-	sacredpower:
-		'Normal moves become Dark type and have 1.3x power; 1.3x Dark/Ghost power; Fairy Tale entry gives +1 Sp. Def.',
+	sacredpower: 'Duskilate + Magic Guard. Fairy Tale entry gives +1 Sp. Def.',
 	enviousshadow: November16BalanceDescriptions.enviousshadow.shortDesc,
 	caverndrake: November16BalanceDescriptions.caverndrake.shortDesc,
 	eternalflower: 'Resists Grass and Poison. No weaknesses in Flower Garden. Stronger on Holy Field.',
@@ -233,7 +232,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 		'Move KOs boost highest stat; once per entry, Heal Bell curing status clears negative Sp. Def.',
 	soothingpresence: 'Combines the listed abilities.',
 	verdanthospitality: November16BalanceDescriptions.verdanthospitality.shortDesc,
-	verdantsanctuary: 'Grassy Terrain on entry; Hospitality and Friend Guard.',
+	verdantsanctuary: 'Grassy Terrain on entry. Thick Fat, Hospitality and Friend Guard.',
 	echosense: 'Echo Fiend. Ignore defensive boosts on foes damaged by your sound moves last turn.',
 	wingedwraith:
 		"Inner Focus + Infiltrator. Prevents flinching and Intimidate. Bypasses screens and Substitute.",
@@ -1021,7 +1020,7 @@ import { DustoxAbilityDescriptions } from './dustox-approved';
 for (const [id, text] of Object.entries(DustoxAbilityDescriptions))
 	AbilityDisplaySummaries[id] = text.shortDesc;
 
-AbilityDisplaySummaries.mothborn = 'Bug attacks gain STAB without stacking; Shield Dust.';
+AbilityDisplaySummaries.mothborn = 'Bug STAB and resistances. Shield Dust.';
 AbilityDisplaySummaries.prismwings =
 	'Tinted Lens; first resisted foe HP hit after activation gives +1 Speed.';
 

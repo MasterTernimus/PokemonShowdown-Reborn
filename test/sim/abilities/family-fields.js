@@ -123,10 +123,10 @@ describe('Family field rules', () => {
 		assert(move.ignorePositiveDefensive);
 		assert.equal(p.side.voices.pages, 1);
 	});
-	it('includes Divine Favor on Mega Falinks and keeps the native ability', () => {
+	it('keeps Mega Falinks independent from Divine Favor', () => {
 		const [p, q] = setup([mon('Falinks-Mega', 'Phalanx Form', 'slash')]);
-		assert.match(p.getAbility().desc, /Divine Favor/);
-		assert(hit(p, q, 'slash').ignorePositiveDefensive);
+		assert(!p.hasAbility('divinefavor'));
+		assert(!hit(p, q, 'slash').ignorePositiveDefensive);
 	});
 	it('heals and cures a burn with Mercy’s Debt', () => {
 		const [p,, a] = setup([mon('Aromatisse', 'False Memories', 'healpulse'), foe], null, true);
@@ -145,7 +145,7 @@ describe('Family field rules', () => {
 	});
 	it('supports the new ordinary move slots', () => {
 		const validator = TeamValidator.get('gen9nofieldsinglesgame@@@Obtainable Moves, Obtainable Abilities');
-		for (const set of [king, heart, claw, court[1], mon('Falinks', 'Divine Favor', 'slash'),
+		for (const set of [king, heart, claw, court[1], mon('Falinks', 'United Front', 'noretreat'),
 			mon('Beheeyem', 'Predestined End', 'futuresight'), mon('Forretress', 'Perfect Construction', 'flashcannon')]) {
 			assert.equal(validator.validateTeam([{ ...set, moves: set.moves.slice(0, 1) }]), null, set.species);
 		}

@@ -11,7 +11,8 @@ const summaries: Record<string, string> = {
 	relicimpact: 'Sturdy. Survive at half HP or less to clear Attack drops and gain +1 Speed once per entry.',
 	relicfury: 'Once per entry, survive at half HP or less for +1 Speed and +1 to your higher offense.',
 	relicchill: 'Volt Absorb + Ice Body. In hail, Electric hits lower Speed once per target per move.',
-	patchworkheart: 'Repeated attacks deal 20% less. Pair with Crimson Scorpion to copy attacks with Mimic.',
+	cursedmarionette: 'Cursed Body + Patchwork Heart. Hits on cursed foes gain 20% power and can Disable.',
+	patchworkheart: 'With Crimson Scorpion, copy attacks via Mimic. After the first faint, repeats deal 20% less.',
 	crimsonscorpion: 'Sniper + Long Reach. Bug and Poison STAB. Pair with Patchwork Heart to power up Pin Missile.',
 	worldinashes: 'Infiltrator. Hits and burns charge Great Fire. Will-O-Wisp becomes Capital Ablaze.',
 	bloodstainedsmile: 'Super Luck. Slices heal. Hits build shared Obsession.',
@@ -26,16 +27,16 @@ const summaries: Record<string, string> = {
 	perfectidol: 'Dazzling and sound STAB. A White Star weakens the next attack and heals the target.',
 	finalcut: 'Infiltrator. Mark foes that hit you, boost or KO an ally. Strike harder and heal.',
 	gildedgrace: 'Technician. Blocks the first Sp. Atk drop from your own damaging move per entry.',
-	heavyartillery: 'Pulse and bullet attacks hit all foes and break screens. Power is 1.75×, or 2× with Full Output.',
-	maximumoutput: 'Beams, pulses and blasts gain 20% power, or 50% after taking a hit.',
-	thundergod: 'Two contact hits prime a sure-hit Electric attack at 1.5× power.',
+	heavyartillery: 'Pulses and bullets hit all foes at 1.75×, or 2× with Full Output.',
+	maximumoutput: 'Take 10% less damage. Beams, pulses and blasts gain 20% power, or 50% when ready.',
+	thundergod: 'One contact hit or two ranged hits prime a sure-hit Electric attack at 1.5× power.',
 	plasmaeruption: 'Fire and Electric attacks can swap types. Build two charges to unleash a discharge.',
 	misalignedstars: 'Takes 10% less damage. Halves repeat attacks and heals, or blocks repeat status moves.',
 	silentreprisal: 'Punishes repeat moves and shares damage with all foes.',
 	bewitchingmajesty: 'Blocks priority, sets Bewitched Aura and shares damage with foes.',
-	sharedanguish: 'Once per turn share ½ of damage survived, capped at ⅙ per foe. In FFA, share 60% capped at ⅕.',
-	memoryfeast: 'Once per entry, hit a foe to disable its last move for two turns and heal ¼ HP.',
-	mutableflesh: 'First weakness hit deals 20% less. Survive to cure status, heal 25% and resist that type.',
+	sharedanguish: 'Share 55% of damage survived once a turn (max ⅙ per foe). In FFA, share 60% (max ⅕).',
+	memoryfeast: 'Once per entry, hit a foe to disable its last move for two turns and heal 30% HP.',
+	mutableflesh: 'First weakness hit deals 25% less. Survive to cure status, heal 25% and resist that type.',
 	royalscales: 'Adapts to a weakness, doubles Speed in rain and turns Normal moves into Dragon.',
 	corrosiveburn: 'Adapts to a weakness. Fire and Poison hits build Fever. Fire punishes poisoned foes.',
 	goldentalons: 'Steel, Flying and slicing hits charge Razor Plume for Spikes and healing.',
@@ -50,7 +51,6 @@ const summaries: Record<string, string> = {
 	mourningsnow: 'Eight turns of hail and Aurora Veil. Attacks have a 30% extra chance of frostbite.',
 	enviousshadow: 'Void Veil + Misaligned Stars. Charge Void Volley to heal and steal an offensive boost.',
 	unleashedego: 'Ultra Ego + Levitate. Two Water or Dark hits prime the next to lower both offenses.',
-	cursedmarionette: 'Curses foes and deals 30% more to them. Grudge can disable their last move.',
 	coldlogic: 'Scouts threats. Physical and special hits charge a 1.5× attack and a one-hit guard.',
 	tomeofavarice: 'Records hits, drains PP and heals from ally Revisions. Greed Gospel spends at four.',
 	emptylibrary: 'Absorb Psychic or Ghost to guard a partner. Hit with either to heal a teammate.',
@@ -115,7 +115,7 @@ for (const id of [
 }
 
 const teamwork = 'Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. ' +
-	'Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.';
+	'Great Fire keeps role bonuses and chips foes for 1/16 each turn. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.';
 const voicePages = 'Each faint adds 1 page. Take 10% less at 2. At 3, spend all pages on hit to heal 1/8 HP.';
 const perfectOutcome = 'At 3, take 10% less and block drops. At 5, hit 25% harder through screens and defense boosts. Active members heal ¼ and clear drops. Keep 2 Revisions.';
 const points: Record<string, string[]> = {
@@ -145,6 +145,7 @@ const points: Record<string, string[]> = {
 	],
 	crimsonscorpion: [
 		voicePages,
+		'Until the first faint, protect Heart from 25% of attack damage, even from the bench. When active, halve one lethal hit on Heart per entry.',
 		'Pin Missile becomes Hell’s Snipe. Reconstruction gives it 5 hits instead of 3, or adds a follow-up to other attacks.',
 		'Hit the same foe as your partner in doubles for +1 crit stage on the second attack.',
 	],
@@ -180,6 +181,7 @@ const points: Record<string, string[]> = {
 		'Status doubles Lantern Wake’s power. Switching keeps your charges.',
 	],
 	heavyartillery: [
+		'Full Output breaks screens on HP damage. Maximum Output adds no extra damage reduction.',
 		'In FFA, the chosen foe takes full damage and the others take half.',
 		'Both defenses gain +1 after an idle turn or switch to −1 when attacking, even on a miss.',
 		'Counter Battery reloads both defenses and readies Full Output on the first super-effective hit survived each entry.',
@@ -191,7 +193,7 @@ const points: Record<string, string[]> = {
 		'Focus Blast becomes Granite Blast. At Full Output it bypasses screens and targets the lower defense.',
 	],
 	thundergod: [
-		'Contact gains 15% power. Mark the same foe twice, or once if paralyzed. Marks survive switching.',
+		'Contact gains 15% power. Special hits count. One hit primes a paralyzed foe. Marks survive switches.',
 		'Discharge spends the marks and has a 30% paralysis chance. Thunder Punch becomes Lightning Rend.',
 		'Once per battle after discharging, half HP or less awakens Amber. Cure status and gain +1 Speed and higher offense.',
 		'For 3 turns, Electric attacks always hit at 1.3× power (1.5× on discharge). No healing. Lose ⅛ HP per turn. Switching ends Amber.',
@@ -199,8 +201,8 @@ const points: Record<string, string[]> = {
 	plasmaeruption: [
 		'Fire and Electric attacks have a 50% chance to swap types. Electric can burn and Fire can paralyze.',
 		'Each charge heals 1/16 HP. The first raises your higher offense and the second raises Speed.',
-		'Discharge heals ⅛ HP on a hit and starts flight. A spread move can trigger it immediately.',
-		'During flight, Electric moves gain 20% power. Landing boosts the next Fire attack by 30%.',
+		'Discharge heals ⅛ HP on a hit. A spread move can trigger it immediately.',
+		'Discharge spends the core even if blocked. Start charging again on your next attack.',
 	],
 	misalignedstars: [
 		'Scouts threats on entry. The last warned attack usually deals 25% less damage.',
@@ -209,7 +211,7 @@ const points: Record<string, string[]> = {
 	],
 	silentreprisal: [
 		'Misaligned Stars remembers moves across switches. Once per turn, halve a repeat attack and heal, or block a repeated status move.',
-		'Shared Anguish echoes ⅓ of the damage you actually took to each foe, capped at ⅛ of their max HP.',
+		'Shared Anguish echoes 55% of damage survived once a turn (max ⅙ per foe), or 60% in FFA (max ⅕).',
 	],
 	bewitchingmajesty: [
 		'Bewitched Aura boosts Psychic and Fairy attacks by 20% for 5 turns.',

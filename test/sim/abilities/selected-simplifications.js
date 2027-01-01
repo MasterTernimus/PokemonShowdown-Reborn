@@ -200,11 +200,11 @@ describe('Individually selected Mega simplifications', () => {
 		assert(!p.hasAbilityOrPassive('liquidooze'));
 		assert.equal(battle.runEvent('ModifySTAB', p, q, Dex.getActiveMove('sludgebomb'), 2), 2.25);
 	});
-	it('Phalanx Form keeps trap escape without granting Steel STAB to off-type copied holders', () => {
+	it('Phalanx Form respects trapping without granting Steel STAB to off-type copied holders', () => {
 		assert.deepEqual(Dex.species.get('falinksmega').types, ['Fighting', 'Steel']);
 		const [p, q] = setup('Mew', 'Phalanx Form'), move = Dex.getActiveMove('flashcannon');
 		battle.runEvent('ModifyMove', p, q, move, move); assert(!move.forceSTAB);
-		p.trapped = true; battle.runEvent('TrapPokemon', p); assert.equal(p.trapped, false);
+		p.trapped = true; battle.runEvent('TrapPokemon', p); assert.equal(p.trapped, true);
 	});
 	for (const hp of [1600, 200]) it('ordinary Cursed Marionette Ghost Curse pays the local 1/3 cost at HP ' + hp, () => {
 		const [p, q] = setup('Banette-Mega', 'Cursed Marionette'); p.hp = hp;

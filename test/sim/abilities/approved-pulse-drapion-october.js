@@ -81,10 +81,10 @@ describe('Approved PULSE forms and Drapion abilities', () => {
 	});
 
 	it('Drapion has its new ordinary abilities and preserves Aevian Toxin', () => {
-		const [drapion] = start('Drapion', 'Battle Armor', ['nightslash']);
+		const [drapion] = start('Drapion', 'Venom Instinct', ['nightslash']);
 		assert.deepEqual(drapion.species.abilities,
-			{ 0: 'Battle Armor', 1: 'Crimson Scorpion', H: 'Crushing Venom', S: 'Aevian Toxin' });
-		assert.deepEqual(drapion.getPassives(), ['poisontouch']);
+			{ 0: 'Venom Instinct', 1: 'Crimson Scorpion', H: 'Crushing Venom', S: 'Aevian Toxin' });
+		assert.deepEqual(drapion.getPassives(), ['battlearmor']);
 	});
 
 	it('retains the legacy Razor Reach non-contact slicing effect on a copied holder', () => {

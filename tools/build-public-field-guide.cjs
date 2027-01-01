@@ -52,6 +52,34 @@ for (const field of ['burningterrain', 'volcanicterrain', 'superheatedterrain'])
   if (!index[field].abilities.includes(id)) index[field].abilities.push(id);
  }
 }
+// Effects in shared helpers and stage checks are invisible to the literal scan.
+function reference(field, kind, ...ids) {
+ const list = index[field][kind];
+ for (const id of ids) if (!list.includes(id)) list.push(id);
+}
+for (const field of require('../dist/data/audit-reworks-approved').relentlessHuntFields) {
+ reference(field, 'abilities', 'relentlesshunt');
+}
+for (const field of ['ashenbeachterrain','psychicterrain','icyterrain','snowymountainterrain','coldeclipseterrain']) {
+ reference(field, 'abilities', 'zenmode');
+}
+for (let stage=1;stage<=5;stage++) reference('flowergarden'+stage,'abilities','eternalflower');
+reference('flowergarden1','abilities','flowergift','swarm');
+reference('flowergarden1','moves','growth','rototiller','secretpower');
+reference('flowergarden1','items','syntheticseed');
+reference('flowergarden2','abilities','harvest','leafguard');
+reference('flowergarden2','moves','ingrain');
+reference('flowergarden3','abilities','flowerveil');
+reference('flowergarden3','moves','floralhealing','sweetscent');
+reference('flowergarden4','abilities','chlorophyll');
+reference('flowergarden4','moves','ingrain');
+reference('flowergarden5','moves','secretpower');
+reference('newworldterrain','moves','gravity');
+reference('starlightarenaterrain','moves','gravity');
+reference('corrosivemistterrain','abilities','coldlogic');
+reference('fairytaleterrain','abilities','auroradomain');
+reference('glitchterrain','moves','hyperbeam');
+reference('mirrorarenaterrain','moves','mirrorshot');
 // Mountain also references components directly in its terrain callback.
 for (const id of ['longreach', 'windpower', 'windrider', 'galewings', 'rockypayload']) {
  if (!index.mountainterrain.abilities.includes(id)) index.mountainterrain.abilities.push(id);

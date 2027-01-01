@@ -20,13 +20,12 @@ type SequenceMove = ActiveMove & {
 
 function recordOpposingMove(this: Battle, target: Pokemon, source: Pokemon, move: ActiveMove) {
 	if (!target.hp || target.isAlly(source)) return;
-	const state = target.m.misalignedStars ||= { recorded: {}, spentEntry: {} };
+	const state = target.m.misalignedStars ||= { recorded: {} };
 	const hit = target.getMoveHitData(this.activeMove || move);
 	if (hit.starsHealDivisor || hit.starsBlocked) return;
 	if (!state.recorded[move.id]) {
 		state.recorded[move.id] = true;
 		hit.starsFirstUse = true;
-		state.spentEntry[move.id] = target.m.ultraRivalryEntryToken;
 	}
 }
 
@@ -39,17 +38,10 @@ function blockRecordedMove(this: Battle, target: Pokemon, move: ActiveMove, sour
 	state.lastTriggerTurn = this.turn;
 	source.m.starsBlockedBy = target;
 	source.m.starsBlockedTurn = this.turn;
-	state.spentEntry ||= {};
-	state.spentEntry[move.id] = target.m.ultraRivalryEntryToken;
 	hit.starsBlocked = true;
 	this.add('-activate', target, 'ability: Misaligned Stars');
 	this.add('-message', 'The stars were bad for that outcome…');
 	return null;
-}
-
-function cushionRepeat(holder: Pokemon, id: ID) {
-	const spent = holder.m.misalignedStars?.spentEntry;
-	return spent && id in spent && spent[id] !== holder.m.ultraRivalryEntryToken;
 }
 
 function gainCharge(this: Battle, damage: number, target: Pokemon, source: Pokemon, move: SequenceMove) {
@@ -98,7 +90,7 @@ function frameHit(this: Battle, damage: number, target: Pokemon, source: Pokemon
 export const CombatSequenceDescriptions = {
 	convergence: convergenceText,
 	misalignedstars: {
-		shortDesc: 'Takes 10% less damage. Once per turn, halves a repeat attack and heals, or blocks a repeat status.',
+		shortDesc: 'Anticipation. Take 10% less. Once per turn, halve a repeat hit and heal 1/8, or block repeat status.',
 		desc: misalignedStarsEffect,
 	},
 	frameperfect: {
@@ -167,7 +159,6 @@ export function installCombatSequences(
 		recordOpposingMove.call(this, target, source, move);
 		const hit = target.getMoveHitData(this.activeMove || move);
 		if (hit.starsHealDivisor) {
-			target.m.misalignedStars.spentEntry[move.id] = target.m.ultraRivalryEntryToken;
 			hit.starsHeal = target;
 		}
 	};
@@ -186,12 +177,10 @@ export function installCombatSequences(
 		const hit = target.getMoveHitData(this.activeMove || effect);
 		if (!hit.starsHealDivisor) {
 			if (!state || state.lastTriggerTurn === this.turn || hit.starsFirstUse) return;
-			const returning = cushionRepeat(target, effect.id);
-			if (!returning && !state.recorded[effect.id]) return;
+			if (!state.recorded[effect.id]) return;
 			// Lock the field bonus to the first strike, even if this move changes the field.
 			hit.starsNewWorld = this.field.isTerrain('newworldterrain');
-			hit.starsHealDivisor = this.field.isTerrain('starlightarenaterrain') ?
-				(returning ? 6 : 3) : (returning ? 8 : 4);
+			hit.starsHealDivisor = this.field.isTerrain('starlightarenaterrain') ? 6 : 8;
 			state.lastTriggerTurn = this.turn;
 			if (hit.starsNewWorld) this.add('-message', 'The stars bent the attack in New World!');
 		}
@@ -204,7 +193,7 @@ export function installCombatSequences(
 		delete hit.starsHeal;
 		this.add('-activate', holder, 'ability: Misaligned Stars');
 		const healed = this.heal(holder.baseMaxhp / hit.starsHealDivisor, holder, holder);
-		if (healed && (hit.starsHealDivisor === 3 || hit.starsHealDivisor === 6)) {
+		if (healed && hit.starsHealDivisor === 6) {
 			this.add('-message', 'The starlight deepened the healing!');
 		}
 	};
@@ -309,6 +298,21 @@ export function installCombatSequences(
 			};
 		}
 	}
+	// Choose one guard after Stars has decided whether this hit counts as a repeat.
+	const grip = abilities.reapersgrip;
+	delete grip.onSourceModifyDamage;
+	const starsGuard = grip.onDamage!;
+	grip.onDamage = function (damage, target, source, effect) {
+		const repeat = starsGuard.call(this, damage, target, source, effect);
+		if (repeat !== undefined || !source || source.isAlly(target) || effect.effectType !== 'Move' ||
+			effect.category === 'Status' || damage <= 0) return repeat;
+		// Fixed damage skips the ordinary 10% damage modifier.
+		if ((target.m.curses || 0) < 2) {
+			if (effect.damage || effect.damageCallback || effect.ohko) return;
+			return Math.max(1, this.modify(damage, 0.9));
+		}
+		return Math.max(1, this.modify(damage, 0.85));
+	};
 	for (const id of ['convergence', 'misalignedstars', 'frameperfect', 'insight', 'coldlogic',
 		...starsCompositeIds] as const) {
 		Object.assign(abilities[id], descriptions[id]);

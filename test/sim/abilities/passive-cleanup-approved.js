@@ -250,11 +250,11 @@ describe('Approved ordinary passive cleanup', () => {
 		]);
 		assert.deepEqual(
 			getAbilityDisplayComponents('cursedmarionette', ['prankster'], 'banettemega'),
-			['misalignedstars', 'patchworkheart']
+			['cursedbody', 'patchworkheart']
 		);
 		assert.equal(SharedPassiveAbilityDescriptions.cursedmarionette, undefined);
 		assert.match(Dex.abilities.get('cursedmarionette').desc, /1\/8/);
-		assert.match(Dex.abilities.get('cursedmarionette').desc, /1\.3x/);
+		assert.match(Dex.abilities.get('cursedmarionette').desc, /20% power/);
 		assert.deepEqual(getAbilityDisplayComponents('scaleshelter', ['shielddust'], 'masquerain'), [
 			'overcoat',
 		]);

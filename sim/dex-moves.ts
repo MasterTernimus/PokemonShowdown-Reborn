@@ -355,6 +355,7 @@ interface MoveHitData {
 		chainHit?: boolean,
 		starsFirstUse?: boolean,
 		starsBlocked?: boolean,
+		marionetteChecked?: boolean,
 		starsHealDivisor?: 3 | 4 | 6 | 8,
 		starsNewWorld?: boolean,
 		starsHeal?: Pokemon,
@@ -386,6 +387,7 @@ interface MoveHitData {
 
 type MutableMove = BasicEffect & MoveData;
 export interface ActiveMove extends MutableMove {
+	phalanxStrike?: boolean;
 	titanPincer?: boolean;
 	bideReleases?: Pokemon[];
 	turnaboutFoe?: Pokemon;

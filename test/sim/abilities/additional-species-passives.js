@@ -95,7 +95,7 @@ describe('Additional exact Sticky Hold, Soundproof and Suction Cups passives', (
 		}
 		for (const id of ['mukpulse', 'garbodorgmax', 'clobbopus', 'remoraid', 'lileep']) assert.deepEqual(Dex.species.get(id).passives, require('./passive-approval-overlays').current(id, before.previousPassives[id] || []));
 	});
-	for (const id of before.groups.stickyhold.filter(id => !['grimer', 'muk'].includes(id))) it(id + ' keeps its item against Knock Off through suppression and replacement', () => {
+	for (const id of before.groups.stickyhold.filter(id => !['grimer', 'muk', 'garbodor'].includes(id))) it(id + ' keeps its item against Knock Off through suppression and replacement', () => {
 		const [p, t] = setup(id); states(p, t, () => {
 			use('knockoff', t, p, { basePower: 1 });
 			assert.equal(p.item, 'leftovers');

@@ -1,12 +1,12 @@
 'use strict';
 const assert = require('assert').strict;
 const common = require('../../common');
-describe('Aevian Toxin full Merciless', () => {
+describe('Drapion Venom Instinct uses full Merciless', () => {
 	let battle;
 	afterEach(() => battle?.destroy());
 	function setup(foeAbility = 'No Ability') {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
-			[{ species: 'Drapion', ability: 'Aevian Toxin', moves: ['crunch', 'splash'] }],
+			[{ species: 'Drapion', ability: 'Venom Instinct', moves: ['crunch', 'splash'] }],
 			[{ species: 'Mew', ability: foeAbility, moves: ['splash'] }],
 		]);
 		battle.makeChoices('team 1', 'team 1');
@@ -17,8 +17,8 @@ describe('Aevian Toxin full Merciless', () => {
 		const a = p.getAbility();
 		assert.equal(a.onModifyCritRatio, battle.dex.abilities.get('merciless').onModifyCritRatio);
 		assert(!battle.dex.abilities.get('layeredcoat').onModifyCritRatio);
-		const users = battle.dex.species.all().filter(s => Object.values(s.abilities).includes('Aevian Toxin')).map(s => s.id);
-		assert.deepEqual(users.sort(), ['drapion', 'drapionrejuv']);
+		const users = battle.dex.species.all().filter(s => Object.values(s.abilities).includes('Venom Instinct')).map(s => s.id);
+		assert.deepEqual(users.sort(), ['drapion']);
 		const move = battle.dex.getActiveMove('crunch');
 		assert.equal(battle.runEvent('ModifyCritRatio', p, foe, move, 0), 0);
 		foe.setStatus('psn');
@@ -38,6 +38,15 @@ describe('Aevian Toxin full Merciless', () => {
 			assert(actual > 0);
 		});
 	}
+	it('poisons on contact and enables a guaranteed critical hit on the next attack', () => {
+		const [p, foe] = setup();
+		assert(p.hasAbility('poisontouch'));
+		assert.deepEqual(p.getPassives(), ['battlearmor']);
+		battle.randomChance = (n, d) => n >= d || (n === 3 && d === 10);
+		battle.makeChoices('move crunch', 'move splash');
+		assert.equal(foe.status, 'psn', battle.log.join('\n'));
+		assert.equal(battle.runEvent('ModifyCritRatio', p, foe, battle.dex.getActiveMove('crunch'), 0), 5);
+	});
 	it('respects critical-hit immunity', () => {
 		const [p, foe] = setup('Battle Armor');
 		foe.setStatus('psn');

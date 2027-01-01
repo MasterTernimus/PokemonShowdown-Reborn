@@ -10,8 +10,6 @@ type PlasmaAttack = {
 	struck: Map<Pokemon, number>,
 	primaryDamage: number,
 	eruption: boolean,
-	airborne: boolean,
-	landing: boolean,
 	resolved?: boolean,
 };
 const qualifies = (move: ActiveMove) =>
@@ -107,7 +105,7 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 		flags: {},
 		shortDesc:
 			'Galvanize is passive. Fire/Electric hits heal and charge per target; the third hit discharges.',
-		desc: "Galvanize converts eligible Normal moves to Electric. They keep its power bonus when Plasma Eruption changes them to Fire. Fire/Electric attacks have a 50% chance to swap types, avoiding immunity on the first opponent when possible. The final type stays fixed: Electric adds 30% burn; Fire adds 30% paralysis. The holder is immune to both statuses. Outside its airborne phase, Fire and Electric attacks charge the core once per distinct target damaged, including Substitutes. An ally hit by a spread move counts if the same move also hits a foe. Each charging stage restores 1/16 max HP. The first gives +1 to the higher of Attack and Sp. Atk (Sp. Atk on ties). The second gives +1 Speed and readies the core. The next Fire or Electric attack has 1.30× power and restores 1/8 max HP if it damages a foe or its Substitute. A spread move reaching the third hit discharges immediately after damage. Its aftershock deals 30% of the primary foe’s actual HP loss to it and the other foes instead of boosting the initial hit. Discharge healing occurs once. Discharge resets Pressure and its remaining stat boosts. When the core was already ready before the attack, other foes take extra damage equal to 75% of the primary foe’s actual HP loss. All affected foes receive the opposite status if possible. After discharge, flies for two end-of-turn ticks: Ground immunity, +20% Electric power, and no Pressure gain. Iron Ball, Gravity, Smack Down and Ingrain prevent flight. Landing powers up the next Fire attack by 30%. Discharge and landing bonuses are spent even on a miss or block. Switching banks Pressure, but clears stat stages, flight and the landing bonus. Returning restores only the charge count. Losing the ability clears active Pressure. Strongest field bonus only: Fire +15% on Volcanic, Burning, Superheated or Dragon's Den; Electric +15% on Electric Terrain/Aura, Factory or Short Circuit; both +10% on Mountain, Cave, Crystal Cavern, Desert, Ashen Beach or effective sun; both +5% on Haunted, New World, Inverse, Big Top or Fairy Tale.",
+		desc: "Galvanize converts eligible Normal moves to Electric. They keep its power bonus when Plasma Eruption changes them to Fire. Fire/Electric attacks have a 50% chance to swap types, avoiding immunity on the first opponent when possible. The final type stays fixed: Electric adds 30% burn; Fire adds 30% paralysis. The holder is immune to both statuses. Fire and Electric attacks charge the core once per distinct target damaged, including Substitutes. An ally hit by a spread move counts if the same move also hits a foe. Each charging stage restores 1/16 max HP. The first gives +1 to the higher of Attack and Sp. Atk (Sp. Atk on ties). The second gives +1 Speed and readies the core. The next Fire or Electric attack has 1.30× power and restores 1/8 max HP if it damages a foe or its Substitute. A spread move reaching the third hit discharges immediately after damage. Its aftershock deals 30% of the primary foe’s actual HP loss to it and the other foes instead of boosting the initial hit. Discharge healing occurs once. Discharge resets Pressure and its remaining stat boosts. When the core was already ready before the attack, other foes take extra damage equal to 75% of the primary foe’s actual HP loss. All affected foes receive the opposite status if possible. A miss or block still spends a ready core. Charging resumes on the next attack. Switching saves only the charge count. Losing the ability clears active Pressure. Strongest field bonus only: Fire +15% on Volcanic, Burning, Superheated or Dragon's Den; Electric +15% on Electric Terrain/Aura, Factory or Short Circuit; both +10% on Mountain, Cave, Crystal Cavern, Desert, Ashen Beach or effective sun; both +5% on Haunted, New World, Inverse, Big Top or Fairy Tale.",
 		onStart(pokemon) {
 			pokemon.addVolatile('plasmacore');
 			if (['brn', 'par'].includes(pokemon.status)) pokemon.cureStatus();
@@ -147,8 +145,6 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 		},
 		onTryMove(source, target, move) {
 			if (!qualifies(move)) return;
-			if (source.volatiles.plasmaairborne && source.isGrounded())
-				source.removeVolatile('plasmaairborne');
 			source.addVolatile('plasmacore');
 			const spread = ['allAdjacent', 'allAdjacentFoes', 'all'].includes(move.target);
 			const primary = spread ?
@@ -164,11 +160,8 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 				struck: new Map(),
 				primaryDamage: 0,
 				eruption: source.volatiles.plasmacore.pressure >= 2,
-				airborne: !!source.volatiles.plasmaairborne,
-				landing: move.type === 'Fire' && !!source.volatiles.plasmalanding,
 			};
 			(move as any).plasmaAttack = data;
-			if (data.landing) source.removeVolatile('plasmalanding');
 			if (data.eruption) this.add('-activate', source, 'ability: Plasma Eruption');
 		},
 		onBasePowerPriority: 23,
@@ -176,9 +169,6 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 			if (!qualifies(move)) return;
 			const data = (move as any).plasmaAttack as PlasmaAttack | undefined;
 			if (data?.eruption) this.chainModify(1.3);
-			if ((data?.airborne ?? !!source.volatiles.plasmaairborne) && move.type === 'Electric')
-				this.chainModify(1.2);
-			if (data?.landing) this.chainModify(1.3);
 			const field = plasmaFieldMultiplier(this, source, move.type);
 			if (field !== 1) this.chainModify(field);
 		},
@@ -211,7 +201,7 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 			if (!core) return;
 			const midAttackDischarge = !data.eruption;
 			if (midAttackDischarge) {
-				if (!data.hit || data.airborne || source.volatiles.plasmaairborne || !source.hp || !source.isActive) return;
+				if (!data.hit || !source.hp || !source.isActive) return;
 				let hits = data.struck.size;
 				while (hits > 0 && core.pressure < 2) {
 					const old = core.pressure++;
@@ -254,15 +244,12 @@ export function installPlasmaEruption(abilities: AbilityDataTable) {
 			}
 			if (source.hp && source.isActive) {
 				if (data.hit) this.heal(source.baseMaxhp / 8, source, source, this.effect);
-				source.addVolatile('plasmaairborne');
 			}
 		},
 		onEnd(pokemon) {
 			if (pokemon.beingCalledBack && pokemon.hp) pokemon.m.bankedPlasma = pokemon.volatiles.plasmacore?.pressure || 0;
-			pokemon.m.plasmaClearing = true;
 			removePressure(this, pokemon);
-			for (const id of ['plasmacore', 'plasmaairborne', 'plasmalanding']) pokemon.removeVolatile(id);
-			delete pokemon.m.plasmaClearing;
+			pokemon.removeVolatile('plasmacore');
 		},
 	};
 }
@@ -275,46 +262,6 @@ export const PlasmaConditions: ConditionDataTable = {
 			this.effectState.pressure = pokemon.m.bankedPlasma || 0;
 			delete pokemon.m.bankedPlasma;
 			announcePressure(this, pokemon, 0, this.effectState.pressure);
-		},
-	},
-	plasmaairborne: {
-		name: 'Plasma Airborne',
-		noCopy: true,
-		duration: 2,
-		onStart(pokemon) {
-			if (
-				pokemon.hasItem('ironball') ||
-				this.field.getPseudoWeather('gravity') ||
-				pokemon.volatiles.smackdown ||
-				pokemon.volatiles.ingrain
-			)
-				return false;
-			this.add('-start', pokemon, 'Plasma Airborne');
-		},
-		onUpdate(pokemon) {
-			if (
-				pokemon.hasItem('ironball') ||
-				this.field.getPseudoWeather('gravity') ||
-				pokemon.volatiles.smackdown ||
-				pokemon.volatiles.ingrain
-			)
-				pokemon.removeVolatile('plasmaairborne');
-		},
-		onResidualOrder: 18,
-		onEnd(pokemon) {
-			this.add('-end', pokemon, 'Plasma Airborne');
-			if (pokemon.hp && !pokemon.m.plasmaClearing && pokemon.hasAbility('plasmaeruption'))
-				pokemon.addVolatile('plasmalanding');
-		},
-	},
-	plasmalanding: {
-		name: 'Plasma Landing',
-		noCopy: true,
-		onStart(pokemon) {
-			this.add('-start', pokemon, 'Plasma Landing');
-		},
-		onEnd(pokemon) {
-			this.add('-end', pokemon, 'Plasma Landing', '[silent]');
 		},
 	},
 };

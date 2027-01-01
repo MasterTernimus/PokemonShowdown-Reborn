@@ -70,7 +70,7 @@ export function installDraftSupport(a: AbilityDataTable) {
 			this.add('-sideend', source.side, this.dex.moves.get(id).name, '[from] ability: Mirage Drift', '[of] ' + String(source));
 		}
 	};
-	a.relicbeam.onAfterMoveSecondarySelf = function (user, target, move) {
+	a.relicbeam.onAfterMoveSecondarySelf = a.worldaxis.onAfterMoveSecondarySelf = function (user, target, move) {
 		if (move.id === 'rapidspin' && user.hp) clearDrops(this, user, ['def', 'spd']);
 	};
 	a.whiplash.onModifyMove = function (move) {

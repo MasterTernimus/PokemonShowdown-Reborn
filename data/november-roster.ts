@@ -34,7 +34,7 @@ export const NovemberRosterSlots: { [id: string]: { [slot: string]: string } } =
 	dusknoir: { 1: 'Frisk' },
 	delphox: { 0: 'Guardian Flame' },
 	hatterene: { H: 'Healer' },
-	gholdengo: { 0: 'Rattled', 1: 'Magician', H: 'Immutable' },
+	gholdengo: { 0: 'Rattled', 1: 'Magician', H: 'Clear Body' },
 };
 for (const [id, slots] of Object.entries(UltraBeastSlots)) {
 	NovemberRosterPassives[id] = ['beastboost'];

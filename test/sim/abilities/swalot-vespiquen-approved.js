@@ -35,9 +35,9 @@ describe('Approved Swalot passive and packages', () => {
 		assert.deepEqual(Dex.species.get('swalot').abilities, {
 			0: 'Cursed Body',
 			1: 'Memory Feast',
-			H: 'Caustic Ooze',
+			H: 'Water Absorb',
 		});
-		assert.deepEqual(Dex.species.get('swalot').passives, ['accumulation']);
+		assert.deepEqual(Dex.species.get('swalot').passives, ['causticooze']);
 		assert(!Dex.species.get('swalotpulse').passives.includes('accumulation'));
 		assert.equal(Dex.species.get('gulpin').abilities[1], 'Sticky Hold');
 	});
@@ -95,9 +95,10 @@ describe('Approved Swalot passive and packages', () => {
 				assert.equal(result, 0);
 				assert.equal(hp - q.hp, field ? 80 : 40);
 			});
-	it('Caustic Poison boost applies once', () => {
-		const [p, q] = setup('Swalot', 'Caustic Ooze');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('sludgebomb'), 100), 130);
+	it('Caustic Ooze keeps both components without a Poison power multiplier', () => {
+		const [p, q] = setup('Swalot', 'Memory Feast');
+		assert(p.hasAbilityOrPassive('accumulation') && p.hasAbilityOrPassive('liquidooze'));
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('sludgebomb'), 100), 100);
 	});
 });
 describe('Approved Vespiquen stance and packages', () => {

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const common = require('../../common');
 const { Dex, TeamValidator } = require('../../../dist/sim');
 const { CourtSignatures } = require('../../../dist/data/pride-signatures');
-const { orderPower, courtPierces } = require('../../../dist/data/colourless-court');
+const { orderPower } = require('../../../dist/data/colourless-court');
 
 describe('Colourless Court', () => {
 	let battle;
@@ -235,7 +235,7 @@ describe('Colourless Court', () => {
 			assert.equal(foe.boosts.spe, -1);
 			assert.equal(p.side.court.points, 0);
 		});
-		it('credits both Loyalty points when a guard falls covering the King in ' + mode, () => {
+		it('credits one Loyalty point when a guard falls covering the King in ' + mode, () => {
 			start(doubles ? [king, maid, sword, mew] : [king, sword, maid], doubles);
 			const guard = battle.p1.pokemon[doubles ? 2 : 1], foe = battle.p2.active[0];
 			battle.actions.switchIn(guard, 0);
@@ -244,7 +244,7 @@ describe('Colourless Court', () => {
 			hit(foe, guard, 'tackle', { damage: 3000 });
 			battle.faintMessages();
 			assert.equal(guard.hp, 0);
-			assert.equal(battle.p1.court.points, 2);
+			assert.equal(battle.p1.court.points, 1);
 		});
 		it('a huge hit still KOs through the Attendant in ' + mode, () => {
 			start([king, maid, mew], doubles);
@@ -394,7 +394,7 @@ describe('Colourless Court', () => {
 		for (const [id, bst, passive, moves] of [
 			['purugly', 500, 'thickfat', ['wish', 'helpinghand', 'followme']],
 			['ninjask', 520, 'mountaineer', ['nightslash']],
-			['skuntank', 520, 'liquidooze', ['slackoff', 'uturn']],
+			['skuntank', 545, 'toxicfallout', ['slackoff', 'uturn']],
 		]) {
 			assert.deepEqual(Dex.species.get(id).passives, [passive]);
 			assert.equal(Dex.species.get(id).bst, bst);
@@ -423,24 +423,38 @@ describe('Colourless Court', () => {
 		assert(q.volatiles.courtmark);
 		assert.equal(battle.p1.court.points, 3);
 		const first = hit(a, q, 'nightslash');
-		assert(first.infiltrates && first.ignoreScreens);
+		assert(!first.infiltrates && !first.ignoreScreens && !first.ignorePositiveDefensive);
 		assert.equal(first.type, 'Dark');
 		assert.equal(battle.p1.court.points, 4);
-		assert(courtPierces(p, q));
+		assert.equal(battle.runEvent('BasePower', a, q, Dex.getActiveMove('watergun'), 100), 100);
+		assert.equal(battle.runEvent('BasePower', a, q, Dex.getActiveMove('xscissor'), 100), 187);
 		q.addVolatile('protect');
 		hit(a, q, 'nightslash');
 		assert.equal(battle.p1.court.points, 4);
-		assert(a.m.dreamSword);
+		assert.equal(a.m.dreamSword, undefined);
 		q.removeVolatile('protect');
 		const purge = hit(a, q, 'xscissor');
-		assert(purge.willCrit && purge.ignoreScreens && purge.ignorePositiveDefensive);
-		assert.equal(purge.accuracy, true);
+		assert(!purge.willCrit && purge.ignoreScreens && purge.ignorePositiveDefensive);
+		assert.equal(purge.accuracy, 100);
 		assert.equal(battle.p1.court.points, 1);
 		assert.equal(p.status, '');
 		hit(p, other, 'snarl');
 		assert.equal(battle.p1.court.marks.length, 2);
 	});
-	it('keeps marks and sword order when switching and rewards a guard covering the King', () => {
+	it('spends one Purge on one marked target of a spread attack', () => {
+		const [p, , q, other] = start([king, ninja, ice, maid], true);
+		hit(p, q, 'snarl');
+		hit(p, other, 'snarl');
+		assert.equal(p.side.court.points, 4);
+		q.boosts.spe = other.boosts.spe = 2;
+		const move = hit(p, q, 'swift', { willCrit: false });
+		assert(move.courtTarget === q || move.courtTarget === other);
+		const second = move.courtTarget === q ? other : q;
+		assert.equal(move.courtTarget.boosts.spe, 0);
+		assert.equal(second.boosts.spe, 2);
+		assert.equal(p.side.court.points, 1);
+	});
+	it('keeps marks and Loyalty when switching and rewards a guard covering the King', () => {
 		const [p, q] = start([king, sword, mew]);
 		hit(p, q, 'snarl');
 		battle.makeChoices('switch 2', 'move watergun');
@@ -452,7 +466,7 @@ describe('Colourless Court', () => {
 		battle.makeChoices('switch 3', 'switch 2');
 		assert.equal(battle.p1.active[0], a);
 		assert(q.volatiles.courtmark);
-		assert(a.m.dreamSword);
+		assert.equal(a.m.dreamSword, undefined);
 	});
 	it('reduces a lethal hit by a quarter, can lose roles, then grants the complete King a one-time finale', () => {
 		const [p, q] = start(complete);
@@ -510,9 +524,9 @@ describe('Colourless Court', () => {
 		hit(b, q, 'watergun');
 		assert.equal(battle.p1.court.points, 2);
 		faint(a);
-		assert.equal(battle.p1.court.points, 2);
+		assert.equal(battle.p1.court.points, 3);
 		faint(b);
-		assert.equal(battle.p1.court.points, 1);
+		assert.equal(battle.p1.court.points, 4);
 	});
 	it('heals the most injured Court member, cleanses on exit and heals the replacement', () => {
 		const [a, q] = start([maid, king]);
@@ -520,18 +534,18 @@ describe('Colourless Court', () => {
 		p.hp = 800;
 		a.status = 'brn';
 		hit(a, q, 'fakeout');
-		assert.equal(p.hp, 1200);
+		assert.equal(p.hp, 1000);
 		battle.makeChoices('switch 2', 'move splash');
 		assert.equal(a.status, '');
-		assert.equal(p.hp, 1500);
+		assert.equal(p.hp, 1300);
 	});
-	it('spends the Attendant Purge once, healing active and benched members', () => {
+	it('spends the Attendant Purge once, healing only active Court members', () => {
 		const [p, a, q] = start([king, maid, sword, mew], true);
 		hit(p, q, 'snarl');
 		battle.p1.court.points = 4;
 		for (const member of battle.p1.pokemon) member.hp = 800;
 		hit(a, q, 'tackle');
-		assert.deepEqual(battle.p1.pokemon.map(x => x.hp), [1200, 1200, 1200, 800]);
+		assert.deepEqual(battle.p1.pokemon.map(x => x.hp), [1200, 1200, 800, 800]);
 	});
 	it('banks half-HP charges and awakens from a King KO without shortening hail', () => {
 		const [p, a, q] = start([king, ice], true);
@@ -584,7 +598,7 @@ describe('Colourless Court', () => {
 		assert.equal(p.boosts.spe, 1);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 100), 100);
 	});
-	it('requires a slice to cash in an Azure Purge and alternates only on landed slices', () => {
+	it('requires a slice to cash in an Azure Purge without bypassing a Substitute', () => {
 		const [p, a, q] = start(complete, true);
 		hit(p, q, 'snarl');
 		battle.p1.court.points = 4;
@@ -593,9 +607,12 @@ describe('Colourless Court', () => {
 		q.addVolatile('substitute');
 		const hp = q.hp;
 		hit(a, q, 'nightslash');
-		assert(q.volatiles.substitute && q.hp < hp);
+		assert.equal(q.hp, hp);
+		assert.equal(battle.p1.court.points, 4);
+		q.removeVolatile('substitute');
+		hit(a, q, 'nightslash');
 		assert.equal(battle.p1.court.points, 1);
-		assert(a.m.dreamSword);
+		assert.equal(a.m.dreamSword, undefined);
 	});
 	it('Mega Froslass counts spread hits, rolls frostbite once and keeps its extended hail', () => {
 		const [a, p, q] = start([mon('Froslass-Mega', 'Mourning Snow', 'icywind'), king], true);

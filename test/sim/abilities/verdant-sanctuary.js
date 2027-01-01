@@ -23,7 +23,7 @@ describe('Verdant Sanctuary Mega Arboliva', () => {
 		]), null);
 		const mega = Dex.species.get('Arboliva-Mega');
 		assert.deepEqual(mega.types, ['Grass', 'Normal']);
-		assert.deepEqual(mega.baseStats, { hp: 78, atk: 69, def: 135, spa: 135, spd: 154, spe: 39 });
+		assert.deepEqual(mega.baseStats, { hp: 78, atk: 54, def: 135, spa: 150, spd: 154, spe: 39 });
 		assert.equal(Object.values(mega.baseStats).reduce((sum, stat) => sum + stat, 0), 610);
 		assert.deepEqual(mega.abilities, { 0: 'Verdant Sanctuary' });
 		assert.equal(mega.requiredItem, 'Arbolivite');

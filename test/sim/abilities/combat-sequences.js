@@ -36,8 +36,8 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		return hp - target.hp;
 	}
 	for (const [species, slot] of [
-		['Typhlosion-Hisui', 'H'], ['Gengar-Mega', '0'], ['Banette-Mega', '0'], ['Banette-Mega-Z', '0'],
-		['Froslass-Mega', '0'], ['Dragapult', '1'], ['Wishiwashi-Sevii', '0'], ['Starmie-Mega', '0'],
+		['Typhlosion-Hisui', 'H'], ['Gengar-Mega', '0'], ['Banette-Mega-Z', '0'],
+		['Froslass-Mega', '0'], ['Dragapult', '1'], ['Wishiwashi-Sevii', '0'],
 		['Spiritomb', 'S'], ['Mimikyu', '1'],
 	]) {
 		it(species + ' announces the stars on entry and blocks repeated opposing moves', () => {
@@ -121,9 +121,9 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		const attack = () => { battle.turn++; return hit(ego, stars, 'watergun', { damage: 10 }); };
 		stars.hp = 1000;
 		assert.equal(attack(), 10);
-		assert.equal(attack(), 5 - 2500);
-		assert.equal(attack(), 5 - 2500);
-		assert.equal(attack(), 5 - 2500);
+		assert.equal(attack(), 5 - 1250);
+		assert.equal(attack(), 5 - 1250);
+		assert.equal(attack(), 5 - 1250);
 	});
 	it('Ultra Instinct’s first-hit guard remains available for another foe after a Stars attack', () => {
 		const [stars, instinct, ally] = start('Misaligned Stars', true);
@@ -163,11 +163,11 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		const reduced = battle.modify(baseline, 0.9);
 		holder.hp = Math.floor(holder.maxhp / 2);
 		assert.equal(hit(foe, holder), battle.modify(reduced, 0.5) - Math.floor(holder.baseMaxhp / 8));
-		assert(holder.m.misalignedStars.spentEntry.tackle === holder.m.ultraRivalryEntryToken);
+		assert(holder.m.misalignedStars.recorded.tackle);
 		holder.hp = Math.floor(holder.maxhp / 2);
 		assert.equal(hit(foe, holder), reduced);
 		battle.turn++;
-		assert.equal(hit(foe, holder), battle.modify(reduced, 0.5) - Math.floor(holder.baseMaxhp / 4));
+		assert.equal(hit(foe, holder), battle.modify(reduced, 0.5) - Math.floor(holder.baseMaxhp / 8));
 	});
 	function prepare(p, id) {
 		const move = Dex.getActiveMove(id);
@@ -297,16 +297,16 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		const strike = source => hit(source, p, 'tackle', { damage: 90, multihit: 3 });
 		p.hp = 3000;
 		assert.equal(strike(foe), 270);
-		assert.equal(strike(other), 90 - 2500);
+		assert.equal(strike(other), 90 - 1250);
 		assert.equal(strike(foe), 270);
 		assert.equal(battle.log.filter(line => line.includes('stars bent the attack')).length, 1);
 		battle.turn++;
 		battle.field.terrain = 'starlightarenaterrain';
-		assert.equal(strike(foe), 135 - 3333);
+		assert.equal(strike(foe), 135 - 1666);
 		battle.turn++;
 		battle.field.terrain = '';
 		p.hp = 3000;
-		assert.equal(strike(foe), 135 - 2500);
+		assert.equal(strike(foe), 135 - 1250);
 	});
 	it('Starlight Arena boosts recovery through Reaper’s Grip, including after switching back in', () => {
 		const [p, foe] = start('Reaper’s Grip', false, 'Dusknoir-Mega');
@@ -318,7 +318,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		p.hp = 3000;
 		assert.equal(attack(), 45 - 1666);
 		battle.turn++;
-		assert.equal(attack(), 45 - 3333);
+		assert.equal(attack(), 45 - 1666);
 		assert.equal(battle.log.filter(line => line.includes('starlight deepened')).length, 2);
 	});
 	for (const field of ['newworldterrain', 'starlightarenaterrain']) {
@@ -334,7 +334,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 			assert.equal(attack(), 90);
 			assert.equal(attack(), 90);
 			battle.turn++;
-			assert.equal(attack(), field === 'newworldterrain' ? 30 - 2500 : 45 - 3333);
+			assert.equal(attack(), field === 'newworldterrain' ? 30 - 1250 : 45 - 1666);
 		});
 	}
 	it('records a whole multihit attack, halves its next use and heals once, then takes it normally', () => {
@@ -366,7 +366,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 				const taken = battle.log.slice(logStart).find(line => line.includes('|-damage|p1'));
 				const afterHit = Number(taken.split('|')[3].split('/')[0]);
 				assert(afterHit < before);
-				assert.equal(holder.hp, Math.min(holder.maxhp, afterHit + Math.floor(holder.baseMaxhp / 4)));
+				assert.equal(holder.hp, Math.min(holder.maxhp, afterHit + Math.floor(holder.baseMaxhp / 8)));
 			} else {
 				assert(holder.hp < before, 'Water Gun should deal damage on use ' + use);
 			}
@@ -381,7 +381,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		for (const attack of [slap, slap, knock, slap]) {
 			battle.turn++;
 			p.hp = 1000;
-			assert.equal(attack(), (attack === slap ? 25 : 10) - 2500);
+			assert.equal(attack(), (attack === slap ? 25 : 10) - 1250);
 			assert.equal(slap(), 50, 'shared once-per-turn budget');
 		}
 	});
@@ -427,14 +427,14 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert.equal(holder.hp, 1960);
 		assert.equal(ally.hp, 2000);
 		volley();
-		assert.equal(holder.hp, 1960 - 20 + 2500);
+		assert.equal(holder.hp, 1960 - 20 + 1250);
 		assert.equal(ally.hp, 1960);
 		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
 		battle.makeChoices('switch 3, move splash', 'move splash, move splash');
 		volley();
 		assert(foe.lastMoveUsed.hasSheerForce);
-		assert.equal(holder.hp, 1960 - 20 + 2500 - 20 + 1250);
-		assert.equal(ally.hp, 1960 - 20 + 2500);
+		assert.equal(holder.hp, 1960 - 20 + 1250 - 20 + 1250);
+		assert.equal(ally.hp, 1960 - 20 + 1250);
 	});
 	it('cushions a remembered delayed hit and heals when the attack lands', () => {
 		const [holder, foe] = start('Misaligned Stars');
@@ -449,11 +449,11 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		land();
 		assert.equal(holder.hp, 2960);
 		land();
-		assert.equal(holder.hp, 2960 - 20 + 2500);
+		assert.equal(holder.hp, 2960 - 20 + 1250);
 		battle.makeChoices('switch 2', 'move splash');
 		battle.makeChoices('switch 2', 'move splash');
 		land();
-		assert.equal(holder.hp, 2960 - 20 + 2500 - 20 + 1250);
+		assert.equal(holder.hp, 2960 - 20 + 1250 - 20 + 1250);
 	});
 	it('allows a cushioned hit to steal boosts and consume its attacking Gem', () => {
 		const [holder, foe] = start('Misaligned Stars');
@@ -461,7 +461,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		hit(foe, holder, 'spectralthief', { damage: 20 });
 		foe.setItem('Ghost Gem');
 		holder.boosts.atk = 2;
-		assert.equal(hit(foe, holder, 'spectralthief', { damage: 20 }), 10 - 2500);
+		assert.equal(hit(foe, holder, 'spectralthief', { damage: 20 }), 10 - 1250);
 		assert.equal(holder.boosts.atk, 0);
 		assert.equal(foe.boosts.atk, 2);
 		assert.equal(foe.item, '');
@@ -597,7 +597,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		assert(!p.m.framePerfect);
 	});
-	it('retains both Stars records and gives the smaller first heal on re-entry', () => {
+	it('retains both Stars records and heals consistently on re-entry', () => {
 		const [p, foe] = start('Misaligned Stars');
 		const reenter = () => {
 			battle.makeChoices('switch 2', 'move splash');
@@ -632,7 +632,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		p.hp = 2000;
 		assert.equal(attack(), 60);
 		battle.turn++;
-		assert.equal(attack(), 30 - 2500);
+		assert.equal(attack(), 30 - 1250);
 		assert.equal(status(), 0);
 		assert.equal(p.boosts.atk, -1);
 		reenter();
@@ -677,7 +677,7 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		battle = State.deserializeBattle(saved);
 		const holder = battle.p1.active[0];
 		holder.hp = holder.maxhp / 2;
-		assert.equal(hit(battle.p2.active[0], holder, 'tackle', { damage: 20 }), 10 - Math.floor(holder.maxhp / 4));
+		assert.equal(hit(battle.p2.active[0], holder, 'tackle', { damage: 20 }), 10 - Math.floor(holder.maxhp / 8));
 	});
 	it('clears Frame Perfect on a no-PP attempt or a failed before-move callback', () => {
 		const [p, foe] = start('Frame Perfect');

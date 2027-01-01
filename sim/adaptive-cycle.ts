@@ -20,7 +20,7 @@ export function adaptiveMemory(p: Pokemon): AdaptiveMemory {
 	return p.m.adaptiveCycle;
 }
 
-function analyzed(p: Pokemon, foe: Pokemon) {
+export function analyzed(p: Pokemon, foe: Pokemon) {
 	const memory = p.m.adaptiveCycle as AdaptiveMemory | undefined;
 	return active(p) && !p.isAlly(foe) && memory?.opponents[foe.m.adaptiveCycleIdentity]?.points === 3;
 }
@@ -34,10 +34,6 @@ export function adaptiveMoveView(move: ActiveMove, source: Pokemon, target: Poke
 export function adaptiveDamageMultiplier(p: Pokemon, foe: Pokemon, move: ActiveMove) {
 	if (!active(p) || p.isAlly(foe) || (move.ignoreAbility && !p.hasItem('abilityshield'))) return 1;
 	return adaptiveMemory(p).activeTypes.includes(move.type) ? 0.75 : 1;
-}
-
-export function adaptiveAttackBonus(p: Pokemon, foe: Pokemon) {
-	return analyzed(p, foe) ? 1.2 : 1;
 }
 
 // Track real HP lost on the executing move. Nested moves have their own hit data.

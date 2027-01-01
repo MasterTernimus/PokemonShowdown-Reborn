@@ -22,7 +22,7 @@ describe('Starmie Cosmic Analysis', () => {
 		assert.equal(Dex.species.get('starmiemega').abilities[0], 'Astral Core');
 		assert.equal(Dex.species.get('staryu').abilities.H, 'Analytic');
 	});
-	it('keeps a recorded attack through Mega Evolution from the selectable Stars slot', () => {
+	it('stops using recorded attacks on Mega Evolution from the selectable Stars slot', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [
 			[{ species: 'Starmie', ability: 'Misaligned Stars', item: 'Starminite', moves: ['splash'] }],
 			[{ species: 'Magikarp', ability: 'No Ability', moves: ['watergun'] }],
@@ -41,8 +41,8 @@ describe('Starmie Cosmic Analysis', () => {
 		battle.makeChoices('move splash mega', 'move watergun');
 		assert.equal(p.ability, 'astralcore');
 		assert.deepEqual(p.getPassives(), ['purepower']);
-		assert.deepEqual(healing, [Math.floor(p.baseMaxhp / 4)]);
-		assert.equal(battle.log.filter(line => line === '|-activate|p1a: Starmie|ability: Astral Core').length, 1);
+		assert.deepEqual(healing, []);
+		assert.equal(battle.log.filter(line => line === '|-activate|p1a: Starmie|ability: Astral Core').length, 0);
 		assert.equal(battle.log.filter(line => line.includes('the stars traced')).length, 1);
 	});
 	it('applies Analytic once and only after other active Pokémon have acted', () => {

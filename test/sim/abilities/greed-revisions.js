@@ -124,7 +124,7 @@ describe('Greed IF and the copy roster', () => {
 
 	it('keeps Escavalier’s three ordinary abilities and offers Hollow Hero as an event choice', () => {
 		assert.deepEqual(Dex.species.get('escavalier').abilities, {
-			0: 'Tough Claws', 1: 'Divine Favor', H: 'Lanceguard', S: 'Hollow Hero',
+			0: 'Tough Claws', 1: 'Sharpness', H: 'Lanceguard', S: 'Hollow Hero',
 		});
 		for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {
 			const validator = TeamValidator.get(format + '@@@Obtainable Abilities, Obtainable Moves');

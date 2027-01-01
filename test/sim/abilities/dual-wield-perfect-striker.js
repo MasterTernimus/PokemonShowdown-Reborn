@@ -10,6 +10,7 @@ describe('Dual Wield and Perfect Striker balance', () => {
 				[{ species: 'Mew', ability: 'No Ability', moves: ['splash'] }]]);
 			try {
 				const p = battle.p1.active[0], q = battle.p2.active[0];
+				if (ability === 'Sacred Edge') p.m.divineBlessings = 3;
 				const move = battle.dex.getActiveMove('psychocut');
 				battle.runEvent('ModifyMove', p, q, move, move);
 				assert.equal(move.multihit, 2);

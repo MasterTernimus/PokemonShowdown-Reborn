@@ -609,7 +609,6 @@ export function applyApprovedSignatures(base: AbilityDataTable) {
 		name: 'Dawn Herald',
 		num: num++,
 	};
-	base.aeviantoxin.onModifyCritRatio = base.merciless.onModifyCritRatio;
 
 	base.venomignition = {
 		onModifyDamage(damage, source, target, move) {

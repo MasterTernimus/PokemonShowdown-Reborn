@@ -59575,6 +59575,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 			strength: ["9M", "6M", "5M", "4M"],
 			strugglebug: ["9M", "6M", "5M"],
 			substitute: ["9M", "8M", "7M", "6M", "5M", "4M"],
+			suckerpunch: ["9L1"],
 			sunnyday: ["9M", "8M", "7M", "6M", "5M", "4M"],
 			swagger: ["9M", "7M", "6M", "5M", "4M"],
 			swordsdance: ["9L55", "8M", "7M", "6M", "5M", "4M"],
@@ -59723,6 +59724,7 @@ export const Learnsets: import('../sim/dex-species').LearnsetDataTable = {
 	},
 	drapionrejuv: {
 		learnset: {
+			suckerpunch: ["9L1"],
 			direclaw: ["9L1"], firstimpression: ["9L1"], leechlife: ["9L1"], playrough: ["9L1"],
 			gunkshot: ["9L1"], iciclespear: ["9L1"], iceshard: ["9L1"], leer: ["9L1"], honeclaws: ["9L1"],
 			fellstinger: ["9L1"], frostbreath: ["9L1"], poisonfang: ["9L1"], toxicspikes: ["9L1"], bugbite: ["9L1"],
@@ -113641,6 +113643,7 @@ const rosterCoverage: Record<string, string[]> = {
 	beartic: ['iceshard', 'icehammer', 'slackoff'],
 	simisage: ['leafblade', 'knockoff'], simisear: ['firelash', 'knockoff'], simipour: ['liquidation', 'knockoff'],
 	florges: ['pollenpuff', 'lifedew'], barraskewda: ['crunch', 'psychicfangs', 'flipturn', 'jawlock'],
+	ampharosaevian: ['tailglow'], skuntank: ['clearsmog', 'willowisp'], swalot: ['dreameater'],
 	falinks: ['ironhead', 'firstimpression', 'rapidspin'], pawmot: ['thunderpunch', 'drainpunch'],
 	luxray: ['psychicfangs', 'firefang', 'icefang', 'thunderfang'],
 };

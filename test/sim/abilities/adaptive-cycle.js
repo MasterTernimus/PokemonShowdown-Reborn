@@ -95,13 +95,13 @@ describe('Adaptive Cycle', () => {
 		hit(foe, p, 'bulletseed', { multihit: 3 });
 		assert.equal(Object.values(A.adaptiveMemory(p).opponents)[0].points, 1);
 		hit(foe, p, 'tackle');
-		assert.equal(A.adaptiveAttackBonus(p, foe), 1);
+		assert.equal(A.analyzed(p, foe), false);
 		hit(foe, p, 'ember');
 		assert(p.hasType('Normal'));
-		assert.equal(A.adaptiveAttackBonus(p, foe), 1.2);
+		assert.equal(A.analyzed(p, foe), true);
 		const hp = foe.hp;
 		battle.damage(100, foe, p, Dex.getActiveMove('tackle'));
-		assert.equal(hp - foe.hp, 120);
+		assert.equal(hp - foe.hp, 100);
 		hit(foe, p, 'watergun');
 		assert(p.runEffectiveness(Dex.getActiveMove('watergun')) < 0);
 		foe.setAbility('Water Absorb');
@@ -115,9 +115,9 @@ describe('Adaptive Cycle', () => {
 		for (let i = 0; i < 3; i++) hit(foe, p, 'tackle');
 		battle.makeChoices('switch 2', 'switch 2');
 		battle.makeChoices('switch 2', 'move splash');
-		assert.equal(A.adaptiveAttackBonus(p, battle.p2.active[0]), 1);
+		assert.equal(A.analyzed(p, battle.p2.active[0]), false);
 		battle.makeChoices('move splash', 'switch 2');
-		assert.equal(A.adaptiveAttackBonus(p, foe), 1.2);
+		assert.equal(A.analyzed(p, foe), true);
 		assert.deepEqual(A.adaptiveMemory(p).activeTypes, ['Normal']);
 	});
 	it('ignores status, failed hits, substitutes and Z-Moves and leaves fields and status alone', () => {
@@ -152,8 +152,8 @@ describe('Adaptive Cycle', () => {
 		hit(y, b, 'tackle');
 		hit(a, b, 'watergun');
 		for (const mon of [a, b]) {
-			assert.equal(A.adaptiveAttackBonus(mon, x), 1.2);
-			assert.equal(A.adaptiveAttackBonus(mon, y), 1);
+			assert.equal(A.analyzed(mon, x), true);
+			assert.equal(A.analyzed(mon, y), false);
 			assert(!A.adaptiveMemory(mon).activeTypes.includes('Water'));
 		}
 		assert.deepEqual(A.adaptiveMemory(b).activeTypes, ['Fire', 'Normal']);

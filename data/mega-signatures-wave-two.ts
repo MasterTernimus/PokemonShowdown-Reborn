@@ -38,6 +38,7 @@ export const MegaSignaturesWaveTwo: Record<string, Signature> = {
 		base: 'gigadrain', name: 'Olive Press', num: 32902,
 		desc: 'Drains half the damage dealt, or 75% on Grassy Terrain. Recovery goes to the adjacent ally with the lowest HP percentage if it is at half HP or less. Otherwise the user recovers.',
 		changes: {
+			basePower: 90,
 			drainRecipient(source) {
 				const allies = source.adjacentAllies().filter(ally => ally.hp > 0 && ally.hp * 2 <= ally.maxhp);
 				return allies.sort((a, b) => a.hp / a.maxhp - b.hp / b.maxhp)[0] || source;

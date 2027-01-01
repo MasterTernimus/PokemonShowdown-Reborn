@@ -176,7 +176,7 @@ describe('Star Lens and Pinsir', () => {
 		battle.singleEvent('SwitchOut', p.getAbility(), p.abilityState, p);
 		assert.equal(p.status, 'par');
 	});
-	it('leaves both partners’ accuracy unchanged and cushions repeats through Astral Core', () => {
+	it('leaves both partners’ accuracy unchanged and takes repeat hits without Misaligned Stars', () => {
 		const [p, foe, ally] = start('Astral Core', 'Starmie-Mega', true);
 		for (const source of [p, ally]) {
 			assert.equal(battle.runEvent('ModifyAccuracy', foe, source, Dex.getActiveMove('hydropump'), 80), 80);
@@ -186,7 +186,7 @@ describe('Star Lens and Pinsir', () => {
 		for (let i = 0; i < 4; i++) {
 			battle.turn++;
 			const damage = hit(foe, p, 'watergun');
-			assert(i > 0 ? damage < 0 : damage > 0);
+			assert(damage > 0);
 		}
 	});
 	for (const hits of [1, 3, 5]) it(`retaliates once for a ${hits}-hit move, then again for the next move`, () => {

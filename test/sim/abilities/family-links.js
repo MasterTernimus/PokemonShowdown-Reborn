@@ -455,7 +455,7 @@ describe('Family interaction battles', () => {
 		assert.equal(a.hp, 1200);
 		assert.equal(battle.log.filter(line => line.includes('followed up on')).length, 1);
 	});
-	it('keeps marked protection and defense bypass without shared drain', () => {
+	it('keeps marked protection without defense bypass without shared drain', () => {
 		const [p, q, a] = start([blade, fire, hunter], undefined, true);
 		const damage = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);
 		const base = damage();
@@ -470,7 +470,7 @@ describe('Family interaction battles', () => {
 		q.boosts.def = 3;
 		assert(attack() < normal);
 		contribute(p);
-		assert.equal(attack(), normal);
+		assert(attack() < normal);
 		q.boosts.def = -1;
 		assert(attack() > normal);
 		contribute(p);

@@ -98,7 +98,7 @@ describe('Plasma Eruption pressure cycle', () => {
 		assert.equal(pressure(p), 0);
 		assert.equal(p.boosts.spe, 0);
 		assert.equal(p.boosts.spa, 0);
-		assert(p.volatiles.plasmaairborne);
+		assert(!p.volatiles.plasmaairborne);
 		assert.equal(q.status, 'par');
 	});
 	it('grants Attack to physical builds and clears only the stage earned from Pressure', () => {
@@ -163,7 +163,7 @@ describe('Plasma Eruption pressure cycle', () => {
 		assert.equal(data.struck.size, 3);
 		assert(data.eruption);
 		assert.equal(pressure(p), 0);
-		assert(p.volatiles.plasmaairborne);
+		assert(!p.volatiles.plasmaairborne);
 		assert.equal(p.hp, 6500);
 		const echo = Math.floor(data.primaryDamage * 0.3);
 		assert(echo > 0);
@@ -271,7 +271,7 @@ describe('Plasma Eruption pressure cycle', () => {
 		assert.equal(pressure(p), 0);
 		assert.equal(q.status, '');
 		assert.equal(other.hp, before);
-		assert(p.volatiles.plasmaairborne);
+		assert(!p.volatiles.plasmaairborne);
 	});
 	it('deals 75% of actual primary HP loss to every other foe and applies guaranteed opposite status', () => {
 		const [p, q] = setup(true);
@@ -338,25 +338,17 @@ describe('Plasma Eruption pressure cycle', () => {
 		}
 		assert.equal(pressure(p), 0);
 	});
-	it('ends flight after two end-of-turn ticks, blocks Pressure in flight, and spends one landing Fire boost', () => {
+	it('recharges immediately with no flight or landing multipliers', () => {
 		const [p, q] = setup();
 		ready(p, q);
 		hit(p, q);
-		assert.equal(p.isGrounded(), false);
-		const electric = hit(p, q, 'thunderbolt');
-		assert.equal(pressure(p), 0);
-		assert.equal(battle.runEvent('BasePower', p, q, electric, 1000), 1200);
-		battle.makeChoices('move splash', 'move splash');
-		assert(p.volatiles.plasmaairborne);
-		battle.makeChoices('move splash', 'move splash');
-		assert(!p.volatiles.plasmaairborne);
-		assert(p.volatiles.plasmalanding);
 		assert.equal(p.isGrounded(), true);
-		const fire = hit(p, q);
-		assert(fire.plasmaAttack.landing);
-		assert(!p.volatiles.plasmalanding);
-		assert.equal(battle.runEvent('BasePower', p, q, fire, 1000), 1300);
+		const electric = hit(p, q, 'thunderbolt');
 		assert.equal(pressure(p), 1);
+		assert.equal(battle.runEvent('BasePower', p, q, electric, 1000), 1000);
+		const fire = hit(p, q);
+		assert.equal(battle.runEvent('BasePower', p, q, fire, 1000), 1000);
+		assert.equal(pressure(p), 2);
 	});
 	for (const grounding of ['ironball', 'gravity', 'smackdown', 'ingrain']) {
 		it(`${grounding} prevents plasma flight without granting a landing charge`, () => {
@@ -388,7 +380,6 @@ describe('Plasma Eruption pressure cycle', () => {
 		hit(p, q);
 		assert.equal(p.boosts.spe, 2);
 		assert.equal(p.boosts.spa, 2);
-		p.removeVolatile('plasmaairborne');
 		ready(p, q);
 		p.setBoost({ spe: 4, spa: -2 });
 		hit(p, q);
@@ -453,39 +444,23 @@ describe('Plasma Eruption pressure cycle', () => {
 		const move = hit(p, q);
 		assert.equal(battle.runEvent('BasePower', p, q, move, 1000), 1300);
 	});
-	it('Ground attacks fail during flight, and Gravity forces landing', () => {
+	it('remains vulnerable to Ground immediately after discharge', () => {
 		const [p, q] = setup();
 		ready(p, q);
 		hit(p, q);
 		const before = p.hp;
 		hit(q, p, 'earthquake');
-		assert.equal(p.hp, before);
-		battle.actions.useMove('gravity', q);
-		battle.eachEvent('Update');
-		assert(!p.volatiles.plasmaairborne);
-		assert(p.volatiles.plasmalanding);
-		hit(q, p, 'earthquake');
 		assert(p.hp < before);
 	});
-	it('counts the discharge turn toward flight and saves landing for a final Fire-type attack', () => {
+	it('cycles every three qualifying hits over consecutive turns', () => {
 		const [p] = setup();
-		battle.randomChance = (numerator, denominator) => numerator >= denominator;
-		battle.makeChoices('move flamethrower', 'move splash');
-		battle.makeChoices('move flamethrower', 'move splash');
-		battle.makeChoices('move flamethrower', 'move splash');
-		assert(p.volatiles.plasmaairborne);
-		assert.equal(p.volatiles.plasmaairborne.duration, 1);
-		battle.makeChoices('move thunderbolt', 'move splash');
-		assert(!p.volatiles.plasmaairborne);
-		assert(p.volatiles.plasmalanding);
-		assert.equal(pressure(p), 0);
-		battle.makeChoices('move thunderbolt', 'move splash');
-		assert(p.volatiles.plasmalanding);
-		assert.equal(pressure(p), 1);
-		battle.makeChoices('move flamethrower', 'move splash');
-		assert(!p.volatiles.plasmalanding);
-		assert(p.lastMoveUsed.plasmaAttack.landing);
-		assert.equal(pressure(p), 2);
+		battle.randomChance = (n, d) => n >= d;
+		for (const stage of [1, 2, 0, 1, 2, 0]) {
+			battle.makeChoices('move flamethrower', 'move splash');
+			assert.equal(pressure(p), stage);
+			assert(p.isGrounded());
+			assert(!p.volatiles.plasmalanding);
+		}
 	});
 	it('clears pre-existing burn when acquiring the ability', () => {
 		const [p, q] = setup();

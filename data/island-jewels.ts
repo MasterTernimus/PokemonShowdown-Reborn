@@ -38,7 +38,7 @@ export const islandText = {
 	corrosivetouch: summary('Corrosive Touch',
 		'Grass STAB + Poison Touch. Poisoning a foe with Poison Touch clears your stat drops.'),
 	unbridledflight: summary('Unbridled Flight',
-		'Flying moves avoid contact. First Flying hit clears one Spikes layer. Blocks Speed drops.'),
+		'Limber. Flying moves avoid contact. First Flying hit clears one Spikes layer.'),
 	sevenfoldgrip: summary('Sevenfold Grip',
 		'Water STAB. Alternate Water, Rock or Fighting hits to heal 1/8 or clear Speed drops at full HP.'),
 	garlandgift: summary('Garland Gift',

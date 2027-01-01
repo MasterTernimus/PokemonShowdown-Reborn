@@ -523,7 +523,7 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	adaptivecycle: {
 		name: 'Adaptive Cycle',
 		shortDesc: 'Takes 25% less from its last two types hit. Survive 3 attacks from a foe to adapt to it.',
-		desc: 'Remembers the last two distinct attack types survived and takes 25% less damage from them. After surviving three attacks from the same foe, deals 20% more damage to it and changes type to resist its next attacks when possible. Counts each move once. Memory survives switching. Z-Moves cannot teach or trigger a type change.',
+		desc: 'Remembers the last two distinct attack types survived and takes 25% less damage from them. After surviving three attacks from the same foe, changes type to resist its next attacks when possible. Counts each move once. Memory survives switching. Z-Moves cannot teach or trigger a type change.',
 	},
 	reservoir: {
 		name: 'Reservoir',
@@ -653,8 +653,8 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 	},
 	sacredpower: {
 		name: 'Sacred Power',
-		desc: 'Duskilate + Insomnia + Magic Guard. Adaptability is removed.',
-		shortDesc: 'Duskilate + Insomnia + Magic Guard.',
+		desc: 'Duskilate + Magic Guard.',
+		shortDesc: 'Duskilate + Magic Guard.',
 	},
 	lifeguard: {
 		name: 'Life Guard',
@@ -5563,7 +5563,7 @@ for (const [id, text] of Object.entries(QueuedAbilityDescriptions))
 	};
 
 import { SwalotVespiquenDescriptions } from '../swalot-vespiquen-approved';
-for (const [id, text] of Object.entries(SwalotVespiquenDescriptions)) AbilitiesText[id as ID] = text;
+for (const [id, text] of Object.entries(SwalotVespiquenDescriptions)) AbilitiesText[id as ID] = { ...text };
 
 import { FairyEclipseDescriptions } from '../fairy-eclipse-approved';
 for (const [id, text] of Object.entries(FairyEclipseDescriptions)) AbilitiesText[id as ID] = text;
@@ -6119,7 +6119,7 @@ Object.assign(AbilitiesText, RevisionText);
 AbilitiesText.alchemistsight.desc = 'Competitive + Super Luck + Empty Library. Absorb Psychic or Ghost once per entry for ¼ HP and 2 Revisions. First Psychic or Ghost hit heals your ally or solo user ⅛. Perfect Outcome sets Lucky Chant.' + rules;
 import { EchoText } from '../echo-abilities';
 Object.assign(AbilitiesText, EchoText);
-import { VoiceText, voiceSummaries } from '../borrowed-voices';
+import { VoiceText, voiceSummaries, drapionText } from '../borrowed-voices';
 Object.assign(AbilitiesText, VoiceText);
 AbilitiesText.ironvise.shortDesc = 'Tough Claws + Decoy Pincers + Perfect Construction.';
 AbilitiesText.ironvise.desc = 'Contact moves gain 30%. The first opposing hit per entry deals 25% less and lowers Attack by 1. ' +
@@ -6139,15 +6139,20 @@ Object.assign(AbilitiesText, CourtText);
 courtDescriptions(AbilitiesText);
 
 import { gripSummary, techniqueText } from '../technique-families';
+import { AuditReworkDescriptions } from '../audit-reworks-approved';
 Object.assign(AbilitiesText, techniqueText);
+for (const id of ['cursedmarionette', 'reapersgrip']) {
+	Object.assign(AbilitiesText[id as ID], AuditReworkDescriptions[id]);
+}
 AbilitiesText.reapersgrip.shortDesc = gripSummary;
-AbilitiesText.reapersgrip.desc = (AbilitiesText.reapersgrip.desc || '') + ' ' + techniqueText.cursedcollection.desc;
+AbilitiesText.reapersgrip.desc = (AbilitiesText.reapersgrip.desc || '') + ' ' +
+	techniqueText.cursedcollection.desc + ' Only the strongest of these guards applies.';
 
 import { insectText } from '../insect-abilities';
-Object.assign(AbilitiesText, insectText);
+Object.assign(AbilitiesText, insectText, drapionText);
 for (const [id, part] of [
 	['cursedmarionette', 'patchworkheart'], ['crimsonbastion', 'crimsonscorpion'],
-	['silkendecoy', 'crimsonscorpion'], ['phalanxform', 'divinefavor'],
+	['silkendecoy', 'crimsonscorpion'], ['aeviantoxin', 'crimsonscorpion'],
 ] as const) {
 	const entry = AbilitiesText[id];
 	const effect = AbilitiesText[part];
@@ -6240,3 +6245,37 @@ AbilitiesText.voltabsorb.desc = (AbilitiesText.voltabsorb.desc || AbilitiesText.
 
 import { shellAndFangText } from '../shell-and-fang';
 Object.assign(AbilitiesText, shellAndFangText);
+AbilitiesText.unitedfront = {
+	name: 'United Front', shortDesc: 'Inner Focus. STAB moves gain 20%. No Retreat sets Reflect for 3 turns without trapping you.',
+	desc: 'Inner Focus. Same-type attacks gain 20% power. No Retreat sets Reflect for 3 turns and lets this Pokémon switch out.',
+};
+AbilitiesText.phalanxform = {
+	name: 'Phalanx Form', shortDesc: 'Friend Guard. Single-target attacks hit at 60%, 15%, 15%. No Retreat clears stat drops.',
+	desc: 'Allies take 25% less attack damage. Eligible single-target attacks hit three times at 60%, 15% and 15% damage. ' +
+		'Remaining hits can retarget after a KO. No Retreat clears negative stat stages before boosting.',
+};
+
+Object.assign(AbilitiesText.mothborn, {
+	shortDesc: 'Shield Dust. Gains Bug STAB and Bug resistances without changing type.',
+	desc: 'Shield Dust blocks incoming secondary effects. Gains Bug STAB and resists Grass, Ground and Fighting without gaining Bug weaknesses. Does not stack with Bug typing.',
+});
+Object.assign(AbilitiesText.wastingsurge, {
+	shortDesc: 'Sets Wasteland on entry, or Murkwater on water fields.',
+	desc: 'Sets Wasteland on entry. Water Surface and Underwater become Murkwater Surface unless Neutralization blocks it. Rising from Underwater knocks out exposed non-Poison, non-Steel Pokémon.',
+});
+AbilitiesText.heavyartillery.desc += ' Heavy Artillery uses only its own defensive stages, without Maximum Output’s 10% damage reduction.';
+
+AbilitiesText.causticooze = { ...SwalotVespiquenDescriptions.causticooze };
+AbilitiesText.verdantsanctuary.desc = 'Thick Fat halves Fire and Ice attacks and blocks hail. Hospitality heals adjacent allies by 1/4 on entry. Friend Guard reduces ally damage by 25%.';
+
+AbilitiesText.toxicfallout = {
+	name: 'Toxic Fallout',
+	shortDesc: 'Drains hurt foes for 1.5×. A KO costs the attacker 1/3 HP on contact or 1/6 otherwise.',
+	desc: 'Liquid Ooze reverses drains at 1.5×, or 2× on Wasteland or Murkwater. Aftermath costs a foe 1/6 max HP for a ranged KO or 1/3 on contact (1/2 in Corrosive Mist).',
+};
+
+AbilitiesText.crackback = {
+	name: 'Crackback',
+	shortDesc: 'Shell Armor + Anger Shell. Crossing half HP raises both offenses and Speed, lowering defenses.',
+	desc: 'Shell Armor blocks critical hits and reduces attack damage by 20%. Gains +1 Defense on Fairy Tale or Dragon’s Den entry and +2 Sp. Def if a foe lowers its stats. Anger Shell triggers after an attack drops it from above half HP to half or less. Both offenses and Speed rise by one stage and both defenses drop by one.',
+};

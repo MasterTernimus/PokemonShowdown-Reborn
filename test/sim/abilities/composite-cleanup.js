@@ -372,7 +372,7 @@ describe('Composite ability cleanup', () => {
 		assert.equal(battle.runEvent('Accuracy', battle.p2.active[1], defragment, second, second.accuracy), true);
 	});
 
-	it('should keep Phalanx Form untrapped without the removed Steel STAB', () => {
+	it('should respect trapping on Phalanx Form without the removed Steel STAB', () => {
 		battle = common.createBattle({ formatid: 'gen9nofieldsinglesgame' }, [[
 			{ species: 'Falinks-Mega', ability: 'phalanxform', moves: ['noretreat', 'ironhead'] },
 			{ species: 'Mew', ability: 'noguard', moves: ['splash'] },
@@ -385,8 +385,7 @@ describe('Composite ability cleanup', () => {
 		const move = battle.dex.getActiveMove('ironhead');
 		battle.singleEvent('ModifyMove', falinks.getAbility(), falinks.abilityState, move, falinks);
 		assert.equal(move.forceSTAB, false);
-		battle.makeChoices('switch 2', 'move splash');
-		assert.species(battle.p1.active[0], 'Mew');
+		assert(falinks.trapped);
 	});
 
 	it('should remove the requested legacy composite hooks and expose Soul Strike', () => {
@@ -415,7 +414,7 @@ describe('Composite ability cleanup', () => {
 			apexpredator: ['windrider', 'toughclaws'],
 			alloycore: ['magicguard', 'stalwart'],
 			ancientbloom: ['pollenbloom', 'friendguard'],
-			astralcore: ['starlens', 'illuminate', 'misalignedstars', 'anticipation'],
+			astralcore: ['starlens', 'illuminate'],
 			bloomingsun: ['flowerveil'],
 			celestialheart: ['soulheart', 'friendguard', 'serenegrace'],
 			doomwarning: ['magicbounce', 'disastercall'],
@@ -426,7 +425,7 @@ describe('Composite ability cleanup', () => {
 			furnaceengine: ['steamengine', 'flamebody', 'solidrock'],
 			hisuianoath: ['swornduty', 'toughclaws', 'corrosion'],
 			moonlitwings: ['serenegrace'],
-			phalanxform: ['hydrabond', 'friendguard'],
+			phalanxform: ['friendguard'],
 			windchime: ['armorize', 'levitate'],
 			hauntedchime: ['cursedbody', 'restorativechime'],
 			auramaster: ['dualwield', 'innerfocus', 'technician'],

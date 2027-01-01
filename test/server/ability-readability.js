@@ -20,7 +20,7 @@ describe('Readable ability summaries', () => {
 		const revised = { territorial: 'Stamina + Guard Dog.',
 			voidvoice: 'Void Veil + priority protection + Last Colour. Fairy and Psychic hits build Devotion.',
 			argentdevotion: 'Spirit Knight + Last Colour. First slicing hit readies a 30% contact parry and Veil Slash riposte.',
-			reapersgrip: 'Misaligned Stars + Cursed Collection. Haunted Aura. Ghost hits drain 25%.',
+			reapersgrip: 'Misaligned Stars + Cursed Collection. Ghost drain is 25% in Haunted Aura, 12.5% otherwise.',
 			bloodchallenge: 'First foe attack each turn deals 35% less damage. Counter answers either category and heals 25% HP.',
 		};
 		for (const [id, shortDesc] of Object.entries(ReadableAbilitySummaries)) {

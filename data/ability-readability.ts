@@ -21,7 +21,7 @@ export const ReadableAbilitySummaries: Record<string, string> = {
 	omenedge: 'Disaster Call + Bloodstained Smile. Razor Wind, bites and slices build Ill Omen.',
 	adaptivecell: 'Category-based Fighting/Psychic typing; attacks use 1.3x Sp. Atk; powder/weather immunity.',
 	furnaceengine: 'Fire/Water hits: +6 Speed. Contact burns, recovery, damage reduction and Fire chip.',
-	sacredpower: 'Normal becomes Dark (1.3x power); Dark/Ghost power 1.3x; Fairy Tale entry: +1 Sp. Def.',
+	sacredpower: 'Duskilate + Magic Guard. Fairy Tale entry gives +1 Sp. Def.',
 	enviousshadow: 'Void Veil + Misaligned Stars. Dark/Fairy hits charge Void Volley.',
 	voidvoice: 'Queenly Majesty + Void Veil + Last Colour. Devotion heals allies and sets Safeguard.',
 	forewarn: 'Reveals strongest moves; takes 20% less move damage, or 25% less from the latest warning.',

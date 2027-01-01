@@ -692,7 +692,7 @@ Object.assign(MegaMigrationPassives, {
 	raichumegay: ['noguard'],
 	parasectmega: ['dryskin'],
 	victreebelmega: ['digestivesap'],
-	noctowlmega: ['insomnia'],
+	noctowlmega: ['telepathy'],
 	ledianmega: ['ironfist'],
 	ariadosmega: ['selfsufficient'],
 	sunfloramega: ['solarpower'],
@@ -886,7 +886,8 @@ ThematicPassiveIds.add('noseformation');
 for (const id of ['sawsbuck', 'sawsbuckspring', 'sawsbucksummer', 'sawsbuckautumn', 'sawsbuckwinter'])
 	SpeciesPassives[id] = Object.freeze(['seasonalstride']);
 ThematicPassiveIds.add('seasonalstride');
-SpeciesPassives.swalot = Object.freeze(['accumulation']);
+SpeciesPassives.swalot = Object.freeze(['causticooze']);
+ThematicPassiveIds.add('causticooze');
 SpeciesPassives.vespiquen = Object.freeze(['royalhive']);
 ThematicPassiveIds.add('accumulation');
 ThematicPassiveIds.add('royalhive');
@@ -1241,7 +1242,7 @@ SpeciesPassives.kingdra = Object.freeze(['swiftswim']);
 SpeciesPassives.honchkrow = Object.freeze(['superluck']);
 ThematicPassiveIds.add('swiftswim');
 ThematicPassiveIds.add('moxie');
-SpeciesPassives.drapion = Object.freeze(['poisontouch']);
+SpeciesPassives.drapion = Object.freeze(['battlearmor']);
 SpeciesPassives.toxicroak = Object.freeze(['anticipation']);
 ThematicPassiveIds.add('poisontouch');
 ThematicPassiveIds.add('anticipation');
@@ -1415,12 +1416,13 @@ for (const [id, passive] of Object.entries({
 	charjabug: 'powercell', slowking: 'measuredcounsel', indeedee: 'friendguard', indeedeef: 'friendguard',
 	klawf: 'shellarmor', stonjourner: 'powerspot', komala: 'comatose', pincurchin: 'ironbarbs',
 	squawkabilly: 'windrider', squawkabillyblue: 'windrider', squawkabillyyellow: 'windrider', squawkabillywhite: 'windrider',
-	watchog: 'frisk', ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'liquidooze',
+	watchog: 'frisk', ninjask: 'mountaineer', purugly: 'thickfat', skuntank: 'toxicfallout',
 	sneasler: 'stickyhold', sneasleraevian: 'stickyhold',
 	greedent: 'gluttony', palossand: 'watercompaction', grumpig: 'thickfat',
 	kilowattrel: 'voltabsorb', pachirisu: 'cheekpouch', raticate: 'streetrunner', raticatealola: 'hoardinstinct', kecleon: 'prismskin',
 	bombirdier: 'rockypayload', luxray: 'intimidate', flamigo: 'scrappy',
-	crawdaunt: 'shellarmor', melmetal: 'ironfist', sawk: 'scrappy', throh: 'stamina',
+	garbodor: 'byxbysiontouch', garbodorgmax: 'byxbysiontouch',
+	crawdaunt: 'crackback', melmetal: 'ironfist', sawk: 'scrappy', throh: 'stamina',
 	oricorio: 'idolslegacy', oricoriopompom: 'idolslegacy', oricoriopau: 'idolslegacy', oricoriosensu: 'idolslegacy',
 	obstagoon: 'bruteforce', revavroom: 'filter',
 	wobbuffet: 'shadowtag', shuckle: 'sturdy',
@@ -1433,7 +1435,7 @@ for (const [id, passive] of Object.entries({
 	dialga: 'timekeeper', dialgaorigin: 'timekeeper', palkia: 'spaceweaver', palkiaorigin: 'spaceweaver',
 	giratina: 'distortionlord', giratinaorigin: 'distortionlord', cresselia: 'crescentmoon', darkrai: 'moonlessnight',
 	simisage: 'scrappy', simisear: 'scrappy', simipour: 'scrappy', scraftymega: 'gangleader',
-	amoonguss: 'sporeshroud', hawlucha: 'innerfocus', falinks: 'battlearmor', pawmot: 'thundergod',
+	amoonguss: 'sporeshroud', hawlucha: 'innerfocus', falinks: 'battlearmor', falinksmega: 'unitedfront', pawmot: 'thundergod',
 })) {
 	SpeciesPassives[id] = Object.freeze([passive]);
 	ThematicPassiveIds.add(passive);

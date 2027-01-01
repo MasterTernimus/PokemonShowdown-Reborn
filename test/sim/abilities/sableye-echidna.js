@@ -48,7 +48,7 @@ describe('Sableye’s Echidna abilities', () => {
 		const first = hit(q, 'watergun', { multihit: 2 });
 		const cushionedVolley = hit(r, 'watergun', { multihit: 3 });
 		const repeat = hit(q, 'watergun');
-		assert.equal(cushionedVolley, 3 * battle.modify(repeat, 0.5) - 2250);
+		assert.equal(cushionedVolley, 3 * battle.modify(repeat, 0.5) - 1125);
 		assert(Math.abs(repeat - first * 0.35) <= 1);
 		assert.equal(battle.log.filter(line => line.includes('recorded Water Gun')).length, 1);
 		assert(p.hasAbilityOrPassive('magicbounce'));

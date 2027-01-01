@@ -8,15 +8,15 @@ const rules = ' Bring both. Each faint adds a page and records its last eligible
 	'In doubles, follow up on the same foe for +1 crit stage. New World keeps two attacks, adds a bonus first page and refunds one on first use.';
 export const VoiceText = {
 	patchworkheart: {
-		name: 'Patchwork Heart', shortDesc: 'Oblivious. Repeated attacks deal 20% less. Mimic copies a fallen Pokémon’s attack.',
-		desc: 'Oblivious. Remember attacks that hit you or your active Crimson Scorpion partner. Repeats deal 20% less to you and 10% less to them. ' +
+		name: 'Patchwork Heart', shortDesc: 'Oblivious. After one page, repeats deal 20% less. Mimic copies a fallen Pokémon’s attack.',
+		desc: 'Oblivious. Remember attacks that hit you or your active Crimson Scorpion partner. After the first page, repeats deal 20% less to you and 10% less to them, even after spending pages. ' +
 			'Mimic becomes Stolen Identity, copying the latest eligible attack recorded on a faint. ' +
 			'Reconstruction hits 25% harder, steals boosts and borrows the target’s ability for three turns. If the last Scorpion falls, inherit Sniper and Long Reach.' + rules,
 	},
 	crimsonscorpion: {
 		name: 'Crimson Scorpion', shortDesc: 'Sniper + Long Reach. Bug and Poison STAB. Pin Missile becomes Hell’s Snipe.',
 		desc: 'Sniper and Long Reach. Bug and Poison STAB. Once per entry, an ally dropping below ' +
-			'half HP primes +1 priority on your next attack. Halve one lethal hit on your Heart partner per entry. ' +
+			'half HP primes +1 priority on your next attack. Until the first page, a living Scorpion protects Heart from 25% of attack damage, even from the bench. While active, halve one lethal hit on Heart per entry. ' +
 			'In New World, a living Heart prevents grounded Speed loss. Crit items do not stack with the partner bonus. ' +
 			'Pin Missile becomes Hell’s Snipe. Reconstruction fires five shots instead of three or adds a 30 BP shot to other attacks. ' +
 			'After the last Heart falls, inherit its protection against repeated attacks.' + rules,
@@ -33,12 +33,29 @@ type VoiceMove = ActiveMove & {
 };
 const heart = 'patchworkheart';
 const claw = 'crimsonscorpion';
+export const drapionText = {
+	venominstinct: {
+		name: 'Venom Instinct',
+		shortDesc: 'Poison Touch + Merciless. Contact can poison. Attacks on poisoned foes always crit.',
+		desc: 'Contact has a 30% chance to poison unless blocked by Shield Dust or Covert Cloak. ' +
+			'Merciless guarantees critical hits against poisoned foes or on Corrosive, Corrosive Mist, Murkwater Surface and Wasteland unless blocked. ' +
+			'On Chess Board, gain one critical-hit stage per 20% of the target’s missing HP, up to three.',
+	},
+	aeviantoxin: {
+		name: 'Aevian Toxin',
+		shortDesc: 'Drapion becomes Aevian. Strong Jaw + Layered Coat + Crimson Scorpion.',
+		desc: 'Drapion becomes Drapion-Rejuv on entry. Bites gain 50% power. Layered Coat doubles Defense and blocks powder, hail and sand damage.',
+	},
+};
 export const voiceSummaries: Record<string, string> = {
-	cursedmarionette: 'Patchwork Heart + Misaligned Stars. Curses foes and deals 30% more to them.',
+	cursedmarionette: 'Cursed Body + Patchwork Heart. Curse foes with status moves. +20% power against cursed foes.',
+	aeviantoxin: drapionText.aeviantoxin.shortDesc,
 	silkendecoy: 'Crimson Scorpion + Swarm + Self Sufficient. Other faints renew the cocoon.',
 	crimsonbastion: 'Venom Bastion + Crimson Scorpion.',
 };
-const roles: Record<string, string> = { cursedmarionette: heart, silkendecoy: claw, crimsonbastion: claw };
+const roles: Record<string, string> = {
+	cursedmarionette: heart, silkendecoy: claw, crimsonbastion: claw, aeviantoxin: claw,
+};
 export function voiceRole(id: string) {
 	return roles[id] || id;
 }
@@ -71,7 +88,7 @@ export function showVoices(p: Pokemon) {
 	if (!b && !p.m.voiceQuick) return;
 	const ability = p.volatiles.borrowedtalent?.talent;
 	voiceLog(p, ['-start', p, 'Borrowed Voices', '[silent]', '[role] ' + voiceRole(p.ability),
-		'[pages] ' + String(b?.pages ?? -1),
+		'[pages] ' + String(b?.pages ?? -1), '[opened] ' + (b?.opened ? '1' : '0'),
 		'[alone] ' + (b?.alone || 'none'), '[stored] ' + (b?.record?.id || 'none'),
 		'[origin] ' + (b?.record?.species || 'none'), '[quick] ' + (p.m.voiceQuick ? '1' : '0'),
 		'[talent] ' + (ability || 'none'), '[until] ' + (p.volatiles.borrowedtalent?.until || 0)]);
@@ -243,6 +260,12 @@ const shared: AbilityDataTable[ID] = {
 	onSourceModifyDamage(damage, foe, p, move: VoiceMove) {
 		if (p.isAlly(foe)) return;
 		const b = book(p.side);
+		if (!b?.opened) {
+			if (b && voiceRole(p.ability) === heart && p.side.pokemon.some(q =>
+				q !== p && q.hp && (q.isActive ? active(q, claw) : selected(q) === claw)
+			)) return this.chainModify(0.75);
+			return;
+		}
 		const own = voiceRole(p.ability) === heart || loneVoice(p);
 		const reader = own ? p : partner(p, heart);
 		if ((move.hit || 1) === 1 && reader?.m.voiceHits?.includes(move.id)) (move.voiceBlocked ||= []).push(p);
@@ -275,6 +298,11 @@ const shared: AbilityDataTable[ID] = {
 };
 
 export function installVoices(a: AbilityDataTable) {
+	a.venominstinct = {
+		...a.poisontouch, ...drapionText.venominstinct, num: 36637, rating: 4,
+		onModifyCritRatio: a.merciless.onModifyCritRatio,
+	};
+	Object.assign(a.aeviantoxin, drapionText.aeviantoxin);
 	a.patchworkheart = {
 		...a.oblivious, ...shared, ...VoiceText.patchworkheart, num: 34301, rating: 4,
 		onStart(p) {

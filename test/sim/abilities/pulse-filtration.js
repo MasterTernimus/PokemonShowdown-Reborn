@@ -24,8 +24,8 @@ describe('Swalot Pulse', () => {
 	it('preserves base and defines 630 BST required-item form', () => {
 		const s = Dex.species.get('swalot'),
 			f = Dex.species.get('swalotpulse');
-		assert.equal(s.bst, 510);
-		assert.deepEqual(s.baseStats, { hp: 107, atk: 74, def: 95, spa: 81, spd: 98, spe: 55 });
+		assert.equal(s.bst, 528);
+		assert.deepEqual(s.baseStats, { hp: 135, atk: 74, def: 95, spa: 81, spd: 98, spe: 45 });
 		assert.deepEqual(f.baseStats, { hp: 135, atk: 85, def: 125, spa: 115, spd: 125, spe: 45 });
 		assert.equal(f.bst, 630);
 		assert.equal(f.forme, 'Pulse');

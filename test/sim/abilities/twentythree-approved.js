@@ -59,7 +59,7 @@ describe('Twenty-three selected families', () => {
 			cursola: { 0: 'Weak Armor', 1: 'Perish Body', H: 'Temporal Shift', S: 'Cursed Collection' },
 			crabominable: { 0: 'Hot Streak', 1: 'Iron Fist', H: 'Controlled Fury' },
 			maractus: { 0: 'Solar Rush', 1: 'Oasis Thorns', H: 'Infiltrator' },
-			drapion: { 0: 'Battle Armor', 1: 'Crimson Scorpion', H: 'Crushing Venom', S: 'Aevian Toxin' },
+			drapion: { 0: 'Venom Instinct', 1: 'Crimson Scorpion', H: 'Crushing Venom', S: 'Aevian Toxin' },
 			electivire: { 0: 'Motor Drive', 1: 'Thunder God', H: 'Dynamo Heart' },
 			walrein: { 0: 'Rimebreaker', 1: 'Deep Chill', H: 'Accumulation' },
 			excadrill: { 0: 'Sand Rush', 1: 'Tunnel Clearance', H: 'Mold Breaker' },

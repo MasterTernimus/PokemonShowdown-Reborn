@@ -11,8 +11,8 @@ export const SandDreamDescriptions = {
 	},
 	heavenlyrestriction: {
 		name: 'Heavenly Restriction',
-		shortDesc: 'Defiant. Itemless: blocks priority attacks and bypasses abilities and screens on contact.',
-		desc: 'Defiant gives +2 Attack when a foe lowers a stat, even with a held item. Without an item, this Pokémon blocks opposing priority attacks and its damaging contact moves ignore breakable abilities, Reflect, Light Screen and Aurora Veil. Protect, Substitute and type immunities still apply.',
+		shortDesc: 'Defiant. Itemless: blocks priority attacks and bypasses abilities on contact.',
+		desc: 'Defiant gives +2 Attack when a foe lowers a stat, even with a held item. Without an item, this Pokémon blocks opposing priority attacks and its damaging contact moves ignore breakable abilities. Screens, Protect, Substitute and type immunities still apply.',
 	},
 	mourningmist: {
 		name: 'Mourning Mist',

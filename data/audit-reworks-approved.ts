@@ -16,14 +16,14 @@ export const AuditReworkDescriptions: Record<string, { shortDesc: string, desc: 
 	},
 	cursedmarionette: {
 		shortDesc:
-			'First successful status move per foe each entry curses it; 1.3x damage to cursed foes.',
-		desc: 'Once per entry per foe, a successful status move curses that foe. This Curse deals 1/8 max HP each turn. Attacks deal 1.3x damage to cursed foes.',
+			'Cursed Body. Curse foes with status moves. Deal 20% more damage to cursed foes.',
+		desc: 'Cursed Body. Once per foe per entry, a successful status move curses it for 1/8 HP each turn. Attacks against cursed foes gain 20% power and have a 30% chance per move to disable their last move.',
 	},
 	reapersgrip: {
 		shortDesc:
-			'Misaligned Stars. Haunted Aura. Ghost hits drain 25%.',
+			'Misaligned Stars. Haunted Aura. Ghost drain doubles in Haunted Aura.',
 		desc: misalignedStarsEffect +
-			' Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Its Ghost attacks heal 25% of opposing HP damage dealt. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.',
+			' Entry creates 5-turn Haunted Aura: all Ghost attacks gain 20% power. Ghost attacks drain 25% of opposing HP damage during Haunted Aura and 12.5% otherwise. Later entries can create the Aura again, but ability restarts cannot. Suppression stops new triggers and holder benefits; an existing Aura persists.',
 	},
 	bewitchingmajesty: {
 		shortDesc: 'Priority protection, Silent Reprisal and stronger Mourning Mist. G-Max Smite can create Woods.',
@@ -164,7 +164,19 @@ export function installAuditReworks(a: AbilityDataTable) {
 		},
 		onBasePower(basePower, source, target, move) {
 			if (!target.isAlly(source) && target.volatiles.curse && move.category !== 'Status')
-				return this.chainModify(1.3);
+				return this.chainModify(1.2);
+		},
+		onDamagingHit: a.cursedbody.onDamagingHit,
+		onFaint: a.cursedbody.onFaint,
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!damage || !target.hp || source.isAlly(target) || !target.volatiles.curse ||
+				target.volatiles.disable || move.flags.futuremove) return;
+			const last = target.lastMove;
+			if (!last || last.id === 'struggle' || last.isMax || last.isZOrMaxPowered || !target.getMoveData(last.id)?.pp) return;
+			const hit = target.getMoveHitData(this.activeMove || move);
+			if (hit.marionetteChecked) return;
+			hit.marionetteChecked = true;
+			if (this.randomChance(3, 10)) target.addVolatile('disable', source, this.effect);
 		},
 	};
 	a.reapersgrip = {
@@ -178,7 +190,7 @@ export function installAuditReworks(a: AbilityDataTable) {
 		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (damage > 0 && source.hp && !source.isAlly(target) && this.movehasType(move, 'Ghost'))
-				this.heal(damage / 4, source, target, 'drain');
+				this.heal(damage / (this.field.isAura('hauntedaura') ? 4 : 8), source, target, 'drain');
 		},
 
 	};

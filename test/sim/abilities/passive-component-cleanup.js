@@ -121,13 +121,14 @@ describe('Passive and selected component separation', () => {
 								fearow: 'lancepoint',
 								pinsir: 'hypercutter',
 								masquerain: 'prismskimmer',
-								swalot: 'accumulation',
+								swalot: 'causticooze',
 								vespiquen: 'royalhive',
 								vileplume: 'effectspore',
 							}[row.id],
 						]);
 						assert.equal(
 							p.hasAbilityOrPassive(component),
+							row.id === 'swalot' ? ['accumulation', 'liquidooze'].includes(component) :
 							['pinsir', 'kingler'].includes(row.id) && component === 'hypercutter'
 						);
 						continue;
@@ -144,7 +145,7 @@ describe('Passive and selected component separation', () => {
 						continue;
 					}
 					if (row.id === 'crawdaunt') {
-						assert.deepEqual(p.getPassives(), ['shellarmor']);
+						assert.deepEqual(p.getPassives(), ['crackback']);
 						assert.equal(p.ability, 'siegeclaw');
 						continue;
 					}

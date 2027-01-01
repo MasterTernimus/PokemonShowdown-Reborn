@@ -157,7 +157,7 @@ describe('Pride IF', () => {
 			const before = foe.hp;
 			tick();
 			assert.equal(user.hp, 900);
-			assert.equal(foe.hp, before - 1250);
+			assert.equal(foe.hp, before - 625);
 			assert.equal(battle.heal(200, user), false);
 			battle.turn++;
 			tick();

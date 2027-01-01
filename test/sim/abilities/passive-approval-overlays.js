@@ -165,7 +165,7 @@ const signatureSlots = {
 	kingdra: { H: 'Storm Drain' },
 	gallade: { S: 'Ruptured Heaven' },
 	dusknoir: { H: 'Soul Reaver' },
-	escavalier: { 0: 'Tough Claws', 1: 'Divine Favor', H: 'Lanceguard', S: 'Hollow Hero' },
+	escavalier: { 0: 'Tough Claws', 1: 'Sharpness', H: 'Lanceguard', S: 'Hollow Hero' },
 
 	corviknight: { H: 'Steelwing Escort', S: 'Burning Quake' },
 	sirfetchd: { S: 'Ruined Sky' },
@@ -229,6 +229,7 @@ exports.stats = (id, fallback) =>
 		) :
 		fallback;
 exports.types = (id, fallback) =>
+	id === 'claydol' ? ['Ground', 'Psychic'] :
 	id === 'umbreonperfect' ? ['Dark', 'Ghost'] :
 	['alakazam', 'alakazamalt', 'alakazammega', 'alakazammegaalt'].includes(id) ? ['Psychic'] :
 	id === 'bellossom' ? ['Grass', 'Fire'] :
@@ -633,7 +634,7 @@ exports.passives = expected =>
 		honchkrow: ['moxie'],
 		revavroom: ['overcoat'],
 		kingdra: ['swiftswim'],
-		drapion: ['poisontouch'],
+		drapion: ['battlearmor'],
 		farigiraf: ['armortail'],
 		toxicroak: ['misalignedstars'],
 		dachsbun: ['wellbakedbody'],

@@ -37,6 +37,45 @@ describe('Borrowed Voices', () => {
 	}
 	afterEach(() => { battle?.destroy(); battle = null; });
 
+	for (const doubles of [false, true]) {
+		it('Aevian Toxin protects Mega Banette and unlocks the book in ' + (doubles ? 'doubles' : 'singles'), () => {
+			const [p, q, guard] = start([
+				mon('Cursed Marionette', 'Banette-Mega', ['mimic', 'willowisp']),
+				mon('Aevian Toxin', 'Drapion', ['pinmissile']),
+			], undefined, doubles);
+			assert.equal(p.side.voices.pages, 0);
+			assert.equal(battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('surf'), 100), 75);
+			if (!doubles) swap(guard);
+			assert.equal(guard.species.id, 'drapionrejuv');
+			assert.equal(guard.getMoves()[0].move, 'Hell’s Snipe');
+			fall(battle.p2.pokemon[3]);
+			assert.equal(p.side.voices.pages, 1);
+			assert(battle.log.some(line => line.includes('[role] crimsonscorpion') && line.includes('[pages] 1')));
+		});
+	}
+	it('Mega Banette curses and disables without a partner or Grudge meter', () => {
+		const [p, q] = start([mon('Cursed Marionette', 'Banette-Mega', ['willowisp', 'shadowball'])]);
+		assert(!p.side.voices);
+		assert(p.hasAbility('cursedbody'));
+		assert(!p.hasAbility('misalignedstars'));
+		battle.randomChance = () => true;
+		battle.makeChoices('move willowisp', 'move splash');
+		assert.equal(q.lastMove?.id, 'splash');
+		assert(q.volatiles.curse);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('shadowball'), 100), 120);
+		let rolls = 0;
+		battle.randomChance = (n, d) => {
+			if (n === 3 && d === 10) rolls++;
+			return false;
+		};
+		hit(p, q, 'shadowball', { damage: 25, multihit: 3 });
+		assert.equal(rolls, 1, battle.log.join('\n'));
+		assert(!q.volatiles.disable);
+		battle.randomChance = (n, d) => n === 3 && d === 10;
+		hit(p, q, 'shadowball', { damage: 25 });
+		assert.equal(q.volatiles.disable?.move, 'splash', battle.log.join('\n'));
+		assert(!p.volatiles.grudgecharge && !p.volatiles.grudgeready);
+	});
 	for (const [species, route] of Object.entries(VoiceSignatures)) {
 		for (const doubles of [false, true]) {
 			it(species + ' uses its legal signature and spends one PP in ' + (doubles ? 'doubles' : 'singles'), () => {
@@ -229,14 +268,14 @@ describe('Borrowed Voices', () => {
 		assert(!p.hasAbility('hugepower'));
 		assert.equal(p.boosts.spa, -2);
 	});
-	it('protects a familiar move, without reducing later hits of the first use', () => {
+	it('does not protect a familiar move without any Memories', () => {
 		const [p, q] = start([heart]);
 		const before = p.hp;
 		hit(q, p, 'watergun', { multihit: 2 });
 		const first = before - p.hp;
 		const hp = p.hp;
 		hit(q, p, 'watergun', { multihit: 2 });
-		assert(Math.abs(hp - p.hp - first * 0.8) <= 2);
+		assert(Math.abs(hp - p.hp - first) <= 2);
 	});
 	it('uses the better type including a Steel immunity, has STAB, high crit and no contact', () => {
 		const [p, q, , b] = start([claw, plain], [mon('No Ability', 'Clefable'), mon('No Ability', 'Steelix')], true);
@@ -323,6 +362,7 @@ describe('Borrowed Voices', () => {
 	});
 	it('shares repeat protection without marking attackers for permanent crit bonuses', () => {
 		const [p, q, a] = start(undefined, undefined, true);
+		fall(battle.p2.pokemon[3]);
 		const hp = a.hp;
 		hit(q, a, 'watergun');
 		const first = hp - a.hp;
@@ -335,10 +375,25 @@ describe('Borrowed Voices', () => {
 		battle.turn++;
 		assert.equal(ratio(), 1);
 	});
+	for (const doubles of [false, true]) {
+		it('passes guard from Scorpion to Heart on the first page in ' + (doubles ? 'doubles' : 'singles'), () => {
+			const [p, q] = start(undefined, undefined, doubles);
+			const taken = id => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove(id), 100);
+			assert.equal(taken('tackle'), 75);
+			hit(q, p);
+			assert.equal(taken('tackle'), 75);
+			fall(battle.p2.pokemon[3]);
+			assert.equal(taken('tackle'), 80);
+			assert.equal(taken('watergun'), 100);
+			p.side.voices.pages = 0;
+			assert.equal(taken('tackle'), 80);
+		});
+	}
 	it('records at one page and guards at two without stacking with repeat protection', () => {
 		const [p, q] = start();
 		const book = p.side.voices;
-		book.pages = 1;
+		fall(battle.p2.pokemon[3]);
+		assert.equal(book.pages, 1);
 		hit(p, q, 'seismictoss', { damage: 160 });
 		assert.equal(p.hp, 1200);
 		const taken = () => battle.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100);

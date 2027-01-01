@@ -58,12 +58,10 @@ export const megaMeters = [
 	['stormfright', 'manectricmega', 'Stormfang', 'Electric',
 		'Rain or hitting a paralyzed foe fills both charges. The payoff paralyzes the foe or heals 1/4 ' +
 		'HP if already paralyzed.'],
-	['worldaxis', 'claydolmega', 'Orbit Shift', 'Ground or Psychic',
-		'Set Light Screen for 3 turns and remove hazards from your side.'],
 	['heavyartillery', 'clawitzermega', 'Salvo', 'Pulse or bullet',
 		'Lower the foe’s higher attacking stat by one stage and heal 1/8 HP.'],
-	['phalanxform', 'falinksmega', 'Formation', 'Fighting or Steel',
-		'Set Reflect for 3 turns and clear the user’s Defense and Sp. Def drops.'],
+	['worldaxis', 'claydolmega', 'Orbit Shift', 'Ground or Psychic',
+		'Start or renew Wonder Room for 5 turns.'],
 	['familyguardian', 'kangaskhanmega', 'Kinship', 'Normal or Fighting',
 		'Heal the user and its active allies by 1/6 HP and clear their major status.'],
 	['absolutezero', 'ampharosaevianmega', 'Whiteout', 'Ice or Electric',
@@ -76,8 +74,6 @@ export const megaMeters = [
 		'Sun fills both charges. Burn the foe and heal 1/8 HP in sun, otherwise start sun.'],
 	['adaptivecore', 'glimmoraaevianmega', 'Reboot', 'Any damaging',
 		'Two attacks rearm Download’s Laser Focus and Defragment’s Lock-On for the next entry.'],
-	['cursedmarionette', 'banettemega', 'Grudge', 'Ghost or Normal',
-		'A cursed foe fills both charges. Curse the foe or disable its last move if already cursed.'],
 	['dunecarver', 'garchompmega', 'Fault Line', 'Ground, Dragon or slicing',
 		'Remove screens, lower Defense by one stage and heal 1/8 HP.'],
 ] as const;
@@ -112,7 +108,6 @@ function fastCharge(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 	case 'helios': return ['sunnyday', 'desolateland'].includes(weather);
 	case 'desertshell': return weather === 'sandstorm';
 	case 'stormcalling': return ['raindance', 'primordialsea'].includes(weather);
-	case 'cursedmarionette': return !!foe.volatiles.curse;
 	default: return false;
 	}
 }
@@ -251,10 +246,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		else if (!foe.hp || !foe.trySetStatus(status, holder, battle.effect)) return false;
 		break;
 	}
-	case 'worldaxis':
-		screen(battle, holder, 'lightscreen');
-		clearEntryHazards(battle, holder, 'ability: World Axis');
-		break;
 	case 'heavyartillery':
 		if (foe.hp) {
 			const stat = foe.getStat('atk') >= foe.getStat('spa') ? 'atk' : 'spa';
@@ -262,12 +253,12 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 		}
 		heal(8);
 		break;
-	case 'phalanxform':
-		screen(battle, holder, 'reflect');
-		for (const stat of ['def', 'spd'] as const) {
-			if (holder.boosts[stat] >= 0) continue;
-			holder.setBoost({ [stat]: 0 });
-			battle.add('-setboost', holder, stat, 0, '[from] ability: Phalanx Form');
+	case 'worldaxis':
+		if (battle.field.getPseudoWeather('wonderroom')) {
+			battle.field.pseudoWeather.wonderroom.duration = 5;
+			battle.add('-message', 'Orbit Shift renewed Wonder Room!');
+		} else {
+			battle.field.addPseudoWeather('wonderroom', holder, battle.effect);
 		}
 		break;
 	case 'familyguardian':
@@ -297,12 +288,6 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 			if (foe.hp && !foe.status) foe.trySetStatus('brn', holder, battle.effect);
 			heal(8);
 		} else if (!weather('sunnyday')) return false;
-		break;
-	case 'cursedmarionette':
-		if (!foe.hp) return false;
-		if (foe.volatiles.curse) {
-			if (!foe.lastMove || !foe.addVolatile('disable', holder, battle.effect)) return false;
-		} else if (!foe.addVolatile('curse', holder, battle.effect)) return false;
 		break;
 	case 'dunecarver':
 		for (const barrier of ['reflect', 'lightscreen', 'auroraveil']) foe.side.removeSideCondition(barrier);
@@ -391,7 +376,7 @@ export function installMegaMeters(
 			}
 			if (!partial && id === 'crushingvenom') {
 				holder.addVolatile('pincerguard');
-			} else if (!partial && id !== 'adaptivecore' && id !== 'unleashedego' && id !== 'worldaxis') {
+			} else if (!partial && id !== 'adaptivecore' && id !== 'unleashedego') {
 				this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
 			}
 			if (id === 'woolyconductor' && foes.length >= 2) {
@@ -428,19 +413,17 @@ const meterSummaries: Record<Meter, string> = {
 	voidvoice: 'Queenly Majesty + Void Veil. Devotion heals allies and sets Safeguard.',
 	expiration: 'Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.',
 	unleashedego: 'Ultra Ego + Levitate. Riptide lowers both offenses after two Water or Dark hits.',
-	astralcore: 'Star Lens + Misaligned Stars. Cosmic Spin clears hazards and raises Speed.',
+	astralcore: 'Star Lens. Cosmic Spin clears hazards and raises Speed.',
 	woolyconductor: 'Fluffy + Star Lens. Two Electric or Dragon hits summon rain and Electric Aura for 5 turns.',
 	stormfright: 'Storm Power + Lightning Rod. Electric hits build to paralysis or a 1/4 HP heal. Faster in rain.',
-	worldaxis: 'Relic Beam + Wonder Room. Ground or Psychic hits build to clear hazards and set Light Screen.',
 	heavyartillery: 'Maximum Output. 2x pulse and bullet power. Counter Battery reloads on a weakness hit once per entry.',
-	phalanxform: 'Hydra Bond + Friend Guard + Battle Armor. Fighting or Steel hits charge a 3-turn Reflect.',
+	worldaxis: 'Relic Beam. Ground and Psychic gain 30% in Wonder Room. Orbit Shift renews it.',
 	familyguardian: 'Friend Guard + Healer. Normal or Fighting hits build to a team cure and 1/6 HP heal.',
 	absolutezero: 'Snow Warning + Mold Breaker + Filter. Ice or Electric hits charge hail or Aurora Veil.',
 	stormcalling: 'Drizzle + Liquid Voice. Water or Grass hits build to summon rain or heal active allies in rain.',
 	desertshell: 'Skill Link + Sand Stream. Ground or Bug hits charge sand or a 3-turn Reflect and heal in sand.',
 	helios: 'Summons sun and ignores abilities. Fire or Dragon hits charge sun or a burn and heal in sun.',
 	adaptivecore: 'Download + Defragment. Two damaging hits rearm Laser Focus and Lock-On for the next entry.',
-	cursedmarionette: 'Misaligned Stars. Curses foes and deals 30% more to them. Grudge can disable their last move.',
 	dunecarver: 'Takes 20% less physical damage. Slices clear hazards. Fault Line breaks screens and heals 1/8 HP.',
 };
 
@@ -451,7 +434,7 @@ export function addMeterText(
 	const description = twoHits ? reward :
 		(id === 'crushingvenom' ? 'First charge cuts the next attack by 25%. ' :
 		id === 'perfectform' ? 'The first heals 1/16 HP and clears Attack drops. ' :
-		id === 'unleashedego' || id === 'worldaxis' ? '' : 'The first heals 1/16 HP. ') +
+		id === 'unleashedego' ? '' : 'The first heals 1/16 HP. ') +
 		'After two charges the next qualifying hit releases the effect. ' + reward;
 	const signature = Object.values(PressureSignatures).find(route => route.ability === id);
 	const extra = id === 'crushingvenom' ? ' Bug attacks also get STAB.' :

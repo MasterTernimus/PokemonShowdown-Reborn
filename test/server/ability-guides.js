@@ -7,6 +7,11 @@ const { abilityDescriptionLines } = require('../../dist/data/ability-display');
 const { Utils } = require('../../dist/lib');
 
 describe('Player ability previews', () => {
+	it('explains ranged polarization and the defensive part of Maximum Output', () => {
+		assert.match(abilityGuides.thundergod.summary, /one contact hit or two ranged hits/i);
+		assert.match(abilityGuides.maximumoutput.summary, /10% less/);
+		assert.match(abilityGuides.heavyartillery.points.join(' '), /no extra damage reduction/);
+	});
 	it('keeps family text compact and does not advertise Pressure on Tamer', () => {
 		assert.doesNotMatch(JSON.stringify(abilityGuides.witchbeasttamer), /Pressure/i);
 		assert.match(abilityGuides.witchbeasttamer.summary, /Unnerve/);

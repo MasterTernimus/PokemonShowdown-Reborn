@@ -3,7 +3,7 @@ import { skipPassiveComponent } from './passive-ability-cleanup';
 
 /** Passive budgets survive active ability replacement; other users retain their existing state. */
 export function accumulationState(pokemon: Pokemon): any {
-	return pokemon.getPassives().includes('accumulation') ?
+	return pokemon.getPassiveWithEffect('accumulation') ?
 		(pokemon.m.accumulationState ||= {}) :
 		pokemon.abilityState;
 }
@@ -25,8 +25,8 @@ export const SwalotVespiquenDescriptions = {
 	},
 	causticooze: {
 		name: 'Caustic Ooze',
-		shortDesc: 'Liquid Ooze; Poison attacks have 1.3x power.',
-		desc: 'Full local Liquid Ooze reverses healing from draining moves, Leech Seed and Strength Sap, including doubled damage on Murkwater Surface and Wasteland. Poison attacks have 1.3x power.',
+		shortDesc: 'Accumulation + Liquid Ooze. Stockpiles every two eligible turns. Reverses draining.',
+		desc: 'Accumulation halves Fire and Ice damage, blocks sand and hail chip and builds Stockpile every two eligible turns. At three stacks it waits a turn, then uses Belch or Spit Up. Liquid Ooze hurts foes that drain HP.',
 	},
 	royalpresence: {
 		name: 'Royal Presence',
@@ -57,13 +57,11 @@ export function installSwalotVespiquen(abilities: AbilityDataTable) {
 		},
 	};
 	abilities.causticooze = {
+		...abilities.accumulation,
 		...abilities.liquidooze,
 		name: 'Caustic Ooze',
 		num: 11468,
 		rating: 3,
-		onBasePower(power, source, target, move) {
-			if (move.type === 'Poison') return this.chainModify(1.3);
-		},
 	};
 	abilities.royalpresence = {
 		...abilities.pressure,

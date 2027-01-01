@@ -568,8 +568,8 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 	},
 	sacrededge: {
 		passive: 'sharpness',
-		desc: 'Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale. Sharpness supplies the slicing multiplier.',
-		shortDesc: 'Divine Favor + Dual Wield. Heals adjacent allies on entry.',
+		desc: 'Divine Favor. Only Heaven’s Verdict adds a second hit. In Free-for-All it hits each foe once instead.',
+		shortDesc: 'Divine Favor. Only Verdict uses Dual Wield or hits all foes in FFAs.',
 	},
 });
 
@@ -610,17 +610,11 @@ Object.assign(SharedPassiveAbilityDescriptions, {
 });
 
 Object.assign(SharedPassiveComponents, {
-	sacredpower: ['insomnia'],
 	silkendecoy: ['selfsufficient'],
 	solarhydra: ['solarpower'],
 	goldentalons: ['stalwart'],
 });
 Object.assign(SharedPassiveAbilityDescriptions, {
-	sacredpower: {
-		passive: 'insomnia',
-		shortDesc: 'Duskilate and Magic Guard.',
-		desc: 'Duskilate and Magic Guard retain their full local effects.',
-	},
 	silkendecoy: {
 		passive: 'selfsufficient',
 		shortDesc: 'Protective cocoon, Insomnia and Swarm; cocoon renews when another Pokemon faints.',
@@ -811,8 +805,8 @@ Object.assign(SharedPassiveComponents, {
 Object.assign(SharedPassiveAbilityDescriptions, {
 	verdantsanctuary: {
 		passive: 'grassysurge',
-		shortDesc: 'Hospitality and Friend Guard.',
-		desc: 'On entry, Hospitality heals each adjacent ally by 1/4 max HP. Friend Guard reduces damage to allies to 3/4.',
+		shortDesc: 'Thick Fat, Hospitality and Friend Guard.',
+		desc: 'Thick Fat halves Fire and Ice attacks and blocks hail damage. On entry, Hospitality heals each adjacent ally by 1/4 max HP. Friend Guard reduces damage to allies to 3/4.',
 	},
 	bogbody: {
 		passive: 'levitate',
@@ -1024,8 +1018,6 @@ SharedPassiveAbilityDescriptions.warship.desc =
 	'Takes 10% less attack damage, or 32.5% less from super-effective attacks.';
 SharedPassiveAbilityDescriptions.smolderingshroud.desc =
 	'Once per entry, the first opposing stat drop prevented raises Sp. Atk by 1. Field entry boosts apply once.';
-SharedPassiveAbilityDescriptions.sacrededge.desc =
-	'Divine Favor and Dual Wield. Entry heals adjacent allies by 1/4 HP or 1/3 on Fairy Tale.';
 SharedPassiveAbilityDescriptions.windchime.desc = SharedPassiveAbilityDescriptions.windchime.desc.replace(
 	' Levitate grants Ground immunity unless grounded.', ''
 );

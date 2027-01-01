@@ -42,7 +42,7 @@ describe('Void Mega Gardevoir and New World', () => {
 		assert.equal(hit(foe), -10);
 		for (let repeat = 0; repeat < 3; repeat++) {
 			holder.hp = 40;
-			assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 4) - 5);
+			assert.equal(hit(foe), Math.floor(holder.baseMaxhp / 8) - 5);
 		}
 	});
 });

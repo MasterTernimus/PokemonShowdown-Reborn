@@ -2556,32 +2556,7 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 					pokemon.setType('Dark', true);
 					this.add('-start', pokemon, 'typechange', 'Dark');
 					(this.effect as Condition).updateSilvallyForme?.call(this, pokemon, 'Dark');
-				} else if (this.field.isTerrain('newworldterrain')) {
-					const types = [
-						'Grass',
-						'Fire',
-						'Water',
-						'Electric',
-						'Ice',
-						'Dragon',
-						'Psychic',
-						'Normal',
-						'Fighting',
-						'Ghost',
-						'Poison',
-						'Bug',
-						'Flying',
-						'Ground',
-						'Rock',
-						'Dark',
-						'Steel',
-						'Fairy',
-					];
-					const new_type = this.sample(types);
-					pokemon.setType(new_type, true);
-					this.add('-start', pokemon, 'typechange', new_type);
-					(this.effect as Condition).updateSilvallyForme?.call(this, pokemon, new_type);
-				} else {
+				} else if (!this.field.isTerrain('newworldterrain')) {
 					const itemType = pokemon.getItem().onMemory || pokemon.getItem().zMoveType || 'Normal';
 					(this.effect as Condition).updateSilvallyForme?.call(this, pokemon, itemType);
 				}
@@ -2605,51 +2580,6 @@ export const Conditions: import('../sim/dex-conditions').ConditionDataTable = {
 				}
 			}
 			return [type];
-		},
-		onResidual(pokemon) {
-			if (pokemon.ability === 'rkssystem') {
-				if (this.field.isTerrain('glitchterrain') && pokemon.types[0] !== '???') {
-					pokemon.setType('???', true);
-					this.add('-start', pokemon, 'typechange', '???');
-					(this.effect as Condition).updateSilvallyForme?.call(this, pokemon, '???');
-				} else if (this.field.isTerrain('newworldterrain')) {
-					const types = [
-						'Grass',
-						'Fire',
-						'Water',
-						'Electric',
-						'Ice',
-						'Dragon',
-						'Psychic',
-						'Normal',
-						'Fighting',
-						'Ghost',
-						'Poison',
-						'Bug',
-						'Flying',
-						'Ground',
-						'Rock',
-						'Dark',
-						'Steel',
-						'Fairy',
-					];
-					const new_type = this.sample(types);
-					pokemon.setType(new_type, true);
-					this.add('-start', pokemon, 'typechange', new_type);
-					(this.effect as Condition).updateSilvallyForme?.call(this, pokemon, new_type);
-				} else if (!this.field.isTerrain('holyterrain') && pokemon.ability === 'rkssystem') {
-					const itemType = pokemon.getItem().onMemory || pokemon.getItem().zMoveType;
-					if (itemType === undefined) {
-						(this.effect as Condition).updateSilvallyForme?.call(this, pokemon, 'Normal');
-						return;
-					}
-					pokemon.setType(itemType, true);
-					if (itemType !== pokemon.getTypes()[0] && pokemon.getTypes().length === 1) {
-						this.add('-start', pokemon, 'typechange', itemType);
-					}
-					(this.effect as Condition).updateSilvallyForme?.call(this, pokemon, itemType);
-				}
-			}
 		},
 	},
 	zacian: {

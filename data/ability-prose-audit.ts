@@ -442,7 +442,7 @@ export const AbilityProseAudit: Record<string, { desc: string, shortDesc: string
 		"shortDesc": "When it eats certain Berries, the effects are doubled.",
 	},
 	"rkssystem": {
-		"desc": "If it is Silvally, it gains the custom effects tied to its held Memory, even if its current form does not match that Memory, and restores 1/16 of its max HP at turn end. Silvally without a Memory uses Scrappy's effect instead.",
+		"desc": "If it is Silvally, it gains the custom effects tied to its held Memory, even if its current form does not match that Memory, and restores 1/16 of its max HP at turn end. Without a Memory, Silvally gets Scrappy. On New World, it switches to a different random type on entry and at turn end.",
 		"shortDesc": "Silvally gains its Memory effects and heals 1/16; no Memory gives Scrappy.",
 	},
 	"runaway": {

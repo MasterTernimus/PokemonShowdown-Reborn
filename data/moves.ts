@@ -1054,7 +1054,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return source?.hasAbility('relicbeam') && !source.hasAbility('worldaxis') ? 6 : 5;
+				return source?.hasAbility('relicbeam') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target)) {
@@ -12051,7 +12051,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return source?.hasAbility('relicbeam') && !source.hasAbility('worldaxis') ? 6 : 5;
+				return source?.hasAbility('relicbeam') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Special') {
@@ -14933,16 +14933,29 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		},
 		onTry(source, target, move) {
 			if (source.volatiles['noretreat']) return false;
-			if (source.volatiles['trapped']) {
+			if (source.hasAbility('phalanxform')) {
+				for (const stat of Object.keys(source.boosts) as BoostID[]) {
+					if (source.boosts[stat] >= 0) continue;
+					source.setBoost({ [stat]: 0 });
+					this.add('-setboost', source, stat, 0, '[from] ability: Phalanx Form');
+				}
+			}
+			if (source.volatiles['trapped'] && !source.hasAbilityOrPassive(['unitedfront', 'phalanxform'])) {
 				delete move.volatileStatus;
 			}
 		},
 		condition: {
 			onStart(pokemon) {
 				this.add('-start', pokemon, 'move: No Retreat');
+				this.effectState.freeRetreat = pokemon.hasAbilityOrPassive('unitedfront');
+				if (this.effectState.freeRetreat && !pokemon.side.getSideCondition('reflect') &&
+					pokemon.side.addSideCondition('reflect', pokemon, this.dex.abilities.get('unitedfront'))) {
+					pokemon.side.sideConditions.reflect.duration = 3;
+					this.add('-sidestart', pokemon.side, 'Reflect', '[turns] 3', '[silent]');
+				}
 			},
 			onTrapPokemon(pokemon) {
-				pokemon.tryTrap();
+				if (!this.effectState.freeRetreat) pokemon.tryTrap();
 			},
 		},
 		boosts: {
@@ -17334,7 +17347,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 				if (source?.hasItem('lightclay') || this.field.isTerrain('mirrorarenaterrain')) {
 					return 8;
 				}
-				return source?.hasAbility('relicbeam') && !source.hasAbility('worldaxis') ? 6 : 5;
+				return source?.hasAbility('relicbeam') ? 6 : 5;
 			},
 			onAnyModifyDamage(damage, source, target, move) {
 				if (target !== source && this.effectState.target.hasAlly(target) && this.getCategory(move) === 'Physical') {

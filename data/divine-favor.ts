@@ -1,4 +1,3 @@
-import { extend } from './pride-if';
 import type { AbilityDataTable } from '../sim/dex-abilities';
 import type { ConditionDataTable } from '../sim/dex-conditions';
 
@@ -6,14 +5,15 @@ export const favorText = {
 	name: 'Divine Favor',
 	shortDesc: 'Start with 1 blessing. Slices earn 1 blessing per foe, 2 if boosted. Spend 3 for Heaven’s Verdict.',
 	desc: 'Inner Focus. Take 10% less attack damage while all stat stages are zero. Start with 1 blessing once per battle. Switching keeps progress. ' +
-		'Slices gain 20% power, ignore defensive boosts and earn 1 blessing per foe hit, or 2 if boosted. ' +
+		'Slices gain 20% power and earn 1 blessing per foe hit, or 2 if boosted. ' +
 		'On entry and after each Verdict, take 25% less from the next super-effective attack. Once per entry, heal 1/4 HP when damage drops you below half HP. Each protection earns 1 blessing. ' +
-		'At 3, the next slice to damage a foe spends all blessings. It gains 50% power instead, bypasses screens, clears foes’ boosts and heals 1/4 HP once. Rebuild with later attacks. ' +
+		'At 3, the next slice to damage a foe spends all blessings. It gains 50% power instead, ignores defensive boosts and screens, clears foes’ boosts and heals 1/4 HP once. Rebuild with later attacks. ' +
 		'Immutable and Divine Favor bypass each other’s personal damage guards. In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
 };
 export const sacredFavorText = {
-	shortDesc: 'Divine Favor + Dual Wield. Heals adjacent allies on entry. Sharpness replaces the slice boost.',
-	desc: 'Dual Wield. Entry heals adjacent allies by 1/4 HP (1/3 on Fairy Tale). Sharpness replaces the slicing multiplier while active. ' + favorText.desc,
+	shortDesc: 'Divine Favor. Only Verdict uses Dual Wield. In FFAs it hits every foe once instead.',
+	desc: 'Sharpness replaces the slicing bonus when active. Only Heaven’s Verdict grants Dual Wield. ' +
+		'In Free-for-All, Verdict hits all foes once with normal spread damage instead. ' + favorText.desc,
 };
 
 type FavorMove = ActiveMove & {
@@ -65,8 +65,8 @@ function protect(battle: Battle, holder: Pokemon, protection: 'sight' | 'renewal
 
 function prepare(move: FavorMove, holder: Pokemon) {
 	if (move.category === 'Status' || !move.flags.slicing) return;
-	move.ignorePositiveDefensive = true;
 	if (holder.m.divineBlessings === 3) {
+		move.ignorePositiveDefensive = true;
 		move.verdict = true;
 		move.ignoreScreens = true;
 	}
@@ -128,7 +128,6 @@ export function installDivineFavor(abilities: AbilityDataTable) {
 		onSourceAfterDamageApplied: strike,
 	} satisfies AbilityDataTable[ID];
 
-	extend(abilities.phalanxform, favor);
 	const edge = abilities.sacrededge;
 	const modify = edge.onModifyMove!, power = edge.onBasePower!;
 	abilities.sacrededge = {
@@ -138,8 +137,13 @@ export function installDivineFavor(abilities: AbilityDataTable) {
 		onStart: favor.onStart,
 		onEnd: favor.onEnd,
 		onModifyMove(move, holder, foe) {
-			modify.call(this, move, holder, foe);
 			prepare(move, holder);
+			if (!(move as FavorMove).verdict) return;
+			if (this.gameType === 'freeforall') {
+				move.target = 'allAdjacentFoes';
+			} else {
+				modify.call(this, move, holder, foe);
+			}
 		},
 		onBasePower(bp, holder, foe, move) {
 			if (this.field.isTerrain('coldeclipseterrain') && move.flags.slicing) {

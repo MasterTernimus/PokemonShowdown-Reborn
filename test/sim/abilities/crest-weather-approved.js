@@ -55,6 +55,7 @@ describe('Crest Cleave / Sharpness Dual Wield / base weather approval', () => {
 	]) {
 		it(label + ' uses a boosted first hit and unboosted 15% follow-up', () => {
 			const [p, q] = setup(species, ability, passives);
+			if (ability === 'Sacred Edge') p.m.divineBlessings = 3;
 			const { m, values } = power(p, q);
 			assert.equal(m.multihit, 2);
 			assert.deepEqual(values, [150, 15]);
@@ -63,12 +64,21 @@ describe('Crest Cleave / Sharpness Dual Wield / base weather approval', () => {
 		it(label + ' disables Sharpness on Cold Eclipse but retains other slicing boosts', () => {
 			const [p, q] = setup(species, ability, passives);
 			battle.field.terrain = 'coldeclipseterrain';
-			assert.deepEqual(power(p, q).values, ability === 'Sacred Edge' ? [120, 15] : [60, 60]);
+			if (ability === 'Sacred Edge') p.m.divineBlessings = 3;
+			assert.deepEqual(power(p, q).values, ability === 'Sacred Edge' ? [150, 15] : [60, 60]);
 		});
 		it(label + ' keeps the boosted-first-hit rule in FFA', () => {
 			const [p, q] = setup(species, ability, passives);
 			battle.gameType = 'freeforall';
-			assert.deepEqual(power(p, q).values, [150, 15]);
+			if (ability === 'Sacred Edge' && !passives?.includes('dualwield')) {
+				p.m.divineBlessings = 3;
+				const { m, values } = power(p, q);
+				assert.equal(m.target, 'allAdjacentFoes');
+				assert(!m.multihit);
+				assert.equal(values[0], 150);
+			} else {
+				assert.deepEqual(power(p, q).values, [150, 15]);
+			}
 		});
 	}
 	it('actual whole-move damage agrees across selected, passive and composite sources', () => {
@@ -80,6 +90,7 @@ describe('Crest Cleave / Sharpness Dual Wield / base weather approval', () => {
 			['Sacred Edge', ['sharpness', 'dualwield']],
 		]) {
 			const [p, q] = setup('Mew', ability, passives);
+			if (ability === 'Sacred Edge') p.m.divineBlessings = 3;
 			battle.randomizer = n => n;
 			q.hp = q.maxhp = 10000;
 			q.boosts.def = 0;
@@ -135,7 +146,10 @@ describe('Crest Cleave / Sharpness Dual Wield / base weather approval', () => {
 	});
 	it('does not invent Sharpness on nonslicing Dual Wield attacks', () => {
 		const [p, q] = setup('Gallade-Mega', 'Sacred Edge');
-		assert.deepEqual(power(p, q, 'waterpulse').values, [60, 60]);
+		p.m.divineBlessings = 3;
+		const { m, values } = power(p, q, 'waterpulse');
+		assert(!m.multihit && !m.verdict);
+		assert.equal(values[0], 100);
 	});
 	it('selected ability suppression retains passive Sharpness but removes Dual Wield', () => {
 		const [p, q] = setup('Gallade-Mega', 'Sacred Edge');

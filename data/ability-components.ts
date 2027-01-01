@@ -2,7 +2,6 @@ import { AbilityComponentExclusions } from './passive-ability-cleanup';
 /** Genuine mechanical components shared by battle identity and search. */
 export const AbilityComponents: { [id: string]: string[] } = {
 	glacialplow: ['scrappy'], calvingarmor: ['rockhead', 'crumblingshell'],
-	worldaxis: ['relicbeam'],
 	islandchorus: ['telepathy'], crownjewel: ['selfsufficient'], coreauthority: ['suctioncups'],
 	rampartwatch: ['stalwart', 'rearguard'],
 	islandcurrent: ['swiftswim', 'windrider'],
@@ -63,7 +62,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	livewire: ['transistor', 'voltabsorb', 'quickfeet', 'ironbarbs'],
 	kindledfury: ['fluffy', 'guts', 'flashfire'],
 	verdanthospitality: ['proficient'],
-	verdantsanctuary: ['grassysurge', 'hospitality', 'friendguard'],
+	verdantsanctuary: ['grassysurge', 'hospitality', 'friendguard', 'thickfat'],
 	fortressshell: ['proficient'],
 	waterbarrage: ['proficient'],
 	unboundblaze: ['proficient'],
@@ -94,8 +93,10 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	hisuianoath: ['swornduty', 'toughclaws', 'corrosion'],
 	abysslure: ['voltabsorb', 'waterabsorb', 'illuminate'],
 	celestialheart: ['soulheart', 'friendguard', 'serenegrace'],
-	phalanxform: ['hydrabond', 'friendguard'],
-	astralcore: ['starlens', 'misalignedstars'],
+	phalanxform: ['friendguard'],
+	unitedfront: ['innerfocus'],
+	worldaxis: ['relicbeam'],
+	astralcore: ['starlens'],
 	doomwarning: ['magicbounce', 'disastercall'],
 	ancientbloom: ['effectspore', 'selfsufficient', 'proficient'],
 	furnaceengine: ['steamengine', 'flamebody', 'solidrock'],
@@ -181,7 +182,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	bloomingsun: ['megasol', 'invigorate', 'naturalcure', 'proficient'],
 	echosense: ['echofiend'],
 	froststalker: ['stakeout', 'sharpness', 'refrigerate'],
-	sacredpower: ['duskilate', 'insomnia', 'magicguard'],
+	sacredpower: ['duskilate', 'magicguard'],
 	nighthunt: ['strongjaw', 'infiltrator', 'intimidate', 'frisk', 'illuminate'],
 	corrosivetouch: ['technician', 'poisontouch', 'corrosion'],
 	stormbell: ['mirrorarmor', 'drizzle', 'elevate'],
@@ -220,7 +221,7 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	phantomfist: ['unseenfist', 'selfrepair', 'shadowshield', 'aftermath'],
 	alloycore: ['magicguard', 'stalwart'],
 	hellfireeclipse: ['agonyflame'],
-	sacrededge: ['sharpness', 'dualwield', 'divinefavor'],
+	sacrededge: ['sharpness', 'divinefavor'],
 	divinefavor: ['innerfocus'],
 	omenedge: ['disastercall'],
 	dreadmaw: ['hugepower', 'frisk', 'invigorate'],
@@ -327,7 +328,8 @@ export const AbilityComponents: { [id: string]: string[] } = {
 	mossarmor: ['stamina', 'naturalrecovery'],
 	stormcalling: ['drizzle', 'liquidvoice', 'tintedlens'],
 	aevianfrost: ['icebody', 'guts'],
-	aeviantoxin: ['strongjaw', 'layeredcoat', 'furcoat', 'overcoat', 'merciless'],
+	aeviantoxin: ['strongjaw', 'layeredcoat', 'furcoat', 'overcoat', 'crimsonscorpion'],
+	venominstinct: ['poisontouch', 'merciless'],
 	aevianglacier: ['snowwarning', 'icebody', 'refrigerate'],
 	aevianbolt: ['stormpower', 'static', 'voltabsorb'],
 	riftdancer: ['chlorophyll', 'dancer', 'overgrow'],
@@ -818,7 +820,7 @@ delete AbilityComponents.fluffycraft;
 AbilityComponents.magneticcommand = ['frisk', 'stalwart'];
 
 AbilityComponents.adhesivearmor = ['stickyhold'];
-AbilityComponents.causticooze = ['liquidooze'];
+AbilityComponents.causticooze = ['accumulation', 'liquidooze'];
 AbilityComponents.royalpresence = ['pressure', 'battlearmor'];
 AbilityComponents.hivesanctuary = ['sweetveil', 'friendguard'];
 delete AbilityComponents.royalescort;
@@ -1075,7 +1077,7 @@ AbilityComponents.perfectform = ['ironfist'];
 AbilityComponents.titansknuckles = ['innerfocus'];
 
 AbilityComponents.cursedkeepsake = [];
-AbilityComponents.cursedmarionette = [];
+AbilityComponents.cursedmarionette = ['cursedbody'];
 AbilityComponents.bewitchingmajesty = ['magicbounce', 'queenlymajesty'];
 
 AbilityComponents.shelteringbreeze = ['friendguard', 'windrider'];
@@ -1131,13 +1133,13 @@ AbilityComponents.convergence = ['keeneye'];
 AbilityComponents.limitless = ['convergence'];
 AbilityComponents.misalignedstars = ['anticipation'];
 export const starsCompositeIds = [
-	'wraithprocession', 'shadowdouble', 'cursedmarionette', 'cursedarmament', 'mourningsnow',
+	'wraithprocession', 'shadowdouble', 'cursedarmament', 'mourningsnow',
 ] as const;
 for (const id of starsCompositeIds) (AbilityComponents[id] ??= []).push('misalignedstars');
 AbilityComponents.temporalshift = ['misalignedstars'];
 for (const [id, part] of Object.entries({
 	cursedmarionette: 'patchworkheart', crimsonbastion: 'crimsonscorpion',
-	silkendecoy: 'crimsonscorpion', phalanxform: 'divinefavor',
+	silkendecoy: 'crimsonscorpion',
 })) {
 	AbilityComponents[id] = [...(AbilityComponents[id] || []), part];
 }
@@ -1247,11 +1249,16 @@ Object.assign(AbilityComponents, {
 	aevianmask: ['dryskin', 'falsedevotion'], aeviandirge: ['venomcanticle'], gardengrace: ['flowerveil'],
 	timekeeper: ['oblivious'], spaceweaver: ['suctioncups'], distortionlord: ['infiltrator'],
 	crescentmoon: ['healer'], moonlessnight: ['earlybird'],
+	falsecrown: ['unnerve'], unseenhands: ['longreach'],
 	memoryfeast: ['gluttony'], sharedanguish: ['synchronize'], mutableflesh: ['stickyhold'], secondpour: ['naturalcure'],
 	lastcolour: ['clearbody'], patchworkheart: ['oblivious'],
 });
-AbilityComponents.phalanxform.push('rearguard');
+
 AbilityComponents.broodkeeper = ['owntempo', 'aromaveil'];
 AbilityComponents.astralorb = ['telepathy'];
 AbilityComponents.palereef = ['waterabsorb'];
 AbilityComponents.twinscoops = ['competitive'];
+AbilityComponents.unbridledflight = ['limber'];
+AbilityComponents.siegeclaw = ['hypercutter'];
+AbilityComponents.toxicfallout = ['liquidooze', 'aftermath'];
+AbilityComponents.crackback = ['angershell', 'shellarmor'];

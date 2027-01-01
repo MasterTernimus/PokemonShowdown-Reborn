@@ -132,7 +132,7 @@ export const PrideConditions: ConditionDataTable = {
 		onSideResidual(side) {
 			const holder = this.effectState.source;
 			for (const foe of holder.foes()) {
-				if (foe.hp) this.damage(foe.baseMaxhp / (foe.status === 'brn' ? 8 : 16), foe, holder, this.effect);
+				if (foe.hp) this.damage(foe.baseMaxhp / 16, foe, holder, this.effect);
 			}
 			if (this.effectState.shared && smileRoles(side).includes('healer')) {
 				for (const p of side.active) {

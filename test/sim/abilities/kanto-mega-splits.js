@@ -2,7 +2,7 @@
 const assert = require('assert').strict;
 const common = require('../../common');
 const { Dex } = require('../../../dist/sim');
-const approved = { arbokmegax: 'regenerator', arbokmegay: 'shedskin', raichumegax: 'electricsurge', raichumegay: 'noguard', parasectmega: 'dryskin', victreebelmega: 'digestivesap', noctowlmega: 'insomnia', ledianmega: 'ironfist', ariadosmega: 'selfsufficient', sunfloramega: 'solarpower', skarmorymega: 'stalwart' };
+const approved = { arbokmegax: 'regenerator', arbokmegay: 'shedskin', raichumegax: 'electricsurge', raichumegay: 'noguard', parasectmega: 'dryskin', victreebelmega: 'digestivesap', noctowlmega: 'telepathy', ledianmega: 'ironfist', ariadosmega: 'selfsufficient', sunfloramega: 'solarpower', skarmorymega: 'stalwart' };
 let battle;
 Object.assign(approved, { arbokmegax: 'shedskin', sunfloramega: 'solarbud' });
 Object.assign(approved, require('./hoenn-mega-approved.json'), require('./sinnoh-unova-mega-approved.json'));
@@ -230,34 +230,24 @@ describe('Approved Kanto and Johto Mega splits', () => {
 		assert.equal(battle.runEvent('Accuracy', q, p, move, 1), 1);
 		assert.equal(battle.runEvent('Accuracy', p, q, move, 1), 1);
 	});
-	it('Noctowl keeps full Insomnia under suppression without doubling Dark/Ghost power', () => {
-		const [p, q] = setup('Noctowl-Mega');
+	it('Noctowl keeps Telepathy under suppression without extra Dark or Ghost power', () => {
+		const [p, q] = setup('Noctowl-Mega', undefined, true);
 		for (const suppressed of [false, true]) {
 			if (suppressed) p.addVolatile('gastroacid');
-			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('shadowball'), 100), 130);
-			assert(!p.setStatus('slp', q, Dex.moves.get('spore')));
-			assert(!p.addVolatile('yawn', q));
-			p.status = 'slp';
-			battle.runEvent('Update', p);
-			assert.equal(p.status, '');
+			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('shadowball'), 100), 100);
+			assert(!p.hasAbilityOrPassive('insomnia'));
+			assert(p.hasAbilityOrPassive('telepathy'));
+			battle.actions.useMove('thunderbolt', p.side.active[1], { target: p });
+			assert.equal(p.hp, 1200);
 		}
 	});
-	it('Sacred Power keeps Duskilate and Magic Guard after extracting Insomnia', () => {
+	it('Sacred Power keeps Duskilate and Magic Guard without Insomnia', () => {
 		const [p, q] = setup('Noctowl-Mega'), move = Dex.getActiveMove('tackle');
 		battle.runEvent('ModifyType', p, q, move, move);
 		assert.equal(move.type, 'Dark');
-		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 169);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 100), 130);
 		assert(!battle.damage(100, p, q, Dex.conditions.get('brn')));
 		assert.equal(p.hp, 1200);
-	});
-	it('passive Insomnia also prevents Rest healing on Glitch Terrain', () => {
-		const [p] = setup('Noctowl-Mega');
-		p.addVolatile('gastroacid');
-		p.hp = 100;
-		battle.field.terrain = 'glitchterrain';
-		battle.actions.useMove('rest', p, { target: p });
-		assert.equal(p.hp, 100);
-		assert.equal(p.status, '');
 	});
 	it('Ledian gains 1.4x punch power and retains four contact hits at 40% each', () => {
 		const [p, q] = setup('Ledian-Mega');
@@ -332,7 +322,7 @@ describe('Approved Kanto and Johto Mega splits', () => {
 		assert.equal(q.boosts.spa, 0);
 		assert(target.hp < 1200);
 	});
-	it('nonrecipient Solar Hydra and Sacred Power keep their original nested primitives', () => {
+	it('Solar Hydra respects suppression and copied Sacred Power lacks Insomnia', () => {
 		const [p, q] = setup('Mew', 'Solar Hydra');
 		battle.field.setWeather('sunnyday', p);
 		battle.field.terrain = '';
@@ -340,6 +330,6 @@ describe('Approved Kanto and Johto Mega splits', () => {
 		battle.runEvent('Residual', p);
 		assert.equal(p.hp, 1200);
 		p.setAbility('Sacred Power');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('shadowball'), 100), 130);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('shadowball'), 100), 100);
 	});
 });

@@ -1,23 +1,35 @@
 import type { AbilityDataTable } from '../sim/dex-abilities';
 
 export const archbishopText = {
+	falsecrown: {
+		name: 'False Crown',
+		shortDesc: 'Unnerve. +20% power vs boosted foes. Once a turn, strip one stage of their biggest boost.',
+		desc: 'Unnerve blocks opposing Berries and field seeds. Attacks gain 20% power against foes with a raised stat. ' +
+			'Once per turn after dealing damage, remove one stage of the largest boost from one surviving foe.',
+	},
+	unseenhands: {
+		name: 'Unseen Hands',
+		shortDesc: 'Long Reach. Hit a foe that moved first to drain 2 PP and heal 1/8 HP once a turn.',
+		desc: 'Long Reach prevents contact. Once per turn, damage a surviving foe that already used a move this turn. ' +
+			'Take up to 2 PP from that move and heal 1/8 max HP. No healing if no PP was taken.',
+	},
 	memoryfeast: {
 		name: 'Memory Feast',
-		shortDesc: 'Gluttony. Once per entry, disable a move and heal 1/4 HP. Dream Eater hits disabled foes.',
+		shortDesc: 'Gluttony. Once per entry, disable a move and heal 30% HP. Dream Eater hits disabled foes.',
 		desc: 'Gluttony. Once per entry, after damaging a foe, disable its last move for two turns and heal ' +
-			'1/4 max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. ' +
+			'30% max HP. Only a successful Disable spends the effect. Spread attacks affect one eligible foe. ' +
 			'Dream Eater also works on awake targets with a disabled move. On Psychic or Haunted, it takes one positive stage.',
 	},
 	sharedanguish: {
 		name: 'Shared Anguish',
-		shortDesc: 'Synchronize. Once a turn, share half the HP lost with each foe (60% in FFA).',
-		desc: 'Synchronize. Once per turn after surviving a direct enemy attack, each foe takes 50% of the HP lost to that ' +
+		shortDesc: 'Synchronize. Once a turn, share 55% of HP lost with each foe (60% in FFA).',
+		desc: 'Synchronize. Once per turn after surviving a direct enemy attack, each foe takes 55% of the HP lost to that ' +
 			'attack, capped at 1/6 of that foe’s max HP. In FFA, share 60% of the loss, capped at 1/5 per foe. Multi-hit moves count once. On Haunted, Infernal Eclipse or New World, the attacker also loses 1 PP from that move.',
 	},
 	mutableflesh: {
 		name: 'Mutable Flesh',
-		shortDesc: 'Sticky Hold. First weakness hit deals 20% less. Survive to heal 1/4, cure status and resist it.',
-		desc: 'Sticky Hold. The first super-effective enemy attack each entry deals 20% less. Survive it to cure status and recover 1/4 max HP. ' +
+		shortDesc: 'Sticky Hold. First weakness hit deals 25% less. Survive to heal 1/4, cure status and resist it.',
+		desc: 'Sticky Hold. The first super-effective enemy attack each entry deals 25% less. Survive it to cure status and recover 1/4 max HP. ' +
 			'Further attacks of that type deal half damage to the user until it switches out. On Corrosive or Wasteland, also clear Defense and Sp. Def drops.',
 	},
 };
@@ -40,6 +52,8 @@ export function addArchbishopText(entries: Record<Lowercase<string>, { shortDesc
 }
 
 type SinMove = ActiveMove & {
+	crownTargets?: Set<Pokemon>,
+	handTargets?: Set<Pokemon>,
 	feastTargets?: Set<Pokemon>,
 	anguishLoss?: Map<Pokemon, number>,
 	mutableTargets?: Set<Pokemon>,
@@ -50,7 +64,60 @@ function direct(damage: number, holder: Pokemon, attacker: Pokemon, move: Effect
 		move.category !== 'Status' && !move.flags.futuremove;
 }
 
+function largestBoost(foe: Pokemon): BoostID | undefined {
+	let best: BoostID | undefined;
+	for (const key of Object.keys(foe.boosts) as BoostID[]) {
+		if (foe.boosts[key] > (best ? foe.boosts[best] : 0)) best = key;
+	}
+	return best;
+}
+
 export const archbishopAbilities: AbilityDataTable = {
+	falsecrown: {
+		...archbishopText.falsecrown, num: 47965, rating: 4, flags: {},
+		onBasePower(power, user, foe, move) {
+			if (move.category !== 'Status' && !user.isAlly(foe) && largestBoost(foe)) return this.chainModify(1.2);
+		},
+		onSourceAfterDamageApplied(damage, foe, user, move: SinMove) {
+			if (user.m.crownTurn === this.turn || !direct(damage, foe, user, move) || !largestBoost(foe)) return;
+			(move.crownTargets ||= new Set()).add(foe);
+		},
+		onAnyAfterAttackResolved(user, target, move: SinMove) {
+			if (user !== this.effectState.target || !user.hp || !user.isActive || !move?.crownTargets ||
+				user.m.crownTurn === this.turn) return;
+			for (const foe of move.crownTargets) {
+				const stat = largestBoost(foe);
+				if (!stat || !foe.hp || !foe.isActive) continue;
+				user.m.crownTurn = this.turn;
+				foe.boosts[stat]--;
+				this.add('-setboost', foe, stat, foe.boosts[stat], '[from] ability: False Crown', `[of] ${user}`);
+				break;
+			}
+		},
+	},
+	unseenhands: {
+		...archbishopText.unseenhands, num: 47966, rating: 3.5, flags: {},
+		onSourceAfterDamageApplied(damage, foe, user, move: SinMove) {
+			if (user.m.handsTurn === this.turn || !direct(damage, foe, user, move) || !foe.moveThisTurn) return;
+			(move.handTargets ||= new Set()).add(foe);
+		},
+		onAnyAfterAttackResolved(user, target, move: SinMove) {
+			if (user !== this.effectState.target || !user.hp || !user.isActive || !move?.handTargets ||
+				user.m.handsTurn === this.turn) return;
+			for (const foe of move.handTargets) {
+				const last = foe.lastMove;
+				if (!foe.hp || !foe.isActive || !last || last.id !== foe.moveThisTurn ||
+					last.isZOrMaxPowered || last.isMax || last.id === 'struggle') continue;
+				const pp = foe.deductPP(last.id, 2);
+				if (!pp) continue;
+				user.m.handsTurn = this.turn;
+				this.add('-activate', user, 'ability: Unseen Hands', `[of] ${foe}`);
+				this.add('-message', `${foe.name} lost ${pp} PP from ${last.name}!`);
+				this.heal(user.baseMaxhp / 8, user, user, this.effect);
+				break;
+			}
+		},
+	},
 	memoryfeast: {
 		...archbishopText.memoryfeast, num: 33998, rating: 3.5, flags: {},
 		onSourceAfterDamageApplied(damage, foe, holder, move: SinMove) {
@@ -58,7 +125,8 @@ export const archbishopAbilities: AbilityDataTable = {
 			if (foe.hp && move.id === 'dreameater' && foe.volatiles.disable &&
 				this.field.isTerrain(['psychicterrain', 'hauntedterrain'])) {
 				const stat = (Object.keys(foe.boosts) as BoostID[]).find(k => foe.boosts[k] > 0);
-				if (stat) {
+				if (stat && holder.boosts[stat] < 6) {
+					this.boost({ [stat]: 1 }, holder, holder, this.effect);
 					foe.boosts[stat]--;
 					this.add('-setboost', foe, stat, foe.boosts[stat], '[from] ability: Memory Feast');
 				}
@@ -78,7 +146,7 @@ export const archbishopAbilities: AbilityDataTable = {
 				}
 				holder.m.feastEntry = holder.previouslySwitchedIn;
 				foe.volatiles.disable.duration = this.queue.willMove(foe) ? 2 : 3;
-				this.heal(holder.baseMaxhp / 4, holder, holder, this.effect);
+				this.heal(holder.baseMaxhp * 3 / 10, holder, holder, this.effect);
 				break;
 			}
 		},
@@ -106,7 +174,7 @@ export const archbishopAbilities: AbilityDataTable = {
 			}
 			const ffa = this.gameType === 'freeforall';
 			for (const foe of holder.foes()) {
-				const share = Math.min(ffa ? loss * 3 / 5 : loss / 2, foe.baseMaxhp / (ffa ? 5 : 6));
+				const share = Math.min(ffa ? loss * 3 / 5 : loss * 11 / 20, foe.baseMaxhp / (ffa ? 5 : 6));
 				if (foe.hp) this.damage(Math.max(1, Math.floor(share)), foe, holder, this.effect);
 			}
 		},
@@ -138,7 +206,7 @@ export const archbishopAbilities: AbilityDataTable = {
 		onSourceModifyDamage(damage, source, holder, move) {
 			if (holder.m.mutableEntry !== holder.previouslySwitchedIn) {
 				if (!holder.isAlly(source) && !move.flags.futuremove && holder.getMoveHitData(move).typeMod > 0) {
-					return this.chainModify(0.8);
+					return this.chainModify(0.75);
 				}
 			} else if (move.type === holder.m.mutableType) {
 				return this.chainModify(0.5);

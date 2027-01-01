@@ -13,8 +13,8 @@ export const specialtyText = {
 	},
 	siegeclaw: {
 		name: 'Siege Claw',
-		shortDesc: 'Water/Dark attacks gain 20% power, or 50% against screens or boosted defenses. Breaks screens.',
-		desc: 'Water and Dark attacks ignore defensive boosts and screens. They gain 20% power, rising to 50% if the foe has raised Defense or Sp. Def or is behind Reflect, Light Screen or Aurora Veil. Damaging a foe removes all three screens.',
+		shortDesc: 'Hyper Cutter. Water/Dark hits gain 20–50% and break screens.',
+		desc: 'Hyper Cutter protects Attack from drops. Water and Dark attacks ignore defensive boosts and screens. They gain 20% power, rising to 50% if the foe has raised Defense or Sp. Def or is behind Reflect, Light Screen or Aurora Veil. Damaging a foe removes all three screens.',
 	},
 	egobreaker: {
 		name: 'Ego Breaker',

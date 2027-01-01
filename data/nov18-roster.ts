@@ -23,7 +23,7 @@ export const revisedSlots: Record<string, SpeciesData['abilities']> = {
 	deoxysattack: { 0: 'Inner Focus', 1: 'Download', H: 'Alien Genome' },
 	deoxysdefense: { 0: 'Sturdy', 1: 'Shell Armor', H: 'Alien Genome' },
 	deoxysspeed: { 0: 'Infiltrator', 1: 'Limber', H: 'Alien Genome' },
-	ambipom: { 0: 'Whiplash', 1: 'Technician', H: 'Scrappy' },
+	ambipom: { 0: 'Whiplash', 1: 'Technician', H: 'Unseen Hands' },
 };
 
 export const revisedPassives: Record<string, string> = {

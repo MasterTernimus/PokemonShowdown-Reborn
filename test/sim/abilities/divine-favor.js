@@ -141,6 +141,52 @@ describe('Divine Favor', () => {
 		hit(p, q, 'psychocut');
 		assert.equal(p.m.divineBlessings, 1);
 	});
+	for (const count of [3, 4]) {
+		it(count + 'P Mega Gallade spreads only Verdict, clears each foe and pays once', () => {
+			const [p, ...foes] = start(count, 'Sacred Edge', 'No Ability', 'Gallade-Mega');
+			const move = () => p.getMoves().find(m => m.id === 'slash');
+			assert.equal(move().target, 'normal');
+			const hits = foes.map(() => 0);
+			for (const [i, q] of foes.entries()) {
+				const apply = q.damage.bind(q);
+				q.damage = (amount, ...args) => { hits[i]++; return apply(amount, ...args); };
+				q.boosts.def = 2;
+				q.boosts.spe = -1;
+			}
+			hit(p, foes[0], 'slash');
+			assert.deepEqual(hits, foes.map((q, i) => i ? 0 : 1));
+			assert.equal(p.m.divineBlessings, 3);
+			assert.equal(move().target, 'allAdjacentFoes');
+			assert.equal(p.getMoves().find(m => m.id === 'flashcannon').target, 'normal');
+			p.hp = 1000;
+			hits.fill(0);
+			battle.makeChoices('move slash', ...foes.map(() => 'move splash'));
+			assert.deepEqual(hits, foes.map(() => 1));
+			assert.equal(p.m.divineBlessings, 0);
+			assert.equal(p.hp, 1500);
+			assert.equal(move().target, 'normal');
+			assert.equal(battle.log.filter(l => l.includes('delivered Heaven')).length, 1);
+			for (const q of foes) assert.deepEqual([q.boosts.def, q.boosts.spe], [0, -1]);
+		});
+	}
+	it('FFA Verdict respects Protect, stays ready if all foes block and excludes base Divine Favor', () => {
+		const [p, a, b] = start(3, 'Sacred Edge', 'No Ability', 'Gallade-Mega');
+		p.m.divineBlessings = 3;
+		for (const q of [a, b]) q.addVolatile('protect');
+		hit(p, a, 'slash');
+		assert.equal(p.m.divineBlessings, 3);
+		b.removeVolatile('protect');
+		hit(p, a, 'slash');
+		assert.equal(a.hp, a.maxhp);
+		assert(b.hp < b.maxhp);
+		assert.equal(p.m.divineBlessings, 0);
+		p.setAbility('divinefavor');
+		p.m.divineBlessings = 3;
+		const move = Dex.getActiveMove('slash');
+		battle.runEvent('ModifyMove', p, a, move, move);
+		assert.equal(move.target, 'normal');
+		assert(!move.multihit);
+	});
 	for (const ability of ['Divine Favor', 'Immutable', 'Sacred Edge']) {
 		for (const count of [3, 4]) {
 			it(count + 'P strengthens Crossfire only against distinct players for ' + ability, () => {

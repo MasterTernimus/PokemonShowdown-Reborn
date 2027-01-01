@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('assert').strict, common = require('../../common'), { Dex } = require('../../../dist/sim');
-describe('Sharpness asymmetric Dual Wield', () => {
+describe('Sharpness and Verdict Dual Wield', () => {
 	let b;
 	afterEach(() => b?.destroy());
 	function powers({ sharp = true, cold = false, ability = 'Sacred Edge', mode = 'singles', move = 'sacredsword' } = {}) {
@@ -8,6 +8,7 @@ describe('Sharpness asymmetric Dual Wield', () => {
 		b.gameType = mode;
 		const [p, q] = [b.p1.active[0], b.p2.active[0]];
 		p.getPassives = () => sharp ? ['sharpness'] : [];
+		if (ability === 'Sacred Edge') p.m.divineBlessings = 3;
 		if (cold)b.field.setTerrain('coldeclipseterrain', p);
 		const m = Dex.getActiveMove(move);
 		b.runEvent('ModifyMove', p, q, m, m);
@@ -31,7 +32,7 @@ describe('Sharpness asymmetric Dual Wield', () => {
 		}
 	});
 	it('keeps ordinary Dual Wield unchanged', () => assert.deepEqual(powers({ sharp: false, ability: 'Dual Wield' }), [60, 60]));
-	it('uses Divine Favor when Cold Eclipse disables Sharpness', () => assert.deepEqual(powers({ cold: true }), [120, 15]));
+	it('uses Divine Favor when Cold Eclipse disables Sharpness', () => assert.deepEqual(powers({ cold: true }), [150, 15]));
 	it('keeps Siege Launcher free-for-all full-power hits', () => assert.deepEqual(powers({ ability: 'Siege Launcher', mode: 'freeforall' }), [150, 150]));
 	it('keeps native multihit moves untouched', () => {
 		powers();

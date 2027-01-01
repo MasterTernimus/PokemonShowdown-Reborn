@@ -28,13 +28,13 @@ describe('Canonical composite descriptions', () => {
 	});
 	it('collapses Layered Coat children without removing explanatory prose or identity', () => {
 		const a = Dex.abilities.get('aeviantoxin');
-		assert.equal(a.shortDesc, 'Biting moves have 1.5x power.');
+		assert.equal(a.shortDesc, 'Drapion becomes Aevian. Strong Jaw + Layered Coat + Crimson Scorpion.');
 		assert.match(a.desc, /Defense.*doubled|Doubles Defense/i);
 		assert.match(a.desc, /powder/);
-		assert.deepEqual(getAbilityDisplayComponents(a.id), ['strongjaw', 'layeredcoat', 'merciless']);
+		assert.deepEqual(getAbilityDisplayComponents(a.id), ['strongjaw', 'layeredcoat', 'crimsonscorpion']);
 		assert(AbilityComponents.aeviantoxin.includes('furcoat'));
 		assert(AbilityComponents.aeviantoxin.includes('overcoat'));
-		assert.equal(getAbilitySelectorSummary(a.id, 'Strong Jaw + Layered Coat + Fur Coat + Overcoat + Merciless; doubles Defense.', nameOf), a.shortDesc);
+		assert.equal(getAbilitySelectorSummary(a.id, a.shortDesc, nameOf), 'Biting moves have 1.5x power.');
 	});
 	it('preserves distinct mechanics clauses and is idempotent', () => {
 		for (const a of Dex.abilities.all()) {

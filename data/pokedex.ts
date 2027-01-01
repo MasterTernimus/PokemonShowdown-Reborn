@@ -7509,7 +7509,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 	claydol: {
 		num: 344,
 		name: 'Claydol',
-		types: ['Ground', 'Fairy'],
+		types: ['Ground', 'Psychic'],
 		gender: 'N',
 		baseStats: { hp: 75, atk: 70, def: 105, spa: 70, spd: 120, spe: 75 },
 		abilities: { 0: 'Levitate', 1: 'Relic Beam', H: 'Defragment' },
@@ -7529,7 +7529,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		forme: 'Mega',
 		types: ['Ground', 'Psychic'],
 		gender: 'N',
-		baseStats: { hp: 60, atk: 100, def: 135, spa: 100, spd: 150, spe: 55 },
+		baseStats: { hp: 75, atk: 70, def: 135, spa: 130, spd: 135, spe: 70 },
 		abilities: { 0: 'World Axis' },
 		heightm: 1.5,
 		weightkg: 108,
@@ -9868,7 +9868,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Drapion',
 		types: ['Poison', 'Dark'],
 		baseStats: { hp: 80, atk: 110, def: 125, spa: 60, spd: 80, spe: 95 },
-		abilities: { 0: 'Battle Armor', 1: 'Sniper', H: 'Strong Jaw', S: 'Aevian Toxin' },
+		abilities: { 0: 'Venom Instinct', 1: 'Sniper', H: 'Strong Jaw', S: 'Aevian Toxin' },
 		heightm: 1.3,
 		weightkg: 61.5,
 		color: 'Purple',
@@ -12555,7 +12555,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Cofagrigus',
 		types: ['Ghost', 'Steel'],
 		baseStats: { hp: 75, atk: 50, def: 145, spa: 115, spd: 105, spe: 30 },
-		abilities: { 0: 'Mummy', 1: 'Neutralization', H: 'Shadow Shield' },
+		abilities: { 0: 'Mummy', 1: 'Neutralization', H: 'Unseen Hands' },
 		heightm: 1.7,
 		weightkg: 76.5,
 		color: 'Yellow',
@@ -13075,7 +13075,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Escavalier',
 		types: ['Bug', 'Steel'],
 		baseStats: { hp: 80, atk: 135, def: 110, spa: 60, spd: 115, spe: 20 },
-		abilities: { '0': 'Tough Claws', '1': 'Divine Favor', H: 'Lanceguard', S: 'Hollow Hero' },
+		abilities: { '0': 'Tough Claws', '1': 'Sharpness', H: 'Lanceguard', S: 'Hollow Hero' },
 		heightm: 1,
 		weightkg: 33,
 		color: 'Gray',
@@ -17911,7 +17911,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		types: ['Ghost', 'Grass'],
 		gender: 'N',
 		baseStats: { hp: 85, atk: 135, def: 110, spa: 60, spd: 100, spe: 40 },
-		abilities: { 0: 'Water Bubble', 1: 'Steelworker', H: 'Rocky Payload' },
+		abilities: { 0: 'Water Bubble', 1: 'Steelworker', H: 'Unseen Hands' },
 		heightm: 3.9,
 		weightkg: 210,
 		color: 'Green',
@@ -19317,7 +19317,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: 'Grapploct',
 		types: ['Fighting', 'Water'],
 		baseStats: { hp: 80, atk: 128, def: 100, spa: 40, spd: 100, spe: 82 },
-		abilities: { 0: 'Contrary', 1: 'Technician', H: 'Prankster' },
+		abilities: { 0: 'Contrary', 1: 'Unseen Hands', H: 'Prankster' },
 		heightm: 1.6,
 		weightkg: 39,
 		color: 'Blue',
@@ -25801,7 +25801,7 @@ for (const id of ['crustle', 'forretress', 'drednaw'] as const) {
 	Pokedex[id].abilities!.S = 'Emergency Shell';
 }
 for (const id of ['stoutland', 'falinks'] as const) Pokedex[id].abilities!.S = 'Rear Guard';
-for (const id of ['throh', 'grapploct'] as const) Pokedex[id].abilities!.S = 'Turnabout';
+Pokedex.throh.abilities!.S = 'Turnabout';
 Pokedex.bastiodon.abilities![1] = 'Rampart Watch';
 Pokedex.scrafty.abilities![1] = 'Gang Leader';
 Pokedex.hypno.abilities!.H = 'Forewarn';
@@ -25968,7 +25968,7 @@ const promotedEvents = {
 		'zeraora', 'toxtricity', 'sirfetchd', 'zamazenta', 'sneasler', 'persianalola', 'marowakalola',
 		'mrmime', 'noctowl', 'granbull', 'ursaring', 'empoleon',
 		'electivire', 'gallade', 'galladeazzy', 'stoutland', 'swoobat', 'crustle', 'scrafty',
-		'zoroark', 'chandelure', 'accelgor', 'pangoro', 'aurorus', 'toxtricitylowkey', 'grapploct',
+		'zoroark', 'chandelure', 'accelgor', 'pangoro', 'aurorus', 'toxtricitylowkey',
 		'falinks', 'pawmot',
 	],
 	H: [
@@ -26061,7 +26061,7 @@ for (const [id, slot, ability] of [
 	['oranguru', 'H', "Witch's Counsel"], ['noctowl', 'H', "Witch's Counsel"], ['hypno', 'H', "Witch's Counsel"],
 	['sirfetchd', '0', 'Hollow Hero'],
 	['lickilicky', '0', 'Memory Feast'], ['drifblim', '0', 'Shared Anguish'], ['muk', '1', 'Mutable Flesh'],
-	['falinks', '0', 'Divine Favor'],
+	['falinks', '0', 'Scrappy'],
 	['kangaskhan', '1', 'Unconditional Love'], ['mrmime', '0', 'Unconditional Love'],
 	['forretress', 'H', 'Perfect Construction'],
 ] as const) {
@@ -26327,7 +26327,7 @@ for (const [id, [hp, atk, def, spa, spd, spe]] of Object.entries({
 	mothim: [80, 75, 65, 120, 65, 95],
 	buneary: [65, 76, 59, 44, 66, 90], riolu: [55, 85, 55, 40, 55, 75],
 	lickitung: [100, 75, 80, 60, 85, 30], vanilluxe: [91, 85, 90, 124, 100, 90],
-	falinks: [75, 110, 100, 70, 75, 75], falinksmega: [75, 145, 135, 70, 80, 100],
+	falinks: [75, 110, 100, 70, 75, 75], falinksmega: [75, 140, 130, 70, 105, 85],
 	barraskewda: [71, 123, 65, 60, 55, 136],
 })) {
 	Pokedex[id as ID].baseStats = { hp, atk, def, spa, spd, spe };
@@ -26377,3 +26377,11 @@ Pokedex.garganacl.baseStats = { hp: 105, atk: 110, def: 130, spa: 45, spd: 95, s
 Pokedex.rabsca.abilities = { 0: 'Cradle Ward', 1: 'Elevate', H: 'Astral Orb' };
 Pokedex.corsolagalar.abilities![0] = 'Pale Reef';
 Pokedex.corsolagalar.baseStats = { hp: 70, atk: 55, def: 100, spa: 85, spd: 100, spe: 30 };
+Pokedex.falinks.abilities = { 0: 'Scrappy', 1: 'Defiant', H: 'United Front' };
+
+Pokedex.swalot.abilities.H = 'Water Absorb';
+Pokedex.swalot.baseStats = { hp: 135, atk: 74, def: 95, spa: 81, spd: 98, spe: 45 };
+Pokedex.garbodor.abilities![1] = 'Aftermath';
+Pokedex.skuntank.abilities[0] = 'Intimidate';
+Pokedex.skuntank.baseStats = { hp: 110, atk: 103, def: 80, spa: 85, spd: 83, spe: 84 };
+Pokedex.arbolivamega.baseStats = { hp: 78, atk: 54, def: 135, spa: 150, spd: 154, spe: 39 };

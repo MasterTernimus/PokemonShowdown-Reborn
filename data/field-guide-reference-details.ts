@@ -131,7 +131,7 @@ CheckedFieldReferences.coldeclipseterrain = {
 			'On Cold Eclipse, the holder is immune to hail damage. The shared Dark-move power bonus remains 4/3×, or 0.75× under Aura Break; multiple Dark Aura users do not stack.',
 		],
 		sacrededge: [
-			'Cold Eclipse disables its Sharpness slicing-power bonus; the eligible two-hit behavior remains.',
+			'Cold Eclipse disables Sharpness. Slices gain 20% power, or 50% for Verdict. Only Verdict hits twice, or once per foe in Free-for-All.',
 		],
 		defragment: [
 			'Cold Eclipse no longer grants Defragment extra defensive stages; its ordinary defensive comparison still applies.',

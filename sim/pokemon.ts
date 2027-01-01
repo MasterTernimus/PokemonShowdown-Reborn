@@ -1199,7 +1199,13 @@ export class Pokemon {
 		return lockedMove === true ? null : lockedMove;
 	}
 
+	usesSpreadVerdict(move: Move) {
+		return this.battle.gameType === 'freeforall' && this.m.divineBlessings === 3 &&
+			move.category !== 'Status' && move.flags.slicing && this.hasAbility('sacrededge');
+	}
+
 	signatureMoveTarget(move: Move) {
+		if (this.usesSpreadVerdict(move)) return 'allAdjacentFoes';
 		if (move.id === 'milkdrink' && this.hasAbilityOrPassive('moomoomagic')) return 'adjacentAllyOrSelf';
 		if (move.id === 'snarl' && this.hasAbility('colourlessking')) return 'normal';
 		if (formSignature(this, move.id)?.name === 'Tide Aria') return 'allAdjacentFoes';
@@ -1273,7 +1279,7 @@ export class Pokemon {
 				moveName += ` ${basePowerCallback(this)}`;
 			}
 			const move = this.battle.dex.moves.get(moveSlot.id);
-			let target = this.usesFallenStarTarget(move) ?
+			let target = this.usesSpreadVerdict(move) ? 'allAdjacentFoes' : this.usesFallenStarTarget(move) ?
 				'adjacentFoe' :
 				moveName === 'Purge Order' || moveName === 'Colourless End' ? 'normal' :
 				moveName === 'Tide Aria' ? 'allAdjacentFoes' :
@@ -3316,7 +3322,6 @@ export class Pokemon {
 		)
 			return null;
 		if ('magnetrise' in this.volatiles) return false;
-		if ('plasmaairborne' in this.volatiles) return false;
 		if ('telekinesis' in this.volatiles) return false;
 		return item !== 'airballoon';
 	}
@@ -3441,7 +3446,7 @@ export class Pokemon {
 			return -1;
 		}
 		if (
-			this.hasAbilityOrPassive('solarmimicry') &&
+			this.hasAbilityOrPassive(['solarmimicry', 'mothborn']) &&
 			!this.hasType('Bug') &&
 			this.battle.dex.getEffectiveness(move.type, 'Bug') < 0
 		)

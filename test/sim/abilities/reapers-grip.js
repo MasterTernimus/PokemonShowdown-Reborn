@@ -57,7 +57,7 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		use('watergun');
 		use('growl');
 		use('watergun');
-		const hp = 50 + Math.floor(mon.baseMaxhp / 4);
+		const hp = 50 + Math.floor(mon.baseMaxhp / 8);
 		assert.equal(mon.hp, hp);
 		battle.makeChoices('move splash', 'move splash');
 		use('growl');
@@ -67,6 +67,22 @@ describe('Mega Dusknoir and Reaper\'s Grip', () => {
 		battle.makeChoices('switch 2', 'move splash');
 		use('watergun');
 		assert.equal(mon.hp, hp - 10 + Math.floor(mon.baseMaxhp / 8));
+	});
+	it('applies only the stronger guard when two curses and a repeat overlap', () => {
+		const mon = setup(), foe = battle.p2.active[0];
+		battle.randomChance = (n, d) => n >= d;
+		mon.m.curses = 2;
+		mon.baseMaxhp = mon.maxhp = 800;
+		mon.hp = 400;
+		const strike = () => {
+			const m = Object.assign(battle.dex.getActiveMove('watergun'), { accuracy: true, damage: 100 });
+			battle.actions.runMove(m, foe, foe.getLocOf(mon), { externalMove: true });
+		};
+		strike();
+		assert.equal(mon.hp, 315);
+		battle.turn++;
+		strike();
+		assert.equal(mon.hp, 315 - 50 + 100);
 	});
 	it('adds one curse without healing when Cursed Body disables the incoming move', () => {
 		const mon = setup(), foe = battle.p2.active[0];

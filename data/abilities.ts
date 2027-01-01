@@ -7,7 +7,7 @@ import { UnstableEvoMoveForms } from './unstable-evo';
 import { whiteSmokeFieldEntry } from './field-messages';
 import { markDualWieldScale } from '../sim/dual-wield-power';
 import { absorbHit } from './absorption';
-import { getRKSSystemMemoryAbilities } from './rks-system-memory';
+import { getRKSSystemMemoryAbilities, rotateRKS } from './rks-system-memory';
 import { updateCocoonIndicator } from '../sim/cocoon-indicator';
 import { GrandStrategy } from './grand-strategy';
 import {
@@ -3093,36 +3093,19 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10335,
 	},
 	phalanxform: {
-		onModifyMove(move, source, target) {
-			this.dex.abilities.get('hydrabond').onModifyMove?.call(this, move, source, target);
-		},
-		onSourceModifySecondaries(secondaries, target, source, move) {
-			return this.dex.abilities
-				.get('hydrabond')
-				.onSourceModifySecondaries?.call(this, secondaries, target, source, move);
-		},
-		onBasePower(basePower, source, target, move) {
-			return this.dex.abilities
-				.get('hydrabond')
-				.onBasePower?.call(this, basePower, source, target, move);
+		name: 'Phalanx Form',
+		num: 10284, rating: 4.5, flags: {},
+		onModifyMove(move) {
+			if (move.category === 'Status' || move.multihit || move.damage || move.damageCallback || move.ohko ||
+				move.flags.noparentalbond || move.flags.charge || move.flags.futuremove || move.isZ || move.isMax ||
+				!['normal', 'any', 'randomNormal', 'adjacentFoe'].includes(move.target)) return;
+			move.multihit = 3;
+			move.multihitType = 'hydrabond';
+			move.phalanxStrike = true;
 		},
 		onAnyModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('friendguard')
-				.onAnyModifyDamage?.call(this, damage, source, target, move);
+			return this.dex.abilities.get('friendguard').onAnyModifyDamage?.call(this, damage, source, target, move);
 		},
-		onTrapPokemonPriority: -10,
-		onTrapPokemon(pokemon) {
-			pokemon.trapped = false;
-		},
-		onMaybeTrapPokemonPriority: -10,
-		onMaybeTrapPokemon(pokemon) {
-			pokemon.maybeTrapped = false;
-		},
-		flags: {},
-		name: 'Phalanx Form',
-		rating: 4.5,
-		num: 10284,
 	},
 	windchime: {
 		onModifyType(move, pokemon, target) {
@@ -9209,26 +9192,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onBasePowerPriority: 23,
 		onBasePower(basePower, pokemon, target, move) {
-			this.dex.abilities.get('insomnia').onBasePower?.call(this, basePower, pokemon, target, move);
 			return this.dex.abilities
 				.get('duskilate')
 				.onBasePower?.call(this, basePower, pokemon, target, move);
 		},
 		onImmunity(type, pokemon) {
 			return this.dex.abilities.get('duskilate').onImmunity?.call(this, type, pokemon);
-		},
-		onUpdate(pokemon) {
-			this.dex.abilities.get('insomnia').onUpdate?.call(this, pokemon);
-		},
-		onSetStatus(status, target, source, effect) {
-			return this.dex.abilities
-				.get('insomnia')
-				.onSetStatus?.call(this, status, target, source, effect);
-		},
-		onTryAddVolatile(status, pokemon, source, effect) {
-			return this.dex.abilities
-				.get('insomnia')
-				.onTryAddVolatile?.call(this, status, pokemon, source, effect);
 		},
 		onDamage(damage, target, source, effect) {
 			return this.dex.abilities
@@ -13446,7 +13415,9 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onBasePowerPriority: 23,
 		onBasePower(basePower, attacker, defender, move) {
 			if (skipPassiveComponent(this, this.effectState.target, 'ironfist')) return;
-			if (move.flags['punch']) {
+			// Unseen Fist also delegates here. Deduplicate per BasePower event, not per move or turn.
+			if (move.flags['punch'] && !this.event.ironFistApplied) {
+				this.event.ironFistApplied = true;
 				this.debug('Iron Fist boost');
 				return this.chainModify(1.4);
 			}
@@ -14143,6 +14114,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		},
 		onSourceDamagingHit(damage, target, source, move) {
 			if (
+				!(move as ActiveMove & { fullOutput?: boolean }).fullOutput ||
 				damage <= 0 ||
 				source.isAlly(target) ||
 				move.category === 'Status' ||
@@ -16968,7 +16940,10 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 79,
 	},
 	rkssystem: {
-		// RKS System's type-changing itself is implemented in statuses.js
+		// Field events run ability residuals. The species onType hook still handles Memory typing.
+		onStart(pokemon) {
+			if (this.field.isTerrain('newworldterrain')) rotateRKS(this, pokemon);
+		},
 		memoryAbilities(this: Battle, pokemon: Pokemon) {
 			if (pokemon.baseSpecies.baseSpecies !== 'Silvally') return [];
 			return getRKSSystemMemoryAbilities(pokemon.item);
@@ -16983,6 +16958,7 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		onResidualOrder: 5,
 		onResidualSubOrder: 3,
 		onResidual(pokemon) {
+			rotateRKS(this, pokemon);
 			this.heal(pokemon.baseMaxhp / 16, pokemon, pokemon);
 		},
 		flags: {
@@ -22174,19 +22150,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 			}
 			this.field.setTerrain('wastelandterrain');
 		},
-		onModifyMove(move, pokemon, target) {
-			this.dex.abilities.get('byxbysiontouch').onModifyMove?.call(this, move, pokemon, target);
-		},
-		onSourceModifyDamage(damage, source, target, move) {
-			return this.dex.abilities
-				.get('byxbysiontouch')
-				.onSourceModifyDamage?.call(this, damage, source, target, move);
-		},
-		onAnyDamage(damage, target, source, effect) {
-			return this.dex.abilities
-				.get('byxbysiontouch')
-				.onAnyDamage?.call(this, damage, target, source, effect);
-		},
 		flags: {},
 		name: 'Wasting Surge',
 		rating: 4,
@@ -24403,11 +24366,12 @@ Abilities.silentreprisal = {
 Abilities.dreamrefuge = { ...Abilities.telepathy, name: 'Dream Refuge', rating: 4, num: 11269 };
 Abilities.immutable = {
 	...Abilities.clearbody,
+	flags: { breakable: 1 },
 	name: 'Immutable',
 	num: 33991,
 	rating: 4,
 	shortDesc: 'Clear Body. At neutral stages, take 25% less damage and block critical hits and forced switches.',
-	desc: 'Clear Body. Attacks ignore Defense and Sp. Def boosts. While all seven stat stages are zero, take 25% less attack damage and block critical hits and forced switches. ' +
+	desc: 'Clear Body. Mold Breaker bypasses these defenses. Attacks ignore Defense and Sp. Def boosts. While all seven stat stages are zero, take 25% less attack damage and block critical hits and forced switches. ' +
 		'Any stat change, even a self-inflicted drop, disables these protections until all stages return to zero. Divine Favor and Hollow Hero bypass the damage reduction and vice versa. ' +
 		'In FFAs, the second and third opposing players deal 50% and 70% less damage that turn.',
 	onModifyMove(move) {
@@ -26540,12 +26504,9 @@ Abilities.unbridledflight = {
 	onModifyMove(move) {
 		if (move.category !== 'Status' && this.movehasType(move, 'Flying')) delete move.flags.contact;
 	},
-	onTryBoost(boost, target, source) {
-		if (source && !source.isAlly(target) && boost.spe && boost.spe < 0) {
-			delete boost.spe;
-			this.add('-fail', target, 'unboost', 'spe', '[from] ability: Unbridled Flight');
-		}
-	},
+	onTryBoost: Abilities.limber.onTryBoost,
+	onUpdate: Abilities.limber.onUpdate,
+	onSetStatus: Abilities.limber.onSetStatus,
 };
 
 import { installMachampRework } from './machamp-rework';
@@ -26740,7 +26701,7 @@ Abilities.blazemastery.shortDesc = 'Striker + Flying STAB + Flame Body.';
 Abilities.blazemastery.desc = 'Includes Striker, grants Flying-type moves STAB, and burns an attacker that makes contact, subject to Flame Body’s usual immunities.';
 Abilities.sunsovereign.shortDesc = 'Infernal Dominion + White Smoke; Drought is its passive.';
 Abilities.sunsovereign.desc = 'Includes Infernal Dominion and White Smoke. Drought is supplied by its passive.';
-Abilities.plasmaeruption.shortDesc = 'Fire and Electric attacks can swap types. Charge hits heal. Discharge adds damage and flight.';
+Abilities.plasmaeruption.shortDesc = 'Fire and Electric attacks can swap types. Charge twice to heal, then discharge for extra damage.';
 Abilities.plasmaeruption.desc = Abilities.plasmaeruption.desc?.replace('Galvanize converts eligible Normal moves to Electric. These attacks can also change to Fire and keep the Galvanize power bonus either way. ', 'Galvanize is supplied by the passive; its power boost remains when Plasma Eruption changes the move to Fire. ');
 
 // Masquerade Bloom keeps its custom seed effect and gains Prankster priority.
@@ -27009,7 +26970,6 @@ Abilities.heavenlyrestriction = {
 	onModifyMove(move, source) {
 		if (source.item || !move.flags.contact || move.category === 'Status') return;
 		move.ignoreAbility = true;
-		move.ignoreScreens = true;
 	},
 };
 Abilities.leekguard = {
@@ -27190,7 +27150,10 @@ installSpiritContracts(Abilities);
 
 import { archbishopAbilities, addArchbishopText } from './archbishop-abilities';
 Object.assign(Abilities, archbishopAbilities);
-for (const [id, base] of [['memoryfeast', 'gluttony'], ['sharedanguish', 'synchronize'], ['mutableflesh', 'stickyhold']] as const) {
+for (const [id, base] of [
+	['memoryfeast', 'gluttony'], ['sharedanguish', 'synchronize'], ['mutableflesh', 'stickyhold'],
+	['falsecrown', 'unnerve'], ['unseenhands', 'longreach'],
+] as const) {
 	Abilities[id] = { ...Abilities[base], ...Abilities[id] };
 }
 composeSelectedAbility(Abilities, 'silentreprisal', AbilityComponents.silentreprisal, true);
@@ -27368,3 +27331,37 @@ Abilities.twinscoops = {
 		source.side.addSideCondition('mist', source, this.effect);
 	},
 };
+Abilities.unitedfront = {
+	...Abilities.innerfocus, name: 'United Front', num: 47961, rating: 3.5,
+	onBasePower(power, user, target, move) {
+		if (move.category === 'Status' || move.type === '???') return;
+		if (move.forceSTAB || user.hasType(move.type) || user.getTypes(false, true).includes(move.type) ||
+			(move.types && user.hasType(move.types))) return this.chainModify(1.2);
+	},
+};
+
+Abilities.siegeclaw.onTryBoost = Abilities.hypercutter.onTryBoost;
+for (const key of ['onImmunity', 'onSourceModifyAtk', 'onSourceModifySpA',
+	'onSourceModifyAtkPriority', 'onSourceModifySpAPriority'] as const) {
+	Object.assign(Abilities.verdantsanctuary, { [key]: Abilities.thickfat[key] });
+}
+
+Abilities.toxicfallout = {
+	name: 'Toxic Fallout', num: 47963, rating: 3.5, flags: {},
+	onSourceTryHeal(amount, target, source, effect) {
+		if (!['drain', 'leechseed', 'strengthsap'].includes(effect.id)) return;
+		const toxic = this.field.isTerrain(['murkwatersurfaceterrain', 'wastelandterrain']);
+		this.damage(amount * (toxic ? 2 : 1.5), target, source, this.dex.abilities.get('liquidooze'));
+		return 0;
+	},
+	onDamagingHitOrder: 1,
+	onDamagingHit(damage, holder, attacker, move) {
+		if (holder.hp || !damage || !attacker?.hp || holder.isAlly(attacker)) return;
+		const contact = this.checkMoveMakesContact(move, attacker, holder, true);
+		const divisor = contact ? (this.field.isTerrain('corrosivemistterrain') ? 2 : 3) : 6;
+		this.damage(attacker.baseMaxhp / divisor, attacker, holder, this.dex.abilities.get('aftermath'));
+	},
+};
+
+Abilities.crackback = { name: 'Crackback', num: 47964, rating: 4, flags: {} };
+composeSelectedAbility(Abilities, 'crackback', ['angershell', 'shellarmor'], true);

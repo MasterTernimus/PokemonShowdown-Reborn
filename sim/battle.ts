@@ -29,7 +29,6 @@ import { takeCrescentSubDamage } from './crescent-rend';
 import {
 	adaptiveMoveView,
 	adaptiveDisplay,
-	adaptiveAttackBonus,
 	adaptiveDamaged,
 	adaptiveDamageMultiplier,
 } from './adaptive-cycle';
@@ -3020,7 +3019,6 @@ export class Battle {
 					targetDamage,
 					adaptiveDamageMultiplier(target, source, adaptiveMoveView(effect, source, target)),
 				);
-				if (source.ability === 'adaptivecycle') targetDamage = this.modify(targetDamage, adaptiveAttackBonus(source, target));
 			}
 			const directAttack = attack && source && attack.category !== 'Status' && !source.isAlly(target);
 			const rearGuard = target.volatiles.rearguard;

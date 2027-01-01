@@ -62,7 +62,7 @@ describe('Approved Noctowl, Tropius and Dhelmise abilities', () => {
 			],
 			[
 				'dhelmise',
-				{ 0: 'Water Bubble', 1: 'Blackwater Anchor', H: 'Rocky Payload' },
+				{ 0: 'Water Bubble', 1: 'Blackwater Anchor', H: 'Unseen Hands' },
 				[85, 135, 110, 60, 100, 40],
 			],
 		]) {

@@ -1,7 +1,7 @@
 import {
 	clearBeforeHit, prepareTechnique, techniqueEntry,
 } from '../data/technique-families';
-import { outgoingCourt, courtSwitch, courtPierces } from '../data/colourless-court';
+import { outgoingCourt, courtSwitch } from '../data/colourless-court';
 import { dualWieldContext, setDualWieldContext, restoreDualWieldContext } from './dual-wield-power';
 import { finishCorneredAttack } from './crossfire';
 import { finishRaidMove, raidMarked, raidPower, raidBypassesScreens, raidSecondary } from './gmax-raid';
@@ -16,7 +16,7 @@ import { abilityIncludesComponent } from '../data/ability-components';
 import { finishIgnition, foretold, smileSwitch } from '../data/pride-if';
 import { settleStars } from '../data/twin-stars';
 import { failedAttempt, outgoingPath, revisionSwitch, spendRevisionToll } from '../data/revisions';
-import { showHunt, smileMarked, smileStage } from '../data/family-links';
+import { showHunt } from '../data/family-links';
 import { prepareMeloettaMove } from '../data/meloetta-encore';
 import { DisabledSpecies } from '../data/disabled-species';
 import { applyMegaSignatureCategory } from '../data/form-signatures';
@@ -2623,7 +2623,7 @@ export class BattleActions {
 							(target.getMoveHitData(move).damage || 0) > 0 ? { ...moveData.self, boosts: { spa: -1 } } : moveData.self;
 						this.moveHit(source, source, move, self, isSecondary, true);
 					}
-					if (!move.multihit) move.selfDropped = true;
+					if (!move.multihit || move.phalanxStrike) move.selfDropped = true;
 				} else {
 					this.moveHit(source, source, move, moveData.self, isSecondary, true);
 				}
@@ -3288,8 +3288,6 @@ export class BattleActions {
 
 		let ignoreNegativeOffensive = !!move.ignoreNegativeOffensive;
 		let ignorePositiveDefensive =
-			courtPierces(source, target) ||
-			(smileStage(source) >= 3 && smileMarked(source, target)) ||
 			raidMarked(source, target) ||
 			grandStrategyPrepared(source, target, move) ||
 			// Match Echo Break per foe, including when a spread move only hit one target.
@@ -3393,6 +3391,7 @@ export class BattleActions {
 				(source.hasAbility(['psychedominion', 'spoonbend']) && this.battle.movehasType(move, 'Psychic')) ||
 				keenLightApplies ||
 				move.name === 'Thin Ice Breaker' ||
+				(move.name === 'Axis Break' && this.battle.field.getPseudoWeather('wonderroom')) ||
 				(move.name === 'Granite Blast' && (move as ActiveMove & { fullOutput?: boolean }).fullOutput) ||
 				move.id === 'petalspike' || (move.id === 'injection' && source.species.id === 'glimmoraaevianmega') ||
 				(move.id === 'psystrike' &&
@@ -3461,6 +3460,10 @@ export class BattleActions {
 			}
 			this.battle.debug(`Spread modifier: ${spreadModifier}`);
 			baseDamage = this.battle.modify(baseDamage, spreadModifier);
+		} else if (move.phalanxStrike) {
+			// Keep the follow-up weight even when a KO redirects the hit to a new opponent.
+			baseDamage = this.battle.modify(baseDamage, move.hit > 1 ? 0.15 : 0.6);
+			ffaFollowUpAttack = this.battle.gameType === 'freeforall' && move.hit > 1;
 		} else if (
 			(move.multihitType === 'parentalbond' || move.multihitType === 'hydrabond') &&
 			move.hit > 1

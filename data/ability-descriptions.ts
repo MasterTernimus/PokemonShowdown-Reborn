@@ -1114,9 +1114,8 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Normal moves become Dark type and have 1.3x power.',
 	},
 	sacredpower: {
-		desc: 'Its Normal-type moves become Dark-type moves and have their power multiplied by 1.3. Prevents and cures sleep, blocks Yawn, and gives Dark and Ghost attacks 1.3x power. Prevents indirect damage; HP costs, Pain Split, confusion and Struggle recoil still apply. Fairy Tale entry gives +1 Sp. Def.',
-		shortDesc:
-			'Normal moves become Dark type and have 1.3x power; No sleep or Yawn; 1.3x Dark/Ghost power; Prevents indirect damage; Fairy Tale entry gives +1 Sp. Def.',
+		desc: 'Duskilate converts eligible Normal moves to Dark (1.3x), or Fairy on Holy and Rainbow. Enhanced fields use 1.5x. Magic Guard prevents indirect damage. Fairy Tale entry gives +1 Sp. Def.',
+		shortDesc: 'Duskilate + Magic Guard. Converts Normal attacks and prevents indirect damage.',
 	},
 	enviousshadow: {
 		shortDesc: 'Void Veil + Misaligned Stars.',
@@ -1556,7 +1555,7 @@ export const AbilityDescriptionOverrides: Record<string, { desc: string, shortDe
 		shortDesc: 'Pulse/bullet moves have 1.5x power.',
 	},
 	heavyartillery: {
-		desc: "Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Positive opposing pulse/bullet HP damage breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits.",
+		desc: "Reveals opposing Illusions on entry. Damaging pulse and bullet moves have double power and hit all foes in Doubles and Free-for-All. In Free-for-All, the designated primary target takes full damage and other foes take half their otherwise-calculated damage; protection or immunity of the primary does not promote another target. If no valid primary is supplied, the first active foe in side order is selected. Only a Full Output pulse or bullet damaging a foe’s HP breaks that side's Reflect, Light Screen, Aurora Veil, Atlantis Wall and Arenite Wall. Starts Neutral with no defensive contribution. At the end of a turn without executing a damaging move, becomes Loaded: +1 effective Defense and Sp. Def stage. Any damaging move reaching execution becomes Fired before hit resolution: -1 effective Defense and Sp. Def stage, including misses, protection and immunity. Each state replaces the previous state and never stacks. Ordinary boosts remain separate; effective stages stay within -6 to +6. Status moves, charging, recharge and inability to act count as idle turns. Switching, Haze, Clear Smog, defensive stage replacement and ability replacement clear the state to Neutral. Simple and Contrary do not alter these contributions. Suppression pauses the contribution and prevents loading; an existing state still becomes Fired when attacking. No screen removal on Substitute-only damage or failed hits.",
 		shortDesc:
 			'Maximum Output. Double-power pulse and bullet moves break screens.',
 	},

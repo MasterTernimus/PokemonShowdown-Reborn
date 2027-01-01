@@ -30,7 +30,7 @@ describe('Aevian Toxin Drapion-Rejuv', () => {
 		assert.deepEqual(drapion.species.types, ['Poison', 'Ice']);
 		assert.deepEqual(drapion.species.baseStats, { hp: 80, atk: 120, def: 100, spa: 60, spd: 75, spe: 95 });
 		assert.equal(Object.values(drapion.species.baseStats).reduce((sum, stat) => sum + stat, 0), 530);
-		for (const component of ['strongjaw', 'layeredcoat', 'furcoat', 'overcoat', 'merciless']) {
+		for (const component of ['strongjaw', 'layeredcoat', 'furcoat', 'overcoat', 'crimsonscorpion', 'sniper', 'longreach']) {
 			assert(drapion.hasAbility(component), `missing ${component}`);
 		}
 		for (const donphanComponent of ['icebody', 'guts', 'filter']) {
@@ -38,16 +38,19 @@ describe('Aevian Toxin Drapion-Rejuv', () => {
 		}
 	});
 
-	it('combines Strong Jaw and Layered Coat with Merciless once', () => {
+	it('combines Strong Jaw and Layered Coat with Crimson Scorpion without guaranteed critical hits', () => {
 		const [drapion, foe] = start();
 		assert.equal(battle.runEvent('BasePower', drapion, foe, battle.dex.getActiveMove('crunch'), 100), 150);
 		assert.equal(battle.runEvent('BasePower', drapion, foe, battle.dex.getActiveMove('poisonjab'), 100), 100);
 		assert.equal(battle.runEvent('ModifyDef', drapion, null, null, 100), 200);
 		assert.equal(battle.runEvent('Immunity', drapion, null, null, 'sandstorm'), false);
 		foe.setStatus('psn');
-		battle.makeChoices('move crunch', 'move splash');
-		assert(drapion.hasAbility('merciless'));
-		assert(battle.log.some(line => line.startsWith('|-crit|')), battle.log.join('\n'));
+		assert(!drapion.hasAbility('merciless'));
+		assert.equal(battle.runEvent('ModifyCritRatio', drapion, foe, battle.dex.getActiveMove('crunch'), 0), 0);
+		const bug = battle.dex.getActiveMove('leechlife');
+		battle.runEvent('ModifyMove', drapion, foe, bug, bug);
+		assert(bug.forceSTAB);
+		assert(!bug.flags.contact);
 	});
 
 	it('keeps Donphan-Rejuv and its existing Aevian Frost effects intact', () => {

@@ -90,12 +90,12 @@ describe('Mourning Mist, Heavenly Restriction and Unovan Samurott', () => {
 		user.setItem('leftovers');
 		assert.equal(hit('tackle', user, foe), 0);
 	});
-	it('bypasses Reflect, Light Screen and Aurora Veil with contact only', () => {
+	it('respects Reflect, Light Screen and Aurora Veil even on itemless contact', () => {
 		const [user, foe] = start(mon('Mienshao', 'Heavenly Restriction'));
 		for (const [screen, id] of [['reflect', 'tackle'], ['lightscreen', 'drainingkiss'], ['auroraveil', 'tackle']]) {
 			const full = hit(id, user, foe);
 			foe.side.addSideCondition(screen, foe);
-			assert.equal(hit(id, user, foe), full);
+			assert(hit(id, user, foe) < full);
 			user.setItem('leftovers');
 			assert(hit(id, user, foe) < full);
 			user.takeItem();

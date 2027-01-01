@@ -15,7 +15,7 @@ describe('Ambipom custom data', () => {
 		assert.deepEqual(ambipom.types, ['Normal', 'Fighting']);
 		assert.deepEqual(ambipom.baseStats, { hp: 75, atk: 105, def: 75, spa: 75, spd: 80, spe: 115 });
 		assert.equal(Object.values(ambipom.baseStats).reduce((sum, stat) => sum + stat, 0), 525);
-		assert.deepEqual(ambipom.abilities, { 0: 'Whiplash', 1: 'Technician', H: 'Scrappy' });
+		assert.deepEqual(ambipom.abilities, { 0: 'Whiplash', 1: 'Technician', H: 'Unseen Hands' });
 		assert.deepEqual(ambipom.passives, ['twintails']);
 		const pool = Dex.species.getMovePool('ambipom', true);
 		assert(!pool.has('beatup') && !pool.has('cometpunch'));

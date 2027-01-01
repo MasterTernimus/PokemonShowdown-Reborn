@@ -78,7 +78,7 @@ describe('Heavy Artillery Neutral Loaded Fired defense', () => {
 			assert(!p.volatiles.artilleryreload);
 			assert.equal(p.boosts.def, 0);
 		});
-	it('preserves existing double power and all five barrier breaks', () => {
+	it('requires Full Output for all five barrier breaks', () => {
 		const [p, q] = setup();
 		for (const id of ['reflect', 'lightscreen', 'auroraveil', 'atlantiswall', 'arenitewall'])
 			q.side.addSideCondition(id, q);
@@ -88,6 +88,12 @@ describe('Heavy Artillery Neutral Loaded Fired defense', () => {
 		);
 		fire(p, q);
 		for (const id of ['reflect', 'lightscreen', 'auroraveil', 'atlantiswall', 'arenitewall'])
+			assert(q.side.sideConditions[id]);
+		fire(q, p, 'tackle');
+		assert(p.volatiles.fulloutput);
+		fire(p, q);
+		assert(!p.volatiles.fulloutput);
+		for (const id of ['reflect', 'lightscreen', 'auroraveil', 'atlantiswall', 'arenitewall'])
 			assert(!q.side.sideConditions[id]);
 	});
 	for (const defense of ['protect', 'substitute', 'immune', 'miss'])
@@ -95,6 +101,7 @@ describe('Heavy Artillery Neutral Loaded Fired defense', () => {
 			const [p, q] = setup(defense === 'immune' ? 'Water Absorb' : 'No Ability');
 			reload(p);
 			q.side.addSideCondition('lightscreen', q);
+			p.addVolatile('fulloutput', p);
 			if (['protect', 'substitute'].includes(defense)) q.addVolatile(defense, q);
 			fire(p, q, 'waterpulse', defense === 'miss' ? { accuracy: 0 } : {});
 			assert(!p.volatiles.artilleryreload);

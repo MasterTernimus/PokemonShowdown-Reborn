@@ -31,7 +31,7 @@ export const CharacterMoveProfiles: { [id: string]: Profile } = {
 		users: ['hydreigon', 'gardevoir', 'mismagius', 'honchkrow'],
 		fields: ['newworldterrain'],
 		fieldEffect:
-			'2× power, perfect accuracy, and only a one-stage Sp. Atk drop. The field’s usual Dark boost also applies.',
+			'1.5× move power stacks with 1.5× Dark power (2.25× total), never misses and lowers Sp. Atk by 1 instead of 2.',
 		message: 'The false heavens came crashing down!',
 		short: '130 power; lowers the user’s Sp. Atk by 2.',
 		details:

@@ -1,20 +1,20 @@
 {
-  "fingerprint": "3fe44b9e90f2b3280f219d7b2a37fe0475d9aa640e6abb693de77515262c3652",
+  "fingerprint": "1a024723eb5d5814a7c154b76ce2bd6fd27b7b6cda957d8dc584bb113dc3adba",
   "fields": {
     "flowergarden1": {
       "abilities": [
-        "eternalflower",
-        "flowergift",
         "mimicry",
         "riftdancer",
+        "eternalflower",
+        "flowergift",
         "swarm"
       ],
       "moves": [
+        "terrainpulse",
+        "naturepower",
         "growth",
         "rototiller",
-        "secretpower",
-        "terrainpulse",
-        "naturepower"
+        "secretpower"
       ],
       "items": [
         "syntheticseed"
@@ -27,8 +27,9 @@
         "leafguard"
       ],
       "moves": [
-        "ingrain",
-        "terrainpulse"
+        "terrainpulse",
+        "naturepower",
+        "ingrain"
       ],
       "items": []
     },
@@ -38,20 +39,22 @@
         "flowerveil"
       ],
       "moves": [
+        "terrainpulse",
+        "naturepower",
         "floralhealing",
-        "sweetscent",
-        "terrainpulse"
+        "sweetscent"
       ],
       "items": []
     },
     "flowergarden4": {
       "abilities": [
-        "chlorophyll",
-        "eternalflower"
+        "eternalflower",
+        "chlorophyll"
       ],
       "moves": [
-        "ingrain",
-        "terrainpulse"
+        "terrainpulse",
+        "naturepower",
+        "ingrain"
       ],
       "items": []
     },
@@ -60,9 +63,9 @@
         "eternalflower"
       ],
       "moves": [
-        "secretpower",
         "terrainpulse",
-        "naturepower"
+        "naturepower",
+        "secretpower"
       ],
       "items": []
     },
@@ -74,7 +77,6 @@
         "perfectego",
         "forecast",
         "mimicry",
-        "relentlesshunt",
         "sandforce",
         "sandrush",
         "sandspit",
@@ -149,8 +151,8 @@
         "dancer",
         "mimicry",
         "punkrock",
-        "relentlesshunt",
-        "tangledfeet"
+        "tangledfeet",
+        "relentlesshunt"
       ],
       "moves": [
         "acrobatics",
@@ -182,7 +184,6 @@
         "flashfire",
         "goodasgold",
         "mimicry",
-        "relentlesshunt",
         "sinisterblaze",
         "soulfire",
         "steamengine",
@@ -218,8 +219,8 @@
         "mimicry",
         "powerdrill",
         "punkrock",
-        "relentlesshunt",
-        "royaldecree"
+        "royaldecree",
+        "relentlesshunt"
       ],
       "moves": [
         "bounce",
@@ -279,7 +280,6 @@
         "apexcleave",
         "sacrededge",
         "perfectforesight",
-        "irondominion",
         "duskilate",
         "eternalflower",
         "mindfreeze",
@@ -316,8 +316,8 @@
         "turboblaze",
         "unnerve",
         "ultrainstinct",
-        "zenmode",
-        "amethystglow"
+        "amethystglow",
+        "zenmode"
       ],
       "moves": [
         "auroraveil",
@@ -465,7 +465,8 @@
         "echofiend",
         "mimicry",
         "prismarmor",
-        "royaldecree"
+        "royaldecree",
+        "relentlesshunt"
       ],
       "moves": [
         "auroraveil",
@@ -515,7 +516,6 @@
         "eartheater",
         "forecast",
         "mimicry",
-        "relentlesshunt",
         "sandforce",
         "sandrush",
         "sandspit",
@@ -647,14 +647,12 @@
         "draconicforce",
         "dragonsmaw",
         "atrocity",
-        "sacrededge",
         "defragment",
         "perfectego",
         "irondominion",
         "eternalflower",
         "ange",
         "fairyaura",
-        "auroradomain",
         "ancientbloom",
         "fortressshell",
         "swornduty",
@@ -671,7 +669,6 @@
         "pastelveil",
         "powerofalchemy",
         "queenlymajesty",
-        "relentlesshunt",
         "shellarmor",
         "sinisterblaze",
         "royaldecree",
@@ -679,7 +676,9 @@
         "stalwart",
         "stancechange",
         "steelyspirit",
-        "ultraego"
+        "ultraego",
+        "relentlesshunt",
+        "auroradomain"
       ],
       "moves": [
         "acidarmor",
@@ -711,7 +710,6 @@
         "grasspelt",
         "leafguard",
         "mimicry",
-        "relentlesshunt",
         "sapsipper",
         "forestsurge",
         "swarm"
@@ -748,13 +746,13 @@
         "camouflage",
         "conversion",
         "conversion2",
-        "hyperbeam",
         "metronome",
         "rest",
         "terrainpulse",
         "glitchygraphics",
         "naturepower",
-        "logicpulse"
+        "logicpulse",
+        "hyperbeam"
       ],
       "items": [
         "syntheticseed"
@@ -811,11 +809,11 @@
     "holyterrain": {
       "abilities": [
         "ascendance",
-        "eternalflower",
         "battlefervor",
         "cursedbody",
         "auroracurrent",
         "duskilate",
+        "eternalflower",
         "holycow",
         "armorize",
         "justified",
@@ -858,8 +856,8 @@
         "slushrush",
         "snowcloak",
         "sinisterblaze",
-        "zenmode",
-        "amethystglow"
+        "amethystglow",
+        "zenmode"
       ],
       "moves": [
         "auroraveil",
@@ -899,7 +897,6 @@
       "abilities": [
         "colorchange",
         "compoundeyes",
-        "irondominion",
         "icescales",
         "illuminate",
         "illusion",
@@ -907,10 +904,8 @@
         "magicbounce",
         "lunarorbit",
         "mimicry",
-        "mirrorarmor",
         "sandveil",
         "snowcloak",
-        "royaldecree",
         "tangledfeet"
       ],
       "moves": [
@@ -923,11 +918,11 @@
         "lightscreen",
         "mirrorcoat",
         "mirrormove",
-        "mirrorshot",
         "reflect",
         "terrainpulse",
         "naturepower",
-        "vanishingact"
+        "vanishingact",
+        "mirrorshot"
       ],
       "items": [
         "syntheticseed"
@@ -1004,8 +999,8 @@
         "rockypayload",
         "windpower",
         "windrider",
-        "longreach",
-        "relentlesshunt"
+        "relentlesshunt",
+        "longreach"
       ],
       "moves": [
         "camouflage",
@@ -1089,7 +1084,6 @@
         "armorize",
         "magician",
         "mimicry",
-        "relentlesshunt",
         "sinisterblaze",
         "solaridol",
         "lunaridol",
@@ -1099,7 +1093,8 @@
         "tabletsofruin",
         "ultrainstinct",
         "vesselofruin",
-        "victorystar"
+        "victorystar",
+        "relentlesshunt"
       ],
       "moves": [
         "camouflage",
@@ -1108,7 +1103,6 @@
         "doomdesire",
         "fissure",
         "flash",
-        "gravity",
         "heartswap",
         "lunardance",
         "magicroom",
@@ -1123,7 +1117,8 @@
         "wonderroom",
         "naturepower",
         "heavenfall",
-        "blacktestament"
+        "blacktestament",
+        "gravity"
       ],
       "items": [
         "magicalseed"
@@ -1308,7 +1303,6 @@
         "marvelscale",
         "mimicry",
         "mirrorarmor",
-        "relentlesshunt",
         "sinisterblaze",
         "solaridol",
         "lunaridol",
@@ -1325,7 +1319,6 @@
         "doomdesire",
         "flash",
         "geomancy",
-        "gravity",
         "healingwish",
         "lightthatburnsthesky",
         "lunardance",
@@ -1339,7 +1332,8 @@
         "naturepower",
         "blacktestament",
         "solarpledge",
-        "lunarpledge"
+        "lunarpledge",
+        "gravity"
       ],
       "items": [
         "magicalseed"
@@ -1348,7 +1342,6 @@
     "superheatedterrain": {
       "abilities": [
         "mimicry",
-        "relentlesshunt",
         "sinisterblaze",
         "steamengine",
         "thermalexchange",
@@ -1502,7 +1495,8 @@
         "worldinashes",
         "bloodstainedsmile",
         "witchbeasttamer",
-        "merchantofdeath"
+        "merchantofdeath",
+        "relentlesshunt"
       ],
       "moves": [
         "burningjealousy",
@@ -1585,7 +1579,6 @@
         "hydration",
         "mimicry",
         "propellertail",
-        "relentlesshunt",
         "schooling",
         "seviischooling",
         "steamengine",
@@ -1694,6 +1687,7 @@
     "grassyterrain": {
       "abilities": [
         "cottondown",
+        "solarbud",
         "verdantsanctuary",
         "grasspelt",
         "grassysurge",
@@ -1721,6 +1715,7 @@
         "maxovergrowth",
         "naturesmadness",
         "razorwind",
+        "solarbeam",
         "terrainpulse",
         "wish",
         "worryseed",
@@ -1856,7 +1851,7 @@
       "The mountain could erupt any time!"
     ],
     "mountainterrain": [
-      "High up!"
+      "Adieu to disappointment and spleen; What are men to rocks and mountains?"
     ],
     "murkwatersurfaceterrain": [
       "The water is tainted..."

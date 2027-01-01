@@ -228,7 +228,7 @@ describe('Reborn character signature moves', () => {
 		move.onModifyMove.call(battle, move, p, q);
 		assert.equal(move.accuracy, true);
 		assert.equal(move.self.boosts.spa, -1);
-		assert.equal(battle.runEvent('BasePower', p, q, move, 100, true), 300);
+		assert.equal(battle.runEvent('BasePower', p, q, move, 100, true), 225);
 		assert.equal(
 			battle.runEvent('BasePower', p, q, Dex.getActiveMove('dracometeor'), 100, true),
 			200

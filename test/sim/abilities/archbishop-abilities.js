@@ -5,7 +5,7 @@ const { Dex, TeamValidator } = require('../../../dist/sim');
 
 describe('Archbishop abilities and Razor Plume', () => {
 	let battle, holder, foe;
-	afterEach(() => battle?.destroy());
+	afterEach(() => { battle?.destroy(); battle = null; });
 	function setup(ability, doubles = false, species = 'Mew') {
 		const spare = { species: 'Mew', ability: 'No Ability', moves: ['splash', 'tackle', 'watergun'] };
 		battle = common.createBattle({ gameType: doubles ? 'doubles' : 'singles' }, [
@@ -58,10 +58,10 @@ describe('Archbishop abilities and Razor Plume', () => {
 			holder.hp = 1000;
 			hit('tackle');
 			assert.equal(foe.volatiles.disable.move, 'tackle');
-			assert.equal(holder.hp, 1600);
+			assert.equal(holder.hp, 1720);
 			const hp = foe.hp;
 			hit('dreameater');
-			assert(foe.hp < hp && holder.hp > 1600);
+			assert(foe.hp < hp && holder.hp > 1720);
 			foe.removeVolatile('disable');
 			const after = foe.hp;
 			hit('dreameater');
@@ -86,13 +86,13 @@ describe('Archbishop abilities and Razor Plume', () => {
 			hit('tackle', foe, holder);
 			const loss = 1000 - holder.hp;
 			assert(loss > 0);
-			assert.equal(foe.hp, 2400 - Math.floor(loss / 2));
+			assert.equal(foe.hp, 2400 - Math.floor(loss * 11 / 20));
 			battle.makeChoices('move 1', 'move 1');
 			const before = holder.hp, enemy = foe.hp;
 			hit('tackle', foe, holder);
-			const reduced = before + 600 - holder.hp;
+			const reduced = before + holder.baseMaxhp / 8 - holder.hp;
 			assert(Math.abs(reduced - loss / 2) <= 1);
-			assert.equal(foe.hp, enemy - Math.floor(reduced / 2));
+			assert.equal(foe.hp, enemy - Math.floor(reduced * 11 / 20));
 		});
 	}
 	for (const [species, ability, attack] of [
@@ -107,7 +107,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 			assert(loss > 0 && loss < 500);
 			const before = holder.hp;
 			hit(attack, foe, holder);
-			assert(Math.abs(before - holder.hp - loss * 5 / 8) <= 1);
+			assert(Math.abs(before - holder.hp - loss * 2 / 3) <= 1);
 			if (species === 'Salazzle-Mega') {
 				hit('ember');
 				assert(holder.volatiles.fevercharge);
@@ -125,6 +125,106 @@ describe('Archbishop abilities and Razor Plume', () => {
 			}
 		});
 	}
+	it('keeps Pride unassigned and gives Sloth only to the four selected users', () => {
+		const users = {};
+		for (const mon of Dex.species.all()) {
+			assert(!mon.passives?.some(id => ['falsecrown', 'unseenhands'].includes(id)), mon.id);
+			for (const [slot, name] of Object.entries(mon.abilities)) {
+				assert.notEqual(name, 'False Crown', mon.id);
+				if (name === 'Unseen Hands') users[mon.id] = slot;
+			}
+		}
+		assert.deepEqual(users, { cofagrigus: 'H', ambipom: 'H', grapploct: '1', dhelmise: 'H' });
+	});
+	for (const doubles of [false, true]) {
+		const mode = doubles ? 'doubles' : 'singles';
+		for (const species of ['Cofagrigus', 'Ambipom', 'Grapploct', 'Dhelmise']) {
+			it(species + ' drains PP and heals only after the target acts in ' + mode, () => {
+				const format = doubles ? 'gen9nofielddoublesbattle' : 'gen9nofieldsinglesgame';
+				const validator = TeamValidator.get(format + '@@@Obtainable Abilities');
+				assert.equal(validator.validateTeam([
+					{ species, ability: 'Unseen Hands', moves: ['tackle'] },
+					{ species: 'Mew', ability: Dex.species.get('mew').abilities[0], moves: ['psychic'] },
+				]), null);
+				setup('Unseen Hands', doubles, species);
+				holder.hp = 1000;
+				hit('tackle');
+				assert.equal(holder.hp, 1000);
+				battle.actions.runMove('splash', foe, 0);
+				const pp = foe.getMoveData('splash').pp;
+				hit('tackle');
+				hit('tackle');
+				assert.equal(foe.getMoveData('splash').pp, pp - 2);
+				assert.equal(holder.hp, 1300);
+			});
+		}
+		it('False Crown punishes setup once per turn in ' + mode, () => {
+			setup('False Crown', doubles);
+			assert(holder.hasAbility('unnerve'));
+			assert.equal(battle.runEvent('TryEatItem', foe, null, null, Dex.items.get('oranberry')), false);
+			assert.equal(battle.runEvent('BasePower', holder, foe, Dex.getActiveMove('swift'), 100), 100);
+			for (const target of holder.foes()) target.setBoost({ atk: 1, spd: 3 });
+			assert.equal(battle.runEvent('BasePower', holder, foe, Dex.getActiveMove('swift'), 100), 120);
+			hit('swift');
+			hit('tackle');
+			assert.equal(holder.foes().reduce((sum, p) => sum + p.boosts.spd, 0), doubles ? 5 : 2);
+			assert(holder.foes().every(p => p.boosts.atk === 1));
+			battle.turn++;
+			hit('tackle', holder, foe, { multihit: 3 });
+			assert.equal(holder.foes().reduce((sum, p) => sum + p.boosts.spd, 0), doubles ? 4 : 1);
+		});
+		it('Unseen Hands only drains a move already used and heals once in ' + mode, () => {
+			setup('Unseen Hands', doubles);
+			assert(holder.hasAbility('longreach'));
+			holder.hp = 1000;
+			hit('tackle');
+			assert(!holder.lastMoveUsed.flags.contact);
+			assert.equal(holder.hp, 1000);
+			for (const target of holder.foes()) battle.actions.runMove('splash', target, 0);
+			const pp = () => holder.foes().reduce((sum, p) => sum + p.getMoveData('splash').pp, 0);
+			const before = pp();
+			hit('swift');
+			hit('tackle');
+			assert.equal(pp(), before - 2);
+			assert.equal(holder.hp, 1300);
+			battle.turn++;
+			foe.getMoveData('splash').pp = 0;
+			hit('tackle');
+			assert.equal(holder.hp, 1300);
+			foe.getMoveData('splash').pp = 1;
+			hit('tackle', holder, foe, { multihit: 3 });
+			assert.equal(foe.getMoveData('splash').pp, 0);
+			assert.equal(holder.hp, 1600);
+		});
+	}
+	it('Unseen Hands follows turn order and does not drain last turn’s move', () => {
+		setup('Unseen Hands');
+		holder.setBoost({ spe: -1 });
+		holder.hp = 1000;
+		const pp = foe.getMoveData('splash').pp;
+		battle.makeChoices('move 2', 'move 1');
+		assert.equal(foe.getMoveData('splash').pp, pp - 3);
+		assert.equal(holder.hp, 1300);
+		holder.setBoost({ spe: 1 });
+		battle.makeChoices('move 2', 'move 1');
+		assert.equal(foe.getMoveData('splash').pp, pp - 4);
+		assert.equal(holder.hp, 1300);
+	});
+	it('Pride and Sloth cannot farm their effects on an ally', () => {
+		setup('False Crown', true);
+		const ally = holder.allies()[0];
+		ally.setBoost({ def: 2 });
+		assert.equal(battle.runEvent('BasePower', holder, ally, Dex.getActiveMove('tackle'), 100), 100);
+		hit('tackle', holder, ally);
+		assert.equal(ally.boosts.def, 2);
+		holder.setAbility('unseenhands');
+		battle.actions.runMove('splash', ally, 0);
+		holder.hp = 1000;
+		const before = ally.getMoveData('splash').pp;
+		hit('tackle', holder, ally);
+		assert.equal(holder.hp, 1000);
+		assert.equal(ally.getMoveData('splash').pp, before);
+	});
 	it('Memory Feast waits for an eligible move, disables it for two actions and resets only on entry', () => {
 		setup('Memory Feast');
 		holder.hp = 1000;
@@ -133,7 +233,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		battle.makeChoices('move 1', 'move 2');
 		const hp = holder.hp;
 		hit('tackle');
-		assert.equal(holder.hp, hp + 600);
+		assert.equal(holder.hp, hp + 720);
 		assert.equal(foe.volatiles.disable.move, 'tackle');
 		assert.equal(foe.volatiles.disable.duration, 3);
 		foe.removeVolatile('disable');
@@ -154,25 +254,40 @@ describe('Archbishop abilities and Razor Plume', () => {
 		battle.makeChoices('move 1', 'move 2');
 		assert(!foe.volatiles.disable);
 	});
+	for (const terrain of ['psychicterrain', 'hauntedterrain', '']) {
+		it('Swalot can use Dream Eater and transfer one stage on ' + (terrain || 'neutral ground'), () => {
+			setup('Memory Feast', false, 'Swalot');
+			battle.makeChoices('move 1', 'move 1');
+			hit('tackle');
+			assert(foe.volatiles.disable);
+			battle.field.terrain = terrain;
+			foe.setBoost({ atk: 2 });
+			const before = foe.hp;
+			hit('dreameater');
+			assert(foe.hp < before);
+			assert.equal(holder.boosts.atk, terrain ? 1 : 0);
+			assert.equal(foe.boosts.atk, terrain ? 1 : 2);
+		});
+	}
 	it('Memory Feast affects one enemy in doubles and never heals twice', () => {
 		setup('Memory Feast', true);
 		battle.makeChoices('move 1, move 1', 'move 1, move 1');
 		holder.hp = 1200;
 		hit('swift');
-		assert.equal(holder.hp, 1800);
+		assert.equal(holder.hp, 1920);
 		assert.equal(holder.foes().filter(p => p.volatiles.disable).length, 1);
 	});
 	it('Shared Anguish sums a multi-hit attack and hits only opponents once per turn', () => {
 		setup('Shared Anguish', true);
 		hit('tackle', foe, holder, { damage: 90, multihit: 3 });
 		assert.equal(holder.hp, 2130);
-		for (const p of holder.foes()) assert.equal(p.hp, 2265);
+		for (const p of holder.foes()) assert.equal(p.hp, 2252);
 		hit('tackle', foe, holder, { damage: 60 });
-		assert.equal(foe.hp, 2265);
+		assert.equal(foe.hp, 2252);
 		assert.equal(battle.p1.active[1].hp, 2400);
 		battle.makeChoices('move 1, move 1', 'move 1, move 1');
 		hit('tackle', foe, holder, { damage: 1200 });
-		assert.equal(foe.hp, 1865);
+		assert.equal(foe.hp, 1852);
 	});
 	it('Shared Anguish ignores allied hits and never bounces its own damage back', () => {
 		setup('Shared Anguish', true);
@@ -180,7 +295,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		hit('tackle', battle.p1.active[1], holder, { damage: 180 });
 		assert.equal(foe.hp, 2400);
 		hit('tackle', foe, holder, { damage: 180 });
-		assert.equal(foe.hp, 2310);
+		assert.equal(foe.hp, 2301);
 		assert.equal(holder.hp, 2040);
 	});
 	it('Shared Anguish cannot retaliate after a knockout', () => {
@@ -205,7 +320,7 @@ describe('Archbishop abilities and Razor Plume', () => {
 		assert(first > 0 && first < 500);
 		const healed = holder.hp;
 		hit('watergun', foe, holder);
-		assert(Math.abs(healed - holder.hp - first * 5 / 8) <= 1);
+		assert(Math.abs(healed - holder.hp - first * 2 / 3) <= 1);
 		hit('mudshot', foe, holder);
 		assert.equal(holder.m.mutableType, 'Water');
 		assert.equal(holder.status, 'psn');

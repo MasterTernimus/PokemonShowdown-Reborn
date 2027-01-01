@@ -41,10 +41,10 @@ describe('Mega Pressure cycles', () => {
 		windchime: 'flashcannon', hauntedchime: 'shadowball',
 		voidvoice: 'fairywind', expiration: 'darkpulse', astralcore: 'watergun', unleashedego: 'watergun',
 		woolyconductor: 'dragonpulse', stormfright: 'thundershock',
-		worldaxis: 'confusion', heavyartillery: 'waterpulse',
-		phalanxform: 'machpunch', familyguardian: 'tackle',
+		heavyartillery: 'waterpulse',
+		worldaxis: 'confusion', familyguardian: 'tackle',
 		absolutezero: 'thundershock', stormcalling: 'watergun', desertshell: 'mudslap', helios: 'ember',
-		adaptivecore: 'tackle', cursedmarionette: 'shadowball', dunecarver: 'mudslap',
+		adaptivecore: 'tackle', dunecarver: 'mudslap',
 	};
 	for (const [id, weather, turns] of [
 		['woolyconductor', 'raindance', 5], ['emperorsresolve', 'raindance', 3],
@@ -70,16 +70,14 @@ describe('Mega Pressure cycles', () => {
 			const charge = key + 'charge', ready = key + 'ready';
 			const accelerated = ['absolutezero', 'stormcalling', 'desertshell', 'helios'].includes(id);
 			if (id === 'expiration') foe.side.addSideCondition('lightscreen', foe);
-			if (id === 'worldaxis' || id === 'astralcore') user.side.addSideCondition('stealthrock', foe);
+			if (id === 'astralcore') user.side.addSideCondition('stealthrock', foe);
 			if (id === 'dunecarver' || id === 'patriarchswrath') foe.side.addSideCondition('reflect', foe);
 			if (id === 'shellboundfury') user.setBoost({ atk: -2, spa: 1 });
-			if (id === 'phalanxform') user.setBoost({ def: -2, spd: 1 });
+			if (id === 'worldaxis') battle.field.pseudoWeather.wonderroom.duration = 2;
 			const before = user.hp;
 			hit(move);
 			if (id === 'crushingvenom') {
 				assert(user.volatiles.pincerguard);
-				assert.equal(user.hp, before);
-			} else if (id === 'worldaxis') {
 				assert.equal(user.hp, before);
 			} else if (id !== 'adaptivecore') {
 				assert.equal(user.hp, before + Math.floor(user.baseMaxhp / 16));
@@ -201,21 +199,12 @@ describe('Mega Pressure cycles', () => {
 			case 'astralcore': assert(!sides.stealthrock); assert.equal(user.boosts.spe, 1); break;
 			case 'helios': assert.equal(foe.status, 'brn'); break;
 			case 'stormfright': assert.equal(foe.status, 'par'); break;
-			case 'worldaxis': assert.equal(sides.lightscreen.duration, 3); assert(!sides.stealthrock); break;
 			case 'heavyartillery': assert.equal(foe.boosts.atk + foe.boosts.spa, -1); break;
-			case 'phalanxform': assert.equal(user.boosts.def, 0); assert.equal(user.boosts.spd, 1); assert(sides.reflect); break;
+			case 'worldaxis': assert.equal(battle.field.pseudoWeather.wonderroom.duration, 5); break;
 			case 'familyguardian': assert.equal(user.status, ''); assert(user.hp > hp); break;
 			case 'absolutezero': assert.equal(sides.auroraveil.duration, 3); break;
 			case 'stormcalling': assert.equal(user.hp, hp + Math.floor(user.baseMaxhp / 5)); break;
 			case 'desertshell': assert.equal(sides.reflect.duration, 3); assert(user.hp > hp); break;
-			case 'cursedmarionette':
-				assert(foe.volatiles.curse);
-				foe.lastMove = Dex.getActiveMove('splash');
-				hit(move);
-				assert(user.volatiles.grudgeready);
-				hit(move);
-				assert.equal(foe.volatiles.disable.move, 'splash');
-				break;
 			case 'dunecarver': assert(!foe.side.sideConditions.reflect); assert.equal(foe.boosts.def, -1); break;
 			}
 		});

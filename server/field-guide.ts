@@ -256,8 +256,7 @@ export function publicFieldGuide() {
 				'Black Testament: Power is 1.2\u00d7.',
 				'Secret Power: 30% chance to lower Sp. Def by one stage.',
 			];
-			sections.Abilities = ['Misaligned Stars: On surviving a repeated attack, heal 1/3 HP once per turn. ' +
-				'The first repeat after switching back in heals 1/6 instead.'];
+			sections.Abilities = ['Misaligned Stars: Survive a repeated attack to heal 1/6 HP instead of 1/8, once per turn.'];
 			sections['Boosts and general effects'] = ['No weather: Dark and Psychic attacks gain 1.5× power.',
 				'No weather: Fairy attacks gain 1.3× power. Nostra\u2019s Wish gains 2× instead.',
 				'Dark attacks also count as Fairy, even in weather.'];

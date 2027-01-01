@@ -281,10 +281,10 @@ describe('Regional and signature refresh', () => {
 		hit('watergun', q, p, { multihit: 2 });
 		assert.equal(p.boosts.spa, 1);
 	});
-	it('keeps Shed Skin with Gang Leader and adds Rear Guard to the formation', () => {
+	it('keeps Shed Skin with Gang Leader and retires Rear Guard from the formation', () => {
 		const [p, q] = start(mon('Scrafty-Mega', 'Street Tyrant'), mon('Falinks-Mega', 'Phalanx Form'));
 		assert(p.hasAbility('shedskin') && p.hasAbilityOrPassive('gangleader'));
-		assert(q.hasAbility('rearguard'));
+		assert(!q.hasAbility('rearguard'));
 	});
 	it('Last Colour and Patchwork Heart work without a family', () => {
 		const [p, q] = start(mon('Sylveon', 'Last Colour'), mon('Banette', 'Patchwork Heart'));

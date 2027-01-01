@@ -21,7 +21,7 @@ describe('Immutable', () => {
 		return battle.runEvent('ModifyDamage', foe, p, Dex.getActiveMove('watergun'), 100);
 	}
 
-	for (const ability of ['Divine Favor', 'Sacred Edge', 'Phalanx Form', 'Hollow Hero']) {
+	for (const ability of ['Divine Favor', 'Sacred Edge', 'Hollow Hero']) {
 		it(ability + ' takes 10% less only at zero stages and trades damage bypasses with Immutable', () => {
 			const [p, foe] = setup('Mew', ability);
 			assert.equal(damageMod(p, foe), 90);
@@ -72,15 +72,15 @@ describe('Immutable', () => {
 		assert.notEqual(battle.p1.active[0], p);
 	});
 
-	it('is limited to the four approved slots and keeps Good as Gold passive', () => {
+	it('is limited to the three approved slots and keeps Good as Gold passive', () => {
 		const assigned = Dex.species.all().filter(s => Object.values(s.abilities).includes('Immutable'));
-		assert.deepEqual(assigned.map(s => s.id).sort(), ['cryogonal', 'gholdengo', 'klefki', 'sableye']);
+		assert.deepEqual(assigned.map(s => s.id).sort(), ['cryogonal', 'klefki', 'sableye']);
 		assert.deepEqual(Dex.species.get('sableye').abilities, { 0: 'Immutable', 1: 'Last Laugh', H: 'Acquired Taste' });
 		assert.deepEqual(Dex.species.get('sableye').passives, ['prankster']);
 		assert.equal(Dex.species.get('persian').abilities[0], 'Merchant of Death');
 		assert.equal(Dex.species.get('cryogonal').abilities.H, 'Immutable');
 		assert.equal(Dex.species.get('klefki').abilities[1], 'Immutable');
-		assert.deepEqual(Dex.species.get('gholdengo').abilities, { 0: 'Rattled', 1: 'Magician', H: 'Immutable' });
+		assert.deepEqual(Dex.species.get('gholdengo').abilities, { 0: 'Rattled', 1: 'Magician', H: 'Clear Body' });
 		assert.deepEqual(Dex.species.get('gholdengo').passives, ['goodasgold']);
 	});
 

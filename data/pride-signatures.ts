@@ -13,7 +13,7 @@ export const VoiceSignatures: Record<string, typeof identity> = {
 	scolipedemega: { ...snipe, ability: 'crimsonbastion' },
 	scolipedemegaazzy: { ...snipe, ability: 'crimsonbastion' },
 	mimikyu: identity, zoroarkhisui: identity, silvally: identity,
-	drapion: snipe, gliscor: snipe, gliscoralt: snipe,
+	drapion: snipe, drapionrejuv: { ...snipe, ability: 'aeviantoxin' }, gliscor: snipe, gliscoralt: snipe,
 };
 const fire = { base: 'willowisp', name: 'Capital Ablaze', ability: 'worldinashes' };
 const slice = { base: 'nightslash', name: 'Crimson Carve', ability: 'bloodstainedsmile' };

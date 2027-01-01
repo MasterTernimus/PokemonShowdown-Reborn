@@ -32,7 +32,7 @@ describe('Ruined Sky approved signature', () => {
 				{
 					...old.abilities,
 					...({
-						escavalier: { 0: 'Tough Claws', 1: 'Divine Favor', H: 'Lanceguard', S: 'Hollow Hero' },
+						escavalier: { 0: 'Tough Claws', 1: 'Sharpness', H: 'Lanceguard', S: 'Hollow Hero' },
 						sirfetchd: { 1: 'Ruined Sky' },
 						tinkaton: { 1: 'Apocalyptic Flame' },
 						gallade: { 1: 'Ruptured Heaven' },

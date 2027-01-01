@@ -8,14 +8,13 @@ export const formSummaries: Record<string, string> = {
 	endlesspursuit: 'Misaligned Stars + Sturdy. A Sturdy save grants two Revisions. Upgrades counters.',
 	prismscale: 'Friend Guard + Swift Swim + Mutable Flesh.',
 	ironwill: 'Prism Armor + Whiplash. Iron Pressure anchors Steelix and heals on release.',
-	sacrededge: 'Dual Wield + Divine Favor. Sharpness replaces the slicing multiplier.',
-	heavyartillery: 'Takes 10% less damage. Pulses and bullets get 1.75x, or 2x at Full Output. Counter Battery.',
+	sacrededge: 'Divine Favor. Only Verdict uses Dual Wield. In FFAs it hits every foe once instead.',
+	heavyartillery: 'Pulses and bullets hit all foes at 1.75x. Full Output gives 2x and breaks screens on HP damage.',
 	expiration: 'Hydra Bond + Berserk. Dark and Dragon hits build to break screens and Taunt.',
 	patternshift: 'Protean + Shed Skin.',
 	adaptivepower: 'Magic Guard + Huge Power.',
 	truedevotion: 'Prankster + Technician.',
 	apexarmor: 'Bulletproof + Stalwart. Contact attackers take Rough Skin damage.',
-	phalanxform: 'Hydra Bond + Friend Guard + Rear Guard. Fighting/Steel hits charge Reflect.',
 	relentlesshunt: 'Rough Skin. +1 priority up to 60 BP, or 70 BP on Cold Eclipse.',
 	rimeknuckle: 'Iron Fist + Ice Body. Attacks can cause frostbite. KOs restore HP.',
 	treasuretitan: 'Absorbs Ground for 1/4 HP. Weight-based moves have at least 120 power.',
@@ -47,7 +46,7 @@ export function applyFormText(table: Record<Lowercase<string>, { shortDesc?: str
 		'At two, the next damaging hit sets Holy Field for five turns. Cannot charge during Holy or replace protected fields. ' +
 		'Once per entry, Milk Drink cures its recipient\'s status if it restores HP.');
 	revise('mimecraft', d => 'Technician boosts attacks of 60 power or less by 50%. ' + d);
-	revise('prismscale', d => d + ' Mutable Flesh reduces the first super-effective attack each entry by 20%. Survive it to cure status, heal 1/4 HP and ' +
+	revise('prismscale', d => d + ' Mutable Flesh reduces the first super-effective attack each entry by 25%. Survive it to cure status, heal 1/4 HP and ' +
 		'halve damage from that type until switching.');
 	revise('steelwingescort', d => 'Pressure lowers opposing defenses on entry and drains extra PP. ' + d);
 	for (const id of ['frozenpromise', 'auroradomain']) {
@@ -59,15 +58,12 @@ export function applyFormText(table: Record<Lowercase<string>, { shortDesc?: str
 	for (const id of ['warship', 'tidaljaw', 'rimeknuckle']) {
 		revise(id, d => d.replace(reduction, '').replace('  ', ' ').trim());
 	}
-	revise('sacrededge', d => d.replace(' Entry heals adjacent allies by 1/4 HP (1/3 on Fairy Tale).', ''));
 	revise('heavyartillery', d => d.replace('have double power', 'have 1.75x power (2x with Full Output)')
 		.replace('Artillery uses its stronger 2x multiplier without stacking.', 'The two power bonuses do not stack.'));
 	revise('patternshift', d => d.split(' Ignores target Defense')[0]);
 	revise('truedevotion', d => d.replace('Prankster, Serene Grace and Technician', 'Prankster and Technician')
 		.replace(/ Doubles move secondary-effect.*?again\./, ''));
 	revise('apexarmor', d => d.split(recovery)[0]);
-	revise('phalanxform', d => d.replace(/ Prevents critical hits.*?its stats\./, ' ') +
-		' Rear Guard reduces the first attack by 30% on a manual switch for an ally at half HP or less.');
 	revise('treasuretitan', d => d.replace(/ On entry, lowers adjacent.*?less super-effective attack damage\./, ''));
 	revise('furnaceengine', d => d.replace(' Heals 1/16 max HP each turn.', ''));
 	revise('fortressshell', d => d.replace(/Guardian Presence boosts.*?by 25%\./, 'Friend Guard reduces damage to allies by 25%.'));

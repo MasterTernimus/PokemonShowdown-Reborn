@@ -14,13 +14,13 @@ describe('Mega Noctowl and Sacred Power', () => {
 		assert.equal(mon.ability, 'sacredpower');
 		assert.deepEqual(mon.species.baseStats, { hp: 100, atk: 60, def: 76, spa: 126, spd: 133, spe: 100 });
 		assert.deepEqual(mon.getTypes(), ['Dark', 'Flying']);
-		assert.deepEqual(mon.getPassives(), ['insomnia']);
+		assert.deepEqual(mon.getPassives(), ['telepathy']);
 		for (const id of ['duskilate', 'magicguard'])assert(mon.hasAbility(id));
-		assert(mon.hasAbilityOrPassive('insomnia'));
+		assert(!mon.hasAbilityOrPassive('insomnia'));
 		let move = battle.dex.getActiveMove('hypervoice');
 		battle.singleEvent('ModifyType', mon.getAbility(), mon.abilityState, move, mon);
 		assert.equal(move.type, 'Dark');
-		assert.equal(battle.runEvent('BasePower', mon, foe, move, 100), 169);
+		assert.equal(battle.runEvent('BasePower', mon, foe, move, 100), 130);
 		assert.equal(battle.runEvent('ModifySTAB', mon, foe, move, 1.5), 1.5);
 		const hp = mon.hp;
 		battle.damage(30, mon, mon, battle.dex.conditions.get('brn'));

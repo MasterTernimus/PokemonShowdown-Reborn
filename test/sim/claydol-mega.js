@@ -19,13 +19,16 @@ describe('Claydol-Mega', () => {
 	}
 	it('evolves with Claydolite and inherits every requested move', () => {
 		const claydol = setup('levitate');
+		assert.deepEqual(claydol.species.types, ['Ground', 'Psychic']);
+		const maxhp = claydol.maxhp;
 		assert.equal(claydol.canMegaEvo, 'Claydol-Mega');
 		battle.makeChoices('move splash mega', 'move splash');
+		assert.equal(claydol.maxhp, maxhp);
 		assert.equal(claydol.species.name, 'Claydol-Mega');
 		assert.equal(claydol.ability, 'worldaxis');
 		assert(battle.field.getPseudoWeather('wonderroom'));
 		assert.deepEqual(claydol.species.types, ['Ground', 'Psychic']);
-		assert.deepEqual(claydol.species.baseStats, { hp: 60, atk: 100, def: 135, spa: 100, spd: 150, spe: 55 });
+		assert.deepEqual(claydol.species.baseStats, { hp: 75, atk: 70, def: 135, spa: 130, spd: 135, spe: 70 });
 		const learnset = Dex.species.getLearnsetData('claydol').learnset;
 		for (const move of ['selfdestruct', 'explosion', 'bodypress', 'drillrun', 'eerieimpulse', 'expandingforce',
 			'hex', 'nastyplot', 'psychicterrain', 'scorchingsands', 'sandtomb', 'storedpower', 'wonderroom',

@@ -83,9 +83,9 @@ describe('Field specialists', () => {
 		assert(!p.side.sideConditions.lightscreen);
 	});
 	for (const [species, ability] of [['Octillery', 'Sniper'], ['Clawitzer', 'Maximum Output'], ['Clawitzer-Mega', 'Heavy Artillery']]) {
-		it(species + ' reduces opposing damage once via Maximum Output', () => {
+		it(species + ' uses only its own damage reduction', () => {
 			const [p, q] = start(species, ability);
-			assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), 90);
+			assert.equal(b.runEvent('ModifyDamage', q, p, Dex.getActiveMove('tackle'), 100), ability === 'Heavy Artillery' ? 100 : 90);
 		});
 	}
 	for (const format of ['gen9nofieldsinglesgame', 'gen9nofielddoublesbattle']) {

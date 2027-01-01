@@ -139,10 +139,8 @@ export const MegaSignaturesNov26A: Record<string, Signature> = {
 	},
 	claydolmega: {
 		base: 'earthpower', name: 'Axis Break', num: 33220,
-		desc: '100 power. Ignores positive defensive stages in Wonder Room. Has a 10% chance to lower Sp. Def.',
-		changes: { basePower: 100, onModifyMove(move) {
-			if (this.field.pseudoWeather.wonderroom) move.ignorePositiveDefensive = true;
-		} },
+		desc: 'Ignores positive defensive stages. Hits the weaker defense in Wonder Room. 10% chance to lower Sp. Def.',
+		changes: { basePower: 100, ignorePositiveDefensive: true },
 	},
 	clefablemega: {
 		base: 'moonblast', name: 'Moon Cradle', num: 33221,
@@ -228,11 +226,10 @@ export const MegaSignaturesNov26A: Record<string, Signature> = {
 	},
 	falinksmega: {
 		base: 'closecombat', name: 'Rank Break', num: 33229,
-		desc: '125 power. Once per entry, shatters the foe’s Reflect before damage on a successful hit. Lowers Defense and Sp. Def.',
-		changes: { basePower: 125, onTryHit(target, source) {
-			if (!source.isAlly(target) && target.side.sideConditions.reflect && firstThisEntry(source, 'rankBreakEntry')) {
-				target.side.removeSideCondition('reflect');
-			}
+		desc: 'Breaks Reflect, Light Screen and Aurora Veil before damage. Lowers both defenses by one stage.',
+		changes: { basePower: 120, onTryHit(target, source) {
+			if (source.isAlly(target)) return;
+			for (const id of ['reflect', 'lightscreen', 'auroraveil']) target.side.removeSideCondition(id);
 		} },
 	},
 };

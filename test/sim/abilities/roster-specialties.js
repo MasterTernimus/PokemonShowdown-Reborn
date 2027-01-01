@@ -69,7 +69,7 @@ describe('Roster specialties', () => {
 	});
 	it('Crawdaunt breaks screens only with a damaging Water or Dark hit', () => {
 		const [p, q] = start(mon('Crawdaunt', 'Siege Claw'));
-		assert.deepEqual(p.getPassives(), ['shellarmor']);
+		assert.deepEqual(p.getPassives(), ['crackback']);
 		q.side.addSideCondition('reflect', q);
 		hit('icebeam', p, q);
 		assert(q.side.getSideCondition('reflect'));

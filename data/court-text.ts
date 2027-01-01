@@ -23,16 +23,15 @@ export const CourtText = {
 		desc: 'Mark the first foe damaged until it faints. Take 10% less from marked foes. Living allies grant ' +
 			'15% power (Azure), 15% protection (Shadow), status and hail immunity (Frozen), and 1/16 healing ' +
 			'each turn (Attendant). Last Colour protects both offenses. All three roles grant Prankster and two marks in doubles. Gain Loyalty for marks, ' +
-			'hits on marks (once per member each turn) and supporting a teammate (once per turn). A guard falling on a switch from the King adds 2. ' +
-			'At 4, strike a marked foe to Purge. The King clears its positive boosts. ' +
+			'hits on marks (once per member each turn) and supporting a teammate (once per turn). A fallen member adds 1. ' +
+			'At 2, marked foes deal 10% less to the Court. At 4, Purge a mark with 25% more power. The King clears its positive boosts. ' +
 			'If the whole Court falls after assembling, heal 1/3, cure status and gain Mold Breaker for three turns. On Chess Board always King. Complete Courts start at 2 Loyalty and first Purge traps for a turn.',
 	},
 	azureflash: {
 		name: 'Azure Flash',
-		shortDesc: 'Sharpness. Alternate slicing perks. Night Slash becomes Azure Sever.',
-		desc: 'Murasame bypasses Substitute and screens. Masayume always hits and ignores defensive boosts. ' +
-			'Switch swords after a successful slice. The next slice against the King’s attacker gains priority. ' +
-			'Gain one crit stage against foes disabled by Shadow Retainer. Purge combines both swords and guarantees a crit.' + splitSecond,
+		shortDesc: 'Sharpness. Purge slices pierce defenses. Night Slash becomes Azure Sever.',
+		desc: 'The next slice against the King’s attacker gains priority. Gain one crit stage against foes disabled by Shadow Retainer. ' +
+			'At 4 Loyalty, a slice on a marked foe gains 25% power and ignores screens and positive defensive stages.' + splitSecond,
 	},
 	shadowretainer: {
 		name: 'Shadow Retainer',
@@ -46,7 +45,7 @@ export const CourtText = {
 		shortDesc: 'Natural Cure. Heal replacements by 1/8. Guards the King once. Fake Out becomes Fierce Devotion.',
 		desc: 'Below half HP, gain one Speed stage and 20% contact power once per entry. Once per battle, ' +
 			'pay 1/4 HP to reduce a lethal hit on the King by 25%, even from the bench. The King can still faint. ' +
-			'Heal a Court member to gain Loyalty. Purge heals all surviving members by 1/4. Chess Board halves the rescue cost. In Bewitched Woods the heal clears drops.',
+			'Heal a Court member to gain Loyalty. Purge heals active Court members by 1/4. Chess Board halves the rescue cost. In Bewitched Woods the heal clears drops.',
 	},
 };
 
@@ -78,5 +77,5 @@ export function courtDescriptions(table: Record<Lowercase<string>, { shortDesc?:
 	}
 	table.uncheckedassault.shortDesc = 'Vital Spirit + Limber + Loyal Attendant. Fake Out becomes Fierce Devotion.';
 	table.uncheckedassault.desc = 'Vital Spirit + Limber + Natural Cure. Heal replacements by 1/8. ' +
-		'Below half HP gain one Speed stage per entry. Once, pay 1/4 HP to cut a lethal hit on the King by 25%. Purge heals the Court by 1/4.';
+		'Below half HP gain one Speed stage per entry. Once, pay 1/4 HP to cut a lethal hit on the King by 25%. Purge heals active Court members by 1/4.';
 }

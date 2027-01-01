@@ -57,6 +57,9 @@ export const ReviewedReferenceDetails = {
 	},
 	"grassyterrain": {
 		"abilities": {
+			"solarbud": [
+				"At turn end, readies Solar Bud without sunlight. The next damaging Grass hit on a foe cures status and heals 1/8 max HP once per battle.",
+			],
 			"swarm": [
 				"Swarm boosts Bug attacks at any HP in Flower Garden. Stages 1-2 give 1.5×, stages 3-4 give 1.8× and stage 5 gives 2×. On Forest and Grassy Field, the current condition instead gives that 1.5× offensive-stat multiplier to every attack, regardless of type or HP. This is not a permanent raw-stat increase.",
 			],
@@ -92,6 +95,9 @@ export const ReviewedReferenceDetails = {
 			],
 		},
 		"moves": {
+			"solarbeam": [
+				"Sunwheel skips its charge turn. Ordinary Solar Beam still needs sunlight or another way to skip charging.",
+			],
 			"floralhealing": [
 				"Restores up to full maximum HP on Grassy Field, Fairy Tale or Flower Garden stages 3-5. Otherwise restores half. On Corrosive Field or Corrosive Mist, a successful heal also attempts to poison the recipient. A failed heal does not poison.",
 			],
@@ -1535,7 +1541,7 @@ export const ReviewedReferenceDetails = {
 				"On entry to Chessboard or Fairy Tale, gains +1 Defense and Special Defense. A qualifying Aegislash changing into Blade gains +1 Attack and Special Attack but loses one Defense and Special Defense stage; returning to Shield reverses those stage changes. Status moves other than King’s Shield do not change stance. Transformed users and Aegislash-Gmax do not perform the stance changes.",
 			],
 			"sacrededge": [
-				"Cold Eclipse disables its Sharpness slicing-power bonus; the eligible two-hit behavior remains.",
+				"Cold Eclipse disables Sharpness. Slices gain 20% power, or 50% for Verdict. Only Verdict hits twice, or once per foe in Free-for-All.",
 			],
 			"defragment": [
 				"On entry, raises Defense by 1 if foes’ combined Attack is higher or tied; otherwise raises Sp. Def by 1. Fairy Tale raises both by 1. Once per battle, locks onto the active foes for two turns.",
@@ -2291,13 +2297,13 @@ export const ReviewedReferenceDetails = {
 				"On fainting, creates Haunted for five turns, or raises an existing Haunted duration to at least five. The field-setting call ignores Neutralization’s field block. It does not automatically curse attackers.",
 			],
 			"cursedmarionette": [
-				"The first damaging hit leaving the holder at half HP or less attempts to establish Haunted for three turns, or raises its existing duration to at least three. On fainting, curses living foes and creates Haunted for five turns; if Haunted already exists, adds five turns to its remaining duration. These field calls ignore Neutralization’s field block.",
+				"Cursed Body always attempts to disable eligible attacks on Haunted. Cursed Marionette does not set the field.",
 			],
 			"requiem": [
 				"On fainting, creates Haunted for five turns, or raises existing Haunted duration to at least five, ignoring Neutralization’s field block. Its Cursed Body Disable chance is guaranteed on Haunted, disabled on Holy, and 30% elsewhere, subject to the normal excluded-move and existing-Disable checks.",
 			],
 			"reapersgrip": [
-				"The first damaging hit leaving it at half HP or less attempts to create Haunted for three turns or raises its current duration to at least three. On fainting, creates Haunted for five turns or adds five turns to an existing Haunted field. These calls ignore Neutralization’s field block.",
+				"Entering on Haunted terrain skips the aura. Only Haunted Aura doubles Ghost drain from 12.5% to 25%.",
 			],
 			"nightmarepulse": [
 				"Once per battle per holder, entry attempts to create or refresh Haunted for exactly three turns. A blocked attempt spends the allowance; Amplifield Rock does not extend it. Haunted makes its Cursed Body Disable chance guaranteed, while Holy prevents that Disable trigger.",

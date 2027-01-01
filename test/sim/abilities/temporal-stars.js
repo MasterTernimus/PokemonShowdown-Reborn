@@ -44,10 +44,10 @@ describe('Temporal Shift and Mega Mismagius', () => {
 			attack();
 			battle.turn++;
 			soak();
-			assert.equal(user.hp, 60 + 200 - 3 * battle.modify(5, 0.5));
+			assert.equal(user.hp, 60 + 100 - 3 * battle.modify(5, 0.5));
 			assert.equal(battle.log.filter(line => line.includes('The stars were bad for that outcome')).length, 1);
 			attack();
-			assert.equal(user.hp, 60 + 200 - 3 * battle.modify(5, 0.5) - 15);
+			assert.equal(user.hp, 60 + 100 - 3 * battle.modify(5, 0.5) - 15);
 			battle.makeChoices('switch 2', 'move splash');
 			battle.makeChoices('switch 2', 'move splash');
 			const returned = user.hp;

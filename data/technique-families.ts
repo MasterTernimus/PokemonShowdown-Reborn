@@ -147,7 +147,8 @@ export function techniqueDamage(p: Pokemon, source: Pokemon, move: TechniqueMove
 	if (!roles.includes(p.ability) || p.ignoringAbility()) return amount;
 	const b = p.battle;
 	const collector = collectors.includes(p.ability);
-	if (collector && p.m.curses >= 2) amount = b.modify(amount, 0.85);
+	// Reaper's Grip resolves its curse guard alongside Misaligned Stars.
+	if (p.ability === 'cursedcollection' && p.m.curses >= 2) amount = b.modify(amount, 0.85);
 	const allies = live(p, collector ? infinity : collectors).filter(q => q.isActive);
 	if (!allies.length) return amount;
 	if (collector) {
@@ -272,6 +273,7 @@ export function installFamilyTechniques(abilities: AbilityDataTable) {
 		if (!move.uzumaki) onSourceDamagingHit?.call(this, damage, target, source, move);
 	};
 	grip.shortDesc = gripSummary;
-	grip.desc = (grip.desc || '') + ' ' + techniqueText.cursedcollection.desc;
+	grip.desc = (grip.desc || '') + ' ' +
+		techniqueText.cursedcollection.desc + ' Only the strongest of these guards applies.';
 }
-export const gripSummary = 'Misaligned Stars + Cursed Collection. Haunted Aura. Ghost hits drain 25%.';
+export const gripSummary = 'Misaligned Stars + Cursed Collection. Ghost drain is 25% in Haunted Aura, 12.5% otherwise.';

@@ -201,9 +201,12 @@ describe('Approved balance audit reworks', () => {
 		hit('shadowball', p, q);
 		assert.equal(p.hp, 525);
 		q.removeVolatile('substitute');
+		b.field.clearAura(false);
+		hit('shadowball', p, q);
+		assert.equal(p.hp, 537);
 		p.addVolatile('gastroacid', q);
 		hit('shadowball', p, q);
-		assert.equal(p.hp, 525);
+		assert.equal(p.hp, 537);
 	});
 	it('Ghost KO keeps Haunted Aura and the original field', () => {
 		const [p, q] = setup('Reaper’s Grip');
