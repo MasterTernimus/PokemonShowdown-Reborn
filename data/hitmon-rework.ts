@@ -5,7 +5,7 @@ import { skipPassiveComponent } from './passive-ability-cleanup';
 export const HitmonComponents: { [id: string]: string[] } = {
 	punchfiend: ['ironfist'],
 	kickfiend: ['striker', 'limber'],
-	spinfiend: ['technician', 'steadfast'],
+	spinfiend: ['steadfast'],
 	checkhook: ['unseenfist', 'ironfist'],
 	springheel: ['unseenfist'],
 	cyclonerhythm: ['unseenfist'],
@@ -20,8 +20,8 @@ export const HitmonDescriptions = {
 		desc: 'Kicking moves have 1.4x power. Prevents and cures paralysis and blocks opposing or field-induced Speed drops.',
 	},
 	spinfiend: {
-		shortDesc: 'Technician + Steadfast.',
-		desc: 'Moves with effective power of 60 or less gain 50% power (80 or less on Factory Field). Flinching raises Speed by 1; entering Electric Terrain also raises Speed by 1.',
+		shortDesc: 'Steadfast. Prevents confusion.',
+		desc: 'Prevents confusion. Raises Speed by 1 when flinched or on entry in Electric Terrain.',
 	},
 	checkhook: {
 		shortDesc: 'Unseen Fist. Sucker Punch counts as a punch and can counter before a hit (50%, double PP).',
@@ -56,6 +56,11 @@ export function installHitmonRework(abilities: AbilityDataTable) {
 	for (const id of ['punchfiend', 'kickfiend', 'spinfiend'] as const) {
 		Object.assign(abilities[id], HitmonDescriptions[id]);
 		composeSelectedAbility(abilities, id, HitmonComponents[id], true);
+		if (id === 'spinfiend') {
+			abilities.spinfiend.onTryAddVolatile = function (status) {
+				if (status.id === 'confusion') return null;
+			};
+		}
 		if (id === 'punchfiend') {
 			abilities.punchfiend.onSourceModifyDamage = function (damage, source, target, move) {
 				if (source === target || move.category === 'Status') return;

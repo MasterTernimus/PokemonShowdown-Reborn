@@ -180,9 +180,9 @@ export const PrideMoveText = {
 			'Mega Absol Z breaks screens before damage only if its own Ill Omen is pending in that slot.',
 	},
 	witchbeastparade: {
-		name: pack.name, shortDesc: 'Adaptive. 3 hits at 30 power each. Last hit lowers higher offense.',
-		desc: 'Uses the higher offense. Hits three times at 30 power. ' +
-			'The third hit lowers the higher attack stat by 1.',
+		name: pack.name, shortDesc: '3 adaptive hits. No consecutive uses. Frenzy adds an offense drop.',
+		desc: 'Uses the higher offense for three 25-power hits. Cannot be selected twice in a row. ' +
+			'If Feeding Frenzy was ready, hit three lowers the target’s higher offense by 1.',
 	},
 };
 
@@ -415,10 +415,11 @@ export function installPrideMoves(moves: MoveDataTable) {
 	};
 	moves.witchbeastparade = {
 		...PrideMoveText.witchbeastparade, num: 33976, isNonstandard: 'Custom', type: 'Dark', category: 'Physical',
-		pp: 10, accuracy: 100, basePower: 30, priority: 0, target: 'normal', multihit: 3,
-		flags: { protect: 1, mirror: 1, adaptivecategory: 1 },
+		pp: 10, accuracy: 100, basePower: 25, priority: 0, target: 'normal', multihit: 3,
+		flags: { protect: 1, mirror: 1, adaptivecategory: 1, cantusetwice: 1 },
 		onAfterHit(target, user, move) {
-			if (move.hit !== 3 || !target.hp || target.isAlly(user)) return;
+			if (move.hit !== 3 || !target.hp || target.isAlly(user) ||
+				(move as ActiveMove & { frenzyTarget?: Pokemon }).frenzyTarget !== target) return;
 			const physical = target.getStat('atk', false, true) >= target.getStat('spa', false, true);
 			this.boost(physical ? { atk: -1 } : { spa: -1 }, target, user, move);
 		},

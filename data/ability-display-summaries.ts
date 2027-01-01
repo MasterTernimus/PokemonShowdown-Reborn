@@ -50,7 +50,7 @@ export const AbilityDisplaySummaries: Record<string, string> = {
 	punchfiend: AbilityDescriptionOverrides.punchfiend.shortDesc,
 	doublestrike:
 		'Maximizes multi-hit counts; 1.5x weak-move and 1.4x punching power, stacking when both apply.',
-	spinfiend: '1.5x power for moves at 60 power or less (80 on Factory); Prevents and cures sleep.',
+	spinfiend: 'Steadfast. Prevents confusion.',
 	terragift: 'Hospitality + Unaware. Reveals opposing Illusions.',
 	seafiend: 'Contact damage; doubled Water attacking stats; Fire/burn/weather protection.',
 	hisuianoath: 'Combines the listed abilities.',

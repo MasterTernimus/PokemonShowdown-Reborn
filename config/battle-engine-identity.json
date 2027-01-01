@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "8cdb9f3c6f32de83d623d21385e9abcd93dcaeb378205e44479e2fb0b5a445bf",
-  "packageManifestSHA256": "ca3402689438cdc6146392e6d926c93bf010e2168ea670678316f8a3639b87c6",
-  "mechanicsSHA256": "a15e68fea045c60b98cd00d3b7c2f01132a5edfe17481d80aa9324d075f6889a",
+  "packageEngineRevision": "ebe08e2b88afcffeaade002131a9bbd0f296d78beca9ea7fb29845d3ec4fe208",
+  "packageManifestSHA256": "b28ea77ea6fe1aab2077cf29b716f41019efeb9ebbdd9c0a5936fa09c567068e",
+  "mechanicsSHA256": "2b0484a2be76da15d3912bfd1feb7e6ed92063e7878a849d7a9e530830d95dcd",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -11,7 +11,7 @@
     },
     {
       "file": "dist/data/abilities.js",
-      "sha256": "c01cab0919bba8aab0eebec299500969ff99d6c04006a3511b947cb0cb0ae07c"
+      "sha256": "ab286a98ce6fcebdfd28b1139047b80e1c8b01c25d12e4a347cfe80550350799"
     },
     {
       "file": "dist/data/ability-components.js",
@@ -19,11 +19,11 @@
     },
     {
       "file": "dist/data/ability-display-summaries.js",
-      "sha256": "05aa7e8e37cf73b10ce61347ad1e52f8f586fa917d0513c4a81fa2abe4476c5b"
+      "sha256": "9b676c804b923450e85522aedf68c18113534288f9463f5c67dd85ae5d8e7b2e"
     },
     {
       "file": "dist/data/ability-display.js",
-      "sha256": "68230b616be2e51caa66a36717775e56a470f8bc0fec89a052c7c7835ff72cd1"
+      "sha256": "77dabde5d8cb2b44d85321b30603b3f6fd6306ef1171c7a6e40ec5c492983c74"
     },
     {
       "file": "dist/data/ability-readability.js",
@@ -439,7 +439,7 @@
     },
     {
       "file": "dist/data/hitmon-rework.js",
-      "sha256": "3df05191b3751f8d5cbcd0c36f8a3a6f5e9c30eb9861c1b51b495ae534108839"
+      "sha256": "3097f78ccba42db347dcf7c55dc924511f64b6f6e3d747d370cf3e03fc483350"
     },
     {
       "file": "dist/data/hoenn-mastery.js",
@@ -883,11 +883,11 @@
     },
     {
       "file": "dist/data/pride-if.js",
-      "sha256": "4d8bc9528abd85f34fd4aa10dbd69486be8c223b5ac60135277ab18acc67f215"
+      "sha256": "08318468bdc7b14153f650e328522f4051e8d40e2764d9dc32d4e1d0ec117da3"
     },
     {
       "file": "dist/data/pride-signatures.js",
-      "sha256": "2f5b76d4d986bba7ba1890000e7aad96f4dfdf4d5b4f7893965e52af6d46b2c2"
+      "sha256": "b26d5741385cb6e37501c0401a153b45eb7b411a2acf3859da14ad8fac6066ff"
     },
     {
       "file": "dist/data/primarina-approved.js",
@@ -1103,7 +1103,7 @@
     },
     {
       "file": "dist/data/signature-passive-data.js",
-      "sha256": "edb764b8b39238c80111158ba10b92fa3de13871d6ce3c243bdaf8f8f4a6acbf"
+      "sha256": "81dc38f393f3ab876d03ecbe3626ad373e4f804803ccc3514a60270a083d9308"
     },
     {
       "file": "dist/data/signature-pressure.js",
@@ -1155,7 +1155,7 @@
     },
     {
       "file": "dist/data/stat-balance-approved.js",
-      "sha256": "5d34596b591121fb8ec906081a93d9929b5a6c9aee49ad082e0c9917dca3b4bb"
+      "sha256": "dae8e507a0ee1db556a23cc9a1fd36010a0b372fc34f70667fc1b21c5eb36d4f"
     },
     {
       "file": "dist/data/stone-signatures.js",

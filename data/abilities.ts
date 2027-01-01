@@ -2133,19 +2133,6 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		num: 10384,
 	},
 	spinfiend: {
-		onBasePower(basePower, source, target, move) {
-			return this.dex.abilities
-				.get('technician')
-				.onBasePower?.call(this, basePower, source, target, move);
-		},
-		onUpdate(pokemon) {
-			return this.dex.abilities.get('vitalspirit').onUpdate?.call(this, pokemon);
-		},
-		onSetStatus(status, target, source, effect) {
-			return this.dex.abilities
-				.get('vitalspirit')
-				.onSetStatus?.call(this, status, target, source, effect);
-		},
 		flags: { breakable: 1 },
 		name: 'Spin Fiend',
 		rating: 4,

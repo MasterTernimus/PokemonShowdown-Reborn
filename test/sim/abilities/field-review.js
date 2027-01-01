@@ -83,11 +83,12 @@ describe('Leaf battle review', () => {
 				assert.equal(power(), 150);
 			}
 		});
-		it(mode + ' removes the Hunted bonus and retains the drop', () => {
+		it(mode + ' needs Feeding Frenzy to lower an offense with Parade', () => {
 			const [p, q] = start('Persian-Alola', 'Witchbeast Tamer', ['beatup'], doubles);
 			p.m.huntedFoe = q;
+			p.m.frenzy = 2;
 			const m = hit(p, q, 'beatup');
-			assert.equal(m.basePower, 30);
+			assert.equal(m.basePower, 25);
 			assert.equal(m.hit, 3);
 			assert.equal(q.boosts.atk + q.boosts.spa, -1);
 		});

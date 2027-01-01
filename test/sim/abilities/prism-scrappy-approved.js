@@ -77,7 +77,7 @@ describe('Approved Prism Scale and Hitmontop revisions', () => {
 					{ target: g }
 				);
 				assert.equal(g.hp, hp);
-				assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove(move), 40), 60);
+				assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove(move), 40), 40);
 				battle.boost({ atk: -1 }, p, q, Dex.abilities.get('intimidate'));
 				assert.equal(p.boosts.atk, -1);
 			});

@@ -59,7 +59,7 @@ const summaries: Record<string, string> = {
 	wraithprocession: 'Fire and Ghost hits charge Lantern Wake. Burns fill it faster. Release to burn and heal ¼ HP.',
 	royalsun: 'Supreme Overlord + Unnerve. Fallen allies boost moves. Foes cannot use Berries or field seeds.',
 	froststalker: 'Feeding Frenzy adds a 50-power adaptive Dark hit that blocks healing for 3 turns.',
-	hellfireeclipse: 'Sun speeds up solo Obsession. Great Fire starts at 3 solo charges or 4 shared charges.',
+	hellfireeclipse: 'Sun speeds up solo Obsession. Great Fire needs 3 solo charges or 4 with all six roles.',
 	soulcremation: 'Fire and Ghost hits drain HP and block healing. Solo burns build Obsession.',
 	voidcraft: 'Ghost + Fairy charge Witch Moon. Aevian uses Grass instead of Fairy for STAB, Knell and charge.',
 	phalanxform: 'Eligible attacks hit three times. Fighting and Steel hits charge Reflect.',
@@ -111,17 +111,17 @@ for (const id of [
 	'worldinashes', 'bloodstainedsmile', 'witchbeasttamer', 'merchantofdeath', 'falsememories', 'predestinedend',
 	'hellfireeclipse', 'soulcremation', 'sirius', 'omenedge', 'froststalker', 'divineintervention', 'astralwitchcraft',
 ]) {
-	abilityIndicators[id] = '♦ Two roles share Obsession. At 4, gain 20% damage for 4 turns.';
+	abilityIndicators[id] = '♦ Two roles unlock support. All six unlock shared Great Fire once per team.';
 }
 
 const teamwork = 'Each member’s first hit per turn adds 1. Follow up on the same foe for 1 more per turn. A loss adds 2. ' +
-	'Great Fire keeps role bonuses and chips foes for 1/16 each turn. Last Wish triggers once per team. After Great Fire, rebuild from zero or one with all six roles.';
+	'Two roles unlock healing and guard. Only all six can ignite at 4, once per team. For 5 turns, members deal 20% more and heal 1/16 each turn. Foes lose 1/16.';
 const voicePages = 'Each faint adds 1 page. Take 10% less at 2. At 3, spend all pages on hit to heal 1/8 HP.';
 const perfectOutcome = 'At 3, take 10% less and block drops. At 5, hit 25% harder through screens and defense boosts. Active members heal ¼ and clear drops. Keep 2 Revisions.';
 const points: Record<string, string[]> = {
 	witchbeasttamer: [
 		teamwork,
-		'Mark or hit your quarry for +1. Defeat it to heal ¼ HP and clear stat drops once per entry.',
+		'Defeat your quarry to heal ¼ HP and clear drops once per entry. Witchbeast Parade hits 3 times at 25 BP. No consecutive uses.',
 	],
 	bloodstainedsmile: [teamwork],
 	merchantofdeath: [teamwork],
@@ -169,11 +169,10 @@ const points: Record<string, string[]> = {
 	],
 	worldinashes: [
 		teamwork,
-		'Solo, each hit or burn adds one. At 3, ignite for 3 turns. With other roles, 4 points ignite for 4 turns.',
-		'All six roles grant 5 turns and restart at 1. Last Smile remains separate from Last Wish.',
+		'Solo, each hit or burn adds one. At 3, ignite for 3 turns. Last Smile remains separate from Last Wish.',
 	],
 	hellfireeclipse: [
-		'Three solo charges or four shared charges ignite The Great Fire.',
+		'Three solo charges ignite Great Fire. All six roles can ignite it once at 4 shared charges.',
 		'Solo, earn one extra charge per turn on a hit in sun. Void Mega also gets this bonus on New World.',
 	],
 	wraithprocession: [

@@ -55,10 +55,57 @@ describe('Pride IF', () => {
 			if (route.base === 'beatup') {
 				assert.equal(user.lastMoveUsed.hit, 3);
 				assert.equal(user.m.frenzy, 1);
-				assert.equal(foe.boosts.atk + foe.boosts.spa, -1);
+				assert.equal(foe.boosts.atk + foe.boosts.spa, 0);
 			}
 		});
 	}
+	for (const doubles of [false, true]) {
+		it('blocks consecutive Parade selections including after Frenzy in ' + (doubles ? 'doubles' : 'singles'), () => {
+			setup('persianalola', doubles);
+			const choose = id => battle.makeChoices('move ' + id + (doubles ? ' 1, move splash' : ''),
+				doubles ? 'move splash, move splash' : 'move splash');
+			const slot = () => user.side.activeRequest.active[0].moves[0];
+			assert.equal(slot().move, 'Witchbeast Parade');
+			choose('beatup');
+			assert(slot().disabled);
+			assert.equal(foe.boosts.atk + foe.boosts.spa, 0);
+			choose('tackle');
+			assert(!slot().disabled);
+			choose('beatup');
+			assert(slot().disabled);
+			assert.equal(foe.boosts.atk + foe.boosts.spa, -1);
+			assert.equal(user.m.frenzy, 0);
+			assert.equal(user.moveSlots[0].maxpp - user.moveSlots[0].pp, 2);
+			assert.equal(battle.log.filter(l => l.includes('|Feeding Frenzy|')).length, 1);
+		});
+	}
+	it('New World: the three-role Persian team from battle 5869 never starts shared Great Fire', () => {
+		const member = (species, ability) => ({ species, ability, moves: ['beatup', 'tackle'] });
+		battle = common.createBattle({ formatid: 'gen9newworld' }, [[
+			member('Persian-Alola', 'Witchbeast Tamer'), member('Pachirisu', 'Merchant of Death'),
+			member('Rapidash-Galar', 'False Memories'), member('Mr. Mime', 'Unconditional Love'),
+			member('Hitmontop', 'Intimidate'), member('Lokix', 'Tinted Lens'),
+		], [filler]]);
+		if (battle.requestState === 'teampreview') battle.makeChoices('team 123456', 'team 1');
+		const side = battle.p1;
+		const target = battle.p2.active[0];
+		target.hp = target.baseMaxhp = target.maxhp = 10000;
+		for (let i = 0; i < 8; i++) {
+			battle.makeChoices(i % 2 ? 'move tackle' : 'move beatup', 'move splash');
+			assert.equal(!!side.activeRequest.active[0].moves[0].disabled, i % 2 === 0);
+			assert(!side.sideConditions.greatfire);
+		}
+		assert.equal(side.smileHistory.count, 2);
+		assert.equal(battle.log.filter(line => line.includes('|Witchbeast Parade|')).length, 4);
+	});
+	it('keeps normal Beat Up repeatable and applies the two Persian stat cuts', () => {
+		assert.equal(Dex.moves.get('witchbeastparade').basePower, 25);
+		assert.deepEqual(Dex.species.get('persian').baseStats, { hp: 75, atk: 95, def: 65, spa: 110, spd: 65, spe: 115 });
+		assert.deepEqual(Dex.species.get('persianalola').baseStats, { hp: 90, atk: 70, def: 80, spa: 90, spd: 90, spe: 110 });
+		setup('persianalola', false, [filler], { ability: 'Fur Coat', base: 'beatup' });
+		battle.makeChoices('move beatup', 'move splash');
+		assert(!user.side.activeRequest.active[0].moves[0].disabled);
+	});
 	it('Heat Wave earns one charge per foe, no extra from repeated hits or allies', () => {
 		setup('chandelure', true);
 		use('heatwave');
@@ -261,8 +308,8 @@ describe('Pride IF', () => {
 			battle.actions.switchIn(user.side.pokemon[2], 1);
 			user.side.active[1].faint();
 			battle.faintMessages();
-			assert.equal(power(id), 100);
-			assert(user.side.sideConditions.greatfire.shared);
+			assert.equal(power(id), 120);
+			assert(!user.side.sideConditions.greatfire);
 			assert.equal(power('tackle'), 100);
 		});
 	}
@@ -393,7 +440,7 @@ describe('Pride IF', () => {
 			if (i > 1) battle.actions.switchIn(user.side.pokemon[i], 1);
 			user.side.active[1].faint();
 			battle.faintMessages();
-			assert.equal(power(), i >= 2 ? 110 : 120 + i * 5);
+			assert.equal(power(), Math.min(130, 120 + i * 5));
 			assert.equal(user.hp, i === 3 ? 1600 : 1000);
 		}
 	});

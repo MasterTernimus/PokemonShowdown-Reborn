@@ -12,7 +12,7 @@ type Attack = ActiveMove & {
 	obsessionHits?: Set<Pokemon>, packHits?: Set<Pokemon>, frenzyTarget?: Pokemon, frenzySpent?: boolean,
 	firstMark?: Pokemon, packStrike?: boolean, dulled?: boolean, dollCrit?: boolean,
 };
-const family = ' Fallen Smile • 2 roles share 4 Obsession. Hits and follow-ups build Great Fire (+20% damage for 4 turns).';
+const family = ' Fallen Smile • 2+ roles unlock healing and a guard. Only all 6 roles can ignite Great Fire at 4 Obsession, once per team.';
 export const PrideText = {
 	falsememories: {
 		name: 'False Memories',
@@ -48,7 +48,7 @@ export const PrideText = {
 		name: 'Witchbeast Tamer',
 		shortDesc: 'Unnerve. Deal 20% more to your quarry and take 20% less from it.',
 		desc: 'Unnerve. Deal 20% more to your quarry and take 20% less from it. ' +
-			'Hunt the first foe that survives a hit. KO it to clear drops and heal ¼ HP once per entry. Beat Up becomes Witchbeast Parade. At 2 charges, your next attack adds a 50-power Dark hit.' + family,
+			'Hunt the first foe to survive a hit. KO it to heal ¼ and clear drops once per entry. Beat Up becomes Witchbeast Parade. No consecutive uses. After 2 charges, the next attack adds a 50 BP Dark strike.' + family,
 	},
 };
 
@@ -113,7 +113,7 @@ export const PrideConditions: ConditionDataTable = {
 		onSideStart(side) {
 			const bank = smileHistory(side);
 			this.effectState.shared = !!bank.ignited;
-			this.effectState.remaining = !bank.ignited ? 3 : smileRoles(side).length === 6 ? 5 : 4;
+			this.effectState.remaining = this.effectState.shared ? 5 : 3;
 			for (const other of this.sides) if (side !== other && side.allySide !== other) interruptRevisions(other);
 			this.add('-sidestart', side, 'Great Fire', '[silent]');
 			if (this.effectState.shared) {
@@ -136,7 +136,7 @@ export const PrideConditions: ConditionDataTable = {
 			}
 			if (this.effectState.shared && smileRoles(side).includes('healer')) {
 				for (const p of side.active) {
-					if (p?.hp && role(p) && !p.ignoringAbility()) this.heal(p.baseMaxhp / 8, p, p, this.effect);
+					if (p?.hp && role(p) && !p.ignoringAbility()) this.heal(p.baseMaxhp / 16, p, p, this.effect);
 				}
 			}
 			if (!this.effectState.shared && holder.isActive && holder.hp &&
@@ -150,8 +150,8 @@ export const PrideConditions: ConditionDataTable = {
 			if (this.effectState.shared) {
 				this.effectState.shared = false;
 				const bank = smileHistory(side);
-				bank.ignited = false;
-				bank.count = smileRoles(side).length === 6 ? 1 : 0;
+				// Keep the spent flag across switches, faints and later charges.
+				bank.count = 0;
 				bank.hits = [];
 				for (const foe of this.effectState.source.foes()) {
 					if (foe.volatiles.oildelivery?.fireOil === side) foe.removeVolatile('oildelivery');
@@ -267,11 +267,13 @@ export function finishIgnition(move: Attack | null) {
 export function contribute(member: Pokemon, amount = 1) {
 	const side = member.side;
 	const bank = smileHistory(side);
-	if (side.sideConditions.greatfire || smileRoles(side).length < 2) return;
+	const roles = smileRoles(side).length;
+	if (bank.ignited || side.sideConditions.greatfire || roles < 2) return;
 	const members = side.pokemon.filter(p => p.hp && role(p));
 	if (!members.length) return;
 	const first = !bank.count;
-	bank.count = Math.min(4, (bank.count || 0) + amount);
+	// Small groups keep their opening heal and marked-foe guard.
+	bank.count = Math.min(roles === 6 ? 4 : 2, (bank.count || 0) + amount);
 	if (first) {
 		for (const p of members) {
 			if (p.isActive) member.battle.heal(p.baseMaxhp / 8, p, p, p.getAbility());
@@ -389,7 +391,8 @@ function followUp(user: Pokemon, foe: Pokemon) {
 	const side = user.side;
 	const turn = user.battle.turn;
 	const bank = smileHistory(side);
-	if (smileRoles(side).length < 2 || side.sideConditions.greatfire) return;
+	const roles = smileRoles(side).length;
+	if (bank.ignited || roles < 2 || side.sideConditions.greatfire) return;
 	const kind = role(user);
 	const hits = bank.hits = (bank.hits || []).filter(hit => hit.turn >= turn - 1);
 	const partner = hits.find(hit => hit.member !== user && hit.role !== kind && hit.foe === foe);
@@ -455,10 +458,11 @@ const sharedPerks: AbilityDataTable[ID] = {
 			if (move.wishPower) delete bank.power;
 			showSmile(holder.side);
 		}
-		chargeSmile(holder);
 		if (move.smileHits?.has(foe)) return;
 		(move.smileHits ||= new Set()).add(foe);
-		followUp(holder, foe);
+		const canFollow = smileHistory(holder.side).count !== 2 || smileRoles(holder.side).length === 6;
+		chargeSmile(holder);
+		if (canFollow) followUp(holder, foe);
 		if (role(holder) === 'smile') {
 			const crit = foe.getMoveHitData(move).crit;
 			if (crit && foe.hp && foe.status === 'brn') markHunt(holder, foe);
@@ -672,6 +676,10 @@ function refreshHunt(foe: Pokemon, leaving?: Pokemon) {
 
 const tamer: AbilityDataTable[ID] = {
 	...PrideText.witchbeasttamer, num: 33986, rating: 4, flags: {},
+	onDisableMove(holder) {
+		// The signature retains Beat Up's slot ID, even after a free Feeding Frenzy.
+		if (holder.lastMove?.id === 'beatup' && holder.lastMove.flags.cantusetwice) holder.disableMove('beatup');
+	},
 	onFaint: familyFaint,
 	onBasePower(power, holder, target, move) {
 		if (this.movehasType(move, 'Dark')) return familyPower(this, holder);

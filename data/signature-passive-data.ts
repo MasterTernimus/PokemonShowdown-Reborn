@@ -48,7 +48,7 @@ export const SignaturePassiveComponents: { [id: string]: readonly string[] } = {
 	breakingnews: ['forewarn'],
 	punchfiend: ['ironfist'],
 	kickfiend: ['striker', 'limber'],
-	spinfiend: ['technician', 'steadfast'],
+	spinfiend: ['steadfast'],
 	royalremedy: ['naturalcure', 'healer'],
 	freeflight: ['moxie'],
 	cactuschorus: ['windpower'],

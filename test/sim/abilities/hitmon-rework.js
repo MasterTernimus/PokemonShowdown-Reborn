@@ -119,13 +119,17 @@ describe('Hitmon passive and signature rework', () => {
 		assert.equal(battle.runEvent('ModifySpe', p, null, null, 1000), 1000);
 		assert.equal(battle.runEvent('ModifyAtk', p, q, move, 1000), 1000);
 	});
-	it('Spin Fiend supplies Technician and Steadfast without Vital Spirit', () => {
+	it('Spin Fiend grants confusion immunity and Steadfast without Technician or Vital Spirit', () => {
 		const [p, q] = setup('Hitmontop', 'Cyclone Rhythm');
 		assert(p.trySetStatus('slp', q));
 		p.cureStatus();
 		assert(p.addVolatile('yawn', q));
 		assert.equal(battle.runEvent('ModifyAtk', p, q, Dex.getActiveMove('machpunch'), 1000), 1000);
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('tackle'), 40), 60);
+		assert(!p.addVolatile('confusion', q));
+		assert(!p.hasAbilityOrPassive('technician'));
+		for (const id of ['tackle', 'bulletpunch', 'machpunch']) {
+			assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove(id), 40), 40);
+		}
 		battle.runEvent('Flinch', p);
 		assert.equal(p.boosts.spe, 1);
 	});
@@ -316,9 +320,9 @@ describe('Hitmon passive and signature rework', () => {
 		assert(damage.length > 0);
 		assert(damage.every(line => line.includes('Rough Skin')));
 	});
-	it('Technician checks its threshold before Cyclone Rhythm boosts the spin', () => {
+	it('Cyclone Rhythm alone boosts spin moves at any base power', () => {
 		const [p, q] = setup('Hitmontop', 'Cyclone Rhythm');
-		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('gyroball'), 60), 108);
+		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('gyroball'), 60), 72);
 		assert.equal(battle.runEvent('BasePower', p, q, Dex.getActiveMove('gyroball'), 70), 84);
 	});
 	it('reacts only for the actual redirected target', () => {
@@ -420,7 +424,7 @@ describe('Hitmon passive and signature rework', () => {
 			const [p, q] = setup('Hitmontop', 'Cyclone Rhythm', 'doubles');
 			const move = hit(p, q, id);
 			assert.equal(p.boosts.def, 1);
-			// A large relay value excludes Technician so this isolates the spin bonus.
+			// Isolate the spin bonus.
 			assert.equal(battle.runEvent('BasePower', p, q, move, 1000), 1200);
 		});
 	}

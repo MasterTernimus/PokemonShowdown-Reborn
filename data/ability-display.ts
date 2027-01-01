@@ -27,7 +27,7 @@ const AdditionalDisplayComponents: { [id: string]: string[] } = {
 	fightingfiend: ['vitalspirit', 'multiscale'],
 	kickfiend: ['striker', 'violentrush', 'limber'],
 	punchfiend: ['ironfist'],
-	spinfiend: ['technician', 'vitalspirit'],
+	spinfiend: ['steadfast'],
 	aevianoath: ['swornduty', 'dualwield', 'battlearmor'],
 	cruelshell: ['hypercutter', 'shellarmor', 'angershell'],
 	unleashedego: ['ultraego', 'levitate'],
