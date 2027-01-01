@@ -183,6 +183,50 @@ describe('Hitmon passive and signature rework', () => {
 		assert.equal(p.moveSlots[2].pp, tacklePP - 1);
 	});
 
+	for (const id of ['fishiousrend', 'boltbeak']) {
+		it('counts a landed Check Hook before ' + id + ' even with the regular action queued', () => {
+			// Hitmonchan is immune to Bolt Beak, so use a neutral holder for that case.
+			const [p, q] = setup(id === 'boltbeak' ? 'Mew' : 'Hitmonchan');
+			q.boosts.spe = 6;
+			q.setItem('airballoon');
+			Object.assign(q.moveSlots[2], { move: Dex.moves.get(id).name, id });
+			const useAttack = () => {
+				const before = p.hp;
+				battle.makeChoices('move tackle', 'move ' + id);
+				return before - p.hp;
+			};
+			counterRoll(true);
+			const start = battle.log.length;
+			const ordinary = useAttack();
+			const log = battle.log.slice(start);
+			const pop = log.findIndex(l => l.startsWith('|-enditem|p2a:') && l.includes('Air Balloon'));
+			const damage = log.findIndex(l => l.startsWith('|-damage|p1a:'));
+			assert(pop >= 0 && damage > pop && ordinary > 0, log.join('\n'));
+			assert(log.slice(damage).some(l => l.startsWith('|move|p1a:') && l.includes('|Tackle|')));
+			counterRoll(false);
+			const doubled = useAttack();
+			assert(doubled > ordinary * 1.85, ordinary + ' vs ' + doubled);
+			battle.field.setTerrain('psychicterrain', p);
+			counterRoll(true);
+			assert.equal(useAttack(), doubled);
+		});
+	}
+	it('treats both countered and chosen Sucker Punch as punches only with Check Hook', () => {
+		const [p, q] = setup();
+		counterRoll(true);
+		const seen = [];
+		battle.onEvent('BasePower', battle.format, (power, attacker, defender, move) => {
+			if (move.id === 'suckerpunch') seen.push(!!move.flags.punch);
+		});
+		hit(q, p);
+		counterRoll(false);
+		battle.makeChoices('move suckerpunch', 'move tackle');
+		p.addVolatile('gastroacid');
+		battle.makeChoices('move suckerpunch', 'move tackle');
+		assert.deepEqual(seen, [true, true, false]);
+		assert(!Dex.moves.get('suckerpunch').flags.punch);
+	});
+
 	it('requires Sucker Punch in a current moveslot', () => {
 		const [p, q] = setup();
 		p.moveSlots = p.moveSlots.filter(s => s.id !== 'suckerpunch');

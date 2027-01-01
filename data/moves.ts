@@ -2021,7 +2021,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 80,
 		basePowerCallback(pokemon, target, move) {
-			if (target.newlySwitched || this.queue.willMove(target)) {
+			if (target.m.checkHookTurn !== this.turn && (target.newlySwitched || this.queue.willMove(target))) {
 				this.debug('Bolt Beak damage boost');
 				return move.basePower * 2;
 			}
@@ -6421,7 +6421,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		accuracy: 100,
 		basePower: 80,
 		basePowerCallback(pokemon, target, move) {
-			if (target.newlySwitched || this.queue.willMove(target)) {
+			if (target.m.checkHookTurn !== this.turn && (target.newlySwitched || this.queue.willMove(target))) {
 				this.debug('Fishious Rend damage boost');
 				return move.basePower * 2;
 			}
@@ -21801,6 +21801,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 5,
 		priority: 1,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
+		onModifyMove(move, source) {
+			if (source.hasAbilityOrPassive('checkhook')) move.flags.punch = 1;
+		},
 		onTry(source, target) {
 			const action = this.queue.willMove(target);
 			const move = action?.choice === 'move' ? action.move : null;

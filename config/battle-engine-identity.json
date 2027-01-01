@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "cab944acdc87d739bdb005f19566aae4896a6e20b6b79dd66b11746487fb202f",
-  "packageManifestSHA256": "928461c84dd66bef0d0bab9218da417f72da2b795106b2508d57f080ca5675b0",
-  "mechanicsSHA256": "6f562e1dbf36689e7dee4622e5f8c7d2bf3135d83de75a7ee3ac88c729015e83",
+  "packageEngineRevision": "1071dfb4d84a351699d9c007330debcfdcc2516c5d8ee4d85068305fc4ffbdb9",
+  "packageManifestSHA256": "cde23afcd6289e1f73abf38faeb47463cb5cd4b0aa75869a90c90f741b85361a",
+  "mechanicsSHA256": "216b0ea8c60709554abe56c0309edb712dd75ac83b654bc85ce4a39847563b2d",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -439,7 +439,7 @@
     },
     {
       "file": "dist/data/hitmon-rework.js",
-      "sha256": "8a836a3879890ebbe492702a0bd0b5f536635b5a258713c20080a112d3cfbc88"
+      "sha256": "3df05191b3751f8d5cbcd0c36f8a3a6f5e9c30eb9861c1b51b495ae534108839"
     },
     {
       "file": "dist/data/hoenn-mastery.js",
@@ -791,7 +791,7 @@
     },
     {
       "file": "dist/data/moves.js",
-      "sha256": "1f299ff2f05f447669a8bae64ed1ffb97ae932d53eb54486386ecd18ab10f948"
+      "sha256": "d045e379fb6a78a131d197829fa2a95608f9faceb8380934d8386e770a50d283"
     },
     {
       "file": "dist/data/natdex-gen8-gen9-learnsets.js",

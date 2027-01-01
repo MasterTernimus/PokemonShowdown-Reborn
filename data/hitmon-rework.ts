@@ -24,8 +24,8 @@ export const HitmonDescriptions = {
 		desc: 'Moves with effective power of 60 or less gain 50% power (80 or less on Factory Field). Flinching raises Speed by 1; entering Electric Terrain also raises Speed by 1.',
 	},
 	checkhook: {
-		shortDesc: 'Unseen Fist; 50% pre-hit Sucker Punch counter if known, at double PP.',
-		desc: 'Contact moves pierce protection at 1/4 damage, except Max Guard; punches have 1.4x power. Before an opposing damaging attack hits, has a fixed 50% chance to counter with Sucker Punch if it is in the moveset. Costs double its usual PP, including Pressure, and requires the full cost. Uses no normal action. Rolls once per attack; Serene Grace does not affect the chance. Priority blockers apply; counters cannot chain. A KO stops the incoming attack.',
+		shortDesc: 'Unseen Fist. Sucker Punch counts as a punch and can counter before a hit (50%, double PP).',
+		desc: 'Contact moves pierce protection at 1/4 damage, except Max Guard; punches, including Sucker Punch, have 1.4x power. Before an opposing damaging attack hits, has a fixed 50% chance to counter with Sucker Punch if it is in the moveset. Costs double its usual PP, including Pressure, and requires the full cost. A successful counter counts as moving first against Fishious Rend and Bolt Beak. You still take your normal action. Rolls once per attack; Serene Grace does not affect the chance. Priority blockers apply; counters cannot chain. A KO stops the incoming attack.',
 	},
 	springheel: {
 		shortDesc: 'Unseen Fist; kicks ignore positive defensive stages and cause no crash damage.',
@@ -126,10 +126,12 @@ export function installHitmonRework(abilities: AbilityDataTable) {
 		try {
 			// Called moves otherwise inherit the parent move's priority and Prankster marker.
 			this.activeMove = null;
-			this.actions.useMove(counter, target, {
+			const landed = this.actions.useMove(counter, target, {
 				target: source,
 				sourceEffect: this.dex.abilities.get('checkhook'),
 			});
+			// The regular move is still queued, even though the counter already acted.
+			if (landed) target.m.checkHookTurn = this.turn;
 		} finally {
 			this.activeMove = saved.move;
 			this.activePokemon = saved.pokemon;
