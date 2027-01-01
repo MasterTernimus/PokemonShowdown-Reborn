@@ -26,6 +26,7 @@ for (const [id, , title] of megaMeters) {
 }
 for (const [id, name] of Object.entries({
 	...meterNames,
+	rebootsecondcharge: 'Reboot Second Charge',
 	limitlessphysical: 'Limitless Physical', limitlessspecial: 'Limitless Special',
 	infinityready: 'Infinity Ready', limitlessready: 'Limitless Ready',
 	shrineslice: 'Shrine Slice', shrineother: 'Shrine Other', shrineready: 'Shrine Ready',

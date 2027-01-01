@@ -30,6 +30,24 @@ describe('Mega Pressure cycles', () => {
 		assert.equal(battle.field.weatherState.duration, 5);
 		assert(!user.side.sideConditions.auroraveil);
 	});
+	it('Reboot earns one charge per damaged foe, even with spread and repeated hits', () => {
+		setup('Glimmora-Aevian-Mega', 'Adaptive Core', 'swift', true);
+		hit('splash');
+		assert(!user.volatiles.rebootcharge);
+		hit('swift');
+		assert(user.volatiles.rebootsecondcharge && !user.volatiles.rebootready);
+		hit('tackle');
+		assert(user.volatiles.rebootready && !user.volatiles.rebootsecondcharge);
+	});
+	it('Reboot banks a single charge from a multi-hit attack and cannot rearm early', () => {
+		setup('Glimmora-Aevian-Mega', 'Adaptive Core', 'doublehit');
+		hit('doublehit');
+		assert(user.volatiles.rebootcharge && !user.volatiles.rebootsecondcharge);
+		battle.makeChoices('switch 2', 'move 1');
+		assert.equal(user.getSwitchRequestData().bankedPressure, 1);
+		battle.makeChoices('switch 2', 'move 1');
+		assert(user.volatiles.rebootcharge && !user.volatiles.laserfocus && !user.volatiles.lockon);
+	});
 	const attacks = {
 		dawnherald: 'bugbite', goldentalons: 'steelwing',
 		sunsovereign: 'airslash', siegelauncher: 'waterpulse', toxicbloom: 'vinewhip',
@@ -95,12 +113,21 @@ describe('Mega Pressure cycles', () => {
 				assert(!user.volatiles[charge]);
 				return;
 			}
-			assert(user.volatiles[ready]);
 			if (id === 'adaptivecore') {
+				assert(user.volatiles.rebootsecondcharge && !user.volatiles[ready]);
+				battle.makeChoices('switch 2', 'move 1');
+				assert.equal(user.getSwitchRequestData().bankedPressure, 2);
+				assert.equal(user.getSwitchRequestData().bankedPressureMax, 3);
+				assert.equal(user.getSwitchRequestData(true).bankedPressure, undefined);
+				battle.makeChoices('switch 2', 'move 1');
+				assert(!user.volatiles.lockon && !user.volatiles.laserfocus);
+				assert(user.volatiles.rebootsecondcharge);
+				hit(move);
+				assert(user.volatiles[ready] && !user.volatiles.rebootsecondcharge);
 				hit(move);
 				assert(user.volatiles[ready]);
 				battle.makeChoices('switch 2', 'move 1');
-				assert.equal(user.getSwitchRequestData().bankedPressure, 2);
+				assert.equal(user.getSwitchRequestData().bankedPressure, 3);
 				battle.makeChoices('switch 2', 'move 1');
 				assert(user.volatiles.lockon && user.volatiles.laserfocus);
 				assert(!user.volatiles[ready]);
@@ -109,6 +136,7 @@ describe('Mega Pressure cycles', () => {
 				assert(!user.volatiles.lockon && !user.volatiles.laserfocus);
 				return;
 			}
+			assert(user.volatiles[ready]);
 			const hp = user.hp;
 			if (id === 'sunsovereign') user.side.addSideCondition('stealthrock', foe);
 			if (id === 'siegelauncher') {

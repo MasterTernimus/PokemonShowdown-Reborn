@@ -1605,6 +1605,10 @@ export class Pokemon {
 				this.m.bankedCaldera || this.m.razorcurrentBanked || this.m.heavenlychorusBanked;
 			const pressure = this.m.bankedPlasma || this.m.delphoxHexPressure || (bank ? (bank.endsWith('ready') ? 2 : 1) : 0);
 			if (pressure === 1 || pressure === 2) entry.bankedPressure = pressure;
+			if (bank === 'rebootcharge' || bank === 'rebootsecondcharge' || bank === 'rebootready') {
+				entry.bankedPressure = bank === 'rebootready' ? 3 : bank === 'rebootsecondcharge' ? 2 : 1;
+				entry.bankedPressureMax = 3;
+			}
 			if (this.ability === 'hellfireeclipse' && !this.m.greatFireUsed && this.m.obsession) {
 				entry.bankedPressure = this.m.obsession;
 				entry.bankedPressureMax = 3;

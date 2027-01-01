@@ -73,7 +73,7 @@ export const megaMeters = [
 	['helios', 'gyaradosaevianmega', 'Sunflare', 'Fire or Dragon',
 		'Sun fills both charges. Burn the foe and heal 1/8 HP in sun, otherwise start sun.'],
 	['adaptivecore', 'glimmoraaevianmega', 'Reboot', 'Any damaging',
-		'Two attacks rearm Download’s Laser Focus and Defragment’s Lock-On for the next entry.'],
+		'Three charges rearm Laser Focus and Lock-On on the next switch-in.'],
 	['dunecarver', 'garchompmega', 'Fault Line', 'Ground, Dragon or slicing',
 		'Remove screens, lower Defense by one stage and heal 1/8 HP.'],
 ] as const;
@@ -300,14 +300,14 @@ function payoff(battle: Battle, id: Meter, holder: Pokemon, foe: Pokemon) {
 
 export function installMegaMeters(
 	abilities: AbilityDataTable,
-	bank: (ability: AbilityDataTable[ID], charge: string, ready: string) => void,
+	bank: (ability: AbilityDataTable[ID], charge: string, ready: string, alternate?: string) => void,
 ) {
 	for (const [id, species, title, types, reward] of megaMeters) {
 		const ability = abilities[id];
 		const prefix = title.toLowerCase().replace(/ /g, '');
 		const charge = prefix + 'charge', ready = prefix + 'ready';
 		if (ability.shortDesc) addMeterText(ability, id, title, types, reward);
-		bank(ability, charge, ready);
+		bank(ability, charge, ready, id === 'adaptivecore' ? 'rebootsecondcharge' : undefined);
 		if (id === 'adaptivecore') {
 			// Only a real switch-out banks the ready marker. Suppression ending cannot rearm the perks.
 			const start = ability.onStart!;
@@ -361,7 +361,13 @@ export function installMegaMeters(
 			delete move.pressureVictims;
 			const foe = foes.find(p => p.hp && p.isActive) || foes[0];
 			const charged = !!holder.volatiles[ready];
-			if (id === 'adaptivecore' && charged) return;
+			if (id === 'adaptivecore') {
+				if (charged) return;
+				const prior = holder.removeVolatile('rebootsecondcharge') ? 2 : holder.removeVolatile(charge) ? 1 : 0;
+				const total = prior + foes.length;
+				holder.addVolatile(total >= 3 ? ready : total === 2 ? 'rebootsecondcharge' : charge);
+				return;
+			}
 			if (charged || (id === 'woolyconductor' && holder.volatiles[charge])) {
 				if (payoff(this, id, holder, foe)) {
 					holder.removeVolatile(charged ? ready : charge);
@@ -376,7 +382,7 @@ export function installMegaMeters(
 			}
 			if (!partial && id === 'crushingvenom') {
 				holder.addVolatile('pincerguard');
-			} else if (!partial && id !== 'adaptivecore' && id !== 'unleashedego') {
+			} else if (!partial && id !== 'unleashedego') {
 				this.heal(holder.baseMaxhp / 16, holder, holder, this.effect);
 			}
 			if (id === 'woolyconductor' && foes.length >= 2) {
@@ -423,15 +429,14 @@ const meterSummaries: Record<Meter, string> = {
 	stormcalling: 'Drizzle + Liquid Voice. Water or Grass hits build to summon rain or heal active allies in rain.',
 	desertshell: 'Skill Link + Sand Stream. Ground or Bug hits charge sand or a 3-turn Reflect and heal in sand.',
 	helios: 'Summons sun and ignores abilities. Fire or Dragon hits charge sun or a burn and heal in sun.',
-	adaptivecore: 'Download + Defragment. Two damaging hits rearm Laser Focus and Lock-On for the next entry.',
+	adaptivecore: 'Download + Defragment. Reboot at 3 charges restores Laser Focus and Lock-On on re-entry.',
 	dunecarver: 'Takes 20% less physical damage. Slices clear hazards. Fault Line breaks screens and heals 1/8 HP.',
 };
 
 export function addMeterText(
 	entry: { desc?: string, shortDesc?: string }, id: Meter, title: string, types: string, reward: string,
 ) {
-	const twoHits = id === 'woolyconductor' || id === 'adaptivecore';
-	const description = twoHits ? reward :
+	const description = id === 'woolyconductor' || id === 'adaptivecore' ? reward :
 		(id === 'crushingvenom' ? 'First charge cuts the next attack by 25%. ' :
 		id === 'perfectform' ? 'The first heals 1/16 HP and clears Attack drops. ' :
 		id === 'unleashedego' ? '' : 'The first heals 1/16 HP. ') +
@@ -439,8 +444,10 @@ export function addMeterText(
 	const signature = Object.values(PressureSignatures).find(route => route.ability === id);
 	const extra = id === 'crushingvenom' ? ' Bug attacks also get STAB.' :
 		defensiveMeters.has(id) ? ' Surviving a direct enemy attack also adds one charge.' : '';
-	entry.desc = (entry.desc || entry.shortDesc || '') + extra + ' ' + title + ' Pressure: ' + types +
-		' attacks build once per foe damaged per move. Switching banks progress. ' + description;
+	const rule = id === 'adaptivecore' ? 'Gain 1 charge per foe damaged per move.' :
+		types + ' attacks build once per foe damaged per move.';
+	entry.desc = (entry.desc || entry.shortDesc || '') + extra + ' ' + title + ' Pressure: ' + rule +
+		' Switching banks progress. ' + description;
 	if (id === 'abysssniper') {
 		entry.desc += ' Kingdra turns Snipe Shot into Abyss Shot. Vaporeon turns Water Pulse into Abyss Pulse.';
 	} else if (signature) entry.desc += ' Signature move: ' + signature.name + '.';

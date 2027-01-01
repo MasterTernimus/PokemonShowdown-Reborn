@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "bf23b19cfb7af0c9d344186e64eceec3730c4535e94d8d8aacc0ad494e519de3",
-  "packageManifestSHA256": "43d191145866f78b016061688a25d36fea3b44cb2218397ac2cd3c1e39a1f3d6",
-  "mechanicsSHA256": "a29611304ffaecfcd55350d366e64cb39a612f2139515563e60c7d9756101960",
+  "packageEngineRevision": "d2d025b6768dd83e79f69271c4afd0a8464d57285ee4d022dad1f4feee569a81",
+  "packageManifestSHA256": "2463e13f62f2a8cbce1a51b1b8c7fd14300f75424b83a9e02496656b256d04a2",
+  "mechanicsSHA256": "6de5818fe13ca833d7ed183d5d54af9bd40470e94f1b18edaff7076ca750addf",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -571,7 +571,7 @@
     },
     {
       "file": "dist/data/mega-charge-perks.js",
-      "sha256": "a419d39fee22f54b4d6b9010b2332b795bcc3cb445e7f22db682da8b3303bf75"
+      "sha256": "d28bf602a3ed770894363c7fe6498d87451f66b212810f6ae6999de9f4310eba"
     },
     {
       "file": "dist/data/mega-hydreigon.js",
@@ -579,7 +579,7 @@
     },
     {
       "file": "dist/data/mega-meters.js",
-      "sha256": "1db3409d28b4771b5a35a105440df997e6049a85305d4a1890dcda318224abdb"
+      "sha256": "4f69fca3a4d95132f49a20fa096c4ec81f44d49776582b8a36d688bc7d6932ae"
     },
     {
       "file": "dist/data/mega-passive-abilities.js",
@@ -1487,7 +1487,7 @@
     },
     {
       "file": "dist/sim/pokemon.js",
-      "sha256": "19e5ce34dea813a262e8ace6dcbf8712dc0c368f8c68e41a8b7cfb48a6842b83"
+      "sha256": "dec7a21eae45e17e5bba56d7bfc8d9ea0226e58e4c6603b60f55fb3a572e389a"
     },
     {
       "file": "dist/sim/prng.js",
