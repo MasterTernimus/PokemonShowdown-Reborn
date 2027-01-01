@@ -47,12 +47,13 @@ describe('Eternal Flower Pulse weakness', () => {
 			target.species = Dex.species.get('Mew');
 			assert.equal(b.runEvent('ModifyDamage', p, target, move, 100), 100);
 		});
-		it(ability + ' bypasses Levitate in an actual attack', () => {
+		it(ability + ' respects Levitate in an actual attack', () => {
 			setup();
 			const target = b.p2.active[0],
 				hp = target.hp;
 			b.makeChoices('move earthquake', 'move splash');
-			assert(target.hp < hp);
+			assert.equal(target.hp, hp);
+			assert(b.log.some(line => line.includes('|-immune|') && line.includes('Levitate')));
 		});
 	}
 });
