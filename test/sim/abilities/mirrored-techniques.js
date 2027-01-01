@@ -100,12 +100,24 @@ describe('Mirrored techniques and Mega Pressure', () => {
 		assert.equal(hit('watergun', q, p, { damage: 40 }), 40);
 		q.side.addSideCondition('reflect', q);
 		q.setBoost({ def: 4 });
-		assert(Math.abs(hit('tackle') - ordinary * 1.5) <= 1);
+		assert(Math.abs(hit('tackle') - ordinary * 1.3) <= 1);
 		assert(!p.volatiles.limitlessready && !p.volatiles.limitlessphysical);
 		hit('watergun');
 		hit('tackle');
 		assert.equal(hit('watergun', q, p, { damage: 40 }), 20);
 	});
+	for (const [ability, species] of [
+		['Limitless', 'Claydol'], ['Insight', 'Lucario-Mega'], ['Cold Logic', 'Metagross-Mega'],
+	]) {
+		it(ability + ' boosts the charged hit by 30% in doubles', () => {
+			start(ability, species, true);
+			const regular = hit('watergun');
+			hit('tackle');
+			assert(p.volatiles.infinityready);
+			assert(Math.abs(hit('watergun') - regular * 1.3) <= 2);
+			assert(!p.volatiles.infinityready);
+		});
+	}
 	for (const first of ['slash', 'tackle']) {
 		it('charges Shrine starting with ' + first + ' and pierces Substitute only on release', () => {
 			start('Malevolent Shrine');

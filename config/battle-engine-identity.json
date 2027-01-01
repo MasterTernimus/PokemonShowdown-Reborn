@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "algorithm": "sha256-json-canonical-runtime-files-v1",
-  "packageEngineRevision": "e662af0932f1ad734d9c6a418b7ba90e3790f6ce7ca79834e558d364554bf883",
-  "packageManifestSHA256": "c58774b7500f0475c55a51fd45a3b341f833b491bbe9f65f21415b6a83fecc35",
-  "mechanicsSHA256": "d9a437172ab46281f6feead98fbf0173dbc738e2fe970edadb5e0f4b0cd00dd0",
+  "packageEngineRevision": "bf23b19cfb7af0c9d344186e64eceec3730c4535e94d8d8aacc0ad494e519de3",
+  "packageManifestSHA256": "43d191145866f78b016061688a25d36fea3b44cb2218397ac2cd3c1e39a1f3d6",
+  "mechanicsSHA256": "a29611304ffaecfcd55350d366e64cb39a612f2139515563e60c7d9756101960",
   "files": [
     {
       "file": "dist/config/formats.js",
@@ -207,7 +207,7 @@
     },
     {
       "file": "dist/data/combat-sequences.js",
-      "sha256": "311aa779ad2fef300d8db938d8a2fb752bd41aa83d2bf3c8ce29c7ee21692228"
+      "sha256": "0000f6d4998e78f9c4e3e442acf6a41e3af0b3bb7342b80f653f85223cd9cc7d"
     },
     {
       "file": "dist/data/concise-ability-descriptions.js",
@@ -643,7 +643,7 @@
     },
     {
       "file": "dist/data/mirrored-techniques.js",
-      "sha256": "44b4c62ccab81dfd5a1498f70fdb7a5a6c9815ec6320365887f62bb709c0368f"
+      "sha256": "bb3183d4a1b314edd9f3464dcc8c1f84b65db1635d85d3335e5853bb05676e5f"
     },
     {
       "file": "dist/data/mods/gen7/abilities.js",

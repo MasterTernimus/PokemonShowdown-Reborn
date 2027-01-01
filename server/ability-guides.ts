@@ -69,7 +69,7 @@ const summaries: Record<string, string> = {
 	ultrainstinct: 'Takes 30% less from the first attack each turn. Hitting first can add 20% power.',
 	convergence: 'Land one physical and one special hit to charge a 1.5× attack that pierces defenses.',
 	cursedcollection: 'Cursed Body. Collect four curses for Maximum Uzumaki. At two, take 15% less damage.',
-	limitless: 'Charge with physical and special hits to halve one incoming attack and strike at 1.5×.',
+	limitless: 'Charge with physical and special hits to halve one incoming attack and strike at 1.3×.',
 	skyfold: 'Cuts a ranged hit by 40%. Your next attack bypasses screens and defensive boosts.',
 	relentlesshunt: 'Attacks up to 60 BP gain +1 priority. The limit is 70 BP on Cold Eclipse.',
 	berserk: 'At half HP, +1 to both offenses. Dragon’s Den gives +1 on entry and +2 at half to the higher.',
@@ -104,7 +104,7 @@ export const abilityIndicators: Record<string, string> = {
 	coldlogic: 'Mega Metagross shows a light ∞ while charging and a filled ∞ when ready. Hover to check the shield.',
 	insight: '∞ appears when Limitless is ready. Hover to check whether the shield is still active.',
 	cursedcollection: 'Curses 0/4 → Uzumaki. With both partners ready, choose one joint finisher.',
-	limitless: 'A filled ∞ means the 1.5× attack is ready. Hover to check the shield. Mega Metagross also shows a light ∞ while charging.',
+	limitless: 'A filled ∞ means the 1.3× attack is ready. Hover to check the shield. Mega Metagross also shows a light ∞ while charging.',
 };
 
 for (const id of [

@@ -23,9 +23,9 @@ export function limitlessText(id: keyof typeof limitlessSummaries, original: str
 export const mirroredText = {
 	limitless: {
 		name: 'Limitless',
-		shortDesc: 'Convergence. At full charge, halves one incoming attack before releasing the 1.5× hit.',
-		desc: 'Keen Eye. Land a physical and a special hit in either order. Your next hit deals 1.5× damage and ignores resistances, screens and positive defensive stages. Misses, blocks and switching preserve charges. ' +
-			'At full charge, Infinity halves one attack. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. The first loss of a collector fully charges you, cures status and restores 1/4 HP.',
+		shortDesc: 'Convergence. At full charge, halves one incoming attack before releasing the 1.3× hit.',
+		desc: 'Keen Eye. Land a physical and a special hit in either order. Your next hit deals 1.3× damage and ignores resistances, screens and positive defensive stages. Misses, blocks and switching preserve charges. ' +
+			'At full charge, Infinity halves one attack. With Cursed Collection it blocks 60% and can cover a lethal hit on that ally. Both full unlock one shared finisher. Hollow Purple deals 1.75× instead. The first loss of a collector fully charges you, cures status and restores 1/4 HP.',
 	},
 	malevolentshrine: {
 		name: 'Malevolent Shrine',
@@ -35,7 +35,7 @@ export const mirroredText = {
 };
 
 type TechniqueMove = ActiveMove & {
-	convergenceAttack?: boolean, infinityTargets?: Pokemon[],
+	convergenceAttack?: boolean, purple?: boolean, infinityTargets?: Pokemon[],
 	shrineAttack?: boolean, shrineCharged?: boolean,
 };
 
@@ -92,6 +92,9 @@ export function installMirroredTechniques(abilities: AbilityDataTable) {
 		onModifyMove(move: TechniqueMove, holder, target) {
 			base.onModifyMove!.call(this, move, holder, target);
 			if (move.convergenceAttack) prepareInfinity(holder, move);
+		},
+		onModifyDamage(damage, source, target, move: TechniqueMove) {
+			if (move.convergenceAttack) return this.chainModify(move.purple ? 1.75 : 1.3);
 		},
 		onDamage(damage, holder, attacker, effect) {
 			if (!damage || !attacker || holder.isAlly(attacker) ||

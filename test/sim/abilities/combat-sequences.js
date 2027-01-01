@@ -265,11 +265,13 @@ describe('Convergence, Misaligned Stars and Frame Perfect', () => {
 		assert(!p.m.convergence.Special);
 	});
 	for (const ability of ['Insight', 'Cold Logic'])
-		it('composes Convergence once in ' + ability, () => {
+		it('applies the Limitless charge once in ' + ability, () => {
 			const [p, foe] = start(ability);
 			charged(p);
 			const move = prepare(p, 'watergun');
-			assert.equal(battle.runEvent('ModifyDamage', p, foe, move, 100), 150);
+			assert.equal(battle.runEvent('ModifyDamage', p, foe, move, 100), 130);
+			move.purple = true;
+			assert.equal(battle.runEvent('ModifyDamage', p, foe, move, 100), 175);
 			assert(p.hasAbility('keeneye'));
 			assert(p.hasAbility('convergence'));
 			if (ability === 'Insight') {

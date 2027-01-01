@@ -13,7 +13,7 @@ function sequence(pokemon: Pokemon, key: string) {
 	return pokemon.m[key];
 }
 type SequenceMove = ActiveMove & {
-	purple?: boolean, convergenceAttack?: boolean, convergencePrepared?: boolean, convergenceCharged?: boolean,
+	convergenceAttack?: boolean, convergencePrepared?: boolean, convergenceCharged?: boolean,
 	framePrepared?: boolean, frameMomentum?: number, frameHits?: string[], frameFaster?: boolean,
 	frameTarget?: Pokemon,
 };
@@ -129,7 +129,7 @@ export function installCombatSequences(
 		};
 	};
 	abilities.convergence.onModifyDamage = function (damage, source, target, move: SequenceMove) {
-		if (move.convergenceAttack) return this.chainModify(move.purple ? 1.75 : 1.5);
+		if (move.convergenceAttack) return this.chainModify(1.5);
 	};
 	abilities.convergence.onSourceAfterDamageApplied = gainCharge;
 	abilities.convergence.onSourceAfterSubDamage = gainCharge;
