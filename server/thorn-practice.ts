@@ -34,7 +34,8 @@ export class ThornPractice {
 		const bot = b.playerTable.infellible || b.playerTable.aoleaf;
 		const human = b.players.find(p => p !== bot);
 		if (!bot || !['infellible', 'aoleaf'].includes(bot.id) || !bot.getUser()?.registered || !human?.id ||
-			['fellnao', 'silentledger', 'aoleaf', 'infellible'].includes(human.id)) return;
+			['aoleaf', 'infellible'].includes(human.id) ||
+			(bot.id === 'aoleaf' && ['fellnao', 'silentledger'].includes(human.id))) return;
 		if (this.bot && (bot.slot !== this.bot || human.id !== this.player)) return;
 		return { bot, human };
 	}
@@ -62,6 +63,13 @@ export class ThornPractice {
 		const pair = this.seats(b);
 		if (!pair) return;
 		if (request.teamPreview) {
+			// A verified Infellible match requires reads from turn one. No extra socket round trip.
+			if (p === pair.bot && p.id === 'infellible' && !this.bot &&
+				b.options.engineGuardIntent?.lease.thornPracticeVersion === 1) {
+				this.chance = 1;
+				this.bot = p.slot;
+				this.player = pair.human.id;
+			}
 			if (p === pair.bot) request[p.id === 'infellible' ? 'thornAvailable' : 'leafAvailable'] = true;
 			return;
 		}

@@ -38,7 +38,7 @@ import {
 let workerSnapshot: EngineSnapshot | null = null;
 const workerIdentities = new WeakMap<
 	ProcessManager.StreamProcessWrapper,
-	Readonly<EngineIdentity> | null
+	Readonly<EngineIdentity & { thornPracticeVersion?: number }> | null
 >();
 const streamWorkers = new WeakMap<
 	Streams.ObjectReadWriteStream<string>,
@@ -1949,7 +1949,10 @@ function simulatorPoolScope() {
 		)
 	)
 		return { identity: null };
-	return { identity: { ...identity, generation: battleEngineGeneration() } };
+	return {
+		identity: { ...identity, generation: battleEngineGeneration() },
+		thornPracticeVersion: identities.every(worker => worker?.thornPracticeVersion === 1) ? 1 : undefined,
+	};
 }
 export const PM = new GuardedSimulatorProcessManager(
 	'sim',
@@ -2003,7 +2006,7 @@ if (!PM.isParentProcess) {
 			FS.ROOT_PATH,
 			path.join(FS.ROOT_PATH, 'config/battle-engine-identity.json'),
 		);
-		process.send?.('CALLBACK\nENGINE\n' + JSON.stringify(workerSnapshot.identity));
+		process.send?.('CALLBACK\nENGINE\n' + JSON.stringify({ ...workerSnapshot.identity, thornPracticeVersion: 1 }));
 	} catch {
 		workerSnapshot = null;
 		process.send?.('CALLBACK\nENGINE\nnull');

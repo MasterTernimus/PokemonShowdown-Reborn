@@ -513,6 +513,18 @@ class Ladder extends LadderStore {
 			return undefined;
 		}
 		const format = Dex.formats.get(formatid);
+		const thorn = readies.find(ready => ready.userid === 'infellible');
+		if (thorn) {
+			const rules = Dex.formats.getRuleTable(format);
+			const intent = thorn.engineGuardIntent;
+			if (!intent || intent.lease.thornPracticeVersion !== 1 || intent.connection.user !== Users.get('infellible') ||
+				players.length !== 2 || readies.some(ready => ready.challengeType !== 'challenge' || ready.userid === 'aoleaf') ||
+				minRating || !['singles', 'doubles'].includes(format.gameType) || rules.valueRules.has('bestof') ||
+				(!rules.has('teampreview') && !rules.has('teamtypepreview'))) {
+				for (const { user } of players) user.popup('Infellible is unavailable for this practice battle.');
+				return undefined;
+			}
+		}
 		const delayedStart = format.playerCount > players.length ? 'multi' : false;
 		return Rooms.createBattle({
 			format: formatid,
@@ -520,7 +532,7 @@ class Ladder extends LadderStore {
 			rated: minRating,
 			challengeType: readies[0].challengeType,
 			challengeOptions: readies[0].challengeOptions,
-			engineGuardIntent: guarded[0],
+			engineGuardIntent: thorn?.engineGuardIntent || guarded[0],
 			delayedStart,
 		});
 	}

@@ -68,6 +68,28 @@ describe('Pending verified battles', () => {
 			'./ladders-challenges': { ...require(root + '/dist/server/ladders-challenges'), challenges: { remove: () => true } } }).Ladders;
 		sandbox.Ladders = ladders;
 	});
+	it('starts only verified Thorn practice and checks again after team validation', () => {
+		const thorn = user('infellible'), fell = user('fellnao');
+		thorn.registered = true;
+		let version = 1;
+		guard.configureBattleEngineGuard({ pool: () => ({ identity, thornPracticeVersion: version }), room: () => ({ identity: null }) });
+		const rules = new Set(['teampreview']);
+		rules.valueRules = new Map();
+		sandbox.Dex.formats.get = () => ({ playerCount: 2, gameType: 'singles' });
+		sandbox.Dex.formats.getRuleTable = () => rules;
+		const challenger = ready(fell), bot = ready(thorn, pending(connection(thorn)));
+		challenger.rating = bot.rating = 0;
+		assert(ladders.match([challenger, bot]));
+		assert.equal(created[0].engineGuardIntent, bot.engineGuardIntent);
+		assert(!ladders.match([challenger, { ...bot, engineGuardIntent: undefined }]));
+		assert(!ladders.match([challenger, { ...bot, challengeType: 'challengeofficial' }]));
+		rules.clear();
+		assert(!ladders.match([challenger, bot]));
+		rules.add('teampreview');
+		version = undefined;
+		assert(!ladders.match([challenger, bot]));
+		assert.equal(created.length, 1);
+	});
 	it('allows human challenge acceptance after fifteen seconds without renewing the command lease', async () => {
 		const leaf = user('leaf'), human = user('human'), c = connection(leaf);
 		const outgoing = ready(leaf, pending(c));

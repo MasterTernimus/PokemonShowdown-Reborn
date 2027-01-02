@@ -5,6 +5,7 @@ import { ENGINE_ALGORITHM, type EngineIdentity } from './battle-engine-snapshot'
 export type GuardIdentity = EngineIdentity;
 export interface GuardScope {
 	identity: Readonly<GuardIdentity> | null;
+	thornPracticeVersion?: number;
 	rqid?: number;
 	requestToken?: string;
 	slot?: string;
@@ -80,6 +81,9 @@ function verifyIntent(intent: BattleEngineIntent, consume = false): GuardScope {
 		session.epoch !== intent.epoch || lease.epoch !== session.epoch || lease.expires < Date.now() || lockdown())
 		throw failure();
 	const actual = scopeFor(intent.connection, intent.scope);
+	if (!intent.scope && session.user.id === 'infellible' &&
+		(!session.user.registered || lease.thornPracticeVersion !== 1 || actual.thornPracticeVersion !== 1))
+		throw failure('Practice support is unavailable.');
 	if (!actual.identity || !lease.identity || actual.identity.algorithm !== lease.identity.algorithm ||
 		actual.identity.mechanicsSHA256 !== lease.identity.mechanicsSHA256 ||
 		actual.identity.generation !== lease.identity.generation ||
@@ -170,6 +174,8 @@ export function battleEngineQuery(connection: Connection, text: string, trustabl
 	return {
 		...reply, mechanicsSHA256: actual.identity.mechanicsSHA256,
 		generation: actual.identity.generation, commandGateEnforced: true,
+		...(!request.roomId && connection.user.id === 'infellible' && connection.user.registered &&
+			actual.thornPracticeVersion === 1 ? { thornPracticeVersion: 1 } : {}),
 	};
 }
 const globalCommands = new Set(['challenge', 'chall', 'accept', 'search']);

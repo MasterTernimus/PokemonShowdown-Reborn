@@ -34,6 +34,27 @@ describe('Connection battle-engine guard', () => {
 		context = { connection, user, room: { roomid: 'battle-test-1' } };
 		guard.configureBattleEngineGuard({ pool: () => ({ identity }), room: () => scope, lockdown: () => false });
 	});
+	it('requires a live practice worker pool on Infellible verification and dispatch', () => {
+		connection.user.id = 'infellible';
+		connection.user.registered = true;
+		let version;
+		guard.configureBattleEngineGuard({ pool: () => ({ identity, thornPracticeVersion: version }), room: () => scope });
+		assert(!query().thornPracticeVersion);
+		assert(!run('challenge'));
+		version = 1;
+		assert.equal(query().thornPracticeVersion, 1);
+		version = undefined;
+		assert(!run('challenge'));
+		version = 1;
+		query();
+		assert(run('challenge'));
+		connection.user.registered = false;
+		assert(!query().thornPracticeVersion);
+		assert(!run('accept'));
+		connection.user.id = 'aoleaf';
+		assert(!query().thornPracticeVersion);
+		assert(run('challenge'));
+	});
 	it('preserves human commands until valid opt-in and retains failed opt-in', () => {
 		guard.battleEngineQuery(connection, '{', true);
 		assert(run('choose'));

@@ -6,17 +6,18 @@ const { RoomBattle, RoomBattleStream, RoomBattleTimer } = require('../../dist/se
 describe('Thorn direct challenge precognition', () => {
 	let stream;
 	afterEach(() => stream?.destroy());
-	function fixture(doubles = false, botFirst = false, botId = 'infellible', random = Math.random) {
+	function fixture(doubles = false, botFirst = false, botId = 'infellible', random = Math.random, opponent = 'alice', verified = false) {
 		const make = (id, slot) => {
 			const user = { id, registered: true };
 			return { slot, id, user, getUser: () => user, messages: [], sendRoom(s) { this.messages.push(s); } };
 		};
-		const human = make('alice', botFirst ? 'p2' : 'p1'), bot = make(botId, botFirst ? 'p1' : 'p2');
+		const human = make(opponent, botFirst ? 'p2' : 'p1'), bot = make(botId, botFirst ? 'p1' : 'p2');
 		const practice = new ThornPractice(random);
 		const b = { room: { add() {}, update() {} }, roomid: 'battle-practice-1', gameType: doubles ? 'doubles' : 'singles',
 			challengeType: 'challenge', options: {}, players: botFirst ? [bot, human] : [human, bot], engineIdentity: {},
-			playerTable: { alice: human, [botId]: bot }, p1: botFirst ? bot : human, p2: botFirst ? human : bot,
+			playerTable: { [opponent]: human, [botId]: bot }, p1: botFirst ? bot : human, p2: botFirst ? human : bot,
 			thornPractice: practice, rqid: 0, requestCount: 0, turn: 0, timer: { nextRequest() {} }, checkActive() {} };
+		if (verified) b.options.engineGuardIntent = { lease: { thornPracticeVersion: 1 } };
 		stream = b.stream = new RoomBattleStream();
 		stream.push = frame => {
 			if (typeof frame === 'string') RoomBattle.prototype.receive.call(b, frame.split('\n'));
@@ -67,6 +68,26 @@ describe('Thorn direct challenge precognition', () => {
 			});
 		}
 	}
+	for (const name of ['fellnao', 'silentledger']) {
+		for (const doubles of [false, true]) {
+			it(`arms Thorn at preview against ${name} in ${doubles ? 'doubles' : 'singles'} without waiting for chat`, () => {
+				const { human, bot, practice, choose, request } = fixture(doubles, doubles, 'infellible', Math.random, name, true);
+				assert(request(bot).thornAvailable);
+				choose(bot, 'default');
+				choose(human, 'default');
+				assert(practice.holding(bot));
+				choose(human, doubles ? 'move 2 2, move 1' : 'move 2');
+				assert.equal(request(bot).thornPractice[0].move, 'icebeam');
+				assert(!request(human).thornPractice);
+			});
+		}
+		it(`keeps Leaf on public information against ${name}`, () => {
+			const { b, bot, practice, request } = fixture(false, false, 'aoleaf', () => 0, name);
+			assert(!request(bot).leafAvailable);
+			practice.open(b, bot.user, 'unfair');
+			assert(!practice.bot);
+		});
+	}
 	it('requires the registered bot, eligible opponent, and a direct practice battle', () => {
 		const { b, bot, human, practice, choose } = fixture();
 		for (const patch of [{ rated: 1 }, { challengeType: 'challengeofficial' }, { challengeType: 'tour' },
@@ -74,7 +95,7 @@ describe('Thorn direct challenge precognition', () => {
 			practice.open({ ...b, ...patch }, bot.user);
 			assert(!practice.bot);
 		}
-		for (const id of ['fellnao', 'silentledger', 'aoleaf']) {
+		for (const id of ['infellible', 'aoleaf']) {
 			human.id = id;
 			practice.open(b, bot.user);
 			assert(!practice.bot);
