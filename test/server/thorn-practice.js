@@ -17,7 +17,7 @@ describe('Thorn direct challenge precognition', () => {
 			challengeType: 'challenge', options: {}, players: botFirst ? [bot, human] : [human, bot], engineIdentity: {},
 			playerTable: { [opponent]: human, [botId]: bot }, p1: botFirst ? bot : human, p2: botFirst ? human : bot,
 			thornPractice: practice, rqid: 0, requestCount: 0, turn: 0, timer: { nextRequest() {} }, checkActive() {} };
-		if (verified) b.options.engineGuardIntent = { lease: { thornPracticeVersion: 1 } };
+		if (verified) b.options.engineGuardIntent = { lease: { thornPracticeVersion: 2 } };
 		stream = b.stream = new RoomBattleStream();
 		stream.push = frame => {
 			if (typeof frame === 'string') RoomBattle.prototype.receive.call(b, frame.split('\n'));
@@ -70,15 +70,26 @@ describe('Thorn direct challenge precognition', () => {
 	}
 	for (const name of ['fellnao', 'silentledger']) {
 		for (const doubles of [false, true]) {
-			it(`arms Thorn at preview against ${name} in ${doubles ? 'doubles' : 'singles'} without waiting for chat`, () => {
-				const { human, bot, practice, choose, request } = fixture(doubles, doubles, 'infellible', Math.random, name, true);
+			it(`rolls once per turn at 30% against ${name} in ${doubles ? 'doubles' : 'singles'}`, () => {
+				let rolls = 0;
+				const { human, bot, practice, choose, request, b } = fixture(doubles, doubles, 'infellible',
+					() => ++rolls === 1 ? 0.29999 : 0.30, name, true);
 				assert(request(bot).thornAvailable);
+				practice.open(b, bot.user);
 				choose(bot, 'default');
 				choose(human, 'default');
 				assert(practice.holding(bot));
+				assert(request(human).noCancel);
+				choose(human, 'move 9');
+				assert.equal(rolls, 1);
 				choose(human, doubles ? 'move 2 2, move 1' : 'move 2');
 				assert.equal(request(bot).thornPractice[0].move, 'icebeam');
 				assert(!request(human).thornPractice);
+				choose(bot, doubles ? 'move 1, move 1' : 'move 1');
+				assert.equal(rolls, 2);
+				assert(!practice.holding(bot) && !request(bot).thornPractice && !request(human).noCancel);
+				choose(human, 'default');
+				assert(!practice.locked(human));
 			});
 		}
 		it(`keeps Leaf on public information against ${name}`, () => {
@@ -88,6 +99,20 @@ describe('Thorn direct challenge precognition', () => {
 			assert(!practice.bot);
 		});
 	}
+	it('can lower the read rate for a linked rival at preview, without allowing an upgrade', () => {
+		const { b, bot, practice, begin, human, request } = fixture(false, true, 'infellible', () => 0.3, 'linked', true);
+		practice.open(b, bot.user, 'partial');
+		begin();
+		assert(!practice.holding(bot) && !request(human).noCancel);
+	});
+	it('keeps full reads for other players even with the highest random draw', () => {
+		const { b, bot, practice, begin, human, request } = fixture(true, true, 'infellible', () => 0.999, 'alice', true);
+		practice.open(b, human.user, 'partial');
+		begin();
+		practice.open(b, bot.user, 'partial');
+		assert(practice.holding(bot) && request(human).noCancel);
+		assert.equal(practice.chance, 1);
+	});
 	it('requires the registered bot, eligible opponent, and a direct practice battle', () => {
 		const { b, bot, human, practice, choose } = fixture();
 		for (const patch of [{ rated: 1 }, { challengeType: 'challengeofficial' }, { challengeType: 'tour' },

@@ -981,7 +981,7 @@ export const commands: Chat.ChatCommands = {
 
 	thornready(target, room, user) {
 		const battle = this.requireRoom().battle;
-		if (battle && user.id === 'infellible') battle.thornPractice.open(battle, user);
+		if (battle && user.id === 'infellible') battle.thornPractice.open(battle, user, target.trim());
 	},
 	leafready(target, room, user) {
 		const battle = this.requireRoom().battle;

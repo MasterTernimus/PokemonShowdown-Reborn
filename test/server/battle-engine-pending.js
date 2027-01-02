@@ -71,7 +71,7 @@ describe('Pending verified battles', () => {
 	it('starts only verified Thorn practice and checks again after team validation', () => {
 		const thorn = user('infellible'), fell = user('fellnao');
 		thorn.registered = true;
-		let version = 1;
+		let version = 2;
 		guard.configureBattleEngineGuard({ pool: () => ({ identity, thornPracticeVersion: version }), room: () => ({ identity: null }) });
 		const rules = new Set(['teampreview']);
 		rules.valueRules = new Map();

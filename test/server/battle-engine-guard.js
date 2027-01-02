@@ -42,10 +42,13 @@ describe('Connection battle-engine guard', () => {
 		assert(!query().thornPracticeVersion);
 		assert(!run('challenge'));
 		version = 1;
-		assert.equal(query().thornPracticeVersion, 1);
+		assert(!query().thornPracticeVersion);
+		assert(!run('challenge'));
+		version = 2;
+		assert.equal(query().thornPracticeVersion, 2);
 		version = undefined;
 		assert(!run('challenge'));
-		version = 1;
+		version = 2;
 		query();
 		assert(run('challenge'));
 		connection.user.registered = false;

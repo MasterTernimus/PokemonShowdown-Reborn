@@ -1,5 +1,9 @@
 import { toID } from '../sim/dex';
+import { THORN_PRACTICE_VERSION } from './battle-engine-guard';
 import type { RoomBattle, RoomBattlePlayer } from './room-battle';
+
+const rivals = new Set(['fellnao', 'silentledger']);
+const rivalChance = 0.3;
 
 // Only the simulator can say whether a complete side's choices were accepted.
 export function practiceReport(battle: Battle, slot: 'p1' | 'p2') {
@@ -35,16 +39,23 @@ export class ThornPractice {
 		const human = b.players.find(p => p !== bot);
 		if (!bot || !['infellible', 'aoleaf'].includes(bot.id) || !bot.getUser()?.registered || !human?.id ||
 			['aoleaf', 'infellible'].includes(human.id) ||
-			(bot.id === 'aoleaf' && ['fellnao', 'silentledger'].includes(human.id))) return;
+			(bot.id === 'aoleaf' && rivals.has(human.id))) return;
 		if (this.bot && (bot.slot !== this.bot || human.id !== this.player)) return;
 		return { bot, human };
 	}
 	open(b: RoomBattle, user: User, mood = '') {
 		const pair = this.seats(b);
-		if (!pair || this.bot || pair.bot.getUser() !== user || pair.bot.request.isWait ||
+		if (!pair || pair.bot.getUser() !== user || pair.bot.request.isWait ||
 			!JSON.parse(pair.bot.request.request || 'null')?.teamPreview) return;
-		this.chance = pair.bot.id === 'infellible' ? 1 :
-			mood === 'champion' ? 0.1 : mood === 'nightmare' ? 0.2 : mood === 'unfair' ? 0.3 : 0;
+		// Infellible can lower an automatic read rate for a linked account during preview.
+		// A duplicate command can never raise it or reroll a turn.
+		if (pair.bot.id === 'infellible') {
+			if (mood === 'partial' || rivals.has(pair.human.id)) this.chance = rivalChance;
+			else if (!this.bot) this.chance = 1;
+		} else {
+			if (this.bot) return;
+			this.chance = mood === 'champion' ? 0.1 : mood === 'nightmare' ? 0.2 : mood === 'unfair' ? 0.3 : 0;
+		}
 		if (!this.chance) return;
 		this.bot = pair.bot.slot;
 		this.player = pair.human.id;
@@ -65,8 +76,8 @@ export class ThornPractice {
 		if (request.teamPreview) {
 			// A verified Infellible match requires reads from turn one. No extra socket round trip.
 			if (p === pair.bot && p.id === 'infellible' && !this.bot &&
-				b.options.engineGuardIntent?.lease.thornPracticeVersion === 1) {
-				this.chance = 1;
+				b.options.engineGuardIntent?.lease.thornPracticeVersion === THORN_PRACTICE_VERSION) {
+				this.chance = rivals.has(pair.human.id) ? rivalChance : 1;
 				this.bot = p.slot;
 				this.player = pair.human.id;
 			}

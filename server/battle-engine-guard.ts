@@ -3,6 +3,8 @@ import { AsyncLocalStorage } from 'async_hooks';
 import { randomBytes } from 'crypto';
 import { ENGINE_ALGORITHM, type EngineIdentity } from './battle-engine-snapshot';
 export type GuardIdentity = EngineIdentity;
+// V2 includes the per-turn limit for Fell, Mem and their verified aliases.
+export const THORN_PRACTICE_VERSION = 2;
 export interface GuardScope {
 	identity: Readonly<GuardIdentity> | null;
 	thornPracticeVersion?: number;
@@ -82,7 +84,8 @@ function verifyIntent(intent: BattleEngineIntent, consume = false): GuardScope {
 		throw failure();
 	const actual = scopeFor(intent.connection, intent.scope);
 	if (!intent.scope && session.user.id === 'infellible' &&
-		(!session.user.registered || lease.thornPracticeVersion !== 1 || actual.thornPracticeVersion !== 1))
+		(!session.user.registered || lease.thornPracticeVersion !== THORN_PRACTICE_VERSION ||
+			actual.thornPracticeVersion !== THORN_PRACTICE_VERSION))
 		throw failure('Practice support is unavailable.');
 	if (!actual.identity || !lease.identity || actual.identity.algorithm !== lease.identity.algorithm ||
 		actual.identity.mechanicsSHA256 !== lease.identity.mechanicsSHA256 ||
@@ -175,7 +178,7 @@ export function battleEngineQuery(connection: Connection, text: string, trustabl
 		...reply, mechanicsSHA256: actual.identity.mechanicsSHA256,
 		generation: actual.identity.generation, commandGateEnforced: true,
 		...(!request.roomId && connection.user.id === 'infellible' && connection.user.registered &&
-			actual.thornPracticeVersion === 1 ? { thornPracticeVersion: 1 } : {}),
+			actual.thornPracticeVersion === THORN_PRACTICE_VERSION ? { thornPracticeVersion: THORN_PRACTICE_VERSION } : {}),
 	};
 }
 const globalCommands = new Set(['challenge', 'chall', 'accept', 'search']);

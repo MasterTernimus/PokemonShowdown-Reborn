@@ -28,6 +28,7 @@ import {
 import { BattleEngineStreamControl } from './battle-engine-stream';
 import {
 	configureBattleEngineGuard,
+	THORN_PRACTICE_VERSION,
 	battleEngineGeneration,
 	invalidateBattleEngineGuards,
 	currentBattleEngineIntent,
@@ -1951,7 +1952,8 @@ function simulatorPoolScope() {
 		return { identity: null };
 	return {
 		identity: { ...identity, generation: battleEngineGeneration() },
-		thornPracticeVersion: identities.every(worker => worker?.thornPracticeVersion === 1) ? 1 : undefined,
+		thornPracticeVersion: identities.every(worker => worker?.thornPracticeVersion === THORN_PRACTICE_VERSION) ?
+			THORN_PRACTICE_VERSION : undefined,
 	};
 }
 export const PM = new GuardedSimulatorProcessManager(
@@ -2006,7 +2008,9 @@ if (!PM.isParentProcess) {
 			FS.ROOT_PATH,
 			path.join(FS.ROOT_PATH, 'config/battle-engine-identity.json'),
 		);
-		process.send?.('CALLBACK\nENGINE\n' + JSON.stringify({ ...workerSnapshot.identity, thornPracticeVersion: 1 }));
+		process.send?.('CALLBACK\nENGINE\n' + JSON.stringify({
+			...workerSnapshot.identity, thornPracticeVersion: THORN_PRACTICE_VERSION,
+		}));
 	} catch {
 		workerSnapshot = null;
 		process.send?.('CALLBACK\nENGINE\nnull');

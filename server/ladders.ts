@@ -1,5 +1,7 @@
 import { officialMovesValidationFormat } from './official-moves';
-import { currentBattleEngineIntent, assertBattleEngineIntent, pendingBattleEngineIntent } from './battle-engine-guard';
+import {
+	currentBattleEngineIntent, assertBattleEngineIntent, pendingBattleEngineIntent, THORN_PRACTICE_VERSION,
+} from './battle-engine-guard';
 /**
  * Matchmaker
  * Pokemon Showdown - http://pokemonshowdown.com/
@@ -517,7 +519,8 @@ class Ladder extends LadderStore {
 		if (thorn) {
 			const rules = Dex.formats.getRuleTable(format);
 			const intent = thorn.engineGuardIntent;
-			if (!intent || intent.lease.thornPracticeVersion !== 1 || intent.connection.user !== Users.get('infellible') ||
+			if (!intent || intent.lease.thornPracticeVersion !== THORN_PRACTICE_VERSION ||
+				intent.connection.user !== Users.get('infellible') ||
 				players.length !== 2 || readies.some(ready => ready.challengeType !== 'challenge' || ready.userid === 'aoleaf') ||
 				minRating || !['singles', 'doubles'].includes(format.gameType) || rules.valueRules.has('bestof') ||
 				(!rules.has('teampreview') && !rules.has('teamtypepreview'))) {
