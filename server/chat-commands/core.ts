@@ -979,6 +979,10 @@ export const commands: Chat.ChatCommands = {
 		game.confirmReady(user);
 	},
 
+	thornready(target, room, user) {
+		const battle = this.requireRoom().battle;
+		if (battle && user.id === 'infellible') battle.thornPractice.open(battle, user);
+	},
 	movesheets(target, room, user) {
 		const battle = this.requireRoom().battle;
 		if (!battle) throw new Chat.ErrorMessage('Must be in a battle room.');
