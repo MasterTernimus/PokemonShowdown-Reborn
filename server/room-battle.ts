@@ -528,12 +528,8 @@ export class RoomBattleTimer {
 			if (this.settings.timeoutAutoChoose && player.secondsLeft > 0 && player.knownActive) {
 				if (this.battle.thornPractice?.holding(player)) continue;
 				void this.battle.stream.write(`>${player.slot} default`);
-				if (this.battle.thornPractice && player.id !== 'infellible') {
-					const bot = this.battle.playerTable.infellible;
-					if (bot && this.battle.thornPractice.holding(bot)) {
-						this.battle.thornPractice.finish(this.battle, bot.request.rqid, null);
-					}
-				}
+				const bot = this.battle.players.find(p => this.battle.thornPractice?.holding(p));
+				if (bot) this.battle.thornPractice.finish(this.battle, bot.request.rqid, null);
 				didSomething = true;
 			} else {
 				this.battle.forfeitPlayer(player, ' lost due to inactivity.');

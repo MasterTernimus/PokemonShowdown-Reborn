@@ -16,30 +16,43 @@ export function practiceReport(battle: Battle, slot: 'p1' | 'p2') {
 export class ThornPractice {
 	private player = '';
 	private bot = '';
+	private chance = 0;
+	private sampledTurn = -1;
+	private reading = false;
 	private held = 0;
 	private fallback?: ReturnType<typeof setTimeout>;
+
+	private readonly random: () => number;
+	constructor(random = Math.random) {
+		this.random = random;
+	}
 
 	private seats(b: RoomBattle) {
 		if (b.ended || b.rated || b.room.rated || b.room.tour || b.challengeType !== 'challenge' ||
 			b.options.inputLog || b.options.isBestOfSubBattle || b.players.length !== 2 ||
 			!['singles', 'doubles'].includes(b.gameType || '') || !b.engineIdentity) return;
-		const bot = b.playerTable.infellible;
+		const bot = b.playerTable.infellible || b.playerTable.aoleaf;
 		const human = b.players.find(p => p !== bot);
-		if (bot?.id !== 'infellible' || !bot.getUser()?.registered || !human?.id ||
-			['fellnao', 'silentledger', 'aoleaf'].includes(human.id)) return;
+		if (!bot || !['infellible', 'aoleaf'].includes(bot.id) || !bot.getUser()?.registered || !human?.id ||
+			['fellnao', 'silentledger', 'aoleaf', 'infellible'].includes(human.id)) return;
 		if (this.bot && (bot.slot !== this.bot || human.id !== this.player)) return;
 		return { bot, human };
 	}
-	open(b: RoomBattle, user: User) {
+	open(b: RoomBattle, user: User, mood = '') {
 		const pair = this.seats(b);
 		if (!pair || this.bot || pair.bot.getUser() !== user || pair.bot.request.isWait ||
 			!JSON.parse(pair.bot.request.request || 'null')?.teamPreview) return;
+		this.chance = pair.bot.id === 'infellible' ? 1 :
+			mood === 'champion' ? 0.1 : mood === 'nightmare' ? 0.2 : mood === 'unfair' ? 0.3 : 0;
+		if (!this.chance) return;
 		this.bot = pair.bot.slot;
 		this.player = pair.human.id;
 	}
 	reset(b: RoomBattle) {
 		if (this.held) this.finish(b, this.held, null);
 		this.bot = this.player = '';
+		this.reading = false;
+		this.sampledTurn = -1;
 	}
 	holding(p: RoomBattlePlayer) {
 		return !!this.held && p.slot === this.bot && p.request.rqid === this.held;
@@ -49,9 +62,16 @@ export class ThornPractice {
 		const pair = this.seats(b);
 		if (!pair) return;
 		if (request.teamPreview) {
-			if (p === pair.bot) request.thornAvailable = true;
+			if (p === pair.bot) request[p.id === 'infellible' ? 'thornAvailable' : 'leafAvailable'] = true;
 			return;
 		}
+		// The room receives |turn| before either side's request. Reuse one draw
+		// across both seats, both doubles slots and corrections to invalid moves.
+		if (this.sampledTurn !== b.turn) {
+			this.sampledTurn = b.turn;
+			this.reading = this.chance === 1 || this.random() < this.chance;
+		}
+		if (!this.reading) return;
 		if (p === pair.human) {
 			request.noCancel = true;
 			return;
@@ -60,7 +80,7 @@ export class ThornPractice {
 		if (!request.update) this.held = request.rqid;
 	}
 	locked(p: RoomBattlePlayer) {
-		return !!this.bot && p.id === this.player && !!p.request.choice &&
+		return this.reading && p.id === this.player && !!p.request.choice &&
 			p.request.isWait === true && !!JSON.parse(p.request.request || 'null')?.active;
 	}
 	submitted(b: RoomBattle, p: RoomBattlePlayer) {
@@ -79,7 +99,7 @@ export class ThornPractice {
 		const pair = this.seats(b);
 		const request = JSON.parse(bot.request.request);
 		if (pair && this.locked(pair.human) && Array.isArray(report) && report.length === request.active.length) {
-			request.thornPractice = report;
+			request[bot.id === 'infellible' ? 'thornPractice' : 'leafRead'] = report;
 		}
 		// Reconnects and replays retain the ordinary request only.
 		bot.sendRoom('|request|' + JSON.stringify(request));

@@ -6,16 +6,16 @@ const { RoomBattle, RoomBattleStream, RoomBattleTimer } = require('../../dist/se
 describe('Thorn direct challenge precognition', () => {
 	let stream;
 	afterEach(() => stream?.destroy());
-	function fixture(doubles = false, botFirst = false) {
+	function fixture(doubles = false, botFirst = false, botId = 'infellible', random = Math.random) {
 		const make = (id, slot) => {
 			const user = { id, registered: true };
 			return { slot, id, user, getUser: () => user, messages: [], sendRoom(s) { this.messages.push(s); } };
 		};
-		const human = make('alice', botFirst ? 'p2' : 'p1'), bot = make('infellible', botFirst ? 'p1' : 'p2');
-		const practice = new ThornPractice();
+		const human = make('alice', botFirst ? 'p2' : 'p1'), bot = make(botId, botFirst ? 'p1' : 'p2');
+		const practice = new ThornPractice(random);
 		const b = { room: { add() {}, update() {} }, roomid: 'battle-practice-1', gameType: doubles ? 'doubles' : 'singles',
 			challengeType: 'challenge', options: {}, players: botFirst ? [bot, human] : [human, bot], engineIdentity: {},
-			playerTable: { alice: human, infellible: bot }, p1: botFirst ? bot : human, p2: botFirst ? human : bot,
+			playerTable: { alice: human, [botId]: bot }, p1: botFirst ? bot : human, p2: botFirst ? human : bot,
 			thornPractice: practice, rqid: 0, requestCount: 0, turn: 0, timer: { nextRequest() {} }, checkActive() {} };
 		stream = b.stream = new RoomBattleStream();
 		stream.push = frame => {
@@ -27,16 +27,45 @@ describe('Thorn direct challenge precognition', () => {
 		write('>start ' + JSON.stringify({ formatid: doubles ? 'gen9doublesnewworld' : 'gen9newworld' }));
 		for (const p of b.players) write('>player ' + p.slot + ' ' + JSON.stringify({ name: p.id,
 			team: ['Mew', 'Milotic', 'Garchomp'].map(species => ({ species, moves: ['Protect', 'Ice Beam'], ability: 'Pressure', item: 'Leftovers' })) }));
-		const begin = () => {
-			assert(request(bot).thornAvailable);
-			assert(!request(human).thornAvailable);
-			practice.open(b, bot.user);
+		const begin = mood => {
+			assert(request(bot)[botId === 'infellible' ? 'thornAvailable' : 'leafAvailable']);
+			assert(!request(human).thornAvailable && !request(human).leafAvailable);
+			practice.open(b, bot.user, mood);
 			choose(bot, 'default');
 			choose(human, 'default');
 			assert.equal(b.turn, 1);
 		};
 		const request = p => JSON.parse(p.messages.filter(s => s.startsWith('|request|')).at(-1).slice(9));
 		return { human, bot, b, practice, begin, choose, request };
+	}
+	for (const [mood, chance] of Object.entries({ normal: 0, hard: 0, expert: 0, champion: 0.1, nightmare: 0.2, unfair: 0.3 })) {
+		for (const doubles of [false, true]) {
+			it(`samples Leaf's ${mood} chance once per ${doubles ? 'doubles' : 'singles'} turn`, () => {
+				let rolls = 0;
+				const { human, bot, b, practice, begin, choose, request } = fixture(doubles, doubles, 'aoleaf',
+					() => ++rolls === 1 ? Math.max(0, chance - 0.001) : chance);
+				begin(mood);
+				assert.equal(rolls, chance ? 1 : 0);
+				assert.equal(practice.holding(bot), !!chance);
+				if (!chance) return;
+				assert(request(human).noCancel);
+				choose(human, 'move 9');
+				assert(practice.holding(bot));
+				choose(human, doubles ? 'move 2 2, move 1' : 'move 2');
+				const expected = doubles ? [{ move: 'icebeam', target: 2 }, { move: 'protect', target: 0 }] :
+					[{ move: 'icebeam', target: 0 }];
+				assert.deepEqual(request(bot).leafRead, expected);
+				assert(!request(bot).thornPractice && !bot.request.request.includes('leafRead'));
+				assert(!human.messages.some(s => s.includes('leafRead')));
+				assert.equal(rolls, 1);
+				choose(bot, doubles ? 'move 1, move 1' : 'move 1');
+				assert.equal(b.turn, 2);
+				assert.equal(rolls, 2);
+				assert(!practice.holding(bot) && !request(bot).leafRead && !request(human).noCancel);
+				choose(human, 'default');
+				assert(!practice.locked(human));
+			});
+		}
 	}
 	it('requires the registered bot, eligible opponent, and a direct practice battle', () => {
 		const { b, bot, human, practice, choose } = fixture();
